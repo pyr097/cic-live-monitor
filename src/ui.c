@@ -1,3 +1,4 @@
+#include "n57/i18n.h"
 #include "n57/ui.h"
 #include <stdio.h>
 #include <string.h>
@@ -11,25 +12,31 @@ static unsigned spanish;
 #endif
 /* Racing: carbon black, white figures, red highlights. Flat fills only: gradients are
    recomputed for every repainted line on the CIC CPU. */
-#define BG 0x040405
-#define BG2 0x131317
-#define PANEL 0x18191e
-#define PANEL2 0x0b0b0e
-#define EDGE 0x2b2d34
-#define LINE 0x3a3d46
+#define BG 0x071119
+#define BG2 0x0c1c2b
+#define PANEL 0x0e2233
+#define PANEL2 0x0a1824
+#define EDGE 0x1d4a66
+#define LINE 0x2a5470
 #define HOT 0xff2a2a
-#define SEG_OFF 0x23252b
-#define TEXT 0xf2f6fb
-#define MUTED 0x8293a8
-#define AMBER 0xffb347
-#define CYAN 0x4fc3ff
-#define GREEN 0x46d39a
-#define RED 0xff5a5a
-#define SELECT 0x2a1416
+#define SEG_OFF 0x172f42
+#define TEXT 0xeafaff
+#define MUTED 0x8fb4c8
+#define AMBER 0xc0453a
+#define CYAN 0x8a2219
+#define GREEN 0x8a2219
+#define RED 0xff5a3c
+#define SELECT 0x14384f
+/* The Sport displays look, shared by every page. */
+#define CAPTION 0x5fc8f5
+#define ACCENT 0xc0453a
+#define NEEDLE 0xfff3ea
+#define TICK 0xff9a8a
+#define TRACK 0x2a0806
 static const char *pages[]={"Conduccion","Motor","DPF","Graficas","Ajustes"};
 /* Petrol engines have no particulate filter: the DPF slot shows mixture, ignition and boost control. */
 static const char *page_name(const N57Model *m,unsigned i)
-{return i==N57_DPF && !(m->available&N57_FILTER_MASK)?"Gasolina":pages[i];}
+{return i==N57_DRIVE?"Live":i==N57_ENGINE?"Monitor":i==N57_FAULTS?(m->spanish?"Averias":"Faults"):i==N57_DPF && !(m->available&N57_FILTER_MASK)?"Gasolina":pages[i];}
 static void boost_ticks(lv_event_t *event)
 {
  lv_obj_draw_part_dsc_t *d=lv_event_get_draw_part_dsc(event);
@@ -39,9 +46,11 @@ static void boost_ticks(lv_event_t *event)
   snprintf(d->text,16,"%.1f",value);
  }
 }
+/* A string of the app in German, French or Italian; catalog and user text never passes here. */
+static const char *tr(const char *s){static char out[192];return n57_translate(s,out,sizeof out);}
 static lv_obj_t *label(lv_obj_t *p,const char *s,int x,int y,int w,const lv_font_t *font,unsigned color)
 {
- char text[192];lv_obj_t *o=lv_label_create(p);lv_label_set_text(o,display_text(s,spanish,text,sizeof text));lv_obj_set_pos(o,x,y);
+ char text[192];lv_obj_t *o=lv_label_create(p);lv_label_set_text(o,tr(display_text(s,spanish,text,sizeof text)));lv_obj_set_pos(o,x,y);
  lv_obj_set_width(o,w);lv_label_set_long_mode(o,LV_LABEL_LONG_CLIP);
  lv_obj_set_style_text_font(o,font,0);lv_obj_set_style_text_color(o,lv_color_hex(color),0);return o;
 }
@@ -59,25 +68,56 @@ static lv_obj_t *bar(lv_obj_t *p,int x,int y,int w,int h,unsigned color)
  lv_obj_set_style_radius(o,h<w?h/2:w/2,0);lv_obj_clear_flag(o,LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_CLICKABLE);return o;
 }
 /* Captions in capitals, after translation (labels stay in sync with display_text). */
+/* A caption wider than its box: first without the letter spacing, then by its short name, and
+ * with dots as the last resort. One that fits is left alone. */
+static int too_wide(lv_obj_t *o,const char *text)
+{
+ lv_point_t size;
+ lv_txt_get_size(&size,text,lv_obj_get_style_text_font(o,0),lv_obj_get_style_text_letter_space(o,0),0,LV_COORD_MAX,LV_TEXT_FLAG_NONE);
+ return size.x>lv_obj_get_style_width(o,0);
+}
+static void fit_caption(lv_obj_t *o)
+{
+ static const char *const shorter[][2]={
+  {"Intake pressure (abs.)","Intake (abs.)"},{"Target boost (abs.)","Boost target"},{"Target rail pressure","Rail target"},
+  {"DPF pressure drop","DPF drop"},{"Estimated power","Power"},{"Atmospheric pressure","Ambient"},
+  {"Regeneration","Regen"},{"Since regeneration","Since regen"},{"Refrigerante","Agua"},
+  {"Saugrohrdruck (abs.)","Saugrohr (abs.)"},{"Soll-Ladedruck (abs.)","Soll-Turbo"},{"Leistung (geschaetzt)","Leistung"},
+  {"DPF-Differenzdruck","DPF-Druck"},{"Seit Regeneration","Seit Reg."},{"Kuehlmittel","Wasser"},
+  {"Pression admission (abs.)","Admission (abs.)"},{"Pression visee (abs.)","Turbo vise"},{"Pression rampe visee","Rampe visee"},
+  {"Pression diff. FAP","Diff. FAP"},{"Depuis regeneration","Depuis reg."},{"Puissance estimee","Puissance"},{"Pression atmosph.","Atmo."},
+  {"Pressione aspiraz. (ass.)","Aspiraz. (ass.)"},{"Sovralim. richiesta (ass.)","Turbo rich."},{"Pressione rail richiesta","Rail rich."},
+  {"Pressione diff. DPF","Diff. DPF"},{"Da rigenerazione","Da rigen."},{"Potenza stimata","Potenza"},{"Pressione atmosferica","Atmosfera"}};
+ unsigned i,k;char text[64];const char *now=lv_label_get_text(o);
+ if(!too_wide(o,now))return;
+ lv_obj_set_style_text_letter_space(o,0,0);
+ if(!too_wide(o,now))return;
+ for(i=0;i<sizeof shorter/sizeof *shorter;i++){
+  const char *full=shorter[i][0];int upper=1;
+  for(k=0;full[k] && (now[k]|32)==(full[k]|32);k++)if(now[k]>='a' && now[k]<='z')upper=0;
+  if(full[k] || now[k])continue;
+  snprintf(text,sizeof text,"%s",shorter[i][1]);
+  if(upper)for(k=0;text[k];k++)if(text[k]>='a' && text[k]<='z')text[k]=(char)(text[k]-32);
+  lv_label_set_text(o,text);
+  break;
+ }
+ if(too_wide(o,lv_label_get_text(o))){
+  lv_label_set_long_mode(o,LV_LABEL_LONG_DOT);
+  lv_obj_set_height(o,lv_obj_get_style_text_font(o,0)->line_height);
+ }
+}
 static lv_obj_t *caps(lv_obj_t *o)
 {
  char t[128];const char *s=lv_label_get_text(o);size_t i;
  for(i=0;s[i] && i<sizeof t-1;i++)t[i]=(char)(s[i]>='a' && s[i]<='z'?s[i]-32:s[i]);t[i]=0;
- lv_label_set_text(o,t);lv_obj_set_style_text_letter_space(o,1,0);return o;
+ lv_label_set_text(o,t);lv_obj_set_style_text_letter_space(o,1,0);fit_caption(o);return o;
 }
-static unsigned accent(unsigned id)
-{
- if(id==N57_POWER || id==N57_TORQUE || id==N57_RPM)return HOT;
- if(id==N57_COOLANT || id==N57_OIL || id==N57_IAT || id==N57_EGT || id==N57_EGT_DPF)return RED;
- if(id==N57_BOOST || id==N57_MAP || id==N57_BOOST_TARGET || id==N57_MAF || id==N57_WASTEGATE || id==N57_FUEL_LOW)return CYAN;
- if(id==N57_IGNITION || id==N57_THROTTLE)return AMBER;
- return GREEN;
-}
+static unsigned accent(unsigned id){(void)id;return ACCENT;}
 static void card(N57Ui *u,unsigned id,int x,int y,int w,int h)
 {
  lv_obj_t *p=panel(u->screen,x,y,w,h);
  bar(p,0,0,w,3,accent(id));lv_obj_set_style_radius(lv_obj_get_child(p,-1),0,0);
- caps(label(p,n57_definition[id].name,14,11,w-28,&lv_font_montserrat_14,MUTED));
+ caps(label(p,n57_definition[id].name,14,11,w-28,&lv_font_montserrat_14,CAPTION));
  u->values[id]=label(p,"--",14,h<90?29:(h>130?h/2-12:38),w-30,
                       h<90?&lv_font_montserrat_28:&lv_font_montserrat_40,TEXT);
  u->value_fonts[id]=h<90?&lv_font_montserrat_28:&lv_font_montserrat_40;
@@ -100,13 +140,10 @@ static void level(N57Ui *u,lv_obj_t *p,unsigned id,int x,int y,int w,int h,float
   u->seg_count=n;u->seg_lit=0;u->bar_min[id]=min;u->bar_max[id]=max;return;
  }
  b=lv_bar_create(p);lv_obj_set_pos(b,x,y);lv_obj_set_size(b,w,h);
- lv_obj_set_style_bg_color(b,lv_color_hex(0x0a1018),LV_PART_MAIN);lv_obj_set_style_bg_opa(b,LV_OPA_COVER,LV_PART_MAIN);
+ lv_obj_set_style_bg_color(b,lv_color_hex(TRACK),LV_PART_MAIN);lv_obj_set_style_bg_opa(b,LV_OPA_COVER,LV_PART_MAIN);
  lv_obj_set_style_radius(b,1,LV_PART_MAIN);lv_obj_set_style_radius(b,1,LV_PART_INDICATOR);
  lv_obj_set_style_bg_opa(b,LV_OPA_COVER,LV_PART_INDICATOR);
- lv_obj_set_style_bg_color(b,lv_color_hex(id==N57_RPM?GREEN:accent(id)),LV_PART_INDICATOR);
- if(id==N57_RPM || id==N57_BOOST){
-  if(id==N57_BOOST)lv_obj_set_style_bg_color(b,lv_color_hex(CYAN),LV_PART_INDICATOR);
- }
+ lv_obj_set_style_bg_color(b,lv_color_hex(accent(id)),LV_PART_INDICATOR);
  lv_bar_set_range(b,0,1000);lv_bar_set_value(b,0,LV_ANIM_OFF);
  u->bars[id]=b;u->bar_min[id]=min;u->bar_max[id]=max;
 }
@@ -116,7 +153,7 @@ static void bar_card(N57Ui *u,const N57Model *m,unsigned id,int x,int y,int w,in
  lv_obj_t *p=panel(u->screen,x,y,w,h);int bh=h>120?16:10;
  const lv_font_t *f=h>150?&lv_font_montserrat_48:(h>100?&lv_font_montserrat_40:&lv_font_montserrat_28);
  bar(p,0,0,w,3,accent(id));lv_obj_set_style_radius(lv_obj_get_child(p,-1),0,0);
- caps(label(p,n57_definition[id].name,16,11,w-30,&lv_font_montserrat_14,MUTED));
+ caps(label(p,n57_definition[id].name,16,11,w-30,&lv_font_montserrat_14,CAPTION));
  u->values[id]=label(p,"--",16,(h-bh-18-f->line_height)/2+16,w-30,f,TEXT);u->value_fonts[id]=f;
  level(u,p,id,16,h-bh-14,w-32,bh,id==N57_RPM?0.0f:(id==N57_BOOST?0.0f:(float)n57_definition[id].min),
        id==N57_RPM?rpm_max(m):(id==N57_BOOST?2.5f:id==N57_POWER?(m->units_cv?300.0f:220.0f):
@@ -168,6 +205,14 @@ static void drive_gauges(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned
                         cols==2 && i%2==0 && i+1==nc?2*cw-10:cw-10,ch-10);
  }
 }
+LV_FONT_DECLARE(n57_font_16)
+LV_FONT_DECLARE(n57_font_24)
+#include "sport.h"
+static lv_obj_t *raw_label(lv_obj_t *p,const char *s,int x,int y,int w,const lv_font_t *font,unsigned color);
+/* The shortest and longest glide: a lone change still moves quickly, a slow car never lags far. */
+#define NEEDLE_MIN_MS 100u
+#define NEEDLE_MAX_MS 450u
+#include "slant.h"
 static void drive_layout(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count,int top,int bottom)
 {
  int gap=10,left=24,span=u->width-48,hh=bottom-top;unsigned i;
@@ -181,12 +226,15 @@ static void drive_layout(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned
    card(u,ids[i],left+span*k/n,top+big+gap,span/n-(k+1<n?gap:0),hh-big-gap);
   }
   break;}
- case 2:drive_bars(u,m,ids,count,top,bottom);break;
+ case 2:drive_slant(u,m,ids,count);break;
  case 3:{ /* Minimal: up to three large numbers */
   int n=count<3?(int)count:3,cw=(span-(n-1)*gap)/n;
   for(i=0;i<(unsigned)n;i++)bar_card(u,m,ids[i],left+(int)i*(cw+gap),top,cw,hh-gap);
   break;}
- default:drive_gauges(u,m,ids,count,top,bottom);
+ default:
+  if((m->available&(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))==(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))
+   drive_sport(u,m,ids,count);
+  else drive_gauges(u,m,ids,count,top,bottom); /* no power or torque: the dials of before */
  }
 }
 static void meter(N57Ui *u,const N57Model *m,unsigned index,unsigned signal,int x,int y,int size)
@@ -199,10 +247,10 @@ static void meter(N57Ui *u,const N57Model *m,unsigned index,unsigned signal,int 
  lv_obj_set_style_bg_opa(o,LV_OPA_TRANSP,0);lv_obj_set_style_border_width(o,0,0);
  lv_obj_set_style_pad_all(o,10,0);lv_obj_set_style_text_color(o,lv_color_hex(MUTED),0);
  lv_obj_set_style_text_font(o,&lv_font_montserrat_14,0);
- lv_obj_set_style_bg_color(o,lv_color_hex(HOT),LV_PART_INDICATOR);lv_obj_set_style_bg_opa(o,LV_OPA_COVER,LV_PART_INDICATOR);
+ lv_obj_set_style_bg_color(o,lv_color_hex(RED),LV_PART_INDICATOR);lv_obj_set_style_bg_opa(o,LV_OPA_COVER,LV_PART_INDICATOR);
  lv_obj_set_style_size(o,16,LV_PART_INDICATOR);lv_obj_set_style_radius(o,LV_RADIUS_CIRCLE,LV_PART_INDICATOR);
  scale=lv_meter_add_scale(o);lv_meter_set_scale_ticks(o,scale,41,2,8,lv_color_hex(LINE));
- lv_meter_set_scale_major_ticks(o,scale,5,3,14,lv_color_hex(TEXT),12);
+ lv_meter_set_scale_major_ticks(o,scale,5,3,14,lv_color_hex(TICK),12);
  lv_meter_set_scale_range(o,scale,d.min,d.max,250,145);
  if(signal==N57_BOOST)lv_obj_add_event_cb(o,boost_ticks,LV_EVENT_DRAW_PART_BEGIN,NULL);
  {
@@ -214,15 +262,15 @@ static void meter(N57Ui *u,const N57Model *m,unsigned index,unsigned signal,int 
    lv_meter_set_indicator_start_value(o,arc,edge[z]);lv_meter_set_indicator_end_value(o,arc,edge[z+1]);
   }
  }
- u->needle[index]=lv_meter_add_needle_line(o,scale,5,lv_color_hex(HOT),-14);
+ u->needle[index]=lv_meter_add_needle_line(o,scale,5,lv_color_hex(NEEDLE),-14);
  u->values[signal]=label(u->screen,"--",x+10,y+size*3/5,size-20,&lv_font_montserrat_48,TEXT);
  u->value_fonts[signal]=&lv_font_montserrat_48;
  lv_obj_set_style_text_align(u->values[signal],LV_TEXT_ALIGN_CENTER,0);
- {lv_obj_t *l=label(u->screen,signal==N57_BOOST?"TURBO / BAR":n57_definition[signal].name,x+10,y+size*3/5+49,size-20,&lv_font_montserrat_14,MUTED);
+ {lv_obj_t *l=label(u->screen,signal==N57_BOOST?"TURBO / BAR":n57_definition[signal].name,x+10,y+size*3/5+49,size-20,&lv_font_montserrat_14,CAPTION);
  if(signal!=N57_RPM && signal!=N57_BOOST)caps(l);
  lv_obj_set_style_text_align(l,LV_TEXT_ALIGN_CENTER,0);}
 }
-static void set_text(lv_obj_t *o,const char *s){char text[192];s=display_text(s,spanish,text,sizeof text);if(strcmp(lv_label_get_text(o),s))lv_label_set_text(o,s);}
+static void set_text(lv_obj_t *o,const char *s){char text[192];s=tr(display_text(s,spanish,text,sizeof text));if(strcmp(lv_label_get_text(o),s))lv_label_set_text(o,s);}
 static void set_color(lv_obj_t *o,unsigned rgb)
 {lv_color_t c=lv_color_hex(rgb);if(lv_obj_get_style_text_color(o,0).full!=c.full)lv_obj_set_style_text_color(o,c,0);}
 /* A valid value as text; plain: without the unit. */
@@ -232,7 +280,7 @@ static void value_text(const N57Model *m,unsigned i,int plain,char b[128])
  int two=i==N57_BOOST || (i>=N57_CORR1 && i<=N57_CORR6) || i==N57_LAMBDA1 || i==N57_LAMBDA2 || i==N57_FUEL_LOW;
  if(i==N57_REGEN)snprintf(b,128,"%s",value>=0.5?(spanish?"Activa":"Active"):(spanish?"Inactiva":"Inactive"));
  else if(plain)snprintf(b,128,two?"%.2f":i==N57_IGNITION?"%.1f":"%.0f",value);
- else snprintf(b,128,two?"%.2f %s":i==N57_IGNITION?"%.1f %s":"%.0f %s",value,!spanish && i==N57_POWER && m->units_cv?"PS":
+ else snprintf(b,128,two?"%.2f %s":i==N57_IGNITION?"%.1f %s":"%.0f %s",value,!spanish && i==N57_POWER && m->units_cv?"hp":
                !spanish && !strcmp(n57_display_unit(m,i),"mg/ciclo")?"mg/cycle":n57_display_unit(m,i));
 }
 /* The largest font up to the given one that fits. Unchanged: no repaint, no refit. */
@@ -240,6 +288,7 @@ static void put_value(lv_obj_t *o,const lv_font_t *font,const char *b)
 {
  static const lv_font_t *const smaller[]={&lv_font_montserrat_40,&lv_font_montserrat_28,&lv_font_montserrat_20,&lv_font_montserrat_14};
  lv_point_t size;unsigned f;
+ b=tr(b);
  if(!strcmp(lv_label_get_text(o),b))return;
  lv_label_set_text(o,b);
  for(f=0;;f++){
@@ -252,6 +301,16 @@ static void put_value(lv_obj_t *o,const lv_font_t *font,const char *b)
 #define PAGE_TOP 8              /* above it nothing, below it the tabs */
 #define PAGE_BOTTOM(height) ((height)-50)
 #include "screens_ui.h"
+#include "faults_ui.h"
+/* The header of the gauges page on the other built-in pages: title, status tab with the ECU, side rails. */
+static void frame(N57Ui *u,const N57Model *m,const char *title)
+{
+ int w=u->width,notch=w>=1100?420:340;lv_obj_t *o;
+ if(title)label(u->screen,title,24,10,260,&lv_font_montserrat_20,CAPTION);
+ o=raw_label(u->screen,m->edit && m->page==N57_ENGINE?"":m->identity,w-notch+36,13,notch-52,&lv_font_montserrat_14,TEXT);
+ lv_obj_set_style_text_align(o,LV_TEXT_ALIGN_RIGHT,0);
+}
+#include "monitor_ui.h"
 static void build_page(N57Ui *u,const N57Model *m)
 {
  int w=u->width,h=u->height,top=PAGE_TOP,bottom=PAGE_BOTTOM(h);unsigned i,tabs=0,tab=0,order[N57_TABS],count=n57_page_order(m,order);
@@ -259,7 +318,7 @@ static void build_page(N57Ui *u,const N57Model *m)
  memset(u->needle,0,sizeof u->needle);
  memset(u->value_fonts,0,sizeof u->value_fonts);memset(u->bars,0,sizeof u->bars);
  memset(u->seg,0,sizeof u->seg);u->seg_count=u->seg_lit=0;
- u->user=NULL;memset(u->widget,0,sizeof u->widget);
+ u->sport=u->slants=0;u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
  memset(u->series,0,sizeof u->series);u->chart=NULL;u->fps=NULL;u->detail=NULL;u->page=m->page;u->detail_id=m->detail;
  /* No header: the whole screen above the tabs is data. The identity is in Settings. */
  for(i=0;i<count;i++)tabs+=n57_visible(m,order[i]);
@@ -269,16 +328,24 @@ static void build_page(N57Ui *u,const N57Model *m)
   lv_obj_set_style_bg_color(p,lv_color_hex(m->page==page?SELECT:BG),0);
   if(m->page!=page)lv_obj_set_style_border_width(p,0,0);
   {lv_obj_t *t=caps(page>=N57_PAGES?
-    raw_label(p,m->screens->page[page-N57_PAGES].title,2,10,w/(int)tabs-10,&lv_font_montserrat_14,m->page==page?TEXT:MUTED):
-    label(p,page_name(m,page),2,10,w/(int)tabs-10,&lv_font_montserrat_14,m->page==page?TEXT:MUTED));
+    raw_label(p,m->screens->page[page-N57_PAGES].title,2,9,w/(int)tabs-10,w/(int)tabs>=150?&n57_font_16:&lv_font_montserrat_14,m->page==page?TEXT:MUTED):
+    label(p,page_name(m,page),2,9,w/(int)tabs-10,w/(int)tabs>=150?&n57_font_16:&lv_font_montserrat_14,m->page==page?TEXT:MUTED));
    lv_obj_set_style_text_align(t,LV_TEXT_ALIGN_CENTER,0);}
   if(m->page==page){bar(p,0,36,w/(int)tabs-6,3,HOT);lv_obj_set_style_radius(lv_obj_get_child(p,-1),0,0);}
  }
 
+ /* The user's own pages keep their whole grid; the Sport dials and Faults draw their own header. */
+ if(m->page<N57_PAGES && m->page!=N57_FAULTS && !(m->page==N57_DRIVE && (m->layout==2 || ((m->layout==0 || m->layout>=N57_LAYOUTS) &&
+    (m->available&(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))==(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))))){
+  frame(u,m,m->page==N57_DRIVE?NULL:page_name(m,m->page));top=48;
+ }
  if(m->page>=N57_PAGES)user_build(u,m);
+ else if(m->page==N57_FAULTS)faults_page(u);
  else if(m->page==N57_DRIVE){
   unsigned ids[N57_DRIVE_SLOTS],count=n57_drive_signals(m,ids);
   if(count)drive_layout(u,m,ids,count,top,bottom);
+ }else if(m->page==N57_ENGINE && !m->detail){
+  if(m->edit)monitor_editor(u,m,top,bottom);else monitor_cards(u,m,top,bottom);
  }else if(m->page<=N57_DPF){
   static const unsigned engine[]={N57_MAP,N57_BOOST_TARGET,N57_RAIL,N57_RAIL_TARGET,N57_IAT,N57_MAF,N57_INJECTION,N57_PEDAL,N57_CORR1,N57_CORR2,N57_CORR3,N57_CORR4,N57_CORR5,N57_CORR6};
   static const unsigned dpf[]={N57_REGEN,N57_SOOT,N57_ASH,N57_DPF_DIFF,N57_EGT,N57_EGT_DPF,N57_REGEN_DISTANCE,
@@ -297,7 +364,7 @@ static void build_page(N57Ui *u,const N57Model *m)
    }
   }
  }else if(m->page==N57_CHARTS){
-  static const unsigned colors[]={AMBER,0x6bbaff,0x6ed6b6};
+  static const unsigned colors[]={RED,CAPTION,TEXT};
   u->chart=lv_chart_create(u->screen);lv_obj_set_pos(u->chart,26,top+45);lv_obj_set_size(u->chart,w-52,bottom-top-55);
   lv_obj_set_style_bg_color(u->chart,lv_color_hex(PANEL),0);lv_obj_set_style_border_width(u->chart,0,0);
   /* Explicit styles: this app does not load LVGL's default theme. */
@@ -317,9 +384,12 @@ static void build_page(N57Ui *u,const N57Model *m)
   }
   label(u->screen,"Escala normalizada 0-100%  /  ventana de 5 minutos",26,top+23,w-52,&lv_font_montserrat_14,MUTED);
  }else {
-  const char *items[N57_SETTINGS_ITEMS];static const char *layouts[]={"Presentacion: relojes","Presentacion: digital","Presentacion: barras","Presentacion: minima"};char limits[3][96],import[128],ecu[160];items[0]=m->units_cv?"Potencia: CV":"Potencia: kW";
+  const char *items[N57_SETTINGS_ITEMS];static const char *layouts[]={"Presentacion: relojes","Presentacion: digital","Presentacion: barras","Presentacion: minima"};char limits[3][96],import[128],ecu[160];items[0]=m->units_cv?"Potencia: hp":"Potencia: kW";
   snprintf(import,sizeof import,"%s%s%s","Importar pantallas del USB",m->screens_note[0]?": ":"",m->screens_note);
   items[9]=import;items[10]="Volver a las pantallas de serie";
+  char language[48];
+  {static const char *names[]={"Auto","English","Espanol","Deutsch","Francais","Italiano"};
+   snprintf(language,sizeof language,"%s: %s",spanish?"Idioma":"Language",names[m->lang_choice%N57_LANGS]);items[11]=language;}
   items[8]=layouts[m->layout%N57_LAYOUTS];
   snprintf(ecu,sizeof ecu,"%s: %.95s",m->secondary?(spanish?"Centralita secundaria (13)":"Secondary ECU (13)"):
    (spanish?"Centralita principal (12)":"Primary ECU (12)"),m->identity);
@@ -334,21 +404,22 @@ static void build_page(N57Ui *u,const N57Model *m)
   }
   tab=0;
   for(i=0;i<N57_SETTINGS_ITEMS;i++)if(n57_setting_visible(m,i)){
-   /* eleven rows must fit between header and tabs */
+   /* twelve rows must fit between header and tabs */
    int row=(bottom-top)/(int)N57_SETTINGS_ITEMS;
    lv_obj_t *p=panel(u->screen,24,top+(int)tab++*row,w-48,row-3);
    lv_obj_set_style_bg_color(p,lv_color_hex(m->selected==i?SELECT:PANEL),0);
-   label(p,items[i],18,(row-3-24)/2,w-84,&lv_font_montserrat_20,m->selected==i?HOT:TEXT);
+   label(p,items[i],18,(row-3-22)/2,w-84,&lv_font_montserrat_20,TEXT);
+   if(m->selected==i){lv_obj_t *mark=bar(p,0,0,5,row-5,HOT);lv_obj_set_style_radius(mark,0,0);}
   }
  }
  if(m->detail){
   lv_obj_t *p=panel(u->screen,24,top,w-48,bottom-top-8);u->detail=p;
   char meta[128];
-  label(p,n57_definition[m->selected].name,20,20,w-88,&lv_font_montserrat_28,HOT);
+  label(p,n57_definition[m->selected].name,20,20,w-88,&lv_font_montserrat_28,CAPTION);
   u->values[m->selected]=label(p,"--",20,78,w-88,&lv_font_montserrat_48,TEXT);
   u->value_fonts[m->selected]=&lv_font_montserrat_48;
   if(m->peak_valid[m->selected])snprintf(meta,sizeof meta,"Maximo de sesion: %.2f %s",m->peaks[m->selected]*
-   (m->selected==N57_POWER && m->units_cv?1.3596216173:1.0),n57_display_unit(m,m->selected));
+   (m->selected==N57_POWER && m->units_cv?N57_HP_PER_KW:1.0),n57_display_unit(m,m->selected));
   else strcpy(meta,"Sin maximo registrado");
   label(p,meta,20,144,w-88,&lv_font_montserrat_20,MUTED);
   snprintf(meta,sizeof meta,"Origen: %s  /  favorito %u de 3",SOURCE_LABEL(m,m->sample[m->selected].source==N57_CIC?"CIC":"Diagnosis"),m->favorite_slot+1);
@@ -398,6 +469,14 @@ int n57_ui_init(N57Ui *u,int w,int h)
  lv_obj_set_style_bg_opa(u->screen,LV_OPA_COVER,0);lv_obj_clear_flag(u->screen,LV_OBJ_FLAG_SCROLLABLE);
  lv_scr_load(u->screen);return 0;
 }
+static int slant_bar(const N57Ui *u,unsigned id)
+{
+ unsigned i;
+ for(i=0;i<u->slants;i++)if(u->slant[i].id==id)return 1;
+ return 0;
+}
+/* A number of the Bars layout without its unit, which stands beside it. */
+static int slant_plain(const N57Ui *u,unsigned id){return u->slants && (id==N57_RPM || slant_bar(u,id));}
 void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
 {
  unsigned i;char b[128];
@@ -405,7 +484,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
  /* Settings and detail contain selection/identity text: rebuild on update. */
  {
   /* Rebuilding repaints the whole 1280x480 overlay: only when its content changed. */
-  unsigned long key=build_key(m);
+  unsigned long key=build_key(m)^(n57_language*97003UL)^(m->lang_choice*7919UL)^(m->edit_serial*40503UL)^(m->page==N57_FAULTS?faults_serial()*2654435761UL:0);
   if(u->page!=m->page || u->detail_id!=m->detail || u->key!=key){
    build(u,m);u->key=key;u->chart_key=0;u->needle_value[0]=u->needle_value[1]=-1;
    /* Resolve newly built geometry before fitting text or updating chart points. */
@@ -419,18 +498,23 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
   {lv_color_t bg=lv_color_hex(alert?HOT:PANEL2);
    if(lv_obj_get_style_bg_color(u->status,0).full!=bg.full)lv_obj_set_style_bg_color(u->status,bg,0);}
   /* Clearing or setting the flag repaints even when it does not change. */
-  {int hide=!(alert || !m->available);
+  {int hide=!(alert || (!m->available && m->page!=N57_FAULTS));
    if(hide!=(int)lv_obj_has_flag(u->status,LV_OBJ_FLAG_HIDDEN)){
     if(hide)lv_obj_add_flag(u->status,LV_OBJ_FLAG_HIDDEN);else lv_obj_clear_flag(u->status,LV_OBJ_FLAG_HIDDEN);
    }}
  }
+ if(u->sport || u->slants)sport_update(u,m);
  for(i=0;i<N57_SIGNALS;i++)if(u->values[i]){
   if(n57_valid(m,i,now)){
-   value_text(m,i,u->gauge[0] && (i==N57_RPM || i==N57_BOOST),b);
-   set_color(u->values[i],i==N57_POWER?HOT:TEXT);
+   value_text(m,i,(m->page==N57_ENGINE && !m->detail) || slant_plain(u,i) || (u->gauge[0] && (u->sport?i==N57_POWER || i==N57_TORQUE || i==N57_RPM: i==N57_RPM || i==N57_BOOST)),b);
+   /* The Sport dials start at zero: braking torque reads 0, as their needles do. */
+   if((u->sport || u->slants) && (i==N57_POWER || i==N57_TORQUE) && n57_display_value(m,i)<0.5)strcpy(b,"0");
+   else if(b[0]=='-' && slant_bar(u,i))strcpy(b,i==N57_BOOST?"0.00":"0"); /* a bar ends at zero */
+   set_color(u->values[i],i==N57_OIL && oil_cold(m,now)?COLD:TEXT);
   }else {strcpy(b,"--");set_color(u->values[i],MUTED);}
   put_value(u->values[i],u->value_fonts[i],b);
  }
+ if(u->slants)slant_update(u,m,now);
  user_trace(u,m,now);
  if(u->user)user_update(u,m,now);
  for(i=0;i<N57_SIGNALS;i++)if(u->bars[i]){
@@ -445,7 +529,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
   unsigned lit=f<=0?0u:(f>=1?u->seg_count:(unsigned)(f*(float)u->seg_count+0.5f)),k;
   if(lit!=u->seg_lit){
    for(k=0;k<u->seg_count;k++)if((k<lit)!=(k<u->seg_lit)){
-    unsigned c=k<lit?(k*100u<u->seg_count*60u?GREEN:(k*100u<u->seg_count*85u?0xffd21f:HOT)):SEG_OFF;
+    unsigned c=k<lit?(k*100u<u->seg_count*60u?ACCENT:(k*100u<u->seg_count*85u?RED:NEEDLE)):SEG_OFF;
     lv_obj_set_style_bg_color(u->seg[k],lv_color_hex(c),0);
    }
    u->seg_lit=lit;
@@ -458,12 +542,20 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
    float target=valid?(float)m->sample[id].value*u->dial_scale[g]:0.0f;
    if(target<(float)u->dial_min[g])target=(float)u->dial_min[g];
    if(target>(float)u->dial_max[g])target=(float)u->dial_max[g];
-   /* Ease toward the latest sample: ECU data arrives at ~10 Hz, the needle moves every frame. */
-   if(u->needle_value[g]<0 || !valid || !u->ease)u->needle_shown[g]=target;
-   else {
-    float step=(target-u->needle_shown[g])*0.45f;
-    u->needle_shown[g]+=step;
-    if(step<0.5f && step>-0.5f)u->needle_shown[g]=target;
+   /* Move at a steady speed from where the needle is to the latest sample, taking about as long
+    * as the samples are apart: it is still travelling when the next one arrives. */
+   if(u->needle_value[g]<0 || !valid || !u->ease){
+    u->needle_shown[g]=u->needle_from[g]=u->needle_to[g]=target;u->needle_at[g]=now;u->needle_for[g]=1;
+   }else{
+    uint32_t gone;
+    if(target!=u->needle_to[g]){
+     uint32_t apart=now-u->needle_at[g];
+     u->needle_for[g]=apart<NEEDLE_MIN_MS?NEEDLE_MIN_MS:(apart>NEEDLE_MAX_MS?NEEDLE_MAX_MS:apart);
+     u->needle_from[g]=u->needle_shown[g];u->needle_to[g]=target;u->needle_at[g]=now;
+    }
+    gone=now-u->needle_at[g];
+    u->needle_shown[g]=gone>=u->needle_for[g]?target:
+      u->needle_from[g]+(target-u->needle_from[g])*(float)gone/(float)u->needle_for[g];
    }
    value=(int)(u->needle_shown[g]+0.5f);cached=valid?value:-2;
    if(u->needle_value[g]==cached)continue;

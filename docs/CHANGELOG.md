@@ -2,6 +2,14 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## Fork of 0.9.1
+
+- Sport displays design on every page, new Gauges and Bars layouts, hp, session maxima, blue cold oil, steadier needles.
+- Faults tab with the logic and catalog of BMW Diagnostics; English fault texts for the D73N57B0.
+- Monitor tab (Engine before) that the user arranges; German, French and Italian; language in Settings.
+- The entry is called Live Monitor and opens the graphic view. The BMW lists are off (`N57_BMW_LISTS` in `src/main.c`).
+- The web editor and its preview were not changed: they still show the original look.
+
 ## Screen editor - Redesign (web only)
 
 - The editor starts with the engine, by its usual name (N47, N57, N54...), and a gallery of ready-made pages drawn with the values

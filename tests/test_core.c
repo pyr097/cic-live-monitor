@@ -49,7 +49,7 @@ int main(void) {
  assert(n57_sample(&m,N57_RPM,1000,0,N57_DIAG)<0);
  assert(n57_key(&m,13,2,1)==N57_CMD_NONE && m.page==N57_DPF);
  n57_key(&m,14,1,1); assert(m.page==N57_ENGINE);
- n57_key(&m,8,1,1); assert(m.detail);
+ n57_key(&m,10,1,1);n57_key(&m,8,1,1); assert(m.detail && !m.edit); /* past Edit to the first card */
  assert(n57_key(&m,2,1,1)==N57_CMD_NONE && !m.detail);
  assert(n57_key(&m,2,1,1)==N57_CMD_EXIT);
  n57_key(&m,13,1,0); assert(m.page==N57_ENGINE);

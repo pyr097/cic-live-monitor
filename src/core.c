@@ -147,7 +147,7 @@ unsigned n57_page_order(const N57Model *m,unsigned out[N57_TABS])
  if(m->screens && m->screens->pages)
   for(i=0;i<m->screens->pages;i++)out[n++]=m->screens->page[i].stock?m->screens->page[i].page:N57_PAGES+i;
  else for(i=0;i<N57_SETTINGS;i++)out[n++]=i;
- out[n++]=N57_SETTINGS;return n;
+ out[n++]=N57_FAULTS;out[n++]=N57_SETTINGS;return n;
 }
 unsigned n57_first_page(const N57Model *m)
 {
@@ -160,7 +160,7 @@ unsigned n57_first_page(const N57Model *m)
 unsigned n57_setting_visible(const N57Model *m,unsigned index)
 {
  static const unsigned alert[]={N57_COOLANT,N57_OIL,N57_BOOST};
- if(index>=7 && index<=9)return 1;
+ if((index>=7 && index<=9) || index==11)return 1;
  if(index==10)return m->screens && (m->screens->pages || m->screens->lists);
  if(index==0)return !!(m->available & N57_BIT(N57_POWER));
  return index<4 || (index<7 && (m->available & N57_BIT(alert[index-4])));
@@ -197,6 +197,44 @@ void n57_available(N57Model *m,N57Mask mask)
 }
 #undef HAS
 
+/* Every value this car has: those on the Monitor tab in their order, then the others. */
+static void arrange_monitor(N57Model *m)
+{
+ unsigned ids[N57_PAGE_SLOTS],n=n57_page_signals(m,N57_ENGINE,ids),i;N57Mask seen=0;
+ for(i=0;i<n;i++){m->arr[i]=(unsigned char)ids[i];seen|=N57_BIT(ids[i]);}
+ m->arr_shown=n;
+ for(i=0;i<N57_DPF_DIFF_FLT;i++)if((m->available & ~seen)>>i&1u)m->arr[n++]=(unsigned char)i;
+ m->arr_n=n;
+}
+/* Moving an entry past the last shown one hides it, and back again shows it. */
+static void carry(N57Model *m,int step)
+{
+ unsigned p=m->edit_at-2u,q;unsigned char t;
+ if(step>0 && p+1u==m->arr_shown){if(m->arr_shown>1)m->arr_shown--;return;}
+ if(step<0 && p==m->arr_shown){if(m->arr_shown<N57_PAGE_SLOTS)m->arr_shown++;return;}
+ if((step<0 && !p) || (step>0 && p+1u>=m->arr_n))return;
+ q=step>0?p+1u:p-1u;t=m->arr[p];m->arr[p]=m->arr[q];m->arr[q]=t;m->edit_at=q+2u;
+}
+static int editor_key(N57Model *m,unsigned key,unsigned steps)
+{
+ int step=(key==10 || key==12 || key==13)?1:-1;
+ m->edit_serial++;
+ if(key==8 && m->edit_at==1){m->mon_count=0;arrange_monitor(m);return N57_CMD_NONE;}
+ if(key==8 && m->edit_at>=2){m->edit_held=!m->edit_held;return N57_CMD_NONE;}
+ if(key==2 && m->edit_held){m->edit_held=0;return N57_CMD_NONE;}
+ if(key==2 || key==8){ /* Done */
+  unsigned i;
+  for(i=0;i<m->arr_shown;i++)m->mon[i]=m->arr[i];
+  m->mon_count=m->arr_shown;m->edit=m->mon_at=0;
+  return N57_CMD_MONITOR;
+ }
+ if(key<9 || key>14)return N57_CMD_NONE;
+ while(steps--){
+  if(m->edit_held)carry(m,step);
+  else m->edit_at=(m->edit_at+(step>0?1u:m->arr_n+1u))%(m->arr_n+2u);
+ }
+ return N57_CMD_NONE;
+}
 int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
 {
  unsigned count;
@@ -204,6 +242,18 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
  if(steps>24) steps=24;
  if(!steps) steps=1;
  m->moved=0;
+ if(m->edit)return editor_key(m,key,steps);
+ if(m->page==N57_ENGINE && !m->detail && (key==8 || key==9 || key==10)){
+  unsigned ids[N57_PAGE_SLOTS],n=n57_page_signals(m,N57_ENGINE,ids);
+  m->edit_serial++;
+  if(m->mon_at>n)m->mon_at=0;
+  if(key!=8){while(steps--)m->mon_at=(m->mon_at+(key==10?1u:n))%(n+1u);return N57_CMD_NONE;}
+  if(!m->mon_at){
+   if(!m->available)return N57_CMD_NONE; /* the car is not known yet */
+   arrange_monitor(m);m->edit=1;m->edit_held=0;m->edit_at=2;
+  }else{m->selected=ids[m->mon_at-1u];m->detail=1;}
+  return N57_CMD_NONE;
+ }
  if(key==2) {if(m->detail){m->detail=0;return N57_CMD_NONE;}return N57_CMD_EXIT;}
  if(key==8) {
   if(m->page==N57_SETTINGS) {
@@ -214,6 +264,7 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
    else if(m->selected==2)return N57_CMD_EXPORT;
    else if(m->selected==9)return N57_CMD_IMPORT;
    else if(m->selected==10)return N57_CMD_STOCK;
+   else if(m->selected==11){m->lang_choice=(m->lang_choice+1u)%6u;return N57_CMD_LANGUAGE;}
    else if(m->selected==3){memset(m->peak_valid,0,sizeof m->peak_valid);}
    return N57_CMD_NONE;
   }
@@ -246,7 +297,7 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
    do {at=(at+((key==13 || key==12)?1u:count-1u))%count;m->page=order[at];}
    while(!n57_visible(m,m->page));
   }
-  m->selected=m->page==N57_SETTINGS && !n57_setting_visible(m,0);m->detail=0;
+  m->selected=m->page==N57_SETTINGS && !n57_setting_visible(m,0);m->detail=0;m->mon_at=0;
   if(LIVE(m->page) && m->available)while(!(m->available>>m->selected&1u))m->selected++;
  }
  return N57_CMD_NONE;
@@ -273,6 +324,13 @@ unsigned n57_page_signals(const N57Model *m,unsigned page,unsigned ids[N57_PAGE_
  static const unsigned dpf[]={N57_REGEN,N57_SOOT,N57_ASH,N57_DPF_DIFF,N57_EGT,N57_EGT_DPF,N57_REGEN_DISTANCE,
   N57_IGNITION,N57_LAMBDA1,N57_LAMBDA2,N57_THROTTLE,N57_WASTEGATE,N57_FUEL_LOW};
  const unsigned *list;unsigned i,count;const N57UserPage *p=user_page(m,page);
+ if(page==N57_FAULTS)return 0; /* nothing of the engine is on it */
+ if(page==N57_ENGINE){
+  unsigned n=0;
+  for(i=0;i<m->mon_count && i<N57_PAGE_SLOTS;i++)if(m->available>>m->mon[i]&1u)ids[n++]=m->mon[i];
+  if(!n)for(i=0;i<sizeof engine/sizeof *engine;i++)if(m->available>>engine[i]&1u)ids[n++]=engine[i];
+  return n;
+ }
  if(page>=N57_USER_LIST){
   const N57UserList *l;
   if(!m->screens || page-N57_USER_LIST>=m->screens->lists)return 0;
@@ -363,11 +421,11 @@ int n57_wire_read(N57Model *m,const char *wire,size_t bytes)
 
 double n57_display_value(const N57Model *m,unsigned id)
 {
- return m->sample[id].value*(id==N57_POWER && m->units_cv?1.3596216173:1.0);
+ return m->sample[id].value*(id==N57_POWER && m->units_cv?N57_HP_PER_KW:1.0);
 }
 const char *n57_display_unit(const N57Model *m,unsigned id)
 {
- return id==N57_POWER && m->units_cv?"CV":n57_definition[id].unit;
+ return id==N57_POWER && m->units_cv?"hp":n57_definition[id].unit;
 }
 unsigned n57_alert(const N57Model *m,uint32_t now)
 {

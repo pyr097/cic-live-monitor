@@ -32,6 +32,8 @@ static const struct {const char *es,*en;} translations[]={
 #ifndef N57_PRODUCTION
     {"DEMO - sin conexion al vehiculo","DEMO - vehicle offline"},
 #endif
+    {"Perfil invalido o sin evidencia/identidad","Invalid or unverified profile"},
+    {"Perfil no disponible","Profile not available"},
     {"No se pudieron guardar ajustes","Could not save settings"},
     {"Sin identificacion verificada","Identity not verified"},
     {"AVISO PERSONAL / refrigerante","CUSTOM WARNING / coolant"},
@@ -79,7 +81,7 @@ static const struct {const char *es,*en;} translations[]={
     {"Turbo relativo","Boost (gauge)"},
     {"Rail objetivo","Target rail pressure"},
     {"Refrigerante","Coolant"},
-    {"Potencia: CV","Power: PS"},
+    {"Potencia: hp","Power: hp"},
     {"Potencia: kW","Power: kW"},
     {"Atmosferica","Atmospheric pressure"},
     {"Caudal aire","Air flow"},
@@ -117,7 +119,6 @@ static const struct {const char *es,*en;} translations[]={
     {"Activa","Active"},
     {"Motor","Engine"},
     {"de 3","of 3"},
-    {"CV","PS"},
 #ifdef N57_BMW_LIST_TEXT
     {"Desde","From"},
 #endif

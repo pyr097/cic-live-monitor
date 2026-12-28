@@ -1,3 +1,5 @@
+#include "n57/faults.h"
+#include "n57/i18n.h"
 #include "n57/ui.h"
 #include "n57/diag.h"
 #include "n57/screens.h"
@@ -37,11 +39,12 @@ static void fits(lv_obj_t *screen){
   assert(a.x1>=0 && a.y1>=0 && a.x2<(int)width && a.y2<(int)height);
   if(lv_obj_check_type(o,&lv_label_class))continue; /* dial captions sit on their dial */
   if(a.y1>(int)height-50)continue; /* tabs */
+  if(lv_obj_has_flag(o,LV_OBJ_FLAG_USER_1))continue; /* art of the Sport dials */
   for(j=0;j<lv_obj_get_child_cnt(o);j++){
    lv_obj_get_coords(lv_obj_get_child(o,(int)j),&b); assert(b.x1>=a.x1 && b.x2<=a.x2+1 && b.y1>=a.y1 && b.y2<=a.y2+1); /* accents run under the border */
   }
   for(j=0;j<i;j++){
-   lv_obj_t *q=lv_obj_get_child(screen,(int)j);if(lv_obj_check_type(q,&lv_label_class))continue;
+   lv_obj_t *q=lv_obj_get_child(screen,(int)j);if(lv_obj_check_type(q,&lv_label_class) || lv_obj_has_flag(q,LV_OBJ_FLAG_USER_1))continue;
    lv_obj_get_coords(q,&b);assert(!_lv_area_intersect(&x,&a,&b));
   }
  }
@@ -134,10 +137,11 @@ static void user_pages(lv_disp_t *display){
 int main(int argc,char **argv){
  lv_disp_draw_buf_t buffer;lv_disp_drv_t drv;lv_disp_t *display;lv_color_t *draw;
  N57Ui ui;N57Model m;unsigned i,page;char name[128];
- static const char *names[]={"drive","engine","dpf","charts","settings"};
+ static const char *names[]={"drive","engine","dpf","charts","settings","faults-first"};
  assert(!strcmp(cicfw_lvgl_contract(),CICFW_LVGL_CONTRACT));
  width=argc>1?(unsigned)atoi(argv[1]):1280;height=480;
  pixels=calloc(width*height,4);draw=(lv_color_t *)pixels;assert(pixels);
+ {extern char fake_folder[3][400];snprintf(fake_folder[CFW_ASSET],400,"out/assets");}
  lv_init();lv_disp_draw_buf_init(&buffer,draw,NULL,width*height);
  lv_disp_drv_init(&drv);drv.hor_res=(lv_coord_t)width;drv.ver_res=(lv_coord_t)height;
  drv.flush_cb=flush;drv.draw_buf=&buffer;drv.direct_mode=1;display=lv_disp_drv_register(&drv);assert(display);
@@ -146,15 +150,14 @@ int main(int argc,char **argv){
  for(page=0;page<N57_PAGES;page++){
   m.page=page;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
   assert(!strncmp(lv_label_get_text(ui.status),"DEMO",4) && lv_obj_has_flag(ui.status,LV_OBJ_FLAG_HIDDEN));assert(presents);
-  if(page==N57_DRIVE)assert(lv_obj_get_style_text_font(ui.values[N57_RPM],0)==&lv_font_montserrat_48);
+  if(page==N57_DRIVE)assert(ui.sport && lv_obj_get_style_text_font(ui.values[N57_POWER],0)==&lv_font_montserrat_28);
   if(page==N57_CHARTS){
    unsigned x,y,series_pixels=0;
    assert(lv_obj_get_width(ui.chart)>500 && lv_obj_get_height(ui.chart)>100);
    for(y=140;y<400;y++)for(x=30;x<width-30;x++){
     const unsigned char *p=pixels+(y*width+x)*4;
-    if((p[2]==0xff && p[1]==0xb3 && p[0]==0x47) ||
-       (p[2]==0x6b && p[1]==0xba && p[0]==0xff) ||
-       (p[2]==0x6e && p[1]==0xd6 && p[0]==0xb6))++series_pixels;
+    if((p[2]==0xff && p[1]==0x5a && p[0]==0x3c) ||
+       (p[2]==0x5f && p[1]==0xc8 && p[0]==0xf5))++series_pixels;
    }
    assert(series_pixels>100);
   }
@@ -172,7 +175,7 @@ int main(int argc,char **argv){
   for(l=0;l<N57_LAYOUTS;l++){
    m.layout=l;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
    assert(ui.values[N57_RPM] && ui.values[N57_BOOST] && ui.values[N57_POWER]);
-   assert(l==0?ui.gauge[0]!=NULL:ui.seg_count>0);
+   assert(l==0?ui.gauge[0]!=NULL:l==2?ui.slants==4:ui.seg_count>0);
    snprintf(name,sizeof name,"out/preview/drive-%s-%u.ppm",lname[l],width);image(name);
   }
   m.layout=0;assert(n57_key(&m,10,1,1)==N57_CMD_NONE && m.layout==1 && m.page==N57_DRIVE);
@@ -192,7 +195,7 @@ int main(int argc,char **argv){
  assert(has_text(ui.screen,"Primary ECU (12): DDE / D73N57B0 N57"));
  {N57Mask mask=m.available;
   m.page=N57_ENGINE;n57_available(&m,0);assert(m.page==N57_SETTINGS);n57_available(&m,mask);assert(m.page==N57_DRIVE);
-  m.page=N57_ENGINE;n57_available(&m,0);n57_key(&m,13,1,1);n57_available(&m,mask);assert(m.page==N57_SETTINGS);
+  m.page=N57_ENGINE;n57_available(&m,0);n57_key(&m,13,1,1);n57_available(&m,mask);assert(m.page==N57_FAULTS);
   m.selected=0;strcpy(m.status,"ECU identificada / valores de solo lectura");}
  m.page=N57_DPF;n57_sample(&m,N57_REGEN,1,149000,N57_DEMO);
  n57_ui_update(&ui,&m,149000);lv_refr_now(display);assert(has_text(ui.screen,"Active"));
@@ -208,11 +211,11 @@ int main(int argc,char **argv){
  m.page=N57_ENGINE;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
  assert(!has_text(ui.screen,"DPF") && !ui.values[N57_CORR1]);
  snprintf(name,sizeof name,"out/preview/petrol-%u.ppm",width);image(name);
- n57_init(&m,0);m.spanish=1;n57_sample(&m,N57_RPM,3000,0,N57_DIAG);
+ n57_init(&m,0);m.spanish=1;n57_sample(&m,N57_RPM,3000,0,N57_DIAG);n57_sample(&m,N57_TORQUE,200,0,N57_DIAG); /* the Sport dials show power and torque */
  n57_ui_update(&ui,&m,0);lv_refr_now(display);assert(has_text(ui.screen,"3000"));
- assert(ui.needle[0]->opa==LV_OPA_COVER);
+ assert(ui.needle[1]->opa==LV_OPA_COVER);
  n57_ui_update(&ui,&m,3u*n57_definition[N57_RPM].ttl);lv_refr_now(display);assert(has_text(ui.screen,"--"));
- assert(ui.needle[0]->opa==LV_OPA_TRANSP);
+ assert(ui.needle[1]->opa==LV_OPA_TRANSP);
  snprintf(name,sizeof name,"out/preview/missing-%u.ppm",width);image(name);
  n57_available(&m,N57_BIT(N57_RPM)|N57_BIT(N57_IAT));
  n57_ui_update(&ui,&m,0);assert(!has_text(ui.screen,"DPF"));
@@ -254,7 +257,122 @@ int main(int argc,char **argv){
    n57_ui_finish(&fresh);
   }
  }
+ { static N57Ui pu;static N57Model p;char name[96];unsigned k;
+  for(k=0;k<2;k++){
+   n57_init(&p,1);p.units_cv=1;n57_demo(&p,1000);n57_tick(&p,1000);
+   n57_sample(&p,N57_OIL,k?96:46,1000,N57_DEMO);p.page=N57_DRIVE;
+   assert(!n57_ui_init(&pu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
+   n57_ui_update(&pu,&p,1000);lv_refr_now(display);
+   assert(pu.sport && !has_text(pu.screen,"OIL COLD"));
+   assert(!strncmp(lv_label_get_text(pu.peak[0]),"max ",4) && !strncmp(lv_label_get_text(pu.peak[1]),"max ",4));
+   snprintf(name,sizeof name,"out/preview/cold-%u-%u.ppm",k,width);image(name);
+   memset(p.peak_valid,0,sizeof p.peak_valid);n57_ui_update(&pu,&p,1000);
+   assert(!*lv_label_get_text(pu.peak[0])); /* reset from Settings */
+   n57_ui_finish(&pu);
+  }
+ }
+ { static N57Ui mu;static N57Model mm;char name[96];unsigned ids[N57_PAGE_SLOTS],n,first,second,i;
+#define KEY(k) n57_key(&mm,k,1,1)
+#define SHOT(what) do{n57_ui_update(&mu,&mm,1000);lv_obj_update_layout(mu.screen);lv_refr_now(display);snprintf(name,sizeof name,"out/preview/%s-%u.ppm",what,width);image(name);}while(0)
+  n57_init(&mm,1);mm.units_cv=1;n57_demo(&mm,1000);n57_tick(&mm,1000);mm.page=N57_ENGINE;
+  assert(!n57_ui_init(&mu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
+  n=n57_page_signals(&mm,N57_ENGINE,ids);first=ids[0];second=ids[1];SHOT("monitor");
+  KEY(8);assert(mm.edit && mm.arr_shown==n && mm.edit_at==2);
+  KEY(8);KEY(10);assert(mm.arr[0]==second && mm.arr[1]==first);SHOT("monitor-editing"); /* move */
+  for(i=0;i<N57_SIGNALS && mm.edit_at-2<mm.arr_shown;i++)KEY(10);
+  assert(mm.arr_shown==n-1 && mm.arr[n-1]==first); /* past the last shown one: hidden */
+  KEY(8);assert(!mm.edit_held);assert(KEY(2)==N57_CMD_MONITOR && !mm.edit && mm.mon_count==n-1);
+  assert(n57_page_signals(&mm,N57_ENGINE,ids)==n-1 && ids[0]==second);
+  assert(!(n57_needed(&mm)&N57_BIT(first)) || first==N57_MAP); /* a hidden value is not read */
+  SHOT("monitor-changed");
+  KEY(8);assert(mm.edit);KEY(9);assert(mm.edit_at==1);KEY(8);assert(mm.arr_shown==n && mm.arr[0]==first);
+  KEY(9);KEY(8);assert(!mm.edit);
+  KEY(10);KEY(8);assert(mm.detail);KEY(2);assert(!mm.detail); /* a card still opens its chart */
+  KEY(13);assert(mm.page!=N57_ENGINE);                        /* and turning still changes tab */
+  n57_ui_finish(&mu);
+#undef KEY
+#undef SHOT
+ }
+ { /* The Bars layout; cold oil is blue up to 74 degrees on every page that shows it. */
+  static N57Ui bu;static N57Model b;char name[96];unsigned k,t;
+#define PUT(id,v,at) n57_sample(&b,id,v,at,N57_DEMO)
+#define BLUE() (lv_obj_get_style_text_color(bu.values[N57_OIL],0).full==lv_color_hex(0x3da5ff).full)
+  n57_init(&b,1);b.units_cv=1;n57_demo(&b,1000);n57_tick(&b,1000);b.page=N57_DRIVE;
+  assert(!n57_ui_init(&bu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
+  for(k=0;k<2;k++){
+   b.layout=2;PUT(N57_TORQUE,k?545:410,1000);PUT(N57_TORQUE,k?520:235,1000);PUT(N57_POWER,k?205:150,1000);PUT(N57_POWER,k?190:52,1000);
+   PUT(N57_BOOST,k?2.05:.63,1000);PUT(N57_OIL,k?101:46,1000);PUT(N57_RPM,k?3150:2147,1000);PUT(N57_COOLANT,k?90:71,1000);
+   n57_ui_update(&bu,&b,1000);n57_ui_update(&bu,&b,2000);lv_refr_now(display);assert(bu.slants==4 && bu.slant[0].id==N57_TORQUE && bu.slant[3].id==N57_OIL);
+   snprintf(name,sizeof name,"out/preview/bars-%u-%u.ppm",k,width);image(name);
+  }
+  assert(!strcmp(lv_label_get_text(bu.peak[1]),"max 545"));
+  /* The marker glides, and ends where a fresh drawing puts it. */
+  PUT(N57_TORQUE,520,2100);n57_ui_update(&bu,&b,2100);
+  k=(unsigned)bu.slant[0].pos;PUT(N57_TORQUE,200,2200); /* 100 ms after the one before: 120 ms to get there */
+  for(t=0;t<=6;t++){
+   unsigned last=k;n57_ui_update(&bu,&b,2200+t*20);lv_refr_now(display);k=(unsigned)bu.slant[0].pos;
+   if(t)assert(k-last>=156 && k-last<=159); /* the same step every frame: 944 eighths in six */
+  }
+  assert(k==(unsigned)((1-200.0/640)*236*8+.5));
+  PUT(N57_TORQUE,-30,2700);n57_ui_update(&bu,&b,2700);n57_ui_update(&bu,&b,3400);assert(bu.slant[0].pos==236*8 && !strcmp(lv_label_get_text(bu.values[N57_TORQUE]),"0"));
+  PUT(N57_BOOST,-.08,3400);PUT(N57_POWER,-5,3400);n57_ui_update(&bu,&b,3400);n57_ui_update(&bu,&b,4000);
+  assert(!strcmp(lv_label_get_text(bu.values[N57_BOOST]),"0.00") && !strcmp(lv_label_get_text(bu.values[N57_POWER]),"0") && bu.slant[2].pos==236*8);
+  {unsigned char *kept=malloc((size_t)width*height*4);assert(kept);lv_refr_now(display);memcpy(kept,pixels,(size_t)width*height*4);
+   lv_obj_invalidate(bu.screen);lv_refr_now(display);assert(!memcmp(kept,pixels,(size_t)width*height*4));free(kept);}
+  for(k=0;k<N57_LAYOUTS;k++){
+   b.layout=k;PUT(N57_OIL,74,3400);n57_ui_update(&bu,&b,3400);if(!bu.values[N57_OIL])continue;
+   assert(BLUE());PUT(N57_OIL,75,3400);n57_ui_update(&bu,&b,3400);assert(!BLUE());
+   if(k==2)assert(!bu.slant[3].cold);
+  }
+  b.page=N57_ENGINE;b.mon[0]=N57_OIL;b.mon[1]=N57_RAIL;b.mon_count=2;PUT(N57_OIL,60,3400);n57_ui_update(&bu,&b,3400);assert(BLUE());
+  n57_ui_finish(&bu);
+#undef PUT
+#undef BLUE
+ }
  user_pages(display);
+ { /* Faults tab: scan, open a unit, ask to clear, cancel, then clear all of it. */
+  extern int fake_clears;extern char fake_folder[3][400];static const struct {const char *name;unsigned keys[8];} shot[]={
+   {"faults-start",{0}},{"faults-scan",{8,8}},{"faults-unit",{10,10,10,8}},{"faults-detail",{8}},{"faults-back",{2}},{"faults-confirm",{9,8}},
+   {"faults-cancelled",{8}},{"faults-cleared",{9,8,10,8}}};
+  static N57Ui fu;char name[96];unsigned s,k;static FaultScreen fs;
+  n57_init(&m,1);m.screens=NULL;m.page=N57_FAULTS;m.detail=0;
+  assert(!n57_ui_init(&fu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
+  for(s=0;s<sizeof shot/sizeof *shot;s++){
+   for(k=0;k<8 && shot[s].keys[k];k++){int used=faults_key(shot[s].keys[k],1);if(used==2){extern void fake_run_job(void);faults_run();fake_run_job();}}
+   n57_ui_update(&fu,&m,1000);lv_obj_update_layout(fu.screen);lv_refr_now(NULL);
+   faults_screen(&fs);
+   for(k=0;k<fs.buttons;k++)printf("%s|button %d%d %s\n",shot[s].name,fs.button[k].kind,fs.button[k].cursor,fs.button[k].text);
+   for(k=0;k<fs.rows;k++)printf("%s|%d%d %s\n",shot[s].name,fs.row[k].kind,fs.row[k].cursor,fs.row[k].text);
+   snprintf(name,sizeof name,"out/preview/%s-%u.ppm",shot[s].name,width);image(name);
+   if(s<7)assert(!fake_clears);
+  }
+  assert(fake_clears==1);n57_ui_finish(&fu);
+ }
+ { static N57Ui nu;static N57Model n;
+  n57_init(&n,1);n.units_cv=1;n57_demo(&n,1000);n57_tick(&n,1000);
+  n57_sample(&n,N57_TORQUE,-40,1000,N57_DEMO);n57_derive(&n,1000);n.page=N57_DRIVE;
+  assert(!n57_ui_init(&nu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
+  n57_ui_update(&nu,&n,1000);assert(nu.sport && !strcmp(lv_label_get_text(nu.values[N57_TORQUE]),"0") &&
+    !strcmp(lv_label_get_text(nu.values[N57_POWER]),"0") && has_text(nu.screen,"400") && has_text(nu.screen,"hp"));
+  n57_ui_finish(&nu);
+ }
+ { /* The language follows the CIC; anything else is English; a choice in Settings wins. */
+  static const unsigned cic[]={0,1,2,3,4,5,6,9,15,16},want[]={1,3,1,1,2,5,4,1,4,2};unsigned i;char out[64];
+  for(i=0;i<sizeof cic/sizeof *cic;i++)assert(n57_language_for(N57_LANG_AUTO,cic[i])==want[i]);
+  assert(n57_language_for(N57_LANG_IT,1)==N57_LANG_IT);
+  n57_language=N57_LANG_DE;assert(!strcmp(n57_translate("Oil warning: off",out,sizeof out),"Warnung Oel: aus"));
+  n57_language=N57_LANG_EN;
+ }
+ { /* A needle crosses from one sample to the next at a steady speed. */
+  static N57Ui gu;static N57Model g;unsigned t;float at[5];
+  n57_init(&g,1);n57_demo(&g,1000);n57_tick(&g,1000);g.page=N57_DRIVE;
+  assert(!n57_ui_init(&gu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
+  n57_sample(&g,N57_TORQUE,100,1000,N57_DEMO);n57_ui_update(&gu,&g,1000);
+  n57_sample(&g,N57_TORQUE,300,1200,N57_DEMO);
+  for(t=0;t<5;t++){n57_ui_update(&gu,&g,1200+t*50);at[t]=gu.needle_shown[1];}
+  assert(at[0]==100 && at[1]==150 && at[2]==200 && at[3]==250 && at[4]==300);
+  n57_ui_finish(&gu);
+ }
  n57_ui_finish(&ui);lv_disp_remove(display);free(pixels);
  puts("ui: real LVGL, five views, demo label, current/stale data, bounds OK");return 0;
 }

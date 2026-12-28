@@ -22,7 +22,7 @@ import zlib
 ROOT=Path(__file__).resolve().parents[1]
 LOCK=json.loads((ROOT/'dependencies.lock.json').read_text())
 sys.path.insert(0,str(ROOT/'tools'))
-SOURCES=['main','link','car','collector','storage','profile','transport','control','client','bmw','core','place','screens','ui']
+SOURCES=['main','link','car','collector','storage','profile','transport','control','client','bmw','core','place','screens','ui','faults/app','faults/catalog','faults/proto','faults/transport','faults/view','fonts/font16','fonts/font24','i18n']
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -101,7 +101,8 @@ def host_test(sdk):
     out=ROOT/'out/host';out.mkdir(parents=True,exist_ok=True)
     binary=out/('test_ui.exe' if os.name=='nt' else 'test_ui')
     subprocess.run(['gcc','-std=gnu99','-Os','-Wall','-Wextra','-DLV_CONF_INCLUDE_SIMPLE','-Iinclude','-isystem',str(sdk/'include'),
-                    'src/ui.c','src/core.c','src/screens.c','src/profile.c','tests/test_ui.c','tests/fake_cfw.c',
+                    'src/ui.c','src/core.c','src/screens.c','src/profile.c','src/faults/app.c','src/faults/catalog.c','src/faults/proto.c','src/faults/view.c','src/fonts/font16.c','src/fonts/font24.c','src/i18n.c',
+                    'tests/test_ui.c','tests/fake_cfw.c','tests/fake_car.c',
                     *lvgl_link(out,sdk),'-lm',*([] if os.name=='nt' else ['-lpthread']),'-o',str(binary)],cwd=ROOT,check=True)
     (ROOT/'out/preview').mkdir(parents=True,exist_ok=True)
     runs=[subprocess.Popen([str(binary),w],cwd=ROOT) for w in ('1280','800')]
@@ -115,6 +116,8 @@ def package(binaries,sdk,sdk_info,private_profile=None,dev=False):
              'LVGL-LICENCE.txt':sdk/'LVGL-LICENCE.txt'}
     from verify_package import profile_files
     sources.update(profile_files())
+    from verify_package import catalog_files
+    sources.update(catalog_files())
     if private_profile:
         sources['dde.profile']=private_profile
     expected=set(binaries)|set(sources)
@@ -127,7 +130,7 @@ def package(binaries,sdk,sdk_info,private_profile=None,dev=False):
         raise ValueError('N57_VERSION differs from plugin.ini')
     receipt={'app':'BMW CIC Live Monitor','version':version,'menu':fields['menu'],'state':'BUILD_ONLY_NOT_VEHICLE_VALIDATED',
              'private_profile':bool(private_profile),
-             'diagnosis_transport':'PROFILE_GATED_READ_ONLY',
+             'diagnosis_transport':'LIVE_VALUES_READ_ONLY_FAULT_CLEAR_ON_CONFIRM',
              'cfw':sdk_info,'cfw_sdk':'unpinned-development' if dev else 'pinned','dependencies':LOCK,'files':{p.name:{'bytes':p.stat().st_size,'sha256':sha(p)} for p in sorted(target.iterdir())}}
     (ROOT/'out/receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     suffix='private' if private_profile else 'cfw'

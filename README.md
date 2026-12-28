@@ -1,41 +1,65 @@
 # BMW CIC Live Monitor
 
-**Live engine data on the original BMW CIC HIGH screen.** RPM, boost, power, temperatures, rail
-pressure, DPF state, ignition and lambda, read straight from the engine ECU and shown full screen,
-driven with the iDrive controller. No cable, no laptop, no adapter.
+**Live engine data and fault codes on the original BMW CIC HIGH screen.** RPM, boost, power, torque, temperatures,
+rail pressure, DPF state, ignition and lambda, read straight from the engine ECU and shown full screen, driven with
+the iDrive controller. No cable, no laptop, no adapter.
 
 Runs as an isolated [CFW](https://github.com/josemalm32/cic-plugin-framework) app on BMW E and F series cars with CIC HIGH.
 
-![Driving page, gauges layout](docs/images/drive-gauges.png)
+![Live tab, Gauges layout](docs/images/drive-gauges.png)
+
+## What's new:
+
+This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.1.
+Compared with the original:
+
+**Look**
+
+- New design in the style of BMW's Sport displays, with the same dark blue and red colours on every page.
+- **Gauges** layout: power and torque dials with glowing bands, with RPM, boost, oil and coolant around them.
+- **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
+- Power in **hp** instead of PS (kW is still available). The power dial goes up to 400 hp.
+- Power and torque never go below zero on the Gauges and Bars layouts, and no bar does.
+- The highest power and torque of the session are shown under the live numbers.
+- Oil temperature is blue while the oil is cold, up to 74 °C, wherever it is shown.
+- Needles and bars glide at a steady speed between samples.
+- Larger tab names, and captions that shorten themselves instead of being cut off.
+
+**Functions**
+
+- New **Faults** tab, built on [BMW Diagnostics](https://github.com/josemalm32/cic-bmw-diagnostics) by the same author: scans
+  every control unit, shows its faults with their stored data, and clears one unit or all of them after a confirmation.
+- Fault descriptions in **English** for the N57 diesel (D73N57B0), and English names for all control units.
+- The **Monitor** tab (Engine in the original) can be customised: choose which values it shows and in what order.
+- **German, French and Italian** as well as English and Spanish, following the CIC or chosen in Settings.
+- The menu entry is called **Live Monitor** and opens the monitor directly, without a menu of views first.
+- Session maxima survive the reversing camera and other menus. They start over after leaving with Back.
+
+**Removed**
+
+- The BMW-style lists (Driving, Engine, DPF and Settings) and the menu that led to them.
 
 ## Highlights
 
 - **85 built-in engine profiles** for E and F series: diesel N47, N57, M57, B37/B47 and petrol N54, N55,
   N20, N63, S55, S63 and more. The ECU is identified automatically and the matching profile is loaded.
-- **Four Driving layouts**: analogue gauges, digital with shift lights, level bars and a minimal view.
-- **Lean rendering**: only what changes is redrawn, needles glide between samples.
+- **Four layouts for the Live tab**: gauges, digital with shift lights, slanted bars and a minimal view.
+- **Fault codes** of every control unit, with their stored data, and clearing after a confirmation.
+- **Lean rendering**: only what changes is redrawn, needles and bars glide between samples.
 - **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels; ignition advance, lambda,
   throttle, wastegate and low-pressure fuel on petrol engines.
 - **Charts** of any three signals over five minutes.
 - **Personal alerts** for coolant, oil and boost, session peaks, CSV logging with export to USB.
-- **Your own screens**: design pages and lists in the [screen editor](https://josemalm32.github.io/cic-live-monitor/editor.html)
+- **A Monitor tab you arrange yourself**, directly on the iDrive.
+- **Your own screens**: design pages in the [screen editor](https://josemalm32.github.io/cic-live-monitor/editor.html)
   and import them from the USB drive.
-- **Read-only by design**: the monitor never writes, codes or clears anything in the car.
-- English and Spanish, following the CIC language.
+- **Live values are read-only.** The monitor never writes or codes anything. Only the Faults tab changes something in the car:
+  it clears fault codes, and always asks first.
+- English, Spanish, German, French and Italian, following the CIC language or set by hand.
 
-## Two views
+## Live layouts
 
-The entry opens a menu. **Graphic view** is the full-screen monitor. The other rows open the same values as normal BMW
-lists: Driving, Engine, DPF or Petrol, and Settings.
-
-![Driving page as a BMW list](docs/images/bmw-driving.png)
-
-In the lists, press a value to see the session peaks, and use OPTION to reset them, export the logs or turn the CSV log on.
-BACK returns to the menu. Charts and the Driving layouts exist only in the graphic view. Both views share the settings.
-
-## Driving layouts
-
-Move the controller up or down on the Driving page to switch layouts. The choice is remembered.
+Move the controller up or down on the Live tab to switch layouts, or use **Settings > Layout**. The choice is remembered.
 Engines without boost, torque or oil temperature show other signals they do have in their place.
 
 | Gauges | Digital |
@@ -44,14 +68,18 @@ Engines without boost, torque or oil temperature show other signals they do have
 | **Bars** | **Minimal** |
 | ![Bars layout](docs/images/drive-bars.png) | ![Minimal layout](docs/images/drive-minimal.png) |
 
-The shift lights fill green, yellow and red with engine speed. The RPM scale follows the engine: diesel
-or petrol.
+The shift lights on Digital and Minimal go from red to white with engine speed. The RPM scale follows the engine: diesel or
+petrol.
+
+Oil temperature is blue up to 74 °C, on every page that shows it:
+
+![Bars layout with cold oil](docs/images/cold-oil.png)
 
 ## Pages
 
-| Engine (diesel) | Engine (petrol) |
+| Monitor (diesel) | Monitor (petrol) |
 | --- | --- |
-| ![Diesel engine page](docs/images/engine.png) | ![Petrol engine page](docs/images/petrol-engine.png) |
+| ![Diesel engine values](docs/images/monitor.png) | ![Petrol engine values](docs/images/monitor-petrol.png) |
 | **DPF** | **Petrol** |
 | ![DPF regeneration](docs/images/dpf.png) | ![Ignition, lambda, throttle, wastegate and fuel pressure](docs/images/petrol.png) |
 | **Charts** | **Settings** |
@@ -60,22 +88,57 @@ or petrol.
 | ![Gauges on an 800 x 480 CIC](docs/images/drive-gauges-800.png) | |
 
 Only the pages and values the ECU provides are shown. Diesel engines get the **DPF** page, petrol
-engines the **Petrol** page in the same place. The whole screen is used for data: the ECU found is
-shown in **Settings**, and a short status bar appears above the tabs only for alerts and while the engine does not answer.
+engines the **Petrol** page in the same place. The ECU found is shown at the top right and in **Settings**, and a short status
+bar appears above the tabs only for alerts and while the engine does not answer.
 
-The monitor does not read fault codes. [BMW Diagnostics](https://github.com/josemalm32/cic-bmw-diagnostics) reads and clears
-those of every control unit.
+## Arranging the Monitor tab
+
+![Choosing and ordering the values of the Monitor tab](docs/images/monitor-edit.png)
+
+1. On the Monitor tab, press while **Edit** is highlighted.
+2. Highlight a value and press to pick it up, turn to move it, and press again to drop it.
+3. To hide a value, move it past the last numbered one. Move it back among the numbered ones to show it again.
+4. **Done** or Back saves. **Reset** brings back the original set.
+
+Values of other pages, such as oil, coolant or RPM, can be added too, up to 20 in total.
+
+## Fault codes
+
+| Control units | Faults of one unit |
+| --- | --- |
+| ![List of control units with their number of faults](docs/images/faults-units.png) | ![Faults of the engine ECU](docs/images/faults-list.png) |
+| **Stored data of a fault** | **Clearing** |
+| ![Data stored when the fault occurred](docs/images/faults-detail.png) | ![Confirmation before clearing](docs/images/faults-confirm.png) |
+
+**Automatic diagnosis** reads every control unit. Units with the most faults come first. Open a unit to see its faults, and a
+fault to see the data stored with it, when the unit gives it and its format is known.
+
+- **Clear all faults**, or the faults of one unit. The app asks first and saves a report before clearing. Do it with the car
+  stopped and the ignition on. A fault that comes back at once is still present in the car.
+- Live values pause while the car is being asked, and come back on their own.
+- Stop the CSV log first: the two cannot run at the same time.
+- Descriptions are in English for the D73N57B0. For other control units they are still in German.
+
+## Languages
+
+| Italian | German |
+| --- | --- |
+| ![Settings in Italian](docs/images/language-italian.png) | ![Live tab in German](docs/images/language-german.png) |
+
+With **Settings > Language** on **Auto** the app follows the CIC, and uses English when the CIC is in a language it does not have.
+Accented letters are written without the accent, because the fonts on the CIC do not include them.
 
 ## Your own screens
 
-The [screen editor](https://josemalm32.github.io/cic-live-monitor/editor.html) runs in the browser and previews the pages with
-the drawing code of the app. Without a file of your own, the app keeps its standard screens.
+The [screen editor](https://josemalm32.github.io/cic-live-monitor/editor.html) of the original project runs in the browser. Its
+preview shows the original colours; on the CIC the pages take the look of this fork. Without a file of your own, the app keeps
+its standard screens.
 
 ![Page made with the editor](docs/images/own-screen.png)
 
 1. Choose your engine and a ready-made design, or start from a blank page. Only the values your engine gives are offered.
-2. Click a value to put it on the screen, or drag it there. Drag an element to move it and pull its edges to resize it. The BMW
-   lists and the alerts have their own tabs.
+2. Click a value to put it on the screen, or drag it there. Drag an element to move it and pull its edges to resize it. Alerts
+   have their own tab. The BMW lists of the editor are not shown in this fork.
 3. Press **Take to the car**. Chrome and Edge save the design straight to the USB drive; other browsers download a ZIP to extract
    to the root of the drive.
 4. In the car, open **Settings > Import screens from USB**. **Back to the standard screens** undoes it.
@@ -146,26 +209,31 @@ Values 34 and 35 are read only while logging and never appear on screen. Pressur
 
 Needs [CFW](https://github.com/josemalm32/cic-plugin-framework) 0.12.0 or later and `REMOTE_HMI` active.
 
-1. Download the release ZIP that has CFW and Live Monitor, and extract it to the root of a FAT32 USB stick.
-2. Insert the stick with the CIC running. It installs or updates both, and restarts the CIC if something changed.
-3. If CFW is already installed, the ZIP of the app alone is enough: extract it to the stick, open
-   **Settings > CFW > Install and manage apps** and install **BMW CIC Live Monitor**.
-4. Open **Vehicle information > BMW CIC Live Monitor**.
+1. Install CFW first, if the car does not have it yet: follow the steps of
+   [CFW](https://github.com/josemalm32/cic-plugin-framework).
+2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
+3. Open **Settings > CFW > Install and manage apps** and install **Live Monitor**. It replaces the original BMW CIC Live
+   Monitor, because both use the same app id.
+4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
+
+After leaving with Back, the entry shows one row, **Live Monitor**. Press it to open the monitor again.
 
 ## iDrive controls
 
 | Action | Control |
 | --- | --- |
 | Change page | Move left or right, or turn |
-| Change the Driving layout | Move up or down on the Driving page |
+| Change the Live layout | Move up or down on the Live tab |
 | Browse values | Move up or down on the other pages |
+| Arrange the Monitor tab | Press on **Edit** |
+| Enter the fault list | Press on the Faults tab; turn or move to browse, Back to go up a level |
 | Open a value in detail (peak, source) | Press |
 | Assign a value to a chart slot | In detail: left picks the slot, right assigns |
 | Close a detail or exit | Back |
 
-**Settings**: power in kW or PS, CSV logging, export logs to USB, reset session peaks, personal coolant,
-oil and boost alerts, primary or secondary ECU on dual-controller engines, Driving layout,
-import screens from USB and back to the standard screens.
+**Settings**: power in hp or kW, CSV logging, export logs to USB, reset session peaks, personal coolant,
+oil and boost alerts, primary or secondary ECU on dual-controller engines, Live layout,
+import screens from USB, back to the standard screens, and language.
 
 ## How it works
 
@@ -192,4 +260,12 @@ You may use, modify and share it for noncommercial purposes under those terms.
 For commercial use, including sales, paid installations and bundling with a paid product
 or service, contact [josemalm32](https://github.com/josemalm32) for a separate license.
 
-See [NOTICE.md](NOTICE.md) for the required attribution and third-party terms.
+See [NOTICE.md](NOTICE.md) for the required attribution and third-party terms. This fork is distributed under the same license.
+
+## Credits
+
+- Original project: [cic-live-monitor](https://github.com/josemalm32/cic-live-monitor) by
+  [josemalm32](https://github.com/josemalm32).
+- The Faults tab uses the code and the fault catalog of
+  [BMW Diagnostics](https://github.com/josemalm32/cic-bmw-diagnostics), also by josemalm32.
+- The app runs on [CFW](https://github.com/josemalm32/cic-plugin-framework), also by josemalm32.

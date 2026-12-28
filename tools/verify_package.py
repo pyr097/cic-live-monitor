@@ -10,6 +10,12 @@ BINARIES={'app.so'}
 REQUIRED=BINARIES | {'plugin.ini','dependencies.lock.json','LVGL-LICENCE.txt'}
 PREFIX='plugins/n57-monitor/'
 
+def catalog_files():
+    """The fault catalog, installed next to app.so with the folder in the name."""
+    root = Path(__file__).resolve().parents[1] / 'catalog'
+    return {p.relative_to(root).as_posix().replace('/', '-'): p for p in sorted(root.rglob('*')) if p.is_file()}
+
+
 def profile_files():
     root = Path(__file__).resolve().parents[1] / 'profiles'
     files = {}
@@ -55,7 +61,8 @@ def verify_package(path):
         if 'receipt.json' not in names:raise ValueError('Missing receipt')
         receipt=json.loads(z.read('receipt.json'))
         profiles = profile_files()
-        required = REQUIRED | set(profiles)
+        catalog = catalog_files()
+        required = REQUIRED | set(profiles) | set(catalog)
         for name, source in profiles.items():
             if name == 'dde.profile' and receipt.get('private_profile'):
                 continue
@@ -84,7 +91,7 @@ def verify_package(path):
                 raise ValueError('Local path in '+name)
         plugin=z.read(PREFIX+'plugin.ini').decode()
         metadata=plugin.splitlines()
-        expected = {'id':'n57-monitor', 'name':'BMW CIC Live Monitor', 'type':'app',
+        expected = {'id':'n57-monitor', 'name':'Live Monitor', 'type':'app',
                     'menu':'VehicleInformation', 'autostart':'0',
                     'version':receipt['version']}
         for key, value in expected.items():

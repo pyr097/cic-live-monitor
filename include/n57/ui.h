@@ -10,6 +10,11 @@ typedef struct {
  unsigned segments,lit,drawn,every;
 } N57UserUi;
 #define N57_NO_VALUE -1e9f
+/* One slanted bar of the Bars layout (slant.h). pos: from its top to the marker in eighths of a pixel, -1 without a value. */
+typedef struct {
+ lv_obj_t *box,*unit;unsigned id;int width,pos,cold,unit_x;
+ float min,max,from,to,shown;uint32_t at,ms,stamp,gap; /* the glide, 0..1 of the bar; gap: between the last two samples */
+} N57Slant;
 typedef struct {
  lv_obj_t *screen,*status,*values[N57_SIGNALS],*gauge[2],*chart,*detail,*fps;
  lv_meter_indicator_t *needle[2];
@@ -20,11 +25,16 @@ typedef struct {
  float bar_min[N57_SIGNALS],bar_max[N57_SIGNALS];
  lv_obj_t *seg[24]; /* RPM shift lights */
  unsigned seg_count,seg_lit;
+ unsigned sport; /* the Driving gauges are the Sport dials */
+ N57Slant slant[4];unsigned slants; /* the bars of the Bars layout */
+ lv_obj_t *peak[2]; /* session peaks on the Sport dials */
  unsigned page,detail_id;int width,height;
  unsigned long key,chart_key; /* rebuild / chart refresh only when these change */
  int needle_value[2];
  char fps_text[16];
  float needle_shown[2];
+ float needle_from[2],needle_to[2];   /* the glide towards the latest sample */
+ uint32_t needle_at[2],needle_for[2]; /* when it began and how long it takes, ms */
  unsigned ease; /* 1: needles glide every frame; 0: jump to each sample (slow frames) */ /* eased needle position, value units */
  const N57UserPage *user;N57UserUi widget[N57_USER_WIDGETS]; /* page of the user in front, or NULL */
  float trace[N57_DPF_DIFF_FLT][N57_HISTORY]; /* one value a second, for the charts of the user */

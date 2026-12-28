@@ -17,10 +17,10 @@ int main(void)
  assert(packet(p)==1 && b.page==N57_DRIVE);packet("N57/1 T ECU identificada / valores de solo lectura");
  assert(rows()==6 && !form && !strcmp(r[0].text,"RPM: --"));
  packet("N57/1 P 3000 400 900 1");packet("N57/1 S 1 92 900 1");packet("N57/1 S 3 2500 900 1");packet("N57/1 S 4 1000 900 1");
- assert(find("RPM: 3000 rpm")==0 && find("Boost (gauge): 1.50 bar")==1 && find("Estimated power: 171 PS")==2);
+ assert(find("RPM: 3000 rpm")==0 && find("Boost (gauge): 1.50 bar")==1 && find("Estimated power: 169 hp")==2);
  assert(find("Coolant: 92 \xc2\xb0""C")>=0);
  press("RPM: 3000 rpm");assert(find("RPM: 3000 rpm  (max. 3000 rpm)")==0);b.peaks=0;
- b.spanish=1;assert(find("Par motor: 400 Nm")>=0 && find("Potencia estimada: 171 CV")>=0);
+ b.spanish=1;assert(find("Par motor: 400 Nm")>=0 && find("Potencia estimada: 169 hp")>=0);
  assert(n57_bmw_needed(&b)&N57_BIT(N57_BARO));
  n57_bmw_open(&b,N57_ENGINE);assert(rows()==14 && !strcmp(r[0].text,"Admisi\xc3\xb3n absoluta: 2500 hPa") && !strcmp(r[8].text,"Correcci\xc3\xb3n 1: --"));
  n57_bmw_open(&b,N57_DPF);assert(rows()==7 && find("Holl\xc3\xadn: --")==1 && !strcmp(n57_bmw_page_name(&b,N57_DPF),"DPF"));
@@ -28,7 +28,7 @@ int main(void)
  assert(rows()==8 && r[7].action==N57_BMW_NONE);
  /* Settings: nothing can be changed before they are read. */
  b.spanish=0;n57_bmw_open(&b,N57_SETTINGS);assert(rows()==1);b.loaded=1;rows();assert(form);
- i=(unsigned)find("Power: PS");assert(r[i].kind==2 && r[i].checked);
+ i=(unsigned)find("Power: hp");assert(r[i].kind==2 && r[i].checked);
  press("Power: kW");assert(!b.m.units_cv);
  press("Coolant warning");assert(b.m.limits[0]==110);assert(find("   From 110 \xc2\xb0""C")>0);
  for(i=0;i<4;i++){int at=find("Coolant warning")+1;assert(n57_bmw_select(&b,r[at].action,r[at].arg)==1);}

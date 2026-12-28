@@ -1,3 +1,4 @@
+#include "n57/i18n.h"
 #include "n57/bmw.h"
 #include "n57/screens.h"
 #include <stdio.h>
@@ -30,7 +31,7 @@ void n57_bmw_text(const N57Bmw *b,const char *s,char *out,size_t cap)
 {
  char text[256];size_t n=0;
  s=display_text(s,(int)b->spanish,text,sizeof text);
- if(!b->spanish){cut(out,cap,s);return;}
+ if(!b->spanish){char other[256];cut(out,cap,n57_translate(s,other,sizeof other));return;}
  {
   char marked[256];
   while(*s && n+8<sizeof marked){
@@ -89,7 +90,7 @@ static void put(List *l,unsigned kind,unsigned checked,unsigned action,unsigned 
 static void number(const N57Bmw *b,unsigned id,double raw,char *out,size_t cap)
 {
  const char *unit=n57_display_unit(&b->m,id);double v=raw;
- if(id==N57_POWER && b->m.units_cv)v*=1.3596216173;
+ if(id==N57_POWER && b->m.units_cv)v*=N57_HP_PER_KW;
  if(!strcmp(unit,"C"))unit="\xc2\xb0""C";
  else if(!strcmp(unit,"deg"))unit="\xc2\xb0";
  snprintf(out,cap,(id==N57_BOOST || (id>=N57_CORR1 && id<=N57_CORR6) || id==N57_LAMBDA1 || id==N57_LAMBDA2 || id==N57_FUEL_LOW)?"%.2f %s":
@@ -121,7 +122,7 @@ static void settings(List *l)
 {
  N57Bmw *b=l->b;N57Model *m=&b->m;unsigned i;char line[96];
  if(!b->loaded){put(l,0,0,N57_BMW_NONE,0,m->status);return;}
- put(l,2,m->units_cv,N57_BMW_UNIT,1,"Potencia: CV");
+ put(l,2,m->units_cv,N57_BMW_UNIT,1,"Potencia: hp");
  put(l,2,!m->units_cv,N57_BMW_UNIT,0,"Potencia: kW");
  for(i=0;i<3;i++){
   if(m->available && !(m->available & N57_BIT(alert[i].signal)))continue;

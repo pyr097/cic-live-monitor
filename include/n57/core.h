@@ -4,9 +4,10 @@
 #include <stdint.h>
 #define N57_VERSION "0.9.1"
 #define N57_HISTORY 301
-#define N57_PAGES 5
+#define N57_HP_PER_KW 1.3410220896 /* mechanical horsepower */
+#define N57_PAGES 6
 #define N57_LAYOUTS 4 /* Driving page: gauges, digital, bars, minimal */
-#define N57_SETTINGS_ITEMS 11
+#define N57_SETTINGS_ITEMS 12
 #define N57_WIRE_MAX 192
 enum N57Signal {
  N57_RPM, N57_COOLANT, N57_OIL, N57_MAP, N57_BARO, N57_TORQUE,
@@ -26,7 +27,7 @@ typedef unsigned long long N57Mask; /* one bit per signal: more than 32 signals 
 #define N57_DRIVE_MASK (N57_RANGE(N57_RPM,N57_MAP)|N57_BIT(N57_TORQUE)|N57_BIT(N57_POWER)|N57_BIT(N57_BOOST))
 #define N57_DRIVE_SLOTS 6
 #define N57_PAGE_SLOTS 20 /* most values on one page */
-#define N57_TABS 9        /* most pages of the graphic view: 8 of the user and Settings */
+#define N57_TABS 10       /* most pages of the graphic view: 8 of the user and Settings */
 #define N57_USER_LIST 32u /* page number of the first list of the user; his graphic pages start at N57_PAGES */
 #define N57_ENGINE_MASK (N57_BIT(N57_MAP)|N57_RANGE(N57_BOOST_TARGET,N57_EGT)|N57_RANGE(N57_PEDAL,N57_IGNITION))
 #define N57_EXPORT_MASK N57_RANGE(N57_DPF_DIFF_FLT,N57_SIGNALS)
@@ -36,9 +37,11 @@ typedef unsigned long long N57Mask; /* one bit per signal: more than 32 signals 
 #define N57_READ_MASK (N57_BIT(N57_BOOST)-1u) /* derived signals are never read */
 enum N57Quality { N57_MISSING, N57_VALID, N57_REJECTED };
 enum N57Source { N57_DIAG=1, N57_CIC=2, N57_DEMO=3 };
-enum N57Page { N57_DRIVE, N57_ENGINE, N57_DPF, N57_CHARTS, N57_SETTINGS };
+enum N57Page { N57_DRIVE, N57_ENGINE, N57_DPF, N57_CHARTS, N57_SETTINGS, N57_FAULTS };
 enum N57Command { N57_CMD_NONE, N57_CMD_EXIT, N57_CMD_LOG, N57_CMD_EXPORT,
-                  N57_CMD_IMPORT, N57_CMD_STOCK }; /* screens file: take the one on the USB drive, back to the usual pages */
+                  N57_CMD_IMPORT, N57_CMD_STOCK,
+                  N57_CMD_MONITOR,
+                  N57_CMD_LANGUAGE }; /* the Monitor tab was rearranged: save it */ /* screens file: take the one on the USB drive, back to the usual pages */
 struct N57Screens;
 typedef struct { const char *name, *unit; double min, max; uint32_t ttl; } N57Definition;
 typedef struct { double value; uint32_t stamp; unsigned source, quality; } N57Sample;
@@ -52,6 +55,11 @@ typedef struct {
  N57Mask available;
  unsigned secondary;
  unsigned moved; /* Settings is in front only because the ECU was lost: back to the values when it answers */
+ /* The Monitor tab: the user's choice (mon_count 0 = the usual one), the highlighted card
+  * (0 = the Edit button) and, while editing, every value with the shown ones first. */
+ unsigned lang_choice; /* N57_LANG_*: AUTO follows the CIC */
+ unsigned mon_count,mon_at,edit,edit_at,edit_held,edit_serial,arr_n,arr_shown;
+ unsigned char mon[N57_PAGE_SLOTS],arr[N57_SIGNALS];
  unsigned history_head, history_count, page, selected, detail, demo;
  unsigned favorites[3], favorite_slot, units_cv, logging, log_error, layout;
  double limits[3]; /* Personal upper limits: coolant C, oil C, relative boost bar. 0=off. */

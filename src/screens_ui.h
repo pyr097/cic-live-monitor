@@ -1,6 +1,6 @@
 /* Pages of the screens file (screens.h), drawn with the parts of ui.c. Included by it. */
 #include "n57/screens.h"
-static double shown(const N57Model *m,unsigned id,double v){return id==N57_POWER && m->units_cv?v*1.3596216173:v;}
+static double shown(const N57Model *m,unsigned id,double v){return id==N57_POWER && m->units_cv?v*N57_HP_PER_KW:v;}
 /* Scale of a widget without its own, in the unit of the file. */
 static void usual_range(const N57Model *m,const N57Widget *w,float *min,float *max)
 {
@@ -61,28 +61,28 @@ static void user_gauge(N57Ui *u,const N57Model *m,const N57Widget *w,N57UserUi *
  lv_obj_set_style_bg_opa(o,LV_OPA_TRANSP,0);lv_obj_set_style_border_width(o,0,0);
  lv_obj_set_style_pad_all(o,10,0);lv_obj_set_style_text_color(o,lv_color_hex(MUTED),0);
  lv_obj_set_style_text_font(o,&lv_font_montserrat_14,0);
- lv_obj_set_style_bg_color(o,lv_color_hex(HOT),LV_PART_INDICATOR);lv_obj_set_style_bg_opa(o,LV_OPA_COVER,LV_PART_INDICATOR);
+ lv_obj_set_style_bg_color(o,lv_color_hex(RED),LV_PART_INDICATOR);lv_obj_set_style_bg_opa(o,LV_OPA_COVER,LV_PART_INDICATOR);
  lv_obj_set_style_size(o,16,LV_PART_INDICATOR);lv_obj_set_style_radius(o,LV_RADIUS_CIRCLE,LV_PART_INDICATOR);
  scale=lv_meter_add_scale(o);steps=divisions(s->max-s->min,size<240?5:10,&s->decimals);
  lv_meter_set_scale_ticks(o,scale,(uint16_t)(steps*5+1),2,8,lv_color_hex(LINE));
- lv_meter_set_scale_major_ticks(o,scale,5,3,14,lv_color_hex(TEXT),12);
+ lv_meter_set_scale_major_ticks(o,scale,5,3,14,lv_color_hex(TICK),12);
  lv_meter_set_scale_range(o,scale,edge[0],edge[3],250,145);
  lv_obj_add_event_cb(o,user_ticks,LV_EVENT_DRAW_PART_BEGIN,s);
  for(z=0;z<3;z++)if(edge[z+1]>edge[z]){
   lv_meter_indicator_t *arc=lv_meter_add_arc(o,scale,8,lv_color_hex(color[z]),0);
   lv_meter_set_indicator_start_value(o,arc,edge[z]);lv_meter_set_indicator_end_value(o,arc,edge[z+1]);
  }
- s->needle=lv_meter_add_needle_line(o,scale,5,lv_color_hex(HOT),-14);
+ s->needle=lv_meter_add_needle_line(o,scale,5,lv_color_hex(NEEDLE),-14);
  l=s->value=label(u->screen,"--",x+10,y+size*3/5,size-20,font,TEXT);s->font=font;
  lv_obj_set_style_text_align(l,LV_TEXT_ALIGN_CENTER,0);
  if(w->signal[0]==N57_RPM || !*unit)snprintf(name,sizeof name,"%s",n57_definition[w->signal[0]].name);
  else snprintf(name,sizeof name,"%s / %s",n57_definition[w->signal[0]].name,unit);
- l=caps(label(u->screen,name,x+10,y+size*3/5+font->line_height,size-20,&lv_font_montserrat_14,MUTED));
+ l=caps(label(u->screen,name,x+10,y+size*3/5+font->line_height,size-20,&lv_font_montserrat_14,CAPTION));
  lv_obj_set_style_text_align(l,LV_TEXT_ALIGN_CENTER,0);
 }
 static void user_chart(N57Ui *u,const N57Widget *w,N57UserUi *s,int x,int y,int width,int height)
 {
- static const unsigned colors[]={AMBER,0x6bbaff,0x6ed6b6};unsigned i;
+ static const unsigned colors[]={RED,CAPTION,TEXT};unsigned i;
  lv_obj_t *p=panel(u->screen,x,y,width,height),*c=lv_chart_create(p);
  lv_obj_set_pos(c,8,30);lv_obj_set_size(c,width-18,height-40);
  lv_obj_set_style_bg_color(c,lv_color_hex(PANEL),0);lv_obj_set_style_bg_opa(c,LV_OPA_COVER,LV_PART_MAIN);
@@ -145,12 +145,12 @@ static void user_build(N57Ui *u,const N57Model *m)
    const lv_font_t *f=room>=70?&lv_font_montserrat_48:room>=46?&lv_font_montserrat_40:room>=30?&lv_font_montserrat_28:&lv_font_montserrat_20;
    p=panel(u->screen,x,y,width,height);
    bar(p,0,0,width,3,tint(w));lv_obj_set_style_radius(lv_obj_get_child(p,-1),0,0);
-   caps(label(p,n57_definition[w->signal[0]].name,14,tight?4:room<30?6:9,width-28,&lv_font_montserrat_14,MUTED));
+   caps(label(p,n57_definition[w->signal[0]].name,14,tight?4:room<30?6:9,width-28,&lv_font_montserrat_14,CAPTION));
    s->value=label(p,"--",14,tight?19:(room<30?22:26)+(room-f->line_height)/2,width-28,f,TEXT);s->font=f;
    if(w->kind==N57_W_BAR){
     lv_obj_t *b=s->bar=lv_bar_create(p);
     lv_obj_set_pos(b,14,height-bar_height-(tight?6:8));lv_obj_set_size(b,width-30,bar_height);
-    lv_obj_set_style_bg_color(b,lv_color_hex(0x0a1018),LV_PART_MAIN);lv_obj_set_style_bg_opa(b,LV_OPA_COVER,LV_PART_MAIN);
+    lv_obj_set_style_bg_color(b,lv_color_hex(TRACK),LV_PART_MAIN);lv_obj_set_style_bg_opa(b,LV_OPA_COVER,LV_PART_MAIN);
     lv_obj_set_style_radius(b,1,LV_PART_MAIN);lv_obj_set_style_radius(b,1,LV_PART_INDICATOR);
     lv_obj_set_style_bg_opa(b,LV_OPA_COVER,LV_PART_INDICATOR);lv_obj_set_style_bg_color(b,lv_color_hex(tint(w)),LV_PART_INDICATOR);
     lv_bar_set_range(b,0,1000);
@@ -194,7 +194,7 @@ static void user_update(N57Ui *u,const N57Model *m,uint32_t now)
   part=(v-s->min)/(s->max-s->min);part=part<0?0:part>1?1:part;
   if(s->value){
    if(valid)value_text(m,id,s->gauge!=NULL,b);else strcpy(b,"--");
-   set_color(s->value,!valid?MUTED:w->colored?w->color:id==N57_POWER?HOT:TEXT);
+   set_color(s->value,!valid?MUTED:w->colored?w->color:id==N57_OIL && oil_cold(m,now)?COLD:TEXT);
    put_value(s->value,s->font,b);
   }
   if(s->bar && lv_bar_get_value(s->bar)!=(int)(part*1000.0f))lv_bar_set_value(s->bar,(int)(part*1000.0f),LV_ANIM_OFF);
@@ -204,7 +204,7 @@ static void user_update(N57Ui *u,const N57Model *m,uint32_t now)
    float z2=w->zoned?((float)shown(m,id,w->zone[1])-s->min)/(s->max-s->min):0.85f;
    for(k=0;k<s->segments && lit!=s->lit;k++)if((k<lit)!=(k<s->lit)){
     float at=(float)k/(float)s->segments;
-    lv_obj_set_style_bg_color(s->seg[k],lv_color_hex(k>=lit?SEG_OFF:at<z1?(w->colored?w->color:GREEN):at<z2?0xffd21f:HOT),0);
+    lv_obj_set_style_bg_color(s->seg[k],lv_color_hex(k>=lit?SEG_OFF:at<z1?(w->colored?w->color:ACCENT):at<z2?RED:NEEDLE),0);
    }
    s->lit=lit;
   }

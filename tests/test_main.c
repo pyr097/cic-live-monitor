@@ -14,6 +14,13 @@ static CfwJobFn work,done;static unsigned jobs;
 int cfw_job(CfwJobFn w,CfwJobFn d,void *a){(void)a;work=w;done=d;++jobs;return 0;}
 int cfw_job_cancelled(void){return 0;}
 void n57_collect(void *a){(void)a;}
+/* The Faults tab's logic is tested with the screen; here only the hand-over of the job thread. */
+static int fbusy,fruns,frefused;
+int faults_busy(void){return fbusy;}
+void faults_refuse(void){++frefused;}
+void faults_run(void){assert(!n57_collect_wanted());fbusy=1;++fruns;} /* the reader was told to stop first */
+int faults_key(unsigned k,unsigned steps){(void)steps;return k==8?2:0;}
+void faults_language(int on){(void)on;}
 static char settings[256];static unsigned saves;
 static char file[2][512]; /* screens.txt: in the CIC, on the USB drive */
 static int screens_file(int w,const char *n){assert(w==CFW_DATA || w==CFW_USB);return !strcmp(n,"screens.txt");}
@@ -110,8 +117,8 @@ int main(void)
   run(320);assert(!strcmp(asked,"N57/1 PAGE 1 4 0"));a->hmi(CFW_HMI_LIST);
   a->select(0);a->visible(1);run(320);
   assert(seen.page==N57_PAGES && !strcmp(asked,"N57/1 PAGE 1 7 0")); /* rpm, coolant and the oil alert */
-  press(12);run(40);assert(seen.page==N57_ENGINE);press(12);run(40);assert(seen.page==N57_SETTINGS);
-  press(11);press(11);run(40);assert(seen.page==N57_PAGES);press(11);run(40);assert(seen.page==N57_SETTINGS);
+  press(12);run(40);assert(seen.page==N57_ENGINE);press(12);press(12);run(40);assert(seen.page==N57_SETTINGS);
+  press(11);press(11);press(11);run(40);assert(seen.page==N57_PAGES);press(11);run(40);assert(seen.page==N57_SETTINGS);
   a->visible(0);a->hmi(CFW_HMI_LIST);
   /* Position and speed go to the collector while the log runs. */
   {static const unsigned char where[]={0,9,0,'1',0,'2',0,',',0,'-',0,'3',0,0},fast[]={0,9,0,'8',0,'7',0,0},no[]={0,9,0,'0',0,',',0,'0',0,0};
@@ -125,6 +132,18 @@ int main(void)
   a->stop();end_job();assert(!a->start() && rows==3);
   a->select(2);assert(at("Identifying ECU")>=0);a->select(at(out));assert(!file[0][0] && at("   standard screens")>=0 && at(out)<0);
   a->hmi(CFW_HMI_LIST);assert(rows==5 && !strcmp(row[1],"Driving"));
+ }
+ { /* Faults tab: reading pauses for a fault job and comes back by itself. */
+  unsigned before;
+  a->select(0);a->visible(1);run(40);n57_link_send(N57_TO_VIEW,"N57/1 CAP fffff 0 DDE / test");run(40);
+  press(11);press(11);run(40);assert(seen.page==N57_FAULTS && n57_collect_wanted());
+  before=jobs;press(8);assert(fruns==1 && !n57_collect_wanted());
+  end_job();run(100);assert(jobs==before && !n57_collect_wanted()); /* waits while the car is asked */
+  a->visible(0);a->visible(1);run(40);assert(jobs==before && !n57_collect_wanted()); /* left and came back */
+  fbusy=0;run(40);assert(jobs==before+1 && n57_collect_wanted());
+  assert(seen.page==N57_FAULTS); /* and the tab is still in front */
+  n57_link_send(N57_TO_VIEW,"N57/1 LOGSTATE 1 0");run(40);
+  press(8);assert(frefused==1 && fruns==1 && n57_collect_wanted()); /* not while the CSV log runs */
  }
  a->stop();assert(!n57_collect_wanted());
  (void)work;

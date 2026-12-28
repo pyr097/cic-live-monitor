@@ -33,7 +33,15 @@ class CoreTests(unittest.TestCase):
     def test_main(self):
         exe=ROOT/'out/host/test_main.exe'
         exe.parent.mkdir(parents=True,exist_ok=True)
-        subprocess.run(['gcc','-std=gnu99','-Wall','-Wextra','-Werror','-Iinclude',*CFW,'tests/test_main.c','src/main.c',
+        subprocess.run(['gcc','-std=gnu99','-Wall','-Wextra','-Werror','-Iinclude',*CFW,'-DN57_BMW_LISTS=1','tests/test_main.c','src/main.c','src/i18n.c',
+                        'src/link.c','src/place.c','src/screens.c','src/storage.c','src/bmw.c','src/client.c','src/control.c','src/core.c',
+                        '-lm','-o',str(exe)],cwd=ROOT,check=True)
+        subprocess.run([str(exe)],cwd=ROOT,check=True)
+
+    def test_launch(self):
+        exe=ROOT/'out/host/test_launch.exe'
+        exe.parent.mkdir(parents=True,exist_ok=True)
+        subprocess.run(['gcc','-std=gnu99','-Wall','-Wextra','-Werror','-Iinclude',*CFW,'tests/test_launch.c','src/main.c','src/i18n.c',
                         'src/link.c','src/place.c','src/screens.c','src/storage.c','src/bmw.c','src/client.c','src/control.c','src/core.c',
                         '-lm','-o',str(exe)],cwd=ROOT,check=True)
         subprocess.run([str(exe)],cwd=ROOT,check=True)
@@ -48,7 +56,7 @@ class CoreTests(unittest.TestCase):
     def test_bmw(self):
         exe=ROOT/'out/host/test_bmw.exe'
         exe.parent.mkdir(parents=True,exist_ok=True)
-        subprocess.run(['gcc','-std=c99','-Wall','-Wextra','-Werror','-Iinclude','tests/test_bmw.c','src/bmw.c',
+        subprocess.run(['gcc','-std=c99','-Wall','-Wextra','-Werror','-Iinclude','tests/test_bmw.c','src/bmw.c','src/i18n.c',
                         'src/client.c','src/control.c','src/core.c','-lm','-o',str(exe)],cwd=ROOT,check=True)
         subprocess.run([str(exe)],cwd=ROOT,check=True)
 

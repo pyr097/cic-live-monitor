@@ -116,6 +116,6 @@ class BuildTests(unittest.TestCase):
     def test_the_app_is_every_source_of_the_plugin(self):
         spec=importlib.util.spec_from_file_location('n57_build',ROOT/'tools/build.py')
         build=importlib.util.module_from_spec(spec);spec.loader.exec_module(build)
-        self.assertEqual(sorted(build.SOURCES),sorted(p.stem for p in (ROOT/'src').glob('*.c')))
+        self.assertEqual(sorted(build.SOURCES),sorted(p.relative_to(ROOT/'src').with_suffix('').as_posix() for p in (ROOT/'src').rglob('*.c')))
 
 if __name__=='__main__':unittest.main()
