@@ -207,10 +207,10 @@ Values 34 and 35 are read only while logging and never appear on screen. Pressur
 
 ## Installation
 
-Needs [CFW](https://github.com/josemalm32/cic-plugin-framework) 0.12.0 or later and `REMOTE_HMI` active.
+Needs [CFW](https://github.com/pyr097/cic-plugin-framework) 0.12.0 or later and `REMOTE_HMI` active.
 
 1. Install CFW first, if the car does not have it yet: follow the steps of
-   [CFW](https://github.com/josemalm32/cic-plugin-framework).
+   [CFW](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW > Install and manage apps** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
