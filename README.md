@@ -4,7 +4,7 @@
 rail pressure, DPF state, ignition and lambda, read straight from the engine ECU and shown full screen, driven with
 the iDrive controller. No cable, no laptop, no adapter.
 
-Runs as an isolated [CFW](https://github.com/josemalm32/cic-plugin-framework) app on BMW E and F series cars with CIC HIGH.
+Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on BMW E and F series cars with CIC HIGH.
 
 ![Live tab, Gauges layout](docs/images/drive-gauges.png)
 
