@@ -268,4 +268,4 @@ See [NOTICE.md](NOTICE.md) for the required attribution and third-party terms. T
   [josemalm32](https://github.com/josemalm32).
 - The Faults tab uses the code and the fault catalog of
   [BMW Diagnostics](https://github.com/josemalm32/cic-bmw-diagnostics), also by josemalm32.
-- The app runs on [CFW](https://github.com/josemalm32/cic-plugin-framework), also by josemalm32.
+- The app runs on [CFW](https://github.com/pyr097/cic-plugin-framework), also by josemalm32.
