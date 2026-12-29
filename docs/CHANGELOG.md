@@ -2,6 +2,17 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.1 Release 5 (0.9.1.5)
+
+- **Battery and charging** on the Monitor tab: voltage, current, temperature and charging target on the DDE 7 control units of
+  the N47 and N57; voltage only on F series control units; nothing on M57 / M47 and E series petrol engines.
+- Battery current is positive while charging and negative while discharging.
+- A value the control unit refuses is hidden after a few attempts.
+- The four battery values are in the standard Monitor page (add them with **Edit** if you have arranged your own) and in the
+  CSV log, as signals 36 to 39. Their names are in all five languages.
+- M57 / M47: the DPF history and its pop-up are hidden, because these control units do not say when the DPF regenerates.
+- README: a table of what works on which engine.
+
 ## 0.9.1 Release 4 (0.9.1.4)
 
 - Settings in sections: Display, Pop-ups, Warning limits, Logging, Engine and screens. The pop-ups have on/off switches.

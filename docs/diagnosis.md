@@ -68,7 +68,7 @@ dtc 1802FFFF 5802           # accepted for older profiles, not used
 - Decoding: `raw * scale + add`, then the physical range of the signal (see `include/n57/core.h`).
 - `bit` extracts one bit of a big-endian integer as 0/1. A zero mask, several bits or a mask outside the
   width is rejected. Regeneration active uses this on the mode word.
-- A job may feed several signals; they share one timestamp. At most 26 jobs and results.
+- A job may feed several signals; they share one timestamp. At most 34 jobs and results.
 - Duplicate lines, unknown fields, repeated signals and any write service reject the **whole** profile.
 - `verified 1` is a claim by whoever made the profile; the parser cannot certify it. That is why exact
   identity and evidence are also required, and why the file stays private until cross-checked.

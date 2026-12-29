@@ -38,6 +38,28 @@ class RuntimeTests(unittest.TestCase):
         time.sleep(.3)
         return service
 
+    def test_battery_values_the_engine_ecu_refuses_are_hidden_and_nothing_else(self):
+        session=self.out/'battery';session.mkdir();data=self.out/'battery-data';data.mkdir()
+        ui=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);ui.bind(str(session/'ui'));ui.settimeout(.2)
+        battery=('01b9','01b2','01b8','01af')
+        self.simulated_car(lambda q:'5a80'+'00'*8+'001057440000'+'00'*44 if q=='1a80' else
+                           '7f2c31' if q[:4]=='2c10' and q[4:8] in battery else
+                           '6c10'+''.join('6400' if q[i:i+4]=='07d1' else '2000' for i in range(4,len(q),4)) if q[:4]=='2c10' else '7f%s11'%q[:2])
+        process=subprocess.Popen([str(self.out/'n57-collect'),str(session),str(data),str(data)],stderr=subprocess.DEVNULL)
+        try:
+            masks=[];coolant=0;deadline=time.monotonic()+20
+            while time.monotonic()<deadline and not (masks and not masks[-1]>>36 and coolant>5):
+                try:parts=ui.recv(192).decode().split()
+                except socket.timeout:continue
+                if parts[1]=='CAP':masks.append(int(parts[2],16))
+                if parts[1]=='S' and parts[2]=='1' and masks and not masks[-1]>>36:coolant+=1
+            self.assertEqual(masks[0]>>36,0xf)            # offered at first
+            self.assertEqual(masks[-1]>>36,0)             # hidden after the refusals
+            self.assertEqual(masks[-1],masks[0]&((1<<36)-1))  # and only them
+            self.assertGreater(coolant,5)                 # the others go on
+        finally:
+            process.kill();process.wait();ui.close()
+
     def test_backpressure_recovers_snapshots_and_commands_are_deduplicated(self):
         session=self.out/'pressure';session.mkdir();data=self.out/'pressure-data';data.mkdir()
         ui=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);ui.bind(str(session/'ui'));ui.settimeout(.2)
@@ -47,13 +69,13 @@ class RuntimeTests(unittest.TestCase):
         try:
             time.sleep(3)  # Deliberately fill the receiver queue.
             seen=set();kinds=set();deadline=time.monotonic()+6
-            while time.monotonic()<deadline and (seen!=set(range(32)) or not {'T','CAP','LOGSTATE','P'}<=kinds):
+            while time.monotonic()<deadline and (seen!=set(range(32))|set(range(36,40)) or not {'T','CAP','LOGSTATE','P'}<=kinds):
                 try:parts=ui.recv(192).decode().split()
                 except socket.timeout:continue
                 kinds.add(parts[1])
                 if parts[1] in ('S','X'):seen.add(int(parts[2]))
                 if parts[1]=='P':seen.update((0,5))
-            self.assertEqual(seen,set(range(32)))
+            self.assertEqual(seen,set(range(32))|set(range(36,40)))
             self.assertLessEqual({'T','CAP','LOGSTATE'},kinds)
             self.assertIn('P',kinds,'paired acquisition was split by publication/backpressure')
             for command in (b'N57/1 C 1 LOG 1',b'N57/1 C 2 EXPORT'):

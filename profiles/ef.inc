@@ -858,7 +858,9 @@ static const char ef_D70BX7A0[] =
  "job 24 STATUS_LESEN 225593 625593\n"
  "value 22 24 3 2 0 0 0.003052 -100\n"
  "job 25 STATUS_LESEN 225594 625594\n"
- "value 23 25 3 2 0 0 0.003052 -100\n";
+ "value 23 25 3 2 0 0 0.003052 -100\n"
+ "job 26 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 26 3 2 0 0 0.001 0\n";
 static const char ef_D70N47A0[] =
  "N57PROFILE 3\n"
  "name D70N47A0\n"
@@ -917,7 +919,15 @@ static const char ef_D70N47A0[] =
  "job 23 STATUS_MESSWERTBLOCK_LESEN 2C1003EA 6C10\n"
  "value 15 23 2 2 0 0 0.015259 0\n"
  "job 24 STATUS_MESSWERTBLOCK_LESEN 2C1003EB 6C10\n"
- "value 18 24 2 4 0 0 0.001 0\n";
+ "value 18 24 2 4 0 0 0.001 0\n"
+ "job 25 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 25 2 2 0 0 0.00025 6\n"
+ "job 26 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 26 2 2 0 0 -0.08 200\n"
+ "job 27 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 27 2 2 0 0 0.009237 -50\n"
+ "job 28 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 28 2 2 0 0 0.1 0\n";
 static const char ef_D70N47B0[] =
  "N57PROFILE 3\n"
  "name D70N47B0\n"
@@ -978,7 +988,15 @@ static const char ef_D70N47B0[] =
  "job 24 STATUS_MESSWERTBLOCK_LESEN 2C1003EA 6C10\n"
  "value 15 24 2 2 0 0 0.015259 0\n"
  "job 25 STATUS_MESSWERTBLOCK_LESEN 2C1003EB 6C10\n"
- "value 18 25 2 4 0 0 0.001 0\n";
+ "value 18 25 2 4 0 0 0.001 0\n"
+ "job 26 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 26 2 2 0 0 0.00025 6\n"
+ "job 27 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 27 2 2 0 0 -0.08 200\n"
+ "job 28 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 28 2 2 0 0 0.009237 -50\n"
+ "job 29 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 29 2 2 0 0 0.1 0\n";
 static const char ef_D71N47A0[] =
  "N57PROFILE 3\n"
  "name D71N47A0\n"
@@ -1039,7 +1057,15 @@ static const char ef_D71N47A0[] =
  "job 24 STATUS_MESSWERTBLOCK_LESEN 2C1003EA 6C10\n"
  "value 15 24 2 2 0 0 0.015259 0\n"
  "job 25 STATUS_MESSWERTBLOCK_LESEN 2C1003EB 6C10\n"
- "value 18 25 2 4 0 0 0.001 0\n";
+ "value 18 25 2 4 0 0 0.001 0\n"
+ "job 26 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 26 2 2 0 0 0.00025 6\n"
+ "job 27 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 27 2 2 0 0 -0.08 200\n"
+ "job 28 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 28 2 2 0 0 0.009237 -50\n"
+ "job 29 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 29 2 2 0 0 0.1 0\n";
 static const char ef_D71N47B0[] =
  "N57PROFILE 3\n"
  "name D71N47B0\n"
@@ -1098,7 +1124,15 @@ static const char ef_D71N47B0[] =
  "job 23 STATUS_MESSWERTBLOCK_LESEN 2C1003EA 6C10\n"
  "value 15 23 2 2 0 0 0.015259 0\n"
  "job 24 STATUS_MESSWERTBLOCK_LESEN 2C1003EB 6C10\n"
- "value 18 24 2 4 0 0 0.001 0\n";
+ "value 18 24 2 4 0 0 0.001 0\n"
+ "job 25 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 25 2 2 0 0 0.00025 6\n"
+ "job 26 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 26 2 2 0 0 -0.08 200\n"
+ "job 27 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 27 2 2 0 0 0.009237 -50\n"
+ "job 28 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 28 2 2 0 0 0.1 0\n";
 static const char ef_D71N47C0[] =
  "N57PROFILE 3\n"
  "name D71N47C0\n"
@@ -1159,7 +1193,15 @@ static const char ef_D71N47C0[] =
  "job 24 STATUS_MESSWERTBLOCK_LESEN 2C1003EA 6C10\n"
  "value 15 24 2 2 0 0 0.015259 0\n"
  "job 25 STATUS_MESSWERTBLOCK_LESEN 2C1003EB 6C10\n"
- "value 18 25 2 4 0 0 0.001 0\n";
+ "value 18 25 2 4 0 0 0.001 0\n"
+ "job 26 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 26 2 2 0 0 0.00025 6\n"
+ "job 27 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 27 2 2 0 0 -0.08 200\n"
+ "job 28 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 28 2 2 0 0 0.009237 -50\n"
+ "job 29 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 29 2 2 0 0 0.1 0\n";
 static const char ef_D71N47D0[] =
  "N57PROFILE 3\n"
  "name D71N47D0\n"
@@ -1220,7 +1262,15 @@ static const char ef_D71N47D0[] =
  "job 24 STATUS_MESSWERTBLOCK_LESEN 2C1003EA 6C10\n"
  "value 15 24 2 2 0 0 0.015259 0\n"
  "job 25 STATUS_MESSWERTBLOCK_LESEN 2C1003EB 6C10\n"
- "value 18 25 2 4 0 0 0.001 0\n";
+ "value 18 25 2 4 0 0 0.001 0\n"
+ "job 26 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 26 2 2 0 0 0.00025 6\n"
+ "job 27 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 27 2 2 0 0 -0.08 200\n"
+ "job 28 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 28 2 2 0 0 0.009237 -50\n"
+ "job 29 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 29 2 2 0 0 0.1 0\n";
 static const char ef_D72N47A0[] =
  "N57PROFILE 2\n"
  "name D72N47A0\n"
@@ -1305,7 +1355,9 @@ static const char ef_D72N47A0[] =
  "job 24 STATUS_LESEN 225593 625593\n"
  "value 22 24 3 2 0 0 0.003052 -100\n"
  "job 25 STATUS_LESEN 225594 625594\n"
- "value 23 25 3 2 0 0 0.003052 -100\n";
+ "value 23 25 3 2 0 0 0.003052 -100\n"
+ "job 26 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 26 3 2 0 0 0.001 0\n";
 static const char ef_D72N47B0[] =
  "N57PROFILE 3\n"
  "name D72N47B0\n"
@@ -1366,7 +1418,15 @@ static const char ef_D72N47B0[] =
  "job 24 STATUS_MESSWERTBLOCK_LESEN 2C1014B6 6C10\n"
  "value 22 24 2 2 0 0 0.003052 -100\n"
  "job 25 STATUS_MESSWERTBLOCK_LESEN 2C1014B7 6C10\n"
- "value 23 25 2 2 0 0 0.003052 -100\n";
+ "value 23 25 2 2 0 0 0.003052 -100\n"
+ "job 26 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 26 2 2 0 0 0.00025 6\n"
+ "job 27 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 27 2 2 0 0 -0.08 200\n"
+ "job 28 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 28 2 2 0 0 0.009237 -50\n"
+ "job 29 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 29 2 2 0 0 0.1 0\n";
 static const char ef_D73N47A0[] =
  "N57PROFILE 3\n"
  "name D73N47A0\n"
@@ -1427,7 +1487,15 @@ static const char ef_D73N47A0[] =
  "job 24 STATUS_MESSWERTBLOCK_LESEN 2C1014B6 6C10\n"
  "value 22 24 2 2 0 0 0.003052 -100\n"
  "job 25 STATUS_MESSWERTBLOCK_LESEN 2C1014B7 6C10\n"
- "value 23 25 2 2 0 0 0.003052 -100\n";
+ "value 23 25 2 2 0 0 0.003052 -100\n"
+ "job 26 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 26 2 2 0 0 0.00025 6\n"
+ "job 27 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 27 2 2 0 0 -0.08 200\n"
+ "job 28 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 28 2 2 0 0 0.009237 -50\n"
+ "job 29 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 29 2 2 0 0 0.1 0\n";
 static const char ef_D73N57A0[] =
  "N57PROFILE 2\n"
  "name D73N57A0\n"
@@ -1518,7 +1586,9 @@ static const char ef_D73N57A0[] =
  "job 26 STATUS_LESEN 225595 625595\n"
  "value 24 26 3 2 0 0 0.003052 -100\n"
  "job 27 STATUS_LESEN 225596 625596\n"
- "value 25 27 3 2 0 0 0.003052 -100\n";
+ "value 25 27 3 2 0 0 0.003052 -100\n"
+ "job 28 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 28 3 2 0 0 0.001 0\n";
 static const char ef_D73N57B0[] =
  "N57PROFILE 3\n"
  "name D73N57B0\n"
@@ -1583,7 +1653,15 @@ static const char ef_D73N57B0[] =
  "job 26 STATUS_MESSWERTBLOCK_LESEN 2C1003EA 6C10\n"
  "value 15 26 2 2 0 0 0.015259 0\n"
  "job 27 STATUS_MESSWERTBLOCK_LESEN 2C1003EB 6C10\n"
- "value 18 27 2 4 0 0 0.001 0\n";
+ "value 18 27 2 4 0 0 0.001 0\n"
+ "job 28 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 28 2 2 0 0 0.00025 6\n"
+ "job 29 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 29 2 2 0 0 -0.08 200\n"
+ "job 30 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 30 2 2 0 0 0.009237 -50\n"
+ "job 31 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 31 2 2 0 0 0.1 0\n";
 static const char ef_D73N57C0[] =
  "N57PROFILE 3\n"
  "name D73N57C0\n"
@@ -1648,7 +1726,15 @@ static const char ef_D73N57C0[] =
  "job 26 STATUS_MESSWERTBLOCK_LESEN 2C1003EA 6C10\n"
  "value 15 26 2 2 0 0 0.015259 0\n"
  "job 27 STATUS_MESSWERTBLOCK_LESEN 2C1003EB 6C10\n"
- "value 18 27 2 4 0 0 0.001 0\n";
+ "value 18 27 2 4 0 0 0.001 0\n"
+ "job 28 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 28 2 2 0 0 0.00025 6\n"
+ "job 29 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 29 2 2 0 0 -0.08 200\n"
+ "job 30 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 30 2 2 0 0 0.009237 -50\n"
+ "job 31 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 31 2 2 0 0 0.1 0\n";
 static const char ef_D73N57D0[] =
  "N57PROFILE 3\n"
  "name D73N57D0\n"
@@ -1713,7 +1799,15 @@ static const char ef_D73N57D0[] =
  "job 26 STATUS_MESSWERTBLOCK_LESEN 2C1014B8 6C10\n"
  "value 24 26 2 2 0 0 0.003052 -100\n"
  "job 27 STATUS_MESSWERTBLOCK_LESEN 2C1014B9 6C10\n"
- "value 25 27 2 2 0 0 0.003052 -100\n";
+ "value 25 27 2 2 0 0 0.003052 -100\n"
+ "job 28 BATTERY_VOLTAGE_IBS 2C1001B9 6C10\n"
+ "value 36 28 2 2 0 0 0.00025 6\n"
+ "job 29 BATTERY_CURRENT_IBS 2C1001B2 6C10\n"
+ "value 37 29 2 2 0 0 -0.08 200\n"
+ "job 30 BATTERY_TEMPERATURE 2C1001B8 6C10\n"
+ "value 38 30 2 2 0 0 0.009237 -50\n"
+ "job 31 ALTERNATOR_TARGET_VOLTAGE 2C1001AF 6C10\n"
+ "value 39 31 2 2 0 0 0.1 0\n";
 static const char ef_D73N57E0[] =
  "N57PROFILE 2\n"
  "name D73N57E0\n"
@@ -1798,7 +1892,9 @@ static const char ef_D73N57E0[] =
  "job 24 STATUS_LESEN 225593 625593\n"
  "value 22 24 3 2 0 0 0.003052 -100\n"
  "job 25 STATUS_LESEN 225594 625594\n"
- "value 23 25 3 2 0 0 0.003052 -100\n";
+ "value 23 25 3 2 0 0 0.003052 -100\n"
+ "job 26 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 26 3 2 0 0 0.001 0\n";
 static const char ef_D75BX7A0[] =
  "N57PROFILE 2\n"
  "name D75BX7A0\n"
@@ -1883,7 +1979,9 @@ static const char ef_D75BX7A0[] =
  "job 24 STATUS_LESEN 225593 625593\n"
  "value 22 24 3 2 0 0 0.003052 -100\n"
  "job 25 STATUS_LESEN 225594 625594\n"
- "value 23 25 3 2 0 0 0.003052 -100\n";
+ "value 23 25 3 2 0 0 0.003052 -100\n"
+ "job 26 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 26 3 2 0 0 0.001 0\n";
 static const char ef_DDE50K47[] =
  "N57PROFILE 3\n"
  "name DDE50K47\n"
@@ -1937,7 +2035,9 @@ static const char ef_DME_BX8[] =
  "job 7 STATUS_LESEN 22580F 62580F\n"
  "value 9 7 3 1 0 0 0.75 -48\n"
  "job 8 STATUS_LESEN 225889 625889\n"
- "value 27 8 3 2 0 0 0.000244140625 0\n";
+ "value 27 8 3 2 0 0 0.000244140625 0\n"
+ "job 9 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 9 3 2 0 0 0.001 0\n";
 static const char ef_EDME82[] =
  "N57PROFILE 3\n"
  "name EDME82\n"
@@ -2188,7 +2288,9 @@ static const char ef_MEVD172[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F3034A500102 6C01F303\n"
- "value 27 6 3 2 0 0 0.000244140625 0\n";
+ "value 27 6 3 2 0 0 0.000244140625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const char ef_MEVD1724[] =
  "N57PROFILE 2\n"
  "name MEVD1724\n"
@@ -2227,7 +2329,9 @@ static const char ef_MEVD1724[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F30358890102 6C01F303\n"
- "value 27 6 3 2 0 0 0.000244140625 0\n";
+ "value 27 6 3 2 0 0 0.000244140625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const char ef_MEVD1725[] =
  "N57PROFILE 2\n"
  "name MEVD1725\n"
@@ -2266,7 +2370,9 @@ static const char ef_MEVD1725[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F30358890102 6C01F303\n"
- "value 27 6 3 2 0 0 0.000244140625 0\n";
+ "value 27 6 3 2 0 0 0.000244140625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const char ef_MEVD172Y[] =
  "N57PROFILE 2\n"
  "name MEVD172Y\n"
@@ -2305,7 +2411,9 @@ static const char ef_MEVD172Y[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F30358890102 6C01F303\n"
- "value 27 6 3 2 0 0 0.000244140625 0\n";
+ "value 27 6 3 2 0 0 0.000244140625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const char ef_MEVD174K[] =
  "N57PROFILE 3\n"
  "name MEVD174K\n"
@@ -2624,7 +2732,9 @@ static const char ef_MSD85L6[] =
  "job 5 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 5 2C03F303 6C03F303\n"
  "step 5 2C01F3034A510102 6C01F303\n"
- "value 28 5 3 2 0 0 0.0009765625 0\n";
+ "value 28 5 3 2 0 0 0.0009765625 0\n"
+ "job 6 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 6 3 2 0 0 0.001 0\n";
 static const char ef_MSD85Y[] =
  "N57PROFILE 3\n"
  "name MSD85Y\n"
@@ -2694,7 +2804,9 @@ static const char ef_MSD85YL6[] =
  "job 5 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 5 2C03F303 6C03F303\n"
  "step 5 2C01F3034A510102 6C01F303\n"
- "value 28 5 3 2 0 0 0.0009765625 0\n";
+ "value 28 5 3 2 0 0 0.0009765625 0\n"
+ "job 6 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 6 3 2 0 0 0.001 0\n";
 static const char ef_MSD87[] =
  "N57PROFILE 2\n"
  "name MSD87\n"
@@ -2737,7 +2849,9 @@ static const char ef_MSD87[] =
  "job 7 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 7 2C03F303 6C03F303\n"
  "step 7 2C01F3034A510102 6C01F303\n"
- "value 28 7 3 2 0 0 0.0009765625 0\n";
+ "value 28 7 3 2 0 0 0.0009765625 0\n"
+ "job 8 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 8 3 2 0 0 0.001 0\n";
 static const char ef_MSD87_L0[] =
  "N57PROFILE 2\n"
  "name MSD87_L0\n"
@@ -2776,7 +2890,9 @@ static const char ef_MSD87_L0[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F3034A510102 6C01F303\n"
- "value 28 6 3 2 0 0 0.0009765625 0\n";
+ "value 28 6 3 2 0 0 0.0009765625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const char ef_MSD87_R0[] =
  "N57PROFILE 2\n"
  "name MSD87_R0\n"
@@ -2815,7 +2931,9 @@ static const char ef_MSD87_R0[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F3034A510102 6C01F303\n"
- "value 28 6 3 2 0 0 0.0009765625 0\n";
+ "value 28 6 3 2 0 0 0.0009765625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const char ef_MSS60[] =
  "N57PROFILE 3\n"
  "name MSS60\n"
@@ -3024,7 +3142,9 @@ static const char ef_MSV90[] =
  "job 7 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 7 2C03F303 6C03F303\n"
  "step 7 2C01F3034A510102 6C01F303\n"
- "value 28 7 3 2 0 0 0.0009765625 0\n";
+ "value 28 7 3 2 0 0 0.0009765625 0\n"
+ "job 8 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 8 3 2 0 0 0.001 0\n";
 static const char ef_MS_S65[] =
  "N57PROFILE 3\n"
  "name MS_S65\n"
@@ -3142,7 +3262,9 @@ static const char ef_N55_ALP[] =
  "job 7 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 7 2C03F303 6C03F303\n"
  "step 7 2C01F303588A0102 6C01F303\n"
- "value 28 7 3 2 0 0 0.000244140625 0\n";
+ "value 28 7 3 2 0 0 0.000244140625 0\n"
+ "job 8 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 8 3 2 0 0 0.001 0\n";
 static const char ef_N62_TUE[] =
  "N57PROFILE 3\n"
  "name N62_TUE\n"
@@ -3211,7 +3333,9 @@ static const char ef_N63TU_L0[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F30358890102 6C01F303\n"
- "value 27 6 3 2 0 0 0.000244140625 0\n";
+ "value 27 6 3 2 0 0 0.000244140625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const char ef_N63TU_R0[] =
  "N57PROFILE 2\n"
  "name N63TU_R0\n"
@@ -3250,7 +3374,9 @@ static const char ef_N63TU_R0[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F30358890102 6C01F303\n"
- "value 27 6 3 2 0 0 0.000244140625 0\n";
+ "value 27 6 3 2 0 0 0.000244140625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const char ef_N73H_L0[] =
  "N57PROFILE 3\n"
  "name N73H_L0\n"
@@ -3447,7 +3573,9 @@ static const char ef_S55[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F30358890102 6C01F303\n"
- "value 27 6 3 2 0 0 0.000244140625 0\n";
+ "value 27 6 3 2 0 0 0.000244140625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const char ef_S63TU_L0[] =
  "N57PROFILE 2\n"
  "name S63TU_L0\n"
@@ -3486,7 +3614,9 @@ static const char ef_S63TU_L0[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F30358890102 6C01F303\n"
- "value 27 6 3 2 0 0 0.000244140625 0\n";
+ "value 27 6 3 2 0 0 0.000244140625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const char ef_S63TU_R0[] =
  "N57PROFILE 2\n"
  "name S63TU_R0\n"
@@ -3525,7 +3655,9 @@ static const char ef_S63TU_R0[] =
  "job 6 STATUS_BLOCK_LESEN 22F303 62F303\n"
  "step 6 2C03F303 6C03F303\n"
  "step 6 2C01F30358890102 6C01F303\n"
- "value 27 6 3 2 0 0 0.000244140625 0\n";
+ "value 27 6 3 2 0 0 0.000244140625 0\n"
+ "job 7 SUPPLY_VOLTAGE_F442 22F442 62F442\n"
+ "value 36 7 3 2 0 0 0.001 0\n";
 static const EngineDef engines[]={
  {0x12,0,0xf1090,"*","MSD85L6",0,"N63",ef_MSD85L6},
  {0x12,0,0xf10a0,"*","D73N57A0",1,"N57",ef_D73N57A0},

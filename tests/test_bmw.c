@@ -22,7 +22,7 @@ int main(void)
  press("RPM: 3000 rpm");assert(find("RPM: 3000 rpm  (max. 3000 rpm)")==0);b.peaks=0;
  b.spanish=1;assert(find("Par motor: 400 Nm")>=0 && find("Potencia estimada: 169 hp")>=0);
  assert(n57_bmw_needed(&b)&N57_BIT(N57_BARO));
- n57_bmw_open(&b,N57_ENGINE);assert(rows()==14 && !strcmp(r[0].text,"Admisi\xc3\xb3n absoluta: 2500 hPa") && !strcmp(r[8].text,"Correcci\xc3\xb3n 1: --"));
+ n57_bmw_open(&b,N57_ENGINE);assert(rows()==18 && !strcmp(r[0].text,"Admisi\xc3\xb3n absoluta: 2500 hPa") && !strcmp(r[8].text,"Correcci\xc3\xb3n 1: --"));
  n57_bmw_open(&b,N57_DPF);assert(rows()==7 && find("Holl\xc3\xadn: --")==1 && !strcmp(n57_bmw_page_name(&b,N57_DPF),"DPF"));
  packet("N57/1 T Conexion ECU perdida / reintentando identificacion");
  assert(rows()==8 && r[7].action==N57_BMW_NONE);

@@ -91,7 +91,10 @@ static void fit_caption(lv_obj_t *o)
   {"Pression diff. FAP","Diff. FAP"},{"Depuis regeneration","Depuis reg."},{"Puissance estimee","Puissance"},{"Pression atmosph.","Atmo."},
   {"Pressione aspiraz. (ass.)","Aspiraz. (ass.)"},{"Sovralim. richiesta (ass.)","Turbo rich."},{"Pressione rail richiesta","Rail rich."},
   {"Pressione diff. DPF","Diff. DPF"},{"Contre-pression FAP au ralenti","Contre-pression FAP"},{"Contropressione DPF al minimo","Contropressione DPF"},
-  {"Da rigenerazione","Da rigen."},{"Potenza stimata","Potenza"},{"Pressione atmosferica","Atmosfera"}};
+  {"Da rigenerazione","Da rigen."},
+  {"Battery temperature","Battery temp."},{"Temperatura bateria","Temp. bateria"},{"Batterietemperatur","Akku-Temp."},{"Temperature batterie","Temp. batterie"},{"Temperatura batteria","Temp. batteria"},
+  {"Batteriespannung","Spannung"},{"Soll-Ladespannung","Ladesoll"},{"Tension de charge","Charge"},{"Tensione di carica","Carica"},
+ {"Potenza stimata","Potenza"},{"Pressione atmosferica","Atmosfera"}};
  unsigned i,k;char text[64];const char *now=lv_label_get_text(o);
  if(!too_wide(o,now))return;
  lv_obj_set_style_text_letter_space(o,0,0);
@@ -282,7 +285,7 @@ static void set_color(lv_obj_t *o,unsigned rgb)
 static void value_text(const N57Model *m,unsigned i,int plain,char b[128])
 {
  double value=n57_display_value(m,i);
- int two=i==N57_BOOST || (i>=N57_CORR1 && i<=N57_CORR6) || i==N57_LAMBDA1 || i==N57_LAMBDA2 || i==N57_FUEL_LOW;
+ int two=i==N57_BOOST || i==N57_BATT_V || i==N57_CHARGE || (i>=N57_CORR1 && i<=N57_CORR6) || i==N57_LAMBDA1 || i==N57_LAMBDA2 || i==N57_FUEL_LOW;
  if(i==N57_REGEN)snprintf(b,128,"%s",value>=0.5?(spanish?"Activa":"Active"):(spanish?"Inactiva":"Inactive"));
  else if(plain)snprintf(b,128,two?"%.2f":i==N57_IGNITION?"%.1f":"%.0f",value);
  else snprintf(b,128,two?"%.2f %s":i==N57_IGNITION?"%.1f %s":"%.0f %s",value,!spanish && i==N57_POWER && m->units_cv?"hp":
@@ -378,12 +381,12 @@ static void build_page(N57Ui *u,const N57Model *m)
     unsigned left=count-(i/cols)*cols;
     int cw=(w-48)/(int)(left<cols?left:cols);
     card(u,ids[i],24+(int)(i%cols)*cw,top+(int)(i/cols)*ch,cw-8,ch-8);
-    if(m->page==N57_DPF && (m->available&N57_FILTER_MASK) && m->dpf_at==i+1){
+    if(m->page==N57_DPF && (m->available&N57_BIT(N57_REGEN)) && m->dpf_at==i+1){
      lv_obj_t *p=lv_obj_get_child(u->screen,-1);
      lv_obj_set_style_bg_color(p,lv_color_hex(SELECT),0);lv_obj_set_style_border_color(p,lv_color_hex(0x7fd4ff),0);
     }
    }
-   if(m->page==N57_DPF && (m->available&N57_FILTER_MASK))
+   if(m->page==N57_DPF && (m->available&N57_BIT(N57_REGEN)))
     monitor_chip(u,m->spanish?"Historial":"History",150,m->dpf_at==0);
   }
  }else if(m->page==N57_CHARTS){

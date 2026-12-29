@@ -104,7 +104,7 @@ static void monitor_load(N57Model *m)
  unsigned char id[N57_PAGE_SLOTS];long n=cfw_file_read(CFW_DATA,MONITOR,0,id,sizeof id),i;
  N57Mask seen=0;
  m->mon_count=0;
- for(i=0;i<n;i++)if(id[i]<N57_DPF_DIFF_FLT && !(seen&N57_BIT(id[i]))){seen|=N57_BIT(id[i]);m->mon[m->mon_count++]=id[i];}
+ for(i=0;i<n;i++)if(N57_CARD(id[i]) && !(seen&N57_BIT(id[i]))){seen|=N57_BIT(id[i]);m->mon[m->mon_count++]=id[i];}
 }
 #define LANGUAGE_FILE "language.bin"
 static unsigned cic_code; /* mmi.language as the CIC last gave it */

@@ -11,7 +11,7 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.1.
-The current build is **0.9.1 Release 4** (version 0.9.1.4). Compared with the original:
+The current build is **0.9.1 Release 5** (version 0.9.1.5). Compared with the original:
 
 **Look**
 
@@ -42,6 +42,7 @@ The current build is **0.9.1 Release 4** (version 0.9.1.4). Compared with the or
   **Good** or **Take a look**, with earlier results kept.
 - **Pull recorder**: ten seconds of hard acceleration drawn as curves of boost and rail pressure against their targets.
 - **Settings** in sections, with an on/off switch for each pop-up.
+- **Battery and charging** values on the Monitor tab, on engines that give them.
 
 **Removed**
 
@@ -65,6 +66,50 @@ The current build is **0.9.1 Release 4** (version 0.9.1.4). Compared with the or
 - **Live values are read-only.** The monitor never writes or codes anything. Only the Faults tab changes something in the car:
   it clears fault codes, and always asks first.
 - English, Spanish, German, French and Italian, following the CIC language or set by hand.
+
+## What works on which engine
+
+Not every engine control unit gives the same values. **What your engine cannot do is hidden**: you will not see its tab,
+button, card or setting.
+
+The engine control unit found is shown at the top right of the screen and in **Settings** (for example `DDE / D73N57B0`).
+
+| Group | Engine control units |
+| --- | --- |
+| **A** Diesel N47 / N57, E series | D70N47, D71N47, D72N47B0, D73N47, D73N57B0, C0 and D0 |
+| **B** Diesel, F series | D70BX7, D72N47A0, D73N57A0 and E0, D75BX7 |
+| **C** Older diesel M57 / M47 | DDE50K47, D50, D51, D60, D62, D63 |
+| **D** Petrol, F series type | MEVD172x, N55 ALP, N63TU, S55, S63TU, MSD85L6 and YL6, MSD87, MSV90, DME BX8 |
+| **E** Petrol, E series type | MSD80, MSD81, MSD85, MSV70 and 80, MEV, MEVD17, ME9, ME17, N73, MSS, N62 |
+
+| Feature | A | B | C | D | E |
+| --- | --- | --- | --- | --- | --- |
+| Live, Monitor, Charts, Faults, 0-100 | yes | yes | yes | yes | yes |
+| DPF tab | yes | yes | most | no (Petrol tab) | no (Petrol tab) |
+| DPF history and DPF pop-up | yes | yes | **no** | no | no |
+| Engine check | yes | yes | 7 of 19 | **no** | **no** |
+| Pull recorder | yes | yes | **no** | **no** | **no** |
+| Cylinder corrections | yes | yes | 7 of 19 | no | no |
+| Oil temperature and oil pop-ups | yes | yes | 7 of 19 | yes | 18 of 33 |
+| Torque and power | yes | yes | 11 of 19 | all but DME BX8 | 14 of 33 |
+| Boost | yes | yes | yes | 15 of 17 | 11 of 33 |
+| Battery voltage | yes | yes | **no** | yes | **no** |
+| Battery current and temperature, charging target | yes | **no** | **no** | **no** | **no** |
+| Fault descriptions in English | D73N57B0 only | no | no | no | no |
+
+Fault descriptions of other control units are in German. All of this comes from the engine profiles and data files. **None
+of it has been checked in a car of each group.**
+
+## Battery and charging
+
+On the Monitor tab: **Battery voltage**, **Battery current**, **Battery temperature** and **Charging target** (the voltage the
+engine control unit asks of the alternator). Groups A have all four, B and D only the voltage, C and E none.
+
+- Group A values come from the battery sensor (IBS). Groups B and D report the supply voltage of the engine control unit.
+- If you have arranged the Monitor tab yourself, add them with **Edit**.
+- If your control unit refuses a value, its card disappears after a few attempts.
+- A positive battery current means the battery is charging, a negative one that it is discharging.
+- There is no battery health figure.
 
 ## Live layouts
 
@@ -98,7 +143,7 @@ Each of the three has its own switch under **Settings > Pop-ups**, red when on:
 
 ![Settings with the pop-up switches](docs/images/settings.png)
 
-For pop-ups from the moment the car is switched on, open **Settings > CFW > Install and manage apps > Live Monitor** and
+For pop-ups from the moment the car is switched on, open **Settings > CFW > Live Monitor** and
 set **Start with the CIC** to **On** (needs the CFW fork). Without it, they work once you have opened the monitor.
 The pop-ups are written in the language of the app.
 
@@ -285,8 +330,8 @@ which therefore sees the area of the route.
 | 11 | Injection quantity | 34 | DPF pressure drop, filtered (CSV only) |
 | 12, 13 | Exhaust temperature, DPF inlet temperature | 35 | DPF pressure drop, uncorrected (CSV only) |
 | 14 | DPF pressure drop (corrected, as INPA/ISTA) | | |
-| 15, 16 | Soot mass, ash mass | | |
-| 17 | Regeneration active | | |
+| 15, 16 | Soot mass, ash mass | 36, 37 | Battery voltage, battery current |
+| 17 | Regeneration active | 38, 39 | Battery temperature, charging target |
 
 Values 34 and 35 are read only while logging and never appear on screen. Pressures are in hPa
 (1 hPa = 1 mbar).
@@ -299,9 +344,9 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 1. Install CFW first, if the car does not have it yet: follow the steps of
    [CFW](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
-3. Open **Settings > CFW > Install and manage apps** and install **Live Monitor**. It replaces the original BMW CIC Live
+3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier 0.9.1 of this fork or of the original is **updated automatically** to 0.9.1.4 when the stick is inserted;
+   An earlier 0.9.1 of this fork or of the original is **updated automatically** to 0.9.1.5 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 

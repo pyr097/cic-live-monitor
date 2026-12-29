@@ -60,6 +60,20 @@ static int identify(N57Session *s,const N57Profile *p,int automatic,N57Response 
  cfw_log("identify ECU=%02X rc=%d nrc=%02X %s bytes=%u",p->target,rc,r->nrc,rc?"-":(*kwp?"KWP":"UDS"),r->size);
  return rc;
 }
+#define SLOTS_SENT (N57_BOOST+3u+(N57_SIGNALS-N57_BATT_V))
+/* A job that only gives battery values: not every engine ECU has them. */
+static int optional_job(const N57Profile *p,unsigned job)
+{
+ unsigned i;
+ for(i=0;i<p->count;i++)if(p->reads[i].job==job && p->reads[i].signal>=N57_BATT_V)return 1;
+ return 0;
+}
+static N57Mask job_signals(const N57Profile *p,unsigned job)
+{
+ unsigned i;N57Mask mask=0;
+ for(i=0;i<p->count;i++)if(p->reads[i].job==job)mask|=N57_BIT(p->reads[i].signal);
+ return mask;
+}
 /* Goes on where the queue was full. Every value, status and result is sent again and again. */
 static void publish(const N57Model *m,const char *status,
                     const char *identity,unsigned *cursor)
@@ -70,15 +84,16 @@ static void publish(const N57Model *m,const char *status,
   const N57Sample *rpm=&m->sample[N57_RPM],*torque=&m->sample[N57_TORQUE];
   int pair=rpm->quality==N57_VALID && torque->quality==N57_VALID &&
            rpm->stamp==torque->stamp && rpm->source==torque->source;
-  if(slot==N57_TORQUE && pair){*cursor=(*cursor+1u)%(N57_BOOST+3u);continue;}
+  if(slot==N57_TORQUE && pair){*cursor=(*cursor+1u)%SLOTS_SENT;continue;}
   if(slot==N57_RPM && pair)snprintf(b,sizeof b,"N57/1 P %.9g %.9g %lu %u",rpm->value,torque->value,(unsigned long)rpm->stamp,rpm->source);
   else if(slot<N57_BOOST)n57_wire_sample(b,sizeof b,slot,&m->sample[slot]);
+  else if(slot>=N57_BOOST+3u){unsigned id=N57_BATT_V+slot-(N57_BOOST+3u);n57_wire_sample(b,sizeof b,id,&m->sample[id]);}
   else if(slot==N57_BOOST)snprintf(b,sizeof b,"N57/1 T %.95s",status);
   else if(slot==N57_BOOST+1 && !m->available)snprintf(b,sizeof b,"N57/1 I %.95s",identity);
   else if(slot==N57_BOOST+1)snprintf(b,sizeof b,"N57/1 CAP %llx %u %.95s",(unsigned long long)m->available,m->secondary,identity);
   else snprintf(b,sizeof b,"N57/1 LOGSTATE %u %u",m->logging,m->log_error);
   if(n57_link_send(N57_TO_VIEW,b))break;
-  *cursor=(*cursor+1u)%(N57_BOOST+3u);
+  *cursor=(*cursor+1u)%SLOTS_SENT;
  }
 }
 /* CFW_DATA has a profile the user installed; CFW_ASSET the ones of the app. */
@@ -93,6 +108,7 @@ void n57_collect(void *unused)
  /* switched: read the other way (direct or F303) since the profile's own way failed. silent: blocks
     in a row without a usable answer, on an ECU that never gave one. */
  unsigned char switched[N57_PROFILE_READS];unsigned silent=0;static ReadFault fault[N57_PROFILE_READS];
+ unsigned char missed[N57_PROFILE_READS]; /* battery jobs: answers without a value, in a row */
  unsigned block_ok=0,block_mute=0; /* F303 worked once; F303 left without answer */
  /* length: data bytes of each job's own reply, known after its first read. */
  unsigned char length[N57_PROFILE_READS];N57Group group;unsigned group_limit=N57_GROUP_JOBS,group_failures=0;
@@ -101,6 +117,7 @@ void n57_collect(void *unused)
  (void)unused;
  n57_init(&m,0);m.available=0;memset(&log,0,sizeof log);memset(due,0,sizeof due);memset(refused,0,sizeof refused);
  memset(switched,0,sizeof switched);memset(fault,0,sizeof fault);memset(length,0,sizeof length);
+ memset(missed,0,sizeof missed);
  memset(&group,0,sizeof group);memset(&control,0,sizeof control);
  n57_session_init(&diag);
  strcpy(status,"Falta perfil ECU verificado");strcpy(identity,"Sin identificacion verificada");
@@ -176,13 +193,14 @@ void n57_collect(void *unused)
     if(engine)snprintf(identity,sizeof identity,"%s / %s %s",engine->diesel?"DDE":"DME",engine->name,engine->family);
     if(same || engine_select(&profile,&response,engine)){
      if(!same){
-      memset(refused,0,sizeof refused);memset(switched,0,sizeof switched);silent=0;
+      memset(refused,0,sizeof refused);memset(switched,0,sizeof switched);silent=0;memset(missed,0,sizeof missed);
       memset(fault,0,sizeof fault);block_ok=block_mute=0;memset(m.sample,0,sizeof m.sample);
       memset(length,0,sizeof length);memset(&group,0,sizeof group);group_limit=N57_GROUP_JOBS;group_failures=0;
       known_size=response.size<=sizeof known?response.size:0u;memcpy(known,response.bytes,known_size);
      }
      if(!engine)snprintf(identity,sizeof identity,"ECU / %.63s",profile.name);
      m.available=engine_signals(&profile,engine);
+     {unsigned j;for(j=0;j<profile.job_count;j++)if(refused[j]>=2u && optional_job(&profile,j))m.available&=~job_signals(&profile,j);}
      group.defined=0;
      automatic=0;ready=1;strcpy(status,"ECU identificada / valores de solo lectura");
     }else {m.available=0;valid_profile=0;n57_session_close(&diag);strcpy(status,"ECU sin perfil de lectura compatible");}
@@ -237,6 +255,16 @@ void n57_collect(void *unused)
      due[at]=cfw_time_ms();next=(at+1u)%profile.job_count;
      for(i=0;i<profile.count;i++)if(profile.reads[i].job==at && !r && (readable>>profile.reads[i].signal&1u))
       n57_sample(&m,profile.reads[i].signal,values[i],due[at],N57_DIAG);
+     if(r && optional_job(&profile,at)){
+      /* Left alone: no other way of asking, no reconnection. After three the value is hidden. */
+      note_fault(&fault[at],&log,&profile.jobs[at],r,&response);
+      if((r==1?response.nrc!=0x21:(r==2 || diag.opened)) && ++missed[at]>=3u){
+       refused[at]=2;m.available&=~job_signals(&profile,at);
+       cfw_log("diagnostic job %u: the engine ECU does not give this value, hidden",at);
+      }
+      worked=1;break;
+     }
+     if(!r)missed[at]=0;
      if(r)note_fault(&fault[at],&log,&profile.jobs[at],r,&response);
      else {
       /* This ECU gives the value outside F303 only: a group would fail too. */

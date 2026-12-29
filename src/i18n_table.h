@@ -1,4 +1,8 @@
 /* English, German, French, Italian; ASCII only (the fonts have nothing else). Longest first. */
+    {"Battery temperature","Batterietemperatur","Temperature batterie","Temperatura batteria"},
+    {"Battery voltage","Batteriespannung","Tension batterie","Tensione batteria"},
+    {"Battery current","Batteriestrom","Courant batterie","Corrente batteria"},
+    {"Charging target","Soll-Ladespannung","Tension de charge","Tensione di carica"},
     {"Up/down: gauge   Right: set favorite   Left: change slot","Auf/ab: Anzeige   Rechts: Favorit   Links: Platz","Haut/bas: jauge   Droite: favori   Gauche: place","Su/giu: strumento   Destra: preferito   Sinistra: posto"},
     {"No reply from the ECU / switch the ignition on","Keine Antwort / Zuendung einschalten","Pas de reponse / mettez le contact","Nessuna risposta / accendere il quadro"},
     {"No verified ECU profile / engine not queried","Kein gepruftes Profil / Motor nicht abgefragt","Aucun profil verifie / moteur non interroge","Nessun profilo verificato / motore non interrogato"},
