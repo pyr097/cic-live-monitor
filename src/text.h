@@ -2,16 +2,6 @@
 #include <string.h>
 static const struct {const char *es,*en;} translations[]={
     {"Volver a las pantallas de serie","Back to the standard screens"},
-#ifdef N57_BMW_LIST_TEXT /* menu entry and BMW lists */
-    {"Este motor no da estos valores","This engine does not provide these values"},
-    {"Segunda centralita de motor","Second engine ECU"},
-    {"Vista grafica","Graphic view"},
-    {"Registro CSV","CSV log"},
-    {"Inactiva","Inactive"},
-    {"Averias","Fault codes"},
-    {"Volver","Back"},
-    {"AVISO","WARNING"},
-#endif
     {"mg/ciclo","mg/cycle"},
     {"Temperatura bateria","Battery temperature"},
     {"Corriente bateria","Battery current"},
@@ -42,12 +32,10 @@ static const struct {const char *es,*en;} translations[]={
     {"Sin identificacion verificada","Identity not verified"},
     {"AVISO PERSONAL / refrigerante","CUSTOM WARNING / coolant"},
     {"Reiniciar maximos de sesion","Reset session peaks"},
-    {"Aviso personal refrigerante","Coolant warning"},
     {"Falta perfil ECU verificado","No verified ECU profile"},
 #ifndef N57_PRODUCTION
     {"N57 3.0 / datos simulados","N57 3.0 / simulated data"},
 #endif
-    {"Registro CSV: desactivado","CSV logging: off"},
     {"Exportar registros a USB","Export logs to USB"},
     {"Importar pantallas del USB","Import screens from USB"},
     {"no hay CFW_DATA/n57-monitor/screens.txt","no CFW_DATA/n57-monitor/screens.txt"},
@@ -68,11 +56,9 @@ static const struct {const char *es,*en;} translations[]={
     {"linea fuera de lugar","line in the wrong place"},
     {"linea","line"},
     {"AVISO PERSONAL / aceite","CUSTOM WARNING / oil"},
-    {"Registro CSV: activado","CSV logging: on"},
     {"AVISO PERSONAL / turbo","CUSTOM WARNING / boost"},
     {"Aviso personal aceite","Oil warning"},
     {"Sin maximo registrado","No peak recorded"},
-    {"Aviso personal turbo","Boost warning"},
     {"Turbo objetivo abs.","Target boost (abs.)"},
     {"ECU sin identificar","ECU not identified"},
     {"Desde regeneracion","Since regeneration"},
@@ -85,8 +71,6 @@ static const struct {const char *es,*en;} translations[]={
     {"Turbo relativo","Boost (gauge)"},
     {"Rail objetivo","Target rail pressure"},
     {"Refrigerante","Coolant"},
-    {"Potencia: hp","Power: hp"},
-    {"Potencia: kW","Power: kW"},
     {"Atmosferica","Atmospheric pressure"},
     {"Caudal aire","Air flow"},
     {"Entrada DPF","DPF inlet"},
@@ -101,11 +85,6 @@ static const struct {const char *es,*en;} translations[]={
     {"Mariposa","Throttle"},
     {"Baja presion gasolina","Low fuel pressure"},
     {"Gasolina","Petrol"},
-    {"Presentacion: relojes","Layout: gauges"},
-    {"Presentacion: digital","Layout: digital"},
-    {"Presentacion: barras","Layout: bars"},
-    {"Presentacion: minima","Layout: minimal"},
-    {"Presentacion: 0-100","Layout: 0-100"},
     {"Correccion","Correction"},
     {"Diagnosis","Diagnostics"},
     {"Par motor","Engine torque"},
@@ -114,7 +93,6 @@ static const struct {const char *es,*en;} translations[]={
     {"Admision","Intake"},
     {"favorito","favorite"},
     {"Inactiva","Inactive"},
-    {"Mariposa","Throttle"},
     {"Ajustes","Settings"},
     {"Aceite","Oil"},
     {"Escape","Exhaust"},
@@ -124,9 +102,6 @@ static const struct {const char *es,*en;} translations[]={
     {"Activa","Active"},
     {"Motor","Engine"},
     {"de 3","of 3"},
-#ifdef N57_BMW_LIST_TEXT
-    {"Desde","From"},
-#endif
 };
 static int letter(char c){return (c>='a' && c<='z') || (c>='A' && c<='Z');}
 static const char *display_text(const char *s,int spanish,char *out,size_t cap)

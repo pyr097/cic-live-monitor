@@ -6,6 +6,8 @@ Versions follow `N57_VERSION` in `include/n57/core.h`.
 
 - Bars, shift lights and the dials of your own pages move at the same steady speed as the needles of the Live dials,
   instead of jumping or slowing into each new value. They jump again while frames are slow.
+- Code tidy-up with no change on screen: the BMW lists, switched off since the start of this fork, are removed
+  (`src/bmw.c`), together with unused texts and functions.
 
 ## 0.9.1 Release 6 (0.9.1.6)
 
@@ -15,7 +17,6 @@ Car app:
   available" in small boxes and chart legends), in all five languages. Before, the box showed `--` for good.
 
 Screen editor:
-
 
 - The preview is rebuilt from the current app: the new look, the Live, Monitor, DPF and Charts pages, and the Faults tab.
 - Fixed: after the Faults page was added, your own pages were previewed with the wrong page number.

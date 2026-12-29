@@ -3,13 +3,13 @@
 ## Boundaries
 
 Live Monitor is an isolated CFW app (`type=app`, one `app.so`, framework ABI 7) in the **Vehicle information** section. CFW runs
-it in a process of its own and gives it everything it uses: the BMW lists, keys, LVGL screen, files, a background job and the
+it in a process of its own and gives it everything it uses: the entry row, keys, LVGL screen, files, a background job and the
 car. It links no library and uses no QNX header. There is no link with Android Auto.
 
 | Part | Thread | Contains |
 |---|---|---|
-| `src/main.c` | app | entry menu, BMW pages, graphic view, engine session |
-| `src/bmw.c`, `src/ui.c` | app | rows of the BMW lists; LVGL pages |
+| `src/main.c` | app | the entry, the screen, engine session |
+| `src/ui.c` | app | LVGL pages |
 | `src/client.c` | app | applies the messages of the collector and sends commands |
 | `src/screens.c` | app | reads and checks the screens file; no files, no LVGL |
 | `src/screens_ui.h` | app | draws the pages of that file, part of `src/ui.c` |
@@ -21,21 +21,13 @@ car. It links no library and uses no QNX header. There is no link with Android A
 
 ## Lifecycle
 
-- The entry opens the menu of views. Nothing is sent to the car until a view opens.
-- The first view starts the collector as a CFW job. Both views share one model, so changing from one to the other keeps the values.
-- While no view is in front (menu, camera, PDC, another BMW page) nothing is read, except a CSV log in progress. After 20 s the
-  collector ends; the next view starts it again.
-- Back leaves the graphic view and returns to the menu. The screen belongs to CFW, which takes it away for the camera and PDC.
+- The entry opens the monitor itself. Nothing is sent to the car until it opens.
+- Opening it starts the collector as a CFW job.
+- While it is not in front (menu, camera, PDC, another BMW page) nothing is read, except a CSV log in progress and what the
+  pop-ups need. After 20 s the collector ends; opening the monitor starts it again.
+- Back leaves the monitor. The entry then shows one row, **Live Monitor**, which opens it again. The screen belongs to CFW,
+  which takes it away for the camera and PDC.
 - If the app fails, CFW ends its process and gives the screen back. The BMW interface is not affected.
-
-## BMW lists
-
-The rows below **Graphic view** open the list screen of CFW (`cfw_hmi_screen`).
-
-- `src/bmw.c` turns the model into rows and applies a press. It makes no CFW call and does no I/O.
-- `src/main.c` builds the rows every 500 ms and sends them only when they differ from the painted ones.
-- A press refers to the rows that were painted, not to the current ones.
-- `settings.ini` is written by the app thread when a setting changes.
 
 ## Messages
 
@@ -111,9 +103,9 @@ signals the engine has, for the layouts and for the reads.
 
 ## Screens of the user
 
-`N57Model.screens` points to the accepted file, or is NULL. Graphic pages are numbered from `N57_PAGES` and lists from
-`N57_USER_LIST`, so the standard pages keep their numbers and their code. The import parses the whole file before it replaces the
-copy in `CFW_DATA`. One value per second of every signal is kept while the graphic view is open, for the charts of these pages.
+`N57Model.screens` points to the accepted file, or is NULL. Its pages are numbered from `N57_PAGES`, so the standard pages keep
+their numbers and their code. Lists in the file are checked but not shown. The import parses the whole file before it replaces the
+copy in `CFW_DATA`. One value per second of every signal is kept while the monitor is open, for the charts of these pages.
 
 ## Web
 

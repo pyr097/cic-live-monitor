@@ -198,7 +198,6 @@ static unsigned next_setting(const N57Model *m,unsigned index,int forward)
 unsigned n57_visible(const N57Model *m,unsigned page)
 {
  N57Mask mask=m->available;
- if(page>=N57_USER_LIST)return 1;
  if(page>=N57_PAGES)return mask && user_page(m,page);
  if(page==N57_DPF)return !!(mask & (N57_FILTER_MASK|N57_PETROL_MASK));
  if(page==N57_ENGINE)return !!(mask & N57_ENGINE_MASK);
@@ -400,13 +399,6 @@ unsigned n57_page_signals(const N57Model *m,unsigned page,unsigned ids[N57_PAGE_
   for(i=0;i<m->mon_count && i<N57_PAGE_SLOTS;i++)if(m->available>>m->mon[i]&1u)ids[n++]=m->mon[i];
   if(!n)for(i=0;i<sizeof engine/sizeof *engine;i++)if(m->available>>engine[i]&1u)ids[n++]=engine[i];
   return n;
- }
- if(page>=N57_USER_LIST){
-  const N57UserList *l;
-  if(!m->screens || page-N57_USER_LIST>=m->screens->lists)return 0;
-  l=&m->screens->list[page-N57_USER_LIST];
-  for(i=0;i<l->count;i++)ids[i]=l->signal[i];
-  return l->count;
  }
  if(p){
   N57Mask seen=0;unsigned k;

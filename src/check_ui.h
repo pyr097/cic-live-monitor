@@ -1,5 +1,4 @@
 /* The engine check and the pull recorder. Included by ui.c. */
-#define ON_BORDER 0x7fd4ff
 static lv_obj_t *righted(lv_obj_t *o){lv_obj_set_style_text_align(o,LV_TEXT_ALIGN_RIGHT,0);return o;}
 static lv_obj_t *fit(lv_obj_t *o){fit_caption(o);return o;}
 static const char *verdict_text(const N57Model *m,unsigned verdict)

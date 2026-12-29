@@ -406,7 +406,7 @@ More detail:
 
 - [Architecture](docs/architecture.md): threads, messages, data model, rendering
 - [Diagnosis and profiles](docs/diagnosis.md): route, jobs, profile format, generating profiles
-- [The screens file](docs/screens.md): format of your own pages and lists
+- [The screens file](docs/screens.md): format of your own pages
 - [Building and packaging](docs/building.md)
 - [Changelog](docs/CHANGELOG.md)
 

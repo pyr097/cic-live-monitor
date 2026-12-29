@@ -35,7 +35,7 @@ checks). Neither proves behaviour in a vehicle.
 | Model, TTL, derived values (boost, power) | pass | n/a |
 | Messages, commands, snapshots | pass | n/a |
 | Profile v1/v2/v3 parser, decoding vs EdiabasLib (26 signals, 224 comparisons) | pass | n/a |
-| Menu, BMW pages, covered page, session kept and restarted, settings, graphic view | pass | n/a |
+| Entry, covered screen, session kept and restarted, settings, screens of the user | pass | n/a |
 | Screens file: parser with limits, errors and random input (ASan and UBSan), import, refusal and return to the standard screens | pass | n/a |
 | Pages of the screens file at 800 and 1280; standard pages identical, pixel by pixel, to 0.8.0 except Settings | pass | n/a |
 | Web editor preview against the same pages drawn by the PC test, pixel by pixel | pass | n/a |

@@ -47,7 +47,6 @@ int bd_has_back(BdApp *a);
 int bd_select(BdApp *a, int row);
 /* Test hooks. */
 int bd_idle(BdApp *a);
-unsigned bd_ecu_count(BdApp *a);
 int bd_kind(BdApp *a, int row);
 int bd_group(BdApp *a, int row);
 int bd_page(BdApp *a);

@@ -22,7 +22,7 @@ import zlib
 ROOT=Path(__file__).resolve().parents[1]
 LOCK=json.loads((ROOT/'dependencies.lock.json').read_text())
 sys.path.insert(0,str(ROOT/'tools'))
-SOURCES=['main','link','car','collector','storage','profile','transport','control','client','bmw','core','place','screens','ui','faults/app','faults/catalog','faults/proto','faults/transport','faults/view','fonts/font16','fonts/font24','i18n','watch','timer','check']
+SOURCES=['main','link','car','collector','storage','profile','transport','control','client','core','place','screens','ui','faults/app','faults/catalog','faults/proto','faults/transport','faults/view','fonts/font16','fonts/font24','i18n','watch','timer','check']
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 

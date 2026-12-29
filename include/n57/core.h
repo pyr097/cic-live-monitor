@@ -36,7 +36,6 @@ typedef unsigned long long N57Mask; /* one bit per signal: more than 32 signals 
 #define N57_DRIVE_SLOTS 6
 #define N57_PAGE_SLOTS 20 /* most values on one page */
 #define N57_TABS 10       /* most pages of the graphic view: 8 of the user and Settings */
-#define N57_USER_LIST 32u /* page number of the first list of the user; his graphic pages start at N57_PAGES */
 #define N57_BATT_MASK N57_RANGE(N57_BATT_V,N57_SIGNALS)
 #define N57_ENGINE_MASK (N57_BATT_MASK|N57_BIT(N57_MAP)|N57_RANGE(N57_BOOST_TARGET,N57_EGT)|N57_RANGE(N57_PEDAL,N57_IGNITION))
 #define N57_EXPORT_MASK N57_RANGE(N57_DPF_DIFF_FLT,N57_BATT_V)

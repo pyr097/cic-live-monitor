@@ -684,13 +684,6 @@ int bd_idle(BdApp *a)
     return idle;
 }
 
-unsigned bd_ecu_count(BdApp *a)
-{
-    unsigned n;
-    cfw_lock(); n = a->n; cfw_unlock();
-    return n;
-}
-
 /* ---- for a screen that draws the rows itself (Live Monitor) --------------- */
 
 /* 0 text, 1 moves about, 2 reads the car, 3 asks to clear, 4 clears. */

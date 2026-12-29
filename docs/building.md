@@ -24,7 +24,7 @@ python tools/build.py --host-test
 | Profile and storage | `test_profile_storage.c`, `test_jobs.py` |
 | Transport (simulated servers) | `test_moip.py`, `test_tas.py`, `test_transport_backend.*`, `test_diag.py` |
 | UI and rendering (real LVGL, 1280x480 and 800x480) | `test_ui.c`, `test_host.py` |
-| Menu, BMW pages, graphic view and engine session | `test_main.c` |
+| Entry, screen and engine session | `test_main.c` |
 | Collector against a simulated car, through the shared service of CFW (Linux only) | `test_linux_runtime.py` |
 | Screens file, position and speed | `test_screens.*`, `test_place.c` |
 | Web: file format, analyzer, preview against the app (Node.js) | `test_web.py`, `tests/web/` |
