@@ -2,6 +2,11 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.1 Release 7 (0.9.1.7)
+
+- Bars, shift lights and the dials of your own pages move at the same steady speed as the needles of the Live dials,
+  instead of jumping or slowing into each new value. They jump again while frames are slow.
+
 ## 0.9.1 Release 6 (0.9.1.6)
 
 Car app:

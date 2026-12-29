@@ -219,6 +219,7 @@ static void user_update(N57Ui *u,const N57Model *m,uint32_t now)
   if(w->kind==N57_W_CHART){if(s->chart)user_series(u,w,s);continue;}
   valid=n57_valid(m,id,now);v=valid?(float)n57_display_value(m,id):s->min;
   part=(v-s->min)/(s->max-s->min);part=part<0?0:part>1?1:part;
+  if(s->bar || s->segments || s->gauge)part=glide(&s->glide,part,valid,u->ease,now);
   if(s->value){
    if(valid)value_text(m,id,s->gauge!=NULL,b);else strcpy(b,"--");
    set_color(s->value,!valid?MUTED:w->colored?w->color:id==N57_OIL && oil_cold(m,now)?COLD:TEXT);
@@ -237,12 +238,7 @@ static void user_update(N57Ui *u,const N57Model *m,uint32_t now)
   }
   if(s->gauge){
    float target=(s->min+part*(s->max-s->min))*s->scale;int value,cached;
-   if(s->cached==-1 || s->cached==-2 || !valid || !u->ease)s->needle_at=target;
-   else {
-    float step=(target-s->needle_at)*0.45f;
-    s->needle_at=step<0.5f && step>-0.5f?target:s->needle_at+step;
-   }
-   value=(int)(s->needle_at<0?s->needle_at-0.5f:s->needle_at+0.5f);cached=valid?value-(int)(s->min*s->scale):-2;
+   value=(int)(target<0?target-0.5f:target+0.5f);cached=valid?value-(int)(s->min*s->scale):-2;
    if(cached==-1)cached=0;
    if(s->cached==cached)continue;
    if((s->cached==-2)!=(cached==-2) || s->cached==-1){s->needle->opa=valid?LV_OPA_COVER:LV_OPA_TRANSP;lv_obj_invalidate(s->gauge);}

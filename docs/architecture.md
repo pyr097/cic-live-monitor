@@ -100,8 +100,8 @@ The app draws on the LVGL display of CFW, which has the size of the CIC overlay 
 - **Direct mode**: LVGL draws straight into the frame that CFW presents, without an intermediate buffer or copy.
 - **Partial repaint**: pages are rebuilt only when their content changes (page, layout, units, language,
   ECU). Values, needles, shift lights and bars repaint only their own area.
-- **Gliding needles**: gauge needles ease toward each new sample every frame. When the average frame
-  takes longer than 40 ms they switch to jumping to each sample, and glide again below 25 ms.
+- **Gliding needles and bars**: needles, bars and shift lights cross to each new sample at a steady speed, in
+  100 to 450 ms. When the average frame takes longer than 40 ms they jump to each sample, and glide again below 25 ms.
 - **Flat fills**: panels use solid colours; captions, values and accents are plain text and rectangles.
 - Every five seconds the app logs `perf: fps draw max kpx easing` to the CFW plugin log.
 

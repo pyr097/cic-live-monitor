@@ -470,8 +470,24 @@ int main(int argc,char **argv){
   assert(!n57_ui_init(&gu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
   n57_sample(&g,N57_TORQUE,100,1000,N57_DEMO);n57_ui_update(&gu,&g,1000);
   n57_sample(&g,N57_TORQUE,300,1200,N57_DEMO);
-  for(t=0;t<5;t++){n57_ui_update(&gu,&g,1200+t*50);at[t]=gu.needle_shown[1];}
+  for(t=0;t<5;t++){n57_ui_update(&gu,&g,1200+t*50);at[t]=gu.needle_glide[1].shown;}
   assert(at[0]==100 && at[1]==150 && at[2]==200 && at[3]==250 && at[4]==300);
+  n57_ui_finish(&gu);
+ }
+ { /* Bars, shift lights and dials of an own page cross from one sample to the next at a steady speed. */
+  static const char text[]="LIVESCREENS 1\npage \"G\"\ngauge rpm 0 0 4 5 min=0 max=1000\nbar rpm 4 0 4 2 min=0 max=1000\nshift rpm 0 5 12 1 max=1000\n";
+  static N57Screens own;static N57Ui gu;static N57Model g;unsigned t,line,lit[5];int bar[5];
+  assert(!n57_screens_parse(text,sizeof text-1,&own,&line));
+  n57_init(&g,1);n57_demo(&g,1000);n57_tick(&g,1000);g.screens=&own;g.page=N57_PAGES;
+  assert(!n57_ui_init(&gu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
+  n57_sample(&g,N57_RPM,200,1000,N57_DEMO);n57_ui_update(&gu,&g,1000);
+  assert(lv_bar_get_value(gu.widget[1].bar)==200);
+  n57_sample(&g,N57_RPM,1000,1200,N57_DEMO);
+  for(t=0;t<5;t++){n57_ui_update(&gu,&g,1200+t*50);bar[t]=lv_bar_get_value(gu.widget[1].bar);lit[t]=gu.widget[2].lit;}
+  for(t=1;t<5;t++)assert(bar[t]>bar[t-1] && lit[t]>lit[t-1]);
+  assert(bar[4]==1000 && lit[4]==gu.widget[2].segments && gu.widget[0].cached==1000);
+  gu.ease=0;n57_sample(&g,N57_RPM,100,1500,N57_DEMO);n57_ui_update(&gu,&g,1500);
+  assert(lv_bar_get_value(gu.widget[1].bar)==100); /* slow frames: no glide */
   n57_ui_finish(&gu);
  }
  n57_ui_finish(&ui);lv_disp_remove(display);free(pixels);

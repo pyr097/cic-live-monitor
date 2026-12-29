@@ -2,11 +2,14 @@
 #define N57_UI_H
 #include "screens.h"
 #include "lvgl/lvgl.h"
+/* A bar, a dial or a row of shift lights on its way to the latest sample; all zero: nothing shown yet. */
+typedef struct { float shown,from,to; uint32_t at,ms; } N57Glide;
 /* What a widget of the user has on the screen (screens.h). */
 typedef struct {
  lv_obj_t *value,*bar,*gauge,*chart,*seg[24];
  lv_meter_indicator_t *needle;lv_chart_series_t *series[3];const lv_font_t *font;
- float min,max,scale,needle_at;int cached,decimals; /* in the unit on screen; scale: integers of the dial per unit */
+ float min,max,scale;int cached,decimals; /* in the unit on screen; scale: integers of the dial per unit */
+ N57Glide glide; /* 0..1 of the scale */
  unsigned segments,lit,drawn,every;
 } N57UserUi;
 #define N57_NO_VALUE -1e9f
@@ -26,6 +29,7 @@ typedef struct {
  float bar_min[N57_SIGNALS],bar_max[N57_SIGNALS];
  lv_obj_t *seg[24]; /* RPM shift lights */
  unsigned seg_count,seg_lit;
+ N57Glide bar_glide[N57_SIGNALS],seg_glide;
  unsigned sport; /* the Driving gauges are the Sport dials */
  N57Slant slant[4];unsigned slants; /* the bars of the Bars layout */
  lv_obj_t *peak[2]; /* session peaks on the Sport dials */
@@ -33,10 +37,8 @@ typedef struct {
  unsigned long key,chart_key; /* rebuild / chart refresh only when these change */
  int needle_value[2];
  char fps_text[16];
- float needle_shown[2];
- float needle_from[2],needle_to[2];   /* the glide towards the latest sample */
- uint32_t needle_at[2],needle_for[2]; /* when it began and how long it takes, ms */
- unsigned ease; /* 1: needles glide every frame; 0: jump to each sample (slow frames) */ /* eased needle position, value units */
+ N57Glide needle_glide[2];
+ unsigned ease; /* 1: needles and bars glide every frame; 0: they jump to each sample (slow frames) */
  const N57UserPage *user;N57UserUi widget[N57_USER_WIDGETS]; /* page of the user in front, or NULL */
  float trace[N57_DPF_DIFF_FLT][N57_HISTORY]; /* one value a second, for the charts of the user */
  unsigned trace_head,trace_count,trace_bank,traced;N57Mask trace_mask;uint32_t trace_stamp;

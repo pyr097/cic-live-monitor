@@ -11,7 +11,7 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.1.
-The current build is **0.9.1 Release 6** (version 0.9.1.6). Compared with the original:
+The current build is **0.9.1 Release 7** (version 0.9.1.7). Compared with the original:
 
 **Look**
 
@@ -22,7 +22,7 @@ The current build is **0.9.1 Release 6** (version 0.9.1.6). Compared with the or
 - Power and torque never go below zero on the Gauges and Bars layouts, and no bar does.
 - The highest power and torque of the session are shown under the live numbers.
 - Oil temperature is blue while the oil is cold, up to 74 °C, wherever it is shown.
-- Needles and bars glide at a steady speed between samples.
+- Needles, bars and shift lights glide at a steady speed between samples, on your own screens too.
 - Larger tab names, and captions that shorten themselves instead of being cut off.
 
 **Functions**
@@ -114,7 +114,7 @@ engine control unit asks of the alternator). Groups A have all four, B and D onl
 
 ## Live layouts
 
-Move the controller up or down on the Live tab to switch layouts, or use **Settings > Layout**. The choice is remembered.
+Move the controller up or down on the Live tab to switch layouts, or use **Settings > Layout**. A clean install starts on **Gauges**, and the choice is remembered.
 Engines without boost, torque or oil temperature show other signals they do have in their place.
 
 | Gauges | Digital |
@@ -357,7 +357,7 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier 0.9.1 of this fork or of the original is **updated automatically** to 0.9.1.6 when the stick is inserted;
+   An earlier 0.9.1 of this fork or of the original is **updated automatically** to 0.9.1.7 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 

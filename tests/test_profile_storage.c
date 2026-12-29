@@ -36,6 +36,7 @@ int main(void){
  assert(n57_profile_load("out/host/test.profile",&p,err,sizeof err)<0);
  strcpy(fake_folder[CFW_DATA],"out/host/data");strcpy(fake_folder[CFW_USB],"out/host/usb");
  assert(n57_settings_load(&m)<0);
+ n57_init(&n,0);assert(n57_settings_load(&n)<0 && n.layout==0); /* a clean install starts on the Gauges layout */
  n57_init(&m,1);m.units_cv=0;m.favorites[0]=N57_RAIL;
  assert(n57_settings_save(&m)==0);
  n57_init(&n,1);assert(n57_settings_load(&n)==0);

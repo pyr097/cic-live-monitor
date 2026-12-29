@@ -117,7 +117,8 @@ static void fit_caption(lv_obj_t *o)
 static lv_obj_t *caps(lv_obj_t *o)
 {
  char t[128];const char *s=lv_label_get_text(o);size_t i;
- for(i=0;s[i] && i<sizeof t-1;i++)t[i]=(char)(s[i]>='a' && s[i]<='z'?s[i]-32:s[i]);t[i]=0;
+ for(i=0;s[i] && i<sizeof t-1;i++)t[i]=(char)(s[i]>='a' && s[i]<='z'?s[i]-32:s[i]);
+ t[i]=0;
  lv_label_set_text(o,t);lv_obj_set_style_text_letter_space(o,1,0);fit_caption(o);return o;
 }
 static unsigned accent(unsigned id){(void)id;return ACCENT;}
@@ -220,6 +221,22 @@ static lv_obj_t *raw_label(lv_obj_t *p,const char *s,int x,int y,int w,const lv_
 /* The shortest and longest glide: a lone change still moves quickly, a slow car never lags far. */
 #define NEEDLE_MIN_MS 100u
 #define NEEDLE_MAX_MS 450u
+/* The same steady speed as the needles of the Sport dials, for everything else that moves. Without a value,
+ * or while frames are slow (ease 0), it jumps; the first value after that is shown at once. */
+static float glide(N57Glide *g,float target,int valid,unsigned ease,uint32_t now)
+{
+ uint32_t gone;
+ if(!valid || !ease || !g->ms){
+  g->shown=g->from=g->to=target;g->at=now;g->ms=valid?NEEDLE_MIN_MS:0;return target;
+ }
+ if(target!=g->to){
+  uint32_t apart=now-g->at;
+  g->ms=apart<NEEDLE_MIN_MS?NEEDLE_MIN_MS:(apart>NEEDLE_MAX_MS?NEEDLE_MAX_MS:apart);
+  g->from=g->shown;g->to=target;g->at=now;
+ }
+ gone=now-g->at;
+ return g->shown=gone>=g->ms?target:g->from+(target-g->from)*(float)gone/(float)g->ms;
+}
 #include "slant.h"
 static void drive_layout(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count,int top,int bottom)
 {
@@ -329,6 +346,7 @@ static void build_page(N57Ui *u,const N57Model *m)
  memset(u->needle,0,sizeof u->needle);
  memset(u->value_fonts,0,sizeof u->value_fonts);memset(u->bars,0,sizeof u->bars);
  memset(u->seg,0,sizeof u->seg);u->seg_count=u->seg_lit=0;
+ memset(u->needle_glide,0,sizeof u->needle_glide);memset(u->bar_glide,0,sizeof u->bar_glide);memset(&u->seg_glide,0,sizeof u->seg_glide);
  u->timer_time=u->timer_speed=u->timer_note=u->timer_every=NULL;
  u->sport=u->slants=0;u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
  memset(u->series,0,sizeof u->series);u->chart=NULL;u->fps=NULL;u->detail=NULL;u->page=m->page;u->detail_id=m->detail;
@@ -531,15 +549,18 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
  user_trace(u,m,now);
  if(u->user)user_update(u,m,now);
  for(i=0;i<N57_SIGNALS;i++)if(u->bars[i]){
-  float v=n57_valid(m,i,now)?(float)n57_display_value(m,i):u->bar_min[i];
+  int valid=n57_valid(m,i,now),pos;
+  float v=valid?(float)n57_display_value(m,i):u->bar_min[i];
   float f=(v-u->bar_min[i])/(u->bar_max[i]-u->bar_min[i]);
-  int pos=f<0?0:(f>1?1000:(int)(f*1000.0f));
+  f=glide(&u->bar_glide[i],f<0?0:(f>1?1:f),valid,u->ease,now);pos=(int)(f*1000.0f);
   if(lv_bar_get_value(u->bars[i])!=pos)lv_bar_set_value(u->bars[i],pos,LV_ANIM_OFF);
  }
  if(u->seg_count){
-  float v=n57_valid(m,N57_RPM,now)?(float)m->sample[N57_RPM].value:0.0f;
+  int valid=n57_valid(m,N57_RPM,now);
+  float v=valid?(float)m->sample[N57_RPM].value:0.0f;
   float f=(v-u->bar_min[N57_RPM])/(u->bar_max[N57_RPM]-u->bar_min[N57_RPM]);
-  unsigned lit=f<=0?0u:(f>=1?u->seg_count:(unsigned)(f*(float)u->seg_count+0.5f)),k;
+  unsigned lit,k;
+  f=glide(&u->seg_glide,f<0?0:(f>1?1:f),valid,u->ease,now);lit=(unsigned)(f*(float)u->seg_count+0.5f);
   if(lit!=u->seg_lit){
    for(k=0;k<u->seg_count;k++)if((k<lit)!=(k<u->seg_lit)){
     unsigned c=k<lit?(k*100u<u->seg_count*60u?ACCENT:(k*100u<u->seg_count*85u?RED:NEEDLE)):SEG_OFF;
@@ -555,22 +576,8 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
    float target=valid?(float)m->sample[id].value*u->dial_scale[g]:0.0f;
    if(target<(float)u->dial_min[g])target=(float)u->dial_min[g];
    if(target>(float)u->dial_max[g])target=(float)u->dial_max[g];
-   /* Move at a steady speed from where the needle is to the latest sample, taking about as long
-    * as the samples are apart: it is still travelling when the next one arrives. */
-   if(u->needle_value[g]<0 || !valid || !u->ease){
-    u->needle_shown[g]=u->needle_from[g]=u->needle_to[g]=target;u->needle_at[g]=now;u->needle_for[g]=1;
-   }else{
-    uint32_t gone;
-    if(target!=u->needle_to[g]){
-     uint32_t apart=now-u->needle_at[g];
-     u->needle_for[g]=apart<NEEDLE_MIN_MS?NEEDLE_MIN_MS:(apart>NEEDLE_MAX_MS?NEEDLE_MAX_MS:apart);
-     u->needle_from[g]=u->needle_shown[g];u->needle_to[g]=target;u->needle_at[g]=now;
-    }
-    gone=now-u->needle_at[g];
-    u->needle_shown[g]=gone>=u->needle_for[g]?target:
-      u->needle_from[g]+(target-u->needle_from[g])*(float)gone/(float)u->needle_for[g];
-   }
-   value=(int)(u->needle_shown[g]+0.5f);cached=valid?value:-2;
+   target=glide(&u->needle_glide[g],target,valid,u->ease,now);
+   value=(int)(target+0.5f);cached=valid?value:-2;
    if(u->needle_value[g]==cached)continue;
    if((u->needle_value[g]==-2)!=(cached==-2) || u->needle_value[g]==-1){
     /* visibility change: the indicator opacity is not part of the needle's own invalidation */
