@@ -6,8 +6,10 @@
 #define N57_HISTORY 301
 #define N57_HP_PER_KW 1.3410220896 /* mechanical horsepower */
 #define N57_PAGES 6
-#define N57_LAYOUTS 4 /* Driving page: gauges, digital, bars, minimal */
-#define N57_SETTINGS_ITEMS 12
+#define N57_LAYOUTS 5 /* Driving page: gauges, digital, bars, minimal, 0-100 */
+#define N57_TIMER_LAYOUT 4
+#define N57_SETTINGS_ITEMS 15 /* 12, 13, 14: the pop-ups */
+#define N57_SETTINGS_ROWS 12  /* on the screen at once */
 #define N57_WIRE_MAX 192
 enum N57Signal {
  N57_RPM, N57_COOLANT, N57_OIL, N57_MAP, N57_BARO, N57_TORQUE,
@@ -41,8 +43,11 @@ enum N57Page { N57_DRIVE, N57_ENGINE, N57_DPF, N57_CHARTS, N57_SETTINGS, N57_FAU
 enum N57Command { N57_CMD_NONE, N57_CMD_EXIT, N57_CMD_LOG, N57_CMD_EXPORT,
                   N57_CMD_IMPORT, N57_CMD_STOCK,
                   N57_CMD_MONITOR,
-                  N57_CMD_LANGUAGE }; /* the Monitor tab was rearranged: save it */ /* screens file: take the one on the USB drive, back to the usual pages */
+                  N57_CMD_LANGUAGE,
+                  N57_CMD_TIMES }; /* the Monitor tab was rearranged: save it */ /* screens file: take the one on the USB drive, back to the usual pages */
 struct N57Screens;
+struct N57Dpf;
+struct N57Timer;
 typedef struct { const char *name, *unit; double min, max; uint32_t ttl; } N57Definition;
 typedef struct { double value; uint32_t stamp; unsigned source, quality; } N57Sample;
 /* Where the car is and how fast it goes, as the CIC says. Only for the CSV log. */
@@ -71,6 +76,9 @@ typedef struct {
  const struct N57Screens *screens;unsigned screens_serial; /* pages of the user (screens.h) or NULL; serial changes with them */
  char screens_note[64];                                   /* what came of the last import */
  unsigned spanish;
+ unsigned popups;                    /* N57_POP_* */
+ unsigned dpf_at,dpf_history,times_armed; /* DPF page: 0 = History button; times_armed: clearing asked once */
+ const struct N57Dpf *dpf;const struct N57Timer *timer; /* or NULL */
 } N57Model;
 extern const N57Definition n57_definition[N57_SIGNALS];
 void n57_init(N57Model *m, int demo);

@@ -3,6 +3,8 @@
 #include "n57/ui.h"
 #include "n57/diag.h"
 #include "n57/screens.h"
+#include "n57/timer.h"
+#include "n57/watch.h"
 #include <cicfw/app.h>
 #include "cicfw/lvgl.h"
 #include <assert.h>
@@ -71,7 +73,7 @@ static void engines_drive(lv_disp_t *display,N57Ui *ui){
   }
   all=n57_needed(&m);
   for(k=0;k<count;k++)assert(m.available&N57_BIT(ids[k]) && (ids[k]>=N57_BOOST || all&N57_BIT(ids[k])));
-  for(l=0;l<N57_LAYOUTS;l++){
+  for(l=0;l<N57_TIMER_LAYOUT;l++){
    unsigned drawn=0;unsigned long h=2166136261UL;
    m.layout=l;n57_ui_update(ui,&m,1000);lv_refr_now(display);opaque();fits(ui->screen);
    for(k=0;k<N57_SIGNALS;k++)if(ui->values[k]){
@@ -172,14 +174,14 @@ int main(int argc,char **argv){
  {/* Driving presentations */
   static const char *lname[]={"gauges","digital","bars","minimal"};unsigned l;
   m.page=N57_DRIVE;
-  for(l=0;l<N57_LAYOUTS;l++){
+  for(l=0;l<N57_TIMER_LAYOUT;l++){
    m.layout=l;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
    assert(ui.values[N57_RPM] && ui.values[N57_BOOST] && ui.values[N57_POWER]);
    assert(l==0?ui.gauge[0]!=NULL:l==2?ui.slants==4:ui.seg_count>0);
    snprintf(name,sizeof name,"out/preview/drive-%s-%u.ppm",lname[l],width);image(name);
   }
   m.layout=0;assert(n57_key(&m,10,1,1)==N57_CMD_NONE && m.layout==1 && m.page==N57_DRIVE);
-  n57_key(&m,9,1,1);n57_key(&m,9,1,1);assert(m.layout==3);m.layout=0;
+  n57_key(&m,9,1,1);n57_key(&m,9,1,1);assert(m.layout==4);m.layout=0;
  }
  engines_drive(display,&ui);
  {/* Petrol: the DPF slot becomes the petrol page */
@@ -328,6 +330,39 @@ int main(int argc,char **argv){
   n57_ui_finish(&bu);
 #undef PUT
 #undef BLUE
+ }
+ { /* The 0-100 layout, the history of the filter and the settings that scroll. */
+  static N57Ui xu;static N57Model x;static N57Dpf d;static N57Timer t;char name[96];unsigned l,k;uint32_t at=1000;
+  static const N57Regen regens[]={{1798300000u,412,14,28.5f,4.1f,N57_REGEN_DONE},{1797900000u,188,6,27.0f,19.2f,N57_REGEN_STOPPED},
+   {1797500000u,455,13,29.1f,3.8f,N57_REGEN_DONE},{0,390,-1,-1,-1,N57_REGEN_UNSEEN}};
+#define SHOT(what) do{n57_ui_update(&xu,&x,at);lv_obj_update_layout(xu.screen);lv_refr_now(display);opaque();fits(xu.screen);snprintf(name,sizeof name,"out/preview/%s-%u.ppm",what,width);image(name);}while(0)
+  n57_init(&x,1);x.units_cv=1;n57_demo(&x,1000);n57_tick(&x,1000);strcpy(x.identity,"DDE / D73N57B0 N57");
+  x.dpf=&d;x.timer=&t;n57_dpf_clear(&d);
+  assert(!n57_ui_init(&xu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
+  x.page=N57_DPF;SHOT("dpf-chip");assert(has_text(xu.screen,"History"));
+  n57_key(&x,8,1,1);assert(x.dpf_history);SHOT("dpf-history-empty");
+  n57_key(&x,2,1,1);assert(!x.dpf_history && x.page==N57_DPF);
+  memcpy(d.regen,regens,sizeof regens);d.count=4;d.km=212;d.soots=5;d.serial++;
+  for(k=0;k<5;k++)d.soot[k]=(float)(21-3*k);
+  n57_key(&x,8,1,1);SHOT("dpf-history");assert(has_text(xu.screen,"Interrupted"));
+  n57_key(&x,2,1,1);n57_key(&x,10,1,1);assert(x.dpf_at==1);SHOT("dpf-selected");
+  n57_key(&x,8,1,1);assert(x.detail);n57_key(&x,2,1,1);assert(!x.detail && x.page==N57_DPF);
+  x.page=N57_DRIVE;x.layout=N57_TIMER_LAYOUT;SHOT("timer-none");assert(has_text(xu.screen,"No speed from the car yet"));
+  n57_timer_feed(&t,0,at);SHOT("timer-ready");assert(has_text(xu.screen,"Ready: drive off"));
+  for(l=1;l<=16;l++)n57_timer_feed(&t,7.5*l,at+l*500u);
+  at+=8000u;SHOT("timer-done");assert(has_text(xu.screen,"Stop to start a new run") && t.count==1);
+  assert(n57_key(&x,8,1,1)==N57_CMD_NONE && x.times_armed);SHOT("timer-clear");
+  assert(n57_key(&x,8,1,1)==N57_CMD_TIMES && !x.times_armed);
+  x.page=N57_SETTINGS;x.selected=0;SHOT("settings-top");
+  for(k=0;k<N57_SETTINGS_ITEMS;k++)n57_key(&x,10,1,1);
+  x.selected=14;SHOT("settings-end");assert(has_text(xu.screen,"Warm oil pop-up: on"));
+  k=x.popups;n57_key(&x,8,1,1);assert(x.popups==(k^N57_POP_WARM));
+  x.spanish=0;n57_language=N57_LANG_DE;x.selected=14;SHOT("settings-de");
+  x.page=N57_DPF;x.dpf_at=0;n57_key(&x,8,1,1);SHOT("dpf-history-de");n57_key(&x,2,1,1);
+  n57_language=N57_LANG_FR;x.page=N57_DRIVE;t.serial++;SHOT("timer-fr");x.page=N57_DPF;SHOT("dpf-chip-fr");
+  n57_language=N57_LANG_IT;x.page=N57_SETTINGS;SHOT("settings-it");
+  n57_language=N57_LANG_EN;n57_ui_finish(&xu);
+#undef SHOT
  }
  user_pages(display);
  { /* Faults tab: scan, open a unit, ask to clear, cancel, then clear all of it. */

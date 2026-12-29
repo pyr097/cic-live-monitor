@@ -96,7 +96,7 @@ void n57_collect(void *unused)
  unsigned block_ok=0,block_mute=0; /* F303 worked once; F303 left without answer */
  /* length: data bytes of each job's own reply, known after its first read. */
  unsigned char length[N57_PROFILE_READS];N57Group group;unsigned group_limit=N57_GROUP_JOBS,group_failures=0;
- N57Mask need=~(N57Mask)0;unsigned page=0,ready=0,valid_profile,next=0,cursor=0,failures=0,retry_ms=0;
+ N57Mask need=~(N57Mask)0;unsigned silence=0;unsigned page=0,ready=0,valid_profile,next=0,cursor=0,failures=0,retry_ms=0;
  int automatic,loaded;
  (void)unused;
  n57_init(&m,0);m.available=0;memset(&log,0,sizeof log);memset(due,0,sizeof due);memset(refused,0,sizeof refused);
@@ -124,6 +124,7 @@ void n57_collect(void *unused)
    unsigned bank;
    if(sscanf(packet,"N57/1 PAGE %u %llx %u %n",&v,&wide,&bank,&used)==3 &&
       used && !packet[used] && v<N57_PAGES && bank<=1){
+    if(v!=N57_SETTINGS && retry_ms>2000u)retry_ms=0;
     page=v;need=wide;
     if(bank!=m.secondary){
      unsigned kwp=profile.version==3;retry_ms=0;
@@ -161,7 +162,9 @@ void n57_collect(void *unused)
   if(valid_profile && !ready && (uint32_t)(now-last_id)>=retry_ms){
    int kwp=0;
    int r=identify(&diag,&profile,automatic,&response,&kwp);last_id=cfw_time_ms();
-   retry_ms=2000u;
+   /* In the background a car that does not answer is asked less often, to let it sleep. */
+   silence=r?silence+1u:0u;
+   retry_ms=page==N57_SETTINGS && silence>=5u?30000u:2000u;
    /* The answer decides the protocol; a matching installed profile is kept. */
    if(!r && automatic && (profile.version==3)!=kwp){engine_ident_profile(&profile,profile.target,kwp);known_size=0;}
    if(r)strcpy(status,r<0?"Servicio de diagnosis no disponible":"Sin respuesta de la ECU / poner contacto");
@@ -282,7 +285,7 @@ void n57_collect(void *unused)
    last_log=now;
   }
   /* Back-to-back jobs while any is due; idle polling otherwise. */
-  cfw_sleep_ms(worked?2u:20u);
+  cfw_sleep_ms(worked?2u:(page==N57_SETTINGS && !m.logging?100u:20u));
  }
  n57_session_close(&diag);n57_log_close(&log);
 }

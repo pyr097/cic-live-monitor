@@ -22,7 +22,7 @@ import zlib
 ROOT=Path(__file__).resolve().parents[1]
 LOCK=json.loads((ROOT/'dependencies.lock.json').read_text())
 sys.path.insert(0,str(ROOT/'tools'))
-SOURCES=['main','link','car','collector','storage','profile','transport','control','client','bmw','core','place','screens','ui','faults/app','faults/catalog','faults/proto','faults/transport','faults/view','fonts/font16','fonts/font24','i18n']
+SOURCES=['main','link','car','collector','storage','profile','transport','control','client','bmw','core','place','screens','ui','faults/app','faults/catalog','faults/proto','faults/transport','faults/view','fonts/font16','fonts/font24','i18n','watch','timer']
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -101,7 +101,7 @@ def host_test(sdk):
     out=ROOT/'out/host';out.mkdir(parents=True,exist_ok=True)
     binary=out/('test_ui.exe' if os.name=='nt' else 'test_ui')
     subprocess.run(['gcc','-std=gnu99','-Os','-Wall','-Wextra','-DLV_CONF_INCLUDE_SIMPLE','-Iinclude','-isystem',str(sdk/'include'),
-                    'src/ui.c','src/core.c','src/screens.c','src/profile.c','src/faults/app.c','src/faults/catalog.c','src/faults/proto.c','src/faults/view.c','src/fonts/font16.c','src/fonts/font24.c','src/i18n.c',
+                    'src/ui.c','src/core.c','src/screens.c','src/timer.c','src/watch.c','src/profile.c','src/faults/app.c','src/faults/catalog.c','src/faults/proto.c','src/faults/view.c','src/fonts/font16.c','src/fonts/font24.c','src/i18n.c',
                     'tests/test_ui.c','tests/fake_cfw.c','tests/fake_car.c',
                     *lvgl_link(out,sdk),'-lm',*([] if os.name=='nt' else ['-lpthread']),'-o',str(binary)],cwd=ROOT,check=True)
     (ROOT/'out/preview').mkdir(parents=True,exist_ok=True)

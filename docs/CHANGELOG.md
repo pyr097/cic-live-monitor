@@ -9,6 +9,13 @@ Versions follow `N57_VERSION` in `include/n57/core.h`.
 - Monitor tab (Engine before) that the user arranges; German, French and Italian; language in Settings.
 - The entry is called Live Monitor and opens the graphic view. The BMW lists are off (`N57_BMW_LISTS` in `src/main.c`).
 - The web editor and its preview were not changed: they still show the original look.
+- Pop-ups on the BMW screen while the monitor is closed: DPF regeneration started, finished or interrupted, coolant or oil
+  over your limit, and engine oil warm. Each kind can be switched off in Settings.
+- History of DPF regenerations, on the DPF tab.
+- 0-100 km/h timer with the five best times, as a fifth Live layout.
+- With the CFW fork the monitor can start with the CIC, without taking over the screen.
+- When the car does not answer in the background, it is asked every 30 seconds instead of every 2.
+- The Settings list scrolls.
 
 ## Screen editor - Redesign (web only)
 

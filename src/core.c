@@ -32,7 +32,7 @@ void n57_init(N57Model *m, int demo)
 #endif
  memset(m,0,sizeof *m);
  m->available=(N57_BIT(N57_SIGNALS)-1u)&~N57_PETROL_MASK&~N57_EXPORT_MASK; /* the demo is an N57 diesel */
- m->demo=demo!=0; m->units_cv=1;
+ m->demo=demo!=0; m->units_cv=1; m->popups=7;
  m->favorites[0]=N57_RPM; m->favorites[1]=N57_BOOST; m->favorites[2]=N57_OIL;
  strcpy(m->status,demo?"DEMO - sin conexion al vehiculo":"ECU sin identificar");
  strcpy(m->identity,demo?"N57 3.0 / datos simulados":"Sin identificacion verificada");
@@ -160,7 +160,9 @@ unsigned n57_first_page(const N57Model *m)
 unsigned n57_setting_visible(const N57Model *m,unsigned index)
 {
  static const unsigned alert[]={N57_COOLANT,N57_OIL,N57_BOOST};
- if((index>=7 && index<=9) || index==11)return 1;
+ if((index>=7 && index<=9) || index==11 || index==13)return 1;
+ if(index==12)return !m->available || !!(m->available & N57_FILTER_MASK);
+ if(index==14)return !m->available || !!(m->available & N57_BIT(N57_OIL));
  if(index==10)return m->screens && (m->screens->pages || m->screens->lists);
  if(index==0)return !!(m->available & N57_BIT(N57_POWER));
  return index<4 || (index<7 && (m->available & N57_BIT(alert[index-4])));
@@ -182,6 +184,7 @@ void n57_available(N57Model *m,N57Mask mask)
  if(HAS(N57_MAP) && HAS(N57_BARO))mask|=N57_BIT(N57_BOOST);
  if(HAS(N57_RPM) && HAS(N57_TORQUE))mask|=N57_BIT(N57_POWER);
  if(m->available==mask)return;
+ m->dpf_at=m->dpf_history=0;
  m->available=mask;m->history_count=m->history_head=m->detail=0;
  if(!n57_visible(m,m->page) || (mask && m->moved)){
   m->page=mask?n57_first_page(m):N57_SETTINGS;m->moved=!mask;m->selected=0;
@@ -243,6 +246,26 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
  if(!steps) steps=1;
  m->moved=0;
  if(m->edit)return editor_key(m,key,steps);
+ if(key!=8)m->times_armed=0;
+ if(m->dpf_history){
+  if(m->page!=N57_DPF)m->dpf_history=0;
+  else if(key==2 || key==8){m->dpf_history=0;return N57_CMD_NONE;}
+  else if(key==9 || key==10)return N57_CMD_NONE;
+  else m->dpf_history=0; /* changing tab also leaves it */
+ }
+ if(m->page==N57_DPF && !m->detail && (m->available&N57_FILTER_MASK) && !user_page(m,m->page) && (key==8 || key==9 || key==10)){
+  unsigned list[N57_PAGE_SLOTS],all=n57_page_signals(m,N57_DPF,list),ids[N57_PAGE_SLOTS],i,n=0;
+  for(i=0;i<all;i++)if(m->available>>list[i]&1u)ids[n++]=list[i];
+  if(m->dpf_at>n)m->dpf_at=0;
+  if(key!=8){while(steps--)m->dpf_at=(m->dpf_at+(key==10?1u:n))%(n+1u);}
+  else if(!m->dpf_at)m->dpf_history=1;
+  else {m->selected=ids[m->dpf_at-1u];m->detail=1;}
+  return N57_CMD_NONE;
+ }
+ if(m->page==N57_DRIVE && m->layout==N57_TIMER_LAYOUT && !m->detail && key==8){
+  if(!m->times_armed){m->times_armed=1;return N57_CMD_NONE;}
+  m->times_armed=0;return N57_CMD_TIMES;
+ }
  if(m->page==N57_ENGINE && !m->detail && (key==8 || key==9 || key==10)){
   unsigned ids[N57_PAGE_SLOTS],n=n57_page_signals(m,N57_ENGINE,ids);
   m->edit_serial++;
@@ -266,6 +289,7 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
    else if(m->selected==10)return N57_CMD_STOCK;
    else if(m->selected==11){m->lang_choice=(m->lang_choice+1u)%6u;return N57_CMD_LANGUAGE;}
    else if(m->selected==3){memset(m->peak_valid,0,sizeof m->peak_valid);}
+   else if(m->selected>=12)m->popups^=1u<<(m->selected-12u);
    return N57_CMD_NONE;
   }
   m->detail=!m->detail;return N57_CMD_NONE;

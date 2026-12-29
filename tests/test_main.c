@@ -24,15 +24,21 @@ void faults_language(int on){(void)on;}
 static char settings[256];static unsigned saves;
 static char file[2][512]; /* screens.txt: in the CIC, on the USB drive */
 static int screens_file(int w,const char *n){assert(w==CFW_DATA || w==CFW_USB);return !strcmp(n,"screens.txt");}
+static int history_file(const char *n){return !strcmp(n,"dpf-history.txt") || !strcmp(n,"times.txt");}
+static unsigned notices,refuse_notice;static char notice[96];
+uint32_t cfw_unix_time(void){return 1798500000u+now/1000u;}
+int cfw_hmi_notice(const char *text,uint32_t ms,uint32_t style){assert(ms && !style);if(refuse_notice)return -1;++notices;snprintf(notice,sizeof notice,"%s",text);return 0;}
 long cfw_file_size(int w,const char *n){return screens_file(w,n) && file[w==CFW_USB][0]?(long)strlen(file[w==CFW_USB]):-1;}
 long cfw_file_read(int w,const char *n,uint32_t o,void *b,uint32_t s)
 {
+ if(history_file(n))return -1;
  if(screens_file(w,n)){const char *f=file[w==CFW_USB];assert(!o && s>N57_SCREENS_BYTES);if(!*f)return -1;strcpy(b,f);return (long)strlen(f);}
  if(!settings[0])return -1;
  strncpy(b,settings,s);return (long)strlen(settings);}
 int cfw_file_write(int w,const char *n,const void *b,uint32_t s)
 {
  assert(w==CFW_DATA);
+ if(history_file(n))return 0;
  if(screens_file(w,n)){memcpy(file[0],b,s);file[0][s]=0;return 0;}
  assert(!strcmp(n,"settings.ini"));memcpy(settings,b,s);settings[s]=0;++saves;return 0;}
 int cfw_file_append(int w,const char *n,const void *b,uint32_t s){(void)w;(void)n;(void)b;(void)s;return -1;}
@@ -65,6 +71,7 @@ static int press(unsigned k){CicFwKeyEventV1 e;e.struct_size=sizeof e;e.key=k;e.
 int main(void)
 {
  unsigned n;
+ strcpy(settings,"N57SETTINGS 4\nunits_cv 1\nfavorites 0 3 13\nlimits 0.00 0.00 0.00\nlayout 0\npopups 0\n"); /* nothing watched: see test_launch */
  a=cfw_app_query();assert(!a->start());
  assert(rows==1 && !strcmp(row[0],"Graphic view"));
  features=CICFW_HOST_CAP_HMI_SCREEN;a->language(4);

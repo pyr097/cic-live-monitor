@@ -34,6 +34,10 @@ Compared with the original:
 - **German, French and Italian** as well as English and Spanish, following the CIC or chosen in Settings.
 - The menu entry is called **Live Monitor** and opens the monitor directly, without a menu of views first.
 - Session maxima survive the reversing camera and other menus. They start over after leaving with Back.
+- **Pop-ups** on the BMW screen while the monitor is closed, for example on the radio or navigation: DPF regeneration
+  started, finished or interrupted, coolant or oil over your limit, and engine oil warm.
+- **DPF history**: the last regenerations with distance, duration and soot, and the average distance between them.
+- **0-100 km/h** timer with your five best times, as a fifth Live layout.
 
 **Removed**
 
@@ -43,7 +47,7 @@ Compared with the original:
 
 - **85 built-in engine profiles** for E and F series: diesel N47, N57, M57, B37/B47 and petrol N54, N55,
   N20, N63, S55, S63 and more. The ECU is identified automatically and the matching profile is loaded.
-- **Four layouts for the Live tab**: gauges, digital with shift lights, slanted bars and a minimal view.
+- **Five layouts for the Live tab**: gauges, digital with shift lights, slanted bars, a minimal view and a 0-100 timer.
 - **Fault codes** of every control unit, with their stored data, and clearing after a confirmation.
 - **Lean rendering**: only what changes is redrawn, needles and bars glide between samples.
 - **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels; ignition advance, lambda,
@@ -67,6 +71,8 @@ Engines without boost, torque or oil temperature show other signals they do have
 | ![Gauges layout](docs/images/drive-gauges.png) | ![Digital layout with shift lights](docs/images/drive-digital.png) |
 | **Bars** | **Minimal** |
 | ![Bars layout](docs/images/drive-bars.png) | ![Minimal layout](docs/images/drive-minimal.png) |
+| **0-100** | |
+| ![0-100 km/h timer](docs/images/timer.png) | |
 
 The shift lights on Digital and Minimal go from red to white with engine speed. The RPM scale follows the engine: diesel or
 petrol.
@@ -74,6 +80,38 @@ petrol.
 Oil temperature is blue up to 74 °C, on every page that shows it:
 
 ![Bars layout with cold oil](docs/images/cold-oil.png)
+
+## Pop-ups
+
+The monitor keeps reading in the background and writes a line on the BMW screen when:
+
+- a DPF regeneration starts, so that you keep driving, and when it finishes or is interrupted
+- coolant or oil goes over the limit you set in **Settings** (boost is not watched in the background)
+- the engine oil reaches 74 °C, once per drive, only when it started cold
+
+For pop-ups from the moment the car is switched on, open **Settings > CFW > Install and manage apps > Live Monitor** and
+set **Start with the CIC** to **On** (needs the CFW fork). Without it, they work once you have opened the monitor. Each kind
+can be switched off in **Settings**.
+
+While a pop-up is switched on, the monitor goes on asking the car with its screen closed, every 30 seconds once the car stops
+answering. With all three off and CSV logging off, it stops reading shortly after you leave it.
+
+## DPF history
+
+Press while **History** is highlighted on the DPF tab. Regenerations are recorded while the monitor runs; one that it did
+not see shows as **Not seen**, with its distance only.
+
+| History button | History |
+| --- | --- |
+| ![History button on the DPF tab](docs/images/dpf-history-chip.png) | ![Past regenerations](docs/images/dpf-history.png) |
+
+## 0-100 km/h
+
+![0-100 timer with the best times](docs/images/timer.png)
+
+Move up or down on the Live tab to the timer. It starts by itself when the car drives off from standstill and stops at
+100 km/h. Press twice to clear the best times. The speed comes from the CIC, not from a measuring device: the screen shows how
+often it arrives, and a time is only as exact as that. Use it where it is safe and legal.
 
 ## Pages
 
@@ -207,13 +245,16 @@ Values 34 and 35 are read only while logging and never appear on screen. Pressur
 
 ## Installation
 
-Needs [CFW](https://github.com/pyr097/cic-plugin-framework) 0.12.0 or later and `REMOTE_HMI` active.
+Needs [CFW](https://github.com/pyr097/cic-plugin-framework) 0.12.0 or later and `REMOTE_HMI` active. **Start with the CIC** needs
+the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 
 1. Install CFW first, if the car does not have it yet: follow the steps of
    [CFW](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW > Install and manage apps** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
+   If an earlier build of this fork with the same version number is installed, **Remove** it there first, then install
+   it again from the **USB** tab.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 
 After leaving with Back, the entry shows one row, **Live Monitor**. Press it to open the monitor again.
@@ -224,6 +265,7 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 | --- | --- |
 | Change page | Move left or right, or turn |
 | Change the Live layout | Move up or down on the Live tab |
+| Open the DPF history | Press on **History** on the DPF tab |
 | Browse values | Move up or down on the other pages |
 | Arrange the Monitor tab | Press on **Edit** |
 | Enter the fault list | Press on the Faults tab; turn or move to browse, Back to go up a level |
@@ -233,7 +275,7 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 
 **Settings**: power in hp or kW, CSV logging, export logs to USB, reset session peaks, personal coolant,
 oil and boost alerts, primary or secondary ECU on dual-controller engines, Live layout,
-import screens from USB, back to the standard screens, and language.
+import screens from USB, back to the standard screens, and language, DPF pop-up and history, warning pop-ups and warm oil pop-up.
 
 ## How it works
 
@@ -241,8 +283,8 @@ import screens from USB, back to the standard screens, and language.
 
 The monitor talks to the engine ECU through CFW's shared diagnosis service, which uses the CIC's own
 diagnosis route over the car's buses and serves every app through one connection. KWP engine ECUs are
-identified with `1A 80`, UDS engine ECUs with `22 F150`. It reads only the values on screen, so the
-visible page refreshes as fast as the ECU answers. The app runs in a process of its
+identified with `1A 80`, UDS engine ECUs with `22 F150`. It reads the values on screen, plus the few
+the pop-ups need, so the visible page refreshes as fast as the ECU answers. The app runs in a process of its
 own, apart from the BMW interface, and draws with the LVGL of CFW.
 
 More detail:

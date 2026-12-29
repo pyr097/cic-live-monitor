@@ -16,6 +16,7 @@ typedef struct {
  float min,max,from,to,shown;uint32_t at,ms,stamp,gap; /* the glide, 0..1 of the bar; gap: between the last two samples */
 } N57Slant;
 typedef struct {
+ lv_obj_t *timer_time,*timer_speed,*timer_note,*timer_every; /* 0-100 layout */
  lv_obj_t *screen,*status,*values[N57_SIGNALS],*gauge[2],*chart,*detail,*fps;
  lv_meter_indicator_t *needle[2];
  unsigned gauge_id[2];int dial_min[2],dial_max[2];float dial_scale[2]; /* signal and range of each dial */

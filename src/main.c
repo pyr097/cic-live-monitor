@@ -9,6 +9,8 @@
 #include "n57/link.h"
 #include "n57/place.h"
 #include "n57/storage.h"
+#include "n57/timer.h"
+#include "n57/watch.h"
 #include "n57/ui.h"
 
 /* 1: the entry opens on a list of views, with the BMW pages. 0: it opens the graphic view itself. */
@@ -38,7 +40,38 @@ static unsigned sent_page;
 static int launching,quit,away;
 static uint32_t launch_ms;
 static struct {uint32_t since;unsigned frames,drew,ms,most,kpx;} perf;
+#ifndef CFW_HMI_BOOT /* added by the CFW fork */
+#define CFW_HMI_BOOT   4u
+#define CFW_HMI_OPENED 5u
+#endif
 static N57Screens screens;              /* pages and lists of the user; all zero = the usual ones */
+/* Pop-ups and the history of the filter go on while no screen is shown. */
+static N57Watch watch;
+static N57Dpf dpf;
+static N57Timer timer;
+#define DPF_FILE "dpf-history.txt"
+#define TIMES_FILE "times.txt"
+static void history_load(void)
+{
+ static int loaded;static char text[N57_DPF_FILE_BYTES];long n;
+ bmw.m.dpf=&dpf;bmw.m.timer=&timer;
+ if(loaded)return;
+ loaded=1;
+ n=cfw_file_read(CFW_DATA,DPF_FILE,0,text,sizeof text-1u);
+ if(n>0){text[n]=0;n57_dpf_read(&dpf,text);}else n57_dpf_clear(&dpf);
+ n=cfw_file_read(CFW_DATA,TIMES_FILE,0,text,sizeof text-1u);
+ if(n>0){text[n]=0;n57_timer_read(&timer,text);}
+}
+static void dpf_save(void)
+{
+ static char text[N57_DPF_FILE_BYTES];int n=n57_dpf_write(&dpf,text,sizeof text);
+ if(n<0 || cfw_file_write(CFW_DATA,DPF_FILE,text,(uint32_t)n))cfw_log("DPF history not saved");
+}
+static void times_save(void)
+{
+ char text[128];int n=n57_timer_write(&timer,text,sizeof text);
+ if(n<0 || cfw_file_write(CFW_DATA,TIMES_FILE,text,(uint32_t)n))cfw_log("times not saved");
+}
 #define PAGES (N57_USER_LISTS+1u)
 /* BMW pages in the order of the menu: the lists of the user take the place of the three with values. */
 static unsigned menu(unsigned out[PAGES])
@@ -85,7 +118,7 @@ static void begin(void)
  memcpy(peaks,m->peaks,sizeof peaks);memcpy(valid,m->peak_valid,sizeof valid);
  n57_bmw_reset(&bmw);bmw.client.pending.next=next;m->spanish=bmw.spanish;
  memcpy(m->peaks,peaks,sizeof peaks);memcpy(m->peak_valid,valid,sizeof valid);
- n57_settings_load(m);monitor_load(m);language_load(m);bmw.loaded=1;
+ m->popups=N57_POP_ALL;n57_settings_load(m);monitor_load(m);language_load(m);history_load();bmw.loaded=1;
  strcpy(m->status,"Identificando ECU");
  n57_link_clear();n57_collect_run(1);sent_page=N57_PAGES;
  if(cfw_job(n57_collect,ended,NULL)){
@@ -125,6 +158,7 @@ static void ask(uint32_t now)
  unsigned page=!shown?(unsigned)N57_SETTINGS:view==GRAPHIC?m->page:bmw.page;
  N57Mask need=!shown?0:view==GRAPHIC?n57_needed(m):n57_bmw_needed(&bmw);
  if(page>=N57_PAGES)page=N57_ENGINE;
+ if(bmw.loaded)need|=n57_watch_mask(m);
  if(page!=sent_page || (uint32_t)(now-page_ms)>=PAGE_MS){
   snprintf(packet,sizeof packet,"N57/1 PAGE %u %llx %u",page,need,m->secondary);
   if(!n57_link_send(N57_TO_COLLECTOR,packet)){page_ms=now;sent_page=page;}
@@ -242,7 +276,12 @@ static void hmi(uint32_t id)
 {
  unsigned action=id==CICFW_HMI_OPTION1?N57_BMW_RESET:id==CICFW_HMI_OPTION2?N57_BMW_EXPORT:
   id==CICFW_HMI_CHECK?N57_BMW_LOG:N57_BMW_NONE;
- if(id==CFW_HMI_LIST){
+ if(id==CFW_HMI_BOOT){ /* started with the CIC: read in the background, no screen */
+  launching=0;away=0;closed_ms=cfw_time_ms();
+  if(!reading)read_engine();
+ }else if(id==CFW_HMI_OPENED){
+  if(!shown){launching=1;launch_ms=cfw_time_ms();away=0;}
+ }else if(id==CFW_HMI_LIST){
   if(view==BMW){leave_front();view=LIST;}
   show_list();
   /* Once per time it was covered: if it cannot be shown, the list stays. */
@@ -285,7 +324,7 @@ static void visible(int on)
 }
 static int key(const CicFwKeyEventV1 *k)
 {
- N57Model *m=&bmw.m;unsigned bank=m->secondary,cv=m->units_cv,layout=m->layout;
+ N57Model *m=&bmw.m;unsigned bank=m->secondary,cv=m->units_cv,layout=m->layout,popups=m->popups;
  unsigned favorites[3];double limits[3];int command;
  memcpy(favorites,m->favorites,sizeof favorites);memcpy(limits,m->limits,sizeof limits);
  if(m->page==N57_FAULTS && k->pressed){
@@ -300,6 +339,7 @@ static int key(const CicFwKeyEventV1 *k)
  if(bank!=m->secondary)n57_client_bank(m);
  if(command==N57_CMD_EXIT){quit=1;cfw_hmi_fullscreen(0);}
  else if(command==N57_CMD_IMPORT || command==N57_CMD_STOCK)change_screens(command==N57_CMD_IMPORT);
+ else if(command==N57_CMD_TIMES){n57_timer_clear(&timer);times_save();}
  else if(command==N57_CMD_MONITOR){
   if(cfw_file_write(CFW_DATA,MONITOR,m->mon,m->mon_count))cfw_log("monitor layout not saved");
  }
@@ -309,7 +349,7 @@ static int key(const CicFwKeyEventV1 *k)
   apply_language();
  }
  else if(command!=N57_CMD_NONE)n57_client_command(m,&bmw.client,command);
- if(cv!=m->units_cv || layout!=m->layout || memcmp(favorites,m->favorites,sizeof favorites) ||
+ if(cv!=m->units_cv || layout!=m->layout || popups!=m->popups || memcmp(favorites,m->favorites,sizeof favorites) ||
     memcmp(limits,m->limits,sizeof limits))save();
  return 1;
 }
@@ -342,9 +382,20 @@ static int start(void)
  if(rc>0)cfw_log("screens: line %u, %s",line,n57_screens_error(rc));
  bmw.m.screens=&screens;n57_bmw_reset(&bmw);show_list();
  launching=!N57_BMW_LISTS;launch_ms=cfw_time_ms();quit=away=0;
+ history_load();
  return 0;
 }
 static void stop(void){stop_reading();}
+/* Pop-ups only while the monitor is not in front: its own screen covers the line of the car. */
+static void look(uint32_t now)
+{
+ int what;
+ if(n57_watch(&watch,&dpf,&bmw.m,now,cfw_unix_time()))dpf_save();
+ if(shown)return;
+ what=n57_watch_take(&watch);
+ if(what>=0 && cfw_hmi_notice(n57_watch_text(what,n57_language),10000u,0))
+  watch.pending|=1u<<what; /* try again */
+}
 static void tick(uint32_t elapsed)
 {
  char packet[N57_WIRE_MAX];int n;uint32_t now=cfw_time_ms();
@@ -352,13 +403,14 @@ static void tick(uint32_t elapsed)
  if(reading && running){
   while((n=n57_link_recv(N57_TO_VIEW,packet))>0)n57_client_packet(&bmw.m,&bmw.client,packet,(size_t)n);
   ask(now);
-  if(!shown && (uint32_t)(now-closed_ms)>=KEEP_MS)stop_reading();
+  if(bmw.loaded)look(now);
+  if(!shown && (uint32_t)(now-closed_ms)>=KEEP_MS && !bmw.m.logging && !(bmw.loaded && n57_watch_mask(&bmw.m)))stop_reading();
  }
  if(held && !running && !faults_busy()){if(shown)resume();else held=0;}
  if(view==GRAPHIC && shown)draw(now,elapsed);
  else if(view==BMW && shown && (uint32_t)(now-paint_ms)>=PAINT_MS){show_page(0);paint_ms=now;}
 }
-/* Position and speed of the car, only for the CSV log. */
+/* Position and speed of the car: for the CSV log, and the speed for the 0-100 times. */
 static void data(uint32_t id,const uint8_t *bytes,unsigned size)
 {
  static int told;char packet[N57_WIRE_MAX];int32_t lat,lon;double speed;
@@ -371,6 +423,7 @@ static void data(uint32_t id,const uint8_t *bytes,unsigned size)
    told=1;cfw_log("speed: %u bytes %02X%02X%02X%02X%02X%02X %s",size,bytes[0],bytes[1],bytes[2],bytes[3],bytes[4],bytes[5],bad?"unknown":"ok");
   }
   if(bad)return;
+  {unsigned before=timer.serial;n57_timer_feed(&timer,speed,cfw_time_ms());if(timer.serial!=before)times_save();}
   snprintf(packet,sizeof packet,"N57/1 SPEED %.5g",speed);
  }else return;
  if(running && bmw.m.logging)n57_link_send(N57_TO_COLLECTOR,packet);
@@ -381,7 +434,7 @@ static void language(uint32_t id)
  if(view==BMW)show_page(1);else show_list();
 }
 static const CfwApp app={
- .abi=CFW_APP_ABI,.struct_size=sizeof(CfwApp),.flags=CFW_APP_OWN_UI,.contract=CICFW_UI_CONTRACT,
+ .abi=CFW_APP_ABI,.struct_size=sizeof(CfwApp),.flags=CFW_APP_OWN_UI|CFW_APP_BACKGROUND,.contract=CICFW_UI_CONTRACT,
  .data_mask=CICFW_DATA_LOCATION|CICFW_DATA_SPEED,.data=data,
  .start=start,.stop=stop,.open=open_screen,.visible=visible,.key=key,.tick=tick,
  .select=select_row,.hmi=hmi,.language=language,

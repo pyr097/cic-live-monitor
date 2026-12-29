@@ -1,5 +1,7 @@
 #include "n57/i18n.h"
+#include "n57/timer.h"
 #include "n57/ui.h"
+#include "n57/watch.h"
 #include <stdio.h>
 #include <string.h>
 #include "text.h"
@@ -311,6 +313,7 @@ static void frame(N57Ui *u,const N57Model *m,const char *title)
  lv_obj_set_style_text_align(o,LV_TEXT_ALIGN_RIGHT,0);
 }
 #include "monitor_ui.h"
+#include "extra_ui.h"
 static void build_page(N57Ui *u,const N57Model *m)
 {
  int w=u->width,h=u->height,top=PAGE_TOP,bottom=PAGE_BOTTOM(h);unsigned i,tabs=0,tab=0,order[N57_TABS],count=n57_page_order(m,order);
@@ -318,6 +321,7 @@ static void build_page(N57Ui *u,const N57Model *m)
  memset(u->needle,0,sizeof u->needle);
  memset(u->value_fonts,0,sizeof u->value_fonts);memset(u->bars,0,sizeof u->bars);
  memset(u->seg,0,sizeof u->seg);u->seg_count=u->seg_lit=0;
+ u->timer_time=u->timer_speed=u->timer_note=u->timer_every=NULL;
  u->sport=u->slants=0;u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
  memset(u->series,0,sizeof u->series);u->chart=NULL;u->fps=NULL;u->detail=NULL;u->page=m->page;u->detail_id=m->detail;
  /* No header: the whole screen above the tabs is data. The identity is in Settings. */
@@ -343,9 +347,12 @@ static void build_page(N57Ui *u,const N57Model *m)
  else if(m->page==N57_FAULTS)faults_page(u);
  else if(m->page==N57_DRIVE){
   unsigned ids[N57_DRIVE_SLOTS],count=n57_drive_signals(m,ids);
-  if(count)drive_layout(u,m,ids,count,top,bottom);
+  if(m->layout==N57_TIMER_LAYOUT)timer_page(u,m,top,bottom);
+  else if(count)drive_layout(u,m,ids,count,top,bottom);
  }else if(m->page==N57_ENGINE && !m->detail){
   if(m->edit)monitor_editor(u,m,top,bottom);else monitor_cards(u,m,top,bottom);
+ }else if(m->page==N57_DPF && m->dpf_history){
+  history_page(u,m,top,bottom);
  }else if(m->page<=N57_DPF){
   static const unsigned engine[]={N57_MAP,N57_BOOST_TARGET,N57_RAIL,N57_RAIL_TARGET,N57_IAT,N57_MAF,N57_INJECTION,N57_PEDAL,N57_CORR1,N57_CORR2,N57_CORR3,N57_CORR4,N57_CORR5,N57_CORR6};
   static const unsigned dpf[]={N57_REGEN,N57_SOOT,N57_ASH,N57_DPF_DIFF,N57_EGT,N57_EGT_DPF,N57_REGEN_DISTANCE,
@@ -361,7 +368,13 @@ static void build_page(N57Ui *u,const N57Model *m)
     unsigned left=count-(i/cols)*cols;
     int cw=(w-48)/(int)(left<cols?left:cols);
     card(u,ids[i],24+(int)(i%cols)*cw,top+(int)(i/cols)*ch,cw-8,ch-8);
+    if(m->page==N57_DPF && (m->available&N57_FILTER_MASK) && m->dpf_at==i+1){
+     lv_obj_t *p=lv_obj_get_child(u->screen,-1);
+     lv_obj_set_style_bg_color(p,lv_color_hex(SELECT),0);lv_obj_set_style_border_color(p,lv_color_hex(0x7fd4ff),0);
+    }
    }
+   if(m->page==N57_DPF && (m->available&N57_FILTER_MASK))
+    monitor_chip(u,m->spanish?"Historial":"History",150,m->dpf_at==0);
   }
  }else if(m->page==N57_CHARTS){
   static const unsigned colors[]={RED,CAPTION,TEXT};
@@ -384,7 +397,7 @@ static void build_page(N57Ui *u,const N57Model *m)
   }
   label(u->screen,"Escala normalizada 0-100%  /  ventana de 5 minutos",26,top+23,w-52,&lv_font_montserrat_14,MUTED);
  }else {
-  const char *items[N57_SETTINGS_ITEMS];static const char *layouts[]={"Presentacion: relojes","Presentacion: digital","Presentacion: barras","Presentacion: minima"};char limits[3][96],import[128],ecu[160];items[0]=m->units_cv?"Potencia: hp":"Potencia: kW";
+  const char *items[N57_SETTINGS_ITEMS];static const char *layouts[]={"Presentacion: relojes","Presentacion: digital","Presentacion: barras","Presentacion: minima","Presentacion: 0-100"};char limits[3][96],import[128],ecu[160];items[0]=m->units_cv?"Potencia: hp":"Potencia: kW";
   snprintf(import,sizeof import,"%s%s%s","Importar pantallas del USB",m->screens_note[0]?": ":"",m->screens_note);
   items[9]=import;items[10]="Volver a las pantallas de serie";
   char language[48];
@@ -402,14 +415,26 @@ static void build_page(N57Ui *u,const N57Model *m)
    else snprintf(limits[i],sizeof limits[i],"%s: desactivado",names[i]);
    items[4+i]=limits[i];
   }
-  tab=0;
+  items[12]=m->popups&N57_POP_DPF?"Aviso y historial DPF: activado":"Aviso y historial DPF: desactivado";
+  items[13]=m->popups&N57_POP_WARN?"Avisos emergentes: activados":"Avisos emergentes: desactivados";
+  items[14]=m->popups&N57_POP_WARM?"Aviso aceite caliente: activado":"Aviso aceite caliente: desactivado";
+  {
+  /* Twelve rows fit between header and tabs: the list scrolls with the selection. */
+  unsigned shown=0,at=0,first,n=0;int row=(bottom-top)/(int)N57_SETTINGS_ROWS;
+  for(i=0;i<N57_SETTINGS_ITEMS;i++)if(n57_setting_visible(m,i)){if(i==m->selected)at=shown;shown++;}
+  first=shown>N57_SETTINGS_ROWS && at>=N57_SETTINGS_ROWS?at-N57_SETTINGS_ROWS+1u:0u;
+  if(shown>N57_SETTINGS_ROWS){ /* where in the list the window is */
+   int high=(int)N57_SETTINGS_ROWS*row-3,thumb=high*(int)N57_SETTINGS_ROWS/(int)shown;
+   bar(bar(u->screen,w-16,top,5,high,EDGE),0,(high-thumb)*(int)first/(int)(shown-N57_SETTINGS_ROWS),5,thumb,0x7fd4ff);
+  }
   for(i=0;i<N57_SETTINGS_ITEMS;i++)if(n57_setting_visible(m,i)){
-   /* twelve rows must fit between header and tabs */
-   int row=(bottom-top)/(int)N57_SETTINGS_ITEMS;
-   lv_obj_t *p=panel(u->screen,24,top+(int)tab++*row,w-48,row-3);
+   lv_obj_t *p;
+   if(n++<first || n>first+N57_SETTINGS_ROWS)continue;
+   p=panel(u->screen,24,top+(int)(n-1u-first)*row,w-48,row-3);
    lv_obj_set_style_bg_color(p,lv_color_hex(m->selected==i?SELECT:PANEL),0);
    label(p,items[i],18,(row-3-22)/2,w-84,&lv_font_montserrat_20,TEXT);
    if(m->selected==i){lv_obj_t *mark=bar(p,0,0,5,row-5,HOT);lv_obj_set_style_radius(mark,0,0);}
+  }
   }
  }
  if(m->detail){
@@ -450,6 +475,10 @@ static unsigned long build_key(const N57Model *m)
  h=mix(h,&m->available,sizeof m->available);
  h=mix(h,&m->spanish,sizeof m->spanish);
  h=mix(h,&m->page,sizeof m->page);h=mix(h,&m->detail,sizeof m->detail);
+ h=mix(h,&m->popups,sizeof m->popups);h=mix(h,&m->dpf_at,sizeof m->dpf_at);h=mix(h,&m->dpf_history,sizeof m->dpf_history);
+ h=mix(h,&m->times_armed,sizeof m->times_armed);
+ if(m->dpf_history && m->dpf)h=mix(h,&m->dpf->serial,sizeof m->dpf->serial);
+ if(m->page==N57_DRIVE && m->layout==N57_TIMER_LAYOUT && m->timer)h=mix(h,&m->timer->serial,sizeof m->timer->serial);
  h=mix(h,&m->selected,sizeof m->selected);h=mix(h,&m->demo,sizeof m->demo);
  h=mix(h,m->favorites,sizeof m->favorites);h=mix(h,&m->favorite_slot,sizeof m->favorite_slot);
  h=mix(h,&m->units_cv,sizeof m->units_cv);h=mix(h,&m->layout,sizeof m->layout);h=mix(h,&m->logging,sizeof m->logging);
@@ -504,6 +533,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
    }}
  }
  if(u->sport || u->slants)sport_update(u,m);
+ if(u->timer_time)timer_update(u,m,now);
  for(i=0;i<N57_SIGNALS;i++)if(u->values[i]){
   if(n57_valid(m,i,now)){
    value_text(m,i,(m->page==N57_ENGINE && !m->detail) || slant_plain(u,i) || (u->gauge[0] && (u->sport?i==N57_POWER || i==N57_TORQUE || i==N57_RPM: i==N57_RPM || i==N57_BOOST)),b);

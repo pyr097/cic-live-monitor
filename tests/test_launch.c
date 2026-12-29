@@ -24,15 +24,21 @@ void faults_language(int on){(void)on;}
 static char settings[256];static unsigned saves;
 static char file[2][512]; /* screens.txt: in the CIC, on the USB drive */
 static int screens_file(int w,const char *n){assert(w==CFW_DATA || w==CFW_USB);return !strcmp(n,"screens.txt");}
+static int history_file(const char *n){return !strcmp(n,"dpf-history.txt") || !strcmp(n,"times.txt");}
+static unsigned notices,refuse_notice;static char notice[96];
+uint32_t cfw_unix_time(void){return 1798500000u+now/1000u;}
+int cfw_hmi_notice(const char *text,uint32_t ms,uint32_t style){assert(ms && !style);if(refuse_notice)return -1;++notices;snprintf(notice,sizeof notice,"%s",text);return 0;}
 long cfw_file_size(int w,const char *n){return screens_file(w,n) && file[w==CFW_USB][0]?(long)strlen(file[w==CFW_USB]):-1;}
 long cfw_file_read(int w,const char *n,uint32_t o,void *b,uint32_t s)
 {
+ if(history_file(n))return -1;
  if(screens_file(w,n)){const char *f=file[w==CFW_USB];assert(!o && s>N57_SCREENS_BYTES);if(!*f)return -1;strcpy(b,f);return (long)strlen(f);}
  if(strcmp(n,"settings.ini") || !settings[0])return -1;
  strncpy(b,settings,s);return (long)strlen(settings);}
 int cfw_file_write(int w,const char *n,const void *b,uint32_t s)
 {
  assert(w==CFW_DATA);
+ if(history_file(n))return 0;
  if(screens_file(w,n)){memcpy(file[0],b,s);file[0][s]=0;return 0;}
  if(strcmp(n,"settings.ini"))return 0;
  memcpy(settings,b,s);settings[s]=0;++saves;return 0;}
@@ -69,10 +75,20 @@ static void torque(double v)
  snprintf(p,sizeof p,"N57/1 P 1500 %g %lu 1",v,(unsigned long)now);n57_link_send(N57_TO_VIEW,p);run(40);
 }
 static double most(void){return seen.peak_valid[N57_TORQUE]?seen.peaks[N57_TORQUE]:-1;}
+#ifndef CFW_HMI_BOOT
+#define CFW_HMI_BOOT   4u
+#define CFW_HMI_OPENED 5u
+#endif
+static void signal_of(unsigned id,double v)
+{
+ char p[80];snprintf(p,sizeof p,"N57/1 S %u %g %lu 1",id,v,(unsigned long)now);n57_link_send(N57_TO_VIEW,p);run(40);
+}
 int main(void)
 {
  unsigned n;
- a=cfw_app_query();features=CICFW_HOST_CAP_HMI_SCREEN;assert(!a->start());
+ a=cfw_app_query();features=CICFW_HOST_CAP_HMI_SCREEN;
+ strcpy(settings,"N57SETTINGS 4\nunits_cv 1\nfavorites 0 3 13\nlimits 0.00 0.00 0.00\nlayout 0\npopups 0\n");
+ assert(!a->start());
  assert(rows==1 && !strcmp(row[0],"Live Monitor"));
  assert(full==-1);run(300);assert(full==1);full=-1;run(1000);assert(full==-1); /* once, by itself */
  assert(!a->open(0,1280,480));a->visible(1);run(40);
@@ -90,7 +106,21 @@ int main(void)
  /* BACK leaves for good: nothing opens it again, and the next time the maxima are new. */
  full=-1;press(2);assert(full==0);a->visible(0);a->hmi(CFW_HMI_LIST);assert(full==0 && rows==1);run(5000);assert(full==0);
  a->select(0);assert(full==1);a->visible(1);run(40);assert(most()==-1);torque(90);assert(most()==90);
- a->stop();
+ a->visible(0);a->stop();
+ { /* Started with the CIC: it watches without asking for the screen, and pops up. */
+  unsigned n;
+  strcpy(settings,"N57SETTINGS 4\nunits_cv 1\nfavorites 0 3 13\nlimits 110.00 0.00 0.00\nlayout 0\npopups 7\n");
+  end_job();full=-1;n=jobs;assert(!a->start());a->hmi(CFW_HMI_BOOT);
+  run(1000);assert(full==-1 && n57_collect_wanted() && jobs==n+1);
+  n57_link_send(N57_TO_VIEW,"N57/1 CAP fffffffff 0 DDE / test");run(400);
+  signal_of(N57_COOLANT,115);run(100);assert(notices==1 && strstr(notice,"coolant"));
+  run(30000);assert(notices==1 && n57_collect_wanted()); /* once, and it goes on reading */
+  signal_of(N57_REGEN,1);run(100);assert(notices==2 && strstr(notice,"regeneration"));
+  refuse_notice=1;signal_of(N57_REGEN_DISTANCE,2);signal_of(N57_REGEN,0);run(100);assert(notices==2);
+  refuse_notice=0;run(100);assert(notices==3 && strstr(notice,"finished")); /* a refused one is tried again */
+  a->hmi(CFW_HMI_OPENED);run(400);assert(full==1);
+  a->stop();assert(!n57_collect_wanted());
+ }
  (void)work;(void)saves;(void)screens;(void)sets;(void)checked;(void)marked;(void)frefused;(void)title;
  puts("launch: opens by itself, camera, menus, BACK and session maxima OK");return 0;
 }
