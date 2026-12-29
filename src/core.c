@@ -1,4 +1,5 @@
 #include "n57/screens.h"
+#include "n57/check.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -184,7 +185,7 @@ void n57_available(N57Model *m,N57Mask mask)
  if(HAS(N57_MAP) && HAS(N57_BARO))mask|=N57_BIT(N57_BOOST);
  if(HAS(N57_RPM) && HAS(N57_TORQUE))mask|=N57_BIT(N57_POWER);
  if(m->available==mask)return;
- m->dpf_at=m->dpf_history=0;
+ m->dpf_at=m->dpf_history=0;m->view_at=m->chart_at=0;
  m->available=mask;m->history_count=m->history_head=m->detail=0;
  if(!n57_visible(m,m->page) || (mask && m->moved)){
   m->page=mask?n57_first_page(m):N57_SETTINGS;m->moved=!mask;m->selected=0;
@@ -253,6 +254,21 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
   else if(key==9 || key==10)return N57_CMD_NONE;
   else m->dpf_history=0; /* changing tab also leaves it */
  }
+ if(m->view_at){
+  if(m->page!=(m->view_at==1?(unsigned)N57_ENGINE:(unsigned)N57_CHARTS))m->view_at=0;
+  else if(key==2){m->view_at=0;return N57_CMD_NONE;}
+  else if(key==9 || key==10){m->view_button^=steps&1u;return N57_CMD_NONE;}
+  else if(key==8){
+   if(m->view_button){m->view_at=0;return N57_CMD_NONE;}
+   return m->view_at==1?N57_CMD_CHECK:N57_CMD_PULL;
+  }else m->view_at=0; /* changing tab also leaves it */
+ }
+ if(m->page==N57_CHARTS && !m->detail && n57_has_pull(m) && !user_page(m,m->page) && (key==8 || key==9 || key==10)){
+  if(key!=8)m->chart_at^=steps&1u;
+  else if(m->chart_at)m->detail=1;
+  else {m->view_at=2;m->view_button=0;}
+  return N57_CMD_NONE;
+ }
  if(m->page==N57_DPF && !m->detail && (m->available&N57_FILTER_MASK) && !user_page(m,m->page) && (key==8 || key==9 || key==10)){
   unsigned list[N57_PAGE_SLOTS],all=n57_page_signals(m,N57_DPF,list),ids[N57_PAGE_SLOTS],i,n=0;
   for(i=0;i<all;i++)if(m->available>>list[i]&1u)ids[n++]=list[i];
@@ -267,14 +283,15 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
   m->times_armed=0;return N57_CMD_TIMES;
  }
  if(m->page==N57_ENGINE && !m->detail && (key==8 || key==9 || key==10)){
-  unsigned ids[N57_PAGE_SLOTS],n=n57_page_signals(m,N57_ENGINE,ids);
+  unsigned ids[N57_PAGE_SLOTS],n=n57_page_signals(m,N57_ENGINE,ids),buttons=1u+(unsigned)n57_has_check(m);
   m->edit_serial++;
-  if(m->mon_at>n)m->mon_at=0;
-  if(key!=8){while(steps--)m->mon_at=(m->mon_at+(key==10?1u:n))%(n+1u);return N57_CMD_NONE;}
+  if(m->mon_at>=n+buttons)m->mon_at=0;
+  if(key!=8){while(steps--)m->mon_at=(m->mon_at+(key==10?1u:n+buttons-1u))%(n+buttons);return N57_CMD_NONE;}
+  if(m->mon_at==1 && buttons==2){m->view_at=1;m->view_button=0;return N57_CMD_NONE;}
   if(!m->mon_at){
    if(!m->available)return N57_CMD_NONE; /* the car is not known yet */
    arrange_monitor(m);m->edit=1;m->edit_held=0;m->edit_at=2;
-  }else{m->selected=ids[m->mon_at-1u];m->detail=1;}
+  }else{m->selected=ids[m->mon_at-buttons];m->detail=1;}
   return N57_CMD_NONE;
  }
  if(key==2) {if(m->detail){m->detail=0;return N57_CMD_NONE;}return N57_CMD_EXIT;}
@@ -321,7 +338,7 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
    do {at=(at+((key==13 || key==12)?1u:count-1u))%count;m->page=order[at];}
    while(!n57_visible(m,m->page));
   }
-  m->selected=m->page==N57_SETTINGS && !n57_setting_visible(m,0);m->detail=0;m->mon_at=0;
+  m->selected=m->page==N57_SETTINGS && !n57_setting_visible(m,0);m->detail=0;m->mon_at=m->chart_at=0;
   if(LIVE(m->page) && m->available)while(!(m->available>>m->selected&1u))m->selected++;
  }
  return N57_CMD_NONE;
@@ -387,7 +404,9 @@ N57Mask n57_needed(const N57Model *m)
  unsigned ids[N57_PAGE_SLOTS],count=n57_page_signals(m,m->page,ids),i;
  N57Mask mask=0;
 #define NEED(id) mask|=N57_BIT(id)
- for(i=0;i<count;i++)if(ids[i]<N57_SIGNALS)NEED(ids[i]);
+ if(m->view_at==1 && m->page==N57_ENGINE)mask=n57_check_mask();
+ else if(m->view_at==2 && m->page==N57_CHARTS)mask=n57_pull_mask();
+ else for(i=0;i<count;i++)if(ids[i]<N57_SIGNALS)NEED(ids[i]);
  for(i=0;i<3;i++)if(m->limits[i]>0)NEED(alert[i]);
  if(mask&N57_BIT(N57_BOOST)){NEED(N57_MAP);NEED(N57_BARO);}
  if(mask&N57_BIT(N57_POWER)){NEED(N57_RPM);NEED(N57_TORQUE);}

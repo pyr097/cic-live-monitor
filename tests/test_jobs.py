@@ -34,7 +34,7 @@ class JobTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.exe=ROOT/'out/host/diag-driver.exe';cls.exe.parent.mkdir(parents=True,exist_ok=True)
-        cmd=['gcc','-std=c99','-Wall','-Wextra','-Werror','-Iinclude','src/core.c','src/profile.c',
+        cmd=['gcc','-std=c99','-Wall','-Wextra','-Werror','-Iinclude','src/core.c','src/check.c','src/profile.c',
              'src/transport.c','tests/diag_driver.c','-lm','-o',str(cls.exe)]
         if os.name=='nt':cmd+=['-lws2_32']
         subprocess.run(cmd,cwd=ROOT,check=True)

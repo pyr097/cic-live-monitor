@@ -1,6 +1,7 @@
 #include "n57/i18n.h"
 #include "n57/timer.h"
 #include "n57/ui.h"
+#include "n57/check.h"
 #include "n57/watch.h"
 #include <stdio.h>
 #include <string.h>
@@ -89,7 +90,8 @@ static void fit_caption(lv_obj_t *o)
   {"Pression admission (abs.)","Admission (abs.)"},{"Pression visee (abs.)","Turbo vise"},{"Pression rampe visee","Rampe visee"},
   {"Pression diff. FAP","Diff. FAP"},{"Depuis regeneration","Depuis reg."},{"Puissance estimee","Puissance"},{"Pression atmosph.","Atmo."},
   {"Pressione aspiraz. (ass.)","Aspiraz. (ass.)"},{"Sovralim. richiesta (ass.)","Turbo rich."},{"Pressione rail richiesta","Rail rich."},
-  {"Pressione diff. DPF","Diff. DPF"},{"Da rigenerazione","Da rigen."},{"Potenza stimata","Potenza"},{"Pressione atmosferica","Atmosfera"}};
+  {"Pressione diff. DPF","Diff. DPF"},{"Contre-pression FAP au ralenti","Contre-pression FAP"},{"Contropressione DPF al minimo","Contropressione DPF"},
+  {"Da rigenerazione","Da rigen."},{"Potenza stimata","Potenza"},{"Pressione atmosferica","Atmosfera"}};
  unsigned i,k;char text[64];const char *now=lv_label_get_text(o);
  if(!too_wide(o,now))return;
  lv_obj_set_style_text_letter_space(o,0,0);
@@ -314,6 +316,7 @@ static void frame(N57Ui *u,const N57Model *m,const char *title)
 }
 #include "monitor_ui.h"
 #include "extra_ui.h"
+#include "check_ui.h"
 static void build_page(N57Ui *u,const N57Model *m)
 {
  int w=u->width,h=u->height,top=PAGE_TOP,bottom=PAGE_BOTTOM(h);unsigned i,tabs=0,tab=0,order[N57_TABS],count=n57_page_order(m,order);
@@ -341,7 +344,8 @@ static void build_page(N57Ui *u,const N57Model *m)
  /* The user's own pages keep their whole grid; the Sport dials and Faults draw their own header. */
  if(m->page<N57_PAGES && m->page!=N57_FAULTS && !(m->page==N57_DRIVE && (m->layout==2 || ((m->layout==0 || m->layout>=N57_LAYOUTS) &&
     (m->available&(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))==(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))))){
-  frame(u,m,m->page==N57_DRIVE?NULL:page_name(m,m->page));top=48;
+  frame(u,m,m->page==N57_DRIVE?NULL:m->view_at==1?(m->spanish?"Revisar motor":"Engine check"):
+     m->view_at==2?(m->spanish?"Aceleracion":"Pull recorder"):page_name(m,m->page));top=48;
  }
  if(m->page>=N57_PAGES)user_build(u,m);
  else if(m->page==N57_FAULTS)faults_page(u);
@@ -349,6 +353,10 @@ static void build_page(N57Ui *u,const N57Model *m)
   unsigned ids[N57_DRIVE_SLOTS],count=n57_drive_signals(m,ids);
   if(m->layout==N57_TIMER_LAYOUT)timer_page(u,m,top,bottom);
   else if(count)drive_layout(u,m,ids,count,top,bottom);
+ }else if(m->page==N57_ENGINE && m->view_at==1){
+  check_page(u,m,top,bottom);
+ }else if(m->page==N57_CHARTS && m->view_at==2){
+  pull_page(u,m,top,bottom);
  }else if(m->page==N57_ENGINE && !m->detail){
   if(m->edit)monitor_editor(u,m,top,bottom);else monitor_cards(u,m,top,bottom);
  }else if(m->page==N57_DPF && m->dpf_history){
@@ -378,6 +386,10 @@ static void build_page(N57Ui *u,const N57Model *m)
   }
  }else if(m->page==N57_CHARTS){
   static const unsigned colors[]={RED,CAPTION,TEXT};
+  if(n57_has_pull(m) && !m->detail){
+   wide_chip(u,m->spanish?"Aceleracion":"Pull recorder",150,190,m->chart_at==0);
+   wide_chip(u,m->spanish?"Elegir lineas":"Change lines",350,170,m->chart_at==1);
+  }
   u->chart=lv_chart_create(u->screen);lv_obj_set_pos(u->chart,26,top+45);lv_obj_set_size(u->chart,w-52,bottom-top-55);
   lv_obj_set_style_bg_color(u->chart,lv_color_hex(PANEL),0);lv_obj_set_style_border_width(u->chart,0,0);
   /* Explicit styles: this app does not load LVGL's default theme. */
@@ -477,6 +489,12 @@ static unsigned long build_key(const N57Model *m)
  h=mix(h,&m->page,sizeof m->page);h=mix(h,&m->detail,sizeof m->detail);
  h=mix(h,&m->popups,sizeof m->popups);h=mix(h,&m->dpf_at,sizeof m->dpf_at);h=mix(h,&m->dpf_history,sizeof m->dpf_history);
  h=mix(h,&m->times_armed,sizeof m->times_armed);
+ h=mix(h,&m->view_at,sizeof m->view_at);h=mix(h,&m->view_button,sizeof m->view_button);h=mix(h,&m->chart_at,sizeof m->chart_at);
+ if(m->view_at==1 && m->check){
+  int coolant=(int)m->check->coolant;
+  h=mix(h,&m->check->serial,sizeof m->check->serial);h=mix(h,&coolant,sizeof coolant);
+ }
+ if(m->view_at==2 && m->pull)h=mix(h,&m->pull->serial,sizeof m->pull->serial);
  if(m->dpf_history && m->dpf)h=mix(h,&m->dpf->serial,sizeof m->dpf->serial);
  if(m->page==N57_DRIVE && m->layout==N57_TIMER_LAYOUT && m->timer)h=mix(h,&m->timer->serial,sizeof m->timer->serial);
  h=mix(h,&m->selected,sizeof m->selected);h=mix(h,&m->demo,sizeof m->demo);

@@ -40,6 +40,7 @@ typedef struct {
  const N57UserPage *user;N57UserUi widget[N57_USER_WIDGETS]; /* page of the user in front, or NULL */
  float trace[N57_DPF_DIFF_FLT][N57_HISTORY]; /* one value a second, for the charts of the user */
  unsigned trace_head,trace_count,trace_bank,traced;N57Mask trace_mask;uint32_t trace_stamp;
+ lv_point_t pull_line[4][101]; /* the curves of the pull recorder */
 } N57Ui;
 int n57_ui_init(N57Ui *ui,int width,int height);
 void n57_ui_update(N57Ui *ui,const N57Model *model,uint32_t now);

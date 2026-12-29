@@ -64,6 +64,7 @@ N57Mask n57_watch_mask(const N57Model *m)
   if(m->limits[1]>0)mask|=N57_BIT(N57_OIL);
  }
  if(m->popups&N57_POP_WARM)mask|=N57_BIT(N57_OIL);
+ if(mask)mask|=N57_BIT(N57_COOLANT); /* the engine check follows it over the drive */
  return mask; /* what the engine does not have is left out by the reader */
 }
 static float value(const N57Model *m,unsigned id,uint32_t now){return n57_valid(m,id,now)?(float)m->sample[id].value:-1.0f;}

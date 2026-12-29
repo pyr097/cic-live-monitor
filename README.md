@@ -38,6 +38,9 @@ Compared with the original:
   started, finished or interrupted, coolant or oil over your limit, and engine oil warm.
 - **DPF history**: the last regenerations with distance, duration and soot, and the average distance between them.
 - **0-100 km/h** timer with your five best times, as a fifth Live layout.
+- **Engine check** at idle on diesels: injectors, rail pressure, boost, DPF back pressure and coolant, each marked
+  **Good** or **Take a look**, with earlier results kept.
+- **Pull recorder**: ten seconds of hard acceleration drawn as curves of boost and rail pressure against their targets.
 
 **Removed**
 
@@ -53,6 +56,7 @@ Compared with the original:
 - **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels; ignition advance, lambda,
   throttle, wastegate and low-pressure fuel on petrol engines.
 - **Charts** of any three signals over five minutes.
+- **Engine check** and **pull recorder** on diesel engines that give the values they need.
 - **Personal alerts** for coolant, oil and boost, session peaks, CSV logging with export to USB.
 - **A Monitor tab you arrange yourself**, directly on the iDrive.
 - **Your own screens**: design pages in the [screen editor](https://josemalm32.github.io/cic-live-monitor/editor.html)
@@ -112,6 +116,42 @@ not see shows as **Not seen**, with its distance only.
 Move up or down on the Live tab to the timer. It starts by itself when the car drives off from standstill and stops at
 100 km/h. Press twice to clear the best times. The speed comes from the CIC, not from a measuring device: the screen shows how
 often it arrives, and a time is only as exact as that. Use it where it is safe and legal.
+
+## Engine check
+
+![Engine check with its results and earlier checks](docs/images/engine-check.png)
+
+1. Warm the engine up and stop the car with the engine idling.
+2. On the Monitor tab, turn to **Engine check** and press.
+3. Press **Run check**. It measures for 20 seconds. If something is not right for measuring (engine cold, not idling, car
+   moving, DPF regenerating), the screen says so and waits.
+
+| Item | Marked **Take a look** when |
+| --- | --- |
+| Injector corrections | any cylinder is more than 1.5 mg/cycle from zero |
+| Rail pressure and boost at idle | more than 10 % away from the target |
+| DPF back pressure at idle | above 15 hPa |
+| Coolant | it fell below 70 °C after being warm, or a cold engine was still under 75 °C after 15 minutes |
+
+**These are general guide limits, not BMW figures.** A result is a hint about where to look, not a diagnosis.
+
+The coolant is followed while the monitor is reading, also with its screen closed as long as a pop-up is switched on. The
+last checks are kept, and four are shown.
+
+## Pull recorder
+
+![Boost and rail pressure over a hard acceleration](docs/images/pull-recorder.png)
+
+1. On the Charts tab, press while **Pull recorder** is highlighted.
+2. Press **Record**, then drive off and accelerate hard. Recording starts when the accelerator passes 80 % and ends after ten
+   seconds, or a second after you lift off.
+3. The curves show boost and rail pressure against their targets, with the peaks, the highest exhaust temperature and the
+   engine speed range.
+
+Do this only where it is safe and legal, and do not look at the screen while driving. How smooth the curves are depends on how
+fast the engine ECU answers, which has not been measured in a car. A recording is kept until the monitor restarts.
+
+**Change lines**, next to the button, picks the signals of the five-minute chart as before.
 
 ## Pages
 
@@ -266,8 +306,11 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 | Change page | Move left or right, or turn |
 | Change the Live layout | Move up or down on the Live tab |
 | Open the DPF history | Press on **History** on the DPF tab |
+| Open the engine check | Turn to **Engine check** on the Monitor tab and press |
+| Open the pull recorder | Press on **Pull recorder** on the Charts tab |
 | Browse values | Move up or down on the other pages |
 | Arrange the Monitor tab | Press on **Edit** |
+| Change the chart signals | Turn to **Change lines** on the Charts tab and press |
 | Enter the fault list | Press on the Faults tab; turn or move to browse, Back to go up a level |
 | Open a value in detail (peak, source) | Press |
 | Assign a value to a chart slot | In detail: left picks the slot, right assigns |
@@ -284,7 +327,7 @@ import screens from USB, back to the standard screens, and language, DPF pop-up 
 The monitor talks to the engine ECU through CFW's shared diagnosis service, which uses the CIC's own
 diagnosis route over the car's buses and serves every app through one connection. KWP engine ECUs are
 identified with `1A 80`, UDS engine ECUs with `22 F150`. It reads the values on screen, plus the few
-the pop-ups need, so the visible page refreshes as fast as the ECU answers. The app runs in a process of its
+the pop-ups and the engine check need, so the visible page refreshes as fast as the ECU answers. The app runs in a process of its
 own, apart from the BMW interface, and draws with the LVGL of CFW.
 
 More detail:

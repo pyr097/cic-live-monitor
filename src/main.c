@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "n57/bmw.h"
+#include "n57/check.h"
 #include "n57/faults.h"
 #include "n57/i18n.h"
 #include "n57/link.h"
@@ -51,16 +52,21 @@ static N57Dpf dpf;
 static N57Timer timer;
 #define DPF_FILE "dpf-history.txt"
 #define TIMES_FILE "times.txt"
+static N57Check check;
+static N57Pull pull;
+#define CHECK_FILE "checks.txt"
 static void history_load(void)
 {
  static int loaded;static char text[N57_DPF_FILE_BYTES];long n;
- bmw.m.dpf=&dpf;bmw.m.timer=&timer;
+ bmw.m.dpf=&dpf;bmw.m.timer=&timer;bmw.m.check=&check;bmw.m.pull=&pull;
  if(loaded)return;
  loaded=1;
  n=cfw_file_read(CFW_DATA,DPF_FILE,0,text,sizeof text-1u);
  if(n>0){text[n]=0;n57_dpf_read(&dpf,text);}else n57_dpf_clear(&dpf);
  n=cfw_file_read(CFW_DATA,TIMES_FILE,0,text,sizeof text-1u);
  if(n>0){text[n]=0;n57_timer_read(&timer,text);}
+ n=cfw_file_read(CFW_DATA,CHECK_FILE,0,text,sizeof text-1u);
+ if(n>0){text[n]=0;n57_check_read(&check,text);}
 }
 static void dpf_save(void)
 {
@@ -71,6 +77,11 @@ static void times_save(void)
 {
  char text[128];int n=n57_timer_write(&timer,text,sizeof text);
  if(n<0 || cfw_file_write(CFW_DATA,TIMES_FILE,text,(uint32_t)n))cfw_log("times not saved");
+}
+static void check_save(void)
+{
+ static char text[N57_CHECK_FILE_BYTES];int n=n57_check_write(&check,text,sizeof text);
+ if(n<0 || cfw_file_write(CFW_DATA,CHECK_FILE,text,(uint32_t)n))cfw_log("engine checks not saved");
 }
 #define PAGES (N57_USER_LISTS+1u)
 /* BMW pages in the order of the menu: the lists of the user take the place of the three with values. */
@@ -159,6 +170,7 @@ static void ask(uint32_t now)
  N57Mask need=!shown?0:view==GRAPHIC?n57_needed(m):n57_bmw_needed(&bmw);
  if(page>=N57_PAGES)page=N57_ENGINE;
  if(bmw.loaded)need|=n57_watch_mask(m);
+ if(shown && view==GRAPHIC && m->view_at==2)page=N57_ENGINE; /* rail pressure as often as on the Monitor tab */
  if(page!=sent_page || (uint32_t)(now-page_ms)>=PAGE_MS){
   snprintf(packet,sizeof packet,"N57/1 PAGE %u %llx %u",page,need,m->secondary);
   if(!n57_link_send(N57_TO_COLLECTOR,packet)){page_ms=now;sent_page=page;}
@@ -340,6 +352,8 @@ static int key(const CicFwKeyEventV1 *k)
  if(command==N57_CMD_EXIT){quit=1;cfw_hmi_fullscreen(0);}
  else if(command==N57_CMD_IMPORT || command==N57_CMD_STOCK)change_screens(command==N57_CMD_IMPORT);
  else if(command==N57_CMD_TIMES){n57_timer_clear(&timer);times_save();}
+ else if(command==N57_CMD_CHECK)n57_check_start(&check);
+ else if(command==N57_CMD_PULL)n57_pull_arm(&pull);
  else if(command==N57_CMD_MONITOR){
   if(cfw_file_write(CFW_DATA,MONITOR,m->mon,m->mon_count))cfw_log("monitor layout not saved");
  }
@@ -386,6 +400,18 @@ static int start(void)
  return 0;
 }
 static void stop(void){stop_reading();}
+/* The check and the recorder run only while their screen is in front. */
+static void measure(uint32_t now)
+{
+ const N57Model *m=&bmw.m;int front=shown && view==GRAPHIC;
+ double speed=timer.state!=N57_TIMER_NO_SPEED && (uint32_t)(now-timer.at)<5000u?(double)timer.speed:-1.0;
+ n57_check_coolant(&check,m,now);
+ if(front && m->view_at==1 && m->page==N57_ENGINE){
+  if(n57_check_feed(&check,m,speed,now,cfw_unix_time()))check_save();
+ }else n57_check_cancel(&check);
+ if(front && m->view_at==2 && m->page==N57_CHARTS)n57_pull_feed(&pull,m,now);
+ else n57_pull_cancel(&pull);
+}
 /* Pop-ups only while the monitor is not in front: its own screen covers the line of the car. */
 static void look(uint32_t now)
 {
@@ -403,7 +429,7 @@ static void tick(uint32_t elapsed)
  if(reading && running){
   while((n=n57_link_recv(N57_TO_VIEW,packet))>0)n57_client_packet(&bmw.m,&bmw.client,packet,(size_t)n);
   ask(now);
-  if(bmw.loaded)look(now);
+  if(bmw.loaded){look(now);measure(now);}
   if(!shown && (uint32_t)(now-closed_ms)>=KEEP_MS && !bmw.m.logging && !(bmw.loaded && n57_watch_mask(&bmw.m)))stop_reading();
  }
  if(held && !running && !faults_busy()){if(shown)resume();else held=0;}

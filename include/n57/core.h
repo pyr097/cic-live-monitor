@@ -44,10 +44,13 @@ enum N57Command { N57_CMD_NONE, N57_CMD_EXIT, N57_CMD_LOG, N57_CMD_EXPORT,
                   N57_CMD_IMPORT, N57_CMD_STOCK,
                   N57_CMD_MONITOR,
                   N57_CMD_LANGUAGE,
-                  N57_CMD_TIMES }; /* the Monitor tab was rearranged: save it */ /* screens file: take the one on the USB drive, back to the usual pages */
+                  N57_CMD_TIMES,
+                  N57_CMD_CHECK,N57_CMD_PULL }; /* the Monitor tab was rearranged: save it */ /* screens file: take the one on the USB drive, back to the usual pages */
 struct N57Screens;
 struct N57Dpf;
 struct N57Timer;
+struct N57Check;
+struct N57Pull;
 typedef struct { const char *name, *unit; double min, max; uint32_t ttl; } N57Definition;
 typedef struct { double value; uint32_t stamp; unsigned source, quality; } N57Sample;
 /* Where the car is and how fast it goes, as the CIC says. Only for the CSV log. */
@@ -79,6 +82,10 @@ typedef struct {
  unsigned popups;                    /* N57_POP_* */
  unsigned dpf_at,dpf_history,times_armed; /* DPF page: 0 = History button; times_armed: clearing asked once */
  const struct N57Dpf *dpf;const struct N57Timer *timer; /* or NULL */
+ /* Engine check (1, Monitor tab) and pull recorder (2, Charts tab) in front; 0 = neither.
+  * view_button: 0 = run or record, 1 = back. chart_at: 0 = Pull recorder, 1 = Change lines. */
+ unsigned view_at,view_button,chart_at;
+ const struct N57Check *check;const struct N57Pull *pull; /* or NULL */
 } N57Model;
 extern const N57Definition n57_definition[N57_SIGNALS];
 void n57_init(N57Model *m, int demo);

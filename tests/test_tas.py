@@ -21,7 +21,7 @@ class TesterAssistantTests(unittest.TestCase):
         cls.exe = ROOT / 'out/host/tas-probe.exe'
         cls.exe.parent.mkdir(parents=True, exist_ok=True)
         cmd = ['gcc', '-std=c99', '-Wall', '-Wextra', '-Werror', '-Iinclude',
-               'src/transport.c', 'src/profile.c', 'src/core.c', 'tools/probe.c',
+               'src/transport.c', 'src/profile.c', 'src/core.c','src/check.c', 'tools/probe.c',
                '-lm', '-o', str(cls.exe)]
         if os.name == 'nt':
             cmd += ['-lws2_32']

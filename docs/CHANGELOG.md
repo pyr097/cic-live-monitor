@@ -12,6 +12,10 @@ Versions follow `N57_VERSION` in `include/n57/core.h`.
 - Pop-ups on the BMW screen while the monitor is closed: DPF regeneration started, finished or interrupted, coolant or oil
   over your limit, and engine oil warm. Each kind can be switched off in Settings.
 - History of DPF regenerations, on the DPF tab.
+- Engine check at idle (Monitor tab): injector corrections, rail pressure, boost, DPF back pressure and coolant against guide
+  limits, with earlier results.
+- Pull recorder (Charts tab): boost and rail pressure against target over ten seconds of acceleration. The Charts tab has two
+  buttons, **Pull recorder** and **Change lines**.
 - 0-100 km/h timer with the five best times, as a fifth Live layout.
 - With the CFW fork the monitor can start with the CIC, without taking over the screen.
 - When the car does not answer in the background, it is asked every 30 seconds instead of every 2.

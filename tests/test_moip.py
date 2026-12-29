@@ -12,7 +12,7 @@ class MoipTests(unittest.TestCase):
         exe = ROOT/'out/host/moip_driver.exe'
         exe.parent.mkdir(parents=True,exist_ok=True)
         cmd = ['gcc','-std=gnu99','-Wall','-Wextra','-Werror','-Iinclude',
-               'src/transport.c','src/profile.c','src/core.c','tests/moip_driver.c',
+               'src/transport.c','src/profile.c','src/core.c','src/check.c','tests/moip_driver.c',
                '-lm','-o',str(exe)]
         if os.name=='nt':
             cmd.append('-lws2_32')

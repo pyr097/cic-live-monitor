@@ -1,6 +1,8 @@
 #include "n57/faults.h"
 #include "n57/i18n.h"
 #include "n57/ui.h"
+#include "n57/check.h"
+#include <math.h>
 #include "n57/diag.h"
 #include "n57/screens.h"
 #include "n57/timer.h"
@@ -289,7 +291,7 @@ int main(int argc,char **argv){
   SHOT("monitor-changed");
   KEY(8);assert(mm.edit);KEY(9);assert(mm.edit_at==1);KEY(8);assert(mm.arr_shown==n && mm.arr[0]==first);
   KEY(9);KEY(8);assert(!mm.edit);
-  KEY(10);KEY(8);assert(mm.detail);KEY(2);assert(!mm.detail); /* a card still opens its chart */
+  KEY(10);KEY(10);KEY(8);assert(mm.detail);KEY(2);assert(!mm.detail); /* a card still opens its chart */
   KEY(13);assert(mm.page!=N57_ENGINE);                        /* and turning still changes tab */
   n57_ui_finish(&mu);
 #undef KEY
@@ -362,6 +364,58 @@ int main(int argc,char **argv){
   n57_language=N57_LANG_FR;x.page=N57_DRIVE;t.serial++;SHOT("timer-fr");x.page=N57_DPF;SHOT("dpf-chip-fr");
   n57_language=N57_LANG_IT;x.page=N57_SETTINGS;SHOT("settings-it");
   n57_language=N57_LANG_EN;n57_ui_finish(&xu);
+#undef SHOT
+ }
+ { /* The engine check and the pull recorder. */
+  static N57Ui cu;static N57Model c;static N57Check ck;static N57Pull pl;char name[96];unsigned k,lang;uint32_t at=1000;
+  static const unsigned looks[]={0,1u<<N57_ITEM_DPF,0,0};static const uint32_t when[]={1798300000u,1795900000u,1793500000u,1791100000u};
+#define SHOT(what) do{n57_ui_update(&cu,&c,at);lv_obj_update_layout(cu.screen);lv_refr_now(display);opaque();fits(cu.screen);snprintf(name,sizeof name,"out/preview/%s-%u.ppm",what,width);image(name);}while(0)
+#define PUT(id,v) assert(!n57_sample(&c,id,v,at,N57_DEMO))
+  n57_init(&c,1);c.units_cv=1;n57_demo(&c,1000);n57_tick(&c,1000);strcpy(c.identity,"DDE / D73N57B0 N57");
+  c.check=&ck;c.pull=&pl;
+  assert(!n57_ui_init(&cu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
+  c.page=N57_ENGINE;c.mon_at=1;SHOT("monitor-check-button");assert(has_text(cu.screen,"Engine check"));
+  assert(n57_key(&c,8,1,1)==N57_CMD_NONE && c.view_at==1);SHOT("engine-check-start");assert(has_text(cu.screen,"Press Run check at idle"));
+  assert(n57_key(&c,8,1,1)==N57_CMD_CHECK);n57_check_start(&ck);
+  at=2000;PUT(N57_RPM,750);PUT(N57_COOLANT,88);PUT(N57_PEDAL,0);PUT(N57_REGEN,0);PUT(N57_RAIL,795);PUT(N57_RAIL_TARGET,815);
+  n57_check_feed(&ck,&c,20,at,0);SHOT("engine-check-wait");
+  for(k=0;k<=110 && ck.state;k++){
+   unsigned i;at=3000+k*200;
+   PUT(N57_RPM,750);PUT(N57_COOLANT,88);PUT(N57_PEDAL,0);PUT(N57_REGEN,0);PUT(N57_RAIL,795);PUT(N57_RAIL_TARGET,815);
+   PUT(N57_MAP,1012);PUT(N57_BOOST_TARGET,1030);PUT(N57_DPF_DIFF,34);PUT(N57_ASH,33);
+   for(i=0;i<6;i++)PUT(N57_CORR1+i,((int)i-2)*0.12);
+   n57_check_coolant(&ck,&c,at);n57_check_feed(&ck,&c,0,at,when[0]);
+   if(k==40)SHOT("engine-check-running");
+  }
+  assert(ck.done && ck.verdict[N57_ITEM_DPF]==N57_LOOK);
+  for(k=1;k<4;k++){ck.record[k].time=when[k];ck.record[k].look=looks[k];}ck.count=4;ck.serial++;
+  SHOT("engine-check");assert(has_text(cu.screen,"Take a look") && has_text(cu.screen,"All good"));
+  for(lang=N57_LANG_DE;lang<N57_LANGS;lang++){
+   if(lang==N57_LANG_ES)continue;
+   n57_language=lang;ck.serial++;snprintf(name,sizeof name,"engine-check-%u",lang);
+   {char what[32];snprintf(what,sizeof what,"engine-check-%u",lang);SHOT(what);}
+  }
+  c.spanish=1;n57_language=N57_LANG_ES;ck.serial++;SHOT("engine-check-es");c.spanish=0;n57_language=N57_LANG_EN;
+  n57_key(&c,10,1,1);n57_key(&c,8,1,1);assert(!c.view_at && c.page==N57_ENGINE);
+  c.page=N57_CHARTS;c.chart_at=0;for(k=0;k<150;k++){at=200000+k*1000;n57_demo(&c,at);n57_tick(&c,at);}
+  SHOT("charts");assert(has_text(cu.screen,"Pull recorder") && has_text(cu.screen,"Change lines"));
+  n57_key(&c,10,1,1);assert(c.chart_at==1);n57_key(&c,8,1,1);assert(c.detail);n57_key(&c,2,1,1);assert(!c.detail);
+  n57_key(&c,9,1,1);n57_key(&c,8,1,1);assert(c.view_at==2);SHOT("pull-start");assert(has_text(cu.screen,"Press Record, then accelerate hard"));
+  assert(n57_key(&c,8,1,1)==N57_CMD_PULL);n57_pull_arm(&pl);SHOT("pull-armed");
+  for(k=0;k<=50;k++){
+   double s=k*0.2;at=400000+k*200;
+   PUT(N57_PEDAL,100);PUT(N57_MAP,1050+1680*(1-exp(-(s>0.4?s-0.4:0)/1.5)));PUT(N57_BOOST_TARGET,1100+1700*(1-exp(-s/1.2)));
+   PUT(N57_RAIL,430+1140*(1-exp(-(s>0.2?s-0.2:0))));PUT(N57_RAIL_TARGET,450+1150*(1-exp(-s/0.9)));
+   PUT(N57_RPM,1600+260*s);PUT(N57_EGT,380+262*(1-exp(-s/3)));
+   n57_pull_feed(&pl,&c,at);
+   if(k==20)SHOT("pull-recording");
+  }
+  assert(pl.state==N57_PULL_DONE);SHOT("pull-recorder");
+  n57_language=N57_LANG_DE;pl.serial++;SHOT("pull-recorder-de");n57_language=N57_LANG_FR;pl.serial++;SHOT("pull-recorder-fr");
+  n57_language=N57_LANG_EN;
+  n57_key(&c,13,1,1);assert(!c.view_at && c.page!=N57_CHARTS);
+  n57_ui_finish(&cu);
+#undef PUT
 #undef SHOT
  }
  user_pages(display);

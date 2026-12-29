@@ -65,6 +65,12 @@ emulator guarantees them. The first car check is done parked; driving checks nee
 7. CSV logging and export to USB.
 8. 30 minutes, stable.
 
+## Engine check and pull recorder
+
+Host only: `tests/test_check.c` (logic) and `tests/test_ui.c` (screens at 800 and 1280 pixels, simulated values). Not tried in
+a car. The limits of the engine check are general guide values, not checked against BMW data, and the rate at which a car
+delivers the values of the pull recorder is unknown.
+
 ## Known open points
 
 - Concurrency with BMW's own use of MOIP testers F7 and FA.

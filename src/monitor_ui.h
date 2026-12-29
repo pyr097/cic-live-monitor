@@ -1,22 +1,25 @@
 /* The Monitor tab: equal cards with a large number, and the editor for what is on it. Included by ui.c. */
-static void monitor_chip(N57Ui *u,const char *text,int x,int on)
+static void wide_chip(N57Ui *u,const char *text,int x,int w,int on)
 {
- lv_obj_t *p=panel(u->screen,x,6,104,34),*t;
+ lv_obj_t *p=panel(u->screen,x,6,w,34),*t;
  lv_obj_set_style_bg_color(p,lv_color_hex(on?SELECT:PANEL),0);
  lv_obj_set_style_border_color(p,lv_color_hex(on?0x7fd4ff:EDGE),0);
  if(on){lv_obj_t *mark=bar(p,0,0,5,32,HOT);lv_obj_set_style_radius(mark,0,0);}
- t=label(p,text,0,6,102,&n57_font_16,TEXT);lv_obj_set_style_text_align(t,LV_TEXT_ALIGN_CENTER,0);
+ t=label(p,text,0,6,w-2,&n57_font_16,TEXT);lv_obj_set_style_text_align(t,LV_TEXT_ALIGN_CENTER,0);
 }
+static void monitor_chip(N57Ui *u,const char *text,int x,int on){wide_chip(u,text,x,104,on);}
 static void monitor_cards(N57Ui *u,const N57Model *m,int top,int bottom)
 {
  unsigned ids[N57_PAGE_SLOTS],count=n57_page_signals(m,N57_ENGINE,ids),i;
  int w=u->width,wide=w>=1100,cols,rows,cw,ch;
+ unsigned buttons=1u+(unsigned)n57_has_check(m);
  monitor_chip(u,m->spanish?"Editar":"Edit",150,m->mon_at==0);
+ if(buttons==2)wide_chip(u,m->spanish?"Revisar motor":"Engine check",264,190,m->mon_at==1);
  if(!count)return;
  cols=count<=3?(int)count:count<=8?4:(wide?5:4);rows=((int)count+cols-1)/cols;
  cw=(w-40)/cols;ch=(bottom-top)/rows;
  for(i=0;i<count;i++){
-  unsigned id=ids[i];int tall=ch>=100,on=m->mon_at==i+1;
+  unsigned id=ids[i];int tall=ch>=100,on=m->mon_at==i+buttons;
   const lv_font_t *f=!wide?&lv_font_montserrat_28:(ch>=80?&lv_font_montserrat_40:&lv_font_montserrat_28);
   lv_obj_t *p=panel(u->screen,24+(int)(i%(unsigned)cols)*cw,top+(int)(i/(unsigned)cols)*ch,cw-8,ch-8),*o;
   if(on){lv_obj_set_style_bg_color(p,lv_color_hex(SELECT),0);lv_obj_set_style_border_color(p,lv_color_hex(0x7fd4ff),0);}

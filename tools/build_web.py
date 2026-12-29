@@ -19,7 +19,7 @@ import urllib.request
 ROOT=Path(__file__).resolve().parents[1]
 LOCK=json.loads((ROOT/'dependencies.lock.json').read_text())
 OUT=ROOT/'web/wasm'
-APP=['src/ui.c','src/core.c','src/screens.c','src/timer.c','web/wasm/live.c']
+APP=['src/ui.c','src/core.c','src/check.c','src/screens.c','src/timer.c','web/wasm/live.c']
 HEADERS=['src/screens_ui.h','src/text.h','include/n57/ui.h','include/n57/core.h','include/n57/screens.h']
 EXPORTS=['open','text','text_size','load','line','reason','signals','key','unit','min','max','engine','language','page',
          'shown','drive','draw','pixels','grid']

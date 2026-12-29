@@ -12,7 +12,7 @@ class TransportBackendTests(unittest.TestCase):
         out = ROOT / 'out/host/test_transport_backend.exe'
         out.parent.mkdir(parents=True, exist_ok=True)
         cmd = ['gcc', '-std=c99', '-Wall', '-Wextra', '-Werror', '-Iinclude',
-               'src/transport.c', 'src/profile.c', 'src/core.c',
+               'src/transport.c', 'src/profile.c', 'src/core.c','src/check.c',
                'tests/test_transport_backend.c', '-lm', '-o', str(out)]
         if os.name == 'nt':
             cmd += ['-lws2_32']

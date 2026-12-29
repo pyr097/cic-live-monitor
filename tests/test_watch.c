@@ -49,7 +49,7 @@ static void warnings(void)
  put(N57_OIL,60);step(100);put(N57_OIL,80);step(100);assert(n57_watch_take(&w)<0); /* once */
  put(N57_COOLANT,80);step(100);memset(&w,0,sizeof w);put(N57_OIL,90);step(100);assert(n57_watch_take(&w)<0); /* a warm engine says nothing */
  m.popups=0;put(N57_COOLANT,120);step(100);assert(n57_watch_take(&w)<0 && !n57_watch_mask(&m));
- m.popups=N57_POP_ALL;m.limits[0]=m.limits[1]=0;assert(!(n57_watch_mask(&m)&N57_BIT(N57_COOLANT)) && n57_watch_mask(&m)&N57_BIT(N57_OIL));
+ m.popups=N57_POP_ALL;m.limits[0]=m.limits[1]=0;assert(n57_watch_mask(&m)&N57_BIT(N57_COOLANT) && n57_watch_mask(&m)&N57_BIT(N57_OIL)); /* coolant: for the engine check */
  assert(strlen(n57_watch_text(N57_SAY_REGEN,0)) && strlen(n57_watch_text(N57_SAY_WARM,5)));
 }
 /* 0 to 120 km/h at a steady rate, sampled every `every` ms: 100 is reached after `seconds`. */
