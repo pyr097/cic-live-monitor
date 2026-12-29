@@ -2,7 +2,7 @@
 #define N57_CORE_H
 #include <stddef.h>
 #include <stdint.h>
-#define N57_VERSION "0.9.1.5" /* internal build, not a release */
+#define N57_VERSION "0.9.1.6"
 #define N57_HISTORY 301
 #define N57_HP_PER_KW 1.3410220896 /* mechanical horsepower */
 #define N57_PAGES 6

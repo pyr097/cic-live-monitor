@@ -11,7 +11,7 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.1.
-The current build is **0.9.1 Release 5** (version 0.9.1.5). Compared with the original:
+The current build is **0.9.1 Release 6** (version 0.9.1.6). Compared with the original:
 
 **Look**
 
@@ -36,6 +36,7 @@ The current build is **0.9.1 Release 5** (version 0.9.1.5). Compared with the or
 - Session maxima survive the reversing camera and other menus. They start over after leaving with Back.
 - **Pop-ups** on the BMW screen while the monitor is closed, for example on the radio or navigation: DPF regeneration
   started, finished or interrupted, coolant or oil over your limit, and engine oil warm.
+- On your own screens, a value your engine does not give is marked **Not available on this engine**.
 - **DPF history**: the last regenerations with distance, duration and soot, and the average distance between them.
 - **0-100 km/h** timer with your five best times, as a fifth Live layout.
 - **Engine check** at idle on diesels: injectors, rail pressure, boost, DPF back pressure and coolant, each marked
@@ -261,18 +262,28 @@ Accented letters are written without the accent, because the fonts on the CIC do
 
 ## Your own screens
 
-The [screen editor](https://josemalm32.github.io/cic-live-monitor/editor.html) of the original project runs in the browser. Its
-preview shows the original colours; on the CIC the pages take the look of this fork. Without a file of your own, the app keeps
-its standard screens.
+The [screen editor](https://pyr097.github.io/cic-live-monitor/editor.html) runs in the browser. Its preview is this fork's own
+drawing code, so it shows the pages as the CIC draws them. Without a file of your own, the app keeps its standard screens.
+
+![The screen editor](docs/images/editor.png)
+
+The app reads which control unit the car has, whatever you chose in the editor. A box of your own page whose value that
+control unit does not give stays in its place and says **Not available on this engine** (**Not available** in small boxes).
+`--` means the value is expected but has not arrived.
+
+![Own page on an engine without some of its values](docs/images/own-screen-unavailable.png)
+
+The battery values of the Monitor page cannot be put on your own screens yet, on any engine.
 
 ![Page made with the editor](docs/images/own-screen.png)
 
-1. Choose your engine and a ready-made design, or start from a blank page. Only the values your engine gives are offered.
+1. Choose your engine and a ready-made design, or start from a blank page. Only the values your engine gives are offered. You can
+   also choose the exact control unit (for example D73N57B0); in the car its name is at the top right of the Monitor page.
 2. Click a value to put it on the screen, or drag it there. Drag an element to move it and pull its edges to resize it. Alerts
-   have their own tab. The BMW lists of the editor are not shown in this fork.
+   have their own tab. This fork has no BMW lists.
 3. Press **Take to the car**. Chrome and Edge save the design straight to the USB drive; other browsers download a ZIP to extract
    to the root of the drive.
-4. In the car, open **Settings > Import screens from USB**. **Back to the standard screens** undoes it.
+4. In the car, open **Live Monitor > Settings > Import screens from USB**. **Back to the standard screens** undoes it.
 
 The file is plain text; [its format](docs/screens.md) is documented.
 
@@ -346,7 +357,7 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier 0.9.1 of this fork or of the original is **updated automatically** to 0.9.1.5 when the stick is inserted;
+   An earlier 0.9.1 of this fork or of the original is **updated automatically** to 0.9.1.6 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 

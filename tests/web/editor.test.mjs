@@ -47,6 +47,10 @@ test('every ECU belongs to an engine that can be chosen', () => {
   const n57 = carSignals('N57', engines);
   assert.ok(n57.diesel && n57.all.size > 20 && [...n57.all].every((s) => n57.any.has(s)));
   assert.equal(carSignals('nothing', engines), null);
+  const one = carSignals('N57:D73N57B0', engines); // the exact control unit: nothing is in doubt
+  assert.deepEqual([...one.any].sort(), [...engines.D73N57B0].sort());
+  assert.deepEqual(one.all, one.any);
+  assert.equal(carSignals('N57:MSD80', engines), null);
 });
 const whole = (widgets) => widgets.reduce((n, w) => n + w.w * w.h, 0);
 test('moving onto another element: they change places, or nothing happens', () => {

@@ -172,6 +172,9 @@ dialog footer { margin-top: 22px; }
 .engine b { font: 600 18px var(--dash); }
 .engine span, .design span { font-size: 13.5px; color: var(--soft); }
 .engine[aria-pressed=true] { border-color: var(--glow); background: var(--glow-soft); }
+.units h4 { margin: 14px 0 2px; }
+.ecus { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ecu[aria-pressed=true] { border-color: var(--glow); background: var(--glow-soft); }
 .designs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .design { padding: 7px 7px 10px; background: var(--bg); }
 .design canvas { width: 100%; border-radius: 5px; margin-bottom: 7px; border: 1px solid var(--line); }

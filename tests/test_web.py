@@ -19,7 +19,7 @@ class WebTests(unittest.TestCase):
         out=ROOT/'out/host';out.mkdir(parents=True,exist_ok=True)
         exe=out/('parity.exe' if os.name=='nt' else 'parity');expected=out/'parity.txt'
         subprocess.run(['gcc','-std=gnu99','-Os','-DLV_CONF_INCLUDE_SIMPLE','-Iinclude','-isystem',str(SDK/'include'),
-                        'src/ui.c','src/core.c','src/check.c','src/screens.c','src/timer.c','tests/web/parity.c',*build.lvgl_link(out,SDK),'-lm',
+                        *(s for s in build_web.APP if s!='web/wasm/live.c'),'tests/web/parity.c',*build.lvgl_link(out,SDK),'-lm',
                         '-o',str(exe)],cwd=ROOT,check=True,capture_output=True)
         text=subprocess.run([str(exe),'tests/web/screens.txt'],cwd=ROOT,check=True,capture_output=True,text=True).stdout
         lines=[l for l in text.splitlines() if l[:1].isdigit()] # LVGL prints a warning too

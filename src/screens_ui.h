@@ -1,5 +1,6 @@
 /* Pages of the screens file (screens.h), drawn with the parts of ui.c. Included by it. */
 #include "n57/screens.h"
+static const char *say(const N57Model *m,const char *en,const char *es); /* extra_ui.h */
 static double shown(const N57Model *m,unsigned id,double v){return id==N57_POWER && m->units_cv?v*N57_HP_PER_KW:v;}
 /* Scale of a widget without its own, in the unit of the file. */
 static void usual_range(const N57Model *m,const N57Widget *w,float *min,float *max)
@@ -80,7 +81,7 @@ static void user_gauge(N57Ui *u,const N57Model *m,const N57Widget *w,N57UserUi *
  l=caps(label(u->screen,name,x+10,y+size*3/5+font->line_height,size-20,&lv_font_montserrat_14,CAPTION));
  lv_obj_set_style_text_align(l,LV_TEXT_ALIGN_CENTER,0);
 }
-static void user_chart(N57Ui *u,const N57Widget *w,N57UserUi *s,int x,int y,int width,int height)
+static void user_chart(N57Ui *u,const N57Model *m,const N57Widget *w,N57UserUi *s,int x,int y,int width,int height)
 {
  static const unsigned colors[]={RED,CAPTION,TEXT};unsigned i;
  lv_obj_t *p=panel(u->screen,x,y,width,height),*c=lv_chart_create(p);
@@ -95,8 +96,10 @@ static void user_chart(N57Ui *u,const N57Widget *w,N57UserUi *s,int x,int y,int 
  lv_chart_set_point_count(c,(uint16_t)((N57_HISTORY+s->every-1u)/s->every));lv_chart_set_range(c,LV_CHART_AXIS_PRIMARY_Y,0,1000);
  lv_chart_set_div_line_count(c,5,6);
  for(i=0;i<w->count;i++){
-  unsigned color=!i && w->colored?w->color:colors[i];
-  label(p,n57_definition[w->signal[i]].name,10+(int)i*(width-20)/w->count,8,(width-20)/w->count-4,&lv_font_montserrat_14,color);
+  unsigned color=!i && w->colored?w->color:colors[i];char name[96];
+  int none=m->available && !(m->available&N57_BIT(w->signal[i]));
+  if(none)snprintf(name,sizeof name,"%s: %s",n57_definition[w->signal[i]].name,say(m,"Not available","No disponible"));
+  fit_caption(label(p,none?name:n57_definition[w->signal[i]].name,10+(int)i*(width-20)/w->count,8,(width-20)/w->count-4,&lv_font_montserrat_14,none?MUTED:color));
   s->series[i]=lv_chart_add_series(c,lv_color_hex(color),LV_CHART_AXIS_PRIMARY_Y);
  }
  s->chart=c;s->drawn=0;
@@ -118,6 +121,25 @@ void n57_ui_grid(const N57Ui *u,int out[4])
  out[1]=PAGE_TOP;out[2]=(u->width-48)/(int)N57_GRID_COLS;out[3]=(PAGE_BOTTOM(u->height)-PAGE_TOP)/(int)N57_GRID_ROWS;
  out[0]=(u->width-out[2]*(int)N57_GRID_COLS)/2;
 }
+/* The control unit of this car does not give the value: the box says so instead of showing "--" forever.
+ * Nothing is said before the car is known. */
+static int absent(const N57Model *m,unsigned id){return m->available && !(m->available&N57_BIT(id));}
+static void user_absent(N57Ui *u,const N57Model *m,const N57Widget *w,int x,int y,int width,int height)
+{
+ lv_obj_t *p=panel(u->screen,x,y,width,height),*o;const lv_font_t *f=&lv_font_montserrat_14;
+ int named=height>=44,top=named?24:2,room=height-top-2;lv_point_t size;
+ bar(p,0,0,width,3,EDGE);lv_obj_set_style_radius(lv_obj_get_child(p,-1),0,0);
+ if(named)caps(label(p,n57_definition[w->signal[0]].name,14,6,width-28,f,MUTED));
+ o=label(p,say(m,"Not available on this engine","No disponible en este motor"),6,0,width-14,f,MUTED);
+ lv_txt_get_size(&size,lv_label_get_text(o),f,0,0,width-14,LV_TEXT_FLAG_NONE);
+ if(size.y>room){ /* a small box: the short form */
+  char text[64];
+  lv_label_set_text(o,tr(display_text(say(m,"Not available","No disponible"),spanish,text,sizeof text)));
+  lv_txt_get_size(&size,lv_label_get_text(o),f,0,0,width-14,LV_TEXT_FLAG_NONE);
+ }
+ lv_label_set_long_mode(o,LV_LABEL_LONG_WRAP);lv_obj_set_style_text_align(o,LV_TEXT_ALIGN_CENTER,0);
+ lv_obj_set_y(o,top+(room>size.y?(room-size.y)/2:0));
+}
 static void user_build(N57Ui *u,const N57Model *m)
 {
  const N57UserPage *page=&m->screens->page[m->page-N57_PAGES];unsigned i;
@@ -131,9 +153,14 @@ static void user_build(N57Ui *u,const N57Model *m)
    usual_range(m,w,&s->min,&s->max);
    s->min=(float)shown(m,w->signal[0],s->min);s->max=(float)shown(m,w->signal[0],s->max);
   }
+  if(w->kind!=N57_W_TEXT){
+   unsigned k,none=1;
+   for(k=0;k<(w->kind==N57_W_CHART?w->count:1u);k++)none&=absent(m,w->signal[k]);
+   if(none){user_absent(u,m,w,x,y,width,height);continue;} /* s stays empty: nothing to refresh */
+  }
   switch(w->kind){
   case N57_W_GAUGE:user_gauge(u,m,w,s,x,y,width,height);break;
-  case N57_W_CHART:user_chart(u,w,s,x,y,width,height);break;
+  case N57_W_CHART:user_chart(u,m,w,s,x,y,width,height);break;
   case N57_W_TEXT:{
    const lv_font_t *f=height>200?&lv_font_montserrat_40:height>100?&lv_font_montserrat_28:&lv_font_montserrat_20;
    p=raw_label(u->screen,w->text,x,y+(height-f->line_height)/2,width,f,w->colored?w->color:TEXT);
@@ -189,7 +216,7 @@ static void user_update(N57Ui *u,const N57Model *m,uint32_t now)
  for(i=0;i<u->user->count;i++){
   const N57Widget *w=u->user->widget+i;N57UserUi *s=u->widget+i;unsigned id=w->signal[0];int valid;float v,part;
   if(w->kind==N57_W_TEXT)continue;
-  if(w->kind==N57_W_CHART){user_series(u,w,s);continue;}
+  if(w->kind==N57_W_CHART){if(s->chart)user_series(u,w,s);continue;}
   valid=n57_valid(m,id,now);v=valid?(float)n57_display_value(m,id):s->min;
   part=(v-s->min)/(s->max-s->min);part=part<0?0:part>1?1:part;
   if(s->value){

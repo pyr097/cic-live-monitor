@@ -51,5 +51,6 @@ export async function openPreview() {
   };
   for (let i = 0; i < live._live_signals(); i++) api.signals.push(string(live._live_key(i)));
   api.open(1280);
+  api.first = live._live_first(); // the page number of the first page of the file
   return api;
 }

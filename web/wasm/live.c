@@ -1,6 +1,7 @@
 /* The graphic view of the app for the web editor: ui.c and screens.c as they run in the car, without the car.
  * Built by tools/build_web.py. The tests build the same file for this computer and compare the pictures. */
 #include "n57/ui.h"
+#include "n57/faults.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,6 +11,10 @@ static lv_disp_draw_buf_t buffer;static lv_disp_drv_t driver;static lv_disp_t *d
 static unsigned char pixels[1280*480*4];
 static char text[N57_SCREENS_BYTES+2];
 static unsigned line,painted,built;static int rc;
+/* The Faults page talks to the car, so the preview has nothing to put on it. */
+void faults_screen(FaultScreen *out){memset(out,0,sizeof *out);}
+int faults_busy(void){return 0;}
+unsigned long faults_serial(void){return 0;}
 static void flush(lv_disp_drv_t *d,const lv_area_t *a,lv_color_t *c){(void)a;(void)c;painted=1;lv_disp_flush_ready(d);}
 /* 1280 or 800 wide. */
 int live_open(int width)
@@ -50,9 +55,10 @@ void live_engine(int diesel,unsigned low,unsigned high)
  n57_available(&model,(N57Mask)high<<32|low);
 }
 void live_language(int spanish){model.spanish=spanish!=0;}
-/* 0..4 = usual page, 5 and more = page of the file. */
+/* 0..5 = usual page, live_first() and more = page of the file. */
 void live_page(unsigned page){model.page=page;}
 unsigned live_shown(void){return model.page;}
+unsigned live_first(void){return N57_PAGES;}
 /* Made-up values of a drive at the given time. */
 void live_drive(unsigned now)
 {

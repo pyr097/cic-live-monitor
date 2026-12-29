@@ -29,7 +29,7 @@ export function thumb(canvas, page) {
   let picture = done.get(text);
   if (!picture) {
     if (live.load(text)) return;
-    const at = page.stock ? M.STOCK.indexOf(page.stock) : 5;
+    const at = page.stock ? M.STOCK.indexOf(page.stock) : live.first;
     if (hasChart(page)) clock = live.past(at, clock);
     live.draw(context, at, clock, true);
     picture = surface(canvas.width, canvas.height);

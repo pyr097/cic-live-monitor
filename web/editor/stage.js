@@ -21,7 +21,7 @@ export function draw(force) {
     loaded = text;
   }
   S.live.drive(clock);
-  const number = p.stock ? M.STOCK.indexOf(p.stock) : 5 + at;
+  const number = p.stock ? M.STOCK.indexOf(p.stock) : S.live.first + at;
   const chart = hasChart(p) ? `${S.car} ${p.stock ?? p.widgets.find((w) => w.kind === 'chart').signals}` : '';
   if (chart !== charted) {
     charted = chart;
@@ -217,7 +217,7 @@ function strip(gallery) {
 /** The tabs of the picture open their page, as in the car. */
 function tabs() {
   const pages = drawable().filter((p) => p.stock !== 'dpf' || ['soot', 'ash', 'egt_dpf', 'dpf_diff', 'ignition', 'lambda1'].some(has));
-  $('tabs').replaceChildren(...pages.map((p) => el('button', { type: 'button', tabIndex: -1, 'aria-hidden': 'true', onclick: () => open(S.model.pages.indexOf(p)) })), el('span'));
+  $('tabs').replaceChildren(...pages.map((p) => el('button', { type: 'button', tabIndex: -1, 'aria-hidden': 'true', onclick: () => open(S.model.pages.indexOf(p)) })), el('span'), el('span'));
 }
 export function stage(gallery) {
   const pages = S.mode === 'pages', p = page(), l = list();

@@ -61,5 +61,5 @@ overlap. A page takes up to 12.
 `dpf_diff` `soot` `ash` `regen` `regen_distance` `pedal` `corr1` to `corr6` `ignition` `lambda1` `lambda2` `throttle`
 `wastegate` `fuel_low` `boost` `power`
 
-The [CSV log](../README.md#csv-log) table describes them. A signal that the engine does not give shows `--` and is not requested.
+The [CSV log](../README.md#csv-log) table describes them. A signal that the engine does not give is not requested: its box says "Not available on this engine". `--` is a value that has not arrived.
 The file only chooses among these signals: it cannot define requests to the car.

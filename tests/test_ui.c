@@ -127,10 +127,22 @@ static void user_pages(lv_disp_t *display){
  sent=presents=0; /* nothing new, nothing painted */
  for(i=0;i<20;i++){n57_ui_update(&ui,&m,149000);lv_refr_now(display);}
  assert(!presents && !sent);
- /* A signal of another engine: -- and no needle. */
+ /* A value that is late: -- . A value of another engine: the box says so, at every size and in every language. */
  m.demo=0;n57_available(&m,N57_BIT(N57_OIL));n57_ui_update(&ui,&m,900000);lv_refr_now(display);
- assert(ui.widget[0].needle->opa==LV_OPA_TRANSP && !ui.widget[6].lit && !strcmp(lv_label_get_text(ui.widget[0].value),"--"));
- snprintf(name,sizeof name,"out/preview/user-missing-%u.ppm",width);image(name);
+ assert(!ui.widget[0].value && !ui.widget[0].gauge && !ui.widget[6].segments);
+ assert(!strcmp(lv_label_get_text(ui.widget[2].value),"--"));
+ {unsigned was=n57_language,spanish=m.spanish,language;
+  for(language=0;language<5;language++){
+   n57_language=language<2?N57_LANG_EN:N57_LANG_DE+language-2;m.spanish=language==1;
+   for(i=0;i<3;i++){
+    m.page=N57_PAGES+i;m.screens_serial++;n57_ui_update(&ui,&m,900000);lv_refr_now(display);
+    fits(ui.screen);
+    snprintf(name,sizeof name,"out/preview/user-missing-%u-%u-%u.ppm",language,i,width);image(name);
+   }
+  }
+  n57_language=was;m.spanish=spanish;
+ }
+ m.page=N57_PAGES;n57_ui_update(&ui,&m,900000);
  /* The usual pages come back, also from a page of the user. */
  for(step=0;step<3;step++){
   m.screens=step&1?&s:NULL;m.screens_serial++;m.page=step&1?N57_PAGES+1:N57_ENGINE;

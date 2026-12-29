@@ -23,11 +23,16 @@ export function setCar(id) { S.car = id; S.signals = id ? carSignals(id, S.engin
 /* ---- Engine ---- */
 let fuel = '';
 function engines(again) {
-  const now = fuel || (S.signals ? CARS.find((c) => c.id === S.car)?.fuel ?? S.car : 'diesel');
+  const [family, ecu = ''] = S.car.split(':'), chosen = CARS.find((c) => c.id === family);
+  const now = fuel || (S.signals ? chosen?.fuel ?? family : 'diesel');
   const pick = (id) => { const y = box().scrollTop; setCar(id); again(); box().scrollTop = y; box().querySelector('.engine[aria-pressed=true]')?.focus({ preventScroll: true }); };
-  const card = (id, name, line, models) => el('button', { type: 'button', class: 'engine', 'aria-pressed': String(S.car === id), onclick: () => pick(id) }, el('b', {}, name), el('span', {}, line), models ? el('small', {}, models) : null);
+  const card = (id, name, line, models) => el('button', { type: 'button', class: 'engine', 'aria-pressed': String(family === id), onclick: () => pick(id) }, el('b', {}, name), el('span', {}, line), models ? el('small', {}, models) : null);
+  // The exact control unit, when the engine has more than one.
+  const known = chosen && chosen.fuel === now ? chosen.ecus.filter((e) => S.engines[e]) : [];
+  const unit = (value, name) => el('button', { type: 'button', class: 'ecu', 'aria-pressed': String(ecu === value), onclick: () => { pick(value ? `${family}:${value}` : family); box().querySelector('.ecu[aria-pressed=true]')?.focus({ preventScroll: true }); } }, name);
+  const units = known.length > 1 ? el('div', { class: 'units' }, el('h4', {}, t('unit')), el('p', { class: 'note' }, t('unitNote')), el('div', { class: 'ecus', role: 'group' }, unit('', t('unitAll')), ...known.map((e) => unit(e, e)))) : null;
   return el('div', {}, el('div', { class: 'segments', role: 'group' }, ...['diesel', 'petrol', 'electric'].map((f) => el('button', { type: 'button', 'aria-pressed': String(now === f), onclick: () => { fuel = f; if (ANY.includes(f)) pick(f); else pick(CARS.find((c) => c.fuel === f).id); } }, t(f)))),
-    el('div', { class: 'engines' }, ...CARS.filter((c) => c.fuel === now).map((c) => card(c.id, c.id, c[lang], c.models)), ANY.includes(now) ? card(now, t('unsure'), t('unsureNote')) : null));
+    el('div', { class: 'engines' }, ...CARS.filter((c) => c.fuel === now).map((c) => card(c.id, c.id, c[lang], c.models)), ANY.includes(now) ? card(now, t('unsure'), t('unsureNote')) : null), units);
 }
 export function chooseCar() { fuel = ''; const again = () => show(t('step1'), '', engines(again), el('footer', {}, el('button', { type: 'button', class: 'primary', onclick: close }, t('done')))); again(); }
 
@@ -57,7 +62,7 @@ export async function openFile(file) {
   forget();
   if (error) { say(t('bad', { file: file.name, line: error.line, reason: reason(error) }), true); hooks.render(); return; }
   close();
-  change(() => { S.model = M.parse(text); S.mode = S.model.pages.length || !S.model.lists.length ? 'pages' : 'lists'; S.at = { pages: 0, lists: 0 }; S.picked = -1; });
+  change(() => { S.model = M.parse(text); S.mode = 'pages'; S.at = { pages: 0, lists: 0 }; S.picked = -1; });
   say(t('opened'));
 }
 export function toCar() {
@@ -81,6 +86,6 @@ export function toCar() {
   show(t('carTitle'), t('ready_', { what: what.length > 1 ? what.slice(0, -1).join(', ') + t('and') + what.at(-1) : what[0] }),
     el('ol', { class: 'steps' }, el('li', {}, el('b', {}, t('usb1'))),
       el('li', {}, el('b', {}, t('usb2')), el('div', { class: 'actions' }, direct ? save : null, pack), direct ? el('p', { class: 'note' }, t('usb2note')) : null, el('p', { class: 'note' }, `${direct ? 'ZIP: ' : ''}${t('zip2note')}`), direct ? null : el('p', { class: 'note' }, t('zipOnly')), result),
-      el('li', {}, el('b', {}, t('usb3')), el('p', { class: 'path' }, 'Live', ...TEXT[lang].path.flatMap((p) => [icon('right'), p])))),
+      el('li', {}, el('b', {}, t('usb3')), el('p', { class: 'path' }, 'Live Monitor', ...TEXT[lang].path.flatMap((p) => [icon('right'), p])))),
     el('p', { class: 'note' }, t('undoNote')));
 }

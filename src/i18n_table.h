@@ -1,4 +1,6 @@
 /* English, German, French, Italian; ASCII only (the fonts have nothing else). Longest first. */
+    {"Not available on this engine","Bei diesem Motor nicht verfuegbar","Indisponible sur ce moteur","Non disponibile su questo motore"},
+    {"Not available","Nicht verfuegbar","Indisponible","Non disponibile"},
     {"Battery temperature","Batterietemperatur","Temperature batterie","Temperatura batteria"},
     {"Battery voltage","Batteriespannung","Tension batterie","Tensione batteria"},
     {"Battery current","Batteriestrom","Courant batterie","Corrente batteria"},

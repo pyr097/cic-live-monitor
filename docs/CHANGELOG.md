@@ -2,6 +2,22 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.1 Release 6 (0.9.1.6)
+
+Car app:
+
+- On your own screens, a value the control unit of the car does not give is marked "Not available on this engine" ("Not
+  available" in small boxes and chart legends), in all five languages. Before, the box showed `--` for good.
+
+Screen editor:
+
+
+- The preview is rebuilt from the current app: the new look, the Live, Monitor, DPF and Charts pages, and the Faults tab.
+- Fixed: after the Faults page was added, your own pages were previewed with the wrong page number.
+- The BMW lists mode is removed, because this fork has no BMW lists.
+- The exact control unit can be chosen after the engine; only its values are then offered.
+- `tools/build_web.py --local` builds the preview with an installed Emscripten.
+
 ## 0.9.1 Release 5 (0.9.1.5)
 
 - **Battery and charging** on the Monitor tab: voltage, current, temperature and charging target on the DDE 7 control units of

@@ -1,6 +1,7 @@
 """Build the preview of the web editor: the graphic view of the app as WebAssembly, in web/wasm/.
 
   python tools/build_web.py           needs Docker and the CFW SDK (--sdk or CFW_SDK)
+  python tools/build_web.py --local   the same with an installed Emscripten instead of Docker
   python tools/build_web.py --check   only tell whether web/wasm/ belongs to the present sources
 
 The result is kept in Git, with the hash of what it was made from, so that the web needs no build.
@@ -10,6 +11,7 @@ import hashlib
 import io
 import json
 import os
+import re
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
@@ -19,10 +21,12 @@ import urllib.request
 ROOT=Path(__file__).resolve().parents[1]
 LOCK=json.loads((ROOT/'dependencies.lock.json').read_text())
 OUT=ROOT/'web/wasm'
-APP=['src/ui.c','src/core.c','src/check.c','src/screens.c','src/timer.c','web/wasm/live.c']
-HEADERS=['src/screens_ui.h','src/text.h','include/n57/ui.h','include/n57/core.h','include/n57/screens.h']
+APP=['src/ui.c','src/core.c','src/check.c','src/screens.c','src/timer.c','src/i18n.c','src/fonts/font16.c','src/fonts/font24.c',
+     'web/wasm/live.c']
+HEADERS=['src/screens_ui.h','src/text.h','src/i18n_table.h','src/sport.h','src/slant.h','src/monitor_ui.h',
+         'src/settings_ui.h','src/faults_ui.h','src/check_ui.h','src/extra_ui.h','include/n57/faults.h','include/n57/ui.h','include/n57/core.h','include/n57/screens.h']
 EXPORTS=['open','text','text_size','load','line','reason','signals','key','unit','min','max','engine','language','page',
-         'shown','drive','draw','pixels','grid']
+         'shown','first','drive','draw','pixels','grid']
 
 def digest():
     """Hash of everything that decides the result. Line endings do not count."""
@@ -51,6 +55,14 @@ def check():
                           (OUT/name).read_bytes()).hexdigest()!=wanted:return name+' is not the one that was built'
     return ''
 
+# The older Emscripten of --local asks Node for require() and __dirname, which an ES module does not have.
+NODE=(b"if(globalThis.process?.versions?.node){const{createRequire}=await import('node:module');"
+      b"globalThis.require??=createRequire(import.meta.url);globalThis.__dirname??=new URL('.',import.meta.url).pathname}\n")
+
+FETCH=b'typeof fetch=="function"){return fetch('
+
+PATH=b'filename=nodePath["normalize"](filename)'
+
 def lvgl():
     """The pinned LVGL sources, in out/deps."""
     source=LOCK['lvgl']['source'];target=ROOT/'out/deps'/('lvgl-'+LOCK['lvgl']['upstream'][:7])
@@ -66,7 +78,7 @@ def lvgl():
     (target/'done').write_text('')
     return target
 
-def build(sdk):
+def build(sdk,local=False):
     from build import sdk_check
     (ROOT/'web/editor/engines.json').write_text(engines(),newline='\n')
     sdk,_=sdk_check(sdk);deps=lvgl();work=ROOT/'out/wasm';work.mkdir(parents=True,exist_ok=True)
@@ -82,11 +94,23 @@ emcc -Oz *.o -o /out/live.mjs -sMODULARIZE -sEXPORT_ES6 -sENVIRONMENT=web,node -
     (config/'lv_conf.h').write_bytes((sdk/'include/lv_conf.h').read_bytes())
     mounts=[]
     for source,target in ((ROOT,'/app:ro'),(deps,'/lvgl:ro'),(config,'/conf:ro'),(work,'/out')):mounts+=['-v',f'{source}:{target}']
-    subprocess.run(['docker','run','--rm','-i','--network','none',*mounts,LOCK['emscripten']['image'],'bash','-s'],
-                   input=script.encode(),check=True)
+    if local: # the emcc of this computer, for where Docker is not available
+        paths={'/tmp/o':work/'o','/app':ROOT,'/lvgl':deps,'/conf':config,'/out':work}
+        # one pass, and only where a path starts: the folders of this computer hold these words too
+        script=re.sub('(^|\\s|-I)('+'|'.join(paths)+')',lambda m:m[1]+str(paths[m[2]]),script,flags=re.M)
+        script=script.replace('-sSTACK_SIZE=','-sTOTAL_STACK=') # its older name
+        subprocess.run(['bash','-s'],input=script.encode(),check=True)
+    else:
+        subprocess.run(['docker','run','--rm','-i','--network','none',*mounts,LOCK['emscripten']['image'],'bash','-s'],
+                       input=script.encode(),check=True)
     files={}
     for name in ('live.mjs','live.wasm'):
-        data=(work/name).read_bytes();(OUT/name).write_bytes(data);files[name]=hashlib.sha256(data).hexdigest()
+        data=(work/name).read_bytes()
+        if local and name=='live.mjs': # the tests load it with Node, where fetch() cannot read a file
+            assert FETCH in data and PATH in data
+            data=data.replace(FETCH,b'typeof fetch=="function"&&!ENVIRONMENT_IS_NODE){return fetch(')
+            data=NODE+data.replace(PATH,b'filename=filename.startsWith("file:")?new URL(filename):nodePath["normalize"](filename)')
+        (OUT/name).write_bytes(data);files[name]=hashlib.sha256(data).hexdigest()
         print(name,len(data),'bytes')
     (OUT/'build.json').write_text(json.dumps({'sources':digest(),'files':files},indent=2)+'\n',newline='\n')
 
@@ -94,8 +118,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--check',action='store_true')
     p.add_argument('--sdk',default=os.environ.get('CFW_SDK',ROOT.parent/'cic-plugin-framework/out/sdk'))
+    p.add_argument('--local',action='store_true',help='Use the emcc of this computer instead of the Docker image')
     args=p.parse_args()
     if args.check:sys.exit(check() or 0)
-    build(args.sdk)
+    build(args.sdk,args.local)
 
 if __name__=='__main__':main()

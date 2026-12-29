@@ -38,7 +38,7 @@ export const noteOf = (key) => CATALOG[key].note?.[lang === 'es' ? 0 : 1] ?? '';
 export const kindOf = (key) => CATALOG[key].kind;
 export const stockName = (s) => t(s === 'dpf' && S.signals && !S.signals.diesel ? 's_dpf_petrol' : 's_' + s);
 export const widgetName = (w) => w.kind === 'text' ? w.text : w.signals.map(nameOf).join(', ');
-export const carName = () => !S.car || ANY.includes(S.car) ? t('any_' + S.car) : S.car;
+export const carName = () => !S.car || ANY.includes(S.car) ? t('any_' + S.car) : S.car.replace(':', ' · ');
 
 let timer;
 export function say(text, bad = false) {

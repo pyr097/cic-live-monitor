@@ -26,10 +26,11 @@ export const CARS = [
 export const ANY = ['diesel', 'petrol'];
 
 /** {diesel, any, all}: signals that some version of the engine gives, and those that all of them give. */
-export function carSignals(id, engines) {
+export function carSignals(choice, engines) {
+  const [id, ecu] = choice.split(':'); // "N57" or, with the exact control unit, "N57:D73N57B0"
   const cars = ANY.includes(id) ? CARS.filter((c) => c.fuel === id) : CARS.filter((c) => c.id === id);
-  if (!cars.length) return null;
-  const sets = cars.flatMap((c) => c.ecus).map((e) => engines[e] ?? []);
+  if (!cars.length || (ecu && !(cars[0].ecus.includes(ecu) && engines[ecu]))) return null;
+  const sets = (ecu ? [ecu] : cars.flatMap((c) => c.ecus)).map((e) => engines[e] ?? []);
   const any = new Set(sets.flat());
   // "Any diesel" says nothing about one car, so nothing is marked as doubtful there.
   const all = ANY.includes(id) ? any : new Set([...any].filter((s) => sets.every((o) => o.includes(s))));
