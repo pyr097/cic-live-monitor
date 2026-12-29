@@ -2,6 +2,13 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.1 Release 4 (0.9.1.4)
+
+- Settings in sections: Display, Pop-ups, Warning limits, Logging, Engine and screens. The pop-ups have on/off switches.
+- Translation fixes: "Could not start service" and "mg/cycle" showed in the wrong language; the Italian coolant dial said
+  "AGUA".
+- Version 0.9.1.4, so the installer updates an earlier 0.9.1 by itself.
+
 ## Fork of 0.9.1
 
 - Sport displays design on every page, new Gauges and Bars layouts, hp, session maxima, blue cold oil, steadier needles.

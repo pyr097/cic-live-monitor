@@ -168,6 +168,26 @@ unsigned n57_setting_visible(const N57Model *m,unsigned index)
  if(index==0)return !!(m->available & N57_BIT(N57_POWER));
  return index<4 || (index<7 && (m->available & N57_BIT(alert[index-4])));
 }
+const unsigned char n57_settings_order[N57_SETTINGS_ITEMS]={
+ 0,8,11,   /* display: power, layout, language */
+ 12,14,13, /* pop-ups: filter, warm oil, too hot */
+ 4,5,6,    /* warning limits: coolant, oil, boost */
+ 1,2,3,    /* logging: CSV, export, peaks */
+ 7,9,10};  /* engine and screens */
+unsigned n57_first_setting(const N57Model *m)
+{
+ unsigned i;
+ for(i=0;i<N57_SETTINGS_ITEMS;i++)if(n57_setting_visible(m,n57_settings_order[i]))return n57_settings_order[i];
+ return 0;
+}
+static unsigned next_setting(const N57Model *m,unsigned index,int forward)
+{
+ unsigned at=0;
+ while(at<N57_SETTINGS_ITEMS-1u && n57_settings_order[at]!=index)at++;
+ do at=(at+(forward?1u:N57_SETTINGS_ITEMS-1u))%N57_SETTINGS_ITEMS;
+ while(!n57_setting_visible(m,n57_settings_order[at]));
+ return n57_settings_order[at];
+}
 unsigned n57_visible(const N57Model *m,unsigned page)
 {
  N57Mask mask=m->available;
@@ -190,7 +210,7 @@ void n57_available(N57Model *m,N57Mask mask)
  if(!n57_visible(m,m->page) || (mask && m->moved)){
   m->page=mask?n57_first_page(m):N57_SETTINGS;m->moved=!mask;m->selected=0;
  }
- m->selected=m->page==N57_SETTINGS && !n57_setting_visible(m,0);
+ m->selected=m->page==N57_SETTINGS?n57_first_setting(m):0;
  if(!mask)return;
  if(LIVE(m->page))while(!HAS(m->selected))m->selected++;
  for(i=0;i<3;i++)if(!HAS(m->favorites[i])){
@@ -323,9 +343,10 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
   /* Driving page: up/down switch the presentation */
   m->layout=(m->layout+(key==10?1u:N57_LAYOUTS-1u))%N57_LAYOUTS;
  }else if(key==9 || key==10) {
-  count=m->page==N57_SETTINGS?N57_SETTINGS_ITEMS:(unsigned)N57_SIGNALS;
-  do {m->selected=(m->selected+(key==10?1u:count-1u))%count;}
-  while(m->page==N57_SETTINGS?!n57_setting_visible(m,m->selected):(m->available && !(m->available>>m->selected&1u)));
+  count=(unsigned)N57_SIGNALS;
+  if(m->page==N57_SETTINGS)m->selected=next_setting(m,m->selected,key==10);
+  else do {m->selected=(m->selected+(key==10?1u:count-1u))%count;}
+  while(m->available && !(m->available>>m->selected&1u));
  } else if(m->detail && (key==11 || key==12)) {
   if(key==12){m->favorites[m->favorite_slot]=m->selected;m->favorite_slot=(m->favorite_slot+1u)%3u;}
   else m->favorite_slot=(m->favorite_slot+2u)%3u;
@@ -338,7 +359,7 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
    do {at=(at+((key==13 || key==12)?1u:count-1u))%count;m->page=order[at];}
    while(!n57_visible(m,m->page));
   }
-  m->selected=m->page==N57_SETTINGS && !n57_setting_visible(m,0);m->detail=0;m->mon_at=m->chart_at=0;
+  m->selected=m->page==N57_SETTINGS?n57_first_setting(m):0;m->detail=0;m->mon_at=m->chart_at=0;
   if(LIVE(m->page) && m->available)while(!(m->available>>m->selected&1u))m->selected++;
  }
  return N57_CMD_NONE;

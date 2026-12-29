@@ -100,7 +100,8 @@ static void fit_caption(lv_obj_t *o)
   const char *full=shorter[i][0];int upper=1;
   for(k=0;full[k] && (now[k]|32)==(full[k]|32);k++)if(now[k]>='a' && now[k]<='z')upper=0;
   if(full[k] || now[k])continue;
-  snprintf(text,sizeof text,"%s",shorter[i][1]);
+  /* "Refrigerante" is also the Italian word; "Agua" is only Spanish. */
+  snprintf(text,sizeof text,"%s",!spanish && !strcmp(shorter[i][1],"Agua")?"Liquido":shorter[i][1]);
   if(upper)for(k=0;text[k];k++)if(text[k]>='a' && text[k]<='z')text[k]=(char)(text[k]-32);
   lv_label_set_text(o,text);
   break;
@@ -317,6 +318,7 @@ static void frame(N57Ui *u,const N57Model *m,const char *title)
 #include "monitor_ui.h"
 #include "extra_ui.h"
 #include "check_ui.h"
+#include "settings_ui.h"
 static void build_page(N57Ui *u,const N57Model *m)
 {
  int w=u->width,h=u->height,top=PAGE_TOP,bottom=PAGE_BOTTOM(h);unsigned i,tabs=0,tab=0,order[N57_TABS],count=n57_page_order(m,order);
@@ -408,47 +410,7 @@ static void build_page(N57Ui *u,const N57Model *m)
    u->series[i]=lv_chart_add_series(u->chart,lv_color_hex(colors[i]),LV_CHART_AXIS_PRIMARY_Y);
   }
   label(u->screen,"Escala normalizada 0-100%  /  ventana de 5 minutos",26,top+23,w-52,&lv_font_montserrat_14,MUTED);
- }else {
-  const char *items[N57_SETTINGS_ITEMS];static const char *layouts[]={"Presentacion: relojes","Presentacion: digital","Presentacion: barras","Presentacion: minima","Presentacion: 0-100"};char limits[3][96],import[128],ecu[160];items[0]=m->units_cv?"Potencia: hp":"Potencia: kW";
-  snprintf(import,sizeof import,"%s%s%s","Importar pantallas del USB",m->screens_note[0]?": ":"",m->screens_note);
-  items[9]=import;items[10]="Volver a las pantallas de serie";
-  char language[48];
-  {static const char *names[]={"Auto","English","Espanol","Deutsch","Francais","Italiano"};
-   snprintf(language,sizeof language,"%s: %s",spanish?"Idioma":"Language",names[m->lang_choice%N57_LANGS]);items[11]=language;}
-  items[8]=layouts[m->layout%N57_LAYOUTS];
-  snprintf(ecu,sizeof ecu,"%s: %.95s",m->secondary?(spanish?"Centralita secundaria (13)":"Secondary ECU (13)"):
-   (spanish?"Centralita principal (12)":"Primary ECU (12)"),m->identity);
-  items[7]=ecu;
-  items[1]=m->logging?"Registro CSV: activado":"Registro CSV: desactivado";
-  items[2]="Exportar registros a USB";items[3]="Reiniciar maximos de sesion";
-  for(i=0;i<3;i++){
-   static const char *names[]={"Aviso personal refrigerante","Aviso personal aceite","Aviso personal turbo"};
-   if(m->limits[i]>0)snprintf(limits[i],sizeof limits[i],"%s: %.1f %s",names[i],m->limits[i],i==2?"bar":"C");
-   else snprintf(limits[i],sizeof limits[i],"%s: desactivado",names[i]);
-   items[4+i]=limits[i];
-  }
-  items[12]=m->popups&N57_POP_DPF?"Aviso y historial DPF: activado":"Aviso y historial DPF: desactivado";
-  items[13]=m->popups&N57_POP_WARN?"Avisos emergentes: activados":"Avisos emergentes: desactivados";
-  items[14]=m->popups&N57_POP_WARM?"Aviso aceite caliente: activado":"Aviso aceite caliente: desactivado";
-  {
-  /* Twelve rows fit between header and tabs: the list scrolls with the selection. */
-  unsigned shown=0,at=0,first,n=0;int row=(bottom-top)/(int)N57_SETTINGS_ROWS;
-  for(i=0;i<N57_SETTINGS_ITEMS;i++)if(n57_setting_visible(m,i)){if(i==m->selected)at=shown;shown++;}
-  first=shown>N57_SETTINGS_ROWS && at>=N57_SETTINGS_ROWS?at-N57_SETTINGS_ROWS+1u:0u;
-  if(shown>N57_SETTINGS_ROWS){ /* where in the list the window is */
-   int high=(int)N57_SETTINGS_ROWS*row-3,thumb=high*(int)N57_SETTINGS_ROWS/(int)shown;
-   bar(bar(u->screen,w-16,top,5,high,EDGE),0,(high-thumb)*(int)first/(int)(shown-N57_SETTINGS_ROWS),5,thumb,0x7fd4ff);
-  }
-  for(i=0;i<N57_SETTINGS_ITEMS;i++)if(n57_setting_visible(m,i)){
-   lv_obj_t *p;
-   if(n++<first || n>first+N57_SETTINGS_ROWS)continue;
-   p=panel(u->screen,24,top+(int)(n-1u-first)*row,w-48,row-3);
-   lv_obj_set_style_bg_color(p,lv_color_hex(m->selected==i?SELECT:PANEL),0);
-   label(p,items[i],18,(row-3-22)/2,w-84,&lv_font_montserrat_20,TEXT);
-   if(m->selected==i){lv_obj_t *mark=bar(p,0,0,5,row-5,HOT);lv_obj_set_style_radius(mark,0,0);}
-  }
-  }
- }
+ }else settings_page(u,m,top,bottom);
  if(m->detail){
   lv_obj_t *p=panel(u->screen,24,top,w-48,bottom-top-8);u->detail=p;
   char meta[128];

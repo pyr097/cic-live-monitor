@@ -258,7 +258,8 @@ static void open_graphic(void)
  N57Model *m=&bmw.m;
  m->page=n57_first_page(m);m->selected=m->detail=m->moved=0;
  m->history_count=m->history_head=0;
- if(m->available)while(!(m->available>>m->selected&1u))m->selected++;
+ if(m->page==N57_SETTINGS)m->selected=n57_first_setting(m);
+ else if(m->available)while(!(m->available>>m->selected&1u))m->selected++;
  launching=0;
  cfw_hmi_fullscreen(1);
 }

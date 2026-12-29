@@ -60,7 +60,7 @@ static void check_page(N57Ui *u,const N57Model *m,int top,int bottom)
   snprintf(one,sizeof one,"%d",i+1);
   centred(raw_label(p,one,cx-step/2,high-80,step,&lv_font_montserrat_14,TEXT));
  }
- label(p,"mg/cycle",16,high-56,110,&lv_font_montserrat_14,MUTED);
+ label(p,say(m,"mg/cycle","mg/ciclo"),16,high-56,110,&lv_font_montserrat_14,MUTED);
  if(c->done)righted(label(p,verdict_text(m,c->verdict[N57_ITEM_INJECTORS]),left-166,high-56,150,&lv_font_montserrat_14,
                            verdict_color(c->verdict[N57_ITEM_INJECTORS])));
  centred(fit(label(p,check_note(m,c,b),12,high-31,left-24,&lv_font_montserrat_20,c->state?CAPTION:TEXT)));

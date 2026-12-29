@@ -11,7 +11,7 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.1.
-Compared with the original:
+The current build is **0.9.1 Release 4** (version 0.9.1.4). Compared with the original:
 
 **Look**
 
@@ -41,6 +41,7 @@ Compared with the original:
 - **Engine check** at idle on diesels: injectors, rail pressure, boost, DPF back pressure and coolant, each marked
   **Good** or **Take a look**, with earlier results kept.
 - **Pull recorder**: ten seconds of hard acceleration drawn as curves of boost and rail pressure against their targets.
+- **Settings** in sections, with an on/off switch for each pop-up.
 
 **Removed**
 
@@ -93,9 +94,13 @@ The monitor keeps reading in the background and writes a line on the BMW screen 
 - coolant or oil goes over the limit you set in **Settings** (boost is not watched in the background)
 - the engine oil reaches 74 °C, once per drive, only when it started cold
 
+Each of the three has its own switch under **Settings > Pop-ups**, red when on:
+
+![Settings with the pop-up switches](docs/images/settings.png)
+
 For pop-ups from the moment the car is switched on, open **Settings > CFW > Install and manage apps > Live Monitor** and
-set **Start with the CIC** to **On** (needs the CFW fork). Without it, they work once you have opened the monitor. Each kind
-can be switched off in **Settings**.
+set **Start with the CIC** to **On** (needs the CFW fork). Without it, they work once you have opened the monitor.
+The pop-ups are written in the language of the app.
 
 While a pop-up is switched on, the monitor goes on asking the car with its screen closed, every 30 seconds once the car stops
 answering. With all three off and CSV logging off, it stops reading shortly after you leave it.
@@ -103,7 +108,8 @@ answering. With all three off and CSV logging off, it stops reading shortly afte
 ## DPF history
 
 Press while **History** is highlighted on the DPF tab. Regenerations are recorded while the monitor runs; one that it did
-not see shows as **Not seen**, with its distance only.
+not see shows as **Not seen**, with its distance only. With the **DPF regeneration** pop-up switched off, the monitor does not
+follow regenerations while its screen is closed.
 
 | History button | History |
 | --- | --- |
@@ -204,6 +210,8 @@ fault to see the data stored with it, when the unit gives it and its format is k
 | ![Settings in Italian](docs/images/language-italian.png) | ![Live tab in German](docs/images/language-german.png) |
 
 With **Settings > Language** on **Auto** the app follows the CIC, and uses English when the CIC is in a language it does not have.
+Menus, pages, messages and pop-ups are translated. Names of control units and fault descriptions come from the fault
+catalog and are not translated.
 Accented letters are written without the accent, because the fonts on the CIC do not include them.
 
 ## Your own screens
@@ -293,8 +301,8 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW > Install and manage apps** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   If an earlier build of this fork with the same version number is installed, **Remove** it there first, then install
-   it again from the **USB** tab.
+   An earlier 0.9.1 of this fork or of the original is **updated automatically** to 0.9.1.4 when the stick is inserted;
+   settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 
 After leaving with Back, the entry shows one row, **Live Monitor**. Press it to open the monitor again.
@@ -316,9 +324,17 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 | Assign a value to a chart slot | In detail: left picks the slot, right assigns |
 | Close a detail or exit | Back |
 
-**Settings**: power in hp or kW, CSV logging, export logs to USB, reset session peaks, personal coolant,
-oil and boost alerts, primary or secondary ECU on dual-controller engines, Live layout,
-import screens from USB, back to the standard screens, and language, DPF pop-up and history, warning pop-ups and warm oil pop-up.
+## Settings
+
+| Section | Settings |
+| --- | --- |
+| Display | Power in hp or kW, Live layout, language |
+| Pop-ups | DPF regeneration, engine oil warm, coolant or oil too hot: each on or off |
+| Warning limits | Coolant, oil and boost: left or right to change, down to **Off** |
+| Logging | CSV log, export logs to USB, reset session peaks |
+| Engine and screens | Primary or secondary ECU on dual-controller engines, import screens from USB, back to the standard screens |
+
+Move up or down to choose and press to change.
 
 ## How it works
 

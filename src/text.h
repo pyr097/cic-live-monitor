@@ -4,7 +4,6 @@ static const struct {const char *es,*en;} translations[]={
     {"Volver a las pantallas de serie","Back to the standard screens"},
 #ifdef N57_BMW_LIST_TEXT /* menu entry and BMW lists */
     {"Este motor no da estos valores","This engine does not provide these values"},
-    {"No se pudo iniciar el servicio","Could not start service"},
     {"Segunda centralita de motor","Second engine ECU"},
     {"Vista grafica","Graphic view"},
     {"Registro CSV","CSV log"},
@@ -14,6 +13,7 @@ static const struct {const char *es,*en;} translations[]={
     {"AVISO","WARNING"},
 #endif
     {"mg/ciclo","mg/cycle"},
+    {"No se pudo iniciar el servicio","Could not start service"},
     {"Arriba/abajo: indicador   Der: asignar favorito   Izq: cambiar hueco","Up/down: gauge   Right: set favorite   Left: change slot"},
     {"Falta perfil ECU verificado / no se consulta el motor","No verified ECU profile / engine not queried"},
     {"Trabajo ECU rechazado / reintentando identificacion","ECU job rejected / retrying identification"},
@@ -102,12 +102,6 @@ static const struct {const char *es,*en;} translations[]={
     {"Presentacion: barras","Layout: bars"},
     {"Presentacion: minima","Layout: minimal"},
     {"Presentacion: 0-100","Layout: 0-100"},
-    {"Aviso y historial DPF: desactivado","DPF pop-up and history: off"},
-    {"Aviso y historial DPF: activado","DPF pop-up and history: on"},
-    {"Avisos emergentes: desactivados","Warning pop-ups: off"},
-    {"Avisos emergentes: activados","Warning pop-ups: on"},
-    {"Aviso aceite caliente: desactivado","Warm oil pop-up: off"},
-    {"Aviso aceite caliente: activado","Warm oil pop-up: on"},
     {"Correccion","Correction"},
     {"Diagnosis","Diagnostics"},
     {"Par motor","Engine torque"},

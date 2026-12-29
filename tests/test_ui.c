@@ -195,8 +195,8 @@ int main(int argc,char **argv){
   snprintf(name,sizeof name,"out/preview/petrol-page-%u.ppm",width);image(name);
  }
  /* No page of faults; Settings tells which ECU answers, and the page comes back after it was lost. */
- m.page=N57_SETTINGS;n57_ui_update(&ui,&m,149000);assert(!has_text(ui.screen,"DIAGNOSTICS") && !has_text(ui.screen,"DIAGNOSIS"));
- assert(has_text(ui.screen,"Primary ECU (12): DDE / D73N57B0 N57"));
+ m.page=N57_SETTINGS;m.selected=7;n57_ui_update(&ui,&m,149000);assert(!has_text(ui.screen,"DIAGNOSTICS") && !has_text(ui.screen,"DIAGNOSIS"));
+ assert(has_text(ui.screen,"Primary: DDE / D73N57B0 N57"));
  {N57Mask mask=m.available;
   m.page=N57_ENGINE;n57_available(&m,0);assert(m.page==N57_SETTINGS);n57_available(&m,mask);assert(m.page==N57_DRIVE);
   m.page=N57_ENGINE;n57_available(&m,0);n57_key(&m,13,1,1);n57_available(&m,mask);assert(m.page==N57_FAULTS);
@@ -357,7 +357,7 @@ int main(int argc,char **argv){
   assert(n57_key(&x,8,1,1)==N57_CMD_TIMES && !x.times_armed);
   x.page=N57_SETTINGS;x.selected=0;SHOT("settings-top");
   for(k=0;k<N57_SETTINGS_ITEMS;k++)n57_key(&x,10,1,1);
-  x.selected=14;SHOT("settings-end");assert(has_text(xu.screen,"Warm oil pop-up: on"));
+  x.selected=14;SHOT("settings-end");assert(has_text(xu.screen,"Engine oil warm"));
   k=x.popups;n57_key(&x,8,1,1);assert(x.popups==(k^N57_POP_WARM));
   x.spanish=0;n57_language=N57_LANG_DE;x.selected=14;SHOT("settings-de");
   x.page=N57_DPF;x.dpf_at=0;n57_key(&x,8,1,1);SHOT("dpf-history-de");n57_key(&x,2,1,1);

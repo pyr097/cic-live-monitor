@@ -2,13 +2,17 @@
 #define N57_CORE_H
 #include <stddef.h>
 #include <stdint.h>
-#define N57_VERSION "0.9.1"
+#define N57_VERSION "0.9.1.4"
 #define N57_HISTORY 301
 #define N57_HP_PER_KW 1.3410220896 /* mechanical horsepower */
 #define N57_PAGES 6
 #define N57_LAYOUTS 5 /* Driving page: gauges, digital, bars, minimal, 0-100 */
 #define N57_TIMER_LAYOUT 4
 #define N57_SETTINGS_ITEMS 15 /* 12, 13, 14: the pop-ups */
+/* The order on the screen: five sections of three. */
+#define N57_SETTINGS_SECTIONS 5
+extern const unsigned char n57_settings_order[N57_SETTINGS_ITEMS];
+#define N57_SETTING_GROUP 3
 #define N57_SETTINGS_ROWS 12  /* on the screen at once */
 #define N57_WIRE_MAX 192
 enum N57Signal {
@@ -97,6 +101,7 @@ void n57_demo(N57Model *m, uint32_t now);
 int n57_key(N57Model *m, unsigned key, unsigned steps, unsigned pressed);
 void n57_available(N57Model *m,N57Mask mask);
 unsigned n57_setting_visible(const N57Model *m,unsigned index);
+unsigned n57_first_setting(const N57Model *m);
 unsigned n57_visible(const N57Model *m,unsigned page);
 /* Pages of the graphic view from left to right, visible or not. Returns how many. */
 unsigned n57_page_order(const N57Model *m,unsigned out[N57_TABS]);
