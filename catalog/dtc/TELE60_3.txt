@@ -33,4 +33,4 @@
 00D690	TCU: Ringbruchdiagnose wurde durchgefuhrt (Error_Ring_Diagnose)
 00D691	TCU: Lichtwellenleiter Kommunikationsfehler (Error_Unlock_Long)
 00D692	TCU: Abschaltung Ubertemperatur (Error_Temp_Shutdown)
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

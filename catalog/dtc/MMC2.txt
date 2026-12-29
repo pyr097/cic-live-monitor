@@ -12,8 +12,8 @@ B7F00F	Fehler Codierung: Signaturfehler
 B7F010	Fehler Codierung: Ubertragung fehlgeschlagen
 B7F011	Fehler Codierung: Ungultige Daten
 D5443F	Empfangerknoten: hat Nachricht nicht abgenommen; Puffer voll
-D54440	Uberwachungsschaltung hat Reset ausgelost
-D54442	Sender- Empfangerbaustein (FOT): Temperatur ubersteigt kritische Schwelle
-D54445	Host hat bei fatalem Fehler vom INIC einen Reset ausgelost
+D54440	Monitoring circuit triggered a reset
+D54442	Transceiver module (FOT): temperature exceeds critical threshold
+D54445	Host triggered a reset from the INIC after a fatal error
 D54BFF	DiagnoseMaster Dummy Network DTC #2
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

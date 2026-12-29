@@ -62,4 +62,4 @@
 00C9A9	PT-CAN SZL, Klemmenstatus, keine Kommunikation mit CAS, Timeout
 00C9AA	PT-CAN Botschaft: Radtoleranzabgleich-Timeout
 00C9AB	PT-CAN Botschaft: Nachlaufzeit Klemme 30 fehlergesteuert-Timeout
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

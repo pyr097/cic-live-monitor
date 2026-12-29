@@ -28,4 +28,4 @@
 00A725	AYS-Offset
 00A727	Energiesparmode aktiv
 00DF47	Bus Kommunikationsfehler Pt-CAN
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

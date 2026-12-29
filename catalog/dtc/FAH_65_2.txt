@@ -23,7 +23,7 @@
 009E5E	error carryover/remain heating area cushion
 009E5F	error carryover/remain heating area back
 009E60	Error driver unit heating trough-alloyed or NTC defect
-009E61	error a/c supply cushion und back
+009E61	Error a/c supply cushion and back
 009E62	error a/c ecu-control cushion
 009E63	error a/c ecu-control back
 009E64	error activeseat engine
@@ -60,7 +60,7 @@
 009EBE	error carryover/remain heating area cushion
 009EBF	error carryover/remain heating area back
 009EC0	Error driver unit heating trough-alloyed or NTC defect
-009EC1	error a/c supply cushion und back
+009EC1	Error a/c supply cushion and back
 009EC2	error a/c ecu-control cushion
 009EC3	error a/c ecu-control back
 009EC4	error activeseat engine
@@ -97,7 +97,7 @@
 009F1E	error carryover/remain heating area cushion
 009F1F	error carryover/remain heating area back
 009F20	Error driver unit heating trough-alloyed or NTC defect
-009F21	error a/c supply cushion und back
+009F21	Error a/c supply cushion and back
 009F22	error a/c ecu-control cushion
 009F23	error a/c ecu-control back
 009F24	error activeseat engine
@@ -134,7 +134,7 @@
 009F7E	error carryover/remain heating area cushion
 009F7F	error carryover/remain heating area back
 009F80	Error driver unit heating trough-alloyed or NTC defect
-009F81	error a/c supply cushion und back
+009F81	Error a/c supply cushion and back
 009F82	error a/c ecu-control cushion
 009F83	error a/c ecu-control back
 009F84	error activeseat engine

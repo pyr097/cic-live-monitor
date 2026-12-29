@@ -7,7 +7,7 @@
 005399	Prufsummenfehler EEPROM
 00539A	Watchdog Fehlfunktion
 00539B	Pruffehler RAM
-00539D	Steuergerat interner Fehler
+00539D	Control unit internal fault
 00539E	Funktionsfehler VTG Gesamtsystem
 0053A0	Steuergerat nicht codiert bzw. Codierung ist fehlerhaft
 0053FB	Fehlende Versorgung
@@ -62,4 +62,4 @@
 00CF62	CAN_TIMEOUT_WMOM_DRV_1, 143
 00CF63	CAN_TIMEOUT_WMOM_DRV_4, DC
 00CF64	CAN_TIMEOUT_WMOM_DRV_5, DD
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

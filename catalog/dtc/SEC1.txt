@@ -1,9 +1,9 @@
 024900	Energiesparmode aktiv
 02FF49	Diagnosemaster Testfehler: Application
-803A00	Fensterheber FAT: Spannungsversorgung
-803A01	Fensterheber BFT: Spannungsversorgung
-803A02	Fensterheber FATH: Spannungsversorgung
-803A03	Fensterheber BFTH: Spannungsversorgung
+803A00	Fensterheber FAT: power supply
+803A01	Fensterheber BFT: power supply
+803A02	Fensterheber FATH: power supply
+803A03	Fensterheber BFTH: power supply
 803A04	Fensterheber FAT: Endschalter
 803A05	Fensterheber BFT: Endschalter
 803A06	Fensterheber FATH: Endschalter
@@ -28,43 +28,43 @@
 803A1C	Ausloesung Loeschanlage durch Temperaturmessdraht unten links
 803A1D	Ausloesung Loeschanlage durch Temperaturmessdraht unten rechts
 803A1E	Drucksensor Luftflasche: Unterbrechung
-803A1F	Magnetventil Luftflasche: Unterbrechung
-803A20	Magnetventil Luftflasche: Kurzschluss
+803A1F	Magnetventil Luftflasche: open circuit
+803A20	Magnetventil Luftflasche: short circuit
 803A21	Ausloesung Luftanlage
-803A22	Notausstieg PinPuller 1: Kurzschluss
-803A23	Notausstieg PinPuller 2: Kurzschluss
-803A24	Notausstieg PinPuller 3: Kurzschluss
-803A25	Notausstieg PinPuller 4: Kurzschluss
-803A26	Notausstieg Kraftelement 1: Kurzschluss
-803A27	Notausstieg Kraftelement 2: Kurzschluss
-803A28	Notausstieg PinPuller 1: Unterbrechung
-803A29	Notausstieg PinPuller 2: Unterbrechung
-803A2A	Notausstieg PinPuller 3: Unterbrechung
-803A2B	Notausstieg PinPuller 4: Unterbrechung
-803A2C	Notausstieg Kraftelement 1: Unterbrechung
-803A2D	Notausstieg Kraftelement 2: Unterbrechung
+803A22	Notausstieg PinPuller 1: short circuit
+803A23	Notausstieg PinPuller 2: short circuit
+803A24	Notausstieg PinPuller 3: short circuit
+803A25	Notausstieg PinPuller 4: short circuit
+803A26	Notausstieg Kraftelement 1: short circuit
+803A27	Notausstieg Kraftelement 2: short circuit
+803A28	Notausstieg PinPuller 1: open circuit
+803A29	Notausstieg PinPuller 2: open circuit
+803A2A	Notausstieg PinPuller 3: open circuit
+803A2B	Notausstieg PinPuller 4: open circuit
+803A2C	Notausstieg Kraftelement 1: open circuit
+803A2D	Notausstieg Kraftelement 2: open circuit
 803A2E	Ausloesung Notausstieg
 803A2F	Ausloesung Reizgassensor Stufe 1 oxidierbare Gase
 803A30	Ausloesung Reizgassensor Stufe 1 reduzierbare Gase
 803A31	Ausloesung Reizgassensor Stufe 2 oxidierbare Gase
 803A32	Ausloesung Reizgassensor Stufe 2 reduzierbare Gase
 803A33	Reizgassensor: Datenuebertragung fehlerhaft
-803A34	Reizgassensor: Interner Fehler
-803A35	Reizgassensor: Kurzschluss nach Minus
-803A36	Reizgassensor: Kurzschluss nach Plus oder Unterbrechung
+803A34	Reizgassensor: internal fault
+803A35	Reizgassensor: short circuit to negative
+803A36	Reizgassensor: short circuit to positive or open circuit
 803A37	Luftanlage: Flaschendruck zu gering
-803A38	Funkgeraet 1: Spannungsversorgung
-803A39	Funkgeraet 2: Spannungsversorgung
-803A3A	WSA, Tonfolge: Spannungsversorgung
-803A3B	Blitzleuchte Dach: Spannungsversorgung
-803A3C	Blitzleuchte Front: Spannungsversorgung
-803A3D	Blitzleuchte Heck: Spannungsversorgung
-803A3E	Blitzleuchte Seite: Spannungsversorgung
+803A38	Radio unit 1: power supply
+803A39	Radio unit 2: power supply
+803A3A	WSA, Tonfolge: power supply
+803A3B	Blitzleuchte Dach: power supply
+803A3C	Blitzleuchte Front: power supply
+803A3D	Blitzleuchte Heck: power supply
+803A3E	Blitzleuchte Seite: power supply
 803A42	Steuergeraet SEC Audio: interner Fehler
-803A43	Blitzleuchte Dach: Unterbrechung
-803A44	Blitzleuchte Front: Unterbrechung
-803A45	Blitzleuchte Heck: Unterbrechung
-803A46	Blitzleuchte Seite: Unterbrechung
+803A43	Blitzleuchte Dach: open circuit
+803A44	Blitzleuchte Front: open circuit
+803A45	Blitzleuchte Heck: open circuit
+803A46	Blitzleuchte Seite: open circuit
 803A47	Druckkammerlautsprecher links: Kurzschluss
 803A48	Druckkammerlautsprecher rechts: Kurzschluss
 803A49	Druckkammerlautsprecher links: Unterbrechung
@@ -79,21 +79,21 @@
 803A52	Steuergeraet SEC LVDS: Ausfall
 803A53	Steuergeraet SEC MWS: Ausfall
 803A54	Steuergeraet SEC Schaltzentrum: Ausfall
-803A59	SA-Stecker: Spannungsversorgung
+803A59	SA-Stecker: power supply
 803A5A	Wartung Zusatzschutz: KM-Stand ueberschritten
-803A5B	Heizung Frontscheibe links: Spannungsversorgung
-803A5C	Heizung Frontscheibe rechts: Spannungsversorgung
+803A5B	Windscreen heating left: power supply
+803A5C	Windscreen heating right: power supply
 803A5D	Heizung Seitenscheibe: Spannungsversorgung
-803A5E	Heizung Frontscheibe links: Kurzschluss nach Minus
-803A5F	Heizung Frontscheibe rechts: Kurzschluss nach Minus
+803A5E	Windscreen heating left: short circuit to negative
+803A5F	Windscreen heating right: short circuit to negative
 803A60	Heizung Seitenscheibe links: Kurzschluss nach Minus
 803A61	Heizung Seitenscheibe rechts: Kurzschluss nach Minus
-803A62	Heizung Frontscheibe links: Unterbrechung
-803A63	Heizung Frontscheibe rechts: Unterbrechung
+803A62	Windscreen heating left: open circuit
+803A63	Windscreen heating right: open circuit
 803A64	Heizung Seitenscheibe links: Unterbrechung
 803A65	Heizung Seitenscheibe rechts: Unterbrechung
-803A66	Bordbatterie: Spannungsversorgung
-803A67	Zusatzbatterie: Spannungsversorgung
+803A66	Bordbatterie: power supply
+803A67	Zusatzbatterie: power supply
 803A68	Zusatzbatterie: Zustand nicht in Ordnung
 803A69	Leitung Abwurf Trennrelais: Unterbrechung
 803A6A	Leitung Anzug Trennrelais: Unterbrechung
@@ -104,4 +104,4 @@ DB4BFF	Diagnosemaster Testfehler: Netzwerk
 DB4C00	Sec-CAN Bus
 DB4C09	Sec-CAN Control Module Bus OFF
 DB4C1E	LIN_1 Bus Error IBS
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

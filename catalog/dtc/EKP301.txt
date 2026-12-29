@@ -6,10 +6,10 @@
 481B03	Motorstrom zu niedrig
 481B04	Motorstrom fehlt
 481B05	Drehzahl fehlt
-481B06	Drehzahl zu hoch
-481B07	Drehzahl zu niedrig
-481B08	Ubertemperatur Level 3
-481B09	Ubertemperatur Level 2
+481B06	Speed too high
+481B07	Speed too low
+481B08	Overtemperature level 3
+481B09	Overtemperature level 2
 481B0A	Notlauf-/Testkodierung
 481B0B	Kodierdaten defekt (CRC-Fehler)
 481B0C	SG unkodiert
@@ -31,4 +31,4 @@ CEC40A	FA-CAN Control Module Bus OFF
 CEC486	A-CAN Control Module Bus OFF
 CECBFF	DM_TEST_COM
 CED400	Timeout CAN-Botschaft Fordermenge
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

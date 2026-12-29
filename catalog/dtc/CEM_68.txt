@@ -1,10 +1,10 @@
 00648C	H2-Alarm Tankkupplung
 00648D	H2-Alarm Nebensystemkapsel
-00648E	Steuergerat, interner Fehler
+00648E	Control unit, internal error
 00648F	Batterie 2
 006490	Batterie 1
 006491	Tankdruck zu hoch
-006492	Versorgungsleitung
+006492	Supply line
 006493	Boil-Off Arbeitspunkt
 006494	Crash
 006495	Tankklappe
@@ -44,7 +44,7 @@
 0064B9	Ausgangskreis Zusatzwasserpumpe
 0064BA	Tankdruck zu niedrig
 0064BB	Ausgangskreis Starter Interlock
-0064BC	Bordnetzspannung
+0064BC	Vehicle system voltage
 0064BD	CE-SG, Kanal 1, Ausfall Stromversorgung
 0064BE	CE-SG, Kanal 2, Ausfall Stromversorgung
 0064BF	Crash Sensor
@@ -114,25 +114,25 @@
 006507	IBS an Batterie 2
 006508	Befull- und Entnahmeventil fur gasformigen H2
 006509	Warmetauscher
-00CE07	PT-CAN Kommunikationsfehler
+00CE07	PT-CAN communication error
 00CE0B	Fullstands-CAN Kommunikationsfehler
 00CE0F	H2-CAN 1 Kommunikationsfehler
 00CE13	H2-CAN 2 Kommunikationsfehler
-00CE14	Botschaft (ENGINE_HVEH, 1D3)
-00CE15	Botschaft (TORQUE_3, AA)
-00CE16	Botschaft (KLEMMENSTATUS, 130)
-00CE18	Botschaft (GESCHWINDIGKEIT, 1A0)
+00CE14	Message (ENGINE_HVEH, 1D3)
+00CE15	Message (TORQUE_3, AA)
+00CE16	Message (KLEMMENSTATUS, 130)
+00CE18	Message (GESCHWINDIGKEIT, 1A0)
 00CE19	Botschaft (STAT_ZV_KLAPPEN, 2FC)
-00CE1A	Botschaft (VERZOEGERUNG_ANF_EMF, AE)
-00CE1B	Botschaft (ENGINE_1, 1D0)
-00CE1C	Botschaft (GETRIEBEDATEN, BA)
-00CE1D	Botschaft (KILOMETERSTAND, 330)
-00CE1E	Botschaft (HS_PSCMP, H2-CAN 1, 648)
-00CE1F	Botschaft (HS_ENG, H2-CAN 1, 658)
-00CE20	Botschaft (HS_FUTA_CLT, H2-CAN 1, 660)
-00CE21	Botschaft (HS_SCAP, H2-CAN 2, 640)
-00CE22	Botschaft (HS_BOOT, H2-CAN 2, 650)
-00CE24	Botschaft (MM_M, Fuel-CAN, 258)
-00CE25	Botschaft (MM_T, Fuel-CAN, 258)
-00CE26	Botschaft (BEDIENUNG_AUDIO_TEL, 1D6)
-00FFFF	unbekannter Fehlerort
+00CE1A	Message (VERZOEGERUNG_ANF_EMF, AE)
+00CE1B	Message (ENGINE_1, 1D0)
+00CE1C	Message (GETRIEBEDATEN, BA)
+00CE1D	Message (KILOMETERSTAND, 330)
+00CE1E	Message (HS_PSCMP, H2-CAN 1, 648)
+00CE1F	Message (HS_ENG, H2-CAN 1, 658)
+00CE20	Message (HS_FUTA_CLT, H2-CAN 1, 660)
+00CE21	Message (HS_SCAP, H2-CAN 2, 640)
+00CE22	Message (HS_BOOT, H2-CAN 2, 650)
+00CE24	Message (MM_M, Fuel-CAN, 258)
+00CE25	Message (MM_T, Fuel-CAN, 258)
+00CE26	Message (BEDIENUNG_AUDIO_TEL, 1D6)
+00FFFF	Unknown fault location

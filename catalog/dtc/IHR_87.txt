@@ -8,19 +8,19 @@
 009C50	Fondbeluftungsklappe (LIN)
 009C52	Beluftungsklappe (LIN)
 009C53	PTC (LIN)
-009C54	Autoadressierung (LIN)
+009C54	Auto-addressing (LIN)
 009C56	Temperaturfuhler Fussraum
-009C58	Temperaturfuhler Innenraum
-009C5F	Temperaturfuhler Beluftung
+009C58	Interior temperature sensor
+009C5F	Ventilation temperature sensor
 009C61	5V-Ausgang Peripherie
 009C62	Temperarturfuhler Verdampfer
 009C63	Schalter Kulissenscheibe
 009C6C	12V-Ausgang Peripherie
 009C6E	Sonnensensor
-009C75	Unter-/Uberspannung
+009C75	Undervoltage/overvoltage
 009C7B	Innenraumfuhlergeblase
 009C8F	Powermanagementeingriff
-009C90	Steuergerat defekt
+009C90	Control unit defective
 009C97	Schichtungspoti
 009CA7	Energiesparmode aktiv
 009CBE	SZM-Variante
@@ -49,4 +49,4 @@
 00E728	CAN-Botschaft Relativzeit
 00E729	CAN-Botschaft Status HDC
 00E72E	CAN-Botschaft Status MSA
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

@@ -24,18 +24,18 @@
 0029F4	CDKKAT - catalyst conversion
 0029F5	CDKKAT2 - Catalyst convertion 2
 0029FE	CDKSLS - Sekundary air system
-002A01	CDKSLV - Sekundary air valve, Mechanics
-002A02	CDKSLVE - Sekundary air valve, Control
-002A03	CDKSLPE - Sekundary air pump relais, Control
-002A05	CDKSLV2 - Sekundary luftventil 2, Mechanics
+002A01	CDKSLV - Sekundary air valve, mechanics
+002A02	CDKSLVE - Sekundary air valve, control
+002A03	CDKSLPE - Secondary air pump relay, control
+002A05	CDKSLV2 - Secondary air valve 2, mechanics
 002A08	CDKSLS2 - secondary air system 2
 002A12	CDKDMMVE - DMTL-magnetic valve, control
-002A13	CDKDMPME - DMTL-Leckdiagnosepumpe, control
+002A13	CDKDMPME - DMTL leak diagnosis pump, control
 002A14	CDKDMTK - DMTL, subtlest leakage
 002A15	CDKTESG - DMTL, fine leakage
 002A16	CDKDMTKNM - DMTL, subtlest leakage
 002A17	CDKDMTL - DMTL, system error
-002A18	CDKDHDMTE - DMTL, Heizung: control
+002A18	CDKDHDMTE - DMTL, heater: control
 002A19	CDKTEVE - fuel evaporation valve, control
 002A1A	CDKTES - fuel evaporation system, function
 002A1B	CDKCFC - gascap
@@ -88,7 +88,7 @@
 002B72	CDKDISAT - variable intake system, temperature warning limit
 002B7F	CDKEGFE - trim throttle valve-air mass sensor
 002B80	CDKLLR - idle running control
-002B84	CDKANSKE - Intake flap, Signal
+002B84	CDKANSKE - Intake flap, signal
 002B98	CDKNVRMON - ecu, internal error: RAM backup, plausibility
 002B99	CDKNVRBUP - ecu, internal error: RAM backup
 002B9A	CDKURRAM - ecu, internal error: RAM
@@ -153,7 +153,7 @@
 002D05	CDKDVEUW - throttle valve actuator, abort at UMA relearn
 002D08	CDKDVET - throttle valve actuator, change detection without alignment
 002D0F	CDKLM - airflow sensor, signal
-002D13	CDKHFMR - Luftmassenmesser, rational
+002D13	CDKHFMR - Mass air flow sensor, rational
 002D19	CDKBWF - gas pedal device, gas pedal sensor
 002D1A	CDKFPP - gas pedal device, gas pedal sensor
 002D1B	CDKFP1P - gas pedal device, gas pedal sensor 1
@@ -181,8 +181,8 @@
 002DDD	CDKCVVT - Valvetronic message missing
 002DDE	CDKDVCAN - Local-CAN communication
 002DDF	CDKDVCAN2 - Local-CAN communication 2
-002DEB	CDKPMBN - Powermanagement, vehicle electrical system monitoring
-002DEC	CDKPMBATT - Powermanagement, battery monitoring
+002DEB	CDKPMBN - Power management, vehicle electrical system monitoring
+002DEC	CDKPMBATT - Power management, battery monitoring
 002E24	CDKDZKU0 - spark coil cylinder 1
 002E25	CDKDZKU7 - spark coil cylinder 2
 002E26	CDKDZKU5 - spark coil cylinder 3
@@ -205,11 +205,11 @@
 002E6B	CDKKS4 - Knocking sensor signal 4
 002E72	CDKKRIC - ecu, internal error: knock sensor device
 002E73	CDKKRSPI - ecu, internal error: knock sensor device
-002E8B	CDKDIBS1 - Intelligent Battery sensor, Signal
+002E8B	CDKDIBS1 - Intelligent Battery sensor, signal
 002E8C	CDKDIBS2 - Intelligent Battery sensor, Function
 002E8D	CDKDIBS3 - Intelligent Battery sensor, Signal transmission
-002E95	CDKDGENBS - Generator
-002E97	CDKDGEN - Generator
+002E95	CDKDGENBS - Alternator
+002E97	CDKDGEN - Alternator
 002E99	CDKDGEN2 - generator 2
 002E9A	CDKDGENB2 - Generator 2, communication
 002E9F	CDKOEZS - Oil status sensor
@@ -223,15 +223,15 @@
 002EBF	CDKBSDD7 - rate action: BSD message missing
 002EE0	CDKTME - coolant temperature sensor, signal
 002EE1	CDKTMR - coolant temperature sensor, plausibility
-002EEA	CDKTKA - Temperature sensor coolant exhaust, Signal
-002EF4	CDKTHS - engine characteristic map thermostat, Mechanics
-002EF5	CDKETS - engine characteristic map thermostat, Control
+002EEA	CDKTKA - Temperature sensor coolant exhaust, signal
+002EF4	CDKTHS - Engine characteristic map thermostat, mechanics
+002EF5	CDKETS - Engine characteristic map thermostat, control
 002EFE	CDKMLE - e-fan, control
 002F08	CDKTAE - intake air temperature sensor, signal
 002F09	CDKTAR - intake air temperature sensor, plausibility
 002F0D	CDKGLFE - cooler louver, control, (GLF)
 002F12	CDKKOSE - air-conditioning compressor, control
-002F17	CDKMTOEL - engine oil temperature, temporary to high, EGS-Zwangsschaltung
+002F17	CDKMTOEL - Engine oil temperature, temporarily too high, EGS forced shift
 002F44	CDKWFS - EWS maipulation prevention
 002F45	CDKDWA - interface EWS-DME
 002F46	CDKWCA - EWS saving changing code
@@ -241,7 +241,7 @@
 002F59	CDKSTS - Start automatic, start signal
 002F5A	CDKSTA - Start automatic control
 002F62	CDKBREMS - Brake light switch
-002F67	CDKKUPPL - clutch switch, Signal
+002F67	CDKKUPPL - Clutch switch, signal
 002F6C	CDKAKRE - flue gas damper, control
 002F71	CDKELS - E-Box-fan, control
 002F76	CDKDSU - ambient pressure, signal

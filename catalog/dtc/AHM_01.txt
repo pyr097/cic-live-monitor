@@ -1,27 +1,27 @@
 027100	Energiesparmode aktiv
 02FF71	DM_TEST_APPL
-802800	Bremslicht Anhanger: Uberlast oder Kurzschluss nach Masse
-802801	Blinklicht Anhanger links: Uberlast oder Kurzschluss nach Masse
-802802	Blinklicht Anhanger rechts: Uberlast oder Kurzschluss nach Masse
-802803	Schlusslicht Anhanger links: Uberlast oder Kurzschluss nach Masse
-802804	Schlusslicht Anhanger rechts: Uberlast oder Kurzschluss nach Masse
-802805	Ruckfahrlicht Anhanger: Uberlast oder Kurzschluss nach Masse
-802806	Nebelschlusslicht Anhanger: Uberlast oder Kurzschluss nach Masse
-802807	Bremslicht Anhanger: Leuchte defekt oder Leitungsunterbrechung
-802808	Blinklicht Anhanger links: Leuchte defekt oder Leitungsunterbrechung
-802809	Blinklicht Anhanger rechts: Leuchte defekt oder Leitungsunterbrechung
-80280A	Schlusslicht Anhanger links: Leuchte defekt oder Leitungsunterbrechung
-80280B	Schlusslicht Anhanger rechts: Leuchte defekt oder Leitungsunterbrechung
-80280C	Ruckfahrlicht Anhanger: Leuchte defekt oder Leitungsunterbrechung
-80280D	Nebelschlusslicht Anhanger: Leuchte defekt oder Leitungsunterbrechung
-80280E	Stop / Turn Light Trailer Left: Uberlast oder Kurzschluss nach Masse
-80280F	Stop / Turn Light Trailer Right: Uberlast oder Kurzschluss nach Masse
-802810	Tail And License Lights Trailer: Uberlast oder Kurzschluss nach Masse
-802811	Reversing Light Trailer: Uberlast oder Kurzschluss nach Masse
-802812	Stop / Turn Light Trailer Left: Leuchte defekt oder Leitungsunterbrechung
-802813	Stop / Turn Light Trailer Right: Leuchte defekt oder Leitungsunterbrechung
-802814	Tail And License Lights Trailer: Leuchte defekt oder Leitungsunterbrechung
-802815	Reversing Light Trailer: Leuchte defekt oder Leitungsunterbrechung
+802800	Bremslicht Anhanger: overload or short circuit to ground
+802801	Trailer indicator left: overload or short circuit to ground
+802802	Trailer indicator right: overload or short circuit to ground
+802803	Trailer tail light left: overload or short circuit to ground
+802804	Trailer tail light right: overload or short circuit to ground
+802805	Ruckfahrlicht Anhanger: overload or short circuit to ground
+802806	Trailer rear fog light: overload or short circuit to ground
+802807	Bremslicht Anhanger: lamp defective or open circuit
+802808	Trailer indicator left: lamp defective or open circuit
+802809	Trailer indicator right: lamp defective or open circuit
+80280A	Trailer tail light left: lamp defective or open circuit
+80280B	Trailer tail light right: lamp defective or open circuit
+80280C	Ruckfahrlicht Anhanger: lamp defective or open circuit
+80280D	Trailer rear fog light: lamp defective or open circuit
+80280E	Stop / Turn Light Trailer Left: overload or short circuit to ground
+80280F	Stop / Turn Light Trailer Right: overload or short circuit to ground
+802810	Tail And License Lights Trailer: overload or short circuit to ground
+802811	Reversing Light Trailer: overload or short circuit to ground
+802812	Stop / Turn Light Trailer Left: lamp defective or open circuit
+802813	Stop / Turn Light Trailer Right: lamp defective or open circuit
+802814	Tail And License Lights Trailer: lamp defective or open circuit
+802815	Reversing Light Trailer: lamp defective or open circuit
 802816	AHM Steuergeratefehler: Treiberfehler / Dauerkurzschluss
 802817	AHM Steuergeratefehler: Logikfehler / Speicherfehler
 802818	AHM Klemme 30f_a: Spannungsversorgung fehlt / unterbrochen
@@ -30,27 +30,27 @@
 80281B	AHM Klemme 30f_b: Unterspannung < 10,5 Volt
 80281C	AHM Klemme 30f_a: Uberspannung > 15,5 Volt
 80281D	AHM Klemme 30f_b: Uberspannung > 15,5 Volt
-80281E	AHM Hardwaresignal Bremslicht: Leitungsunterbrechung oder Kurzschluss nach Masse
+80281E	AHM Hardwaresignal Bremslicht: open circuit or short circuit to ground
 80281F	AHM Hardwaresignal Bremslicht: Leitungsfehler mit Kontakt nach Bordspannung
-802820	AHM Hardwaresignal Blinklicht: Leitungsunterbrechung oder Kurzschluss nach Masse
+802820	AHM Hardwaresignal Blinklicht: open circuit or short circuit to ground
 802821	AHM Hardwaresignal Blinklicht: Leitungsfehler mit Kontakt nach Bordspannung
 802822	Coding_Event_Not_Coded
-802823	AHV: Interner Steuergeratefehler
-802824	AHV: Unterspannung erkannt
-802825	AHV: Uberspannung erkannt
-802826	AHV-Hallsensor: Kurzschluss nach Minus oder Unterbrechung
-802827	AHV-Hallsensor: Kurzschluss nach Plus
+802823	AHV: internal control unit fault
+802824	AHV: undervoltage detected
+802825	AHV: overvoltage detected
+802826	AHV-Hallsensor: short circuit to negative or open circuit
+802827	AHV-Hallsensor: short circuit to positive
 802828	AHV-Motor: Defekt oder mechanischer Fehler
-802829	AHV-Motor: Leitungsunterbrechung
-80282A	AHV-Motor: Kurzschluss nach Minus
-80282B	AHV-Motor: Kurzschluss nach Plus
+802829	AHV-Motor: open circuit
+80282A	AHV-Motor: short circuit to negative
+80282B	AHV-Motor: short circuit to positive
 80282C	AHV-Motor: Uberstromabschaltung
 80282D	AHV-Motor: Offsetstromgrenze erreicht
-80282E	Anhangervorrichtung: Nachspannen fehlgeschlagen
-80282F	Anhangervorrichtung: Losen fehlgeschlagen
+80282E	Trailer hitch: Nachspannen fehlgeschlagen
+80282F	Trailer hitch: Losen fehlgeschlagen
 802830	Anhangervorrichtung: Nicht initialisiert
 802831	Mikroschalter-Steckdose: Defekt oder Leitungsfehler ggf. mit Kontakt zu Bordspannung
-802832	Anhangervorrichtung: Zwischenposition erkannt
+802832	Trailer hitch: Zwischenposition erkannt
 802833	Kommunikationsfehler LIN
 802834	Anhangervorrichtung: CRC-Fehler bei Diagnosesteuerung AHV-Motor
 802835	Anhangervorrichtung: Geschwindigkeit > 0 km/h bei Diagnosesteuerung AHV-Motor
@@ -82,4 +82,4 @@ E56C04	AHM hat ungultiges CAN-Signal weitergeleitet: Status_Kontakt_Heckklappe
 E56C05	AHM hat ungultiges CAN-Signal weitergeleitet: Status_Kontakt_Heckscheibe
 E56C06	AHM hat ungultiges CAN-Signal weitergeleitet: Alive_Geschw_Fahrzeug
 E56C08	AHM hat ungultiges CAN-Signal weitergeleitet: Geschw_Fahrzeug_Schwerpunkt
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

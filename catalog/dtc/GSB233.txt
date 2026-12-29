@@ -98,8 +98,8 @@
 004EF5	reset
 004EFA	Positive engine intervention
 004EFB	Positive engine intervention
-004EFC	Positionsplausibilisierung
-004EFD	Positionsplausibilisierung
+004EFC	Position plausibility check
+004EFD	Position plausibility check
 004F00	Shift-by-wire
 004F01	Shift-by-wire
 004F13	temperature sensor

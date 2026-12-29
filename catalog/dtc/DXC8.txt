@@ -42,8 +42,8 @@
 005DCB	- valve (HSV2): General error.
 005DCC	- Valve HSV2 - short to ground.
 005DCD	- Valve HSV2 - Error not assignable
-005DCE	- Uz Versorgungsspannung_Klemme_15 error: slight undervoltage (voltage too low).
-005DCF	- Uz Versorgungsspannung_Klemme_15 error: severe undervoltage (voltage too low).
+005DCE	- Uz supply voltage terminal 15 error: slight undervoltage (voltage too low).
+005DCF	- Uz supply voltage terminal 15 error: severe undervoltage (voltage too low).
 005DD0	- Uz Versorgungsspannung_Klemme_15 Error: overvoltage (voltage too high).
 005DD1	- Uz Versorgungsspannung_Klemme_15 error: short-circuit a speed sensor-voltage line on UBatt. (Current flow ASPxx pin through the Drehzahlsensor_Inputamplifiers).
 005DD2	- Uz Versorgungsspannung_Klemme_15 error: voltage spike on Uz Versorgungsspannung_Klemme_15.
@@ -122,7 +122,7 @@
 005E1D	- DSC-ECU: ECU-internal: ADC conversion start error.
 005E20	- DSC-ECU: General ECU error.
 005E21	- DSC-ECU: ECU-internal: operating system exception.
-005E22	- wheel speed sensor Front left: Leitungsstoerung or short circuit.
+005E22	- wheel speed sensor Front left: line fault or short circuit.
 005E23	- wheel speed sensor Front left: Long term existing suspected error.
 005E24	- wheel speed sensor Front left: signal edge is missing (RDF type 11i).
 005E25	- wheel speed sensor Front left: wrong message length (> 2 ms) DF11. installed correctly RDF type?
@@ -135,7 +135,7 @@
 005E2D	- wheel speed sensor Front left: Missing tooth RAD VL. Gutpruefung required to defect has been corrected!
 005E2E	- wheel speed sensor Front left: Radschlupfueberwachung RAD VL. Gutpruefung required to defect has been corrected!
 005E2F	- wheel speed sensor Front left: Error detecting starting RAD VL (RDF signal value invalid). Gutpruefung required to defect has been corrected!
-005E30	- wheel speed sensor Rear Left: Leitungsstoerung or short circuit.
+005E30	- wheel speed sensor Rear Left: line fault or short circuit.
 005E31	- wheel speed sensor Rear Left: Long term existing suspected error.
 005E32	- wheel speed sensor Rear Left: signal edge is missing (RDF type 11i).
 005E33	- wheel speed sensor Rear Left: wrong message length (> 2 ms) DF11. installed correctly RDF type?
@@ -145,7 +145,7 @@
 005E3B	- wheel speed sensor Rear Left: Missing tooth RAD ST. Gutpruefung required to defect has been corrected!
 005E3C	- wheel speed sensor Rear Left: Radschlupfueberwachung RAD ST. Gutpruefung required to defect has been corrected!
 005E3D	- wheel speed sensor Rear Left: Error detecting starting RAD HL (RDF signal value invalid). Gutpruefung required to defect has been corrected!
-005E3E	- wheel speed sensors Back Right: Leitungsstoerung or short circuit.
+005E3E	- wheel speed sensors Back Right: line fault or short circuit.
 005E3F	- wheel speed sensors Back Right: Long term existing suspected error.
 005E40	- wheel speed sensors Back Right: signal edge is missing (RDF type 11i).
 005E41	- wheel speed sensors Back Right: wrong message length (> 2 ms) DF11. installed correctly RDF type?
@@ -157,7 +157,7 @@
 005E49	- wheel speed sensors Back Right: Missing tooth RAD HR. Gutpruefung required to defect has been corrected!
 005E4A	- wheel speed sensors Back Right: Radschlupfueberwachung RAD HR. Gutpruefung required to defect has been corrected!
 005E4B	- wheel speed sensors Back Right: Error detecting starting RAD HR (RDF signal value invalid). Gutpruefung required to defect has been corrected!
-005E4C	- wheel speed sensor Front Right: Leitungsstoerung or short circuit.
+005E4C	- wheel speed sensor Front Right: line fault or short circuit.
 005E4D	- wheel speed sensor Front Right: Long term existing suspected error.
 005E4E	- wheel speed sensor Front Right: signal edge is missing (RDF type 11i).
 005E4F	- wheel speed sensor Front Right: wrong message length (> 2 ms) DF11. installed correctly RDF type?

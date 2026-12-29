@@ -1,5 +1,5 @@
-00A2CB	Fehler Hat switch
+00A2CB	Hat switch fault
 00A2CC	Energiesparmode aktiv
-00E2C4	Fehler CAN physical error
-00E2C7	Fehler CAN logical error
-00FFFF	unbekannter Fehlerort
+00E2C4	CAN physical error
+00E2C7	CAN logical error
+00FFFF	Unknown fault location

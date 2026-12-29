@@ -1,11 +1,11 @@
 026000	Energiesparmode aktiv
-026008	Codierung: Steuergerat ist nicht codiert
-026009	Codierung: Fehler bei Codierdatentransaktion aufgetreten
-02600A	Codierung: Signatur der Codierdaten ungultig
-02600B	Codierung: Codierdaten passen nicht zum Fahrzeug
-02600C	Codierung: Unplausible Daten wahrend Codierdatentransaktion
-02600D	Codierung: Codierdaten nicht qualifiziert
-02FF60	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
+026008	Coding: control unit is not coded
+026009	Coding: error occurred during coding data transaction
+02600A	Coding: coding data signature invalid
+02600B	Coding: coding data do not match the vehicle
+02600C	Coding: implausible data during coding data transaction
+02600D	Coding: coding data not qualified
+02FF60	Dummy fault memory entry in component fault range, for test purposes only
 B7F60F	KOMBI: Gesamtwegstrecke kann nicht restauriert werden
 B7F643	KOMBI: Fotodiode in der Instrumentenkombination hat einen Kurzschluss zur Versorgungsspannung
 B7F644	KOMBI: Taste Tageswegstreckenzahler hat einen Kurzschluss nach Masse oder zur Versorgungsspannung
@@ -16,11 +16,11 @@ B7F661	KOMBI: Gesamtwegstrecke fehlerhaft
 B7F662	Kombi SG: Redundanz-Gesamtkilometerstand kann nicht restauriert werden
 B7F664	KOMBI: Abgleich der Fahrgestellnummer fehlerhaft
 B7F666	KOMBI: CBS-Daten konnen nicht restauriert werden
-B7F676	KOMBI: Uberspannung erkannt
-B7F685	KOMBI: Unterspannung erkannt
+B7F676	KOMBI: overvoltage detected
+B7F685	KOMBI: undervoltage detected
 B7F690	KOMBI: Fehlerhafte Prufsumme in den Redundanzdaten
-B7F694	KOMBI: Displayhinterleuchtung, Kurzschluss zur Versorgungsspannung
-B7F695	KOMBI: Displayhinterleuchtung, Kurzschluss nach Masse
+B7F694	KOMBI: display backlight, short circuit to supply voltage
+B7F695	KOMBI: display backlight, short circuit to ground
 B7F6A3	KOMBI: Kombi-Spannungsversorgung Kl. 30 ausgefallen
 B7F6A4	KOMBI: Kombi-Spannungsversorgung Kl. 30B ausgefallen
 B7F6C4	KOMBI: Unbekannte EEPROM Version
@@ -32,7 +32,7 @@ B7F6E4	HUD: Fehler in der Displayhinterleuchtung
 B7F6E6	HUD: Spiegel-Motor ausgefallen
 B7F6E7	HUD: Fehler in den Warpingdaten
 B7F6E9	HUD: Temperaturbedingte Abschaltung der Hinterleuchtung
-B7F6EA	HUD: Unterspannung
+B7F6EA	HUD: undervoltage
 B7F6EC	HUD: Fehlerhafte Bilddaten vom Kombi empfangen
 B7F70B	Tankgeber unplausibel
 E1040A	FA-CAN Control Module Bus OFF
@@ -40,40 +40,40 @@ E10600	Ethernet: Kommunikationsfehler (Link-Abbruch)
 E10602	Ethernet: Link-Qualitat niedrig
 E10603	Ethernet: Kommunikationsfehler (Link-Abbruch) durch Steuergerate-Reset
 E10604	Ethernet: Unerwarteter Link aufgebaut
-E10BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
+E10BFF	Dummy fault memory entry in network fault range, for test purposes only
 E11420	KOMBI: ServiceCall kann nicht ausgefuhrt werden
 E11421	Botschaft Bedarfsorientierter Service, Meldung vom CBS-Teilnehmer ist ausgefallen
 E11422	Botschaft Bedarfsorientierter Service, Meldung vom CBS-Teilnehmer, Signalfehler
-E11454	Botschaft (Rohdaten Tankfullstand,0x349) fehlt,Empfanger KOMBI, Sender JBE/REM/BDC
+E11454	Message (Rohdaten Tankfullstand,0x349) fehlt,Empfanger KOMBI, Sender JBE/REM/BDC
 E11455	Botschaft (Zentralverriegelung und Klappenzustand, 0x2FC) fehlt, Empfanger KOMBI, Sender CAS/FEM/BDC
 E11456	Botschaft (Bedienung Lenkstocktaster, 0x1EE) fehlt, Empfanger KOMBI, Sender SZL/FEM/BDC
 E11457	Botschaft (Dimmung, 0x202) fehlt, Empfanger KOMBI, Sender FRM/FEM/BDC
-E11458	Botschaft (Blinken, 0x1F6) fehlt, Empfanger KOMBI, Sender FEM/BDC
-E11459	Botschaft (Lampenzustand, 0x21A) fehlt, Empfanger KOMBI, Sender FEM/BDC
+E11458	Message (Blinken, 0x1F6) fehlt, Empfanger KOMBI, Sender FEM/BDC
+E11459	Message (lamp status, 0x21A) fehlt, Empfanger KOMBI, Sender FEM/BDC
 E1145A	Botschaft (Kennzahl Umrechnung Geschwindigkeit, 0x3CB) fehlt, Empfanger KOMBI, Sender ICM_QL/DSC
 E1145B	Botschaft (Status Gurtschlosskontakt Sitzbelegung,0x297) fehlt, Empfanger KOMBI, Sender ACSM
 E1145C	Botschaft (Anzeige Drehzahl Antriebsstrang, 0x0F3) fehlt, Empfanger KOMBI, Sender DME DDE
 E1145E	Botschaft (Daten Antriebsstrang, 0x3F9) fehlt, Empfanger KOMBI, Sender DME DDE
-E11460	Botschaft (Daten Anzeige Getriebestrang, 0x3FD) fehlt, Empfanger KOMBI, Sender EGS DKG
-E11461	Botschaft (Daten Anzeige Getriebestrang, 0x3FD) Prufsumme falsch, Empfanger KOMBI, Sender EGS, DKG
+E11460	Message (powertrain display data, 0x3FD) fehlt, Empfanger KOMBI, Sender EGS DKG
+E11461	Message (powertrain display data, 0x3FD) Prufsumme falsch, Empfanger KOMBI, Sender EGS, DKG
 E11462	Botschaft (Daten Anzeige Getriebestrang, 0x3FD) nicht aktuell, Empfanger KOMBI, Sender EGS DKG
-E11464	Botschaft (Geschwindigkeit Fahrzeug, 0x1A1) fehlt, Empfanger KOMBI, Sender ICM/DSC
+E11464	Message (vehicle speed, 0x1A1) fehlt, Empfanger KOMBI, Sender ICM/DSC
 E11465	CAN-Kommunikationsfehler
 E11466	Botschaft (Geschwindigkeit Fahrzeug, 0x1A1) nicht aktuell, Empfanger KOMBI, Sender ICM_QL/DSC
-E11467	Botschaft (Winkel Fahrpedal, 0x0D9) fehlt, Empfanger KOMBI, Sender DME
-E1146F	Botschaft (Status Stabilisierung DSC, 0x173) fehlt, Empfanger KOMBI, Sender DSC
-E11474	Botschaft (Anzeige Check-Control Bypass EMF, 0x36F) fehlt, Empfanger KOMBI, Sender EMF
-E11475	Botschaft (Anzeige Check-Control Bypass EMF, 0x36F) Prufsumme falsch, Empfanger KOMBI, Sender EMF
+E11467	Message (Winkel Fahrpedal, 0x0D9) fehlt, Empfanger KOMBI, Sender DME
+E1146F	Message (DSC stabilisation status, 0x173) fehlt, Empfanger KOMBI, Sender DSC
+E11474	Message (Anzeige Check-Control Bypass EMF, 0x36F) fehlt, Empfanger KOMBI, Sender EMF
+E11475	Message (Anzeige Check-Control Bypass EMF, 0x36F) Prufsumme falsch, Empfanger KOMBI, Sender EMF
 E11476	Botschaft (Anzeige Check-Control Bypass EMF, 0x36F) nicht aktuell, Empfanger KOMBI, Sender EMF
 E11477	Botschaft (Anzeige Drehzahl Antriebsstrang, 0x0F3) Prufsumme falsch,Empfanger KOMBI ,Sender DME DDE
 E11478	Botschaft (Anzeige DrehzahlAntriebsstrang, 0x0F3) nicht aktuell, Empfanger KOMBI, Sender DME DDE
-E1147A	Botschaft (Status Verbrauch Kraftstoff Motor, 0x2C4) fehlt, Empfanger KOMBI, Sender DME DDE
-E11490	Botschaft (Anzeige Check-Control Bypass, 0x36E) fehlt, Empfanger KOMBI, Sender DSC
-E11491	Botschaft (Anzeige Check-Control Bypass, 0x36E) Prufsumme falsch, Empfanger KOMBI, Sender DSC
+E1147A	Message (Status Verbrauch Kraftstoff Motor, 0x2C4) fehlt, Empfanger KOMBI, Sender DME DDE
+E11490	Message (Anzeige Check-Control Bypass, 0x36E) fehlt, Empfanger KOMBI, Sender DSC
+E11491	Message (Anzeige Check-Control Bypass, 0x36E) Prufsumme falsch, Empfanger KOMBI, Sender DSC
 E11492	Botschaft (Anzeige Check-Control Bypass, 0x36E) nicht aktuell, Empfanger KOMBI, Sender DSC
-E11498	Botschaft (Status Motor-Start-Stopp-Automatik, 0x30B) fehlt, Empfanger KOMBI,Sender DME DDE
-E1149B	Botschaft (Wegstrecke Fahrzeug, 0x2BB) fehlt, Empfanger KOMBI, Sender ICM_QL/DSC
-E1149C	Botschaft (Wegstrecke Fahrzeug, 0x2BB) Prufsumme falsch, Empfanger KOMBI, Sender ICM_QL/DSC
+E11498	Message (Status Motor-Start-Stopp-Automatik, 0x30B) fehlt, Empfanger KOMBI,Sender DME DDE
+E1149B	Message (Wegstrecke Fahrzeug, 0x2BB) fehlt, Empfanger KOMBI, Sender ICM_QL/DSC
+E1149C	Message (Wegstrecke Fahrzeug, 0x2BB) Prufsumme falsch, Empfanger KOMBI, Sender ICM_QL/DSC
 E1149D	Botschaft (Wegstrecke Fahrzeug, 0x2BB) nicht aktuell, Empfanger KOMBI, Sender ICM_QL/DSC
 E1149E	Botschaft (Erkennung Verkehrszeichen, 0x287) fehlt, Empfanger KOMBI, Sender KAFAS
 E114A3	Botschaft (Status Gurtschlosskontakt Sitzbelegung, 0x297) Prufsumme falsch, Empfanger KOMBI, Sender ACSM
@@ -81,86 +81,86 @@ E114A4	Botschaft (Status Gurtschlosskontakt Sitzbelegung,0x297) nicht aktuell, E
 E114A5	Botschaft (Coach-Door Begrenzung Geschwindigkeit, 0x36C) fehlt, Empfanger KOMBI, Sender CDM
 E114A6	Botschaft (Status Helligkeit Umgebung, 0x2A5) fehlt, Empfanger KOMBI, Sender FEM/BDC
 E114A7	Botschaft (Coach-Door Begrenzung Geschwindigkeit, 0x36C) nicht aktuell, Empfanger KOMBI, Sender CDM
-E114A8	Botschaft (Status Fernlichtassistent, 0x36A) fehlt, Empfanger KOMBI, Sender FEM/BDC
-E114A9	Botschaft (Status Fahrlicht, 0x314) fehlt, Empfanger KOMBI, Sender JBE/BDC
-E114AA	Botschaft (Fahrzeugzustand, 0x3A0) fehlt, Empfanger KOMBI, Sender JBE/FEM/BDC
+E114A8	Message (Status Fernlichtassistent, 0x36A) fehlt, Empfanger KOMBI, Sender FEM/BDC
+E114A9	Message (Status Fahrlicht, 0x314) fehlt, Empfanger KOMBI, Sender JBE/BDC
+E114AA	Message (vehicle condition, 0x3A0) fehlt, Empfanger KOMBI, Sender JBE/FEM/BDC
 E114AC	Botschaft (Status Sitzlehnenverriegelung Beifahrer, 0x34D) fehlt, Empfanger KOMBI, Sender SMBF
 E114AE	Botschaft (Status Sitzlehnenverriegelung Beifahrer,0x34D) nicht aktuell, Empfanger KOMBI, Sender SMBF
 E114B0	Botschaft (Status Sitzlehnenverriegelung Fahrer, 0x34B) fehlt, Empfanger KOMBI, Sender SMFA
 E114B2	Botschaft (Status Sitzlehnenverriegelung Fahrer, 0x34B) nicht aktuell, Empfanger KOMBI, Sender SMFA
-E114B8	Botschaft (Anzeige Checkcontrol Fahrdynamik Koordiniert, 0x2A7) fehlt, Empfanger KOMBI, Sender DSC / ICMQL
-E114B9	Botschaft (Anzeige Checkcontrol Fahrdynamik Koordiniert, 0x2A7) Prufsumme falsch, Empfanger KOMBI, Sender DSC / ICMQL
+E114B8	Message (Anzeige Checkcontrol Fahrdynamik Koordiniert, 0x2A7) fehlt, Empfanger KOMBI, Sender DSC / ICMQL
+E114B9	Message (Anzeige Checkcontrol Fahrdynamik Koordiniert, 0x2A7) Prufsumme falsch, Empfanger KOMBI, Sender DSC / ICMQL
 E114BA	Botschaft (Anzeige Checkcontrol Fahrdynamik Koordiniert, 0x2A7) nicht aktuell, Empfanger KOMBI, Sender DSC / ICMQL
 E114BD	Botschaft (Daten Antriebsstrang 2, 0x3F9) nicht aktuell, Empfanger KOMBI, Sender DME DDE
 E114BE	Schnittstelle EGS (Daten Anzeige Getriebestrang, 0x3FD); Signal ungultig
-E114C0	Botschaft (Status Ruckwartsgang, 0x3B0) fehlt, Empfanger KOMBI, Sender FRM/BDC
-E114C8	Botschaft (Status Notruf, 0x2C3) fehlt, Empfanger KOMBI, Sender COMBOX/TCB/TPL
+E114C0	Message (reverse gear status, 0x3B0) fehlt, Empfanger KOMBI, Sender FRM/BDC
+E114C8	Message (Status Notruf, 0x2C3) fehlt, Empfanger KOMBI, Sender COMBOX/TCB/TPL
 E114CA	Botschaft (Status Notruf, 0x2C3) nicht aktuell, Empfanger KOMBI, Sender COMBOX/TCB/TPL
-E114CB	Botschaft (Alive Zentrales Gateway-Modul, 0x0C0) fehlt, Empfanger KOMBI, Sender ZGM
+E114CB	Message (Alive Zentrales Gateway-Modul, 0x0C0) fehlt, Empfanger KOMBI, Sender ZGM
 E114CD	Botschaft (Alive Zentrales Gateway-Modul, 0x0C0) nicht aktuell, Empfanger KOMBI, Sender ZGM
-E114CE	Botschaft (Drehmoment Kurbelwelle 1, 0x0A5) fehlt, Empfanger KOMBI, Sender DME
-E114D0	Botschaft (Status M-Drive 2, 0x42E) fehlt, Empfanger KOMBI, Sender DME
+E114CE	Message (Drehmoment Kurbelwelle 1, 0x0A5) fehlt, Empfanger KOMBI, Sender DME
+E114D0	Message (M-Drive 2 status, 0x42E) fehlt, Empfanger KOMBI, Sender DME
 E114D2	Botschaft (Status M-Drive 2, 0x42E) nicht aktuell, Empfanger KOMBI, Sender DME
-E114D4	Botschaft (Status Cabrio Dach, 0x342) fehlt, Empfanger KOMBI, Sender CVM/CTM
+E114D4	Message (Status Cabrio Dach, 0x342) fehlt, Empfanger KOMBI, Sender CVM/CTM
 E114D6	Botschaft (Status Cabrio Dach, 0x342) nicht aktuell, Empfanger KOMBI, Sender CVM/CTM
-E114D8	Botschaft (Anzeige Zustand Hybrid, 0x3AD) fehlt, Empfanger KOMBI, Sender EME/AE
-E114D9	Botschaft (Status Kontakt Handbremse, 0x34F) fehlt, Empfanger KOMBI, Sender FEM/BDC
+E114D8	Message (Anzeige Zustand Hybrid, 0x3AD) fehlt, Empfanger KOMBI, Sender EME/AE
+E114D9	Message (handbrake contact status, 0x34F) fehlt, Empfanger KOMBI, Sender FEM/BDC
 E114DB	Botschaft Bedarfsorientierter Service, Meldung vom CBS-Teilnehmer (BBV) ist ausgefallen
 E114DC	Botschaft Bedarfsorientierter Service, Meldung vom CBS-Teilnehmer (BBH) ist ausgefallen
-E114DD	Botschaft (Anzeige Verbrauchsvorteil Hybrid, 0x40C) fehlt, Empfanger KOMBI, Sender EME
-E114E0	Botschaft (Status Reifen, 0x369) fehlt, Empfanger KOMBI, Sender ICM_QL/DSC
+E114DD	Message (Anzeige Verbrauchsvorteil Hybrid, 0x40C) fehlt, Empfanger KOMBI, transmitter EME
+E114E0	Message (Status Reifen, 0x369) fehlt, Empfanger KOMBI, Sender ICM_QL/DSC
 E114E1	Botschaft (Status Reifen, 0x369) nicht aktuell, Empfanger KOMBI, Sender ICM_QL/DSC
-E114E2	Botschaft (Status Heckspoiler BN2020, 0x26B) fehlt, Empfanger KOMBI, Sender HKFM_HS
+E114E2	Message (Status Heckspoiler BN2020, 0x26B) fehlt, Empfanger KOMBI, Sender HKFM_HS
 E114E3	Botschaft (Status Heckspoiler BN2020, 0x26B) nicht aktuell, Empfanger KOMBI, Sender HKFM_HS
-E114E7	Botschaft (Zustand Fahrzeug, 0x3C) fehlt, Empfanger KOMBI, Sender ZGW
-E114EB	Botschaft (Anzeige Check-Control Parkassistent, 0x30C) fehlt, Empfanger KOMBI, Sender ICM_QL/SAS
-E114EC	Botschaft (Anzeige Check-Control Parkassistent, 0x30C) Prufsumme falsch, Empfanger KOMBI, Sender ICM_QL/SAS
+E114E7	Message (Zustand Fahrzeug, 0x3C) fehlt, Empfanger KOMBI, Sender ZGW
+E114EB	Message (Anzeige Check-Control Parkassistent, 0x30C) fehlt, Empfanger KOMBI, Sender ICM_QL/SAS
+E114EC	Message (Anzeige Check-Control Parkassistent, 0x30C) Prufsumme falsch, Empfanger KOMBI, Sender ICM_QL/SAS
 E114ED	Botschaft (Anzeige Check-Control Parkassistent, 0x30C) nicht aktuell, Empfanger KOMBI , Sender ICM_QL/SAS
-E11502	Botschaft (Status Parkassistent, 0x378) fehlt, Empfanger KOMBI, Sender PMA
+E11502	Message (parking assistant status, 0x378) fehlt, Empfanger KOMBI, Sender PMA
 E11503	Botschaft (Status Parkassistent, 0x378) nicht aktuell, Empfanger KOMBI, Sender PMA
-E11504	Botschaft (Neigung Fahrbahn, 0x163) fehlt, Empfanger KOMBI, Sender DSC
-E11505	Botschaft (Anzeige Checkcontrol Bypass 02, 0x329) fehlt, Empfanger KOMBI, Sender AAG
-E11506	Botschaft (Anzeige Checkcontrol Bypass 02, 0x329) Prufsumme falsch, Empfanger KOMBI, Sender AAG
+E11504	Message (road inclination, 0x163) fehlt, Empfanger KOMBI, Sender DSC
+E11505	Message (Anzeige Checkcontrol Bypass 02, 0x329) fehlt, Empfanger KOMBI, Sender AAG
+E11506	Message (Anzeige Checkcontrol Bypass 02, 0x329) Prufsumme falsch, Empfanger KOMBI, Sender AAG
 E11507	Botschaft (Anzeige Checkcontrol Bypass 02, 0x329) nicht aktuell, Empfanger KOMBI, Sender AAG
-E11508	Botschaft (Ladestatus, 0x3E9) fehlt, Empfanger KOMBI, Sender AE/EME
-E11509	Botschaft (Ladestatus 2, 0x2FA) fehlt, Empfanger KOMBI, Sender AE / EME
+E11508	Message (Ladestatus, 0x3E9) fehlt, Empfanger KOMBI, Sender AE/EME
+E11509	Message (Ladestatus 2, 0x2FA) fehlt, Empfanger KOMBI, Sender AE / EME
 E1150A	Botschaft (Systemstatus Elektrisches Fahrzeug Antrieb, 0x308) fehlt, Empfanger KOMBI, Sender DME
 E1150B	Botschaft (Daten Reichweitenberechnung, 0x32B) fehlt, Empfanger KOMBI, Sender AE / EME
 E1150C	Botschaft (Daten Reichweitenberechnung 2, 0x201) fehlt, Empfanger KOMBI, Sender AE / EME
-E11510	Botschaft (Status Klima Standfunktionen, 0x2F0) fehlt, Empfanger KOMBI, Sender IHKA
-E11513	Botschaft (Fahrerlebnis Modus, 0x3D8) fehlt, Empfanger KOMBI, Sender BDC
-E11516	Botschaft (Status Fahrzeug Klang , 0x37F) fehlt, Empfanger KOMBI, Sender VSG
+E11510	Message (Status Klima Standfunktionen, 0x2F0) fehlt, Empfanger KOMBI, transmitter IHKA
+E11513	Message (Fahrerlebnis Modus, 0x3D8) fehlt, Empfanger KOMBI, Sender BDC
+E11516	Message (Status Fahrzeug Klang , 0x37F) fehlt, Empfanger KOMBI, Sender VSG
 E11517	Botschaft (Status Fahrzeug Klang, 0x37F) nicht aktuell, Empfanger KOMBI, Sender VSG
 E11518	Botschaft (Steuerung Anzeige M-Systeme, 0x0DE) fehlt, Empfanger KOMBI, Sender DME
-E11524	Botschaft (Anzeige Vorausschau, 0x2EC) fehlt, Empfanger KOMBI, Sender DSC, SAS
+E11524	Message (Anzeige Vorausschau, 0x2EC) fehlt, Empfanger KOMBI, Sender DSC, SAS
 E11525	Botschaft (Anzeige Fahrerassistenzsystem Langsfuhrung, 0x1C3) nicht aktuell, Empfanger KOMBI, Sender DSC, SAS
 E11526	Botschaft (Anzeige Fahrerassistenzsystem Langsfuhrung, 0x1C3) Prufsumme falsch, Empfanger KOMBI, Sender DSC, SAS
 E11527	Botschaft (Anzeige Fahrerassistenzsystem Langsfuhrung, 0x1C3) fehlt, Empfanger KOMBI, Sender DSC, SAS
 E11528	Botschaft (Anzeige Checkcontrol ARS, 0x293) nicht aktuell, Empfanger KOMBI, Sender VDP
-E11529	Botschaft (Anzeige Checkcontrol ARS, 0x293) Prufsumme falsch, Empfanger KOMBI, Sender VDP
-E11530	Botschaft (Anzeige Checkcontrol ARS, 0x293) fehlt, Empfanger KOMBI, Sender VDP
+E11529	Message (Anzeige Checkcontrol ARS, 0x293) Prufsumme falsch, Empfanger KOMBI, Sender VDP
+E11530	Message (Anzeige Checkcontrol ARS, 0x293) fehlt, Empfanger KOMBI, Sender VDP
 E11531	Botschaft (Anzeige Checkcontrol EHC, 0x296) nicht aktuell, Empfanger KOMBI, Sender VDP
-E11532	Botschaft (Anzeige Checkcontrol EHC, 0x296) Prufsumme falsch, Empfanger KOMBI, Sender VDP
-E11533	Botschaft (Anzeige Checkcontrol EHC, 0x296) fehlt, Empfanger KOMBI, Sender VDP
+E11532	Message (Anzeige Checkcontrol EHC, 0x296) Prufsumme falsch, Empfanger KOMBI, Sender VDP
+E11533	Message (Anzeige Checkcontrol EHC, 0x296) fehlt, Empfanger KOMBI, Sender VDP
 E11534	Botschaft (Anzeige Checkcontrol EPS, 0x294) nicht aktuell, Empfanger KOMBI, Sender EPS
-E11535	Botschaft (Anzeige Checkcontrol EPS, 0x294) Prufsumme falsch, Empfanger KOMBI, Sender EPS
-E11536	Botschaft (Anzeige Checkcontrol EPS, 0x294) fehlt, Empfanger KOMBI, Sender EPS
+E11535	Message (Anzeige Checkcontrol EPS, 0x294) Prufsumme falsch, Empfanger KOMBI, Sender EPS
+E11536	Message (Anzeige Checkcontrol EPS, 0x294) fehlt, Empfanger KOMBI, Sender EPS
 E11537	Botschaft (Anzeige Checkcontrol VDC, 0x28E) nicht aktuell, Empfanger KOMBI, Sender VDP
-E11538	Botschaft (Anzeige Checkcontrol VDC, 0x28E) Prufsumme falsch, Empfanger KOMBI, Sender VDP
-E11539	Botschaft (Anzeige Checkcontrol VDC, 0x28E) fehlt, Empfanger KOMBI, Sender VDP
+E11538	Message (Anzeige Checkcontrol VDC, 0x28E) Prufsumme falsch, Empfanger KOMBI, Sender VDP
+E11539	Message (Anzeige Checkcontrol VDC, 0x28E) fehlt, Empfanger KOMBI, Sender VDP
 E11540	Botschaft (Status Aktivierung High-Speed-Fahrzeugzugang, 0x2F4) fehlt, Empfanger KOMBI, Sender ZGW
-E11541	Botschaft (Status Verbrennungsmotor, 0x32) fehlt, Empfanger KOMBI, Sender DME
+E11541	Message (Status Verbrennungsmotor, 0x32) fehlt, Empfanger KOMBI, Sender DME
 E11542	Botschaft (Bedienung Taster HUD, 0x28B) fehlt, Empfanger KOMBI, Sender BDC
-E11543	Botschaft (Status Crash, 0xAB) fehlt, Empfanger KOMBI, Sender ACSM
+E11543	Message (Status Crash, 0xAB) fehlt, Empfanger KOMBI, Sender ACSM
 E11544	Botschaft (Status Crash, 0xAB) nicht aktuell, Empfanger KOMBI, Sender ACSM
-E11545	Botschaft (Anforderung Klimaanlage 1, 0x200) fehlt, Empfanger KOMBI, Sender IHKA
-E11546	Botschaft (Radmoment Antrieb 1, 0x8F) fehlt, Empfanger KOMBI, Sender DME1
-E11550	Botschaft (Anzeige Checkcontrol Getriebe, 0x1A0) fehlt, Empfanger KOMBI, Sender EGS_EL/EGS_HY
+E11545	Message (A/C request 1, 0x200) fehlt, Empfanger KOMBI, transmitter IHKA
+E11546	Message (wheel torque drive 1, 0x8F) fehlt, Empfanger KOMBI, Sender DME1
+E11550	Message (Anzeige Checkcontrol Getriebe, 0x1A0) fehlt, Empfanger KOMBI, Sender EGS_EL/EGS_HY
 E11551	Botschaft (Anzeige Checkcontrol Getriebe, 0x1A0) nicht aktuell, Empfanger KOMBI, Sender EGS_EL/EGS_HY
-E11552	Botschaft (Anzeige Checkcontrol Getriebe, 0x1A0) Prufsumme falsch, Empfanger KOMBI, Sender EGS_EL/EGS_HY
-E11553	Botschaft (Anzeige Checkcontrol Zentralfunktionen, 0x319) fehlt, Empfanger KOMBI, Sender BDC2015
+E11552	Message (Anzeige Checkcontrol Getriebe, 0x1A0) Prufsumme falsch, Empfanger KOMBI, Sender EGS_EL/EGS_HY
+E11553	Message (Anzeige Checkcontrol Zentralfunktionen, 0x319) fehlt, Empfanger KOMBI, Sender BDC2015
 E11554	Botschaft (Anzeige Checkcontrol Zentralfunktionen, 0x319) nicht aktuell, Empfanger KOMBI, Sender BDC2015
-E11555	Botschaft (Anzeige Checkcontrol Zentralfunktionen, 0x319) Prufsumme falsch, Empfanger KOMBI, Sender BDC2015
+E11555	Message (Anzeige Checkcontrol Zentralfunktionen, 0x319) Prufsumme falsch, Empfanger KOMBI, Sender BDC2015
 E11556	Botschaft (Ist Drehzahl Rad ungesichert, 0x254) fehlt, Empfanger KOMBI, Sender DSC_Modul
 E11558	Botschaft (Anzeige leistung Antrieb, 0x2AE) fehlt, Empfanger KOMBI, Sender DME1
 E11560	Botschaft (Anforderung Warnbremskoordinator Akustik, 0x102) fehlt, Empfanger KOMBI, Sender DSC
@@ -169,41 +169,41 @@ E11562	Botschaft (Anforderung Warnbremskoordinator Akustik, 0x102) Prufsumme fal
 E11563	Botschaft (Anforderung Warnbremskoordinator Anzeige, 0x105) fehlt, Empfanger KOMBI, Sender DSC
 E11564	Botschaft (Anforderung Warnbremskoordinator Anzeige, 0x105) nicht aktuell, Empfanger KOMBI, Sender DSC
 E11565	Botschaft (Anforderung Warnbremskoordinator Anzeige, 0x105) Prufsumme falsch, Empfanger KOMBI, Sender DSC
-E11566	Botschaft (Anzeige Checkcontrol Bypass 03, 0x3A8) fehlt, Empfanger KOMBI, Sender CTM, CVM
+E11566	Message (Anzeige Checkcontrol Bypass 03, 0x3A8) fehlt, Empfanger KOMBI, Sender CTM, CVM
 E11567	Botschaft (Anzeige Checkcontrol Bypass 03, 0x3A8) nicht aktuell, Empfanger KOMBI, Sender CTM, CVM
-E11568	Botschaft (Anzeige Checkcontrol Bypass 03, 0x3A8) Prufsumme falsch, Empfanger KOMBI, Sender CTM, CVM
-E11569	Botschaft (Anzeige Daten Hochvoltspeicher, 0x1C8) fehlt, Empfanger KOMBI, Sender EME
-E11570	Botschaft (Anzeige Vorausschau 2, 0x2F3) fehlt, Empfanger KOMBI, Sender DSC, SAS
+E11568	Message (Anzeige Checkcontrol Bypass 03, 0x3A8) Prufsumme falsch, Empfanger KOMBI, Sender CTM, CVM
+E11569	Message (Anzeige Daten Hochvoltspeicher, 0x1C8) fehlt, Empfanger KOMBI, transmitter EME
+E11570	Message (Anzeige Vorausschau 2, 0x2F3) fehlt, Empfanger KOMBI, Sender DSC, SAS
 E11573	Botschaft (Anzeige Fahrerassistenzsystem Querfuhrung, 0x203) fehlt, Empfanger KOMBI, Sender SAS
 E11574	Botschaft (Anzeige Fahrerassistenzsystem Querfuhrung, 0x203) nicht aktuell, Empfanger KOMBI, Sender SAS
 E11575	Botschaft (Anzeige Fahrerassistenzsystem Querfuhrung, 0x203) Prufsumme falsch, Empfanger KOMBI, Sender SAS
 E11576	Botschaft (Status Individualisierung Koordinator Fahrverhalten Fahrerlebnis, 0x31B) fehlt, Empfanger KOMBI, Sender DSC
 E11577	Botschaft Bedarfsorientierter Service, Meldung vom CBS-Teilnehmer (DPF) ist ausgefallen
-E11578	Botschaft (Status Induktiv Laden, 0xFC) fehlt, Empfanger KOMBI, Sender CPM
-E11579	Botschaft (Status M-Systeme, 0x384) fehlt, Empfanger Kombi, Sender DSC
+E11578	Message (Status Induktiv Laden, 0xFC) fehlt, Empfanger KOMBI, Sender CPM
+E11579	Message (Status M-Systeme, 0x384) fehlt, Empfanger Kombi, Sender DSC
 E1157A	Botschaft (Zustand Fahrzeug, 0x3C) nicht aktuell, Empfanger KOMBI, Sender ZGW
-E1157B	Botschaft (Zustand Fahrzeug, 0x3C) Prufsumme falsch, Empfanger KOMBI, Sender ZGW
-E1157C	Botschaft (Status Zustand Sitz Fahrer, 0x274) fehlt, Empfanger KOMBI, Sender SMFH
+E1157B	Message (Zustand Fahrzeug, 0x3C) Prufsumme falsch, Empfanger KOMBI, Sender ZGW
+E1157C	Message (Status Zustand Sitz Fahrer, 0x274) fehlt, Empfanger KOMBI, Sender SMFH
 E1157D	Botschaft (Status Zustand Sitz Fahrer, 0x274) nicht aktuell, Empfanger KOMBI, Sender SMFH
-E1157E	Botschaft (Status Zustand Sitz Beifahrer, 0x275) fehlt, Empfanger KOMBI, Sender SMBFH
+E1157E	Message (Status Zustand Sitz Beifahrer, 0x275) fehlt, Empfanger KOMBI, Sender SMBFH
 E1157F	Botschaft (Status Zustand Sitz Beifahrer, 0x275) nicht aktuell, Empfanger KOMBI, Sender SMBFH
-E11581	Botschaft (Gong Player Verfugbarkeit, 0x26C) fehlt, Empfanger KOMBI, Sender xxx
+E11581	Message (Gong Player Verfugbarkeit, 0x26C) fehlt, Empfanger KOMBI, Sender xxx
 E11582	Botschaft (Gong Player Verfugbarkeit, 0x26C) nicht aktuell, Empfanger KOMBI, Sender xxx
 E11583	Botschaft (Anforderung Nothalt, 0xXXX) fehlt, Empfanger KOMBI, Sender xxx
 E11584	Botschaft (Steuerung Funktionen Blinken, 0xCA) fehlt, Empfanger KOMBI, Sender xxx
-E12C00	Tankfullstandssensor links: Kurzschluss nach Masse
-E12C01	Tankfullstandssensor links: Kurzschluss zur Versorgungsspannung
-E12C02	Tankfullstandssensor rechts: Kurzschluss nach Masse
-E12C03	Tankfullstandssensor rechts: Kurzschluss zur Versorgungsspannung
+E12C00	Fuel level sensor left: short circuit to ground
+E12C01	Fuel level sensor left: short circuit to supply voltage
+E12C02	Fuel level sensor right: short circuit to ground
+E12C03	Fuel level sensor right: short circuit to supply voltage
 E12C10	Schnittstelle EGS DKG (Daten Anzeige Getriebestrang, 0x3FD): Signal ungultig
 E12C11	Schnittstelle ICM/DSC (Geschwindigkeit Fahrzeug, 0x1A1): Signal ungultig
-E12C14	Schnittstelle DME DDE (Anzeige Drehzahl Antriebsstrang, 0x0F3): Signal ungultig
+E12C14	DME DDE interface (powertrain speed display, 0x0F3): signal invalid
 E12C15	Schnittstelle FEM/BDC (Blinken, 0x1F6): Signal ungultig
 E12C16	Schnittstelle FRM/BDC (Dimmung, 0x202): Signal ungultig
 E12C17	Schnittstelle ICM_QL/DSC (Kennzahl Umrechnung Geschwindigkeit, 0x3CB): Signal ungultig
 E12C19	Schnittstelle ACSM (Status Gurtschlosskontakt Sitzbelegung, 0x297): Signal ungultig
 E12C1A	Schnittstelle CAS/FEM/BDC (Zentralverriegelung und Klappenzustand, 0x2FC): Signal ungultig
-E12C1C	Schnittstelle DME DDE (Daten Antriebsstrang 2, 0x3F9): Signal ungultig
+E12C1C	DME DDE interface (powertrain data 2, 0x3F9): signal invalid
 E12C1F	Schnittstelle ICM_QL/DSC (Wegstrecke Fahrzeug,0x2BB): Signal ungultig
 E12C20	Schnittstelle KAFAS (Erkennung Verkehrszeichen, 0x287): Signal ungultig
 E12C21	Schnittstelle DME, DDE (Status Verbrauch Kraftstoff Motor, 0x2C4): Signal ungultig
@@ -213,7 +213,7 @@ E12C25	Schnittstelle SMBF (Status Sitzlehnenverriegelung Beifahrer, 0x34D): Sign
 E12C26	Schnittstelle SMFA (Status Sitzlehnenverriegelung Fahrer, 0x34B): Signal ungultig
 E12C27	Schnittstelle DME (Drehmoment Kurbelwelle 1, 0x0A5): Signal ungultig
 E12C28	Schnittstelle FRM/BDC (Status Ruckwartsgang, 0x3B0): Signal ungultig
-E12C2A	Schnittstelle DME DDE (Anzeige Drehzahl Antriebsstrang, 0x0F3): Signal ungultig
+E12C2A	DME DDE interface (powertrain speed display, 0x0F3): signal invalid
 E12C2C	Schnittstelle EME/AE (Anzeige Zustand Hybrid, 0x3AD): Signal ungultig
 E12C32	Schnittstelle FEM/BDC (Status Helligkeit Umgebung, 0x2A5): Signal ungultig
 E12C33	Schnittstelle FEM/BDC (Status Kontakt Handbremse, 0x34F): Signal ungultig
@@ -234,7 +234,7 @@ E12C4E	Schnittstelle AE / EME (Ladestatus, 0x3E9): Signal ungultig
 E12C4F	Schnittstelle AE / EME (Ladestatus 2, 0x2FA): Signal ungultig
 E12C50	Schnittstelle DME (Systemstatus Elektrisches Fahrzeug Antrieb, 0x308): Signal ungultig
 E12C51	Schnittstelle AE / EME (Daten Reichweitenberechnung, 0x32B): Signal ungultig
-E12C52	Schnittstelle AE / EME (Daten Reichweitenberechnung 2, 0x201): Signal ungultig
+E12C52	AE / EME interface (range calculation data 2, 0x201): signal invalid
 E12C56	Schnittstelle IHKA (Status Klima Standfunktionen, 0x2F0): Signal ungultig
 E12C57	Schnittstelle BDC (Fahrerlebnis Modus, 0x3D8): Signal ungultig
 E12C60	Schnittstelle VSG (Status Fahrzeug Klang, 0x37F): Signal ungultig
@@ -254,7 +254,7 @@ E12C75	Schnittstelle DSC_Modul (Ist Drehzahl Rad ungesichert, 0x254): Signal ung
 E12C76	Schnittstelle EGS DKG (Daten Anzeige Getriebestrang, 0x3FD): Signal ungultig
 E12C77	Schnittstelle DME1 (Anzeige Leistung Antrieb, 0x2AE): Signal ungultig
 E12C78	Schnittstelle EGS DKG (Daten Anzeige Getriebestrang, 0x3FD): Signal ungultig
-E12C79	Schnittstelle DME DDE (Anzeige Drehzahl Antriebsstrang, 0x0F3): Signal ungultig
+E12C79	DME DDE interface (powertrain speed display, 0x0F3): signal invalid
 E12C80	Schnittstelle DSC (Anforderung Warnbremskoordinator Akustik, 0x102) Signal ungultig
 E12C81	Schnittstelle DSC (Anforderung Warnbremskoordinator Anzeige, 0x105) Signal ungultig
 E12C82	Schnittstelle EME (Anzeige Daten Hochvoltspeicher, 0x1C8): Signal ungultig
@@ -265,15 +265,15 @@ E12C86	Schnittstelle JBE, FEM, BDC (Fahrzeugzustand, 0x3A0): Signal ungultig
 E12C87	Schnittstelle DSC (Status Individualisierung Koordinator Fahrverhalten Fahrerlebnis, 0x31B): Signal ungultig
 E12C88	Fehlerhafte CCM
 E12C90	Schnittstelle DSC, SAS (Anzeige Vorausschau, 0x2EC): Signal ungultig
-E12C91	Schnittstelle AE / EME (Daten Reichweitenberechnung 2, 0x201): Signal ungultig
+E12C91	AE / EME interface (range calculation data 2, 0x201): signal invalid
 E12C92	Schnittstelle EME/AE (Anzeige Zustand Hybrid, 0x3AD): Signal ungultig
 E12C96	Schnittstelle DME, DDE (Status Verbrauch Kraftstoff Motor, 0x2C4): Signal ungultig
 E12C97	Botschaft Bedarfsorientierter Service, Meldung vom CBS-Teilnehmer (DPF): Signal ungultig
 E12C99	Schnittstelle CPM (Status Induktiv Laden, 0xFC): Signal ungultig
-E12C9B	Schnittstelle DME DDE (Anzeige Drehzahl Antriebsstrang, 0x0F3): Signal ungultig
+E12C9B	DME DDE interface (powertrain speed display, 0x0F3): signal invalid
 E12C9D	Schnittstelle BDC (Fahrerlebnis Modus, 0x3D8): Signal ungultig
 E12C9E	Schnittstelle DSC (Status M-Systeme, 0x384): Signal ungultig
 E12CA1	Schnittstelle xxx (Gong Player Verfugbarkeit, 0x26C): Signal ungultig
 E12CA2	Schnittstelle XXX (Anforderung Nothalt, 0xXXX): Signal ungultig
 E12CA3	Schnitttstelle xxx (Steuerung Funktionen Blinken, 0xCA): Signal ungultig
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

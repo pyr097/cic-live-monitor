@@ -60,7 +60,7 @@
 004060	Ambient pressure sensor (in control unit), signal
 004061	Ambient pressure sensor (in control unit), signal
 004073	Clutch switch, signal
-004083	Brake light / brake test switch, signals
+004083	Brake light/brake test switch, signals
 004093	Info - safety event
 0040A4	EGR actuator position, long-term drift
 0040B4	EGR actuator position, short-term drift
@@ -97,7 +97,7 @@
 0041B0	EGR actuator, control
 0041BA	Exhaust back pressure sensor
 0041BB	Exhaust back pressure sensor
-0041CD	Pressure sensors plausibility
+0041CD	Pressure sensor plausibility
 0041D1	EGR actuator, control
 0041D7	Lambda sensor, Nernst voltage signal
 0041E2	EGR actuator, control
@@ -192,8 +192,8 @@
 004448	Message (DREHMOMENT_ANF_AFS, 0xB9)
 00444C	Injector cylinder 4, control
 004453	Injector cylinder 5, control
-004457	Message (LENKRADWINKEL, 0xC4)
-004458	Message (LENKRADWINKEL, 0xC4)
+004457	Message (steering wheel angle, 0xC4)
+004458	Message (steering wheel angle, 0xC4)
 00445C	Injector cylinder 5, control
 004463	Injector cylinder 6, control
 00446C	Injector cylinder 6, control
@@ -634,7 +634,7 @@
 004A82	Belt starter-generator (Layer_SGRMECH)
 004A83	Belt starter-generator (Layer_SGRKL50MSA)
 004A84	Fuel filter
-004A89	Message (GETRIEBEDATEN, 0xBA)
+004A89	Message (transmission data, 0xBA)
 004A8A	Dummy fault (Layer_FltMngTst)
 004A8B	Dummy fault (Layer_FltMngTst)
 004A8C	Dummy fault (Layer_FltMngTst)
@@ -712,7 +712,7 @@
 004AEC	xDFC_NSCNOxStkRM
 004AED	xDFC_NSCNOxSlipMax
 004AEE	DDE internal (EEP)
-004AEF	Message (GETRIEBEDATEN, 0xBA)
+004AEF	Message (transmission data, 0xBA)
 004AF0	Control unit temperature sensor, signal
 004AF1	Control unit temperature sensor, signal
 004AF2	xDFC_NSCNOxDyn
@@ -847,8 +847,8 @@
 004BDD	Fuel feed pressure control (Layer_NDR1)
 004BDE	DDE internal (EEP)
 004BDF	Message (CODIERUNG_PM, 0x395)
-004BE2	Message (GETRIEBEDATEN, 0xBA)
-004BE3	Message (GETRIEBEDATEN, 0xBA)
+004BE2	Message (transmission data, 0xBA)
+004BE3	Message (transmission data, 0xBA)
 004BE4	Overspeed detection
 004BE5	Message (GETRIEBEDATEN_2, 0x1A2)
 004BE6	Message (GETRIEBEDATEN_2, 0x1A2)

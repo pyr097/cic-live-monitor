@@ -4,4 +4,4 @@
 00ABCB	0xABCB: Fehler in der Antennen-Stromversorgung
 00ABCC	0xABCC: Error Communication TopHiFi
 00ABCD	0xABCD: Tuner nicht abgeglichen
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

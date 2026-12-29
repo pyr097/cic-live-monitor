@@ -1,19 +1,19 @@
 027600	Energiesparmode - aktiv --- (Transportmodus aktiv)
 02FF76	Diagnosemaster - Dummy Application DTC --- (Test Diagnosemaster: unbedeutender Fehler )
-482880	Spannungsversorgung - KL30 Uberspannung
-482881	Spannungsversorgung - KL30 Unterspannung
+482880	Power supply - KL30 overvoltage
+482881	Power supply - KL30 undervoltage
 482882	Spannungsversorgung - KL30 Niedrigspannung
-482884	Spannungsversorgung - KL15 Uberspannung
-482885	Spannungsversorgung - KL15 Unterspannung
+482884	Power supply - KL15 overvoltage
+482885	Power supply - KL15 undervoltage
 482886	Spannungsversorgung - KL15 Niedrigspannung
-482889	Steuergerat intern - Software
-48288A	Steuergerat intern - Hardware
-482893	Codierung - Falsches Fahrzeug
-482894	Codierung - Transaktion gescheitert
-482895	Codierung - Signatur fehlerhaft
-482896	Codierung - Steuergeraet nicht codiert
-482897	Codierung - ungueltige Daten
-48289F	Codierung - Variantencodierung - ungultig
+482889	Control unit internal - software
+48288A	Control unit internal - Hardware
+482893	Coding - Falsches Fahrzeug
+482894	Coding - Transaktion gescheitert
+482895	Coding - signature faulty
+482896	Coding - control unit not coded
+482897	Coding - ungueltige Daten
+48289F	Coding - variant coding - ungultig
 4828B0	Statusfehler - Klemmen, ID: KLEMMEN
 4828B1	Fahrzeugszustandsmanagement - Aktive Netzwerkfehlersperre - Ersatzeintrag
 482940	Radbeschleunigungssensor - vorne links - Sensor 1 - - Wert - oberhalb Schwelle
@@ -50,183 +50,183 @@
 4829C1	Hoehenstandssensor - vorne rechts - Sensor 2 - - Wert - unplausibel
 4829C2	Hoehenstandssensor - hinten links - Sensor 3 - - Wert - unplausibel
 4829C3	Hoehenstandssensor - hinten rechts - Sensor 4 - - Wert - unplausibel
-482A10	Ventilspule - vorne links - Strommessung unplausibel
-482A11	Ventilspule - vorne links - keine Endstufenfreigabe uber Watchdog
-482A13	Ventilspule - vorne links - Strommessung nicht kalibriert
-482A14	Ventilspule - vorne rechts - Strommessung unplausibel
-482A15	Ventilspule - vorne rechts - keine Endstufenfreigabe uber Watchdog
-482A17	Ventilspule - vorne rechts - Strommessung nicht kalibriert
-482A18	Ventilspule - hinten links - Strommessung unplausibel
-482A19	Ventilspule - hinten links - keine Endstufenfreigabe uber Watchdog
-482A1B	Ventilspule - hinten links - Strommessung nicht kalibriert
-482A1C	Ventilspule - hinten rechts - Strommessung unplausibel
-482A1D	Ventilspule - hinten rechts - keine Endstufenfreigabe uber Watchdog
-482A1F	Ventilspule - hinten rechts - Strommessung nicht kalibriert
-482A20	Ventilspule - vorne links - Kurzschluss KL15/KL30
-482A21	Ventilspule - vorne links - Kurzschluss KL31
-482A22	Ventilspule - vorne links - offene Leitung
-482A23	Ventilspule - vorne links - Kurzschluss Ventil
-482A24	Ventilspule - vorne rechts - Kurzschluss KL15/KL30
-482A25	Ventilspule - vorne rechts - Kurzschluss KL31
-482A26	Ventilspule - vorne rechts - offene Leitung
-482A27	Ventilspule - vorne rechts - Kurzschluss Ventil
-482A28	Ventilspule - hinten links - Kurzschluss KL15/KL30
-482A29	Ventilspule - hinten links - Kurzschluss KL31
-482A2A	Ventilspule - hinten links - offene Leitung
-482A2B	Ventilspule - hinten links - Kurzschluss Ventil
-482A2C	Ventilspule - hinten rechts - Kurzschluss KL15/KL30
-482A2D	Ventilspule - hinten rechts - Kurzschluss KL31
-482A2E	Ventilspule - hinten rechts - offene Leitung
-482A2F	Ventilspule - hinten rechts - Kurzschluss Ventil
-482A30	Ventilspule - vorne links - Stromreglerplausibilitatsfehler
-482A34	Ventilspule - vorne rechts - Stromreglerplausibilitatsfehler
-482A38	Ventilspule - hinten links - Stromreglerplausibilitatsfehler
-482A3C	Ventilspule - hinten rechts - Stromreglerplausibilitatsfehler
-E6841F	Busfehler (Flexray) - Physikalischer Bus Fehler
-E68420	Busfehler (Flexray) - Controller Fehler
+482A10	Valve coil - front left - current measurement implausible
+482A11	Valve coil - front left - no output stage enable via watchdog
+482A13	Valve coil - front left - current measurement not calibrated
+482A14	Valve coil - front right - current measurement implausible
+482A15	Valve coil - front right - no output stage enable via watchdog
+482A17	Valve coil - front right - current measurement not calibrated
+482A18	Valve coil - rear left - current measurement implausible
+482A19	Valve coil - rear left - no output stage enable via watchdog
+482A1B	Valve coil - rear left - current measurement not calibrated
+482A1C	Valve coil - rear right - current measurement implausible
+482A1D	Valve coil - rear right - no output stage enable via watchdog
+482A1F	Valve coil - rear right - current measurement not calibrated
+482A20	Valve coil - front left - short circuit KL15/KL30
+482A21	Valve coil - front left - short circuit KL31
+482A22	Valve coil - front left - open line
+482A23	Valve coil - front left - valve short circuit
+482A24	Valve coil - front right - short circuit KL15/KL30
+482A25	Valve coil - front right - short circuit KL31
+482A26	Valve coil - front right - open line
+482A27	Valve coil - front right - valve short circuit
+482A28	Valve coil - rear left - short circuit KL15/KL30
+482A29	Valve coil - rear left - short circuit KL31
+482A2A	Valve coil - rear left - open line
+482A2B	Valve coil - rear left - valve short circuit
+482A2C	Valve coil - rear right - short circuit KL15/KL30
+482A2D	Valve coil - rear right - short circuit KL31
+482A2E	Valve coil - rear right - open line
+482A2F	Valve coil - rear right - valve short circuit
+482A30	Valve coil - front left - current controller plausibility error
+482A34	Valve coil - front right - current controller plausibility error
+482A38	Valve coil - rear left - current controller plausibility error
+482A3C	Valve coil - rear right - current controller plausibility error
+E6841F	Bus fault (FlexRay) - physical bus fault
+E68420	Bus fault (FlexRay) - controller fault
 E68BFF	Diagnosemaster - Dummy Network DTC --- (Test Diagnosemaster)
-E69416	Botschaftsfehler (Status Cabrio Dach, ID: ST_CABRF) - Timeout
-E69417	Botschaftsfehler (Status Cabrio Dach, ID: ST_CABRF) - Alive
-E6941B	Botschaftsfehler (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - Timeout
-E6941D	Botschaftsfehler (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - Alive
-E69428	Botschaftsfehler (Aussentemperatur, ID: A_TEMP) - Timeout
-E6942C	Signalfehler (Aussentemperatur, ID: A_TEMP) - Ungultig
-E6943A	Signalfehler (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Ungultig
-E6943B	Signalfehler (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Undefiniert
-E6944E	Signalfehler (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Ungultig
-E69478	Botschaftsfehler (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) - Timeout
-E6947A	Botschaftsfehler (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) - Alive
-E6947E	Signalfehler (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) - Ungultig
-E6947F	Signalfehler (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) - Undefiniert
-E69482	Botschaftsfehler (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Timeout
-E694AC	Botschaftsfehler (Fahrzeugzustand, ID: FZZSTD) - Timeout
-E694B2	Signalfehler (Fahrzeugzustand, ID: FZZSTD) - Ungultig
-E694B3	Signalfehler (Fahrzeugzustand, ID: FZZSTD) - Undefiniert
-E694B8	Botschaftsfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Timeout
-E694BA	Botschaftsfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Alive
-E694BE	Signalfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Ungultig
-E694BF	Signalfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Undefiniert
-E694C2	Botschaftsfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Timeout
-E694C4	Botschaftsfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Alive
-E694C8	Signalfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Ungultig
-E694C9	Signalfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Undefiniert
-E694CC	Botschaftsfehler (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Timeout
-E694CE	Botschaftsfehler (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Alive
-E694D0	Signalfehler (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Ungultig
-E694D1	Signalfehler (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Undefiniert
-E694E8	Botschaftsfehler (Ist Lenkwinkel Vorderachse, ID: AVL_STEA_FTAX) - Timeout
-E694EA	Botschaftsfehler (Ist Lenkwinkel Vorderachse, ID: AVL_STEA_FTAX) - Alive
-E694EE	Signalfehler (Ist Lenkwinkel Vorderachse, ID: AVL_STEA_FTAX) - Ungultig
-E694EF	Signalfehler (Ist Lenkwinkel Vorderachse, ID: AVL_STEA_FTAX) - Undefiniert
-E694F2	Botschaftsfehler (Kilometerstand/Reichweite, ID: KILOMETERSTAND) - Timeout
-E694F6	Signalfehler (Kilometerstand/Reichweite, ID: KILOMETERSTAND) - Ungultig
-E694F8	Botschaftsfehler (Klemmen, ID: KLEMMEN) - Timeout
-E694FA	Botschaftsfehler (Klemmen, ID: KLEMMEN) - Alive
-E694FC	Signalfehler (Klemmen, ID: KLEMMEN) - Ungultig
-E694FD	Signalfehler (Klemmen, ID: KLEMMEN) - Undefiniert
-E6950A	Botschaftsfehler (Konfiguration Schalter Fahrdynamik, ID: SU_SW_DRDY) - Timeout
-E6950C	Botschaftsfehler (Konfiguration Schalter Fahrdynamik, ID: SU_SW_DRDY) - Alive
-E69510	Signalfehler (Konfiguration Schalter Fahrdynamik, ID: SU_SW_DRDY) - Ungultig
-E69511	Signalfehler (Konfiguration Schalter Fahrdynamik, ID: SU_SW_DRDY) - Undefiniert
-E6951C	Signalfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Ungultig
-E6951D	Signalfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Undefiniert
-E69528	Botschaftsfehler (Masse/Gewicht Fahrzeug, ID: MASS_VEH) - Timeout
-E6952A	Botschaftsfehler (Masse/Gewicht Fahrzeug, ID: MASS_VEH) - Alive
-E6952E	Signalfehler (Masse/Gewicht Fahrzeug, ID: MASS_VEH) - Ungultig
-E6952F	Signalfehler (Masse/Gewicht Fahrzeug, ID: MASS_VEH) - Undefiniert
-E69532	Botschaftsfehler (Status Funkschlussel, ID: STAT_FUNKSCHLUESSEL) - Timeout
-E69536	Signalfehler (Status Funkschlussel, ID: STAT_FUNKSCHLUESSEL) - Ungultig
-E69537	Signalfehler (Status Funkschlussel, ID: STAT_FUNKSCHLUESSEL) - Undefiniert
-E69542	Botschaftsfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Timeout
-E69544	Botschaftsfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Alive
-E69548	Signalfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Ungultig
-E69549	Signalfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Undefiniert
-E69552	Signalfehler (Radmoment Antrieb 1, ID: WMOM_DRV_1) - Ungultig
-E69553	Signalfehler (Radmoment Antrieb 1, ID: WMOM_DRV_1) - Undefiniert
-E69557	Botschaftsfehler (Radmoment Antrieb 1, ID: WMOM_DRV_1) - Timeout
-E69584	Signalfehler (Radmoment Antrieb 5, ID: WMOM_DRV_5) - Ungultig
-E69585	Signalfehler (Radmoment Antrieb 5, ID: WMOM_DRV_5) - Undefiniert
-E6958C	Botschaftsfehler (Relativzeit, ID: RELATIVZEIT) - Timeout
-E69590	Signalfehler (Relativzeit, ID: RELATIVZEIT) - Ungultig
-E69591	Signalfehler (Relativzeit, ID: RELATIVZEIT) - Undefiniert
-E69598	Botschaftsfehler (Soll Anteil Steuerung Lenkung, ID: TAR_QTA_CTR_STE) - Timeout
-E6959A	Botschaftsfehler (Soll Anteil Steuerung Lenkung, ID: TAR_QTA_CTR_STE) - Alive
-E6959C	Signalfehler (Soll Anteil Steuerung Lenkung, ID: TAR_QTA_CTR_STE) - Ungultig
-E6959D	Signalfehler (Soll Anteil Steuerung Lenkung, ID: TAR_QTA_CTR_STE) - Undefiniert
-E695BC	Botschaftsfehler (Status Stabilisierung DSC, ID: ST_STAB_DSC) - Timeout
-E695BE	Botschaftsfehler (Status Stabilisierung DSC, ID: ST_STAB_DSC) - Alive
-E695C2	Signalfehler (Status Stabilisierung DSC, ID: ST_STAB_DSC) - Ungultig
-E695C3	Signalfehler (Status Stabilisierung DSC, ID: ST_STAB_DSC) - Undefiniert
-E695EA	Botschaftsfehler (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) - Timeout
-E695EC	Botschaftsfehler (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) - Alive
-E695F0	Signalfehler (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) - Ungultig
-E695F1	Signalfehler (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) - Undefiniert
-E69658	Botschaftsfehler (Status Reifen, ID: ST_TYR) - Timeout
-E6965A	Botschaftsfehler (Status Reifen, ID: ST_TYR) - Alive
-E69672	Signalfehler (Masse/Gewicht Fahrzeug, ID: MASS_VEH) - Qualifier
-E696D4	Botschaftsfehler (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Timeout
-E696D5	Botschaftsfehler (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Alive
+E69416	Message fault (Status Cabrio Dach, ID: ST_CABRF) - timeout
+E69417	Message fault (Status Cabrio Dach, ID: ST_CABRF) - Alive
+E6941B	Message fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - timeout
+E6941D	Message fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - Alive
+E69428	Message fault (outside temperature, ID: A_TEMP) - timeout
+E6942C	Signal fault (outside temperature, ID: A_TEMP) - Ungultig
+E6943A	Signal fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Ungultig
+E6943B	Signal fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Undefiniert
+E6944E	Signal fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Ungultig
+E69478	Message fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) - timeout
+E6947A	Message fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) - Alive
+E6947E	Signal fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) - Ungultig
+E6947F	Signal fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) - Undefiniert
+E69482	Message fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - timeout
+E694AC	Message fault (vehicle condition, ID: FZZSTD) - timeout
+E694B2	Signal fault (vehicle condition, ID: FZZSTD) - Ungultig
+E694B3	Signal fault (vehicle condition, ID: FZZSTD) - Undefiniert
+E694B8	Message fault (vehicle speed, ID: V_VEH) - timeout
+E694BA	Message fault (vehicle speed, ID: V_VEH) - Alive
+E694BE	Signal fault (vehicle speed, ID: V_VEH) - Ungultig
+E694BF	Signal fault (vehicle speed, ID: V_VEH) - Undefiniert
+E694C2	Message fault (vehicle yaw rate, ID: VYAW_VEH) - timeout
+E694C4	Message fault (vehicle yaw rate, ID: VYAW_VEH) - Alive
+E694C8	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - Ungultig
+E694C9	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - Undefiniert
+E694CC	Message fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - timeout
+E694CE	Message fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Alive
+E694D0	Signal fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Ungultig
+E694D1	Signal fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Undefiniert
+E694E8	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) - timeout
+E694EA	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) - Alive
+E694EE	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) - Ungultig
+E694EF	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) - Undefiniert
+E694F2	Message fault (mileage/range, ID: KILOMETERSTAND) - timeout
+E694F6	Signal fault (mileage/range, ID: KILOMETERSTAND) - Ungultig
+E694F8	Message fault (terminals, ID: KLEMMEN) - timeout
+E694FA	Message fault (terminals, ID: KLEMMEN) - Alive
+E694FC	Signal fault (terminals, ID: KLEMMEN) - Ungultig
+E694FD	Signal fault (terminals, ID: KLEMMEN) - Undefiniert
+E6950A	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) - timeout
+E6950C	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) - Alive
+E69510	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) - Ungultig
+E69511	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) - Undefiniert
+E6951C	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Ungultig
+E6951D	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Undefiniert
+E69528	Message fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) - timeout
+E6952A	Message fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) - Alive
+E6952E	Signal fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) - Ungultig
+E6952F	Signal fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) - Undefiniert
+E69532	Message fault (radio key status, ID: STAT_FUNKSCHLUESSEL) - timeout
+E69536	Signal fault (radio key status, ID: STAT_FUNKSCHLUESSEL) - invalid
+E69537	Signal fault (radio key status, ID: STAT_FUNKSCHLUESSEL) - undefined
+E69542	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - timeout
+E69544	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Alive
+E69548	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Ungultig
+E69549	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Undefiniert
+E69552	Signal fault (drive wheel torque 1, ID: WMOM_DRV_1) - Ungultig
+E69553	Signal fault (drive wheel torque 1, ID: WMOM_DRV_1) - Undefiniert
+E69557	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) - timeout
+E69584	Signal fault (drive wheel torque 5, ID: WMOM_DRV_5) - Ungultig
+E69585	Signal fault (drive wheel torque 5, ID: WMOM_DRV_5) - Undefiniert
+E6958C	Message fault (relative time, ID: RELATIVZEIT) - timeout
+E69590	Signal fault (relative time, ID: RELATIVZEIT) - Ungultig
+E69591	Signal fault (relative time, ID: RELATIVZEIT) - Undefiniert
+E69598	Message fault (steering control target share, ID: TAR_QTA_CTR_STE) - timeout
+E6959A	Message fault (steering control target share, ID: TAR_QTA_CTR_STE) - alive
+E6959C	Signal fault (steering control target share, ID: TAR_QTA_CTR_STE) - invalid
+E6959D	Signal fault (steering control target share, ID: TAR_QTA_CTR_STE) - undefined
+E695BC	Message fault (DSC stabilisation status, ID: ST_STAB_DSC) - timeout
+E695BE	Message fault (DSC stabilisation status, ID: ST_STAB_DSC) - Alive
+E695C2	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - Ungultig
+E695C3	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - Undefiniert
+E695EA	Message fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) - timeout
+E695EC	Message fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) - Alive
+E695F0	Signal fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) - Ungultig
+E695F1	Signal fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) - Undefiniert
+E69658	Message fault (Status Reifen, ID: ST_TYR) - timeout
+E6965A	Message fault (Status Reifen, ID: ST_TYR) - Alive
+E69672	Signal fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) - Qualifier
+E696D4	Message fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - timeout
+E696D5	Message fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Alive
 E69705	Botschaftsfehler (Anforderung Drehmoment Kurbelwelle ARS / Status ARS, ID: RQ_TORQ_CRSH_ARS_ST_ARS) - Timeout
 E69706	Botschaftsfehler (Anforderung Drehmoment Kurbelwelle ARS / Status ARS, ID: RQ_TORQ_CRSH_ARS_ST_ARS) - Alive
 E69709	Signalfehler (Anforderung Drehmoment Kurbelwelle ARS / Status ARS, ID: RQ_TORQ_CRSH_ARS_ST_ARS) - Ungultig
 E6970A	Signalfehler (Anforderung Drehmoment Kurbelwelle ARS / Status ARS, ID: RQ_TORQ_CRSH_ARS_ST_ARS) - Undefiniert
-E69744	Botschaftsfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Timeout
-E69746	Botschaftsfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Alive
-E69752	Botschaftsfehler (Radmoment Antrieb 1, ID: WMOM_DRV_1) - Alive
-E697B7	Botschaftsfehler (Ist Bremsmoment Summe, ID: AVL_BRTORQ_SUM) - Timeout
-E697B9	Botschaftsfehler (Ist Bremsmoment Summe, ID: AVL_BRTORQ_SUM) - Alive
-E697BB	Signalfehler (Ist Bremsmoment Summe, ID: AVL_BRTORQ_SUM) - Ungultig
-E697BC	Signalfehler (Ist Bremsmoment Summe, ID: AVL_BRTORQ_SUM) - Undefiniert
-E697C1	Botschaftsfehler (Ist Drehzahl Rad, ID: AVL_RPM_WHL) - Timeout
-E697C3	Botschaftsfehler (Ist Drehzahl Rad, ID: AVL_RPM_WHL) - Alive
-E697C5	Signalfehler (Ist Drehzahl Rad, ID: AVL_RPM_WHL) - Ungultig
-E697C6	Signalfehler (Ist Drehzahl Rad, ID: AVL_RPM_WHL) - Undefiniert
-E699AB	Signalfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Ungultig
-E699F4	Signalfehler (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Qualifier
-E69A31	Signalfehler (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) - Qualifier
-E69A3B	Botschaftsfehler (Fahrzeug Adaption, ID: VEH_ADPT) - Timeout
-E69A3D	Signalfehler (Fahrzeug Adaption, ID: VEH_ADPT) - Ungultig
-E69A3E	Signalfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Qualifier
-E69A3F	Signalfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Qualifier
-E69A41	Signalfehler (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Qualifier
-E69A53	Signalfehler (Ist Lenkwinkel Vorderachse, ID: AVL_STEA_FTAX) - Qualifier
-E69A57	Signalfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Qualifier
-E69A62	Signalfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Qualifier
-E69A69	Signalfehler (Soll Anteil Steuerung Lenkung, ID: TAR_QTA_CTR_STE) - Qualifier
-E69A79	Signalfehler (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) - Qualifier
-E69B18	Botschaftsfehler (Hohenstand Fahrzeug, ID: HGLV_VEH) - Timeout
-E69B1A	Botschaftsfehler (Hohenstand Fahrzeug, ID: HGLV_VEH) - Alive
-E69B1C	Signalfehler (Hohenstand Fahrzeug, ID: HGLV_VEH) - Ungultig
-E69B1D	Signalfehler (Hohenstand Fahrzeug, ID: HGLV_VEH) - Undefiniert
-E69B2C	Botschaftsfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Timeout
-E69B2F	Botschaftsfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Alive
-E69B3F	Botschaftsfehler (Radmoment Antrieb 5, ID: WMOM_DRV_5) - Timeout
-E69B41	Botschaftsfehler (Radmoment Antrieb 5, ID: WMOM_DRV_5) - Alive
-E69B4C	Botschaftsfehler (Soll Bremsmoment Summe Koordiniert, ID: BRTORQ_SUM_COOTD) - Timeout
-E69B4E	Botschaftsfehler (Soll Bremsmoment Summe Koordiniert, ID: BRTORQ_SUM_COOTD) - Alive
-E69B50	Signalfehler (Soll Bremsmoment Summe Koordiniert, ID: BRTORQ_SUM_COOTD) - Ungultig
-E69B51	Signalfehler (Soll Bremsmoment Summe Koordiniert, ID: BRTORQ_SUM_COOTD) - Undefiniert
-E69B7C	Botschaftsfehler (Status Niveauregulierung Fahrzeug, ID: ST_LCS_VEH) - Timeout
-E69B7E	Botschaftsfehler (Status Niveauregulierung Fahrzeug, ID: ST_LCS_VEH) - Alive
-E69B80	Signalfehler (Status Niveauregulierung Fahrzeug, ID: ST_LCS_VEH) - Ungultig
-E69B81	Signalfehler (Status Niveauregulierung Fahrzeug, ID: ST_LCS_VEH) - Undefiniert
-E6AC05	Signalfehler (Aussentemperatur, ID: A_TEMP) - Undefiniert
-E6AC0D	Signalfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Undefiniert
-E6AC1A	Signalfehler (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Undefiniert
-E6AC1B	Signalfehler (Fahrzeug Adaption, ID: VEH_ADPT) - Undefiniert
-E6AC2A	Signalfehler (Kilometerstand/Reichweite, ID: KILOMETERSTAND) - Undefiniert
-E6AC63	Signalfehler (Fahrzeug Adaption, ID: VEH_ADPT) - Qualifier
-E6AC64	Signalfehler (Hohenstand Fahrzeug, ID: HGLV_VEH) - Qualifier
-E6AC67	Signalfehler (Status Stabilisierung DSC, ID: ST_STAB_DSC) - Qualifier
-E6AC7B	Signalfehler (Status Cabrio Dach, ID: ST_CABRF) - Ungultig
-E6AC7C	Signalfehler (Status Cabrio Dach, ID: ST_CABRF) - Undefiniert
-E6AC7D	Signalfehler (Status Reifen, ID: ST_TYR) - Ungultig
-E6AC7E	Signalfehler (Status Reifen, ID: ST_TYR) - Undefiniert
-E6AC7F	Signalfehler (Status Reifen, ID: ST_TYR) - Qualifier
-E6AC84	Signalfehler (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - Ungultig
-E6AC85	Signalfehler (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - Undefiniert
-E6AC86	Signalfehler (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - Qualifier
-E6AD02	Signalfehler (Ist Bremsmoment Summe, ID: AVL_BRTORQ_SUM) - Qualifier
-E6AD05	Signalfehler (Ist Drehzahl Rad, ID: AVL_RPM_WHL) - Qualifier
-E6AD58	Signalfehler (Radmoment Antrieb 1, ID: WMOM_DRV_1) - Qualifier
-FFFFFF	unbekannter Fehlerort
+E69744	Message fault (powertrain data 2, ID: DT_PT_2) - timeout
+E69746	Message fault (powertrain data 2, ID: DT_PT_2) - alive
+E69752	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) - Alive
+E697B7	Message fault (actual total brake torque, ID: AVL_BRTORQ_SUM) - timeout
+E697B9	Message fault (actual total brake torque, ID: AVL_BRTORQ_SUM) - Alive
+E697BB	Signal fault (actual total brake torque, ID: AVL_BRTORQ_SUM) - Ungultig
+E697BC	Signal fault (actual total brake torque, ID: AVL_BRTORQ_SUM) - Undefiniert
+E697C1	Message fault (actual wheel speed, ID: AVL_RPM_WHL) - timeout
+E697C3	Message fault (actual wheel speed, ID: AVL_RPM_WHL) - Alive
+E697C5	Signal fault (actual wheel speed, ID: AVL_RPM_WHL) - Ungultig
+E697C6	Signal fault (actual wheel speed, ID: AVL_RPM_WHL) - Undefiniert
+E699AB	Signal fault (powertrain data 2, ID: DT_PT_2) - invalid
+E699F4	Signal fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Qualifier
+E69A31	Signal fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) - Qualifier
+E69A3B	Message fault (Fahrzeug Adaption, ID: VEH_ADPT) - timeout
+E69A3D	Signal fault (Fahrzeug Adaption, ID: VEH_ADPT) - Ungultig
+E69A3E	Signal fault (vehicle speed, ID: V_VEH) - Qualifier
+E69A3F	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - Qualifier
+E69A41	Signal fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Qualifier
+E69A53	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) - Qualifier
+E69A57	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Qualifier
+E69A62	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Qualifier
+E69A69	Signal fault (steering control target share, ID: TAR_QTA_CTR_STE) - qualifier
+E69A79	Signal fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) - Qualifier
+E69B18	Message fault (Hohenstand Fahrzeug, ID: HGLV_VEH) - timeout
+E69B1A	Message fault (Hohenstand Fahrzeug, ID: HGLV_VEH) - Alive
+E69B1C	Signal fault (Hohenstand Fahrzeug, ID: HGLV_VEH) - Ungultig
+E69B1D	Signal fault (Hohenstand Fahrzeug, ID: HGLV_VEH) - Undefiniert
+E69B2C	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - timeout
+E69B2F	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Alive
+E69B3F	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) - timeout
+E69B41	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) - Alive
+E69B4C	Message fault (Soll Bremsmoment Summe Koordiniert, ID: BRTORQ_SUM_COOTD) - timeout
+E69B4E	Message fault (Soll Bremsmoment Summe Koordiniert, ID: BRTORQ_SUM_COOTD) - Alive
+E69B50	Signal fault (Soll Bremsmoment Summe Koordiniert, ID: BRTORQ_SUM_COOTD) - Ungultig
+E69B51	Signal fault (Soll Bremsmoment Summe Koordiniert, ID: BRTORQ_SUM_COOTD) - Undefiniert
+E69B7C	Message fault (vehicle level control status, ID: ST_LCS_VEH) - timeout
+E69B7E	Message fault (vehicle level control status, ID: ST_LCS_VEH) - alive
+E69B80	Signal fault (vehicle level control status, ID: ST_LCS_VEH) - invalid
+E69B81	Signal fault (vehicle level control status, ID: ST_LCS_VEH) - undefined
+E6AC05	Signal fault (outside temperature, ID: A_TEMP) - Undefiniert
+E6AC0D	Signal fault (powertrain data 2, ID: DT_PT_2) - undefined
+E6AC1A	Signal fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Undefiniert
+E6AC1B	Signal fault (Fahrzeug Adaption, ID: VEH_ADPT) - Undefiniert
+E6AC2A	Signal fault (mileage/range, ID: KILOMETERSTAND) - Undefiniert
+E6AC63	Signal fault (Fahrzeug Adaption, ID: VEH_ADPT) - Qualifier
+E6AC64	Signal fault (Hohenstand Fahrzeug, ID: HGLV_VEH) - Qualifier
+E6AC67	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - Qualifier
+E6AC7B	Signal fault (Status Cabrio Dach, ID: ST_CABRF) - Ungultig
+E6AC7C	Signal fault (Status Cabrio Dach, ID: ST_CABRF) - Undefiniert
+E6AC7D	Signal fault (Status Reifen, ID: ST_TYR) - Ungultig
+E6AC7E	Signal fault (Status Reifen, ID: ST_TYR) - Undefiniert
+E6AC7F	Signal fault (Status Reifen, ID: ST_TYR) - Qualifier
+E6AC84	Signal fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - Ungultig
+E6AC85	Signal fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - Undefiniert
+E6AC86	Signal fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - Qualifier
+E6AD02	Signal fault (actual total brake torque, ID: AVL_BRTORQ_SUM) - Qualifier
+E6AD05	Signal fault (actual wheel speed, ID: AVL_RPM_WHL) - Qualifier
+E6AD58	Signal fault (drive wheel torque 1, ID: WMOM_DRV_1) - Qualifier
+FFFFFF	Unknown fault location

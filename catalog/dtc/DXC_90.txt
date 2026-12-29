@@ -63,11 +63,11 @@
 005DCB	- valve (HSV2): General error.
 005DCC	- valve (HSV2): detected mass shorting.
 005DCD	- valve (HSV2): Not assignable errors.
-005DCE	- Uz Versorgungsspannung_Klemme_15 error: slight undervoltage (voltage too low).
-005DCF	- Uz Versorgungsspannung_Klemme_15 error: severe undervoltage (voltage too low).
+005DCE	- Uz supply voltage terminal 15 error: slight undervoltage (voltage too low).
+005DCF	- Uz supply voltage terminal 15 error: severe undervoltage (voltage too low).
 005DD0	- Uz Versorgungsspannung_Klemme_15 Error: overvoltage (voltage too high).
 005DD1	- Uz Versorgungsspannung_Klemme_15 error: short-circuit of a wheel speed sensor-voltage line on UBatt. (Current flow ASPxx pin through the Drehzahlfuehler_Inputamplifiers).
-005DD2	- Uz Versorgungsspannung_Klemme_15 error: voltage spike on Uz.
+005DD2	- Uz supply voltage terminal 15 error: voltage spike on Uz.
 005DD3	- DSC-ECU: ECU-internal: Measured Uz Versorgungsspannung_Klemme_15 too low (voltage divider error).
 005DD4	- DSC-ECU: ECU-internal: wheel speed sensor driver chip: Error supply voltage / ground. Reset response test failed.
 005DD5	- DSC ECU: ECU internally: Enable line can not be switched on (Startup Test Enable high).
@@ -225,7 +225,7 @@
 005E72	5E1F - Info entry: DSC-ECU: Flash Reprogrammierungszyklus successfully executed (information).
 005E73	5E20 - DSC-ECU: General control devices error.
 005E74	5E21 - DSC-ECU: ECU-internal: operating system exception.
-005E75	5E22 - wheel speed sensor Front left: Leitungsstoerung or short circuit.
+005E75	5E22 - wheel speed sensor Front left: line fault or short circuit.
 005E76	5E23 - wheel speed sensor Front left: Long term (. Mehere sec) existing suspected error resulted in failure mode.
 005E77	5E24 - wheel speed sensor Front left: signal edge is missing (RDF type 11i).
 005E78	5E25 - wheel speed sensor Front left: wrong message length (> 2 ms) - installed Correct RDF type?
@@ -239,7 +239,7 @@
 005E80	5E2D - wheel speed sensor Front left: Missing tooth wheel VL - Gutpuefung to defect has been corrected required!
 005E81	5E2E - wheel speed sensor Front left: Radschlupfueberwachung wheel VL - Gutpuefung to defect has been corrected required!
 005E82	5E2F - wheel speed sensor Front left: Error detecting starting wheel VL (RDF signal value invalid) - required by Gutpuefung been corrected defect!
-005E83	5E30 - wheel speed sensor Rear Left: Leitungsstoerung or short circuit.
+005E83	5E30 - wheel speed sensor Rear Left: line fault or short circuit.
 005E84	5E31 - wheel speed sensor Rear Left: Long term (. Mehere sec) existing suspected error resulted in failure mode.
 005E85	5E32 - wheel speed sensor Rear Left: signal edge is missing (RDF type 11i).
 005E86	5E33 - wheel speed sensor Rear Left: wrong message length (> 2 ms) - Correct RDF type installed?
@@ -253,7 +253,7 @@
 005E8E	5E3B - wheel speed sensor Rear Left: Missing tooth wheel HL - Gutpuefung to defect has been corrected required!
 005E8F	5E3C - wheel speed sensor Rear Left: Radschlupfueberwachung wheel HL - Gutpuefung to defect has been corrected required!
 005E90	5E3D - wheel speed sensor Rear Left: detecting starting errors wheel HL (RDF signal value invalid) - required by Gutpuefung been corrected defect!
-005E91	5E3E - wheel speed sensors Back Right: Leitungsstoerung or short circuit.
+005E91	5E3E - wheel speed sensors Back Right: line fault or short circuit.
 005E92	5E3F - wheel speed sensors Back Right: Long term (. Mehere sec) existing suspected error resulted in failure mode.
 005E93	5E40 - wheel speed sensors Back Right: signal edge is missing (RDF type 11i).
 005E94	5E41 ??- wheel speed sensors Back Right: wrong message length (> 2 ms) - Correct RDF type installed?
@@ -267,7 +267,7 @@
 005E9C	5E49 - wheel speed sensors Back Right: Missing tooth wheel HR - Gutpuefung required to defect has been corrected!
 005E9D	5E4A - wheel speed sensors Back Right: Radschlupfueberwachung HR - Gutpuefung required to defect has been corrected!
 005E9E	5E4B - wheel speed sensors Back Right: Error detecting starting wheel HR (RDF signal value invalid) - required by Gutpuefung been corrected defect!
-005E9F	5E4C - wheel speed sensor Front Right: Leitungsstoerung or short circuit.
+005E9F	5E4C - wheel speed sensor Front Right: line fault or short circuit.
 005EA0	5E4D - wheel speed sensor Front Right: Long term (. Mehere sec) existing suspected error resulted in failure mode.
 005EA1	5E4E - wheel speed sensor Front Right: signal edge is missing (RDF type 11i).
 005EA2	5E4F - wheel speed sensor Front Right: Wrong signal width (> 2 ms) Correct RDF type installed?
@@ -410,7 +410,7 @@
 005F36	5EDD - Internal pressure sensor c1: Error Power On Self Test.
 005F37	5EDE - Internal pressure sensor c1: line fault channel first
 005F39	5EDF - Internal pressure sensor c1: line fault channel. 2
-005F3A	5EE1 - Internal pressure sensor c1: Plausibilitaetsfehler.
+005F3A	5EE1 - Internal pressure sensor c1: plausibility fault.
 005F3B	5EE2 - pressure sensor: plausibility Drucksensor_Signalleitungen. (DS-Type 5 + DSLine DSLine2 = 5V).
 005F3C	5EE3 - pressure sensor Ci1: Error power-on self-test.
 005F3D	5EE4 - pressure sensor: Error in power supply.
@@ -419,7 +419,7 @@
 005F41	5EE7 - pressure sensor: Error Power Up Self Test (POS).
 005F44	5EE8 - pressure sensor Ci1: Channel 1 cable fault.
 005F45	5EE9 - pressure sensor Ci1: Channel 2 line fault.
-005F46	5EEA - pressure sensor Ci1: Plausibilitaetsfehler.
+005F46	5EEA - pressure sensor Ci1: plausibility fault.
 005F47	5EEB - pressure sensor Ci2: Error power-on self-test.
 005F48	5EEC - pressure sensor Ci2: Channel 1 cable fault.
 005F49	5EED - Pressure Sensor: DS-offset invalid.
@@ -473,7 +473,7 @@
 005F7C	5F23 - variant encoding: EEPROM configuration ACB Hba Value in EEPROM not valid.
 005F7D	5F25 - ARS-ECU: Timeout during reception of CAN messages (temporary curable error).
 005F7E	5F26 - ARS ECU: ARS alive error (message ID 0x1AC, signal ALIV_COU_ARS).
-005F7F	5F27 - pressure sensor Ci2: Plausibilitaetsfehler.
+005F7F	5F27 - pressure sensor Ci2: plausibility fault.
 005F80	5F28 - pressure sensor: line fault of the temperature signal. - Short circuit to + 12V, mass?
 005F81	5F29 - Pressure Sensor: temperature signal error. Parity failure, transmission error (Ds type DS5).
 005F82	5F2A - Pressure sensor: temperature signal out of range (DS-type DS5).

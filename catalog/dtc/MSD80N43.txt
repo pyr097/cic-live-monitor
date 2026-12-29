@@ -50,7 +50,7 @@
 002AA3	0x2AA3 camshaft sensor outlet gap loss
 002AA4	0x2AA4 intake camshaft position monitoring
 002AA5	0x2AA5 exhaust camshaft position monitoring
-002AA8	0x2AA8 variable intake system servomotor: Control
+002AA8	0x2AA8 variable intake system servomotor: control
 002AAB	0x2AAB variable intake system, self-diagnosis
 002AAD	0x2AAD fuel pump, emergency shutdown
 002AAE	0x2AAE fuel pump
@@ -138,7 +138,7 @@
 002D1E	0x2D1E accelerator pedal module, pedal sensor 2, power supply
 002D1F	0x2D1F accelerator pedal module, pedal sensor potentiometer signal
 002D20	0x2D20 accelerator pedal module, pedal sensor, plausibility between signal 1 and signal 2
-002D28	0x2D28 differential pressure sensor, suction tube: Signal
+002D28	0x2D28 differential pressure sensor, suction tube: signal
 002D29	0x2D29 differential pressure sensor, intake manifold: Plausibility
 002D2A	0x2D2A differential pressure sensor, intake manifold: Adaptation
 002D50	0x2D50 DME, internal error: monitoring cruise control
@@ -151,7 +151,7 @@
 002D59	0x2D59 DME, internal error: monitoring actual torque
 002D5A	0x2D5A monitoring motor torque limiting
 002D5C	0x2D5C DME, internal error: Monitoring Hardware
-002D5F	0x2D5F DME, internal error: Reset
+002D5F	0x2D5F DME, internal error: reset
 002D60	0x2D60 amount of fuel monitoring
 002D61	0x2D61 throttle control
 002D64	0x2D64 monitoring stoichiometric mixture
@@ -221,7 +221,7 @@
 002F68	0x2F68 clutch switch, plausibility
 002F71	0x2F71 E-box fan control
 002F76	0x2F76 atmospheric pressure sensor signal
-002F80	0x2F80 Motorabstellzeit, plausibility
+002F80	0x2F80 engine off time, plausibility
 002F85	0x2F85 DME, internal fault: internal temperature sensor signal
 002F8F	0x2F8F accelerator and brake pedal module, plausibility
 002F91	0x2F91 speed limitation when the vehicle
@@ -314,7 +314,7 @@
 00CDAE	0xCDAE message (time / date, 2F8)
 00CDAF	0xCDAF message (Status trailers, 2E4)
 00CDB0	0xCDB0 message (display transmission data 1D2)
-00CDB1	0xCDB1 message (status Zentralveriegelung, 2FC)
+00CDB1	0xCDB1 message (central locking status, 2FC)
 00CDB2	0xCDB2 message (status seat occupancy Gurtkontakte, 2FA)
 00CDB3	0xCDB3 message (torque demand steering, B9)
 00CDB4	0xCDB4 message (transmission data 3, 3B1) is missing

@@ -15,7 +15,7 @@
 0093BF	Sitzpositionssensor Fahrer
 0093C0	Sitzpositionssensor Beifahrer
 0093C1	SBE - Beifahrer
-0093C2	SBE - Sitzmatte Beifahrer - interner Fehler
+0093C2	SBE - Sitzmatte Beifahrer - internal error
 0093C3	ODS - Sitzmatte Beifahrer
 0093C4	ODS - Sitzmatte Beifahrer Datenspeicher voll
 0093C5	ODS - Sitzmatte Beifahrer - System noch nicht freigegeben
@@ -27,14 +27,14 @@
 0093CD	MRSA B- Saule Y Rechts
 0093CE	MRSA Tur Links
 0093CF	MRSA Tur Rechts
-0093D0	Versorgungsspannung - Unterspannung
-0093D1	Versorgungsspannung - Ueberspannung
+0093D0	Supply voltage - undervoltage
+0093D1	Supply voltage - overvoltage
 0093D2	Passenger Airbag Off Leuchte (POL)
 0093D3	CBD -Block - CRC Fehler durch Schreiben Codierdaten
 0093D4	Crashtelegrammspeicher - Mindestens ein Crashtelegramm ist gespeichert
 0093D5	Crashtelegrammspeicher - Drei Crashtelegramme sind gespeichert
 0093D6	Zentralsteuergeraet - SG ist nicht verriegelt
-0093D7	Zentralsteuergeraet - Interner Fehler
+0093D7	Central control unit - internal fault
 0093D8	ODS - Sitzmatte Beifahrer - System konnte nicht freigegeben werden
 0093D9	UPFRONT Links - falscher Messbereich / falsche ID
 0093DA	UPFRONT Links - Sensor Data Implausible
@@ -117,13 +117,13 @@
 00944C	Adaptiver Seitenairbag links
 00944D	Adaptiver Seitenairbag rechts
 00944E	CIS - Sitzmatte Beifahrer
-00944F	Fussgaengerschutzsystem : Crash-Botschaft gespeichert
+00944F	Fussgaengerschutzsystem : crash message stored
 009452	FGS_SB Fussgangerschutzsensor Offset Abgleich fehlerhaft
 009453	FGS_SS Fussgangerschutz Safing Sensor - Falscher Messbereich/keine oder fehlerhafte ID
 009454	FGS_SS Fussgangerschutz Safing Sensor - sensor data implausible
 009455	FGS Safing-Sensor
 009456	FGS_SB Fussgaegerschutzsensor Arming fehlt
-00C944	K-CAN Leitungsfehler - Allg.
-00C947	K-CAN Kommunikationsfehler
+00C944	K-CAN line fault - Allg.
+00C947	K-CAN communication fault
 00C94B	F-CAN Kommunikationsfehler
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

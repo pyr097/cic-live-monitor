@@ -10,5 +10,5 @@
 00DE4E	Obwohl Shutdown (Execute) geschickt wurde, ging das Licht nicht aus (Error_Light_Not_Off)
 00DE50	Ringbruchdiagnose wurde durchgefuehrt (Error_Ring_Diagnose)
 00DE51	Lange und/oder haeufige Unlocks (Error_Unlock_Long)
-00DE52	Ein Device hat sich wegen Uebertemperatur abgeschaltet (Error_Temp_Shutdown)
-00FFFF	unbekannter Fehlerort
+00DE52	A device has shut down due to overtemperature (Error_Temp_Shutdown)
+00FFFF	Unknown fault location

@@ -9,9 +9,9 @@
 00A6AC	Energiesparmode aktiv
 00D9C4	K-CAN Bus Low
 00D9C5	K-CAN Bus High
-00D9C6	K-CAN Kommunikationsfehler
-00D9C7	K-CAN Kommunikationsfehler
-00D9D4	Powermanagement Verbrauchersteuerung, 3B3h
+00D9C6	K-CAN communication fault
+00D9C7	K-CAN communication fault
+00D9D4	Power management consumer control, 3B3h
 00D9D5	Nachlaufzeit Stromversorgung, 3BEh
 00D9D6	Klemmenstatus, 130h
 00D9D7	ZV und Klappenzustand, 2FCh

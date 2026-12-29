@@ -44,8 +44,8 @@
 0093D3	CBD block - CRC error by writing coding
 0093D4	Crash Message memory - At least one crash telegram is stored
 0093D5	Crash Message memory - Three Crash messages are stored
-0093D6	Zentralsteuergeraet - SG is not locked
-0093D7	Zentralsteuergeraet - Internal error
+0093D6	Central control unit - SG is not locked
+0093D7	Central control unit - Internal error
 0093D8	OC3 - system could not be released
 0093D9	UPFRONT Links - wrong measuring range / no or faulty ID
 0093DA	UPFRONT links - Data implausible

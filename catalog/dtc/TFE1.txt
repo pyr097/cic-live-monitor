@@ -33,4 +33,4 @@
 00656B	FDLM: Kurzschluss Lastkreis
 00D047	CAN: Bus Off Fehler
 00D054	CAN: timout - Uberwachung CAN - Signal
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

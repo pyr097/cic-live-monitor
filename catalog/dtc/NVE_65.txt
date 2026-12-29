@@ -23,4 +23,4 @@
 00A763	Microcontroller
 00DEC4	CAN-Low
 00DEC7	CAN BUS OFF oder Dual ported RAM
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

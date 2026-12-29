@@ -1,10 +1,10 @@
 009C48	Mischluftklappe (LIN)
 009C4A	Frischluft/Umluftklappe (LIN)
 009C4D	Zentralantrieb Kulissenscheibe (LIN)
-009C54	Autoadressierung (LIN)
+009C54	Auto-addressing (LIN)
 009C56	Temperaturfuhler Fussraum
-009C58	Temperaturfuhler Innenraum
-009C5F	Temperaturfuhler Beluftung
+009C58	Interior temperature sensor
+009C5F	Ventilation temperature sensor
 009C61	5V-Versorgung Peripherie
 009C62	Temperaturfuhler Verdampfer
 009C63	Referenzschalter Kulissenscheibe
@@ -39,4 +39,4 @@
 00E730	CAN Botschaft Status HHS
 00E733	CAN Botschaft Fahrzeugtyp
 00E737	CAN Botschaft Nachlaufzeit Stromversorgung
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

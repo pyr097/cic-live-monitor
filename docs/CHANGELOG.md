@@ -2,6 +2,14 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.5 Release 3 (0.9.5.3)
+
+- **Fault descriptions in English for far more control units**: 61,587 of the 108,975 descriptions, in 413 of the 566 fault lists, are
+  now translated or have less German left. Before, only the D73N57B0 was complete.
+- The engines are 96% in English, and all control units together 77%. About 25,500 descriptions still have German in them, mostly in
+  ICM, DSC, DXC, FEM / BDC and airbag control units.
+- The fault codes themselves and everything else do not change.
+
 ## 0.9.5 Release 2 (0.9.5.2)
 
 - **Four new languages: Dutch, Portuguese, Polish and Russian**, in all pages, settings and messages.

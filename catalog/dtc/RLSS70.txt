@@ -7,4 +7,4 @@
 00A12F	Plausibilitat Lichtsensor A12F
 00A130	Plausibilitat Solarsensor A130
 00A131	Hardwarefehler Beschlagssensor A131
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

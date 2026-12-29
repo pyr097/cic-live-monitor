@@ -1,5 +1,5 @@
 022C00	Energiesparmode aktiv
-02FF2C	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
+02FF2C	Dummy fault memory entry in component fault range, for test purposes only
 481E02	PMA Funktion Hands-on erkannt
 481E03	PMA Funktion Geoffnete Tur
 481E04	PMA Funktion Falsche Gangwahl
@@ -8,10 +8,10 @@
 481E07	PMA Funktion Keine geeignete Einparkroute vorhanden
 481E11	PMA Codierung ungueltige Daten
 481E12	PMA Codierung Steuergerat nicht codiert
-481E13	Spannungsversorgung Globale Unterspannung extern
-481E14	Spannungsversorgung Globale Uberspannung extern
-481E15	Spannungsversorgung Lokale Unterspannung
-481E16	Spannungsversorgung Lokale Uberspannung
+481E13	Power supply, global undervoltage, external
+481E14	Power supply, global overvoltage, external
+481E15	Power supply, local undervoltage
+481E16	Power supply, local overvoltage
 481E31	PMA Codierung Transaktion gescheitert
 481E32	PMA Codierung Signatur fehlerhaft
 481E33	PMA Codierung falsches Fahrzeug
@@ -25,7 +25,7 @@
 481E55	CANIF - CAN Interface - CAN Interface - Sendepuffer voll
 481E56	CANIF - CAN Interface - CAN Interface - ungultige ID bei PDU-Senden
 481E57	CANIF - CAN Interface - CAN Interface - ungultige ID bei PDU-Empfang
-481E5A	CANTP - CAN Transportprotokoll - CAN Transportprotokoll - fehlerhaft
+481E5A	CANTP - CAN Transportprotokoll - CAN Transportprotokoll - faulty
 481E5C	Flashprozess Loschen gescheitert
 481E5E	Flashprozess Schreiben gescheitert
 481E60	Flashprozess Lesen gescheitert
@@ -42,44 +42,44 @@
 481E6B	PMA Steuergerat Intern - ADC Fehler Timeout
 481E6C	PMA Codierung Fehlerhaft
 481E6E	PMA Steuergerat Intern Software Fehler
-481E6F	CAN - CAN - Zeituberschreitung
+481E6F	CAN - CAN - timeout
 481E72	PMA Funktion - Bewegungsrichtung unbekannt
 481E73	PMA Funktion - Wegstreckensignal unplausibel
 481E74	PMA Funktion - Lenkwinkel VA unplausibel
 481E75	PMA Funktion - Gangsignal unplausibel
 481E76	PMA Funktion - Geschwindigkeit unplausibel
-803209	Ultraschallsensor hinten Aussen links, Signalleitung: Kurzschluss nach Plus
-80320B	Ultraschallsensor hinten Aussen links: Ausschwingzeit zu kurz
-80320D	Ultraschallsensor hinten Aussen links: Sensor antwortet nicht
-80320E	Ultraschallsensor hinten Aussen links: Programmierung fehlerhaft
-80320F	Ultraschallsensor hinten Mitte links, Signalleitung: Kurzschluss nach Plus
-803211	Ultraschallsensor hinten Mitte links: Ausschwingzeit zu kurz
-803213	Ultraschallsensor hinten Mitte links: Sensor antwortet nicht
-803214	Ultraschallsensor hinten Mitte links: Programmierung fehlerhaft
-803215	Ultraschallsensor hinten Mitte rechts, Signalleitung: Kurzschluss nach Plus
-803217	Ultraschallsensor hinten Mitte rechts: Ausschwingzeit zu kurz
-803219	Ultraschallsensor hinten Mitte rechts: Sensor antwortet nicht
-80321A	Ultraschallsensor hinten Mitte rechts: Programmierung fehlerhaft
-80321B	Ultraschallsensor hinten Aussen rechts, Signalleitung: Kurzschluss nach Plus
-80321D	Ultraschallsensor hinten Aussen rechts: Ausschwingzeit zu kurz
-80321F	Ultraschallsensor hinten Aussen rechts: Sensor antwortet nicht
-803220	Ultraschallsensor hinten Aussen rechts: Programmierung fehlerhaft
-80322D	Ultraschallsensor vorn Aussen links, Signalleitung: Kurzschluss nach Plus
-80322F	Ultraschallsensor vorn Aussen links: Ausschwingzeit zu kurz
-803231	Ultraschallsensor vorn Aussen links: Sensor antwortet nicht
-803232	Ultraschallsensor vorn Aussen links: Programmierung fehlerhaft
-803233	Ultraschallsensor vorn Mitte links, Signalleitung: Kurzschluss nach Plus
-803235	Ultraschallsensor vorn Mitte links: Ausschwingzeit zu kurz
-803237	Ultraschallsensor vorn Mitte links: Sensor antwortet nicht
-803238	Ultraschallsensor vorn Mitte links: Programmierung fehlerhaft
-803239	Ultraschallsensor vorn Mitte rechts, Signalleitung: Kurzschluss nach Plus
-80323B	Ultraschallsensor vorn Mitte rechts: Ausschwingzeit zu kurz
-80323D	Ultraschallsensor vorn Mitte rechts: Sensor antwortet nicht
-80323E	Ultraschallsensor vorn Mitte rechts: Programmierung fehlerhaft
-80323F	Ultraschallsensor vorn Aussen rechts, Signalleitung: Kurzschluss nach Plus
-803241	Ultraschallsensor vorn Aussen rechts: Ausschwingzeit zu kurz
-803243	Ultraschallsensor vorn Aussen rechts: Sensor antwortet nicht
-803244	Ultraschallsensor vorn Aussen rechts: Programmierung fehlerhaft
+803209	Ultrasonic sensor rear outer left, signal line: short circuit to positive
+80320B	Ultrasonic sensor rear outer left: decay time too short
+80320D	Ultrasonic sensor rear outer left: sensor does not respond
+80320E	Ultrasonic sensor rear outer left: programming faulty
+80320F	Ultrasonic sensor rear middle left, signal line: short circuit to positive
+803211	Ultrasonic sensor rear middle left: decay time too short
+803213	Ultrasonic sensor rear middle left: sensor does not respond
+803214	Ultrasonic sensor rear middle left: programming faulty
+803215	Ultrasonic sensor rear middle right, signal line: short circuit to positive
+803217	Ultrasonic sensor rear middle right: decay time too short
+803219	Ultrasonic sensor rear middle right: sensor does not respond
+80321A	Ultrasonic sensor rear middle right: programming faulty
+80321B	Ultrasonic sensor rear outer right, signal line: short circuit to positive
+80321D	Ultrasonic sensor rear outer right: decay time too short
+80321F	Ultrasonic sensor rear outer right: sensor does not respond
+803220	Ultrasonic sensor rear outer right: programming faulty
+80322D	Ultrasonic sensor front outer left, signal line: short circuit to positive
+80322F	Ultrasonic sensor front outer left: decay time too short
+803231	Ultrasonic sensor front outer left: sensor does not respond
+803232	Ultrasonic sensor front outer left: programming faulty
+803233	Ultrasonic sensor front middle left, signal line: short circuit to positive
+803235	Ultrasonic sensor front middle left: decay time too short
+803237	Ultrasonic sensor front middle left: sensor does not respond
+803238	Ultrasonic sensor front middle left: programming faulty
+803239	Ultrasonic sensor front middle right, signal line: short circuit to positive
+80323B	Ultrasonic sensor front middle right: decay time too short
+80323D	Ultrasonic sensor front middle right: sensor does not respond
+80323E	Ultrasonic sensor front middle right: programming faulty
+80323F	Ultrasonic sensor front outer right, signal line: short circuit to positive
+803241	Ultrasonic sensor front outer right: decay time too short
+803243	Ultrasonic sensor front outer right: sensor does not respond
+803244	Ultrasonic sensor front outer right: programming faulty
 803249	PMA Sensor vorn Seite links Signalleitung Kurzschluss nach Plus
 80324B	PMA Sensor vorn Seite links Ausschwingzeit zu kurz
 80324D	PMA Sensor vorn Seite links Kommunikationsfehler
@@ -88,71 +88,71 @@
 803251	PMA Sensor vorn Seite rechts Ausschwingzeit zu kurz
 803253	PMA Sensor vorn Seite rechts Kommunikationsfehler
 803254	PMA Sensor vorn Seite rechts Programmierung fehlerhaft
-803271	Akustische Abstandswarnung nicht moglich
+803271	Acoustic distance warning not possible
 803280	PDC nicht aktivierbar
-803281	TVC nicht aktivierbar
-803282	RVC nicht aktivierbar
+803281	TVC cannot be activated
+803282	RVC cannot be activated
 803283	PMA nicht aktivierbar
-803294	PDC aktiv ohne Aktivierung
+803294	PDC active without activation
 803295	TVC aktiv ohne Aktivierung
 803296	RVC aktiv ohne Aktivierung
 803297	PMA aktiv ohne Aktivierung
-8032B0	Ultraschallsensor hinten Aussen links, Leitung: Unterbrechung
-8032B1	Ultraschallsensor hinten Aussen links, Signalleitung: Kurzschluss nach Minus
-8032B2	Ultraschallsensor hinten Aussen links: Ausschwingzeit zu lang
-8032B3	Ultraschallsensor hinten Aussen links: Interner Sensorabgleich nicht moglich
+8032B0	Ultrasonic sensor rear outer left, line: open circuit
+8032B1	Ultrasonic sensor rear outer left, signal line: short circuit to negative
+8032B2	Ultrasonic sensor rear outer left: decay time too long
+8032B3	Ultrasonic sensor rear outer left: internal sensor calibration not possible
 8032B4	Ultraschallsensor hinten Aussen links: Falscher Sensortyp verbaut
-8032B5	Ultraschallsensor hinten Aussen links: Akustische oder elektromagnetische Storung
+8032B5	Ultrasonic sensor rear outer left: acoustic or electromagnetic interference
 8032B6	Ultraschallsensor hinten Aussen links: Nebenschluss Datenleitung (Signalpegel n,i.O.)
-8032B8	Ultraschallsensor hinten Mitte links, Leitung: Unterbrechung
-8032B9	Ultraschallsensor hinten Mitte links, Signalleitung: Kurzschluss nach Minus
-8032BA	Ultraschallsensor hinten Mitte links: Ausschwingzeit zu lang
-8032BB	Ultraschallsensor hinten Mitte links: Interner Sensorabgleich nicht moglich
+8032B8	Ultrasonic sensor rear middle left, line: open circuit
+8032B9	Ultrasonic sensor rear middle left, signal line: short circuit to negative
+8032BA	Ultrasonic sensor rear middle left: decay time too long
+8032BB	Ultrasonic sensor rear middle left: internal sensor calibration not possible
 8032BC	Ultraschallsensor hinten Mitte links: Falscher Sensortyp verbaut
-8032BD	Ultraschallsensor hinten Mitte links: Akustische oder elektromagnetische Storung
-8032BE	Ultraschallsensor hinten Mitte links: Nebenschluss Datenleitung (Signalpegel n.i.O.)
-8032C0	Ultraschallsensor hinten Mitte rechts, Leitung: Unterbrechung
-8032C1	Ultraschallsensor hinten Mitte rechts, Signalleitung: Kurzschluss nach Minus
-8032C2	Ultraschallsensor hinten Mitte rechts: Ausschwingzeit zu lang
-8032C3	Ultraschallsensor hinten Mitte rechts: Interner Sensorabgleich nicht moglich
+8032BD	Ultrasonic sensor rear middle left: acoustic or electromagnetic interference
+8032BE	Ultrasonic sensor rear middle left: data line shunt (signal level not OK)
+8032C0	Ultrasonic sensor rear middle right, line: open circuit
+8032C1	Ultrasonic sensor rear middle right, signal line: short circuit to negative
+8032C2	Ultrasonic sensor rear middle right: decay time too long
+8032C3	Ultrasonic sensor rear middle right: internal sensor calibration not possible
 8032C4	Ultraschallsensor hinten Mitte rechts: Falscher Sensortyp verbaut
-8032C5	Ultraschallsensor hinten Mitte rechts: Akustische oder elektromagnetische Storung
-8032C6	Ultraschallsensor hinten Mitte rechts: Nebenschluss Datenleitung (Signalpegel n.i.O.)
-8032C8	Ultraschallsensor hinten Aussen rechts, Leitung: Unterbrechung
-8032C9	Ultraschallsensor hinten Aussen rechts, Signalleitung: Kurzschluss nach Minus
-8032CA	Ultraschallsensor hinten Aussen rechts: Ausschwingzeit zu lang
-8032CB	Ultraschallsensor hinten Aussen rechts: Interner Sensorabgleich nicht moglich
+8032C5	Ultrasonic sensor rear middle right: acoustic or electromagnetic interference
+8032C6	Ultrasonic sensor rear middle right: data line shunt (signal level not OK)
+8032C8	Ultrasonic sensor rear outer right, line: open circuit
+8032C9	Ultrasonic sensor rear outer right, signal line: short circuit to negative
+8032CA	Ultrasonic sensor rear outer right: decay time too long
+8032CB	Ultrasonic sensor rear outer right: internal sensor calibration not possible
 8032CC	Ultraschallsensor hinten Aussen rechts: Falscher Sensortyp verbaut
-8032CD	Ultraschallsensor hinten Aussen rechts: Akustische oder elektromagnetische Storung
-8032CE	Ultraschallsensor hinten Aussen rechts: Nebenschluss Datenleitung (Signalpegel n.i.O.)
-8032D0	Ultraschallsensor vorn Aussen links, Leitung: Unterbrechung
-8032D1	Ultraschallsensor vorn Aussen links, Signalleitung: Kurzschluss nach Minus
-8032D2	Ultraschallsensor vorn Aussen links: Ausschwingzeit zu lang
-8032D3	Ultraschallsensor vorn Aussen links: Interner Sensorabgleich nicht moglich
+8032CD	Ultrasonic sensor rear outer right: acoustic or electromagnetic interference
+8032CE	Ultrasonic sensor rear outer right: data line shunt (signal level not OK)
+8032D0	Ultrasonic sensor front outer left, line: open circuit
+8032D1	Ultrasonic sensor front outer left, signal line: short circuit to negative
+8032D2	Ultrasonic sensor front outer left: decay time too long
+8032D3	Ultrasonic sensor front outer left: internal sensor calibration not possible
 8032D4	Ultraschallsensor vorn Aussen links: Falscher Sensortyp verbaut
-8032D5	Ultraschallsensor vorn Aussen links: Akustische oder elektromagnetische Storung
-8032D6	Ultraschallsensor vorn Aussen links: Nebenschluss Datenleitung (Signalpegel n.i.O.)
-8032D8	Ultraschallsensor vorn Mitte links, Leitung: Unterbrechung
-8032D9	Ultraschallsensor vorn Mitte links, Signalleitung: Kurzschluss nach Minus
-8032DA	Ultraschallsensor vorn Mitte links: Ausschwingzeit zu lang
-8032DB	Ultraschallsensor vorn Mitte links: Interner Sensorabgleich nicht moglich
+8032D5	Ultrasonic sensor front outer left: acoustic or electromagnetic interference
+8032D6	Ultrasonic sensor front outer left: data line shunt (signal level not OK)
+8032D8	Ultrasonic sensor front middle left, line: open circuit
+8032D9	Ultrasonic sensor front middle left, signal line: short circuit to negative
+8032DA	Ultrasonic sensor front middle left: decay time too long
+8032DB	Ultrasonic sensor front middle left: internal sensor calibration not possible
 8032DC	Ultraschallsensor vorn Mitte links: Falscher Sensortyp verbaut
-8032DD	Ultraschallsensor vorn Mitte links: Akustische oder elektromagnetische Storung
-8032DE	Ultraschallsensor vorn Mitte links: Nebenschluss Datenleitung (Signalpegel n.i.O.)
-8032E0	Ultraschallsensor vorn Mitte rechts, Leitung: Unterbrechung
-8032E1	Ultraschallsensor vorn Mitte rechts, Signalleitung: Kurzschluss nach Minus
-8032E2	Ultraschallsensor vorn Mitte rechts: Ausschwingzeit zu lang
-8032E3	Ultraschallsensor vorn Mitte rechts: Interner Sensorabgleich nicht moglich
+8032DD	Ultrasonic sensor front middle left: acoustic or electromagnetic interference
+8032DE	Ultrasonic sensor front middle left: data line shunt (signal level not OK)
+8032E0	Ultrasonic sensor front middle right, line: open circuit
+8032E1	Ultrasonic sensor front middle right, signal line: short circuit to negative
+8032E2	Ultrasonic sensor front middle right: decay time too long
+8032E3	Ultrasonic sensor front middle right: internal sensor calibration not possible
 8032E4	Ultraschallsensor vorn Mitte rechts: Falscher Sensortyp verbaut
-8032E5	Ultraschallsensor vorn Mitte rechts: Akustische oder elektromagnetische Storung
-8032E6	Ultraschallsensor vorn Mitte rechts: Nebenschluss Datenleitung (Signalpegel n.i.O.)
-8032E8	Ultraschallsensor vorn Aussen rechts, Leitung: Unterbrechung
-8032E9	Ultraschallsensor vorn Aussen rechts, Signalleitung: Kurzschluss nach Minus
-8032EA	Ultraschallsensor vorn Aussen rechts: Ausschwingzeit zu lang
-8032EB	Ultraschallsensor vorn Aussen rechts: Interner Sensorabgleich nicht moglich
+8032E5	Ultrasonic sensor front middle right: acoustic or electromagnetic interference
+8032E6	Ultrasonic sensor front middle right: data line shunt (signal level not OK)
+8032E8	Ultrasonic sensor front outer right, line: open circuit
+8032E9	Ultrasonic sensor front outer right, signal line: short circuit to negative
+8032EA	Ultrasonic sensor front outer right: decay time too long
+8032EB	Ultrasonic sensor front outer right: internal sensor calibration not possible
 8032EC	Ultraschallsensor vorn Aussen rechts: Falscher Sensortyp verbaut
-8032ED	Ultraschallsensor vorn Aussen rechts: Akustische oder elektromagnetische Storung
-8032EE	Ultraschallsensor vorn Aussen rechts: Nebenschluss Datenleitung (Signalpegel n.i.O.)
+8032ED	Ultrasonic sensor front outer right: acoustic or electromagnetic interference
+8032EE	Ultrasonic sensor front outer right: data line shunt (signal level not OK)
 8032F0	PMA Sensor vorn Seite links Leitung Unterbrechung
 8032F1	PMA Sensor vorn Seite links Signalleitung Kurzschluss nach Minus
 8032F2	PMA Sensor vorn Seite links Ausschwingzeit zu lang
@@ -168,97 +168,97 @@
 8032FD	PMA Sensor vorn Seite rechts Akustischer oder elektromagnetische Storung
 8032FE	PMA Sensor vorn Seite rechts Nebenschluss Datenleitung Signalpegel n.i.O.
 D40468	BODY-CAN Control Module Bus OFF
-D40BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
-D41428	Botschaftsfehler (Aussentemperatur, ID: A_TEMP) - Timeout
-D4142C	Signalfehler (Aussentemperatur, ID: A_TEMP) - Ungultig
-D41450	Signalfehler (Blinken, ID: BLINKEN) - Ungultig
-D41451	Botschaftsfehler (Blinken, ID: BLINKEN) - Timeout
-D41482	Botschaftsfehler (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Timeout
-D4149D	Signalfehler (Status Elektrische-Lenkung Vorderachse, ID: ST_EST) - Qualifier
-D414A4	Signalfehler (Anfrage Aktivierung Funktion Parken, ID: RQ_ACTVN_FN_PKG) - Ungultig
+D40BFF	Dummy fault memory entry in network fault range, for test purposes only
+D41428	Message fault (outside temperature, ID: A_TEMP) - timeout
+D4142C	Signal fault (outside temperature, ID: A_TEMP) - Ungultig
+D41450	Signal fault (Blinken, ID: BLINKEN) - Ungultig
+D41451	Message fault (Blinken, ID: BLINKEN) - timeout
+D41482	Message fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - timeout
+D4149D	Signal fault (front axle electric steering status, ID: ST_EST) - qualifier
+D414A4	Signal fault (parking function activation request, ID: RQ_ACTVN_FN_PKG) - invalid
 D414A5	Signalfehler ( Anfrage Aktivierung Funktion Parken, ID: RQ_ACTVN_FN_PKG) - Undefiniert
-D414A6	Botschaftsfehler (Bedienung Taster Parken, ID: OP_PUBU_PKG) - Timeout
-D414A7	Signalfehler (Bedienung Taster Parken, ID: OP_PUBU_PKG) - Ungultig
-D414A8	Signalfehler (Bedienung Taster Parken, ID: OP_PUBU_PKG) - Undefiniert
-D414AC	Botschaftsfehler (Fahrzeugzustand, ID: FZZSTD) - Timeout
-D414AD	Signalfehler (Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - Ungultig
-D414AE	Signalfehler (Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - Undefiniert
-D414B4	Botschaftsfehler (Status Qualifier Rear-View, ID: ST_QU_RV) - Timeout
-D414B5	Botschaftsfehler (Status Qualifier Rear-View, ID: ST_QU_RV) - Checksumme
-D414B8	Botschaftsfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Timeout
-D414BA	Botschaftsfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Alive
-D414BC	Botschaftsfehler (Status Qualifier Rear-View, ID: ST_QU_RV) - Alive
-D414BD	Signalfehler (Status Qualifier Rear-View, ID: ST_QU_RV) - Ungultig
-D414BE	Signalfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Ungultig
-D414BF	Signalfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Undefiniert
-D414C0	Signalfehler (Status Qualifier Rear-View, ID: ST_QU_RV) - Undefiniert
-D414C2	Botschaftsfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Timeout
-D414C4	Botschaftsfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Alive
-D414C6	Botschaftsfehler (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Timeout
-D414C7	Botschaftsfehler (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Checksumme
-D414C8	Signalfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Ungultig
-D414C9	Signalfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Undefiniert
-D414CA	Botschaftsfehler (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Alive
-D414CB	Signalfehler (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Ungultig
-D414CF	Signalfehler (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Undefiniert
-D414D3	Botschaftsfehler (Wegstrecke Fahrzeug, ID: MILE_VEH) - Timeout
-D414D4	Signalfehler (Wegstrecke Fahrzeug, ID: MILE_VEH) - Ungultig
-D414D9	Botschaftsfehler (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Timeout
-D414DA	Signalfehler (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Ungultig
-D414DB	Signalfehler (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Undefiniert
-D414E1	Signalfehler (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Qualifier
-D414E2	Botschaftsfehler (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Timeout
-D414E3	Signalfehler (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Ungultig
-D414E4	Signalfehler (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Undefiniert
-D414E6	Signalfehler (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Qualifier
-D414F2	Botschaftsfehler (Kilometerstand/Reichweite, ID: KILOMETERSTAND) - Timeout
-D414F8	Botschaftsfehler (Klemmen, ID: KLEMMEN) - Timeout
-D414FA	Botschaftsfehler (Klemmen, ID: KLEMMEN) - Alive
-D414FC	Signalfehler (Klemmen, ID: KLEMMEN) - Ungultig
-D414FD	Signalfehler (Klemmen, ID: KLEMMEN) - Undefiniert
-D4151C	Signalfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Ungultig
-D4151D	Signalfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Undefiniert
-D41526	Signalfehler (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - Ungultig
-D41527	Signalfehler (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - Undefiniert
-D41542	Botschaftsfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Timeout
-D41544	Botschaftsfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Alive
-D41548	Signalfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Ungultig
-D41549	Signalfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Undefiniert
-D4158C	Botschaftsfehler (Relativzeit BN2020, ID: RELATIVZEIT) - Timeout
-D415A0	Botschaftsfehler (Status Anhanger, ID: STAT_ANHAENGER) - Timeout
-D415A4	Signalfehler (Status Anhanger, ID: STAT_ANHAENGER) - Ungultig
-D415A5	Signalfehler (Status Anhanger, ID: STAT_ANHAENGER) - Undefiniert
-D415BC	Botschaftsfehler (Status Stabilisierung DSC, ID: ST_STAB_DSC) - Timeout
-D415C2	Signalfehler (Status Stabilisierung DSC, ID: ST_STAB_DSC) - Ungultig
-D415C3	Signalfehler (Status Stabilisierung DSC, ID: ST_STAB_DSC) - Undefiniert
-D415C4	Botschaftsfehler (Status Elektrische-Lenkung Vorderachse, ID: ST_EST) - Timeout
-D415C6	Botschaftsfehler (Status Elektrische-Lenkung Vorderachse, ID: ST_EST) - Alive
-D415C8	Signalfehler (Status Elektrische-Lenkung Vorderachse, ID: ST_EST) - Ungultig
-D415C9	Signalfehler (Status Elektrische-Lenkung Vorderachse, ID: ST_EST) - Undefiniert
-D4161C	Botschaftsfehler (Toleranzabgleich Rad, ID: TOMA_WHL) - Timeout
-D41620	Signalfehler (Toleranzabgleich Rad, ID: TOMA_WHL) - Ungultig
-D41621	Signalfehler (Toleranzabgleich Rad, ID: TOMA_WHL) - Undefiniert
-D41652	Botschaftsfehler (ZV und Klappenzustand, ID: STAT_ZV_KLAPPEN) - Timeout
-D41656	Signalfehler (ZV und Klappenzustand, ID: STAT_ZV_KLAPPEN) - Ungultig
-D41657	Signalfehler (ZV und Klappenzustand, ID: STAT_ZV_KLAPPEN) - Undefiniert
-D41744	Botschaftsfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Timeout
-D419AB	Signalfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Ungultig
-D41A3E	Signalfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Qualifier
-D41A3F	Signalfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Qualifier
-D41A57	Signalfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Qualifier
-D41A62	Signalfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Qualifier
-D41A84	Signalfehler (Toleranzabgleich Rad, ID: TOMA_WHL) - Qualifier
-D41B2C	Botschaftsfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Timeout
-D41B2F	Botschaftsfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Alive
-D41B36	Botschaftsfehler (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - Timeout
-D41B38	Botschaftsfehler (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - Alive
-D41C16	Botschaftsfehler (Einheiten, ID: EINHEITEN) - Timeout
-D41C1C	Botschaftsfehler (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - Timeout
-D42C05	Signalfehler (Aussentemperatur, ID: A_TEMP) - Undefiniert
-D42C0A	Signalfehler (Blinken, ID: BLINKEN) - Undefiniert
-D42C0D	Signalfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Undefiniert
-D42C49	Signalfehler (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - Ungultig
-D42C4A	Signalfehler (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - Undefiniert
-D42C65	Signalfehler (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - Qualifier
-D42C67	Signalfehler (Status Stabilisierung DSC, ID: ST_STAB_DSC) - Qualifier
-FFFFFF	unbekannter Fehlerort
+D414A6	Message fault (parking button operation, ID: OP_PUBU_PKG) - timeout
+D414A7	Signal fault (parking button operation, ID: OP_PUBU_PKG) - invalid
+D414A8	Signal fault (parking button operation, ID: OP_PUBU_PKG) - undefined
+D414AC	Message fault (vehicle condition, ID: FZZSTD) - timeout
+D414AD	Signal fault (Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - Ungultig
+D414AE	Signal fault (Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - Undefiniert
+D414B4	Message fault (Status Qualifier Rear-View, ID: ST_QU_RV) - timeout
+D414B5	Message fault (Status Qualifier Rear-View, ID: ST_QU_RV) - checksum
+D414B8	Message fault (vehicle speed, ID: V_VEH) - timeout
+D414BA	Message fault (vehicle speed, ID: V_VEH) - Alive
+D414BC	Message fault (Status Qualifier Rear-View, ID: ST_QU_RV) - Alive
+D414BD	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - Ungultig
+D414BE	Signal fault (vehicle speed, ID: V_VEH) - Ungultig
+D414BF	Signal fault (vehicle speed, ID: V_VEH) - Undefiniert
+D414C0	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - Undefiniert
+D414C2	Message fault (vehicle yaw rate, ID: VYAW_VEH) - timeout
+D414C4	Message fault (vehicle yaw rate, ID: VYAW_VEH) - Alive
+D414C6	Message fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - timeout
+D414C7	Message fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - checksum
+D414C8	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - Ungultig
+D414C9	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - Undefiniert
+D414CA	Message fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Alive
+D414CB	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Ungultig
+D414CF	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Undefiniert
+D414D3	Message fault (Wegstrecke Fahrzeug, ID: MILE_VEH) - timeout
+D414D4	Signal fault (Wegstrecke Fahrzeug, ID: MILE_VEH) - Ungultig
+D414D9	Message fault (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - timeout
+D414DA	Signal fault (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Ungultig
+D414DB	Signal fault (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Undefiniert
+D414E1	Signal fault (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Qualifier
+D414E2	Message fault (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - timeout
+D414E3	Signal fault (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Ungultig
+D414E4	Signal fault (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Undefiniert
+D414E6	Signal fault (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Qualifier
+D414F2	Message fault (mileage/range, ID: KILOMETERSTAND) - timeout
+D414F8	Message fault (terminals, ID: KLEMMEN) - timeout
+D414FA	Message fault (terminals, ID: KLEMMEN) - Alive
+D414FC	Signal fault (terminals, ID: KLEMMEN) - Ungultig
+D414FD	Signal fault (terminals, ID: KLEMMEN) - Undefiniert
+D4151C	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Ungultig
+D4151D	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Undefiniert
+D41526	Signal fault (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - Ungultig
+D41527	Signal fault (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - Undefiniert
+D41542	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - timeout
+D41544	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Alive
+D41548	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Ungultig
+D41549	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Undefiniert
+D4158C	Message fault (Relativzeit BN2020, ID: RELATIVZEIT) - timeout
+D415A0	Message fault (trailer status, ID: STAT_ANHAENGER) - timeout
+D415A4	Signal fault (trailer status, ID: STAT_ANHAENGER) - Ungultig
+D415A5	Signal fault (trailer status, ID: STAT_ANHAENGER) - Undefiniert
+D415BC	Message fault (DSC stabilisation status, ID: ST_STAB_DSC) - timeout
+D415C2	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - Ungultig
+D415C3	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - Undefiniert
+D415C4	Message fault (front axle electric steering status, ID: ST_EST) - timeout
+D415C6	Message fault (front axle electric steering status, ID: ST_EST) - alive
+D415C8	Signal fault (front axle electric steering status, ID: ST_EST) - invalid
+D415C9	Signal fault (front axle electric steering status, ID: ST_EST) - undefined
+D4161C	Message fault (Toleranzabgleich Rad, ID: TOMA_WHL) - timeout
+D41620	Signal fault (Toleranzabgleich Rad, ID: TOMA_WHL) - Ungultig
+D41621	Signal fault (Toleranzabgleich Rad, ID: TOMA_WHL) - Undefiniert
+D41652	Message fault (central locking and door/flap status, ID: STAT_ZV_KLAPPEN) - timeout
+D41656	Signal fault (central locking and door/flap status, ID: STAT_ZV_KLAPPEN) - invalid
+D41657	Signal fault (central locking and door/flap status, ID: STAT_ZV_KLAPPEN) - undefined
+D41744	Message fault (powertrain data 2, ID: DT_PT_2) - timeout
+D419AB	Signal fault (powertrain data 2, ID: DT_PT_2) - invalid
+D41A3E	Signal fault (vehicle speed, ID: V_VEH) - Qualifier
+D41A3F	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - Qualifier
+D41A57	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Qualifier
+D41A62	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Qualifier
+D41A84	Signal fault (Toleranzabgleich Rad, ID: TOMA_WHL) - Qualifier
+D41B2C	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - timeout
+D41B2F	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Alive
+D41B36	Message fault (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - timeout
+D41B38	Message fault (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - Alive
+D41C16	Message fault (Einheiten, ID: EINHEITEN) - timeout
+D41C1C	Message fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - timeout
+D42C05	Signal fault (outside temperature, ID: A_TEMP) - Undefiniert
+D42C0A	Signal fault (Blinken, ID: BLINKEN) - Undefiniert
+D42C0D	Signal fault (powertrain data 2, ID: DT_PT_2) - undefined
+D42C49	Signal fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - Ungultig
+D42C4A	Signal fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - Undefiniert
+D42C65	Signal fault (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - Qualifier
+D42C67	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - Qualifier
+FFFFFF	Unknown fault location

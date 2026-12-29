@@ -1,56 +1,56 @@
 027200	Energiesparmode aktiv
 02FF72	DM_TEST_APPL
-030000	FH FA, Relais Offnen, fehlende Aussgangsspannung: Relaiskleber oder Sicherung defekt oder Kurzschluss nach Masse
-030001	FH FA, Relais Schliessen, keine Aussgangsspannung: Relaiskleber oder Sicherung defekt oder Kurzschluss nach Masse
-030002	FH FA, Relais Offnen: Kurzschluss nach Ubatt oder Relaiskleber
-030003	FH FA, Relais Schliessen: Kurzschluss nach Ubatt oder Relaiskleber
-030005	FH FA, Hallelement A: Hallelement defekt oder Leitungsunterbrechung
-030006	FH FA, Hallelement B: Hallelement defekt oder Leitungsunterbrechung
-030007	FH FA, Hallelemente A und B: Motoreinheit defekt oder Leitungsunterbrechung
-03000A	FH FA: Hallelement A: Kurzschluss nach Masse
-03000B	FH FA, Hallelement B: Kurzschluss nach Masse
-03000E	FH FA, Hallelement A: Leitungsunterbrechung
-03000F	FH FA, Hallelement B: Leitungsunterbrechung
-030010	FH FA, Hallelemente zeigen falsche Drehrichtung: Verpolung Stecker oder Kabelbaum
-030011	FH FA, Bewegung falscher Motor: Verpolung Stecker oder Kabelbaum
-030012	FH FA: Timeout Ansteuerung, keine Blockerkennung
+030000	FH FA, open relay, output voltage missing: stuck relay or fuse defective or short circuit to ground
+030001	FH FA, close relay, no output voltage: stuck relay or fuse defective or short circuit to ground
+030002	FH FA, open relay: short circuit to battery voltage or stuck relay
+030003	FH FA, close relay: short circuit to battery voltage or stuck relay
+030005	FH FA, Hallelement A: Hall element defective or open circuit
+030006	FH FA, Hallelement B: Hall element defective or open circuit
+030007	FH FA, Hall elements A and B: motor unit defective or open circuit
+03000A	FH FA: Hallelement A: short circuit to ground
+03000B	FH FA, Hallelement B: short circuit to ground
+03000E	FH FA, Hallelement A: open circuit
+03000F	FH FA, Hallelement B: open circuit
+030010	FH FA, Hall elements indicate wrong direction of rotation: connector or wiring harness polarity reversed
+030011	FH FA, wrong motor moving: connector or wiring harness polarity reversed
+030012	FH FA: activation timeout, no blockage detection
 030014	FH FA: Nullposition uberfahren, Normierungsverlust
-030015	FH FA: ungultige Kennlinie, keine Normierung vorhanden
-030016	FH FA: Kein Motorstart wegen Ubertemperatur
-030017	FH FA: Motorlauf wegen Ubertemperatur unterbrochen
+030015	FH FA: ungultige Kennlinie, not normalised
+030016	FH FA: no engine start due to overtemperature
+030017	FH FA: motor operation interrupted due to overtemperature
 030018	FH FA: Kein Motorstart wegen Uberspannung
 030019	FH FA: Kodierdaten sind ungultig
-03001C	FH FA: Keine Initialisierung aufgrund ungultiger Randbedingungen
+03001C	FH FA: no initialisation due to invalid boundary conditions
 03001D	FH FA: Abschaltung Hallversorgung wegen Uberspannung
 03001E	FH FA: Fehlende Eingangsspannung am Relais: Sicherung defekt oder Kurzschluss nach Masse
-030080	FH BF, Relais Offnen, fehlende Aussgangsspannung: Relaiskleber oder Sicherung defekt oder Kurzschluss nach Masse
-030081	FH BF, Relais Schliessen, keine Aussgangsspannung: Relaiskleber oder Sicherung defekt oder Kurzschluss nach Masse
-030082	FH BF, Relais Offnen: Kurzschluss nach Ubatt oder Relaiskleber
-030083	FH BF, Relais Schliessen: Kurzschluss nach Ubatt oder Relaiskleber
-030085	FH BF, Hallelement A: Hallelement defekt oder Leitungsunterbrechung
+030080	FH BF, open relay, output voltage missing: stuck relay or fuse defective or short circuit to ground
+030081	FH BF, close relay, no output voltage: stuck relay or fuse defective or short circuit to ground
+030082	FH BF, open relay: short circuit to battery voltage or stuck relay
+030083	FH BF, close relay: short circuit to battery voltage or stuck relay
+030085	FH BF, Hallelement A: Hall element defective or open circuit
 030086	FH BF, Hallelement B: Hallelement defekt oder Leitungsunterbrechungj
-030087	FH BF, Hallelemente A und B: Motoreinheit defekt oder Leitungsunterbrechung
-03008A	FH BF: Hallelement A: Kurzschluss nach Masse
-03008B	FH BF, Hallelement B: Kurzschluss nach Masse
-03008E	FH BF, Hallelement A: Leitungsunterbrechung
-03008F	FH BF, Hallelement B: Leitungsunterbrechung
-030090	FH BF, Hallelemente zeigen falsche Drehrichtung: Verpolung Stecker oder Kabelbaum
-030091	FH BF, Bewegung falscher Motor: Verpolung Stecker oder Kabelbaum
-030092	FH BF: Timeout Ansteuerung, keine Blockerkennung
+030087	FH BF, Hall elements A and B: motor unit defective or open circuit
+03008A	FH BF: Hallelement A: short circuit to ground
+03008B	FH BF, Hallelement B: short circuit to ground
+03008E	FH BF, Hallelement A: open circuit
+03008F	FH BF, Hallelement B: open circuit
+030090	FH BF, Hall elements indicate wrong direction of rotation: connector or wiring harness polarity reversed
+030091	FH BF, wrong motor moving: connector or wiring harness polarity reversed
+030092	FH BF: activation timeout, no blockage detection
 030094	FH BF: Nullposition uberfahren, Normierungsverlust
-030095	FH BF: ungultige Kennlinie, keine Normierung vorhanden
-030096	FH BF: Kein Motorstart wegen Ubertemperatur
-030097	FH BF: Motorlauf wegen Ubertemperatur unterbrochen
+030095	FH BF: ungultige Kennlinie, not normalised
+030096	FH BF: no engine start due to overtemperature
+030097	FH BF: motor operation interrupted due to overtemperature
 030098	FH BF: Kein Motorstart wegen Uberspannung
 030099	FH BF: Kodierdaten sind ungultig
-03009C	FH BF: Keine Initialisierung aufgrund ungultiger Randbedingungen
-03009D	FH BF: Abschaltung Hallvorsorgung wegen Uberspannung
-03009E	FH BF: fehlende Eingangsspannung am Relais: Sicherung defekt oder Kurzschluss nach Masse
-800E81	Interner Steuergeraetefehler Software
+03009C	FH BF: no initialisation due to invalid boundary conditions
+03009D	FH BF: Hall supply shutdown due to overvoltage
+03009E	FH BF: input voltage missing at relay: fuse defective or short circuit to ground
+800E81	Internal control unit fault, software
 800E82	Inkonsistenz: Softwareversion und Kodierindex
 800E83	Kodierdaten: Modul nicht kodiert
 800E84	Kodierdaten: Abbruch der Transaktion
-800E85	Kodierdaten: Signaturfehler
+800E85	Coding data: signature error
 800E86	Kodierdaten: Prufstempel stimmt nicht mit Fahrgestellnummer uberein
 800E87	Kodierdaten: Abbruch aufgrund ungultiger Daten
 800E88	Inkonsistenz: HW-Kodierung und SW-Kodierung unplausibel @@
@@ -62,8 +62,8 @@
 800E8F	Versorgung ELSV ausgefallen
 800E90	Gestutzte Versorgung MSA ausgefallen
 800E91	Kommunikation zu CoProzessor gestort
-800E92	Tiefentladungsschutz der Batterie: Abschaltung Standlicht
-800E93	Tiefentladungsschutz der Batterie: Abschaltung Parklicht
+800E92	Battery deep discharge protection: side light shutdown
+800E93	Battery deep discharge protection: parking light shutdown
 800E96	Powermanagement: Verbraucherabschaltung Aussenspiegelheizung
 800E9A	Steuergraetefehler Hardware, Uebertemperatur SCLS 1
 800E9B	Steuergraetefehler Hardware, Uebertemperatur SCLS 2
@@ -84,7 +84,7 @@
 800EB2	Taster Nebelscheinwerfer oder Nebelschlusslicht hangt
 800EB3	Taster Innenlicht Front Wackelkontakt
 800EB6	Bedieneinheit Licht (BEL): Drehschalter defekt
-800EBC	Bedieneinheit Schaltzentrum Tur (SZT): Interner Elektronikfehler
+800EBC	Bedieneinheit Schaltzentrum Tur (SZT): internal electronics fault
 800EBD	Falsche Variante Schaltzentrum Tur (SZT)
 800EBF	Schlossnuss 1 hat Kurzschluss nach Ub oder Leitungsbruch
 800EC0	Schlossnuss 1 hat Kurzschluss nach Masse
@@ -117,13 +117,13 @@
 800EE5	Bedieneinheit Fahrerassistenzsysteme (BEFAS) (LIN): Funktionsbeleuchtung iBrake defekt
 800EE6	Bedieneinheit Fahrerassistenzsysteme (BEFAS) (LIN): Funktionsbeleuchtung Fahrspurwechselassistent defekt
 800EE7	Falsche Variante Bedieneinheit Fahrerassitenzsysteme (BEFAS),
-800EF0	Bedieneinheit Sitzmemory Fahrer: Schalter hangt
-800EF4	Bedieneinheit Sitzmemory Beifahrer: Schalter hangt
-800EF8	Bedieneinheit Sitzmemory Fahrer: Interner Elektronikfehler
-800EFA	Bedieneinheit Sitzmemory Beifahrer: Interner Elektronikfehler
+800EF0	Bedieneinheit Sitzmemory Fahrer: switch stuck
+800EF4	Bedieneinheit Sitzmemory Beifahrer: switch stuck
+800EF8	Bedieneinheit Sitzmemory Fahrer: internal electronics fault
+800EFA	Bedieneinheit Sitzmemory Beifahrer: internal electronics fault
 800EFC	Falsche Variante Bedieneinheit Sitzmemoryzusatzfunktionen Fahrer
 800EFD	Falsche Variante Bedieneinheit Sitzmemoryzusatzfunktionen Beifahrer
-800F00	Leuchtweitenregulierung (LWR): Spulenabriss an einem oder beiden Schrittmotoren
+800F00	Headlight levelling (LWR): coil break on one or both stepper motors
 800F01	LWR Uberspannung
 800F02	LWR Unterspannung
 800F03	LWR-Treiberfehler
@@ -133,24 +133,24 @@
 800F0B	Bremslicht 2 rechts defekt
 800F0C	Ausgang Bremslicht 2 links hat Kurzschluss
 800F0D	Ausgang Bremslicht 2 rechts hat Kurzschluss
-800F11	LED-Hauptlicht-Modul (LHM) links: Fehler Steuergerateintern
-800F12	LED-Hauptlicht-Modul (LHM) rechts: Fehler Steuergerateintern
+800F11	LED main light module (LHM) left: control unit internal fault
+800F12	LED main light module (LHM) right: control unit internal fault
 800F13	LED-Hauptlicht-Modul (LHM) links: Defekt LED Abblendlicht
 800F14	LED-Hauptlicht-Modul (LHM) rechts: Defekt LED Abblendlicht
 800F15	LED-Hauptlicht-Modul (LHM) links: Defekt LED Fernlicht
 800F16	LED-Hauptlicht-Modul (LHM) rechts: Defekt LED Fernlicht
-800F17	LED-Hauptlicht-Modul (LHM) links: Fehler Hardwarekodierung LED-Binnings
-800F18	LED-Hauptlicht-Modul (LHM) rechts: Fehler Hardwarekodierung LED-Binnings
-800F19	LED-Hauptlicht-Modul (LHM) links: Kommunikationsfehler Thermomanagement
-800F1A	LED-Hauptlicht-Modul (LHM) rechts: Kommunikationsfehler Thermomanagement
+800F17	LED main light module (LHM) left: LED binning hardware coding error
+800F18	LED main light module (LHM) right: LED binning hardware coding error
+800F19	LED main light module (LHM) left: thermal management communication fault
+800F1A	LED main light module (LHM) right: thermal management communication fault
 800F1B	LED-Hauptlicht-Modul (LHM) links: Ubertemperatur Scheinwerfer links
 800F1C	LED-Hauptlicht-Modul (LHM) rechts: Ubertemperatur Scheinwerfer rechts
 800F1D	LED-Hauptlicht-Modul (LHM) links: Defekt Lufter 1
 800F1E	LED-Hauptlicht-Modul (LHM) rechts: Defekt Lufter 1
 800F1F	LED-Hauptlicht-Modul (LHM) links: Defekt Lufter 2
 800F20	LED-Hauptlicht-Modul (LHM) rechts: Defekt Lufter 2
-800F21	LED-Hauptlicht-Modul (LHM) links: Defekt Temperatursensor
-800F22	LED-Hauptlicht-Modul (LHM) rechts: Defekt Temperatursensor
+800F21	LED main light module (LHM) left: temperature sensor defective
+800F22	LED main light module (LHM) right: temperature sensor defective
 800F23	LED-Hauptlicht-Modul (LHM) links: Unterspannung LHM links
 800F24	LED-Hauptlicht-Modul (LHM) rechts: Unterspannung LHM rechts
 800F25	LED-Hauptlicht-Modul (LHM) links: Fehler Kl. 30b am LHM links
@@ -259,8 +259,8 @@
 800FB5	Aussenspiegel rechts Poti defekt
 800FB6	Aussenspiegelheizung oder Elektro.-Crome links defekt
 800FB7	Aussenspiegelheizung oder Elektro.-Crome rechts defekt
-800FB8	Aussenspiegel Uberspannung
-800FB9	Aussenspiegel Unterspannung
+800FB8	Exterior mirror overvoltage
+800FB9	Exterior mirror undervoltage
 800FBA	Aussenspiegelheizung links/rechts Unterspannung
 800FBB	Aussenspiegel links/rechts Ubertemperatur
 800FBC	Aussenspiegel-Beiklappen Wiederholsperre aktiv
@@ -273,8 +273,8 @@
 800FC3	Treiber-Modul Scheinwerfer (TMS) links: Kodierfehler oder timeout
 800FC4	Treiber-Modul Scheinwerfer (TMS) rechts: Umgebungsfehler (Uber-/Unterspannung, Ubertemperatur
 800FC5	Treiber-Modul Scheinwerfer (TMS) links: Umgebungsfehler (Uber-/Unterspannung, Ubertemperatur
-800FC6	Treiber-Modul Scheinwerfer (TMS) rechts: Interner Fehler
-800FC7	Treiber-Modul Scheinwerfer (TMS) links: Interner Fehler
+800FC6	Headlight driver module (TMS) right: internal fault
+800FC7	Headlight driver module (TMS) left: internal fault
 800FC8	LM_LIN Busfehler TMS links
 800FC9	LM_LIN Busfehler TMS rechts
 800FCA	LWR-Potenziometer: Werte unplausibel
@@ -298,16 +298,16 @@
 800FE2	Lichtnotlauf mit Klemme 15 aktiv
 800FE3	Lichtnotlauf mit Geschwindigkeit aktiv
 800FF0	SMO Uberspannung, Unterspannung oder Stromverbrauch zu hoch
-800FF1	SMO Fehler Sensorelektrode oben
-800FF2	SMO Fehler Sensorelektrode unten
+800FF1	SMO sensor electrode fault, upper
+800FF2	SMO sensor electrode fault, lower
 800FF3	SMO Peripheriefehler 3
-800FF4	SMO Interner Fehler
+800FF4	SMO internal fault
 800FF5	SMO Stoerschutz dauerhaft aktiv
 800FF6	SMO Stoerschutz temporaer aktiv
 800FF7	SMO Spielschutz bis zum naechsten Motorstart war aktiv
 800FF8	SMO Spielschutz temporar aktiv
-800FF9	SMO: Parametrierung fehlerhaft
-E5845F	Body-CAN: Physikalischer Busfehler
+800FF9	SMO: parameterisation faulty
+E5845F	Body-CAN: physical bus fault
 E58468	Body-CAN: Hardwarefehler, Protokollfehler oder Bus-OFF
 E58500	Telegramm Status DSC Timeout ST_STAB_DSC(371/173h)
 E58501	Telegramm Bedienung Lenkstock Timeout BEDIENUNG_LENKSTOCK(494/1EEh)
@@ -347,20 +347,20 @@ E58532	Ungultige Signale Treibermodul Scheinwerfer (TMS3) links: Statusbotschaft
 E58533	Ungultige Signale Treibermodul Scheinwerfer (TMS3) rechts: Statusbotschaft ST_LP_EX_FE_1_RH (1E6h)
 E58534	Telegramm Anzeige_Fahrerasistenzsystem Timeout DISP_DRASY(796/31Ch)
 E58BFF	DM_TEST_COM
-E58C3D	Aussenspiegel ( ASP): Nicht erwarteter LIN Slave
+E58C3D	Aussenspiegel ( ASP): unexpected LIN slave
 E58C3E	K_LIN_1 Bus Error Aussenspiegel links
 E58C3F	K_LIN_1 Bus Error Aussenspiegel rechts
 E58C42	K_LIN_1 Bus Error Bedieneinheit Schaltzentrum Tur ( SZT )
 E58C43	K_LIN_1 Bus Error Bedieneinheit Sitzmemory Beifahrer
 E58C44	K_LIN_1 Bus Error Bedieneinheit Sitzmemory Fahrer
-E58C4A	Bedienteil Sitzmemoryzusatzfunktionen Fahrer: Nicht erwarteter LIN Slave
-E58C4B	Bedienteil Sitzmemoryzusatzfunktionen Fahrer: Nicht erwarteter LIN Slave
-E58D5D	Bedieneinheit Fahrerassitenzsysteme (BEFAS): Nicht erwarteter LIN Slave
+E58C4A	Bedienteil Sitzmemoryzusatzfunktionen Fahrer: unexpected LIN slave
+E58C4B	Bedienteil Sitzmemoryzusatzfunktionen Fahrer: unexpected LIN slave
+E58D5D	Bedieneinheit Fahrerassitenzsysteme (BEFAS): unexpected LIN slave
 E58D5E	K_LIN_8 Bus Error Bedieneinheit Licht (BEL)
 E58D5F	K_LIN_8 Bus Error Bedieneinheit Fahrerasistentsysteme (BE_FAS)
 E58D60	K_LIN_8 Bus Anzahl unberechtigtes Aufstarten uberschritten
 E58D62	K_LIN_8 Bus Error Smart-Opener(SMO)
-E58D63	Smart-Opener (SMO): Nicht erwarteter LIN Slave
+E58D63	Smart-Opener (SMO): unexpected LIN slave
 E58E7E	Timeout LIN-Statusbotschaft LED-Hauptlicht-Modul (LHM) links
 E58E7F	Timeout LIN-Statusbotschaft LED-Hauptlicht-Modul (LHM) rechts
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

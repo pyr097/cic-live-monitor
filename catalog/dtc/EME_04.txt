@@ -2,22 +2,22 @@
 02FF1A	Dummy-DTC: Applikationsfehler zum Testen
 21EE00	Interlock Leitung unterbrochen
 21EE01	Interlock Leitung: Kurzschluss auf Versorgung 12V
-21EE02	Interlock Leitung: Kurzschluss nach Masse
-21EE03	EME, interner Fehler, CPLD: CPLD-Update fehlgeschlagen - bitte erneut durchfuhren
+21EE02	Interlock line: short circuit to ground
+21EE03	EME, internal error, CPLD: CPLD-Update fehlgeschlagen - bitte erneut durchfuhren
 21EE04	EME, interner Fehler, CY320: 3,3V Referenz defekt
 21EE05	EME, interner Fehler, CY320: 5V Referenz defekt
-21EE06	Interlock Leitung: Allgemeiner Fehler
+21EE06	Interlock line: general fault
 21EE07	Interlock Leitung: Durchfuhrungsfehler
 21EE08	Leistungselektronik Pulswechselrichter: Phase U unterbrochen
 21EE09	Leistungselektronik Pulswechselrichter: Phase V unterbrochen
 21EE0A	Leistungselektronik Pulswechselrichter: Phase W unterbrochen
 21EE10	EME, Klemme 50: Wert unplausibel
-21EE13	EME, interner Fehler, DC/DC: Betrieb gestort
+21EE13	EME, internal error, DC/DC: Betrieb gestort
 21EE18	EME, interner Fehler: ROM-Initialisierung fehlgeschlagen
 21EE19	EME, interner Fehler: ROM-Fehler im Betrieb
 21EE1A	EME, interner Fehler: RAM-Initialisierung fehlgeschlagen
 21EE1B	EME, interner Fehler: RAM-Fehler im Betrieb
-21EE1C	EME, interner Fehler: EEPROM defekt
+21EE1C	EME, internal error: EEPROM defective
 21EE1D	EME, interner Fehler: CPLD defekt (Registerinhalt falsch)
 21EE20	EME, interner Fehler A/D-Wandler: Spannungswert gegenuber der Referenz des CY320 unplausibel
 21EE29	EME, interner Fehler Ebene 3 A/D-Wandler Strom Phase U: Spannungswert gegenuber der Referenz des CY320 unplausibel
@@ -29,7 +29,7 @@
 21EE30	EME, Versorgungsspannung: Spannung zu hoch / interner Sensor defekt
 21EE32	EME, Versorgungsspannung: Spannung zu niedrig / interner Sensor defekt / Masseanschluss fehlt
 21EE33	EME, Hochvoltversorgtes Schaltnetzteil: Netzteil defekt
-21EE36	EME, interner Fehler, DC/DC-Wandler, Snubber Netzteil
+21EE36	EME, internal error, DC/DC-Wandler, Snubber Netzteil
 21EE38	EME, interner Fehler, DC/DC-Wandler, Leistungshalbleiter: Spannungsversorgung defekt
 21EE39	EME, interner Fehler, DC/DC-Wandler, Leistungshalbleiter: HW-Initialisierungsfehler Versorgungsspannung
 21EE3B	EME, interner Fehler, DC/DC-Wandler: HW-Initialisierungsfehler Analogkomparator
@@ -39,10 +39,10 @@
 21EE40	EME, interner Fehler, DC/DC-Wandler: Watchdog defekt
 21EE41	EME, interner Fehler, DC/DC-Wandler: Fehler bei Initialisierung Tiefsetzstellerbetrieb
 21EE42	EME, interner Fehler, DC/DC-Wandler: Fehler bei Initialisierung Hochsetzstellerbetrieb
-21EE44	EME, interner Fehler, DC/DC-Wandler, Phasenmodulation: Notaus
-21EE46	EME, interner Fehler, DC/DC-Wandler, Phasenmodulation: PWM-Signal ungultig
+21EE44	EME, internal error, DC/DC-Wandler, Phasenmodulation: Notaus
+21EE46	EME, internal error, DC/DC-Wandler, Phasenmodulation: PWM-Signal ungultig
 21EE47	EME, interner Fehler, DC/DC-Wandler, Phasenmodulation: Watchdog-Fehler
-21EE48	EME, interner Fehler, DC/DC-Wandler: Loschen des PowerFail-Bits fehlgeschlagen
+21EE48	EME, internal error, DC/DC-Wandler: Loschen des PowerFail-Bits fehlgeschlagen
 21EE4B	EME, interner Fehler, DC/DC-Wandler, Fehlerstatussignal: Initialisierung der HW fehlgeschlagen
 21EE4C	EME, interner Fehler, DC/DC-Wandler: Allgemeiner SPI-Kommunikationsfehler
 21EE4D	EME, interner Fehler, DC/DC-Wandler: Allgemeiner HW-Deinitialisierungsfehler
@@ -56,7 +56,7 @@
 21EE5C	EME, DC/DC, Bordnetzstrom: Wert uber Stromschwelle (HW)
 21EE5D	EME, DC/DC, Bordnetzspannung: Wert uber Spannungsschwelle (HW)
 21EE5E	EME, DC/DC, Bordnetzspannung: Wert unter Spannungsschwelle (SW)
-21EE5F	EME, DC/DC, Bordnetzspannung: Wert unplausibel
+21EE5F	EME, DC/DC, vehicle system voltage: Wert unplausibel
 21EE60	EME, DC/DC, Bordnetzstrom: Wert unplausibel
 21EE61	EME, DC/DC, Bordnetzstrom im Hochsetzbetrieb: Wert uber Stromschwelle (SW)
 21EE62	EME, DC/DC, Bordnetzspannung im Hochsetzbetrieb: Wert uber Spannungsschwelle (SW)
@@ -66,7 +66,7 @@
 21EE66	EME, interner Fehler, DC/DC: Zeituberschreitung bei Konfiguration des Passivbetriebs
 21EE6A	EME, interner Fehler, DC/DC, Hochsetzbetrieb: Massebanderkennung fehlgeschlagen
 21EE6B	EME, interner Fehler, DC/DC, Tiefsetzbetrieb: Massebanderkennung fehlgeschlagen
-21EE6C	EME, interner Fehler, DC/DC-Wandler, PowerUp fehlgeschlagen
+21EE6C	EME, internal error, DC/DC-Wandler, PowerUp fehlgeschlagen
 21EE6D	EME, interner Fehler, DC/DC-Wandler, HW-Initialisierung: Voraussetzung nicht erfullt
 21EE6E	EME, interner Fehler, DC/DC-Wandler, Temperatursensor Leistungsstufe Hochvolt: Wert unplausibel
 21EE6F	EME, interner Fehler, DC/DC-Wandler, Temperatursensor Leistungsstufe Niedervolt: Wert unplausibel
@@ -94,7 +94,7 @@
 21EE9D	EME, interner Fehler, Ebene 2: Resetursachenermittlung konnte nicht aus dem EEPROM lesen
 21EE9E	EME, interner Fehler, Ebene 2: Resetursachenermittlung konnte die Uberwachungsmodul-Resetinformationen nicht lesen
 21EEA0	EME, interner Fehler, Ebene 3: die maximales Resetanzahl eines spezifischen Fehlers erreicht
-21EEA1	EME, interner Fehler, Ebene 3: Reset durch externes Uberwachungsmodul
+21EEA1	EME, internal error, Ebene 3: Reset durch externes Uberwachungsmodul
 21EEA8	EME, interner Fehler, Ebene 2: Watchdog CY320 kann nicht konfiguriert werden
 21EEA9	EME, interner Fehler, Ebene 2: Fehlerzahler des Uberwachungsmoduls ist grosser 4
 21EEAA	EME, interner Fehler, Ebene 2: Fehlerzahler des Uberwachungsmoduls verandert sich trotz Fehler nicht
@@ -106,7 +106,7 @@
 21EEC2	EME, interner Fehler, Temperatursensor der Kontrollleiterplatine, Wertebereichsverletzung: Obere Schwelle
 21EEC4	Externer Temperatursensor E-Maschine Signal: Wert unplausibel
 21EEC5	Externer Temperatursensor E-Maschine Signal Wertebereichsverletzung : Untere Schwelle
-21EEC6	Externer Temperatursensor E-Maschine Signal Wertebereichsverletzung: Obere Schwelle
+21EEC6	External e-machine temperature sensor signal value range violation: upper threshold
 21EEC9	EME, interner Fehler, Temperatursensor Leistungselektronik, Pulswechselrichter, Wertebereichsverletzung: Untere Schwelle
 21EECA	EME, interner Fehler, Temperatursensor Leistungselektronik, Pulswechselrichter, Wertebereichsverletzung: Obere Schwelle
 21EF00	Externer Rotorlagesensor Sinussignal: Wert unplausibel
@@ -118,26 +118,26 @@
 21EF08	Interne EME Temperatur Kontrollleiterplatte: Obere Temperaturschwelle uberschritten
 21EF09	Interne EME-Temperatur Leistungselektronik Pulswechselrichter: Obere Temperaturschwelle uberschritten
 21EF0B	Interne EME-Temperatur Leistungselektronik Pulswechselrichter: 2. Temperaturschwelle (Leistungsbegrenzung) uberschritten
-21EF0C	EME, interner Fehler, Stromsensor Leistungselektronik, Pulswechselrichter, Wertebereichsverletzung: Ebene 1
-21EF0D	EME, interner Fehler, Stromsensor Leistungselektronik, Pulswechselrichter, Wertebereichsverletzung: Ebene 2
+21EF0C	EME, internal error, Stromsensor Leistungselektronik, Pulswechselrichter, value range violation: level 1
+21EF0D	EME, internal error, Stromsensor Leistungselektronik, Pulswechselrichter, value range violation: level 2
 21EF0E	Interne EME-Temperatur DC/DC-Wandler Trafo: Obere Temperaturschwelle uberschritten
 21EF0F	Interne EME-Temperatur Leistungselektronik Pulswechselrichter: Temperaturgradient steigt zu stark
-21EF10	EME, Stromsensor Phase U: Uberstrom oder Sensor defekt
-21EF11	EME, interner Fehler, Stromsensor Phase U: Wert unplausibel
-21EF12	EME, interner Fehler, Stromsensor Phase U, Wertebereichsverletzung: Untere Schwelle
-21EF13	EME, interner Fehler, Stromsensor Phase U, Wertebereichsverletzung: Obere Schwelle
-21EF15	EME, interner Fehler, Stromsensor Phase U: Offset ausserhalb gultigen Bereichs (Ebene 1)
+21EF10	EME, Stromsensor Phase U: overcurrent or sensor defective
+21EF11	EME, internal error, Stromsensor Phase U: Wert unplausibel
+21EF12	EME, internal error, Stromsensor Phase U, value range violation: Untere Schwelle
+21EF13	EME, internal error, Stromsensor Phase U, value range violation: upper threshold
+21EF15	EME, internal error, Stromsensor Phase U: Offset ausserhalb gultigen Bereichs (Ebene 1)
 21EF16	EME, interner Fehler, Stromsensor Phase U,V oder W: Offset ausserhalb gultigen Bereichs (Ebene 2)
-21EF18	EME, Stromsensor Phase V: Uberstrom oder Sensor defekt
-21EF19	EME, interner Fehler, Stromsensor Phase V: Wert unplausibel
-21EF1A	EME, interner Fehler, Stromsensor Phase V, Wertebereichsverletzung: Untere Schwelle
-21EF1B	EME, interner Fehler, Stromsensor Phase V, Wertebereichsverletzung: Obere Schwelle
-21EF1D	EME, interner Fehler, Stromsensor Phase V: Offset ausserhalb gultigen Bereichs (Ebene 1)
-21EF20	EME, Stromsensor Phase W: Uberstrom oder Sensor defekt
-21EF21	EME, interner Fehler, Stromsensor Phase W: Wert unplausibel
-21EF22	EME, interner Fehler, Stromsensor Phase W, Wertebereichsverletzung: Untere Schwelle
-21EF23	EME, interner Fehler, Stromsensor Phase W, Wertebereichsverletzung: Obere Schwelle
-21EF25	EME, interner Fehler, Stromsensor Phase W: Offset ausserhalb gultigen Bereichs (Ebene 1)
+21EF18	EME, Stromsensor Phase V: overcurrent or sensor defective
+21EF19	EME, internal error, Stromsensor Phase V: Wert unplausibel
+21EF1A	EME, internal error, Stromsensor Phase V, value range violation: Untere Schwelle
+21EF1B	EME, internal error, Stromsensor Phase V, value range violation: upper threshold
+21EF1D	EME, internal error, Stromsensor Phase V: Offset ausserhalb gultigen Bereichs (Ebene 1)
+21EF20	EME, Stromsensor Phase W: overcurrent or sensor defective
+21EF21	EME, internal error, Stromsensor Phase W: Wert unplausibel
+21EF22	EME, internal error, Stromsensor Phase W, value range violation: Untere Schwelle
+21EF23	EME, internal error, Stromsensor Phase W, value range violation: upper threshold
+21EF25	EME, internal error, Stromsensor Phase W: Offset ausserhalb gultigen Bereichs (Ebene 1)
 21EF30	EME, Phase U: Leistungsendstufe Lowside defekt oder Leitungsschluss
 21EF31	EME, Phase V: Leistungsendstufe Lowside defekt oder Leitungsschluss
 21EF32	EME, Phase W: Leistungsendstufe Lowside defekt oder Leitungsschluss
@@ -151,14 +151,14 @@
 21EF41	EME, E-Maschinenregelung, E-Maschine: Temperatur uber 1. Schwelle
 21EF42	EME, E-Maschinenregelung, E-Maschine: Temperatur uber 2. Schwelle
 21EF43	EME, E-Maschinenregelung, E-Maschine: Uberdrehzahl erkannt
-21EF44	EME, interner Fehler, Ebene 3: Watchdog Abschaltpfadtest fehlgeschlagen
-21EF46	EME, interner Fehler, Ebene 3: Endstufen-Test fehlgeschlagen
+21EF44	EME, internal error, Ebene 3: Watchdog Abschaltpfadtest fehlgeschlagen
+21EF46	EME, internal error, Ebene 3: Endstufen-Test fehlgeschlagen
 21EF48	Externer Crashsensor: Crash detektiert (KL30C)
 21EF4C	EME, Hochvoltzwischenkreis: Uberspannungsschutz des Pulswechselrichters (HW-Schwellenwerte)
 21EF4D	EME, Hochvoltzwischenkreis: Uberspannungsschutz des Pulswechselrichters (SW-Schwellenwerte)
 21EF4E	EME, Hochvoltzwischenkreis: Unterspannungsschutz des Pulswechselrichters (SW-Schwellenwerte)
-21EF4F	EWP5: Kommunikationsfehler
-21EF50	EWP5: Drehzahlabweichung
+21EF4F	EWP5: communication error
+21EF50	EWP5: speed deviation
 21EF51	EWP5, Leistungsreduzierung: Unter-/Ubertemperatur
 21EF52	EWP5, Leistungsreduzierung: Trockenlauf
 21EF53	EWP5: Abschaltung aufgrund Uberstrom/Uberspannung
@@ -170,7 +170,7 @@
 21EF83	EME, interner Fehler, DC/DC-Wandler: Kein Leistungstransfer - Zustand unplausibel
 21EF85	DSC, OBD: Bremssystem-Steuergerat - interner Hardware Fehler
 21EF86	DSC, OBD: Bremspedal Positionssensor Schaltkreis - Fehlfunktion oder Leitungsunterbrechung
-21EF87	DSC, OBD: Bremspedal Positionssensor - Unterspannung
+21EF87	DSC, OBD: Bremspedal Positionssensor - undervoltage
 21EF88	EME, interner Fehler, DC/DC, Temperatursensor der Hochvolt-Leistungsendstufe: Wert unplausibel
 21EF89	EME, interner Fehler, DC/DC, Temperatursensor der Niedervolt-Leistungsendstufe: Wert unplausibel
 21EF8A	EME, interner Fehler, DC/DC, Temperatursensor des Transformators: Wert unplausibel
@@ -193,13 +193,13 @@
 21EFAC	EME: Entlastungsanforderung an AEP
 21EFAD	EME: EA/AV/DA MSA und e-Fahren.
 21EFAE	EME: HV Abschaltung aufgrund der Entladeschutzfunktion
-21EFAF	EME, interner Fehler, Ebene 2: AKS aus Sicherheitsfunktion
-21EFB0	EME, interner Fehler, Ebene 2: Hochvolt aus Sicherheitsfunktion
-21EFB1	EME, interner Fehler, Ebene 2: Reset aus Sicherheitsfunktion
-21EFB2	EME, interner Fehler, Ebene 2: DCDC-Wandler im Standby aus Sicherheitsfunktion
-21EFB3	EME, interner Fehler, Ebene 2: Hochvolt Zwischenkreis entladen aus Sicherheitsfunktion
+21EFAF	EME, internal error, Ebene 2: AKS aus Sicherheitsfunktion
+21EFB0	EME, internal error, Ebene 2: Hochvolt aus Sicherheitsfunktion
+21EFB1	EME, internal error, Ebene 2: Reset aus Sicherheitsfunktion
+21EFB2	EME, internal error, Ebene 2: DCDC-Wandler im Standby aus Sicherheitsfunktion
+21EFB3	EME, internal error, Ebene 2: Hochvolt Zwischenkreis entladen aus Sicherheitsfunktion
 21EFB4	EME, interner Fehler, Ebene 2: Hochvolt Zwischenkreis Entladung verhindert aus Sicherheitsfunktion
-21EFB5	EME, interner Fehler, Ebene 2: PM-Grenzen aus Sicherheitsfunktion
+21EFB5	EME, internal error, Ebene 2: PM-Grenzen aus Sicherheitsfunktion
 21EFB6	SME, HV-Schutzoffner: Hochvolt im Betrieb abgefallen (KAT 7 Fehler der SME)
 21EFB7	EME, interner Fehler: Initialisierungsfehler (Interrupt Test)
 21EFB8	EME, interner Fehler: Initialisierungsfehler (Cache-Speicher)
@@ -208,69 +208,69 @@
 CF840A	EME, CAN: FA-CAN wurde getrennt
 CF8486	EME, CAN: A-CAN wurde getrennt
 CF8490	EME, CAN: H-CAN wurde getrennt
-CF8500	Botschaft (Winkel_Fahrpedal, FA-CAN, 0x0D9): Botschaftsfolgezahler fehlerhaft
-CF8501	Botschaft (Diagnose OBD Hybrid 1, FA-CAN, 0x416): Botschaftsfolgezahler fehlerhaft
-CF8504	Botschaft (Daten Antriebsstrang 2, FA-CAN, 0x3F9): Botschaftsfolgezahler fehlerhaft
+CF8500	Message (Winkel_Fahrpedal, FA-CAN, 0x0D9): message sequence counter faulty
+CF8501	Message (hybrid OBD diagnosis 1, FA-CAN, 0x416): message sequence counter faulty
+CF8504	Message (powertrain data 2, FA-CAN, 0x3F9): message sequence counter faulty
 CF8505	Botschaft (Anforderung Drehmoment Antrieb Hybrid, A-CAN, 0x0FF): Botschaftsfolgezahler fehlerhaft
-CF8506	Botschaft (Drehmoment Kurbelwelle 1, FA-CAN, 0x0A5): Botschaftsfolgezahler fehlerhaft
-CF8507	Botschaft (Drehmoment Kurbelwelle Hybrid, H-CAN, 0x10E): Botschaftsfolgezahler fehlerhaft
+CF8506	Message (Drehmoment Kurbelwelle 1, FA-CAN, 0x0A5): message sequence counter faulty
+CF8507	Message (Drehmoment Kurbelwelle Hybrid, H-CAN, 0x10E): message sequence counter faulty
 CF8509	Botschaft (Status Dynamisch Spannung Hochvoltspeicher, A-CAN, 0x182): Botschaftsfolgezahler fehlerhaft
 CF850B	Botschaft (Ladung Hochvoltspeicher, A-CAN, 0x404): Botschaftsfolgezahler fehlerhaft
-CF850D	Botschaft (Status Motor Start Auto, FA-CAN, 0x30B): Botschaftsfolgezahler fehlerhaft
+CF850D	Message (Status Motor Start Auto, FA-CAN, 0x30B): message sequence counter faulty
 CF850E	Botschaft (Anforderung Drehmoment Fahrerwunsch Hybrid, H-CAN, 0x10D): Botschaftsfolgezahler fehlerhaft
-CF850F	Botschaft (Daten Anzeige Getriebestrang, A-CAN, 0x3FD): Botschaftsfolgezahler fehlerhaft
-CF8600	Botschaft (Winkel_Fahrpedal, FA-CAN, 0x0D9): CRC der Nutzdaten fehlerhaft
+CF850F	Message (powertrain display data, A-CAN, 0x3FD): message sequence counter faulty
+CF8600	Message (Winkel_Fahrpedal, FA-CAN, 0x0D9): CRC of user data faulty
 CF8603	Botschaft (Anforderung Drehmoment Antrieb Hybrid, A-CAN, 0x0FF): CRC der Nutzdaten fehlerhaft
-CF8604	Botschaft (Drehmoment Kurbelwelle 1, FA-CAN, 0x0A5): CRC der Nutzdaten fehlerhaft
-CF8605	Botschaft (Drehmoment Kurbelwelle Hybrid, H-CAN, 0x10E): CRC der Nutzdaten fehlerhaft
+CF8604	Message (Drehmoment Kurbelwelle 1, FA-CAN, 0x0A5): CRC of user data faulty
+CF8605	Message (Drehmoment Kurbelwelle Hybrid, H-CAN, 0x10E): CRC of user data faulty
 CF8608	Botschaft (Ladung Hochvoltspeicher, A-CAN, 0x404): CRC der Nutzdaten fehlerhaft
 CF8609	Botschaft (Status Dynamisch Spannung Hochvoltspeicher, A-CAN, 0x182): CRC der Nutzdaten fehlerhaft
-CF860A	Botschaft (Daten Antriebsstrang 2, FA-CAN, 0x3F9): CRC der Nutzdaten fehlerhaft
-CF860B	Botschaft (Status Motor Start Auto, FA-CAN, 0x30B): CRC der Nutzdaten fehlerhaft
+CF860A	Message (powertrain data 2, FA-CAN, 0x3F9): CRC of user data faulty
+CF860B	Message (Status Motor Start Auto, FA-CAN, 0x30B): CRC of user data faulty
 CF860C	Botschaft (Anforderung Drehmoment Fahrerwunsch Hybrid, H-CAN, 0x10D): CRC der Nutzdaten fehlerhaft
-CF860D	Botschaft (Daten Anzeige Getriebestrang, A-CAN, , 0x3FD): CRC der Nutzdaten fehlerhaft
-CF8700	Botschaft (Aussentemperatur, FA-CAN, 0x2CA): Ausfall
-CF8701	Botschaft (Winkel_Fahrpedal, FA-CAN, 0x0D9): Ausfall
+CF860D	Message (powertrain display data, A-CAN, , 0x3FD): CRC of user data faulty
+CF8700	Message (outside temperature, FA-CAN, 0x2CA): failure
+CF8701	Message (Winkel_Fahrpedal, FA-CAN, 0x0D9): failure
 CF8702	Botschaft (Ist Drehzahl Rad ungesichert, FA-CAN, 0x254): Ausfall
 CF8703	Botschaft (Bordnetz Spannungswert, FA-CAN, 0x281): Ausfall
 CF8704	Botschaft (Steuerung Kuhlung Antrieb Elektrisch, A-CAN, 0x340): Ausfall
-CF8705	Botschaft (Steuerung Crashabschaltung EKP, FA-CAN, 0x135): Ausfall
-CF8706	Botschaft (Diagnose OBD Motor, FA-CAN, 0x397): Ausfall
-CF8707	Botschaft (Diagnose OBD Hybrid 1, FA-CAN, 0x416): Ausfall
-CF870A	Botschaft (Daten Anzeige Getriebestrang, A-CAN, 0x3FD): Ausfall
-CF870B	Botschaft (Daten Getriebestrang, FA-CAN, 0x1AF): Ausfall
-CF870C	Botschaft (Daten Antriebsstrang 1, FA-CAN, 0x3FB): Ausfall
-CF870D	Botschaft (Daten Antriebsstrang 2, FA-CAN, 0x3F9): Ausfall
-CF870E	Botschaft (Fahrzeugzustand, FA-CAN, 0x3A0): Ausfall
-CF870F	Botschaft (Identifikation Hochvoltspeicher, A-CAN, 0x363): Ausfall
-CF8710	Botschaft (Klemmen, FA-CAN, 0x12F): Ausfall
+CF8705	Message (EKP crash shutoff control, FA-CAN, 0x135): failure
+CF8706	Message (Diagnose OBD Motor, FA-CAN, 0x397): failure
+CF8707	Message (hybrid OBD diagnosis 1, FA-CAN, 0x416): failure
+CF870A	Message (powertrain display data, A-CAN, 0x3FD): failure
+CF870B	Message (powertrain data, FA-CAN, 0x1AF): failure
+CF870C	Message (powertrain data 1, FA-CAN, 0x3FB): failure
+CF870D	Message (powertrain data 2, FA-CAN, 0x3F9): failure
+CF870E	Message (vehicle condition, FA-CAN, 0x3A0): failure
+CF870F	Message (Identifikation Hochvoltspeicher, A-CAN, 0x363): failure
+CF8710	Message (terminals, FA-CAN, 0x12F): failure
 CF8711	Botschaft (Begrenzung Ladung Entladung Hochvoltspeicher, A-CAN, 0x2F5): Ausfall
 CF8712	Botschaft (Powermanagement Niederspannung, H-CAN, 0x3C9): Ausfall
-CF8713	Botschaft (Relativzeit, FA-CAN, 0x328): Ausfall
-CF8714	Botschaft (Freigabe Kuhlung Hochvoltspeicher, FA-CAN, 0x37B): Ausfall
-CF8715	Botschaft (Anforderung Klimaanlage, FA-CAN, 0x2F9): Ausfall
+CF8713	Message (relative time, FA-CAN, 0x328): failure
+CF8714	Message (high-voltage battery cooling enable, FA-CAN, 0x37B): failure
+CF8715	Message (A/C request, FA-CAN, 0x2F9): failure
 CF8716	Botschaft (Anforderung Drehmoment Antrieb Hybrid, A-CAN, 0x0FF): Ausfall
-CF8717	Botschaft (Status Gurt Kontakt Sitzbelegung, FA-CAN, 0x297): Ausfall
-CF8718	Botschaft (Status Getriebesteuergerat, A-CAN, 0x39A): Ausfall
-CF8719	Botschaft (Status Hochvoltspeicher 1, A-CAN, 0x1FA): Ausfall
-CF871A	Botschaft (Status Hybrid 2, A-CAN, 0x418): Ausfall
-CF871B	Botschaft (Status Stabilisierung DSC, FA-CAN, 0x173): Ausfall
-CF871C	Botschaft (Status Motor Start Auto, FA-CAN, 0x30B): Ausfall
-CF871E	Botschaft (Status Hochvoltspeicher 2, A-CAN, 0x112): Ausfall
-CF871F	Botschaft (ZV und Klappenzustand, FA-CAN, 0x2FC): Ausfall
-CF8720	Botschaft (SVC_IHKA, FA-CAN, 0x5F8): Ausfall
-CF8721	Botschaft (Drehmoment Kurbelwelle 1, FA-CAN, 0x0A5): Ausfall
-CF8722	Botschaft (Drehmoment Kurbelwelle Hybrid, H-CAN, 0x10E): Ausfall
-CF8724	Botschaft (Geschwindigkeit Fahrzeug, FA-CAN, 0x1A1): Ausfall
-CF8725	Botschaft (Radmoment Antrieb 4, FA-CAN, 0x0DC): Ausfall
+CF8717	Message (seat belt contact and seat occupancy status, FA-CAN, 0x297): failure
+CF8718	Message (transmission control unit status, A-CAN, 0x39A): failure
+CF8719	Message (Status Hochvoltspeicher 1, A-CAN, 0x1FA): failure
+CF871A	Message (Status Hybrid 2, A-CAN, 0x418): failure
+CF871B	Message (DSC stabilisation status, FA-CAN, 0x173): failure
+CF871C	Message (Status Motor Start Auto, FA-CAN, 0x30B): failure
+CF871E	Message (Status Hochvoltspeicher 2, A-CAN, 0x112): failure
+CF871F	Message (central locking and door/flap status, FA-CAN, 0x2FC): failure
+CF8720	Message (SVC_IHKA, FA-CAN, 0x5F8): failure
+CF8721	Message (Drehmoment Kurbelwelle 1, FA-CAN, 0x0A5): failure
+CF8722	Message (Drehmoment Kurbelwelle Hybrid, H-CAN, 0x10E): failure
+CF8724	Message (vehicle speed, FA-CAN, 0x1A1): failure
+CF8725	Message (wheel torque drive 4, FA-CAN, 0x0DC): failure
 CF8729	Botschaft (Status Dynamisch Spannung Hochvoltspeicher, A-CAN, 0x182): Ausfall
 CF872A	Botschaft (Ladung Hochvoltspeicher, A-CAN, 0x404): Ausfall
-CF872B	Botschaft (Status Betriebsart Hybrid 2, A-CAN, 0x41C): Ausfall
+CF872B	Message (Status Betriebsart Hybrid 2, A-CAN, 0x41C): failure
 CF872E	Botschaft (Anforderung Drehmoment Fahrerwunsch Hybrid, H-CAN, 0x10B): Ausfall
-CF8731	Botschaft (Konfiguration Schalter Fahrdynamik, FA-CAN, 0x3A7): Ausfall
-CF8732	Botschaft (Ist Bremsmoment Summe, FA-CAN, 0x0EF): Ausfall
-CF8733	Botschaft (Kilometerstand/Reichweite, FA-CAN, 0x330): Ausfall
+CF8731	Message (driving dynamics switch configuration, FA-CAN, 0x3A7): failure
+CF8732	Message (actual total brake torque, FA-CAN, 0x0EF): failure
+CF8733	Message (mileage/range, FA-CAN, 0x330): failure
 CF8734	Botschaft (OBD Anfrage Begrenzung Drehmoment, A-CAN, 0x41D): Ausfall
-CF8736	Botschaft (Drehmoment Kurbelwelle 3, A-CAN, 0x0A7): Ausfall
+CF8736	Message (Drehmoment Kurbelwelle 3, A-CAN, 0x0A7): failure
 CF8BFF	Dummy-DTC: Netzwerkfehler zum Testen
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

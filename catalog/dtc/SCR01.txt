@@ -15,7 +15,7 @@
 80518E	SCR Versorgungsspannung, obere Grenze uberschritten (DFC_BattUSRCMax)
 80518F	SCR Versorgungsspannung, untere Grenze unterschritten (DFC_BattUSRCMin)
 805190	Batteriespannung zu hoch, Endstufendiagnose deaktiviert (DFC_DevLibBattUHi)
-805191	Batteriespannung zu niedrig, Endstufendiagnose deaktiviert (DFC_DevLibBattULo)
+805191	Battery voltage too low, Endstufendiagnose deaktiviert (DFC_DevLibBattULo)
 805192	Ruckforderpumpe, Heizleistung zu gering (DFC_SCRPODUrSolPmpBkFlw)
 805193	Forderpumpe, Heizleistung zu gering (DFC_SCRPODUrSolnPmp)
 805194	Dosierventil, Leitungsunterbrechung (DFC_UDosVlvOL)
@@ -76,7 +76,7 @@
 8051ED	Fehlerpfad fur BMW nicht relevant und totbedatet (Klebendes Hauptrelais; nur Daimler) (DFC_MRlyStk )
 8051F0	SCR-Steuergerat intern, Fehler in der Plausibilisierung von Funktionsrechner und Uberwachungsmodul (DFC_MoCComErrCnt)
 8051F1	SCR-Steuergerat intern, Storung in der SPI-Kommunikation (DFC_MoCComSPI)
-8051F2	SCR-Steuergerat intern, Datensatzvariantenbezeichner ungultig (DFC_SSwtSVarMngDatasetIdErr)
+8051F2	SCR control unit internal, Datensatzvariantenbezeichner ungultig (DFC_SSwtSVarMngDatasetIdErr)
 8051F3	SCR-Steuergerat intern, Datensatzvariantenumschaltfehler (DFC_SSwtSVarMngDatasetSwtErr)
 8051F4	SCR-Steuergerat intern, EEPROM-Lesefehler des Codewortes (DFC_SSwtSVarMngEEPErr)
 8051F5	Software Reset (Fehlerpfade mit Eigenschaft sichtbar fur alle Tester; DFC_SWReset_0)
@@ -105,14 +105,14 @@
 80520D	SCR-Steuergerat intern (Endstufe Transferpumpe Ubertemperatur, DFC_SCRRlyUrRefillPmpOT)
 80520E	Transferpumpe, Kurzschluss nach Plus (DFC_SCRRlyUrRefillPmpSCB, Pin76)
 80520F	Transferpumpe, Kurschluss nach Masse (DFC_SCRRlyUrRefillPmpSCG, Pin76)
-805210	Dosierleitungsheizung, Physical Range Check high (DFC_UHtrPLPhysRngHiDiag)
-805211	Dosierleitungsheizung, Physical Range Check low (DFC_UHtrPLPhysRngLoDiag)
-805212	Dosierleitungsheizung, Signal Range Check high (DFC_UHtrPLSRCMaxDiag)
-805213	Dosierleitungsheizung, Signal Range Check low (DFC_UHtrPLSRCMinDiag)
-805214	Aktivtankheizung, Physical Range Check high (DFC_UHtrTnkPhyRngHiDiag)
-805215	Aktivtankheizung, Physical Range Check low (DFC_UHtrTnkPhyRngLoDiag)
-805216	Aktivtankheizung, Signal Range Check high (DFC_UHtrTnkSRCMaxDiag)
-805217	Aktivtankheizung, Signal Range Check low (DFC_UHtrTnkSRCMinDiag)
+805210	Dosing line heater, Physical Range Check high (DFC_UHtrPLPhysRngHiDiag)
+805211	Dosing line heater, Physical Range Check low (DFC_UHtrPLPhysRngLoDiag)
+805212	Dosing line heater, Signal Range Check high (DFC_UHtrPLSRCMaxDiag)
+805213	Dosing line heater, Signal Range Check low (DFC_UHtrPLSRCMinDiag)
+805214	Active tank heater, Physical Range Check high (DFC_UHtrTnkPhyRngHiDiag)
+805215	Active tank heater, Physical Range Check low (DFC_UHtrTnkPhyRngLoDiag)
+805216	Active tank heater, Signal Range Check high (DFC_UHtrTnkSRCMaxDiag)
+805217	Active tank heater, Signal Range Check low (DFC_UHtrTnkSRCMinDiag)
 805218	Levelsensor Passivtank, Signal Range Check max (DFC_UPasTnkCLSLvlSRCMax)
 805219	Levelsensor Passivtank, Signal Range Check min (DFC_UPasTnkCLSLvlSRCMin)
 80521A	Levelsensor Aktivtank, Signal Range Check max (DFC_UTnkCLSLvlSRCMax)
@@ -133,10 +133,10 @@
 80522C	SCR-Steuergerat intern (Steuergeratetemperatursenor Signal Range Check max, DFC_TECUSRCMax_1)
 80522D	SCR-Steuergerat intern (Steuergeratetemperatursenor Signal Range Check min, DFC_TECUSRCMin_0)
 80522E	SCR-Steuergerat intern (Steuergeratetemperatursenor Signal Range Check min, DFC_TECUSRCMin_1)
-80522F	Transferpumpe, Physikal Range Check high (DFC_UrRefillPmpPhyRngHiDiag)
-805230	Transferpumpe, Physikal Range Check low (DFC_UrRefillPmpPhyRngLoDiag)
-805231	Transferpumpe, Signal Range Check max (DFC_UrRefillPmpSRCMaxDiag)
-805232	Transferpumpe, Signal Range Check min (DFC_UrRefillPmpSRCMinDiag)
+80522F	Transfer pump, Physikal Range Check high (DFC_UrRefillPmpPhyRngHiDiag)
+805230	Transfer pump, Physikal Range Check low (DFC_UrRefillPmpPhyRngLoDiag)
+805231	Transfer pump, Signal Range Check max (DFC_UrRefillPmpSRCMaxDiag)
+805232	Transfer pump, Signal Range Check min (DFC_UrRefillPmpSRCMinDiag)
 805235	SCR-Steuergerat intern (ROE Sendebuffer voll, DFC_I14229_ROE_BufFull)
 805236	SCR-Steuergerat intern (ROE senden nicht erfolgreich, DFC_I14229_ROE_TxFailed)
 805237	Umgebungstemperatursensor am SCR Steuergerat, Physikal Range Check high (DFC_EnvTPRCMax)
@@ -186,38 +186,38 @@
 805267	Dosierventil klemmt geoffnet (DFC_SCRPODPlausUDosVlvOpenBlkd)
 805268	Plausibilitat Transferpumpe (DFC_SCRPODRefillPmp)
 CBCBFF	SCR-Steuergerat intern (DM_TEST_COM, DFC_I14229_ROETst_Netw)
-CBD400	Botschaft (Langsbeschleunigung Schwerpunkt, 0x199, DFC_ComENGATO) fehlt Empfanger SCR, Sender ICM QL
-CBD401	Botschaft (Querbeschleunigung Schwerpunkt, 0x19A, DFC_ComENGBTO) fehlt Empfanger SCR, Sender ICM QL
-CBD402	Botschaft (Neigung Fahrbahn, 0x163, DFC_ComENGCTO) fehlt Empfanger SCR, Sender ICM QL
-CBD403	Botschaft (Drehmoment Kurbelwelle 1, 0xA5, DFC_ComENGDTO) fehlt Empfanger SCR, Sender DME1
-CBD404	Botschaft (Geschwindigkeit Fahrzeug, 0x1A1, DFC_ComENGFTO) fehlt Empfanger SCR, Sender ICM QL
-CBD406	Botschaft (Daten Antriebsstrang 2, 0x3F9, DFC_ComENGJTO) fehlt Empfanger SCR, Sender DME1
-CBD407	Botschaft (Daten Antriebsstrang 1, 0x3FB, DFC_ComENGKTO) fehlt Empfanger SCR, Sender DME1
+CBD400	Message (longitudinal acceleration at centre of gravity, 0x199, DFC_ComENGATO) fehlt Empfanger SCR, Sender ICM QL
+CBD401	Message (lateral acceleration at centre of gravity, 0x19A, DFC_ComENGBTO) fehlt Empfanger SCR, Sender ICM QL
+CBD402	Message (road inclination, 0x163, DFC_ComENGCTO) fehlt Empfanger SCR, Sender ICM QL
+CBD403	Message (Drehmoment Kurbelwelle 1, 0xA5, DFC_ComENGDTO) fehlt Empfanger SCR, Sender DME1
+CBD404	Message (vehicle speed, 0x1A1, DFC_ComENGFTO) fehlt Empfanger SCR, Sender ICM QL
+CBD406	Message (powertrain data 2, 0x3F9, DFC_ComENGJTO) fehlt Empfanger SCR, Sender DME1
+CBD407	Message (powertrain data 1, 0x3FB, DFC_ComENGKTO) fehlt Empfanger SCR, Sender DME1
 CBD408	Botschaft (Bereitstellung Daten SCR, 0x188, DFC_ComENGMTO) fehlt Empfanger SCR, Sender DME1
 CBD409	Botschaft (Anforderung Bereitstellung SCR-Additiv, 0x84, DFC_ComENGNTO) fehlt Empfanger SCR, Sender DME1
-CBD40A	Botschaft (Aussentemperatur, 0x2CA, DFC_ComENGOTO) fehlt Empfanger SCR, Sender Kombi
-CBD40B	Botschaft (Relativzeit BN2020, 0x328, DFC_ComENGPTO) feghlt Empfanger SCR, Sender Kombi
-CBD40D	Botschaft (Langsbeschleunigung Schwerpunkt, 0x199, DFC_ComENGADLC) Signal ungultig
-CBD40E	Botschaft (Querbeschleunigung Schwerpunkt, 0x19A, DFC_ComENGBDLC) Signal ungultig
-CBD40F	Botschaft (Neigung Fahrbahn, 0x163, DFC_ComENGCDLC) Signal ungultig
-CBD410	Botschaft (Drehmoment Kurbelwelle 1, 0xA5, DFC_ComENGDDLC) Signal ungultig
-CBD411	Botschaft (Geschwindigkeit Fahrzeug, 0x1A1, DFC_ComENGFDLC) Signal ungultig
-CBD413	Botschaft (Daten Antriebsstrang 2, 0x3F9, DFC_ComENGJDLC) Signal ungultig
-CBD414	Botschaft (Daten Antriebsstrang 1, 0x3FB, DFC_ComENGKDLC) Signal ungultig
+CBD40A	Message (outside temperature, 0x2CA, DFC_ComENGOTO) fehlt Empfanger SCR, transmitter instrument cluster
+CBD40B	Message (Relativzeit BN2020, 0x328, DFC_ComENGPTO) feghlt Empfanger SCR, transmitter instrument cluster
+CBD40D	Message (longitudinal acceleration at centre of gravity, 0x199, DFC_ComENGADLC) Signal ungultig
+CBD40E	Message (lateral acceleration at centre of gravity, 0x19A, DFC_ComENGBDLC) Signal ungultig
+CBD40F	Message (road inclination, 0x163, DFC_ComENGCDLC) Signal ungultig
+CBD410	Message (Drehmoment Kurbelwelle 1, 0xA5, DFC_ComENGDDLC) Signal ungultig
+CBD411	Message (vehicle speed, 0x1A1, DFC_ComENGFDLC) Signal ungultig
+CBD413	Message (powertrain data 2, 0x3F9, DFC_ComENGJDLC) Signal ungultig
+CBD414	Message (powertrain data 1, 0x3FB, DFC_ComENGKDLC) Signal ungultig
 CBD415	Botschaft (Bereitstellung Daten SCR, 0x188, DFC_ComENGMDLC) Signal ungultig
 CBD416	Botschaft (Anforderung Bereitstellung SCR-Additiv, 0x84, DFC_ComENGNDLC) Signal ungultig
-CBD417	Botschaft (Aussentemperatur, 0x2CA, DFC_ComENGODLC) Signal ungultig
-CBD418	Botschaft (Relativzeit BN2020, 0x328, DFC_ComENGPDLC) Signal ungultig
+CBD417	Message (outside temperature, 0x2CA, DFC_ComENGODLC) Signal ungultig
+CBD418	Message (Relativzeit BN2020, 0x328, DFC_ComENGPDLC) Signal ungultig
 CBD41A	Botschaft (Temperatur Daten Motor, 0x2CB, DFC_ComENGQTO) fehlt Empfanger SCR, Sender DME1
 CBD41B	Botschaft (Temperatur Daten Motor, 0x2CB, DFC_ComENGQDLC) Signal ungultig
-CBD41C	Botschaft (Fahrzeugtyp, 0x388, DFC_ComENGRTO) fehlt Empfanger SCR, Sender CAS
-CBD41D	Botschaft (Klemmen, 0x12F, DFC_ComENGSTO) fehlt Empfanger SCR, Sender CAS
-CBD41E	Botschaft (Fahrzeugtyp, 0x388, DFC_ComENGRDLC) Signal fehlt
-CBD41F	Botschaft (Klemmen, 0x12F, DFC_ComENGSDLC) Signal fehlt
-CBD420	Botschaft (Kilometerstand, 0x330, DFC_ComENGTTO) fehlt Empfanger SCR, Sender Kombi
-CBD421	Botschaft (Kilometerstand, 0x330, DFC_ComENGTDLC) Signal ungultig
-CBD422	Botschaft (Relativzeit, 0x328, DFC_ComCtrSecInt) fehlt Empfanger SCR, Sender Kombi
+CBD41C	Message (Fahrzeugtyp, 0x388, DFC_ComENGRTO) fehlt Empfanger SCR, Sender CAS
+CBD41D	Message (terminals, 0x12F, DFC_ComENGSTO) fehlt Empfanger SCR, Sender CAS
+CBD41E	Message (Fahrzeugtyp, 0x388, DFC_ComENGRDLC) Signal fehlt
+CBD41F	Message (terminals, 0x12F, DFC_ComENGSDLC) Signal fehlt
+CBD420	Message (Kilometerstand, 0x330, DFC_ComENGTTO) fehlt Empfanger SCR, transmitter instrument cluster
+CBD421	Message (Kilometerstand, 0x330, DFC_ComENGTDLC) Signal ungultig
+CBD422	Message (relative time, 0x328, DFC_ComCtrSecInt) fehlt Empfanger SCR, transmitter instrument cluster
 CBEC00	Signal (Luftdruck_Motor_Antrieb in Botschaft 0x3FB; DFC_EnvPSig) wird nicht empfangen
 CBEC01	Signal (TEMP_EX in Botschaft 0x2CA; DFC_EnvTSig) wird nicht empfangen
 CBEC03	Signalfehler Klemme 15 (DFC_T15Sig)
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

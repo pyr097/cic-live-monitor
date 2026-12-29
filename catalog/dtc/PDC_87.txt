@@ -1,4 +1,4 @@
-009E28	Fehlerort: SG intern
+009E28	Fault location: control unit internal
 009E2B	Fehlerort: Wandlerfehler HL
 009E2C	Fehlerort: Wandlerfehler HR
 009E2D	Fehlerort: Wandlerfehler HML
@@ -19,5 +19,5 @@
 009E3C	Fehlerort: Lautsprecher hinten
 009E3D	Fehlerort: Lautesprecher vorne
 009E40	Fehlerort: EEPROM Parameterfehler
-00E204	Fehlerort: CAN-Low, Physikalischer Busfehler
-00E207	Fehlerort: CAN-Controller, Bus off
+00E204	Fault location: CAN-Low, physical bus fault
+00E207	Fault location: CAN-Controller, Bus off

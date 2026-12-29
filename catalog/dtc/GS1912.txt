@@ -190,4 +190,4 @@
 00CF2D	Message Monitoring DSC controller
 00CF2E	Invalid Data Received from Automatic Stability Control 5
 00CF2F	Message Monitoring Automatic Stability Control 5
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

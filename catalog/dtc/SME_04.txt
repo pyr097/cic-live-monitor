@@ -2,9 +2,9 @@
 02FF07	Dummy-DTC: Applikationsfehler zum Testen
 21F000	Interlock Leitung unterbrochen
 21F001	Interlock Leitung: Kurzschluss auf Versorgung 12V
-21F002	Interlock Leitung: Kurzschluss nach Masse
+21F002	Interlock line: short circuit to ground
 21F003	Interlock Wechselsignal wird nicht generiert
-21F004	Interlock Leitung: Allgemeiner Fehler
+21F004	Interlock line: general fault
 21F005	Interlock Leitung: Durchfuhrungsfehler
 21F006	VCC_5V ausserhalb des gultigen Bereichs (oben)
 21F007	VCC_5V ausserhalb des gultigen Bereichs (unten)
@@ -21,7 +21,7 @@
 21F019	EME, interner Fehler: ROM-Fehler im Betrieb
 21F01A	EME, interner Fehler: RAM-Initialisierung fehlgeschlagen
 21F01B	EME, interner Fehler: RAM-Fehler im Betrieb
-21F01C	EME, interner Fehler: EEPROM defekt
+21F01C	EME, internal error: EEPROM defective
 21F030	EME, Versorgungsspannung: Spannung zu hoch / interner Sensor defekt
 21F032	EME, Versorgungsspannung: Spannung zu niedrig / interner Sensor defekt / Masseanschluss fehlt
 21F034	EME, Software: Inkompatible Softwareversion programmiert
@@ -107,7 +107,7 @@
 21F0B8	Ebene 3: Safety-relevante Interlock Daten sind korumpiert
 21F0B9	Ebene 3: Safety-relevante Daten der Batterielast-Uberwachung sind korumpiert
 21F0BA	Ebene 3: Batterielastueberwachung wird nicht mehr korrekt durchgefuehrt
-21F0BB	EME, interner Fehler, Ebene 3: Reset durch externes Uberwachungsmodul
+21F0BB	EME, internal error, Ebene 3: Reset durch externes Uberwachungsmodul
 21F0D1	Kuhlkreislauf Temperatur Sensor Rohwert ausserhalb des gultigen Bereichs (unten)
 21F0D2	Kuhlkreislauf Temperatur Sensor Rohwert ausserhalb des gultigen Bereichs (oben)
 21F0E0	Batterie Temperatur Sensor 1 unplausibel / fehlerhaft
@@ -182,16 +182,16 @@
 21F187	Level 3: Safety-relevante Daten der Uberwachung sind korumpiert
 21F189	HV Strom Datenubertragung fehlerhaft
 21F18A	HV Spannung Datenubertragung fehlerhaft
-CAC400	Botschaft (Steuerung Crashabschaltung EKP, FA-CAN, 0x135): Ausfall
-CAC401	Botschaft (Fahrzeugzustand, FA-CAN, 0x3A0): Ausfall
-CAC402	Botschaft (Klemmen, FA-CAN, 0x12F): Ausfall
-CAC403	Botschaft (Relativzeit, FA-CAN, 0x328): Ausfall
-CAC404	Botschaft (Freigabe Kuhlung Hochvoltspeicher, FA-CAN, 0x37B): Ausfall
-CAC405	Botschaft (ZV und Klappenzustand, FA-CAN, 0x2FC): Ausfall
+CAC400	Message (EKP crash shutoff control, FA-CAN, 0x135): failure
+CAC401	Message (vehicle condition, FA-CAN, 0x3A0): failure
+CAC402	Message (terminals, FA-CAN, 0x12F): failure
+CAC403	Message (relative time, FA-CAN, 0x328): failure
+CAC404	Message (high-voltage battery cooling enable, FA-CAN, 0x37B): failure
+CAC405	Message (central locking and door/flap status, FA-CAN, 0x2FC): failure
 CAC406	Zeituberschreitung von CAN-Botschaft KILOMETERSTAND
-CAC407	Botschaft (Geschwindigkeit Fahrzeug, FA-CAN, 0x1A1): Ausfall
+CAC407	Message (vehicle speed, FA-CAN, 0x1A1): failure
 CAC40A	Zeituberschreitung von CAN-Botschaft ST_MOT_1
-CAC40C	Botschaft (Aussentemperatur, FA-CAN, 0x2CA): Ausfall
+CAC40C	Message (outside temperature, FA-CAN, 0x2CA): failure
 CAC40D	Zeituberschreitung von CAN-Botschaft DT_PT_1
 CAC40E	Zeituberschreitung von CAN-Botschaft DT_PT_2
 CAC40F	Zeituberschreitung von CAN-Botschaft TORQ_CRSH_1
@@ -200,4 +200,4 @@ CAC411	Zahler von CAN-Botschaft ST_MOT_1 fehlerhaft
 CAC412	Zeituberschreitung von CAN-BotschaftST_DCDC
 CAC486	Sub-Hybrid CAN Bus Off
 CACBFF	Dummy-DTC: Netzwerkfehler zum Testen
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

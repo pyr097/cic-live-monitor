@@ -1,6 +1,6 @@
 009C48	Motor Frischluft/Umluft links
 009C49	Motor Frischluft/Umluft rechts
-009C4A	Motor Entfrostung
+009C4A	Motor, defrost
 009C4B	Motor Beluftung links
 009C4C	Motor Beluftung rechts
 009C4D	Motor Kaltluft
@@ -16,13 +16,13 @@
 009C59	Poti rechts
 009C5A	Poti mitte
 009C5B	Innentemperaturfuhler
-009C5C	Verdampfertemperaturfuhler
+009C5C	Evaporator temperature sensor
 009C5D	Monitor Drucksensor-Versorgung
-009C5E	Drucksensor
-009C60	Fuhler Warmetauscher rechts
+009C5E	Pressure sensor
+009C60	Heat exchanger sensor right
 009C65	Stromsense Treiberversorgung
 009C66	Stromsense f. OL-Versorgung
-009C67	Fuhler Warmetauscher links
+009C67	Heat exchanger sensor left
 009C68	Beluftungstemperaturfuhler
 009C69	Schichtung Fondpoti
 009C6A	Solarsensor links
@@ -31,29 +31,29 @@
 009C6D	Monitor Sonnensensor-Versorgung
 009C6E	Monitor Fondpotiversorgung
 009C6F	Monitor Beschlagsensor Versorgung
-009C77	Zusatzwasserpumpe
+009C77	Auxiliary water pump
 009C78	Spritzdusenheizung
 009C79	Wasserventil links
 009C7A	Wasserventil rechts
-009C7B	Innenfuehlergeblaese
+009C7B	Interior sensor blower
 009C7C	KMV-Sperrventil
-009C7E	Heckscheibenheizung
+009C7E	Rear window heating
 009C7F	Checksumme EEPROM
 009CA7	Energiesparmode aktiv
-00E704	K-Can physikalischer Busfehler
+00E704	K-CAN physical bus fault
 00E705	K-CAN Bus High Leitungsfehler
 00E706	LIN-Busfehler
 00E707	CAN-Controller, Bus Off
-00E714	Botschaft(KCAN: Powermanagement Batteriespannung, 3BE)
-00E715	Botschaft(KCAN: Kilometerstand/Reichweite, 330)
-00E716	Botschaft(KCAN: Powermanagement Verbrauchersteuerung, 3B3)
-00E717	Botschaft(KCAN: Relativzeit, 328)
-00E718	Botschaft(KCAN: Warmestrom Motor, 1B6)
-00E719	Botschaft(KCAN: Motordaten, 1D0)
-00E71A	Botschaft(KCAN: Klemmenstatus, 130)
-00E71B	Botschaft(KCAN: Aussentemperatur, 2CA)
-00E71C	Botschaft(KCAN: Geschwindigkeit, 1A0)
+00E714	Message (KCAN: power management battery voltage, 3BE)
+00E715	Message (KCAN: Kilometerstand/Reichweite, 330)
+00E716	Message (KCAN: power management consumer control, 3B3)
+00E717	Message (KCAN: Relativzeit, 328)
+00E718	Message (KCAN: Warmestrom Motor, 1B6)
+00E719	Message (KCAN: Motordaten, 1D0)
+00E71A	Message (KCAN: Klemmenstatus, 130)
+00E71B	Message (KCAN: outside temperature, 2CA)
+00E71C	Message (KCAN: Geschwindigkeit, 1A0)
 00E71D	Botschaft(KCAN: Status Klima SH/ZH Zusatzwasserpumpe, 2EC)
-00E71E	Botschaft(KCAN: Drehmoment 3, AA)
-00E71F	Botschaft(KCAN: Dimmung, 202)
-00FFFF	unbekannter Fehlerort
+00E71E	Message (KCAN: Drehmoment 3, AA)
+00E71F	Message (KCAN: dimming, 202)
+00FFFF	Unknown fault location

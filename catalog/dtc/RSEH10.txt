@@ -1,10 +1,10 @@
 022600	Energiesparmode aktiv
-02FF26	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
-B7FC00	Berechnungsfehler von dem Navigationsrechner
+02FF26	Dummy fault memory entry in component fault range, for test purposes only
+B7FC00	Calculation error from the navigation computer
 B7FC02	Rechtes Display: Hardware-Error: Ausfall Temperatursensor
 B7FC03	Rechtes Display: Hardware-Error: Ausfall UmgebungshelligkeitsSensor
-B7FC08	Video Eingang 1: kein Video- oder Sync-Signal vorhanden
-B7FC09	Video Eingang 2: kein Video- oder Sync-Signal vorhanden
+B7FC08	Video Eingang 1: no video or sync signal present
+B7FC09	Video Eingang 2: no video or sync signal present
 B7FC0D	Rechtes Display: Hardware-Error: Fehler Betriebsspannungsmesspfad
 B7FC0E	Rechtes Display: Hardware-Error: Ausfall CID-Kommunikation
 B7FC0F	Rechtes Display: Hardware-Error: Ausfall Backlight-LEDs
@@ -14,26 +14,26 @@ B7FC12	Rechtes Display: Ubertemperatur: Abschaltung Backlight
 B7FC13	Rechtes Display: Uberspannung Vcc
 B7FC14	Rechtes Display: Unterspannung Vcc
 B7FC15	Rechtes Display: Configuration-Error: CID-Variante nicht kompatibel
-B7FC16	DVD Laufwerk Hardware Fehler
-B7FC17	Rechtes Display: Bilddaten ungultig oder fehlerhaft
+B7FC16	DVD drive hardware fault
+B7FC17	Rechtes Display: image data invalid or faulty
 B7FC18	DVD Medium Fehler
 B7FC19	ATC Test negativ: DVD Laufwerk defekt
-B7FC1E	Lufter Fehler
+B7FC1E	Fan fault
 B7FC1F	Linkes Display: Hardware-Error: Ausfall Temperatursensor
 B7FC20	Interner Temperaturfehler
 B7FC22	Linkes Display: Hardware-Error: Ausfall UmgebungshelligkeitsSensor
-B7FC23	Externe Unterspannung
-B7FC24	Externe Uberspannung
+B7FC23	External undervoltage
+B7FC24	External overvoltage
 B7FC25	Ethernet Verbindung RSE High zur Head-Unit: Link Status von dem Ethernet Treiber nicht ok
-B7FC26	Codierungsfehler Arbeitsbereich
+B7FC26	Coding error, operating range
 B7FC27	Codierungsfehler Master Bereich
-B7FC28	Codierung: Steuergerat ist nicht codiert
-B7FC29	Codierung: Codierung passt nicht zum Fahrzeug
-B7FC2A	Codierung: Fehler bei Codierung aufgetreten
-B7FC2B	Codierung: Signatur fur Daten ungultig
+B7FC28	Coding: control unit is not coded
+B7FC29	Coding: coding does not match the vehicle
+B7FC2A	Coding: error occurred during coding
+B7FC2B	Coding: data signature invalid
 B7FC2C	Linkes Display: Hardware-Error: Fehler Betriebsspannungsmesspfad
-B7FC2D	Hauptplatine Hardware Fehler
-B7FC2E	Flash File System fehlerhaft
+B7FC2D	Main board hardware fault
+B7FC2E	Flash file system faulty
 B7FC34	Linkes Display: Hardware-Error: Ausfall CID-Kommunikation
 B7FC35	Linkes Display: Hardware-Error: Ausfall Backlight-LEDs
 B7FC36	Linkes Display: Hardware-Error: Checksummenfehler CID-Flashdaten
@@ -42,7 +42,7 @@ B7FC38	Linkes Display: Ubertemperatur: Abschaltung Backlight
 B7FC39	Linkes Display: Uberspannung Vcc
 B7FC3A	Linkes Display: Unterspannung Vcc
 B7FC3B	Linkes Display: Configuration-Error: CID-Variante nicht kompatibel
-B7FC3C	Linkes Display: Bilddaten ungultig oder fehlerhaft
+B7FC3C	Linkes Display: image data invalid or faulty
 B7FC40	Rechtes KLEER Modul: Selbstdiagnose fehlerhaft
 B7FC41	Linkes KLEER Modul: Selbstdiagnose fehlerhaft
 B7FC42	Der Taster des linken Displays ist verklemmt.
@@ -52,10 +52,10 @@ B7FC46	Eine kritische Recovery funktion wurde aktiviert
 B7FC47	USB-VBUS Verbindung RSE zur USB Benutzer Schnittstelle: Kurzschluss nach Masse
 B7FC48	Telnet/SSH Mode aktiv
 B7FCFF	UWB Dummy RSE
-D2843F	MOST: Empfanger hat Nachricht nicht abgenommen
+D2843F	MOST: receiver did not accept message
 D28440	Reset
-D28442	Abschaltung Ubertemperatur
-D28444	MOST: Ring wacht nicht auf
+D28442	Overtemperature shutdown
+D28444	MOST: ring does not wake up
 D28445	MOST: Reset
-D28BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
-FFFFFF	unbekannter Fehlerort
+D28BFF	Dummy fault memory entry in network fault range, for test purposes only
+FFFFFF	Unknown fault location

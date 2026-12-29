@@ -5,10 +5,10 @@
 010563	HCP: Batterie Uberspannung erkannt
 01061A	HCP: Ruckmeldung der Momente vom Bremssteuergerat (SBA) via CAN Bus HCP unplausibel
 01061B	HCP: Unplausibilitat Drehhmoment Fahranforderung mit HCP-intern berechnetem Moment.
-0107A3	HCP: Getriebe. Kupplung C1 im stufenlosen Getriebesystem unberechtigt geschlossen in Betriebsart EVT2
-0107A5	HCP: Getriebe. Kupplung C2 im stufenlosen Getriebesystem unberechtigt geschlossen in Betriebsart EVT1
-0107A7	HCP: Getriebe. Kupplung C3 im stufenlosen Getriebesystem unberechtigt geschlossen in Betriebsart EVT2
-0107A9	HCP: Getriebe. Kupplung C4 im stufenlosen Getriebesystem unberechtigt geschlossen in Betriebsart EVT2
+0107A3	HCP: transmission. clutch C1 in continuously variable gear system wrongly closed in operating mode EVT2
+0107A5	HCP: transmission. clutch C2 in continuously variable gear system wrongly closed in operating mode EVT1
+0107A7	HCP: transmission. clutch C3 in continuously variable gear system wrongly closed in operating mode EVT2
+0107A9	HCP: transmission. clutch C4 in continuously variable gear system wrongly closed in operating mode EVT2
 010A02	HIM: Kuhlkreislauf PEB, Temperatursensor Kuhlmittelaustritt, Kurzschluss nach Masse
 010A03	HIM: Kuhlkreislauf PEB, Temperatursensor Kuhlmittelaustritt, Kurzschluss nach Plus
 010A0C	BPCM: Hochvoltkontaktuberwachung (High Voltage Interlock Loop), Kurzschluss nach Masse oder Leitungsunterbrechung
@@ -35,9 +35,9 @@
 010A80	BPCM: Hochvoltbatterie defekt, Innenwiderstand uber Schwellenwert
 010A93	MCPA: PEB-interner Kuhlkreislauf Fehler Kuhlmittelfluss
 010A95	BPCM: Hochvoltbatterie Sicherung defekt
-010A9C	BPCM:Temperatursensor 1, Wert unplausibel
-010A9D	BPCM:Temperatursensor 1, Wert unter Sollwert
-010A9E	BPCM:Temperatursensor 1, Wert uber Sollwert
+010A9C	BPCM: temperature sensor 1, value implausible
+010A9D	BPCM: temperature sensor 1, Wert unter Sollwert
+010A9E	BPCM: temperature sensor 1, Wert uber Sollwert
 010AA6	BPCM: Isolationsuberwachung Fehler
 010ABB	BPCM: interne Spannungsmessung, Wert unplausibel
 010ABC	BPCM: interne Spannungsmessung, Wert unter Sollwert
@@ -45,110 +45,110 @@
 010AC0	BPCM: interne Strommessung, Wert unplausibel
 010AC1	BPCM: interne Strommessung, Wert unter Sollwert
 010AC2	BPCM: interne Strommessung, Wert uber Sollwert
-010AC6	BPCM:Temperatursensor 2, Wert unplausibel
-010AC7	BPCM:Temperatursensor 2, Wert unter Sollwert
-010AC8	BPCM:Temperatursensor 2, Wert uber Sollwert
-010ACB	BPCM:Temperatursensor 3, Wert unplausibel
-010ACC	BPCM:Temperatursensor 3, Wert unter Sollwert
-010ACD	BPCM:Temperatursensor 3, Wert uber Sollwert
+010AC6	BPCM: temperature sensor 2, value implausible
+010AC7	BPCM: temperature sensor 2, Wert unter Sollwert
+010AC8	BPCM: temperature sensor 2, Wert uber Sollwert
+010ACB	BPCM: temperature sensor 3, value implausible
+010ACC	BPCM: temperature sensor 3, Wert unter Sollwert
+010ACD	BPCM: temperature sensor 3, Wert uber Sollwert
 010ADC	BPCM: Hochvoltbatterie Pluspol Schutz, 12-V-Treiber, Kurzschluss nach 12-V-Versorgung
 010AE0	BPCM: Hochvoltbatterie Minuspol Schutz, 12-V-Treiber, Kurzschluss nach 12-V-Versorgung
 010AE7	BPCM: Hochvoltbatterie Vorbelastung Schutz, 12-V-Treiber, Kurzschluss nach 12-V-Versorgung
-010AE9	BPCM:Temperatursensor 4, Wert unplausibel
-010AEA	BPCM:Temperatursensor 4, Wert unter Sollwert
-010AEB	BPCM:Temperatursensor 4, Wert uber Sollwert
+010AE9	BPCM: temperature sensor 4, value implausible
+010AEA	BPCM: temperature sensor 4, Wert unter Sollwert
+010AEB	BPCM: temperature sensor 4, Wert uber Sollwert
 010AEE	MCPA: PEB-interner Inverter Phase U Leistungstransistor Temperatur Bereichsunter-/ uberschreitung
 010AEF	MCPA: PEB-interner Inverter Phase U Leistungstransistor Temperatursensor Kurzschluss nach Masse
 010AF0	MCPA: PEB-interner Inverter Phase U Leistungstransistor Temperatursensor Kurzschluss nach Plus oder Leitungsunterbrechung
 010AF3	MCPB: PEB-interner Inverter Phase U Leistungstransistor Temperatur Bereichsunter-/ uberschreitung
 010AF4	MCPB: PEB-interner Inverter Phase U Leistungstransistor Temperatursensor Kurzschluss nach Masse
 010AF5	MCPB: PEB-interner Inverter Phase U Leistungstransistor Temperatursensor Kurzschluss nach Plus oder Leitungsunterbrechung
-010AFA	BPCM: Hochvoltbatterie, Unterspannung
-010AFB	BPCM: Hochvoltbatterie, Uberspannung
+010AFA	BPCM: Hochvoltbatterie, undervoltage
+010AFB	BPCM: Hochvoltbatterie, overvoltage
 010B0A	EMPI: Spannungsversorgung (14V) Spannung zu niedrig.
 010B0B	EMPI: Spannungsversorgung (14V) Spannung zu hoch.
 010B0D	EMPI: PEB-interner Steuergeratefehler Inverter Hardware oder Treiberlogik defekt.
 010B15	BPCM: externe Spannungsmessung, Wert unplausibel
 010B16	BPCM: externe Spannungsmessung, Wert unter Sollwert
 010B17	BPCM: externe Spannungsmessung, Wert uber Sollwert
-010B3C	BPCM: Hochvoltbatterie Zellenblock 1, Spannungswert unplausibel
-010B3D	BPCM: Hochvoltbatterie Zellenblock 1, Spannungswert unter Sollwert
-010B3E	BPCM: Hochvoltbatterie Zellenblock 1, Spannungswert uber Sollwert
-010B41	BPCM: Hochvoltbatterie Zellenblock 2, Spannungswert unplausibel
-010B42	BPCM: Hochvoltbatterie Zellenblock 2, Spannungswert unter Sollwert
-010B43	BPCM: Hochvoltbatterie Zellenblock 2, Spannungswert uber Sollwert
-010B46	BPCM: Hochvoltbatterie Zellenblock 3, Spannungswert unplausibel
-010B47	BPCM: Hochvoltbatterie Zellenblock 3, Spannungswert unter Sollwert
-010B48	BPCM: Hochvoltbatterie Zellenblock 3, Spannungswert uber Sollwert
-010B4B	BPCM: Hochvoltbatterie Zellenblock 4, Spannungswert unplausibel
-010B4C	BPCM: Hochvoltbatterie Zellenblock 4, Spannungswert unter Sollwert
-010B4D	BPCM: Hochvoltbatterie Zellenblock 4, Spannungswert uber Sollwert
-010B50	BPCM: Hochvoltbatterie Zellenblock 5, Spannungswert unplausibel
-010B51	BPCM: Hochvoltbatterie Zellenblock 5, Spannungswert unter Sollwert
-010B52	BPCM: Hochvoltbatterie Zellenblock 5, Spannungswert uber Sollwert
-010B55	BPCM: Hochvoltbatterie Zellenblock 6, Spannungswert unplausibel
-010B56	BPCM: Hochvoltbatterie Zellenblock 6, Spannungswert unter Sollwert
-010B57	BPCM: Hochvoltbatterie Zellenblock 6, Spannungswert uber Sollwert
-010B5A	BPCM: Hochvoltbatterie Zellenblock 7, Spannungswert unplausibel
-010B5B	BPCM: Hochvoltbatterie Zellenblock 7, Spannungswert unter Sollwert
-010B5C	BPCM: Hochvoltbatterie Zellenblock 7, Spannungswert uber Sollwert
-010B5F	BPCM: Hochvoltbatterie Zellenblock 8, Spannungswert unplausibel
-010B60	BPCM: Hochvoltbatterie Zellenblock 8, Spannungswert unter Sollwert
-010B61	BPCM: Hochvoltbatterie Zellenblock 8, Spannungswert uber Sollwert
-010B64	BPCM: Hochvoltbatterie Zellenblock 9, Spannungswert unplausibel
-010B65	BPCM: Hochvoltbatterie Zellenblock 9, Spannungswert unter Sollwert
-010B66	BPCM: Hochvoltbatterie Zellenblock 9, Spannungswert uber Sollwert
-010B69	BPCM: Hochvoltbatterie Zellenblock 10, Spannungswert unplausibel
-010B6A	BPCM: Hochvoltbatterie Zellenblock 10, Spannungswert unter Sollwert
-010B6B	BPCM: Hochvoltbatterie Zellenblock 10, Spannungswert uber Sollwert
-010B6E	BPCM: Hochvoltbatterie Zellenblock 11, Spannungswert unplausibel
-010B6F	BPCM: Hochvoltbatterie Zellenblock 11, Spannungswert unter Sollwert
-010B70	BPCM: Hochvoltbatterie Zellenblock 11, Spannungswert uber Sollwert
-010B73	BPCM: Hochvoltbatterie Zellenblock 12, Spannungswert unplausibel
-010B74	BPCM: Hochvoltbatterie Zellenblock 12, Spannungswert unter Sollwert
-010B75	BPCM: Hochvoltbatterie Zellenblock 12, Spannungswert uber Sollwert
-010B78	BPCM: Hochvoltbatterie Zellenblock 13, Spannungswert unplausibel
-010B79	BPCM: Hochvoltbatterie Zellenblock 13, Spannungswert unter Sollwert
-010B7A	BPCM: Hochvoltbatterie Zellenblock 13, Spannungswert uber Sollwert
-010B7D	BPCM: Hochvoltbatterie Zellenblock 14, Spannungswert unplausibel
-010B7E	BPCM: Hochvoltbatterie Zellenblock 14, Spannungswert unter Sollwert
-010B7F	BPCM: Hochvoltbatterie Zellenblock 14, Spannungswert uber Sollwert
-010B82	BPCM: Hochvoltbatterie Zellenblock 15, Spannungswert unplausibel
-010B83	BPCM: Hochvoltbatterie Zellenblock 15, Spannungswert unter Sollwert
-010B84	BPCM: Hochvoltbatterie Zellenblock 15, Spannungswert uber Sollwert
-010B87	BPCM: Hochvoltbatterie Zellenblock 16, Spannungswert unplausibel
-010B88	BPCM: Hochvoltbatterie Zellenblock 16, Spannungswert unter Sollwert
-010B89	BPCM: Hochvoltbatterie Zellenblock 16, Spannungswert uber Sollwert
-010B8C	BPCM: Hochvoltbatterie Zellenblock 17, Spannungswert unplausibel
-010B8D	BPCM: Hochvoltbatterie Zellenblock 17, Spannungswert unter Sollwert
-010B8E	BPCM: Hochvoltbatterie Zellenblock 17, Spannungswert uber Sollwert
-010B91	BPCM: Hochvoltbatterie Zellenblock 18, Spannungswert unplausibel
-010B92	BPCM: Hochvoltbatterie Zellenblock 18, Spannungswert unter Sollwert
-010B93	BPCM: Hochvoltbatterie Zellenblock 18, Spannungswert uber Sollwert
-010B96	BPCM: Hochvoltbatterie Zellenblock 19, Spannungswert unplausibel
-010B97	BPCM: Hochvoltbatterie Zellenblock 19, Spannungswert unter Sollwert
-010B98	BPCM: Hochvoltbatterie Zellenblock 19, Spannungswert uber Sollwert
-010B9B	BPCM: Hochvoltbatterie Zellenblock 20, Spannungswert unplausibel
-010B9C	BPCM: Hochvoltbatterie Zellenblock 20, Spannungswert unter Sollwert
-010B9D	BPCM: Hochvoltbatterie Zellenblock 20, Spannungswert uber Sollwert
-010BA0	BPCM: Hochvoltbatterie Zellenblock 21, Spannungswert unplausibel
-010BA1	BPCM: Hochvoltbatterie Zellenblock 21, Spannungswert unter Sollwert
-010BA2	BPCM: Hochvoltbatterie Zellenblock 21, Spannungswert uber Sollwert
-010BA5	BPCM: Hochvoltbatterie Zellenblock 22, Spannungswert unplausibel
-010BA6	BPCM: Hochvoltbatterie Zellenblock 22, Spannungswert unter Sollwert
-010BA7	BPCM: Hochvoltbatterie Zellenblock 22, Spannungswert uber Sollwert
-010BAA	BPCM: Hochvoltbatterie Zellenblock 23, Spannungswert unplausibel
-010BAB	BPCM: Hochvoltbatterie Zellenblock 23, Spannungswert unter Sollwert
-010BAC	BPCM: Hochvoltbatterie Zellenblock 23, Spannungswert uber Sollwert
-010BAF	BPCM: Hochvoltbatterie Zellenblock 24, Spannungswert unplausibel
-010BB0	BPCM: Hochvoltbatterie Zellenblock 24, Spannungswert unter Sollwert
-010BB1	BPCM: Hochvoltbatterie Zellenblock 24, Spannungswert uber Sollwert
-010BB4	BPCM: Hochvoltbatterie Zellenblock 25, Spannungswert unplausibel
-010BB5	BPCM: Hochvoltbatterie Zellenblock 25, Spannungswert unter Sollwert
-010BB6	BPCM: Hochvoltbatterie Zellenblock 25, Spannungswert uber Sollwert
-010BB9	BPCM: Hochvoltbatterie Zellenblock 26, Spannungswert unplausibel
-010BBA	BPCM: Hochvoltbatterie Zellenblock 26, Spannungswert unter Sollwert
-010BBB	BPCM: Hochvoltbatterie Zellenblock 26, Spannungswert uber Sollwert
+010B3C	BPCM: Hochvoltbatterie Zellenblock 1, voltage value implausible
+010B3D	BPCM: Hochvoltbatterie Zellenblock 1, voltage value below setpoint
+010B3E	BPCM: Hochvoltbatterie Zellenblock 1, voltage value above setpoint
+010B41	BPCM: Hochvoltbatterie Zellenblock 2, voltage value implausible
+010B42	BPCM: Hochvoltbatterie Zellenblock 2, voltage value below setpoint
+010B43	BPCM: Hochvoltbatterie Zellenblock 2, voltage value above setpoint
+010B46	BPCM: Hochvoltbatterie Zellenblock 3, voltage value implausible
+010B47	BPCM: Hochvoltbatterie Zellenblock 3, voltage value below setpoint
+010B48	BPCM: Hochvoltbatterie Zellenblock 3, voltage value above setpoint
+010B4B	BPCM: Hochvoltbatterie Zellenblock 4, voltage value implausible
+010B4C	BPCM: Hochvoltbatterie Zellenblock 4, voltage value below setpoint
+010B4D	BPCM: Hochvoltbatterie Zellenblock 4, voltage value above setpoint
+010B50	BPCM: Hochvoltbatterie Zellenblock 5, voltage value implausible
+010B51	BPCM: Hochvoltbatterie Zellenblock 5, voltage value below setpoint
+010B52	BPCM: Hochvoltbatterie Zellenblock 5, voltage value above setpoint
+010B55	BPCM: Hochvoltbatterie Zellenblock 6, voltage value implausible
+010B56	BPCM: Hochvoltbatterie Zellenblock 6, voltage value below setpoint
+010B57	BPCM: Hochvoltbatterie Zellenblock 6, voltage value above setpoint
+010B5A	BPCM: Hochvoltbatterie Zellenblock 7, voltage value implausible
+010B5B	BPCM: Hochvoltbatterie Zellenblock 7, voltage value below setpoint
+010B5C	BPCM: Hochvoltbatterie Zellenblock 7, voltage value above setpoint
+010B5F	BPCM: Hochvoltbatterie Zellenblock 8, voltage value implausible
+010B60	BPCM: Hochvoltbatterie Zellenblock 8, voltage value below setpoint
+010B61	BPCM: Hochvoltbatterie Zellenblock 8, voltage value above setpoint
+010B64	BPCM: Hochvoltbatterie Zellenblock 9, voltage value implausible
+010B65	BPCM: Hochvoltbatterie Zellenblock 9, voltage value below setpoint
+010B66	BPCM: Hochvoltbatterie Zellenblock 9, voltage value above setpoint
+010B69	BPCM: Hochvoltbatterie Zellenblock 10, voltage value implausible
+010B6A	BPCM: Hochvoltbatterie Zellenblock 10, voltage value below setpoint
+010B6B	BPCM: Hochvoltbatterie Zellenblock 10, voltage value above setpoint
+010B6E	BPCM: Hochvoltbatterie Zellenblock 11, voltage value implausible
+010B6F	BPCM: Hochvoltbatterie Zellenblock 11, voltage value below setpoint
+010B70	BPCM: Hochvoltbatterie Zellenblock 11, voltage value above setpoint
+010B73	BPCM: Hochvoltbatterie Zellenblock 12, voltage value implausible
+010B74	BPCM: Hochvoltbatterie Zellenblock 12, voltage value below setpoint
+010B75	BPCM: Hochvoltbatterie Zellenblock 12, voltage value above setpoint
+010B78	BPCM: Hochvoltbatterie Zellenblock 13, voltage value implausible
+010B79	BPCM: Hochvoltbatterie Zellenblock 13, voltage value below setpoint
+010B7A	BPCM: Hochvoltbatterie Zellenblock 13, voltage value above setpoint
+010B7D	BPCM: Hochvoltbatterie Zellenblock 14, voltage value implausible
+010B7E	BPCM: Hochvoltbatterie Zellenblock 14, voltage value below setpoint
+010B7F	BPCM: Hochvoltbatterie Zellenblock 14, voltage value above setpoint
+010B82	BPCM: Hochvoltbatterie Zellenblock 15, voltage value implausible
+010B83	BPCM: Hochvoltbatterie Zellenblock 15, voltage value below setpoint
+010B84	BPCM: Hochvoltbatterie Zellenblock 15, voltage value above setpoint
+010B87	BPCM: Hochvoltbatterie Zellenblock 16, voltage value implausible
+010B88	BPCM: Hochvoltbatterie Zellenblock 16, voltage value below setpoint
+010B89	BPCM: Hochvoltbatterie Zellenblock 16, voltage value above setpoint
+010B8C	BPCM: Hochvoltbatterie Zellenblock 17, voltage value implausible
+010B8D	BPCM: Hochvoltbatterie Zellenblock 17, voltage value below setpoint
+010B8E	BPCM: Hochvoltbatterie Zellenblock 17, voltage value above setpoint
+010B91	BPCM: Hochvoltbatterie Zellenblock 18, voltage value implausible
+010B92	BPCM: Hochvoltbatterie Zellenblock 18, voltage value below setpoint
+010B93	BPCM: Hochvoltbatterie Zellenblock 18, voltage value above setpoint
+010B96	BPCM: Hochvoltbatterie Zellenblock 19, voltage value implausible
+010B97	BPCM: Hochvoltbatterie Zellenblock 19, voltage value below setpoint
+010B98	BPCM: Hochvoltbatterie Zellenblock 19, voltage value above setpoint
+010B9B	BPCM: Hochvoltbatterie Zellenblock 20, voltage value implausible
+010B9C	BPCM: Hochvoltbatterie Zellenblock 20, voltage value below setpoint
+010B9D	BPCM: Hochvoltbatterie Zellenblock 20, voltage value above setpoint
+010BA0	BPCM: Hochvoltbatterie Zellenblock 21, voltage value implausible
+010BA1	BPCM: Hochvoltbatterie Zellenblock 21, voltage value below setpoint
+010BA2	BPCM: Hochvoltbatterie Zellenblock 21, voltage value above setpoint
+010BA5	BPCM: Hochvoltbatterie Zellenblock 22, voltage value implausible
+010BA6	BPCM: Hochvoltbatterie Zellenblock 22, voltage value below setpoint
+010BA7	BPCM: Hochvoltbatterie Zellenblock 22, voltage value above setpoint
+010BAA	BPCM: Hochvoltbatterie Zellenblock 23, voltage value implausible
+010BAB	BPCM: Hochvoltbatterie Zellenblock 23, voltage value below setpoint
+010BAC	BPCM: Hochvoltbatterie Zellenblock 23, voltage value above setpoint
+010BAF	BPCM: Hochvoltbatterie Zellenblock 24, voltage value implausible
+010BB0	BPCM: Hochvoltbatterie Zellenblock 24, voltage value below setpoint
+010BB1	BPCM: Hochvoltbatterie Zellenblock 24, voltage value above setpoint
+010BB4	BPCM: Hochvoltbatterie Zellenblock 25, voltage value implausible
+010BB5	BPCM: Hochvoltbatterie Zellenblock 25, voltage value below setpoint
+010BB6	BPCM: Hochvoltbatterie Zellenblock 25, voltage value above setpoint
+010BB9	BPCM: Hochvoltbatterie Zellenblock 26, voltage value implausible
+010BBA	BPCM: Hochvoltbatterie Zellenblock 26, voltage value below setpoint
+010BBB	BPCM: Hochvoltbatterie Zellenblock 26, voltage value above setpoint
 010BBD	BPCM: Hochvoltbatterie, Spannungsabweichung zwischen den Zellenblocken uber Sollwert
 010BD2	MCPA: PEB-interner Inverter Phase V Leistungstransistor Temperatur Bereichsunter-/ uberschreitung
 010BD3	MCPA: PEB-interner Inverter Phase V Leistungstransistor Temperatursensor Kurzschluss nach Masse
@@ -293,7 +293,7 @@
 011A71	EMPI: PEB-interner Steuergeratefehler Bereichsuberschreitung Sensorwert Stromsensor. Leitungsunterbrechung oder Kurzschluss nach Plus.
 011A74	EMPI: PEB-interner Steuergeratefehler Bereichsunterschreitung Sensorwert Spannungssensor. Leitungsunterbrechung oder Kurzschluss nach Masse.
 011A75	EMPI: PEB-interner Steuergeratefehler Bereichsuberschreitung Sensorwert Spannungssensor. Leitungsunterbrechung oder Kurzschluss nach Plus.
-011ABE	BPCM: Ubertemperatur, 2. Schwellenwert uberschritten
+011ABE	BPCM: overtemperature, 2. Schwellenwert uberschritten
 011AC6	MCPA: Verlust Drehzahlsignal des Kurbelwellensensor im Verbrennungsmotor (Signal benotigt von Komfortfunktion Aufstartverhalten)
 011AC7	MCPA: Unplausibilitat Drehzahlsignal des Kurbelwellensensor im Verbrennungsmotor (Signal benotigt von Komfortfunktion Aufstartverhalten)
 011ADC	MCPB: PEB-interne Steuerung EEPROM Fehler
@@ -369,7 +369,7 @@
 011B45	BPCM: Hochvoltbatterie Pluspol- und Vorbelastungs-Schutz, Kontakte kleben
 011B46	BPCM: Hochvoltbatterie Minuspol Schutz, Kontakt klebt
 011B47	BPCM: Hochvoltsicherheit, Diagnosefunktion deaktiviert
-011B48	BPCM: Kuhlmittelpumpe, Drehzahl unplausibel
+011B48	BPCM: coolant pump, speed implausible
 011B4A	HCP: Hybridantriebs-Steuergerat, interner Fehler Shift by Wire Uberwachung
 011B4B	HCP: Unterspannung Hochvoltbordnetz erkannt. Mogliche Ursache in Hochvoltbatterie
 011B4C	HCP: Uberspannung Hochvoltbordnetz erkannt. Mogliche Ursache in Hochvoltbatterie
@@ -407,8 +407,8 @@
 015050	SBA: Bremssystem Simulator Einheit - elektrischer Fehler des Drucksensors
 015051	SBA: Bremssystem Simulator Einheit - elektrischer Fehler des Ventils
 015052	SBA: Bremssystem Simulator Einheit - allgemeiner Fehler
-015062	SBA: Bremspedalwinkelsensor - Kurzschluss nach Masse
-015063	SBA: Bremspedalwinkelsensor, Kurzschluss nach Plus
+015062	SBA: Bremspedalwinkelsensor - short circuit to ground
+015063	SBA: Bremspedalwinkelsensor, short circuit to positive
 015067	SBA: Bremspedalwinkelsensor Uberspannung
 015068	SBA: Bremspedalwinkelsensor Unterspannung
 015069	SBA: Bremspedalwinkelsensor Initialisierung
@@ -421,7 +421,7 @@
 015082	SBA: Steuergerat: Interner Fehler (Hardware)
 01C073	HCP: HL-CAN Bus Leitungsfehler
 01C074	HCP: HS-CAN Bus Leitungsfehler
-01D800	BPCM: Kuhlmittelpumpe, Kommunikationsverlust
+01D800	BPCM: coolant pump, Kommunikationsverlust
 01D801	HCP: Botschaft vom Steuergerat DME uber HL-CAN fehlt
 01D802	HCP: Botschaft vom Steuergerat TCM (Hybrid-Getriebesteuerung) fehlt
 01D803	HCP: Botschaft vom Steuergerat BPCM (Hybrid-Hochvoltbatterie) fehlt
@@ -453,4 +453,4 @@
 01D892	EMPI: Botschaft vom Steuergerat TCM (Hybrid-Getriebesteuerung) auf HL-CAN fehlt
 01D89B	MCPB: Botschaft vom Steuergerat TCM (Hybrid-Getriebesteuerung) uber CAN-Bus fehlt
 01D89C	MCPA: Botschaft vom Steuergerat TCM (Hybrid-Getriebesteuerung) uber CAN-Bus fehlt
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

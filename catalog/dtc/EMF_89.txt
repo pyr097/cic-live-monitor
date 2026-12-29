@@ -6,36 +6,36 @@
 006011	Feststellmotor rechts mechanischer Fehler
 006012	Feststellmotor links mechanische Reibung zu gross oder mechanischer Fehler
 006013	Feststellmotor rechts mechanische Reibung zu gross oder mechanischer Fehler
-006015	Steuergerat nicht codiert
-006016	Interner Steuergeratefehler - Systemfunktionstest
+006015	Control unit not coded
+006016	Internal control unit fault - Systemfunktionstest
 006017	Rolluberwachungslimit wurde erreicht
-006018	Bedienelement Leitung 1 - Kurzschluss gegen U-Batt
+006018	Operating element line 1 - short circuit to battery voltage
 006019	Bedienelement Leitung 1 - Leitungsunterbrechung oder Kurzschluss gegen Masse
-00601A	Bedienelement Leitung 1 - Leitungsunterbrechung
-00601B	Bedienelement Leitung 2 - Kurzschluss gegen U-Batt
-00601C	Bedienelement Leitung 2 - Kurzschluss gegen Masse
-00601D	Bedienelement Leitung 2 - Leitungsunterbrechung
-00601E	Bedienelement Leitung 3 - Kurzschluss gegen U-Batt
-00601F	Bedienelement Leitung 3 - Kurzschluss gegen Masse
-006020	Bedienelement Leitung 3 - Leitungsunterbrechung
-006021	Bedienelement Leitung 4 - Kurzschluss gegen U-Batt
-006022	Bedienelement Leitung 4 - Kurzschluss gegen Masse
-006023	Bedienelement Leitung 4 - Leitungsunterbrechung
-006024	Bedienelement Leitung 5 - Kurzschluss gegen U-Batt
-006025	Bedienelement Leitung 5 - Kurzschluss gegen Masse
-006026	Bedienelement Leitung 5 - Leitungsunterbrechung
+00601A	Operating element line 1 - open circuit
+00601B	Operating element line 2 - short circuit to battery voltage
+00601C	Operating element line 2 - short circuit to ground
+00601D	Operating element line 2 - open circuit
+00601E	Operating element line 3 - short circuit to battery voltage
+00601F	Operating element line 3 - short circuit to ground
+006020	Operating element line 3 - open circuit
+006021	Operating element line 4 - short circuit to battery voltage
+006022	Operating element line 4 - short circuit to ground
+006023	Operating element line 4 - open circuit
+006024	Operating element line 5 - short circuit to battery voltage
+006025	Operating element line 5 - short circuit to ground
+006026	Operating element line 5 - open circuit
 006027	Bedienelement fur elektrische Feststellbremse - mehr als ein Leitungssignal nicht gultig
 006028	Bedienelement fur elektrische Feststellbremse - unstabiler Zustand
 006029	Bedienelement fur elektrische Feststellbremse - permanent betatigt
 00602A	Bedienelement fur elektrische Feststellbremse - nicht vorhanden
 00602B	Bedienelement fur elektrische Feststellbremse - unplausibles Signal
-00602C	Weckleitung - Kurzschluss gegen Masse
+00602C	Wake-up line - short circuit to ground
 00602D	Weckleitung unplausibel
 00602E	Funktionsbeleuchtung Bedienelement - Kurzschluss gegen U-Batt
 00602F	Funktionsbeleuchtung Bedienelement - Kurzschluss gegen Masse
-006030	Versorgungsspannung - Unterspannung erkannt
-006031	Versorgungsspannung - Uberspannung erkannt
-006032	Versorgungsspannung - Leitungsunterbrechung
+006030	Supply voltage - undervoltage detected
+006031	Supply voltage - overvoltage detected
+006032	Supply voltage - open circuit
 006033	Funktionseinschrankung durch Unterspannung
 006034	Funktionseinschrankung durch Uberspannung
 006035	Feststellmotor links Spannungsversorgung - Signal oder Wert oberhalb der Schwelle
@@ -127,4 +127,4 @@
 00D3B6	Botschaft GESCHWINDIGKEIT_RAD (ID:0xCE) - Fehler in DLC
 00D3B7	Botschaft KILOMETERSTAND (ID:0x330) - Timeout
 00D3B8	Botschaft KILOMETERSTAND (ID:0x330) - Fehler in DLC
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

@@ -47,8 +47,8 @@
 002749	Lambda probe before Kat, evaluation component in the control unit Bank 2
 00274A	Lambda sensor pump current mismatch errors before Kat Bank 1
 00274B	Lambda sensor pump current mismatch errors before Kat Bank 2
-00274E	Lambda probe error Nernstleitung before Kat Bank 1
-00274F	Lambda probe error Nernstleitung before Kat Bank 2
+00274E	Oxygen sensor Nernst line error before cat bank 1
+00274F	Oxygen sensor Nernst line error before cat bank 2
 002750	Lambda probe error pump current line before Kat Bank 1
 002751	Lambda probe error pump current line before Kat Bank 2
 002752	INDEX_66_INJ
@@ -127,7 +127,7 @@
 0027A3	Oil pressure switch electrical diagnostic
 0027A4	Tank ventilation valve 1 function test
 0027A5	INDEX_149_INJ
-0027A6	Tank ventilation valve 1 electric diagnosis
+0027A6	Tank ventilation valve 1 electrical diagnosis
 0027A7	INDEX_151_INJ
 0027A8	Controller internally monitoring level 2
 0027A9	crankshaft sensor
@@ -309,7 +309,7 @@
 002B70	INDEX_120_IGN
 002B71	INDEX_121_IGN
 002B72	Transmission oil pump
-002B73	Hinterachsgetriebetemperatursensor
+002B73	Rear axle transmission temperature sensor
 002B74	INDEX_124_IGN
 002B75	INDEX_125_IGN
 002B76	INDEX_126_IGN

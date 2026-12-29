@@ -26,4 +26,4 @@
 00CB58	CTR_VA_BYPA_COLD (Bypass kalt)
 00CB59	Botschaft HCP25 (2A5h) Timeout
 00CB5A	Netzwerkaktivitaet bei ausgeschalteten Weckleitungen
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

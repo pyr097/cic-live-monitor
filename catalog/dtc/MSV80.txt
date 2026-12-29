@@ -22,38 +22,38 @@
 002A07	secondary air valve, mechanics
 002A12	DMTL solenoid valve control
 002A13	DMTL leak diagnosis pump control
-002A15	Tankentluftungs- and purge air fine leak
-002A16	Tankentluftungs- and purge air Feinstleck
+002A15	Tank ventilation and purge air fine leak
+002A16	Tank ventilation and purge air very small leak
 002A17	DMTL, system error
-002A18	DMTL, Heating: Control
+002A18	DMTL, Heating: control
 002A19	tank ventilation valve actuation
 002A1A	tank ventilation system function
 002A1B	gas cap
 002A1C	tank level, plausibility
 002A22	tank level, correlation
-002A30	valvetronic, Exzenterwellensensor: Power supply
-002A31	Valvetronic, Exzenterwellensensor: Leadership
+002A30	Valvetronic, eccentric shaft sensor: Power supply
+002A31	Valvetronic, eccentric shaft sensor: Leadership
 002A32	Valvetronic, Exzenterwellensensor reference
-002A33	Valvetronic, Exzenterwellensensor: Leadership
+002A33	Valvetronic, eccentric shaft sensor: Leadership
 002A34	Valvetronic, Exzenterwellensensor reference
-002A35	Valvetronic, Exzenterwellensensor: Leadership
+002A35	Valvetronic, eccentric shaft sensor: Leadership
 002A36	Valvetronic, Exzenterwellensensor reference
-002A37	Valvetronic, Exzenterwellensensor: Plausibility
+002A37	Valvetronic, eccentric shaft sensor: Plausibility
 002A38	Valvetronic servomotor: binding or open circuit
 002A39	Valvetronic, adjustment
 002A3A	Valvetronic, internal error
 002A3C	Valvetronic relay control
-002A3D	Valvetronic servomotor: Control
+002A3D	Valvetronic servomotor: control
 002A3E	Valvetronic servomotor: Overload
 002A3F	valvetronic, actuator: Power supply
 002A40	Valvetronic, thermal overload protection
 002A41	valvetronic, electrical overload protection
 002A42	Valvetronic position on restart: Plausibility
-002A43	Valvetronic, thermal overload protection: Warning threshold
+002A43	Valvetronic, thermal overload protection: warning threshold
 002A44	Valvetronic, power limitation
 002A45	Valvetronic servomotor: Plausibility
 002A46	Valvetronic, adaptation
-002A47	Valvetronic, Exzenterwellensensor: Plausibility
+002A47	Valvetronic, eccentric shaft sensor: Plausibility
 002A48	Valvetronic, plausibility: Temperature
 002A49	valvetronic, mechanically
 002A4A	Valvetronic servomotor
@@ -83,8 +83,8 @@
 002AA3	camshaft sensor outlet gap loss
 002AA4	intake camshaft position monitoring
 002AA5	exhaust camshaft position monitoring
-002AA8	variable intake system servomotor: Control
-002AA9	variable intake system servomotor 2: Control
+002AA8	Variable intake system servomotor: control
+002AA9	Variable intake system servomotor 2: control
 002AAA	variable intake system, plausibility
 002AAB	variable intake system, self-diagnosis
 002AAC	variable intake system 2, self-diagnosis
@@ -137,15 +137,15 @@
 002C6D	lambda probe after catalyst aging
 002C6E	lambda probe downstream of the catalyst 2, Aging
 002C73	lambda probe on the catalyst, signal
-002C74	lambda probe downstream of the catalyst 2, Signal
+002C74	Lambda probe downstream of the catalyst 2, signal
 002C75	lambda probe on the catalyst, signal
-002C76	lambda probe downstream of the catalyst 2, Signal
+002C76	Lambda probe downstream of the catalyst 2, signal
 002C77	lambda probe on the catalyst, signal
-002C78	lambda probe downstream of the catalyst 2, Signal
+002C78	Lambda probe downstream of the catalyst 2, signal
 002C79	lambda probe on the catalyst, signal
-002C7A	lambda probe downstream of the catalyst 2, Signal
+002C7A	Lambda probe downstream of the catalyst 2, signal
 002C7B	lambda probe on the catalyst, signal
-002C7C	lambda probe downstream of the catalyst 2, Signal
+002C7C	Lambda probe downstream of the catalyst 2, signal
 002C7E	lambda probe on the catalyst, trimming control
 002C7F	lambda probe downstream of the catalyst 2, trimming control
 002C9C	lambda probe heating before catalyst activation
@@ -189,7 +189,7 @@
 002D1F	accelerator pedal module, pedal sensor potentiometer signal
 002D20	accelerator pedal module, pedal sensor, plausibility between signal 1 and signal 2
 002D27	air mass meter
-002D28	differential pressure sensor, suction tube: Signal
+002D28	Differential pressure sensor, suction tube: signal
 002D29	differential pressure sensor, intake manifold: Plausibility
 002D2A	differential pressure sensor, intake manifold: Adaptation
 002D50	DME, internal error: monitoring cruise control
@@ -203,7 +203,7 @@
 002D59	DME, internal error: monitoring actual torque
 002D5A	monitoring motor torque limiting
 002D5C	DME, internal error: Monitoring Hardware
-002D5F	DME, internal error: Reset
+002D5F	DME, internal error: reset
 002D67	DME, internal error: Monitoring processors
 002DB5	vehicle speed control signal
 002DB6	cruise control, multifunction steering wheel switch
@@ -217,13 +217,13 @@
 002DCC	message from ASC / DSC missing, ASC 1
 002DCD	message from ASC / DSC missing ASC 3
 002DCE	message from ASC / DSC missing ASC 4
-002DD0	message of the instrument cluster is missing, I-Kombi 2
-002DD1	message of the instrument cluster is missing, I-Kombi 3
+002DD0	Message of the instrument cluster is missing, instrument cluster 2
+002DD1	Message of the instrument cluster is missing, instrument cluster 3
 002DD2	message of lumbar control device is missing, LWS
 002DD3	message from SMG control unit is missing, SMG 1
 002DE0	message of the electric fuel pump is missing, EKP
-002DE1	tank level sensor: Signal
-002DE2	tank level sensor: Signal
+002DE1	Tank level sensor: signal
+002DE2	Tank level sensor: signal
 002DE3	g 0x2DE3 message of the instrument cluster, I-combi 7
 002DE4	tank level sensor, left: signal
 002DE5	tank level sensor, right: signal
@@ -284,10 +284,10 @@
 002EE0	coolant temperature sensor, signal
 002EE1	coolant temperature sensor, plausibility
 002EE2	coolant temperature sensor plausibility signal constant
-002EE3	coolant temperature sensor, plausibility: Gradient
+002EE3	Coolant temperature sensor, plausibility: gradient
 002EE6	coolant temperature sensor, measuring range
 002EEA	temperature sensor radiator outlet, signal
-002EEB	temperature sensor radiator outlet, plausibility, Gradient
+002EEB	Temperature sensor radiator outlet, plausibility, gradient
 002EEC	temperature sensor radiator outlet, plausibility
 002EF4	map-controlled thermostat, mechanics
 002EF5	map-controlled thermostat, control
@@ -328,13 +328,13 @@
 002F76	atmospheric pressure sensor signal
 002F77	ambient pressure sensor, plausibility
 002F7B	oil pressure switch, plausibility
-002F7E	Motorabstellzeit, plausibility
-002F7F	Motorabstellzeit, plausibility
-002F80	Motorabstellzeit, plausibility
-002F81	Motorabstellzeit, time counter combi - time counter DME, comparison
-002F82	Motorabstellzeit, time counter combi - time counter DME, comparison
-002F83	Motorabstellzeit, time counter combi - time counter DME, comparison
-002F84	Motorabstellzeit, time counter combi - time counter DME, comparison
+002F7E	Engine off time, plausibility
+002F7F	Engine off time, plausibility
+002F80	Engine off time, plausibility
+002F81	Engine off time, time counter combi - time counter DME, comparison
+002F82	Engine off time, time counter combi - time counter DME, comparison
+002F83	Engine off time, time counter combi - time counter DME, comparison
+002F84	Engine off time, time counter combi - time counter DME, comparison
 002F85	DME, internal fault: internal temperature sensor signal
 002F8F	accelerator and brake pedal module, plausibility
 002F91	speed limitation when the vehicle
@@ -399,7 +399,7 @@
 00CDAE	message (time / date, 2F8)
 00CDAF	message (Status trailers, 2E4)
 00CDB0	message (display transmission data 1D2)
-00CDB1	message (status Zentralveriegelung, 2FC)
+00CDB1	Message (central locking status, 2FC)
 00CDB3	message (torque demand steering, B9)
 00CDB4	message (transmission data 3, 3B1) is missing
 00CDB5	PT CAN communication error

@@ -25,7 +25,7 @@
 009C60	Schichtungstemperatur rechts
 009C61	Reserve 5
 009C62	Verdampfertemperaturfuehler
-009C63	Drucksensor
+009C63	Pressure sensor
 009C64	AUC-Sensor
 009C65	Temp. Waermetauscher links
 009C66	Temp. Waermetauscher rechts
@@ -44,12 +44,12 @@
 009C73	Poti Fondschichtung rechts
 009C74	Poti Fondgeblaese links
 009C75	Poti Fondgeblaese rechts
-009C76	Zusatzwasserpumpe
+009C76	Auxiliary water pump
 009C77	Kaeltemittelverdichter
 009C78	Wischerablagenheizung
 009C79	Wasserventil links
 009C7A	Wasserventil rechts
-009C7B	Innenfuehlergeblaese
+009C7B	Interior sensor blower
 009C7C	KMV Sperrventil
 009C7D	Heckrollo
 009C7E	Treiber-Reserve 1
@@ -72,8 +72,8 @@
 009C97	KCAN: Powermanagement Batteriespannung ( PM )
 009C98	KCAN: Stand/Zuheizer ( SH/ZH )
 009CA7	Energiesparmode aktiv
-00E704	CAN-Low, Physikalischer Busfehler
+00E704	CAN-Low, physical bus fault
 00E705	Netzwerkmanagementfehler
 00E706	MUX4-Busfehler
 00E707	Controller, Bus Off
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

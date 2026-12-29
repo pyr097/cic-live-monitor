@@ -1,36 +1,36 @@
 021800	Energiesparmode aktiv
 02FF18	Test Diagnosemaster
-40D001	Drucksensor Kupplung 1: hangt
-40D002	Drucksensor Kupplung 1: Offset
-40D004	Drucksensor Kupplung 1: Kurzschluss
-40D008	Drucksensor Kupplung 1: Kabelbruch
+40D001	Clutch pressure sensor 1: hangt
+40D002	Clutch pressure sensor 1: Offset
+40D004	Clutch pressure sensor 1: short circuit
+40D008	Clutch pressure sensor 1: Kabelbruch
 40D108	Referenzmoment Kupplung 1: zu hoch
-40D201	Drucksensor Kupplung 2: hangt
-40D202	Drucksensor Kupplung 2: Offset
-40D204	Drucksensor Kupplung 2: Kurzschluss
-40D208	Drucksensor Kupplung 2: Kabelbruch
-40D304	Druckvergleich Kupplung 1: Druck zu niedrig
-40D308	Druckvergleich Kupplung 1: Druck zu hoch
-40D404	Druckvergleich Kupplung 2: Druck zu niedrig
-40D408	Druckvergleich Kupplung 2: Druck zu hoch
-40D502	Regelventil PV1: Kurzschluss in Endstufe
+40D201	Clutch pressure sensor 2: hangt
+40D202	Clutch pressure sensor 2: Offset
+40D204	Clutch pressure sensor 2: short circuit
+40D208	Clutch pressure sensor 2: Kabelbruch
+40D304	Pressure comparison clutch 1: pressure too low
+40D308	Pressure comparison clutch 1: pressure too high
+40D404	Pressure comparison clutch 2: pressure too low
+40D408	Pressure comparison clutch 2: pressure too high
+40D502	Control valve PV1: short circuit in output stage
 40D504	Regelventil PV1: Kabelbruch
-40D508	Regelventil PV1: Kurzschluss
-40D602	Regelventil PV2: Kurzschluss in Endstufe
+40D508	Regelventil PV1: short circuit
+40D602	Control valve PV2: short circuit in output stage
 40D604	Regelventil PV2: Kabelbruch
-40D608	Regelventil PV2: Kurzschluss
-40D702	Regelventil PV3: Kurzschluss in Endstufe
+40D608	Regelventil PV2: short circuit
+40D702	Control valve PV3: short circuit in output stage
 40D704	Regelventil PV3: Kabelbruch
-40D708	Regelventil PV3: Kurzschluss
-40D802	Regelventil PV4: Kurzschluss in Endstufe
+40D708	Regelventil PV3: short circuit
+40D802	Control valve PV4: short circuit in output stage
 40D804	Regelventil PV4: Kabelbruch
-40D808	Regelventil PV4: Kurzschluss
-40D902	Regelventil PV6: Kurzschluss in Endstufe
+40D808	Regelventil PV4: short circuit
+40D902	Control valve PV6: short circuit in output stage
 40D904	Regelventil PV6: Kabelbruch
-40D908	Regelventil PV6: Kurzschluss
-40DA02	Regelventil PV7: Kurzschluss in Endstufe
+40D908	Regelventil PV6: short circuit
+40DA02	Control valve PV7: short circuit in output stage
 40DA04	Regelventil PV7: Kabelbruch
-40DA08	Regelventil PV7: Kurzschluss
+40DA08	Regelventil PV7: short circuit
 40DB01	Kuhlung: kein Kuhlol oder kein Kuhlstrom
 40DC01	Sensor fur Kuhloltemperatur: Default (Modell+5C)
 40DE01	Temperatur Kupplung: Phase Rot
@@ -40,14 +40,14 @@
 40E101	Abschaltpfad 1 defekt: klemmt in Position 1
 40E201	Abschaltpfad 2 defekt: klemmt in Position 1
 40E301	Regelventil PV7: klemmt in unbekannter Stellung (Hotmode II)
-40E402	Schaltventil SV1: Kurzschluss in Endstufe
-40E408	Schaltventil SV1: Kurzschluss
-40E502	Schaltventil SV2: Kurzschluss in Endstufe
-40E508	Schaltventil SV2: Kurzschluss
-40E602	Schaltventil SV3: Kurzschluss in Endstufe
-40E608	Schaltventil SV3: Kurzschluss
-40E702	Schaltventil SV4: Kurzschluss in Endstufe
-40E708	Schaltventil SV4: Kurzschluss
+40E402	Schaltventil SV1: short circuit in output stage
+40E408	Schaltventil SV1: short circuit
+40E502	Schaltventil SV2: short circuit in output stage
+40E508	Schaltventil SV2: short circuit
+40E602	Schaltventil SV3: short circuit in output stage
+40E608	Schaltventil SV3: short circuit
+40E702	Schaltventil SV4: short circuit in output stage
+40E708	Schaltventil SV4: short circuit
 40EB04	Adaption Regelventil PV6: untere Grenze verletzt
 40EB08	Adaption Regelventil PV6: obere Grenze verletzt
 40EC02	Befullzeit Kupplung 1
@@ -75,10 +75,10 @@
 40FD01	Schaltstange 6-4: Gangfehler
 40FF01	Temperatursensor 1: Temperaturwert oberhalb zulassigem Grenzwert
 40FF02	Temperatursensor 1: Temperaturwert unterhalb zulassigem Grenzwert
-40FF08	Temperatursensor 1: Wert unplausibel
+40FF08	Temperature sensor 1: Wert unplausibel
 410001	Temperatursensor 2: Temperaturwert oberhalb zulassigem Grenzwert
 410002	Temperatursensor 2: Temperaturwert unterhalb zulassigem Grenzwert
-410008	Temperatursensor 2: Wert unplausibel
+410008	Temperature sensor 2: Wert unplausibel
 410101	Lokale Versorgungsspannung Uberspannung
 410102	Lokale Versorgungsspannung Unterspannung
 410308	Drehzahlsensor TG1: Wert nicht plausibel
@@ -117,15 +117,15 @@
 412B01	Einlernvorgang Kupplung: Abbruch
 412D04	Parksperre: eingefallen
 412F08	EWS: Fahrerwunsch verworfen
-CF040A	DKG, FA-CAN: Kommunikationsfehler
-CF0486	DKG, A-CAN: Kommunikationsfehler
+CF040A	DKG, FA-CAN: communication error
+CF0486	DKG, A-CAN: communication error
 CF0BFF	DM-Trigger NW
-CF1401	Botschaft (Status GWS, 0x0197 A-CAN) fehlt, Empfanger DKG, Sender GWS
+CF1401	Message (Status GWS, 0x0197 A-CAN) fehlt, Empfanger DKG, Sender GWS
 CF1402	Botschaft (Status GWS, 0x0197 A CAN) nicht aktuell, Empfanger DKG, Sender GWS
-CF1404	Botschaft (Status GWS, 0x0197 A CAN) Prufsumme falsch, Empfanger DKG, Sender GWS
-CF1501	Botschaft (Status GWS, 0x0197 FA CAN) fehlt, Empfanger DKG, Sender GWS
+CF1404	Message (Status GWS, 0x0197 A CAN) Prufsumme falsch, Empfanger DKG, Sender GWS
+CF1501	Message (Status GWS, 0x0197 FA CAN) fehlt, Empfanger DKG, Sender GWS
 CF1502	Botschaft (Status GWS, 0x0197 FA CAN) nicht aktuell, Empfanger DKG, Sender GWS
-CF1504	Botschaft (Status GWS, 0x0197 FA CAN) Prufsumme falsch, Empfanger DKG, Sender GWS
+CF1504	Message (Status GWS, 0x0197 FA CAN) Prufsumme falsch, Empfanger DKG, Sender GWS
 CF1601	Botschaft (Drehmoment Kurbelwelle 1, 0x00A5) fehlt, Empfanger DKG, Sender Motorsteuerung
 CF1602	Botschaft (Drehmoment Kurbelwelle 1, 0x00A5) nicht aktuell, Empfanger DKG, Sender Motorsteuerung
 CF1604	Botschaft (Drehmoment Kurbelwelle 1, 0x00A5) Prufsumme falsch, Empfanger DKG, Sender Motorsteuerung
@@ -135,21 +135,21 @@ CF1704	Botschaft (Drehmoment Kurbelwelle 2, 0x00A6) Prufsumme falsch, Empfanger 
 CF1801	Botschaft (Drehmoment Kurbelwelle 3, 0x00A7) fehlt, Empfanger DKG, Sender Motorsteuerung
 CF1802	Botschaft (Drehmoment Kurbelwelle 3, 0x00A7) nicht aktuell, Empfanger DKG, Sender Motorsteuerung
 CF1804	Botschaft (Drehmoment Kurbelwelle 3, 0x00A7) Prufsumme falsch, Empfanger DKG, Sender Motorsteuerung
-CF1901	Botschaft (Status Klemmen, 0x012F) fehlt, Empfanger DKG, Sender CAS
+CF1901	Message (Status Klemmen, 0x012F) fehlt, Empfanger DKG, Sender CAS
 CF1902	Botschaft (Status Klemmen, 0x012F) nicht aktuell, Empfanger DKG, Sender CAS
-CF1904	Botschaft (Status Klemmen, 0x012F) Prufsummen falsch, Empfanger DKG, Sender CAS
+CF1904	Message (Status Klemmen, 0x012F) Prufsummen falsch, Empfanger DKG, Sender CAS
 CF1A01	Botschaft (Daten Antriebsstrang, 0x03FB) fehlt, Empfanger DKG, Sender Motorsteuerung
 CF1B01	Botschaft (Ist Drehzahl Rad ungesichert, 0x0254) fehlt, Empfanger DKG, Sender DSC
-CF1C01	Botschaft (Status Gurtkontakt, 0x0297) fehlt, Empfanger DKG, Sender ACSM
+CF1C01	Message (Status Gurtkontakt, 0x0297) fehlt, Empfanger DKG, Sender ACSM
 CF1C02	Botschaft (Status Gurtkontakt, 0x0297) nicht aktuell, Empfanger DKG, Sender ACSM
-CF1C04	Botschaft (Status Gurtkontakt, 0x0297) Prufsumme falsch, Empfanger DKG, Sender ACSM
-CF1D01	Botschaft (Status Anhanger, 0x02E4) fehlt, Empfanger DKG, Sender AHM
+CF1C04	Message (Status Gurtkontakt, 0x0297) Prufsumme falsch, Empfanger DKG, Sender ACSM
+CF1D01	Message (trailer status, 0x02E4) fehlt, Empfanger DKG, Sender AHM
 CF1E01	Botschaft (Status Stabilisierung, 0x0173) fehlt, Empfanger DKG, Sender DSC
 CF1E02	Botschaft (Status Stabilisierung, 0x0173) nicht aktuell, Empfanger DKG, Sender DSC
 CF1E04	Botschaft (Status Stabilisierung, 0x0173) Prufsumme falsch, Empfanger DKG, Sender DSC
-CF1F01	Botschaft (Status Tursensoren, 0x01E1) fehlt, Empfanger DKG, Sender FRMFA
+CF1F01	Message (door sensor status, 0x01E1) fehlt, Empfanger DKG, Sender FRMFA
 CF1F02	Botschaft (Status Tursensoren, 0x01E1) nicht aktuell, Empfanger DKG, Sender FRMFA
-CF1F04	Botschaft (Status Tursensoren, 0x01E1) Prufsummen falsch, Empfanger DKG, Sender FRMFA
+CF1F04	Message (door sensor status, 0x01E1) Prufsummen falsch, Empfanger DKG, Sender FRMFA
 CF2001	Botschaft (Diagnose OBD, 0x0397) fehlt, Empfanger DKG, Sender Motorsteuerung
 CF2201	Botschaft (Bedienung Schaltwippen, 0x0207) fehlt, Empfanger DKG, Sender SZL
 CF2202	Botschaft (Bedienung Schaltwippen, 0x0207) nicht aktuell, Empfanger DKG, Sender SZL
@@ -157,16 +157,16 @@ CF2204	Botschaft (Bedienung Schaltwippen, 0x0207) Prufsumme falsch, Empfanger DK
 CF2301	Botschaft (Ist-Bremsmoment Summe, 0x00EF) fehlt, Empfanger DKG, Sender DSC
 CF2302	Botschaft (Ist-Bremsmoment Summe, 0x00EF) nicht aktuell, Empfanger DKG, Sender DSC
 CF2304	Botschaft (Ist-Bremsmoment Summe, 0x00EF) Prufsumme falsch, Empfanger DKG, Sender DSC
-CF2401	Botschaft (Langsbeschleunigung Schwerpunkt, 0x0199) fehlt, Empfanger DKG, Sender ICM_QL
+CF2401	Message (longitudinal acceleration at centre of gravity, 0x0199) fehlt, Empfanger DKG, Sender ICM_QL
 CF2402	Botschaft (Langsbeschleunigung Schwerpunkt, 0x0199) nicht aktuell, Empfanger DKG, Sender ICM_QL
-CF2404	Botschaft (Langsbeschleunigung Schwerpunkt, 0x0199) Prufsumme falsch, Empfanger DKG, Sender ICM_QL
-CF2501	Botschaft (Querbeschleunigung Schwerpunkt, 0x019A) fehlt, Empfanger DKG, Sender ICM_QL
+CF2404	Message (longitudinal acceleration at centre of gravity, 0x0199) Prufsumme falsch, Empfanger DKG, Sender ICM_QL
+CF2501	Message (lateral acceleration at centre of gravity, 0x019A) fehlt, Empfanger DKG, Sender ICM_QL
 CF2502	Botschaft (Querbeschleunigung Schwerpunkt, 0x019A) nicht aktuell, Empfanger DKG, Sender ICM_QL
-CF2504	Botschaft (Querbeschleunigung Schwerpunkt, 0x019A) Prufsumme falsch, Empfanger DKG, Sender ICM_QL
+CF2504	Message (lateral acceleration at centre of gravity, 0x019A) Prufsumme falsch, Empfanger DKG, Sender ICM_QL
 CF2601	Botschaft (Winkel Fahrpedal, 0x00D9) fehlt, Empfanger DKG, Sender Motorsteuerung
 CF2602	Botschaft (Winkel Fahrpedal, 0x00D9) nicht aktuell, Empfanger DKG, Sender Motorsteuerung
 CF2604	Botschaft (Winkel Fahrpedal, 0x00D9) Prufsumme falsch, Empfanger DKG, Sender Motorsteuerung
-CF2801	Botschaft (Fahrzeugzustand, 0x03A0) fehlt, Empfanger DKG, Sender JBBF
+CF2801	Message (vehicle condition, 0x03A0) fehlt, Empfanger DKG, Sender JBBF
 CF2C08	Schnittstelle DSC (ID 0x254): Raddrehzahl VL ungultig
 CF2D08	Schnittstelle DSC (ID 0x254): Raddrehzahl VR ungultig
 CF2E08	Schnittstelle DSC (ID 0x254): Raddrehzahl HL ungultig
@@ -188,4 +188,4 @@ CF3D08	Schnittstelle GWS (ID 0x197): Signale ungultig
 CF3E08	Schnittstelle DSC (ID 0x254): alle 4 Radgeschwindigkeiten ungultig
 CF3F08	Botschaften GWS (ID 0x197): Wahlhebelausfall
 CF4008	Schnittstelle DSC (ID 0x173): Qualifier Funktion FDR ungultig
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

@@ -1,4 +1,4 @@
-00A7C8	Interner Fehler
+00A7C8	Internal fault
 00E0C4	Bus line error K-CAN
 00E0C7	Bus communication error K-CAN
 00E0D4	Botschaft Aussentemperatur K-CAN, 2CAh
@@ -10,4 +10,4 @@
 00E0DA	Botschaft Regensensor/Wischergeschwindigkeit K-CAN, 226h
 00E0DB	Botschaft Status Gang K-CAN , 304H oder Status Ruckwartsgang K_CAN, 3B0H
 00E0DC	Botschaft Status Cabrioverdeck K-CAN, 27Eh
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

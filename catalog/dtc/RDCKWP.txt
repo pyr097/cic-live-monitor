@@ -17,4 +17,4 @@
 00D115	Fehler CAN Telegramm Timeout STAT_GANG_RUECKWAERTS
 00D116	Fehler CAN Telegramm Timeout STAT_GANG
 00D13E	Fehler CAN Telegramm Timeout beim Empfang
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

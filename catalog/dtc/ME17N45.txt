@@ -1,9 +1,9 @@
 000000	not bedatet 0000 fault
 002715	0x2715 misfire at low tank level
-00273D	0x273D ignition coil cylinder 1, Zundkreisuberwachung
-00273E	0x273E ignition coil cylinder 3 Zundkreisuberwachung
-00273F	0x273F ignition coil cylinder 4, Zundkreisuberwachung
-002740	0x2740 ignition coil cylinder 2 Zundkreisuberwachung
+00273D	0x273D ignition coil cylinder 1, ignition circuit monitoring
+00273E	0x273E ignition coil cylinder 3 ignition circuit monitoring
+00273F	0x273F ignition coil cylinder 4, ignition circuit monitoring
+002740	0x2740 ignition coil cylinder 2 ignition circuit monitoring
 002755	0x2755 fuel level sensor
 002756	0x2756 fuel level sensor
 002757	0x2757 fuel level sensor
@@ -42,12 +42,12 @@
 002840	0x2840 VANOS solenoid valve outlet control
 002841	0x2841 VANOS solenoid valve outlet control
 002842	0x2842 VANOS solenoid valve outlet control
-002845	0x2845 VANOS, outlet: Steller movement
+002845	0x2845 VANOS, outlet: actuator movement
 002870	0x2870 VANOS inlet: Adaptation stop
 002877	0x2877 VANOS solenoid valve inlet, control
 002878	0x2878 VANOS solenoid valve inlet, control
 00287A	0x287A VANOS solenoid valve inlet, control
-00287D	0x287D VANOS inlet: Steller movement
+00287D	0x287D VANOS inlet: actuator movement
 002888	0x2888 Valvetronic, minimum stroke
 002968	0x2968 intake camshaft sensor
 00296A	0x296A intake camshaft sensor
@@ -91,7 +91,7 @@
 002A93	0x2A93 lambda probe upstream of the catalyst, pump current line
 002A98	0x2A98 lambda probe upstream of the catalyst, probe lines
 002A99	0x2A99 lambda probe upstream of the catalyst, probe lines
-002AA3	0x2AA3 lambda probe upstream of the catalyst, Nernstleitung
+002AA3	0x2AA3 oxygen sensor before catalytic converter, Nernst line
 002AAB	0x2AAB lambda probe upstream of the catalyst, virtual ground
 002AB4	0x2AB4 lambda probe upstream of the catalyst, electrically
 002AC1	0x2AC1 lambda probe upstream of the catalyst, plausibility
@@ -123,7 +123,7 @@
 002B25	0x2B25 Throttle, opening spring testing
 002B26	0x2B26 Throttle, opening spring testing
 002B2B	0x2B2B throttle actuator, position monitoring
-002B2F	0x2B2F Throttle, Notluftpunkt
+002B2F	0x2B2F Throttle, limp-home air point
 002B31	0x2B31 throttle actuator, control range
 002B32	0x2B32 throttle actuator, control range
 002B37	0x2B37 Throttle
@@ -252,8 +252,8 @@
 002F26	0x2F26 ambient temperature sensor, signal
 002F28	0x2F28 ambient temperature sensor, signal
 002FAA	0x2FAA brake light switch
-002FAC	0x2FAC Motorabstellzeit, plausibility
-002FAD	0x2FAD Motorabstellzeit, plausibility
+002FAC	0x2FAC engine off time, plausibility
+002FAD	0x2FAD engine off time, plausibility
 002FB7	0x2FB7 power saving mode
 002FC1	0x2FC1 clutch switch signal
 002FC4	0x2FC4 oil pressure switch, plausibility
@@ -288,12 +288,12 @@
 002FF6	0x2FF6 vehicle speed signal
 002FF8	0x2FF8 vehicle speed signal
 002FFF	0x2FFF vehicle speed, plausibility
-00300C	0x300C ejector pump, brake booster: Control
-00300D	0x300D ejector pump, brake booster: Control
-00300F	0x300F ejector pump, brake booster: Control
-003010	0x3010 Electronic Vacuum Pump, brake booster: Control
-003011	0x3011 Electronic Vacuum Pump, brake booster: Control
-003012	0x3012 Electronic Vacuum Pump, brake booster: Control
+00300C	0x300C ejector pump, brake booster: control
+00300D	0x300D ejector pump, brake booster: control
+00300F	0x300F ejector pump, brake booster: control
+003010	0x3010 Electronic Vacuum Pump, brake booster: control
+003011	0x3011 Electronic Vacuum Pump, brake booster: control
+003012	0x3012 Electronic Vacuum Pump, brake booster: control
 003034	0x3034 DME main relay
 003035	0x3035 DME main relay
 003038	0x3038 battery voltage, DME main relay

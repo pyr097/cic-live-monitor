@@ -108,7 +108,7 @@
 002789	Catalytic converter conversion bank 1
 00278A	Catalytic converter conversion bank 2
 00278B	VANOS pressure accumulation valve actuation
-00278C	Generator
+00278C	Alternator
 00278D	BSD interface
 00278E	oil quality sensor
 00278F	IBS communication
@@ -116,7 +116,7 @@
 002791	IBS general
 002792	Power management vehicle electrical system
 002793	Power management battery
-002794	Unterdrucksensor Mastervac
+002794	Brake servo vacuum sensor
 002796	safety concept manager action
 002797	Intake jet pump system check
 002798	EWS interface
@@ -139,8 +139,8 @@
 0027A9	Crankshaft sensor
 0027AA	Lambda adaption at VKAT stop bank 1
 0027AB	Lambda adaption at VKAT stop bank 2
-0027AC	Crank housing ventilation diagnostic bank 1
-0027AD	Crank housing ventilation diagnostic bank 2
+0027AC	Crankcase ventilation diagnostic bank 1
+0027AD	Crankcase ventilation diagnostic bank 2
 0027AE	Tank fuel level implausible
 0027AF	Secondary air pump
 0027B0	Secondary air system throughput bank 1
@@ -150,7 +150,7 @@
 0027B4	Gear switch manual gearbox
 0027B5	Clutch switch manual gearbox
 0027B6	VANOS oil pressure
-0027B7	elektrische Unterdruckpumpe fuer Mastervac
+0027B7	Electric vacuum pump for brake servo
 0027B8	E blower actuation electric diagnostic
 0027BA	Fuel system diagnostic bank 1
 0027BB	Fuel system diagnostic bank 2
@@ -158,8 +158,8 @@
 0027BD	Catalyst protection Bank 2
 0027BE	INDEX_174_INJ
 0027BF	INDEX_175_INJ
-0027C0	Tankgeber elektrischer Fehler
-0027C1	Info Tank leer bei Fehlereintrag
+0027C0	Fuel level sender electrical fault
+0027C1	Info: tank empty at time of fault entry
 0027C2	INDEX_178_INJ
 0027C3	INDEX_179_INJ
 0027C4	INDEX_180_INJ

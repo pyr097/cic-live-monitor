@@ -19,4 +19,4 @@
 009D1F	Fault in Tilt Sensor Circuit
 00D944	CAN physical error: single wire
 00D947	CAN physical error: bus off
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

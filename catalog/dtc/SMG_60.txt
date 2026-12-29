@@ -89,10 +89,10 @@
 005406	Ansteuerung Relais Getriebeoelpumpe
 005500	Ansteuerung Getriebeventil DRV1
 005501	Ansteuerung Getriebeventil DRV2
-005502	Ansteuerung Getriebeventil PWV1
-005503	Ansteuerung Getriebeventil PWV2
-005504	Ansteuerung Getriebeventil PWV3
-005505	Ansteuerung Getriebeventil PWV4
+005502	Transmission valve control PWV1
+005503	Transmission valve control PWV2
+005504	Transmission valve control PWV3
+005505	Transmission valve control PWV4
 005506	Ansteuerung Kupplungsventil
 005507	Spannungsversorgung Magnetventile PWV1, PWV3 und PWV4
 005508	Spannungsversorgung Magnetventile DRV1, DRV2
@@ -105,29 +105,29 @@
 00CF15	Botschaft Bedienung Getriebewahlschalter
 00CF16	Botschaft Geschwindigkeit
 00CF17	Botschaft Kilometerstand Istwert/Reichweite
-00CF18	Botschaft Klemmenstatus
+00CF18	Terminal status message
 00CF19	Botschaft Lenkradwinkel
 00CF1A	Botschaft Radgeschwindigkeit
-00CF1B	Botschaft Radtoleranzabgleich
+00CF1B	Wheel tolerance calibration message
 00CF1C	Botschaft Status Anhaenger
 00CF1D	Botschaft Status DSC
-00CF1E	Botschaft Status Kombi
+00CF1E	Instrument cluster status message
 00CF1F	Botschaft ZV Klappenzustand
 00CF20	Botschaft Netzwerk Management
 00CF25	Botschaft DME 1
 00CF26	Botschaft DME 2
 00CF27	Botschaft DME 3
-00CF28	Botschaft Drehmoment 1
-00CF29	Botschaft Drehmoment 3
+00CF28	Torque message 1
+00CF29	Torque message 3
 00CF2A	Botschaft Motordaten
 00CF2B	Botschaft M-Drive
 00CF30	Botschaft Checkcontrol-Meldung
 00CF31	Botschaft Anzeige Getriebedaten
 00CF32	Botschaft Drehmomentanforderung EGS
 00CF33	Botschaft Verzoegerungsanforderung ACC
-00CF34	Botschaft Getriebedaten
+00CF34	Transmission data message
 00CF35	Botschaft SMG 1
 00CF36	Botschaft SMG 2
 00CF37	Botschaft SMG 3
 00CF38	Botschaft Rohdaten Laengsbeschleunigung
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

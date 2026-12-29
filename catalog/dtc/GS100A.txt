@@ -1,75 +1,75 @@
 021800	SC-Fehler Verlassen des Operation Mode Normal Energiesparmode aktiv
 02FF18	SC-Fehler Auslosen Aktive Fehlermeldung Test Applikations-Fehlercodes durchgefuhrt
-400001	Elektronisches Drucksteuerventil 1 Kurzschluss nach Masse
-400002	Elektronisches Drucksteuerventil 1 Kurzschluss nach Plus
-400003	Elektronisches Drucksteuerventil 1 Leitungsunterbrechung
-400004	Elektronisches Drucksteuerventil 1 Strom zu gross
-400005	Elektronisches Drucksteuerventil 1 Strom zu klein
-400006	Elektronisches Drucksteuerventil 1 Kurzschluss Masse oder Unterbrechung
-400009	Elektronisches Drucksteuerventil 1 Fehlerhafte Freilaufdiode
+400001	Electronic pressure control valve 1 short circuit to ground
+400002	Electronic pressure control valve 1 short circuit to positive
+400003	Electronic pressure control valve 1 open circuit
+400004	Electronic pressure control valve 1 current too high
+400005	Electronic pressure control valve 1 current too low
+400006	Electronic pressure control valve 1 short circuit to ground or open circuit
+400009	Electronic pressure control valve 1 faulty freewheeling diode
 40000A	Endstufenansteuerung Strom zu Gross von Atic80 zu Prozessor
-400011	Elektronisches Drucksteuerventil 2 Kurzschluss nach Masse
-400012	Elektronisches Drucksteuerventil 2 Kurzschluss nach Plus
-400013	Elektronisches Drucksteuerventil 2 Leitungsunterbrechung
-400014	Elektronisches Drucksteuerventil 2 Strom zu gross
-400015	Elektronisches Drucksteuerventil 2 Strom zu klein
-400016	Elektronisches Drucksteuerventil 2 Kurzschluss Masse oder Unterbrechung
-400019	Elektronisches Drucksteuerventil 2 Fehlerhafte Freilaufdiode
-400021	Elektronisches Drucksteuerventil 3 Kurzschluss nach Masse
-400022	Elektronisches Drucksteuerventil 3 Kurzschluss nach Plus
-400023	Elektronisches Drucksteuerventil 3 Leitungsunterbrechung
-400024	Elektronisches Drucksteuerventil 3 Strom zu gross
-400025	Elektronisches Drucksteuerventil 3 Strom zu klein
-400026	Elektronisches Drucksteuerventil 3 Kurzschluss Masse oder Unterbrechung
-400029	Elektronisches Drucksteuerventil 3 Fehlerhafte Freilaufdiode
-400031	Elektronisches Drucksteuerventil 4 Kurzschluss nach Masse
-400032	Elektronisches Drucksteuerventil 4 Kurzschluss nach Plus
-400033	Elektronisches Drucksteuerventil 4 Leitungsunterbrechung
-400034	Elektronisches Drucksteuerventil 4 Strom zu gross
-400035	Elektronisches Drucksteuerventil 4 Strom zu klein
-400036	Elektronisches Drucksteuerventil 4 Kurzschluss Masse oder Unterbrechung
-400039	Elektronisches Drucksteuerventil 4 Fehlerhafte Freilaufdiode
-400041	Elektronisches Drucksteuerventil 5 Kurzschluss nach Masse
-400042	Elektronisches Drucksteuerventil 5 Kurzschluss nach Plus
-400043	Elektronisches Drucksteuerventil 5 Leitungsunterbrechung
-400044	Elektronisches Drucksteuerventil 5 Strom zu gross
-400045	Elektronisches Drucksteuerventil 5 Strom zu klein
-400046	Elektronisches Drucksteuerventil 5 Kurzschluss Masse oder Unterbrechung
-400049	Elektronisches Drucksteuerventil 5 Fehlerhafte Freilaufdiode
-400051	Elektronisches Drucksteuerventil 6 Kurzschluss nach Masse
-400052	Elektronisches Drucksteuerventil 6 Kurzschluss nach Plus
-400053	Elektronisches Drucksteuerventil 6 Leitungsunterbrechung
-400054	Elektronisches Drucksteuerventil 6 Strom zu gross
-400055	Elektronisches Drucksteuerventil 6 Strom zu klein
-400056	Elektronisches Drucksteuerventil 6 Kurzschluss Masse oder Unterbrechung
-400059	Elektronisches Drucksteuerventil 6 Fehlerhafte Freilaufdiode
-400061	Elektronisches Drucksteuerventil 7 Kurzschluss nach Masse
-400062	Elektronisches Drucksteuerventil 7 Kurzschluss nach Plus
-400063	Elektronisches Drucksteuerventil 7 Leitungsunterbrechung
-400064	Elektronisches Drucksteuerventil 7 Strom zu gross
-400065	Elektronisches Drucksteuerventil 7 Strom zu klein
-400066	Elektronisches Drucksteuerventil 7 Kurzschluss Masse oder Unterbrechung
-400069	Elektronisches Drucksteuerventil 7 Fehlerhafte Freilaufdiode
+400011	Electronic pressure control valve 2 short circuit to ground
+400012	Electronic pressure control valve 2 short circuit to positive
+400013	Electronic pressure control valve 2 open circuit
+400014	Electronic pressure control valve 2 current too high
+400015	Electronic pressure control valve 2 current too low
+400016	Electronic pressure control valve 2 short circuit to ground or open circuit
+400019	Electronic pressure control valve 2 faulty freewheeling diode
+400021	Electronic pressure control valve 3 short circuit to ground
+400022	Electronic pressure control valve 3 short circuit to positive
+400023	Electronic pressure control valve 3 open circuit
+400024	Electronic pressure control valve 3 current too high
+400025	Electronic pressure control valve 3 current too low
+400026	Electronic pressure control valve 3 short circuit to ground or open circuit
+400029	Electronic pressure control valve 3 faulty freewheeling diode
+400031	Electronic pressure control valve 4 short circuit to ground
+400032	Electronic pressure control valve 4 short circuit to positive
+400033	Electronic pressure control valve 4 open circuit
+400034	Electronic pressure control valve 4 current too high
+400035	Electronic pressure control valve 4 current too low
+400036	Electronic pressure control valve 4 short circuit to ground or open circuit
+400039	Electronic pressure control valve 4 faulty freewheeling diode
+400041	Electronic pressure control valve 5 short circuit to ground
+400042	Electronic pressure control valve 5 short circuit to positive
+400043	Electronic pressure control valve 5 open circuit
+400044	Electronic pressure control valve 5 current too high
+400045	Electronic pressure control valve 5 current too low
+400046	Electronic pressure control valve 5 short circuit to ground or open circuit
+400049	Electronic pressure control valve 5 faulty freewheeling diode
+400051	Electronic pressure control valve 6 short circuit to ground
+400052	Electronic pressure control valve 6 short circuit to positive
+400053	Electronic pressure control valve 6 open circuit
+400054	Electronic pressure control valve 6 current too high
+400055	Electronic pressure control valve 6 current too low
+400056	Electronic pressure control valve 6 short circuit to ground or open circuit
+400059	Electronic pressure control valve 6 faulty freewheeling diode
+400061	Electronic pressure control valve 7 short circuit to ground
+400062	Electronic pressure control valve 7 short circuit to positive
+400063	Electronic pressure control valve 7 open circuit
+400064	Electronic pressure control valve 7 current too high
+400065	Electronic pressure control valve 7 current too low
+400066	Electronic pressure control valve 7 short circuit to ground or open circuit
+400069	Electronic pressure control valve 7 faulty freewheeling diode
 400112	Magnetventil 2 defekt Kurzschluss nach Plus
 400116	Magnetventil 2 defekt Kurzschluss nach Masse oder Unterbrechung
 400122	Parksperrenhaltemagnet defekt Kurzschluss nach Plus
 400126	Parksperrenhaltemagnet defekt Kurzschluss nach Masse oder Unterbrechung
 400201	Wandleruberbruckungskupplung: Schlupf zu gross
 400301	Ubersetzungsuberwachung Symptom Ganguberwachung unplausibel
-400311	Ubersetzungsuberwachung Schaltung 1-2 unplausibel
-400321	Ubersetzungsuberwachung Schaltung 2-3 unplausibel
-400331	Ubersetzungsuberwachung Schaltung 3-4 unplausibel
-400341	Ubersetzungsuberwachung Schaltung 4-5 unplausibel
-400351	Ubersetzungsuberwachung Schaltung 5-6 unplausibel
-400361	Ubersetzungsuberwachung Schaltung 6-5 unplausibel
-400371	Ubersetzungsuberwachung Schaltung 5-4 unplausibel
-400381	Ubersetzungsuberwachung Schaltung 4-3 unplausibel
-400391	Ubersetzungsuberwachung Schaltung 3-2 unplausibel
-4003A1	Ubersetzungsuberwachung Schaltung 2-1 unplausibel
-4003B1	Ubersetzungsuberwachung Schaltung 6-4 unplausibel
-4003C1	Ubersetzungsuberwachung Schaltung 5-3 unplausibel
-4003D1	Ubersetzungsuberwachung Schaltung 4-2 unplausibel
-4003E1	Ubersetzungsuberwachung Schaltung 3-1 unplausibel
+400311	Transmission ratio monitoring shift 1-2 implausible
+400321	Transmission ratio monitoring shift 2-3 implausible
+400331	Transmission ratio monitoring shift 3-4 implausible
+400341	Transmission ratio monitoring shift 4-5 implausible
+400351	Transmission ratio monitoring shift 5-6 implausible
+400361	Transmission ratio monitoring shift 6-5 implausible
+400371	Transmission ratio monitoring shift 5-4 implausible
+400381	Transmission ratio monitoring shift 4-3 implausible
+400391	Transmission ratio monitoring shift 3-2 implausible
+4003A1	Transmission ratio monitoring shift 2-1 implausible
+4003B1	Transmission ratio monitoring shift 6-4 implausible
+4003C1	Transmission ratio monitoring shift 5-3 implausible
+4003D1	Transmission ratio monitoring shift 4-2 implausible
+4003E1	Transmission ratio monitoring shift 3-1 implausible
 4003F1	Ubersetzungsuberwachung Symptom Schaltungsuberwachung unplausibel
 400401	Ubersetzungsuberwachung Kupplung A unplausibel
 400411	Ubersetzungsuberwachung Kupplung B unplausibel
@@ -91,23 +91,23 @@
 400533	Aktuator-Versorgungsspannung fehlerhaft Leitungsunterbrechung
 400544	Sensor-Versorgungsspannung: zu gross
 400545	Sensor-Versorgungsspannung: zu klein
-400602	Abtriebsdrehzahlsensor: Kurzschluss nach Plus
+400602	Output speed sensor: short circuit to positive
 400604	Abtriebsdrehzahlsensor: Wert zu gross
-400606	Abtriebsdrehzahlsensor: Kurzschluss nach Masse oder Unterbrechung
+400606	Output speed sensor: short circuit to ground or open circuit
 400607	Abtriebsdrehzahlsensor: Zustand nicht moglich
 400611	Abtriebsdrehzahlsensor: negativer Signalgradient zu gross
-400622	Turbinendrehzahlsensor: Kurzschluss nach Plus
+400622	Turbine speed sensor: short circuit to positive
 400624	Turbinendrehzahlsensor: Wert zu gross
 400625	Turbinendrehzahlsensor: Wert zu klein
-400626	Turbinendrehzahlsensor: Kurzschluss nach Masse oder Unterbrechung
+400626	Turbine speed sensor: short circuit to ground or open circuit
 400627	Turbinendrehzahlsensor: Zustand nicht moglich
 400633	Positionssensor: unplausibel
 400634	Positionssensor: Zwischenposition
 400635	Positionssensor: Leitung L3 defekt
 400636	Positionssensor: Leitung L4 defekt
-400641	Parksperre: fehlerhaft eingelegt
-400651	Parksperre: fehlerhaft ausgelegt
-400652	Parksperre: nach Ablauf Timer fehlerhaft ausgelegt
+400641	Parking lock: inserted incorrectly
+400651	Parking lock: deployed incorrectly
+400652	Parking lock: deployed incorrectly after timer expired
 400671	Positionsventil: offen verklemmt
 400701	Defekter Getriebeoltemperatursensor Kurzschluss nach Masse
 400704	Defekter Getriebeoltemperatursensor Unzulassiger Temperatursprung
@@ -115,9 +115,9 @@
 400706	Defekter Getriebeoltemperatursensor Abweichung zu Temperatursensor Steuergerat
 400707	Defekter Getriebeoltemperatursensor Kurzschluss nach Plus/Unterbrechung
 400717	Substrattemperatursensor: unzulassiger Temperatursprung
-400718	Substrattemperatursensor: Grenzwert uberschritten
-400719	Substrattemperatursensor: unplausibel
-400721	Substrattemperatursensor: Ubertemperatur
+400718	Substrate temperature sensor: limit value exceeded
+400719	Substrate temperature sensor: implausible
+400721	Substrate temperature sensor: overtemperature
 400801	SBW Infozahler: Auto-P bei Fahrzeugverlassen
 400811	SBW Infozahler: Hilferuf von DSC oder EMF in Getriebeposition N
 400812	SBW Infozahler: Hilferuf von DSC oder EMF in Getriebeposition R/D
@@ -188,10 +188,10 @@
 401035	Bedingung fur Flashen nicht erfullt, da Verbrennungsmotor AN
 401061	EWS: Uberlistungsversuch
 401071	Positionsanforderung von Fahrer wg. aktiver EWS zuruckgewiesen Zuruckweisung Allgemein
-401072	Positionsanforderung von Fahrer wg. aktiver EWS zuruckgewiesen Zuruckweisung durch Fkt. 1
-401073	Positionsanforderung von Fahrer wg. aktiver EWS zuruckgewiesen Zuruckweisung durch Fkt. 2
-401074	Positionsanforderung von Fahrer wg. aktiver EWS zuruckgewiesen Zuruckweisung durch Fkt. 3
-401075	Positionsanforderung von Fahrer wg. aktiver EWS zuruckgewiesen Zuruckweisung durch Fkt. 4
+401072	Driver position request rejected due to active EWS, rejected by function 1
+401073	Driver position request rejected due to active EWS, rejected by function 2
+401074	Driver position request rejected due to active EWS, rejected by function 3
+401075	Driver position request rejected due to active EWS, rejected by function 4
 401081	PS-Missbrauch Missbrauch erfolgt
 401091	SC-Fehler Timeout Botschaft fur Systemzeit Ausfall Botschaft Relativzeit fur Netzwerkmanagement
 401121	SC-Fehler NVRAM Schreibfehler im nichtfluchtigen Speicher
@@ -211,20 +211,20 @@
 401278	Abtriebsdrehzahlsensor: Wert unplausibel zu Vergleichgrossen Turbine und Rader
 401293	Reset im Modul des SW-Zulieferer
 CF0400	Totalausfall der CAN-Kommunikation durch Leitungsunterbrechung
-CF0403	EGS_EL, FA-CAN: Leitungsfehler
-CF040A	EGS_EL, FA-CAN: Kommunikationsfehler
-CF047F	EGS_EL, A-CAN: Leitungsfehler
-CF0486	EGS_EL, A-CAN: Kommunikationsfehler
+CF0403	EGS_EL, FA-CAN: line fault
+CF040A	EGS_EL, FA-CAN: communication error
+CF047F	EGS_EL, A-CAN: line fault
+CF0486	EGS_EL, A-CAN: communication error
 CF0BFF	SC-Fehler Fehlerspeichersperre fur Debug Test Netzwerk-Fehlercodes durchgefuhrt
-CF1401	Botschaft (Drehmoment Kurbelwelle 1, A5) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
-CF1402	Botschaft (Drehmoment Kurbelwelle 1, A5) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) nicht aktuell
-CF1403	Botschaft (Drehmoment Kurbelwelle 1, A5) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) Prufsumme falsch
-CF1411	Botschaft (Drehmoment Kurbelwelle 2, A6) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
-CF1412	Botschaft (Drehmoment Kurbelwelle 2, A6) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) nicht aktuell
-CF1413	Botschaft (Drehmoment Kurbelwelle 2, A6) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) Prufsumme falsch
-CF1421	Botschaft (Drehmoment Kurbelwelle 3, A7) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
-CF1422	Botschaft (Drehmoment Kurbelwelle 3, A7) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) nicht aktuell
-CF1423	Botschaft (Drehmoment Kurbelwelle 3, A7) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) Prufsumme falsch
+CF1401	Message (Drehmoment Kurbelwelle 1, A5) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
+CF1402	Message (Drehmoment Kurbelwelle 1, A5) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) not current
+CF1403	Message (Drehmoment Kurbelwelle 1, A5) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) checksum incorrect
+CF1411	Message (Drehmoment Kurbelwelle 2, A6) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
+CF1412	Message (Drehmoment Kurbelwelle 2, A6) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) not current
+CF1413	Message (Drehmoment Kurbelwelle 2, A6) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) checksum incorrect
+CF1421	Message (Drehmoment Kurbelwelle 3, A7) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
+CF1422	Message (Drehmoment Kurbelwelle 3, A7) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) not current
+CF1423	Message (Drehmoment Kurbelwelle 3, A7) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) checksum incorrect
 CF1431	Botschaft (Daten Antriebsstrang 1, 3FB) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
 CF1441	Botschaft (Daten Antriebsstrang 2, 3F9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
 CF1442	Botschaft (Daten Antriebsstrang 2, 3F9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) nicht aktuell
@@ -232,118 +232,118 @@ CF1443	Botschaft (Daten Antriebsstrang 2, 3F9) fur (EGS_EL, A-CAN/FA-CAN) von (D
 CF1451	Botschaft (Winkel Fahrpedal, D9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
 CF1452	Botschaft (Winkel Fahrpedal, D9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) nicht aktuell
 CF1453	Botschaft (Winkel Fahrpedal, D9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) Prufsumme falsch
-CF1461	Botschaft (Diagnose OBD Motor, 397) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
-CF1471	Botschaft (EWS Dienst DME1, 592) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
-CF14B1	Botschaft (Radmoment Antrieb 1, 8F) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
-CF14B2	Botschaft (Radmoment Antrieb 1, 8F) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) nicht aktuell
-CF14B3	Botschaft (Radmoment Antrieb 1, 8F) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) Prufsumme falsch
+CF1461	Message (Diagnose OBD Motor, 397) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
+CF1471	Message (EWS Dienst DME1, 592) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
+CF14B1	Message (wheel torque drive 1, 8F) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
+CF14B2	Message (wheel torque drive 1, 8F) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) not current
+CF14B3	Message (wheel torque drive 1, 8F) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) checksum incorrect
 CF1501	Botschaft-Fehler A-CAN fur (EGS_EL, A-CAN) von (DMEx, A-CAN) fehlt
 CF1502	Botschaft-Fehler A-CAN fur (EGS_EL, A-CAN) von (DMEx, A-CAN) nicht aktuell
 CF1503	Botschaft-Fehler A-CAN fur (EGS_EL, A-CAN) von (DMEx, A-CAN) Prufsumme falsch
 CF1511	Botschaft-Fehler FA-CAN fur (EGS_EL, FA-CAN) von (DMEx, FA-CAN) fehlt
 CF1512	Botschaft-Fehler FA-CAN fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) nicht aktuell
 CF1513	Botschaft-Fehler FA-CAN fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) Prufsumme falsch
-CF1521	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) fehlt
-CF1522	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) nicht aktuell
-CF1523	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) Prufsumme falsch
-CF1531	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) fehlt
-CF1532	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) nicht aktuell
-CF1533	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) Prufsumme falsch
-CF1541	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) fehlt
-CF1542	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) nicht aktuell
-CF1543	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) Prufsumme falsch
+CF1521	Message group fault 1 (major consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) missing
+CF1522	Message group fault 1 (major consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) not current
+CF1523	Message group fault 1 (major consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) checksum incorrect
+CF1531	Message group fault 2 (medium consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) missing
+CF1532	Message group fault 2 (medium consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) not current
+CF1533	Message group fault 2 (medium consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) checksum incorrect
+CF1541	Message group fault 3 (minor consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) missing
+CF1542	Message group fault 3 (minor consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) not current
+CF1543	Message group fault 3 (minor consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) checksum incorrect
 CF1601	Botschaft (Ist Drehzahl Rad ungesichert, 254) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) fehlt
-CF1611	Botschaft (Status Stabilisierung DSC, 173) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) fehlt
-CF1612	Botschaft (Status Stabilisierung DSC, 173) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) nicht aktuell
-CF1613	Botschaft (Status Stabilisierung DSC, 173) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) Prufsumme falsch
+CF1611	Message (DSC stabilisation status, 173) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) missing
+CF1612	Message (DSC stabilisation status, 173) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) not current
+CF1613	Message (DSC stabilisation status, 173) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) checksum incorrect
 CF1621	Botschaft (Ist Bremsmoment Summe, EF) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) fehlt
 CF1622	Botschaft (Ist Bremsmoment Summe, EF) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) nicht aktuell
 CF1623	Botschaft (Ist Bremsmoment Summe, EF) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) Prufsumme falsch
 CF1641	Botschaft (Status Fahrzeugstillstand, 2ED) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) fehlt
 CF1642	Botschaft (Status Fahrzeugstillstand, 2ED) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) nicht aktuell
 CF1643	Botschaft (Status Fahrzeugstillstand, 2ED) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) Prufsumme falsch
-CF16B1	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) fehlt
-CF16B2	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) nicht aktuell
-CF16B3	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) Prufsumme falsch
-CF16C1	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) fehlt
-CF16C2	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) nicht aktuell
-CF16C3	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) Prufsumme falsch
-CF16D1	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) fehlt
-CF16D2	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) nicht aktuell
-CF16D3	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) Prufsumme falsch
+CF16B1	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) missing
+CF16B2	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) not current
+CF16B3	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) checksum incorrect
+CF16C1	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) missing
+CF16C2	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) not current
+CF16C3	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) checksum incorrect
+CF16D1	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) missing
+CF16D2	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) not current
+CF16D3	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) checksum incorrect
 CF1701	Botschaft (alle) fur (EGS_EL, A-CAN/FA-CAN) von (GWS, A-CAN/FA-CAN) fehlt
-CF17A1	Botschaft (Status Gangwahlschalter, 197) fur (EGS_EL, A-CAN) von (GWS, A-CAN) fehlt
+CF17A1	Message (gear selector status, 197) for (EGS_EL, A-CAN) von (GWS, A-CAN) fehlt
 CF17A2	Botschaft (Status Gangwahlschalter, 197) fur (EGS_EL, A-CAN) von (GWS, A-CAN) nicht aktuell
-CF17A3	Botschaft (Status Gangwahlschalter, 197) fur (EGS_EL, A-CAN) von (GWS, A-CAN) Prufsumme falsch
-CF17B1	Botschaft (Status Gangwahlschalter, 197) fur (EGS_EL, FA-CAN) von (GWS, FA-CAN) fehlt
-CF17B2	Botschaft (Status Gangwahlschalter, 197) fur (EGS_EL, FA-CAN) von (GWS, FA-CAN) nicht aktuell
-CF17B3	Botschaft (Status Gangwahlschalter, 197) fur (EGS_EL, FA-CAN) von (GWS, FA-CAN) Prufsumme falsch
-CF1801	Botschaft (Toleranzabgleich Rad, 375) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF1811	Botschaft (Neigung Fahrbahn, 163) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF1812	Botschaft (Neigung Fahrbahn, 163) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
-CF1813	Botschaft (Neigung Fahrbahn, 163) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
-CF1821	Botschaft (Langsbeschleunigung Schwerpunkt, 199) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF1822	Botschaft (Langsbeschleunigung Schwerpunkt, 199) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
-CF1823	Botschaft (Langsbeschleunigung Schwerpunkt, 199) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
+CF17A3	Message (gear selector status, 197) for (EGS_EL, A-CAN) von (GWS, A-CAN) Prufsumme falsch
+CF17B1	Message (gear selector status, 197) for (EGS_EL, FA-CAN) von (GWS, FA-CAN) missing
+CF17B2	Message (gear selector status, 197) for (EGS_EL, FA-CAN) von (GWS, FA-CAN) not current
+CF17B3	Message (gear selector status, 197) for (EGS_EL, FA-CAN) von (GWS, FA-CAN) checksum incorrect
+CF1801	Message (Toleranzabgleich Rad, 375) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
+CF1811	Message (road inclination, 163) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
+CF1812	Message (road inclination, 163) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
+CF1813	Message (road inclination, 163) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
+CF1821	Message (longitudinal acceleration at centre of gravity, 199) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
+CF1822	Message (longitudinal acceleration at centre of gravity, 199) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
+CF1823	Message (longitudinal acceleration at centre of gravity, 199) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
 CF1831	Botschaft (Querbeschleunigung Schwerpunkt, 19A) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
 CF1832	Botschaft (Querbeschleunigung Schwerpunkt, 19A) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
 CF1833	Botschaft (Querbeschleunigung Schwerpunkt, 19A) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
-CF1841	Botschaft (Konfiguration Schalter Fahrdynamik, 3A7) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF1842	Botschaft (Konfiguration Schalter Fahrdynamik, 3A7) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
-CF1843	Botschaft (Konfiguration Schalter Fahrdynamik, 3A7) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
-CF1851	Botschaft (Geschwindigkeit Fahrzeug, 1A1) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF1852	Botschaft (Geschwindigkeit Fahrzeug, 1A1) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
-CF1853	Botschaft (Geschwindigkeit Fahrzeug, 1A1) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
-CF1861	Botschaft (Giergeschwindigkeit Fahrzeug, 19F) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF1862	Botschaft (Giergeschwindigkeit Fahrzeug, 19F) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
-CF1863	Botschaft (Giergeschwindigkeit Fahrzeug, 19F) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
-CF1871	Botschaft (Masse/Gewicht Fahrzeug, 2E0) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF1872	Botschaft (Masse/Gewicht Fahrzeug, 2E0) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
-CF1873	Botschaft (Masse/Gewicht Fahrzeug, 2E0) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
-CF18C1	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF18C2	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
-CF18C3	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
-CF18D1	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF18D2	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
-CF18D3	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
-CF18E1	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF18E2	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
-CF18E3	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
-CF1901	Botschaft (Relativzeit, 328) fur (EGS_EL, A-CAN/FA-CAN) von (Kombi, FA-CAN) fehlt
+CF1841	Message (driving dynamics switch configuration, 3A7) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
+CF1842	Message (driving dynamics switch configuration, 3A7) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
+CF1843	Message (driving dynamics switch configuration, 3A7) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
+CF1851	Message (vehicle speed, 1A1) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
+CF1852	Message (vehicle speed, 1A1) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
+CF1853	Message (vehicle speed, 1A1) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
+CF1861	Message (vehicle yaw rate, 19F) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
+CF1862	Message (vehicle yaw rate, 19F) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
+CF1863	Message (vehicle yaw rate, 19F) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
+CF1871	Message (vehicle mass/weight, 2E0) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
+CF1872	Message (vehicle mass/weight, 2E0) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
+CF1873	Message (vehicle mass/weight, 2E0) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
+CF18C1	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
+CF18C2	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
+CF18C3	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
+CF18D1	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
+CF18D2	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
+CF18D3	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
+CF18E1	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
+CF18E2	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
+CF18E3	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
+CF1901	Message (relative time, 328) for (EGS_EL, A-CAN/FA-CAN) von (Kombi, FA-CAN) missing
 CF1911	Botschaft (Aussentemperatur, 2CA) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) fehlt
 CF1921	Botschaft (Status Anzeige Fahrdynamik, 2C5) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) fehlt
-CF1931	Botschaft (Kilometerstand/Reichweite, 330) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) fehlt
-CF19A1	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) fehlt
-CF19A2	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) nicht aktuell
-CF19A3	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) Prufsumme falsch
-CF19B1	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) fehlt
-CF19B2	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) nicht aktuell
-CF19B3	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) Prufsumme falsch
-CF19C1	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) fehlt
-CF19C2	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) nicht aktuell
-CF19C3	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) Prufsumme falsch
-CF2001	Botschaft (Klemmen, 12F) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) fehlt
-CF2002	Botschaft (Klemmen, 12F) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) nicht aktuell
-CF2003	Botschaft (Klemmen, 12F) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) Prufsumme falsch
+CF1931	Message (mileage/range, 330) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) missing
+CF19A1	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) missing
+CF19A2	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) not current
+CF19A3	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) checksum incorrect
+CF19B1	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) missing
+CF19B2	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) not current
+CF19B3	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) checksum incorrect
+CF19C1	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) missing
+CF19C2	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) not current
+CF19C3	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) checksum incorrect
+CF2001	Message (terminals, 12F) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) missing
+CF2002	Message (terminals, 12F) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) not current
+CF2003	Message (terminals, 12F) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) checksum incorrect
 CF2011	Botschaft (ZV und Klappenzustand, 2FC) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) fehlt
-CF2021	Botschaft (Fahrzeugzustand, 3A0) fur (EGS_EL, FA-CAN) von (JBBF, FA-CAN) fehlt
+CF2021	Message (vehicle condition, 3A0) for (EGS_EL, FA-CAN) von (JBBF, FA-CAN) missing
 CF2031	Botschaft (EWS Dienst CAS, 5C0) fur (EGS_EL, A-CAN/FA-CAN) von (CAS, A-CAN/FA-CAN) fehlt
-CF20A1	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) fehlt
-CF20A2	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) nicht aktuell
-CF20A3	Botschaft-Gruppenfehler 1 (grosse Folgenschwere) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) Prufsumme falsch
-CF20B1	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) fehlt
-CF20B2	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) nicht aktuell
-CF20B3	Botschaft-Gruppenfehler 2 (mittlere Folgenschwere) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) Prufsumme falsch
-CF20C1	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) fehlt
-CF20C2	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) nicht aktuell
-CF20C3	Botschaft-Gruppenfehler 3 (geringe Folgenschwere) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) Prufsumme falsch
+CF20A1	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) missing
+CF20A2	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) not current
+CF20A3	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) checksum incorrect
+CF20B1	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) missing
+CF20B2	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) not current
+CF20B3	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) checksum incorrect
+CF20C1	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) missing
+CF20C2	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) not current
+CF20C3	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) checksum incorrect
 CF2101	Botschaft (Bedienung Schaltpaddel, 207) fur (EGS_EL, FA-CAN) von (SZL_LWS, FA-CAN) fehlt
 CF2102	Botschaft (Bedienung Schaltpaddel, 207) fur (EGS_EL, FA-CAN) von (SZL_LWS, FA-CAN) nicht aktuell
 CF2103	Botschaft (Bedienung Schaltpaddel, 207) fur (EGS_EL, FA-CAN) von (SZL_LWS, FA-CAN) Prufsumme falsch
-CF2301	Botschaft (Status Gurt Kontakt Sitzbelegung, 297) fur (EGS_EL, FA-CAN) von (ACSM, FA-CAN) fehlt
-CF2302	Botschaft (Status Gurt Kontakt Sitzbelegung, 297) fur (EGS_EL, FA-CAN) von (ACSM, FA-CAN) nicht aktuell
-CF2303	Botschaft (Status Gurt Kontakt Sitzbelegung, 297) fur (EGS_EL, FA-CAN) von (ACSM, FA-CAN) Prufsumme falsch
-CF2501	Botschaft (Status Anhanger, 2E4) fur (EGS_EL, FA-CAN) von (AHM, FA-CAN) fehlt
+CF2301	Message (seat belt contact and seat occupancy status, 297) for (EGS_EL, FA-CAN) von (ACSM, FA-CAN) missing
+CF2302	Message (seat belt contact and seat occupancy status, 297) for (EGS_EL, FA-CAN) von (ACSM, FA-CAN) not current
+CF2303	Message (seat belt contact and seat occupancy status, 297) for (EGS_EL, FA-CAN) von (ACSM, FA-CAN) checksum incorrect
+CF2501	Message (trailer status, 2E4) for (EGS_EL, FA-CAN) von (AHM, FA-CAN) missing
 CF2C11	Schnittstelle DME (AVL_TORQ_CRSH, 0xA5): Signal ungultig
 CF2C21	Schnittstelle DME (AVL_RPM_ENG_CRSH, 0xA5): Signal ungultig
 CF2CE1	Schnittstelle DME (AVL_ANG_ACPD, 0xD9): Signal ungultig
@@ -358,4 +358,4 @@ CF3191	Schnittstelle ACSM (ST_SEAT_OCCU_DR, 0x297): Signal ungultig
 CF31A1	Schnittstelle ACSM (ST_BLTB_SW_DR, 0x297): Signal ungultig
 CF31C1	Zu hohe Motordrehzahl erkannt
 CF3501	Schnittstelle DSC (AVL_BRTORQ_SUM/ST_BRG_DV, 0xEF/0x173): Signal ungultig
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

@@ -30,4 +30,4 @@
 00A94A	CPLD error
 00A94B	EEPROM communication ECU
 00E047	Bus Off, Fehler Nr. 3h
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

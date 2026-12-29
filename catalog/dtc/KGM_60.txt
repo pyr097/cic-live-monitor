@@ -42,7 +42,7 @@
 0093E7	Energiesparmode aktiv
 00C904	CAN-Low, Physikalischer Fehler
 00C905	CAN-High, Kurzschluss VB
-00C906	Ground Shift, zu hoch
+00C906	Ground Shift, too high
 00C907	Controller K-CAN, Bus Off
 00C908	Controller PT-CAN, Bus Off
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

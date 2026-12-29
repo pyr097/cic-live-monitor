@@ -1,7 +1,7 @@
 021500	Energiesparmode aktiv
-02FF15	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
+02FF15	Dummy fault memory entry in component fault range, for test purposes only
 21E600	Ladeunterbrechung - Gewalttrennung Ladekabel
-21E601	Ladeunterbrechung - Kommunikationsausfall
+21E601	Charging interruption - Kommunikationsausfall
 21E602	KLE - Selbstschutz Notaus
 21E603	Pilotsignal Fehler erkannt
 21E604	Proximity-Fehler erkannt
@@ -33,7 +33,7 @@
 21E620	KLE - TCU interner Fehler
 21E621	TCU - hochohmiger Fehler
 21E622	KLE - Pilot Hardware interner Fehler
-21E623	Proximity: Kurzschluss gegen Masse
+21E623	Proximity: short circuit to ground
 21E624	Proximity: Kurzschluss gegen Versorgungsspannung
 21E625	Uberwachung Klemme 30C: KL30C-Leitung unplausibel zur Botschaft CAS Klemmenstatus
 21E626	KLE - Fehler bei aktiver Entladung
@@ -41,7 +41,7 @@
 21E628	KLE - COM signal gultig
 21E629	KLE - KL15 Wakeup durch CAS/JBBF wird nicht versendet
 CE4486	A-CAN Control Module BUS OFF
-CE4BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
+CE4BFF	Dummy fault memory entry in network fault range, for test purposes only
 CE5400	A-CAN Timeout
 CE5401	Botschaft-Gruppenfehler 1 Botschaft fehlt, Empfanger KLE (A-CAN), Sender eDME (A-CAN)
 CE5402	Botschaft-Gruppenfehler 1 Botschaft nicht aktuell, Empfanger KLE (A-CAN), Sender eDME (A-CAN)
@@ -49,4 +49,4 @@ CE5403	Botschaft-Gruppenfehler 2 Botschaft fehlt, Empfanger KLE (A-CAN), Sender 
 CE5404	Botschaft-Gruppenfehler 2 Botschaft nicht aktuell, Empfanger KLE (A-CAN), Sender AE (A-CAN)
 CE5405	Botschaft-Gruppenfehler 3 Botschaft fehlt, Empfanger KLE (A-CAN), Sender SME (A-CAN)
 CE5406	Botschaft-Gruppenfehler 3 Botschaft nicht aktuell, Empfanger KLE (A-CAN), Sender SME (A-CAN)
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

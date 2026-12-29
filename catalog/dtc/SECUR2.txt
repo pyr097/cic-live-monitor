@@ -17,4 +17,4 @@
 00A258	Taster Stiller Alarm 2
 00A259	Taster Anti-Kidnapping
 00A25A	Versorgung Gepackraumleuchte
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

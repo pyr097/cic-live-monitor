@@ -1,17 +1,17 @@
 021400	Energiesparmode aktiv
-021408	Codierung: Steuergerat ist nicht codiert
-021409	Codierung: Fehler bei Codierdatentransaktion aufgetreten
-02140A	Codierung: Signatur der Codierdaten ungultig
-02140B	Codierung: Codierdaten passen nicht zum Fahrzeug
-02140C	Codierung: Unplausible Daten wahrend Codierdatentransaktion
-02140D	Codierung: Codierdaten nicht qualifiziert
-02FF14	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
+021408	Coding: control unit is not coded
+021409	Coding: error occurred during coding data transaction
+02140A	Coding: coding data signature invalid
+02140B	Coding: coding data do not match the vehicle
+02140C	Coding: implausible data during coding data transaction
+02140D	Coding: coding data not qualified
+02FF14	Dummy fault memory entry in component fault range, for test purposes only
 21E600	Ladeanschluss: Gewaltrennung des Ladesteckers erkannt
-21E601	Ladeunterbrechung - Kommunikationausfall
+21E601	Charging interruption - Kommunikationausfall
 21E602	Lade-Elektronik: Selbstschutz Notaus
 21E605	Montagemodus aktiv
 21E606	Lade-Elektronik: Hardwarefehler erkannt
-21E60B	Lade-Elektronik: Software-Fehler
+21E60B	Lade-Elektronik: software error
 21E615	Lade-Elektronik: Uberspannung am DC-Anschluss
 21E616	Lade-Elektronik: Uberspannung am AC-Anschluss
 21E617	Lade-Elektronik: Unterspannung am DC-Anschluss
@@ -26,14 +26,14 @@
 21E682	Ladeanschluss: Verriegelung des Ladesteckers, Kurzschluss nach Masse
 21E683	Ladeanschluss: Verriegelung des Ladesteckers, Kurzschluss nach Plus
 21E684	Ladeanschluss: Verriegelung des Ladesteckers, Leitungsunterbrechung
-21E685	Ladeanschlussklappe: Verriegelung, Kurzschluss nach Masse
-21E686	Ladeanschlussklappe: Verriegelung, Kurzschluss nach Plus
-21E687	Ladeanschlussklappe: Verriegelung, Leitungsunterbrechung
+21E685	Charging socket flap: locking, short circuit to ground
+21E686	Charging socket flap: locking, short circuit to positive
+21E687	Charging socket flap: locking, open circuit
 21E688	Entriegelung des Ladesteckers (Typ 1): Dauerbetatigung
 21E689	Ladeanschluss: Verriegelung des Ladesteckers, Zustand unplausibel
-21E68C	Statusanzeige Laden: Ansteuerung, Kurzschluss nach Masse
-21E68D	Statusanzeige Laden: Ansteuerung, Kurzschluss nach Plus
-21E68E	Statusanzeige Laden: Ansteuerung, Leitungsunterbrechung
+21E68C	Statusanzeige Laden: control, short circuit to ground
+21E68D	Statusanzeige Laden: control, short circuit to positive
+21E68E	Statusanzeige Laden: control, open circuit
 21E68F	Suchbeleuchtung Ladeanschluss: Ansteuerung, Kurzschluss nach Masse
 21E690	Suchbeleuchtung Ladeanschluss: Ansteuerung, Kurzschluss nach Plus
 21E691	Ladeanschlussklappe und Ladeanschluss: Status unplausibel
@@ -42,17 +42,17 @@
 21E694	AC-Laden: PWM-Signal, Pegel ausserhalb Sollbereich
 21E695	AC-Laden: PWM-Signal, Pegel kleiner als 1 Volt, Ladestrom unterbrochen
 21E696	AC-Laden: PWM-Signal, Tastverhaltnis ausserhalb Sollbereich
-21E697	Ladeanschlussklappe, Hallsensor: Kurzschluss nach Plus
+21E697	Charging socket flap, Hallsensor: short circuit to positive
 21E698	Ladeanschluss: Sensor der Ladesteckerverriegelung, Kurzschluss nach Plus
 21E699	Suchbeleuchtung Ladeanschluss: Ansteuerung, Leitungsunterbrechung
 21E69A	Ladeanschluss: Sensor der Ladesteckerverriegelung, Kurzschluss nach Masse
-21E69B	Ladeanschlussklappe, Hallsensor: Kurzschluss nach Masse
-21E69C	AC-Laden: PWM-Signal, Kurzschluss nach Plus
+21E69B	Charging socket flap, Hallsensor: short circuit to ground
+21E69C	AC-Laden: PWM signal, short circuit to positive
 21E69D	AC-Laden: kein Ladestecker erkannt obwohl Ladesterckerverriegelung aktiv
 21E69E	AC-Laden, Ladeanschluss an Steuergerat nicht angeschlossen
 21E69F	AC-Laden: unerwartete Spannung an der Ladevorrichtung detektiert
 80557F	AC-Laden, Notbetrieb detektiert
-CE0401	FA-CAN Physikalischer Busfehler
+CE0401	FA-CAN physical bus fault
 CE0402	FA-CAN Bus Performance
 CE0403	FA-CAN Bus (+) Open
 CE0404	FA-CAN Bus(+) Low
@@ -72,5 +72,5 @@ CE0483	A-CAN Bus (-) Low
 CE0484	A-CAN Bus (-) High
 CE0485	A-CAN Bus (-) shorted to Bus (+)
 CE0486	A-CAN Control Module Bus OFF
-CE0BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
-FFFFFF	unbekannter Fehlerort
+CE0BFF	Dummy fault memory entry in network fault range, for test purposes only
+FFFFFF	Unknown fault location

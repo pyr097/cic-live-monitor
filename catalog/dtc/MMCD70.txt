@@ -7,4 +7,4 @@
 00D551	Fehler Unlock_Long
 00D552	Fehler Temp_Shut_Down
 00D553	Fehler MOST Channel
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

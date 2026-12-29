@@ -1,13 +1,13 @@
 026800	Energiesparmode aktiv
 02FF68	Diag Master Applikation
-801585	Unterspannung erkannt
-801586	Uberspannung erkannt
-801590	Codierung: Steuergerat nicht codiert
-801591	Codierung: Codierung passt nicht zum Fahrzeug
-801592	Codierung: Fehler bei Codierung aufgetreten
-801593	Codierung: Signatur fur Daten ungultig
-801594	Codierung: Unplausible Daten wahrend Transaktion
-801599	interner Steuergeratefehler
+801585	Undervoltage detected
+801586	Overvoltage detected
+801590	Coding: control unit not coded
+801591	Coding: coding does not match the vehicle
+801592	Coding: error occurred during coding
+801593	Coding: data signature invalid
+801594	Coding: implausible data during transaction
+801599	Internal control unit fault
 80159A	Wippe links-Taste: Taste klemmt oder langer als x Sekunden betatigt
 80159B	Wippe rechts-Taste: Taste klemmt oder langer als x Sekunden betatigt
 80159C	ON/OFF-Taste Lautstarken-Regler: Taste klemmt oder langer als x Sekunden betatigt
@@ -15,12 +15,12 @@
 E3040B	K-CAN Bus
 E30414	K-CAN Control Module Bus OFF
 E30BFF	Diag Master COM
-E31400	Botschaft (0x202, Dimmung): Ausfall
-E31401	Botschaft (0x3A0, Fahrzeugzustand): Ausfall
-E31402	Botschaft (0x330,Kilometerstand/Reichweite): Ausfall
-E31403	Botschaft (0x12F,Klemmen): Ausfall
-E32407	Signal (0x202) ungultig empfangen: Steuerung_Beleuchtung_Schalter
+E31400	Message (0x202, dimming): failure
+E31401	Message (0x3A0, vehicle condition): failure
+E31402	Message (0x330,Kilometerstand/Reichweite): failure
+E31403	Message (0x12F,Klemmen): failure
+E32407	Signal (0x202) received invalid: lighting switch control
 E32408	Signal (0x330) ungultig empfangen: Wegstrecke_Kilometer
 E32409	Signal (0x12F) ungultig empfangen: Status_Fahrzeug_Zustand
 E3240A	Signal (0x12F) ungultig empfangen: Status_Klemme
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

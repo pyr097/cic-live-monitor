@@ -1,29 +1,29 @@
 026800	Energiesparmode aktiv
-02FF68	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
+02FF68	Dummy fault memory entry in component fault range, for test purposes only
 801580	Stellglied (Kippen/Rotieren): Unplausible Position erkannt
-801585	Unterspannung erkannt
-801586	Ueberspannung erkannt
-801590	Codierung: Steuergerat ist nicht codiert
-801591	Codierung: Codierung passt nicht zum Fahrzeug
-801592	Codierung: Fehler bei Codierung aufgetreten
-801593	Codierung: Signatur fur Daten ungultig
-801594	Codierung: Unplausible Daten wahrend Transaktion
+801585	Undervoltage detected
+801586	Overvoltage detected
+801590	Coding: control unit is not coded
+801591	Coding: coding does not match the vehicle
+801592	Coding: error occurred during coding
+801593	Coding: data signature invalid
+801594	Coding: implausible data during transaction
 801595	Interner Komponetenfehler Touchfeld
-801599	Interner Steuergeratefehler
-80159A	Bedieneinheit Fond-Controller: Interner Steuergeratefehler
+801599	Internal control unit fault
+80159A	Bedieneinheit Fond-Controller: internal control unit fault
 80159B	Fondmodul: Suchbeleuchtung defekt
-E30415	IuK-CAN Physikalischer Busfehler
+E30415	IuK-CAN physical bus fault
 E3041E	IuK-CAN Control Module Bus OFF
-E3045F	BODY-CAN Physikalischer Busfehler
+E3045F	BODY-CAN physical bus fault
 E30468	BODY-CAN Control Module Bus OFF
-E30BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
-E31400	Botschaft (0x202, Dimmung): Ausfall
-E31401	Botschaft (0x3A0, Fahrzeugzustand): Ausfall
-E31402	Botschaft (0x330,KilometerstandReichweite): Ausfall
-E31403	Botschaft (0x12F,Klemmen): Ausfall
+E30BFF	Dummy fault memory entry in network fault range, for test purposes only
+E31400	Message (0x202, dimming): failure
+E31401	Message (0x3A0, vehicle condition): failure
+E31402	Message (0x330,KilometerstandReichweite): failure
+E31403	Message (0x12F,Klemmen): failure
 E31404	Botschaft (0x3C, CON_VEH): Ausfall (Sender ZGW sendet nicht)
 E31405	Botschaft (0x393,LCD_Helligkeit_Regelung): Ausfall
-E32407	Signal (0x202) ungultig empfangen: Steuerung_Beleuchtung_Schalter
+E32407	Signal (0x202) received invalid: lighting switch control
 E32408	Signal (0x330) ungultig empfangen: Wegstrecke_Kilometer
 E32409	Signal (0x12F) ungultig empfangen: Status_Fahrzeug_Zustand
 E3240A	Signal (0x12F) ungultig empfangen: Status_Klemme
@@ -56,4 +56,4 @@ E32426	Signal (0x580,ID2 = 156) ungultig empfangen: Sensorverbund_Konfiguration_
 E32427	Signal (0x580,ID2 = 156) ungultig empfangen: Start_Position_Profil_Drehgeber_Anwender
 E32428	Signal (0x580,ID2 = 156) ungultig empfangen: Handle_Konfiguration_Profil_Drehgeber_Anwender
 E32429	Signal (0x580,ID2 = 152) ungultig empfangen: Handle_Setzen_Teilnehmer_Bedienelement
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

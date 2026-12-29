@@ -1,7 +1,7 @@
 020F00	Energiesparmode aktiv
 02FF0F	Dummy-Fehlerspeichereintrag im Komponentenbereich nur fur Testzwecke
 440401	Steuergerat: Interner Fehler Stellermodule uC1/2
-440402	Versorgungsspannung zu niedrig
+440402	Supply voltage too low
 440403	Versorgungsspannung zu hoch
 440404	Digitale Klemme 15 und Flexray Klemme 15 nicht plausibel
 440405	Oltemperatursensor links: Kurzschluss nach Masse
@@ -36,21 +36,21 @@
 440458	Getriebe: Verschleisende erreicht rechts
 440459	Getriebe: Mechanischer Fehler links
 44045A	Getriebe: Mechanischer Fehler rechts
-440495	Steuergerat: Interner Fehler; Gatewaymodul uC3
-CCC41F	Flexray: Bus Off; Physikalischer Bus Fehler
-CCC420	Flexray: Bus Off; Controller Fehler
+440495	Control unit: internal fault; Gatewaymodul uC3
+CCC41F	FlexRay: Bus Off; physical bus fault
+CCC420	FlexRay: Bus Off; controller fault
 CCC487	Flexray: Bus Off; Startup fehlgeschlagen
-CCCBFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
+CCCBFF	Dummy fault memory entry in network fault range, for test purposes only
 CCD404	Botschaft (Soll Quermomentenverteilung Hinterachse, 67.0.2) fehlt, Sender ICM_QL
 CCD405	Botschaft (Soll Quermomentenverteilung Hinterachse, 67.0.2) nicht aktuell, Sender ICM_QL
 CCD406	Botschaft (Soll Quermomentenverteilung Hinterachse, 67.0.2) Prufsumme falsch, Sender ICM_QL
-CCD409	Botschaft (Ist Drehzahl Rad, 46.0.1) fehlt, Sender DSC_Modul
-CCD40B	Botschaft (Klemmen, 116.0.2) fehlt, Sender BDC
+CCD409	Message (actual wheel speed, 46.0.1) fehlt, Sender DSC_Modul
+CCD40B	Message (terminals, 116.0.2) fehlt, Sender BDC
 CCD40E	Botschaft (Klemmen, 116.0.2) nicht aktuell, Sender BDC
-CCD40F	Botschaft (Klemmen, 116.0.2) Prufsumme falsch, Sender BDC
+CCD40F	Message (terminals, 116.0.2) Prufsumme falsch, Sender BDC
 CCD412	Botschaft (Ist Drehzahl Rad, 46.0.1) nicht aktuell, Sender DSC_Modul
-CCD413	Botschaft (Ist Drehzahl Rad, 46.0.1) Prufsumme falsch, Sender DSC_Modul
+CCD413	Message (actual wheel speed, 46.0.1) Prufsumme falsch, Sender DSC_Modul
 CCEC00	Signal (Ist Drehzahl Rad, 46.0.1) ungultig AVL_RPM_WHL_RRH, AVL_RPM_WHL_RLH,QU_AVL_RPM_WHL_RRH,QU_AVL_RPM_WHL_RLH,Sender DSC_Modul
 CCEC01	Signal (Soll Quermomentenverteilung Hinterachse, 67.0.2)ungultig TAR_LTRQD_BAX, QU_TAR_LTRQD_BAX, Sender ICM_QL
 CCEC02	Signal (Klemmen, 46.0.1) ungultig ST_VEH_CON, Sender BDC
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

@@ -159,8 +159,8 @@
 CE841F	BUS - Flexray - Physikalischer Bus Fehler (BUS - Flexray)
 CE8420	BUS - Flexray - Controller Fehler (BUS - Flexray)
 CE8BFF	Diagnosemaster - Dummy Network DTC [DM_TEST_COM] (Diagnosemaster - Dummy Network DTC [DM_TEST_COM])
-CE9428	Nachricht - Aussentemperatur - Timeout
-CE942C	Nachricht - Aussentemperatur - Ungultig
+CE9428	Nachricht - outside temperature - timeout
+CE942C	Nachricht - outside temperature - Ungultig
 CE944E	Nachricht - Fahrgestellnummer - Ungultig
 CE9482	Nachricht - Fahrgestellnummer - Timeout
 CE94AC	Nachricht - Fahrzeugzustand - Timeout
@@ -176,20 +176,20 @@ CE94FD	Nachricht - Klemmen - Undefiniert
 CE958C	Nachricht - Relativzeit - Timeout
 CE9590	Nachricht - Relativzeit - Ungultig
 CE9591	Nachricht - Relativzeit - Undefiniert
-CE9744	Nachricht - Daten Antriebsstrang 2 - Timeout
-CE9745	Nachricht - Daten Antriebsstrang 2 - Checksumme
-CE9746	Nachricht - Daten Antriebsstrang 2 - Alive
+CE9744	Nachricht - powertrain data 2 - timeout
+CE9745	Nachricht - powertrain data 2 - checksum
+CE9746	Nachricht - powertrain data 2 - alive
 CE988D	Nachricht - Soll Lenkwinkel Stellglied - Timeout
 CE988E	Nachricht - Soll Lenkwinkel Stellglied - Checksumme
 CE988F	Nachricht - Soll Lenkwinkel Stellglied - Alive
 CE9891	Nachricht - Soll Lenkwinkel Stellglied - Ungultig
 CE9892	Nachricht - Soll Lenkwinkel Stellglied - Undefiniert
-CE99AB	Nachricht - Daten Antriebsstrang 2 - Ungultig
+CE99AB	Nachricht - powertrain data 2 - invalid
 CEA400	BUS - Flexray - Controller Fehler - Initialisierung fehlgeschlagen (BUS - Flexray)
 CEA401	BUS - Flexray - Controller Fehler - Synchronisierung verloren (BUS - Flexray)
-CEA402	BUS - Flexray - Controller Fehler - POC Status Halt (BUS - Flexray)
-CEAC05	Nachricht - Aussentemperatur - Undefiniert
-CEAC0D	Nachricht - Daten Antriebsstrang 2 - Undefiniert
+CEA402	BUS - FlexRay - controller fault - POC Status Halt (BUS - Flexray)
+CEAC05	Nachricht - outside temperature - Undefiniert
+CEAC0D	Nachricht - powertrain data 2 - undefined
 CEAC1A	Nachricht - Fahrgestellnummer - Undefiniert
 CEAC2A	Nachricht - Kilometerstand/Reichweite - Undefiniert
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

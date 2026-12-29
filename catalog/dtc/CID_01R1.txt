@@ -1,36 +1,36 @@
 027400	Energiesparmode aktiv
-02FF74	Test-DTC Appl fur Diagnosemaster
-803583	Hardware Fehler: LED-Kette Defect
-803584	Hardware Fehler: Spannungsversorgung von Hintergrundbeleuchtung defekt
+02FF74	Application test DTC for diagnosis master
+803583	Hardware fault: LED-Kette Defect
+803584	Hardware fault: backlight power supply defective
 803585	Hardware Fehler: Spannungsversorgung von 3,3V defect
 803586	Hardwarefehler: Temperatursensor fur TFT Display defekt
-803587	Hardwarefehler: Temperatursensor fur Hintergrundbeleuchtung defekt
+803587	Hardware fault: backlight temperature sensor defective
 803588	Hardwarefehler: Temperatursensor fur Haupt-PCB defekt
-80358A	Hardware Fehler: Sensor fur Umgebungshelligkeit ist defekt
+80358A	Hardware fault: ambient brightness sensor is defective
 80358B	HW Failure: Battery voltage sensor is defect
 8035B1	Ubertemperatur an Haupt-PCB erkannt
 8035B2	Ubertemperatur an der TFT display erkannt
-8035B3	Ubertemperatur an der Hintergrundbeleuchtung erkannt
-8035B4	PWM Reduktion auf Grund Ubertemperatur
-8035CA	Codierung: Steuergerat nicht codiert
-8035CB	Codierung: Fehler bei Codierung aufgetreten
-8035CC	Codierung: Signatur fur Daten ungultig
-8035CD	Codierung: Codierung passt nicht zum Fahrzeug
-8035CE	Codierung: Unplausible Daten wahrend Transaktion
-8035D1	Videoverbindung: V-SYNC fehlt
-8035D2	Videoverbindung: LVDS-Lock fehlt
-8035D5	Videoverbindung: Anzahl der Zeilen nicht in Ordnung
-8035F0	Unterspannung erkannt
-8035F1	Uberspannung erkannt
+8035B3	Overtemperature detected at backlight
+8035B4	PWM reduction due to overtemperature
+8035CA	Coding: control unit not coded
+8035CB	Coding: error occurred during coding
+8035CC	Coding: data signature invalid
+8035CD	Coding: coding does not match the vehicle
+8035CE	Coding: implausible data during transaction
+8035D1	Video connection: V-SYNC fehlt
+8035D2	Video connection: LVDS-Lock fehlt
+8035D5	Video connection: number of lines not OK
+8035F0	Undervoltage detected
+8035F1	Overvoltage detected
 E6040B	K-CAN Bus
 E60414	K-CAN Control Module Bus OFF
-E60BFF	Test-DTC Com fur Diagnosemaster
-E61402	Botschaft (0x328, Relativzeit): Ausfall
-E61415	Botschaft (0x2CC, CTR_Monitor_Fond): Ausfall
-E61416	Botschaft (0x3A0, Fahrzeugzustand): Ausfall
-E61418	Botschaft (0x12F, KLEMME): Ausfall
-E61420	Botschaft (0x393, LCD_BRIG_CLCTR): Ausfall
+E60BFF	Communication test DTC for diagnosis master
+E61402	Message (0x328, relative time): failure
+E61415	Message (0x2CC, CTR_Monitor_Fond): failure
+E61416	Message (0x3A0, vehicle condition): failure
+E61418	Message (0x12F, KLEMME): failure
+E61420	Message (0x393, LCD_BRIG_CLCTR): failure
 E62C03	Signal (0x393) DSTN_LCD_LUM: ungultig
 E62C04	Signal (0x393) DMPNG_LCD_LUM: ungultig
 E62C05	Signal (0x12F) ST_KL: ungultig
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

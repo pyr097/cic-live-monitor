@@ -44,25 +44,25 @@
 005DB7	- Drehratensensor: DRS sendet Signal PSIPP=ungueltig (DRS-Typ MM 3.x).
 005DB8	- Auslass Ventil (AV) Hinten Rechts - Fehler bei zyklischem Ventil- und Relaistest.
 005DB9	- Auslass Ventil (AV) Hinten Rechts - Allgemeiner Fehler.
-005DBA	- Drehratensensor: Interner Fehler: Ax1SensNotAvailable (DRS-Typ MM3.x).
-005DBB	- Drehratensensor: Interner Fehler: Ay1SensNotAvailable (DRS-Typ MM3.x).
-005DBC	- Ventil (USV1): Fehler bei zyklischem Ventil- und Relaistest.
-005DBD	- Ventil (USV1): Allgemeiner Fehler.
-005DBE	- Drehratensensor: Interner Fehler: Ay2SensNotAvailable (DRS-Typ MM3.x)
+005DBA	- Drehratensensor: internal fault: Ax1SensNotAvailable (DRS-Typ MM3.x).
+005DBB	- Drehratensensor: internal fault: Ay1SensNotAvailable (DRS-Typ MM3.x).
+005DBC	- Ventil (USV1): fault during cyclic valve and relay test.
+005DBD	- Ventil (USV1): general fault.
+005DBE	- Drehratensensor: internal fault: Ay2SensNotAvailable (DRS-Typ MM3.x)
 005DBF	- Ventil (USV1): Ventilspannung defekt (Driftfehler) - Leitungsverbindung oder Endstufe defekt ?
-005DC0	- Drehratensensor: Interner Fehler: PSIP1SensNotAvailable (DRS-Typ MM3.x).
-005DC1	- Ventil (USV2): Fehler bei zyklischem Ventil- und Relaistest.
-005DC2	- Ventil (USV2): Allgemeiner Fehler.
-005DC3	- Drehratensensor: Interner Fehler: PSIP2SensNotAvailable (DRS-Typ MM3.x)
-005DC4	- Drehratensensor: Interner Fehler: PSIPPSensNotAvailable (DRS-TypMM 3.x). DRS MM 3.x (R): DRS - PSIPPSensNotAvailable.
-005DC6	- Ventil (HSV1): Fehler bei zyklischem Ventil- und Relaistest.
-005DC7	- Ventil (HSV1): Allgemeiner Fehler.
-005DC8	- Ventil HSV1 - Kurzschluss zur Masse.
-005DC9	- Ventil HSV1 - Fehler nicht zuweisbar
-005DCA	- Ventil (HSV2): Fehler bei zyklischem Ventil- und Relaistest.
-005DCB	- Ventil (HSV2): Allgemeiner Fehler.
-005DCC	- Ventil HSV2 - Kurzschluss zur Masse.
-005DCD	- Ventil HSV2 - Fehler nicht zuweisbar
+005DC0	- Drehratensensor: internal fault: PSIP1SensNotAvailable (DRS-Typ MM3.x).
+005DC1	- Ventil (USV2): fault during cyclic valve and relay test.
+005DC2	- Ventil (USV2): general fault.
+005DC3	- Drehratensensor: internal fault: PSIP2SensNotAvailable (DRS-Typ MM3.x)
+005DC4	- Drehratensensor: internal fault: PSIPPSensNotAvailable (DRS-TypMM 3.x). DRS MM 3.x (R): DRS - PSIPPSensNotAvailable.
+005DC6	- Ventil (HSV1): fault during cyclic valve and relay test.
+005DC7	- Ventil (HSV1): general fault.
+005DC8	- Ventil HSV1 - short circuit to ground.
+005DC9	- Ventil HSV1 - fault cannot be assigned
+005DCA	- Ventil (HSV2): fault during cyclic valve and relay test.
+005DCB	- Ventil (HSV2): general fault.
+005DCC	- Ventil HSV2 - short circuit to ground.
+005DCD	- Ventil HSV2 - fault cannot be assigned
 005DCE	- Uz Versorgungsspannung_Klemme_15-Fehler: leichte Unterspannung (Spannung zu niedrig).
 005DCF	- Uz Versorgungsspannung_Klemme_15-Fehler: schwere Unterspannung (Spannung viel zu niedrig).
 005DD0	- Uz Versorgungsspannung_Klemme_15-Fehler: Ueberspannung (Spannung zu hoch).
@@ -94,26 +94,26 @@
 005DEA	- Infoeintrag : Verteilergetriebe-ECU: Reduktion Momentenvorsteuerung wegen Reibarbeit im VG.
 005DEC	- Verteilergetriebe-ECU: Kupplung voruebergehend stillgelegt.
 005DEE	- DSC-ECU: ECU-intern: Fehlererkennungssystem-Fehler in Status/Transfer: SP-Interface-Fehler in Algorithm-Server.
-005DEF	- DSC-ECU: ECU-intern: ROM Checksummentest-Fehler.
-005DF0	- DSC-ECU: ECU-intern: RAM Adressierungstest-Fehler.
-005DF1	- DSC-ECU: ECU-intern: RAM Checkpatterntest-Fehler.
-005DF2	- DSC-ECU: ECU-intern: HET RAM Adressierungstest-Fehler.
-005DF3	- DSC-ECU: ECU-intern: HET RAM Checkpatterntest-Fehler.
+005DEF	- DSC-ECU: ECU internal: ROM checksum test fault.
+005DF0	- DSC-ECU: ECU internal: RAM addressing test fault.
+005DF1	- DSC-ECU: ECU internal: RAM checker pattern test fault.
+005DF2	- DSC-ECU: ECU internal: HET RAM addressing test fault.
+005DF3	- DSC-ECU: ECU internal: HET RAM checker pattern test fault.
 005DF4	- DSC-ECU: ECU-intern: ADC Kalibrierungs-Fehler.
 005DF5	- DSC-ECU: ECU-intern: Can RAM Checkpatterntest-Fehler.
-005DF6	- DSC-ECU: ECU-intern: Betriebssystem Rechenzykluszeit zu hoch - falsches Rechenzyklus (Task)-Timing.
+005DF6	- DSC-ECU: ECU internal: operating system computing cycle time too high - falsches Rechenzyklus (Task)-Timing.
 005DF7	- DSC-ECU: ECU-intern: Betriebssystem: geringe Background-Rechenzyklus(Task) Aktivitaet - System ueberlastet !
-005DF8	- DSC-ECU: ECU-intern: Betriebssystem Ausnahmefehler.
+005DF8	- DSC-ECU: ECU internal: operating system exception error.
 005DF9	- DSC-ECU: ECU-intern: Betriebssystem: Rechenzyklus (Task) fehlt (bzw. nicht aktiviert).
 005DFA	- DSC-ECU: ECU-intern: Undefinierter Fast-Interrupt-Request (FIQ) aufgetreten.
 005DFB	- DSC-ECU: ECU-intern: Datenabbruch -> Mikrocontroller Mode: Daboard.
 005DFC	- DSC-ECU: ECU-intern: Programm Abbruch -> Mikrocontroller Mode: Paboard.
 005DFD	- DSC-ECU: ECU-intern: Illegalen Opcode gefunden -> Mikrocontroller Mode: undefiniert.
-005DFE	- DSC-ECU: ECU-intern: ROM Checksummentest-Fehler.
-005DFF	- DSC-ECU: ECU-intern: RAM Adressierungstest-Fehler.
-005E00	- DSC-ECU: ECU-intern: RAM Checkpatterntest-Fehler.
-005E01	- DSC-ECU: ECU-intern: HET RAM Adressierungstest-Fehler.
-005E02	- DSC-ECU: ECU-intern: HET RAM Checkpatterntest-Fehler.
+005DFE	- DSC-ECU: ECU internal: ROM checksum test fault.
+005DFF	- DSC-ECU: ECU internal: RAM addressing test fault.
+005E00	- DSC-ECU: ECU internal: RAM checker pattern test fault.
+005E01	- DSC-ECU: ECU internal: HET RAM addressing test fault.
+005E02	- DSC-ECU: ECU internal: HET RAM checker pattern test fault.
 005E03	- DSC-ECU: ECU-intern: Allgemeiner Fehler des Ventiltreiber-Status oder -antriebes durch zyklischen Ventilrelaistest registriert.
 005E04	- DSC-ECU: ECU-intern: Fehler der permanenten Enable-Leitungsueberwachung (Enable ist low nach Startup-Test).
 005E05	- DSC-ECU: ECU-intern: nicht moeglich SP-Interface transfer zu planen.
@@ -125,7 +125,7 @@
 005E0B	- DSC-ECU: ECU-intern: Fehlererkennungssystem Fehler und Status Transfer: First-in-first-out-Overflow im System-Server aufgetreten.
 005E0C	- DSC-ECU: ECU-intern: Build-in-self-test (BIST)-Signaturen unterschiedlich. CPU Fehler in Algorithm- oder System-Server.
 005E0D	- DSC-ECU: ECU-intern: Timeout des Build-in-self-test (BIST). Antwort durch Algorithm-Server.
-005E0E	- DSC-ECU: ECU-intern: Betriebssystem Rechenzykluszeit zu hoch - falsches Rechenzyklus (Task) Timing.
+005E0E	- DSC-ECU: ECU internal: operating system computing cycle time too high - falsches Rechenzyklus (Task) Timing.
 005E0F	- DSC-ECU: ECU-intern: Betriebssystem Rechenzyklus (Task) fehlt (bzw. nicht aktiviert).
 005E10	- DSC-ECU: ECU-intern: Betriebssystem: geringe Background Rechenzyklus (Task) Aktivitat - System ueberlastet !
 005E11	- DSC-ECU: ECU-intern: Undefinierter Fast-Interrupt-Request (FIQ) aufgetreten.
@@ -144,14 +144,14 @@
 005E1E	- DSC-ECU: ECU-intern: Flash Reprogrammierungszyklus ist fehlgeschlagen (Zellen nicht reprogrammiert).
 005E1F	- Infoeintrag: DSC-ECU: Flash Reprogrammierungszyklus erfolgreich ausgefuehrt (Info).
 005E20	- DSC-ECU: Allgemeiner Steuergerate-Fehler.
-005E21	- DSC-ECU: ECU-intern: Betriebssystem Ausnahmefehler.
-005E22	- Raddrehzahlfuehler Vorne Links: Leitungsstoerung oder Kurzschluss.
-005E23	- Raddrehzahlfuehler Vorne Links: Langzeitig vorhandener Fehlerverdacht.
-005E24	- Raddrehzahlfuehler Vorne Links: Signalflanke fehlt (RDF Typ 11i).
-005E25	- Raddrehzahlfuehler Vorne Links: falsche Signalweite (>2ms)DF11. Korrekter RDF-Typ verbaut ?
-005E26	- Raddrehzahlfuehler Vorne Links: Luftspalt zu gross.
-005E27	- Raddrehzahlfuehler Vorne Links: Dynamischen Signalverlust registriert. Gutpruefung nach behobenem Defekt erforderlich !
-005E28	- Raddrehzahlfuehler Vorne Links: Fehler Signaleinstreuungs-Ueberwachung (Noise Monitor). Gutpruefung nach behobenem Defekt erforderlich !
+005E21	- DSC-ECU: ECU internal: operating system exception error.
+005E22	- wheel speed sensor front left: line fault or short circuit.
+005E23	- wheel speed sensor front left: suspected fault present for a long time.
+005E24	- wheel speed sensor front left: Signalflanke fehlt (RDF Typ 11i).
+005E25	- wheel speed sensor front left: falsche Signalweite (>2ms)DF11. Korrekter RDF-Typ verbaut ?
+005E26	- wheel speed sensor front left: air gap too large.
+005E27	- wheel speed sensor front left: dynamic signal loss registered. Verification test required after defect is repaired!
+005E28	- wheel speed sensor front left: noise monitor fault. Verification test required after defect is repaired!
 005E29	- Einlassventil (Ev) Vorne rechts - Kurzschluss zur Masse.
 005E2A	- Einlassventil (Ev) Vorne rechts - Fehler nicht zuweisbar
 005E2B	- Auslassventil (Av) Vorne rechts - Kurzschluss zur Masse.
@@ -159,13 +159,13 @@
 005E2D	- Raddrehzahlfuehler Vorne Links: Fehlender Zahn RAD VL. Gutpruefung nach behobenem Defekt erforderlich !
 005E2E	- Raddrehzahlfuehler Vorne Links: Radschlupfueberwachung RAD VL. Gutpruefung nach behobenem Defekt erforderlich !
 005E2F	- Raddrehzahlfuehler Vorne Links: Fehler Anfahrerkennung RAD VL (RDF-Signalwert ungueltig). Gutpruefung nach behobenem Defekt erforderlich !
-005E30	- Raddrehzahlfuehler Hinten Links: Leitungsstoerung oder Kurzschluss.
-005E31	- Raddrehzahlfuehler Hinten Links: Langzeitig vorhandener Fehlerverdacht.
-005E32	- Raddrehzahlfuehler Hinten Links: Signalflanke fehlt (RDF Typ 11i).
-005E33	- Raddrehzahlfuehler Hinten Links: falsche Signalweite (>2ms)DF11. Korrekter RDF-Typ verbaut ?
-005E34	- Raddrehzahlfuehler Hinten Links: Luftspalt zu gross.
-005E35	- Raddrehzahlfuehler Hinten Links: Dynamischen Signalverlust registriert. Gutpruefung nach behobenem Defekt erforderlich !
-005E36	- Raddrehzahlfuehler Hinten Links: Fehler Signaleinstreuungs-Ueberwachung (Noise Monitor). Gutpruefung nach behobenem Defekt erforderlich !
+005E30	- wheel speed sensor rear left: line fault or short circuit.
+005E31	- wheel speed sensor rear left: suspected fault present for a long time.
+005E32	- wheel speed sensor rear left: Signalflanke fehlt (RDF Typ 11i).
+005E33	- wheel speed sensor rear left: falsche Signalweite (>2ms)DF11. Korrekter RDF-Typ verbaut ?
+005E34	- wheel speed sensor rear left: air gap too large.
+005E35	- wheel speed sensor rear left: dynamic signal loss registered. Verification test required after defect is repaired!
+005E36	- wheel speed sensor rear left: noise monitor fault. Verification test required after defect is repaired!
 005E37	- Drehratensensor: DRS-Type falsch oder CluType-ID7 nicht erlaubt (DRS-Typ MM 3.x).
 005E38	- Drehratensensor: DRS meldet CheckTimeout. DrsVARCheckTimeout (DRS-Typ MM 3.x).
 005E39	- Drehratensensor: Interner Fehler. SensDetectedCRC (DRS-Typ MM 3.x).
@@ -173,13 +173,13 @@
 005E3B	- Raddrehzahlfuehler Hinten Links: Fehlender Zahn RAD HL. Gutpruefung nach behobenem Defekt erforderlich !
 005E3C	- Raddrehzahlfuehler Hinten Links: Radschlupfueberwachung RAD HL. Gutpruefung nach behobenem Defekt erforderlich !
 005E3D	- Raddrehzahlfuehler Hinten Links: Fehler Anfahrerkennung RAD HL (RDF-Signalwert ungueltig). Gutpruefung nach behobenem Defekt erforderlich !
-005E3E	- Raddrehzahlfuehler Hinten Rechts: Leitungsstoerung oder Kurzschluss.
-005E3F	- Raddrehzahlfuehler Hinten Rechts: Langzeitig vorhandener Fehlerverdacht.
-005E40	- Raddrehzahlfuehler Hinten Rechts: Signalflanke fehlt (RDF Typ 11i).
-005E41	- Raddrehzahlfuehler Hinten Rechts: falsche Signalweite (>2ms)DF11. Korrekter RDF-Typ verbaut ?
-005E42	- Raddrehzahlfuehler Hinten Rechts: Luftspalt zu gross.
-005E43	- Raddrehzahlfuehler Hinten Rechts: Dynamischen Signalverlust registriert. Gutpruefung nach behobenem Defekt erforderlich !
-005E44	- Raddrehzahlfuehler Hinten Rechts: Fehler Signaleinstreuungs-Ueberwachung (Noise Monitor). Gutpruefung nach behobenem Defekt erforderlich !
+005E3E	- wheel speed sensor rear right: line fault or short circuit.
+005E3F	- wheel speed sensor rear right: suspected fault present for a long time.
+005E40	- wheel speed sensor rear right: Signalflanke fehlt (RDF Typ 11i).
+005E41	- wheel speed sensor rear right: falsche Signalweite (>2ms)DF11. Korrekter RDF-Typ verbaut ?
+005E42	- wheel speed sensor rear right: air gap too large.
+005E43	- wheel speed sensor rear right: dynamic signal loss registered. Verification test required after defect is repaired!
+005E44	- wheel speed sensor rear right: noise monitor fault. Verification test required after defect is repaired!
 005E45	- Drehratensensor: Interner Fehler (DRS-Typ MM 3.x).
 005E46	- PT-CAN: Botschaft SYNC (ID 0x85) konnte nicht abgeschickt werden (von DSC-SG gesendet).
 005E47	- Einlassventil (Ev) Hinten links - Kurzschluss zur Masse.
@@ -187,13 +187,13 @@
 005E49	- Raddrehzahlfuehler Hinten Rechts: Fehlender Zahn RAD HR. Gutpruefung nach behobenem Defekt erforderlich !
 005E4A	- Raddrehzahlfuehler Hinten Rechts: Radschlupfueberwachung RAD HR. Gutpruefung nach behobenem Defekt erforderlich !
 005E4B	- Raddrehzahlfuehler Hinten Rechts: Fehler Anfahrerkennung RAD HR (RDF-Signalwert ungueltig). Gutpruefung nach behobenem Defekt erforderlich !
-005E4C	- Raddrehzahlfuehler Vorne Rechts: Leitungsstoerung oder Kurzschluss.
-005E4D	- Raddrehzahlfuehler Vorne Rechts: Langzeitig vorhandener Fehlerverdacht.
-005E4E	- Raddrehzahlfuehler Vorne Rechts: Signalflanke fehlt (RDF Typ 11i).
-005E4F	- Raddrehzahlfuehler Vorne Rechts: falsche Signalweite (>2ms)DF11. Korrekter RDF-Typ verbaut ?
-005E50	- Raddrehzahlfuehler Vorne Rechts: Luftspalt zu gross.
-005E51	- Raddrehzahlfuehler Vorne Rechts: Dynamischen Signalverlust registriert. Gutpruefung nach behobenem Defekt erforderlich !
-005E52	- Raddrehzahlfuehler Vorne Rechts: Fehler Signaleinstreuungs-Ueberwachung (Noise Monitor). Gutpruefung nach behobenem Defekt erforderlich !
+005E4C	- wheel speed sensor front right: line fault or short circuit.
+005E4D	- wheel speed sensor front right: suspected fault present for a long time.
+005E4E	- wheel speed sensor front right: Signalflanke fehlt (RDF Typ 11i).
+005E4F	- wheel speed sensor front right: falsche Signalweite (>2ms)DF11. Korrekter RDF-Typ verbaut ?
+005E50	- wheel speed sensor front right: air gap too large.
+005E51	- wheel speed sensor front right: dynamic signal loss registered. Verification test required after defect is repaired!
+005E52	- wheel speed sensor front right: noise monitor fault. Verification test required after defect is repaired!
 005E53	- HFC: HFC ist laenger als 500ms aktiv und Bremsscheibentemp. oberhalb Grenzwert.
 005E54	- HFC: HFC ist aktiv und Bremsscheibentemperatur oberhalb Grenzwert.
 005E55	- CAN-Fehler: Botschaft LDM_Anforderung_Radmoment_Sollwert ungueltig.
@@ -204,7 +204,7 @@
 005E5A	- Raddrehzahlfuehler allgemein: Mehrere Raddrehzahlfuehler: Langzeitig vorhandener Fehlerverdacht von 2 Raddrehzahlfuehler.
 005E5B	- Raddrehzahlfuehler allgemein: Mehrere Raddrehzahlfuehler: Langzeitig vorhandener Fehlerverdacht von 3 oder 4 Raddrehzahlfuehler.
 005E5C	- Raddrehzahlfuehler allgemein: Plausibilitaet Drehrichtung.
-005E5D	- Raddrehzahlfuehler allgemein: Unplausibilitaet bei ABS-Regelung.
+005E5D	- wheel speed sensor general: implausibility during ABS control.
 005E5E	- Raddrehzahlfuehler allgemein: Schlupfueberwachung (Lambda) allgemein.
 005E5F	- Raddrehzahlfuehler allgemein: Mehrere Raddrehzahlfuehler: Kurzzeitiger Fehlerverdacht von 2-3 Raddrehzahlfuehler. Moglicherweise ohne Lampenanzeige. (Temporarer, heilbarer Fehler).
 005E60	- Bremslichschalter-Fehler: DME meldet BLS-Fehler im Bremssystem (F_BS) - Leitungs-Kurzschluss ?
@@ -217,25 +217,25 @@
 005E68	- Raddrehzahlfuehler allgemein: vertauschte Raddrehzahlfuehler an Vorderachse mit SilaMemory.
 005E69	- Raddrehzahlfuehler allgemein: vertauschte Raddrehzahlfuehler an Hinterachse mit SilaMemory.
 005E6A	- CAN-Botschaft/DSC-Fehler: Botschaft ASC1 (ID 0x153) nicht abgeschickt (XMT) (von DSC-ECU gesendet).
-005E6B	- CAN-Botschaft/DSC-Fehler: Botschaft ASC2 (ID 0x1F0) nicht abgeschickt (XMT) (von DSC-ECU gesendet).
+005E6B	- CAN message/DSC fault: message ASC2 (ID 0x1F0) not sent (XMT) (sent by DSC ECU).
 005E6D	- PT-CAN: Botschaft SYNC (ID 0x085) konnte nicht abgeschickt werden (von DSC-SG gesendet).
 005E6E	- Auslassventil (Av) Hinten links - Kurzschluss zur Masse.
 005E6F	- Auslassventil (Av) Hinten links - Fehler nicht zuweisbar
-005E70	- CAN-Botschaft/DSC-Fehler: Botschaft ASC3 (ID 0x1F3) nicht abgeschickt (XMT) (von DSC-ECU gesendet).
+005E70	- CAN message/DSC fault: message ASC3 (ID 0x1F3) not sent (XMT) (sent by DSC ECU).
 005E71	- Einlassventil (Ev) Hinten rechts - Kurzschluss zur Masse.
 005E73	- Einlassventil (Ev) Hinten rechts - Fehler nicht zuweisbar
-005E76	- CAN-Botschaft/DSC-Fehler: Botschaft ASC4 (ID 0x1F8) nicht abgeschickt (XMT) (von DSC-ECU gesendet).
+005E76	- CAN message/DSC fault: message ASC4 (ID 0x1F8) not sent (XMT) (sent by DSC ECU).
 005E77	- CAN-Botschaft/DSC-Fehler: Botschaft DSC1 (ID 0x190) nicht abgeschickt (XMT) (von DSC-ECU gesendet).
 005E78	- Auslassventil (Av) Vorne rechts - Fehler nicht zuweisbar
 005E7C	- Auslassventil (Av) Hinten rechts - Kurzschluss zur Masse.
 005E7D	- Auslassventil (Av) Hinten rechts - Fehler nicht zuweisbar
-005E7F	- Ventil USV1 - Kurzschluss zur Masse.
-005E80	- Ventil USV1 - Fehler nicht zuweisbar
-005E81	- Ventil USV2 - Kurzschluss zur Masse.
-005E82	- Ventil USV2 - Fehler nicht zuweisbar
-005E86	- Interner Drucksensor Mc1: Fehler in Spannungsversorgung (Kreis 1).
-005E87	- Drucksensor Ci1: Fehler in Spannungsversorgung (Kreis 1).
-005E88	- Drucksensor Ci2: Fehler in Spannungsversorgung (Kreis 2).
+005E7F	- Ventil USV1 - short circuit to ground.
+005E80	- Ventil USV1 - fault cannot be assigned
+005E81	- Ventil USV2 - short circuit to ground.
+005E82	- Ventil USV2 - fault cannot be assigned
+005E86	- internal pressure sensor Mc1: fault in power supply (circuit 1).
+005E87	- pressure sensor Ci1: fault in power supply (circuit 1).
+005E88	- pressure sensor Ci2: fault in power supply (circuit 2).
 005E8D	- Laengsbeschleunigungs-Sensor: Langzeit-Offsetwert ausserhalb Wertebereich.
 005E8E	- Querbeschleunigungssensor: - Messbereich Querbeschleunigungssensor.
 005E8F	- Laengsbeschleunigungs-Sensor: Fehler in Plausibilitaetsueberwachung.
@@ -299,33 +299,33 @@
 005ED7	- Rueckwaertsgangschalter: Ueberwachung meldet: Schalter permanent Rueckwaerts.
 005ED8	- Rueckwaertsgangschalter: Ueberwachung meldet: Schalter permanent Vorwaerts.
 005EDA	- Variantencodierung: Codierungswert in EEPROM nicht zulaessig.
-005EDB	- Variantencodierung: Codierungswert ausserhalb Wertebereich.
+005EDB	- variant coding: Codierungswert ausserhalb Wertebereich.
 005EDC	- Variantencodierung: Codierungswert nicht freigegeben in diesem Projekt.
 005EDD	- Interner Drucksensor Mc1: Fehler bei Power On Selbsttest.
 005EDE	- Interner Drucksensor Mc1: Leitungsfehler Kanal 1.
 005EDF	- Interner Drucksensor Mc1: Leitungsfehler Kanal 2.
-005EE1	- Interner Drucksensor Mc1: Plausibilitaetsfehler.
+005EE1	- internal pressure sensor Mc1: plausibility fault.
 005EE2	- Drucksensor: Plausibilitaet Drucksensor_Signalleitungen- DS5 :DSLine+DSLine2 = 5Volt.
 005EE3	- Drucksensor Ci1: Fehler bei Power On Selbsttest.
 005EE4	- Drucksensor: Drucksensor-Spannungsversorgung Fehler.
 005EE5	- Drucksensor: - Leitungsfehler.
 005EE6	- Drucksensor: - Leitungsfehler: Signal invertiert.
 005EE7	- Drucksensor: - Fehler beiPower Up Selbsttest (POS).
-005EE8	- Drucksensor Ci1: Kanal 1 Leitungsfehler.
-005EE9	- Drucksensor Ci1: Kanal 2 Leitungsfehler.
-005EEA	- Drucksensor Ci1: Plausibilitaetsfehler.
+005EE8	- pressure sensor Ci1: channel 1 line fault.
+005EE9	- pressure sensor Ci1: channel 2 line fault.
+005EEA	- pressure sensor Ci1: plausibility fault.
 005EEB	- Drucksensor Ci2: Fehler bei Power On Selbsttest.
-005EEC	- Drucksensor Ci2: Kanal 1 Leitungsfehler.
+005EEC	- pressure sensor Ci2: channel 1 line fault.
 005EED	- Drucksensor: - Drucksensor-Offset ungueltig.
 005EEE	- Bremslichschalter: Plausibilitaet 1: Plausibilisierung Drucksensor gegen BLS (niedriger Bremsdruckbereich).
 005EEF	- Bremslichschalter: Plausibilitaet 2: Plausibilisierung Drucksensor gegen BLS (mittlerer Bremsdruckbereich).
 005EF0	- Bremslichschalter: - Plausibilitaet 3 - Plausibilisierung Drucksensor gegen Bremslichtschalter.
-005EF1	- Drucksensor Ci2: Kanal 2 Leitungsfehler.
+005EF1	- pressure sensor Ci2: channel 2 line fault.
 005EF9	- DSC-Software: ECU-intern : Timeout in Software-Startup-Phase.
 005EFA	- DSC-Software: ECU-intern : asynchroner Rechenzyklus (Task)-Counter in Software.
 005EFB	- Variantenkodierung: Variantenschalter konnte aus EEPROM nicht gelesen werden.
 005EFC	- Variantenkodierung: Keine Fahrzeugtyp Daten empfangen.
-005EFD	- Infoeintrag: Variantenkodierung: Neuer Variantenkodierungswert gesetzt.
+005EFD	- Infoeintrag: variant coding: Neuer Variantenkodierungswert gesetzt.
 005EFE	- Raddrehzahlfuehler Vorne Links: max. Anzahl von unplausiblen Sensorwerten (InplRad) ueberschritten Rad VL.
 005EFF	- Raddrehzahlfuehler Hinten Links: max. Anzahl von unplausiblen Sensorwerten (InplRad) ueberschritten Rad HL.
 005F00	- Raddrehzahlfuehler Hinten Rechts: max. Anzahl von unplausiblen Sensorwerten (InplRad) ueberschritten Rad HR.
@@ -339,7 +339,7 @@
 005F0E	- Lenkwinkelsensor: SFA fand kein Segment und Fahrzeuggeschw. > 25 km/h - Temporaerer Fehler.
 005F16	- DSC-ECU: ECU-intern: Radgeschwindigkeit von Hauptprozessor und Coprozessor stimmen nicht ueberein.
 005F17	- ECU-Fehler: High-end-timer (HET) - Fehler aufgetreten
-005F18	- Variantencodierung: EEPROM Konfiguration FZR: Anhaenger-Schlinger-Logik (Tol)_Wert in EEPROM ungueltig
+005F18	- variant coding: EEPROM Konfiguration FZR: Anhaenger-Schlinger-Logik (Tol)_Wert in EEPROM ungueltig
 005F1A	- Infoeintrag: CUS: Fahrleistungsreduzierung durch DSC-Befehl aktiv.
 005F1B	- Infoeintrag: CUS: Fahrleistungsreduzierung durch DSC-Befehl abgeschaltet.
 005F1C	- Infoeintrag: CUS: Aktiver Bremseneingriff waehrend ueberhitzten Bremsscheiben.
@@ -350,18 +350,18 @@
 005F22	- DSC-Software: ECU-intern: Software fordert nur ABS Funktion an.
 005F23	- Variantenkodierung: EEPROM Konfiguration ACB Hba Value im EEPROM nicht gueltig.
 005F24	- Motronic-Fehler: MdNorm-Signal ungueltig (=0) (CAN-Botschaft DME2, ID 0x329).
-005F27	- Drucksensor Ci2: Plausibilitaetsfehler.
+005F27	- pressure sensor Ci2: plausibility fault.
 005F28	- Drucksensor: Leitungsfehler des Temperatursignals. - Kurzschluss zu +12V, Masse?
 005F29	- Drucksensor: Temperatursignal Fehler. Parity failure, Transmission error (Ds-Typ DS5).
 005F2A	- Drucksensor: Temperatursignal ausserhalb Wertebereich (DS-Typ DS5).
 005F2C	- EEPROM Inhalt nicht gueltig.
 005F30	- DME-Fehler: DME sendet Motordrehzahl=ungueltig.
-005F31	- DME-Fehler: DME sendet Mittleres_Effektivdrehmoment=ungueltig.
-005F32	- DME-Fehler: DME sendet Unbearbeitetes_Gaspedal=ungueltig.
+005F31	- DME fault: DME sendet Mittleres_Effektivdrehmoment=ungueltig.
+005F32	- DME fault: DME sendet Unbearbeitetes_Gaspedal=ungueltig.
 005F33	- DME-Fehler: Rueckmeldung aus angefordetem DME-Stelleingriff (ASR,MSR) ist Null.
-005F34	- DME-Fehler: Checksummen- oder Timeout-Fehler der Botschaft TORQUE_1.
-005F35	- DME-Fehler: Checksummen- oder Timeout-Fehler der Botschaft TORQUE_2.
-005F36	- DME-Fehler: Checksummen- oder Timeout-Fehler der Botschaft TORQUE_3.
+005F34	- DME fault: checksum or timeout error of message TORQUE_1.
+005F35	- DME fault: checksum or timeout error of message TORQUE_2.
+005F36	- DME fault: checksum or timeout error of message TORQUE_3.
 005F37	- Bremslichschalter: DME meldet ungueltiges Status des Signals BREMSSCHALTER.
 005F39	- Verteilergetriebe-ECU: VG-Kupplung defekt - Kupplungsposition unbekannt.
 005F3A	- Verteilergetriebe-ECU: VG-Kupplung defekt - Kupplung ist in geoeffneter Position - Heckantrieb!
@@ -406,8 +406,8 @@
 005F6D	- Drehratensensor2: Spannungsversorgung zu hoch (DrsERRNO7).
 005F6E	- Drehratensensor2: Sensor in Initialisierung (DrsERRNO8).
 005F79	- Anhaengermodul: Anhaenger-Signal ungueltig.
-005F7A	- Drehratensensor: DRS-Fehler dem DRS_1 zugeordnet.
-005F7B	- Drehratensensor: DRS-Fehler dem DRS_2 zugeordnet.
+005F7A	- yaw rate sensor: DRS fault assigned to DRS_1.
+005F7B	- yaw rate sensor: DRS fault assigned to DRS_2.
 0060AC	- RPA-Fehler: Reifenpannenanzeige: Codierdaten unplausibel.
 0060AD	- RPA-Fehler: Reifenpannenanzeige: Standardisierungsdaten unplausibel.
 0060AE	- RPA-Fehler: Reifenpannenanzeige: FASTA_Daten unplausibel.
@@ -419,31 +419,31 @@
 006D96	- DSC-ECU: ECU-intern: System IC internal charge pump
 006D97	- DSC-ECU: ECU-intern: System IC clock in failure.
 006D98	- DSC-ECU: ECU-intern: System IC watchdog oscillator failure
-006D9A	- Raddrehzahlfuehler Vorne Links: Kurzschluss nach Masse bei Versorgungsleitung oder defekter Sensor.
-006D9B	- Raddrehzahlfuehler Vorne Links: Leitungsunterbrechung oder defekter Sensor.
-006D9C	- Raddrehzahlfuehler Vorne Links: Kurzschluss nach UBATT oder defekter Sensor.
-006D9D	- Raddrehzahlfuehler Hinten Links: Kurzschluss nach Masse bei Versorgungsleitung oder defekter Sensor.
-006D9E	- Raddrehzahlfuehler Hinten Links: Leitungsunterbrechung oder defekter Sensor.
-006D9F	- Raddrehzahlfuehler Hinten Links: Kurzschluss nach UBATT oder defekter Sensor.
-006DA0	- Raddrehzahlfuehler Hinten Rechts: Kurzschluss nach Masse bei Versorgungsleitung oder defekter Sensor.
-006DA1	- Raddrehzahlfuehler Hinten Rechts: Leitungsunterbrechung oder defekter Sensor.
-006DA2	- Raddrehzahlfuehler Hinten Rechts: Kurzschluss nach UBATT oder defekter Sensor.
-006DA3	- Raddrehzahlfuehler Vorne Rechts: Kurzschluss nach Masse bei Versorgungsleitung oder defekter Sensor.
-006DA4	- Raddrehzahlfuehler Vorne Rechts: Leitungsunterbrechung oder defekter Sensor.
-006DA5	- Raddrehzahlfuehler Vorne Rechts: Kurzschluss nach UBATT oder defekter Sensor.
+006D9A	- wheel speed sensor front left: short circuit to ground on supply line or sensor defective.
+006D9B	- wheel speed sensor front left: open circuit or sensor defective.
+006D9C	- wheel speed sensor front left: short circuit to battery voltage or sensor defective.
+006D9D	- wheel speed sensor rear left: short circuit to ground on supply line or sensor defective.
+006D9E	- wheel speed sensor rear left: open circuit or sensor defective.
+006D9F	- wheel speed sensor rear left: short circuit to battery voltage or sensor defective.
+006DA0	- wheel speed sensor rear right: short circuit to ground on supply line or sensor defective.
+006DA1	- wheel speed sensor rear right: open circuit or sensor defective.
+006DA2	- wheel speed sensor rear right: short circuit to battery voltage or sensor defective.
+006DA3	- wheel speed sensor front right: short circuit to ground on supply line or sensor defective.
+006DA4	- wheel speed sensor front right: open circuit or sensor defective.
+006DA5	- wheel speed sensor front right: short circuit to battery voltage or sensor defective.
 006DC0	- Drehratensensor: Offset-Kalibrierung nicht moeglich, da Laengsbeschleunigungswert ausserhalb Wertebereich (DRS-Typ MM3x).
 006DC1	- Drehratensensor: Fehler waehrend EEProm-Zugriff aufgetreten (DRS-Typ MM3x).
 006DC2	- Drehratensensor: Zu viele ungueltige Laengsbeschleunigungswerte waehrend Laengsbeschleunigungs-Kalibrierung aufgetreten (DRS-Typ MM3x).
 006DC3	- Drehratensensor: Neuer DRS-Sensor erkannt. Abgespeicherte Seriennummer passt nicht zu empfangener Seriennr..
-006DC4	- Variantenkodierung: Variantencode ungueltig.
+006DC4	- variant coding: Variantencode ungueltig.
 006DC9	- Infoeintrag: Verteilergetriebe-ECU: End-of-line Test laeuft Erwartetes Ende nach 30 Sek.
 006DCA	- Verteilergetriebe-ECU: End-of-line Test fehlerhaft. VG-Kupplung nicht betriebsbereit!
 006DD1	- DSC-ECU: ECU-intern: falsche HET Geschwindigkeit
 006DD2	- DSC-ECU: ECU-intern: falscher HET duty cycle
-006DD3	- Raddrehzahlfuehler Vorne Links: Geschwindigkeitsvergleich fehlerhaft.
-006DD4	- Raddrehzahlfuehler Hinten Links: Geschwindigkeitsvergleich fehlerhaft.
-006DD5	- Raddrehzahlfuehler Hinten Rechts: Geschwindigkeitsvergleich fehlerhaft.
-006DD6	- Raddrehzahlfuehler Vorne Rechts: Geschwindigkeitsvergleich fehlerhaft.
+006DD3	- wheel speed sensor front left: speed comparison faulty.
+006DD4	- wheel speed sensor rear left: speed comparison faulty.
+006DD5	- wheel speed sensor rear right: speed comparison faulty.
+006DD6	- wheel speed sensor front right: speed comparison faulty.
 006DFD	- DSC-ECU: ECU-intern: MRG-Status nicht ok
 006DFE	- DSC-ECU: ECU-intern: BIST wrong-data-test Status nicht korrekt
 006E0D	- Drucksensor: Temperatursignal ausserhalb Wertebereich.
@@ -456,8 +456,8 @@
 006E3F	- Lenkwinkelsensor: LWS - nicht Initialisiert, (empfangene id Null).
 006E40	- Lenkwinkelsensor: LWS - Empfangene id ungleich letztem DSC-LWS-Abgleich.
 006E43	- CAN-Botschaft/DSC-Fehler: Botschaft ASC1 (ID 0x153) nicht abgeschickt (XMT) (von DSC-ECU gesendet).
-006E44	- CAN-Botschaft/DSC-Fehler: Botschaft ASC2 (ID 0x1F0) nicht abgeschickt (XMT) (von DSC-ECU gesendet).
-006E45	- CAN-Botschaft/DSC-Fehler: Botschaft ASC4 (ID 0x1F8) nicht abgeschickt (XMT) (von DSC-ECU gesendet).
+006E44	- CAN message/DSC fault: message ASC2 (ID 0x1F0) not sent (XMT) (sent by DSC ECU).
+006E45	- CAN message/DSC fault: message ASC4 (ID 0x1F8) not sent (XMT) (sent by DSC ECU).
 006E46	- CAN-Botschaft/DSC-Fehler: Botschaft DSC1 (ID 0x190) nicht abgeschickt (XMT) (von DSC-ECU gesendet).
 006E60	- Bremslichschalter-Fehler: DME meldet BLS-Fehler im Bremssystem (F_BS) - Leitungs-Kurzschluss ?
 006F4B	- LDM-Fehler: Alive-Fehler.
@@ -486,13 +486,13 @@
 00D370	- PT-CAN: Botschaft CLU2_VDA (0xE3) nicht empfangen oder falsche Botschaftslaenge (DLC). [Sender: DRS] - Spgs.versorgung DRS defekt?
 00D371	- PT-CAN: Botschaft CLU3_VDA (0xF4) nicht empfangen oder falsche Botschaftslaenge. [Sender: DRS] - Spgs.versorgung DRS defekt?
 00D372	- PT-CAN: Botschaft CLU_St_VDA (ID 0x165) nicht empfangen oder falsche Botschaftslaenge (DLC). [Sender: DRS] - Spgs.versorgung DRS defekt?
-00D375	- Drehratensensor: CAN-Botschaftszaehler meldet Fehler (DRS Typ MM 3.x).
-00D376	- Drehratensensor: CAN-Botschaftszaehler meldet Fehler (DRS Typ MM 3.x).
-00D377	- Drehratensensor: CAN-Botschaftszaehler meldet Fehler (DRS Typ MM 3.x).
-00D378	- Drehratensensor: CAN-Botschaftszaehler meldet Fehler (DRS Typ MM 3.x).
-00D379	- Drehratensensor: Checksumme der Botschaft ist falsch (DRS Typ MM 3.x).
-00D37A	- Drehratensensor: Checksumme der Botschaft ist falsch (DRS Typ MM 3.x).
-00D37B	- Drehratensensor: Checksumme der Botschaft ist falsch (DRS Typ MM 3.x).
-00D37C	- Drehratensensor: Checksumme der Botschaft ist falsch (DRS Typ MM 3.x).
+00D375	- yaw rate sensor: CAN message counter reports fault (DRS type MM 3.x).
+00D376	- yaw rate sensor: CAN message counter reports fault (DRS type MM 3.x).
+00D377	- yaw rate sensor: CAN message counter reports fault (DRS type MM 3.x).
+00D378	- yaw rate sensor: CAN message counter reports fault (DRS type MM 3.x).
+00D379	- yaw rate sensor: message checksum is wrong (DRS type MM 3.x).
+00D37A	- yaw rate sensor: message checksum is wrong (DRS type MM 3.x).
+00D37B	- yaw rate sensor: message checksum is wrong (DRS type MM 3.x).
+00D37C	- yaw rate sensor: message checksum is wrong (DRS type MM 3.x).
 00D383	- LDM: Checksummen-Fehler.
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

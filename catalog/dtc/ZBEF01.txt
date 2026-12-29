@@ -2,25 +2,25 @@
 02FF68	Diag Master Applikation
 801580	Stellglied (Kippen/Rotieren): unplausible Aktion erkannt
 801584	Spielschutz aktiv
-801585	Unterspannung erkannt
-801586	Ueberspannung erkannt
+801585	Undervoltage detected
+801586	Overvoltage detected
 801587	Interner Steuergeraetefehler Hardware
-801588	Interner Steuergeraetefehler Software
-801590	Codierung: Steuergerat nicht codiert
-801591	Codierung: Codierung passt nicht zum Fahrzeug
-801592	Codierung: Fehler bei Codierung aufgetreten
-801593	Codierung: Signatur fur Daten ungultig
-801594	Codierung: Unplausible Daten wahrend Transaktion
-801599	Interner Steuergeratefehler
+801588	Internal control unit fault, software
+801590	Coding: control unit not coded
+801591	Coding: coding does not match the vehicle
+801592	Coding: error occurred during coding
+801593	Coding: data signature invalid
+801594	Coding: implausible data during transaction
+801599	Internal control unit fault
 80159A	IR- PMW MS oder PS
 80159B	Suchbeleuchtung MS oder PS
 E3040B	K-CAN Bus: Defekt erkannt
 E30414	K-CAN: Control Module Bus OFF
 E30BFF	Diag Master COM
-E31400	Botschaft (0x202, Dimmung): Ausfall
-E31401	Botschaft (0x3A0, Fahrzeugzustand): Ausfall
-E31402	Botschaft (0x330,Kilometerstand/Reichweite): Ausfall
-E31403	Botschaft (0x12F,Klemmen): Ausfall
+E31400	Message (0x202, dimming): failure
+E31401	Message (0x3A0, vehicle condition): failure
+E31402	Message (0x330,Kilometerstand/Reichweite): failure
+E31403	Message (0x12F,Klemmen): failure
 E31405	Botschaft (0x393,LCD_Helligkeit_Regelung): Ausfall
 E32407	Signal (0x202) ungultig empfangen: [Steuerung_Beleuchtung_Schalter]
 E32408	Signal (0x330) ungultig empfangen: [Wegstrecke_Kilometer]
@@ -55,4 +55,4 @@ E32426	Signal (0x580,ID2 = 156) ungultig empfangen: [Sensorverbund_Konfiguration
 E32427	Signal (0x580,ID2 = 156) ungultig empfangen: [Start_Position_Profil_Drehgeber_Anwender]
 E32428	Signal (0x580,ID2 = 156) ungultig empfangen: [Handle_Konfiguration_Profil_Drehgeber_Anwender]
 E32429	Signal (0x580,ID2 = 152) ungultig empfangen: [Handle_Setzen_Teilnehmer_Bedienelement]
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

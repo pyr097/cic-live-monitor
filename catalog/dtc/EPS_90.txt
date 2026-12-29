@@ -2,8 +2,8 @@
 0063ED	Lenkmomentsensor (FC 01 / FC 02)
 0063EE	Lenkmomentsensor (FC 01 / FC 02)
 0063EF	Rotordrehzahlgeber nicht eingelernt / initialisiert (FC 05)
-0063F0	Lenkradwinkel Plausibilisierung 1 (FC 07)
-0063F1	Lenkradwinkel Plausibilisierung 2 (FC 08)
+0063F0	Steering wheel angle plausibility check 1 (FC 07)
+0063F1	Steering wheel angle plausibility check 2 (FC 08)
 0063F2	Klemmenstatus Plausibilisierung (FC 12)
 0063F3	Abschaltung aufgrund Versorgungsspannung (FC 37)
 0063F4	Reduzierung aufgrund Ubertemperatur (FC 38)
@@ -18,4 +18,4 @@
 00D515	Botschaft vom PT-CAN (Lenkradwinkel oben, ID=0c4h) (FC 06)
 00D516	Botschaft vom PT-CAN (Klemmenstatus, ID=130h) (FC 11)
 00D517	Botschaft vom PT-CAN (Geschwindigkeit, ID=1a0h) (FC 09)
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

@@ -42,7 +42,7 @@
 480DB3	Regelzeit heben einseitig hinten rechts
 480DB4	Regelzeit senken einseitig hinten links
 480DB5	Regelzeit senken einseitig hinten rechts
-480DC0	Steuergerat interner Fehler
+480DC0	Control unit internal fault
 480DC6	Ub-Unterspannung
 480DC7	Ub-Uberspannung
 480DC8	Ub-Betriebsspannung unterhalb zulassigem Bereich
@@ -69,4 +69,4 @@ D71400	Timeout , Bus Botschaft HohenstandsSensoren
 D71401	Ungultiges Signal , Bus Botschaft HohenstandsSensoren
 D71402	Ungultiges Signal , Bus Botschaft Sensor hinten links
 D71403	Ungultiges Signal , Bus Botschaft Sensor hinten rechts
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

@@ -1,7 +1,7 @@
 024D00	Energiesparmode aktiv
 02FF4D	DM_DUMMY_APL
-481700	Interner Fehler
-481703	Software Fehler
+481700	Internal fault
+481703	Software fault
 48170B	CODING_EVENT_NOT_CODED
 48170C	CODING_EVENT_TRANSACTION_FAILED
 48170D	CODING_EVENT_SIGNATURE_ERROR
@@ -35,79 +35,79 @@
 481737	Interne Sensor-Versorgung fehlerhaft
 DC440A	FA-CAN : Control Module Bus OFF
 DC4BFF	DM_DUMMY_NW
-DC5400	Botschaft PreCrash Erkennung (PCSH_RCOG, ID 0x104) : Timeout
-DC5401	Botschaft PreCrash Erkennung (PCSH_RCOG, ID 0x104) Signal Prufsumme (CRC_PCSH_RCOG) : Fehler
-DC5402	Botschaft PreCrash Erkennung (PCSH_RCOG, ID 0x104) Signal Alive Zahler (ALIV_PCSH_RCOG) : Ungultig
-DC5403	Botschaft PreCrash Erkennung (PCSH_RCOG, ID 0x104) Signal Alive Zahler (ALIV_PCSH_RCOG) : Fehler
-DC5405	Botschaft PreCrash Erkennung (PCSH_RCOG, ID 0x104) Signal Qualifier (QU_FN_PCSH_RCOG) : Ungultig
-DC5406	Botschaft PreCrash Erkennung (PCSH_RCOG, ID 0x104) Signal Zeit bis Kollision (T_COLI_PRD) : Ungultig
-DC5410	Botschaft Gierrate (VYAW_VEH, 0x19F) : Timeout
-DC5411	Botschaft Gierrate (VYAW_VEH, 0x19F) Signal Prufsumme (CRC_VYAW_VEH) : Fehler
-DC5412	Botschaft Gierrate (VYAW_VEH, 0x19F) Signal Alive Zahler (ALIV_VYAW_VEH) : Ungultig
-DC5413	Botschaft Gierrate (VYAW_VEH, 0x19F) Signal Alive Zahler (ALIV_VYAW_VEH) : Fehler
-DC5414	Botschaft Gierrate (VYAW_VEH, 0x19F) Signal Gierrate (VYAW_VEH) : Ungultig
-DC5416	Botschaft Gierrate (VYAW_VEH, 0x19F) Signal Qualifier (QU_VYAW_VEH) : Ungultig
-DC5420	Botschaft Langsbeschleunigung Schwerpunkt (ACLNX_MASSCNTR, ID 0x199) : Timeout
-DC5421	Botschaft Langsbeschleunigung Schwerpunkt (ACLNX_MASSCNTR, ID 0x199) Signal Prufsumme (CRC_ACLNX_COG) : Fehler
-DC5422	Botschaft Langsbeschleunigung Schwerpunkt (ACLNX_MASSCNTR, ID 0x199) Signal Alive Zahler (ALIV_ACLNX_COG) : Ungultig
-DC5423	Botschaft Langsbeschleunigung Schwerpunkt (ACLNX_MASSCNTR, ID 0x199) Signal Alive Zahler (ALIV_ACLNX_COG) : Fehler
+DC5400	PreCrash detection message (PCSH_RCOG, ID 0x104) : timeout
+DC5401	PreCrash detection message (PCSH_RCOG, ID 0x104) Signal Prufsumme (CRC_PCSH_RCOG) : fault
+DC5402	PreCrash detection message (PCSH_RCOG, ID 0x104) Signal Alive Zahler (ALIV_PCSH_RCOG) : invalid
+DC5403	PreCrash detection message (PCSH_RCOG, ID 0x104) Signal Alive Zahler (ALIV_PCSH_RCOG) : fault
+DC5405	PreCrash detection message (PCSH_RCOG, ID 0x104) Signal Qualifier (QU_FN_PCSH_RCOG) : invalid
+DC5406	PreCrash detection message (PCSH_RCOG, ID 0x104) Signal Zeit bis Kollision (T_COLI_PRD) : invalid
+DC5410	Yaw rate message (VYAW_VEH, 0x19F) : timeout
+DC5411	Yaw rate message (VYAW_VEH, 0x19F) Signal Prufsumme (CRC_VYAW_VEH) : fault
+DC5412	Yaw rate message (VYAW_VEH, 0x19F) Signal Alive Zahler (ALIV_VYAW_VEH) : invalid
+DC5413	Yaw rate message (VYAW_VEH, 0x19F) Signal Alive Zahler (ALIV_VYAW_VEH) : fault
+DC5414	Yaw rate message (VYAW_VEH, 0x19F) Signal Gierrate (VYAW_VEH) : invalid
+DC5416	Yaw rate message (VYAW_VEH, 0x19F) Signal Qualifier (QU_VYAW_VEH) : invalid
+DC5420	Longitudinal acceleration at centre of gravity message (ACLNX_MASSCNTR, ID 0x199) : timeout
+DC5421	Longitudinal acceleration at centre of gravity message (ACLNX_MASSCNTR, ID 0x199) Signal Prufsumme (CRC_ACLNX_COG) : fault
+DC5422	Longitudinal acceleration at centre of gravity message (ACLNX_MASSCNTR, ID 0x199) Signal Alive Zahler (ALIV_ACLNX_COG) : invalid
+DC5423	Longitudinal acceleration at centre of gravity message (ACLNX_MASSCNTR, ID 0x199) Signal Alive Zahler (ALIV_ACLNX_COG) : fault
 DC5424	Botschaft Langsbeschleunigung Schwerpunkt (ACLNX_MASSCNTR, ID 0x199) Signal Langsbeschleunigung Schwerpunkt (ACLNX_COG): Ungultig
-DC5426	Botschaft Langsbeschleunigung Schwerpunkt (ACLNX_MASSCNTR, ID 0x199) Signal Qualifier (QU_ACLNX_COG) : Ungultig
-DC5430	Botschaft Querbeschleunigung Schwerpunkt (ACLNY_MASSCNTR, ID 0x19A) : Timeout
-DC5431	Botschaft Querbeschleunigung Schwerpunkt (ACLNY_MASSCNTR, ID 0x19A) Signal Prufsumme (CRC_ACLNY_COG) : Fehler
-DC5432	Botschaft Querbeschleunigung Schwerpunkt (ACLNY_MASSCNTR, ID 0x19A) Signal Alive Zahler (ALIV_ACLNY_COG) : Ungultig
-DC5433	Botschaft Querbeschleunigung Schwerpunkt (ACLNY_MASSCNTR, ID 0x19A) Signal Alive Zahler (ALIV_ACLNY_COG) : Fehler
+DC5426	Longitudinal acceleration at centre of gravity message (ACLNX_MASSCNTR, ID 0x199) Signal Qualifier (QU_ACLNX_COG) : invalid
+DC5430	Lateral acceleration at centre of gravity message (ACLNY_MASSCNTR, ID 0x19A) : timeout
+DC5431	Lateral acceleration at centre of gravity message (ACLNY_MASSCNTR, ID 0x19A) Signal Prufsumme (CRC_ACLNY_COG) : fault
+DC5432	Lateral acceleration at centre of gravity message (ACLNY_MASSCNTR, ID 0x19A) Signal Alive Zahler (ALIV_ACLNY_COG) : invalid
+DC5433	Lateral acceleration at centre of gravity message (ACLNY_MASSCNTR, ID 0x19A) Signal Alive Zahler (ALIV_ACLNY_COG) : fault
 DC5434	Botschaft Querbeschleunigung Schwerpunkt (ACLNY_MASSCNTR, ID 0x19A) Signal Querbeschleunigung Schwerpunkt (ACLNY_COG): Ungultig
-DC5436	Botschaft Querbeschleunigung Schwerpunkt (ACLNY_MASSCNTR, ID 0x19A) Signal Qualifier (QU_ACLNY_COG) : Ungultig
-DC5440	Botschaft Fahrzeuggeschwindigkeit (V_VEH, ID 0x1A1) : Timeout
-DC5441	Botschaft Fahrzeuggeschwindigkeit (V_VEH, ID 0x1A1) Signal Prufsumme (CRC_V_VEH) : Fehler
-DC5442	Botschaft Fahrzeuggeschwindigkeit (V_VEH, ID 0x1A1) Signal Alive Zahler (ALIV_V_VEH) : Ungultig
-DC5443	Botschaft Fahrzeuggeschwindigkeit (V_VEH, ID 0x1A1) Signal Alive Zahler (ALIV_V_VEH) : Fehler
-DC5445	Botschaft Fahrzeuggeschwindigkeit (V_VEH, ID 0x1A1) Signal Fahrzeuggeschwindigkeit (V_VEH_COG) : Ungultig
-DC5446	Botschaft Fahrzeuggeschwindigkeit (V_VEH, ID 0x1A1) Signal Qualifier (QU_V_VEH_COG) : Ungultig
-DC5450	Botschaft Lenkwinkel Vorderachse effektiv (STEA_FTAX_EFFV, ID 0x302) : Timeout
-DC5451	Botschaft Lenkwinkel Vorderachse effektiv (STEA_FTAX_EFFV, ID 0x302) Signal Prufsumme (CRC_STEA_FTAX_EFFV) : Fehler
-DC5452	Botschaft Lenkwinkel Vorderachse effektiv (STEA_FTAX_EFFV, ID 0x302) Signal Alive Zahler (ALIV_STEA_FTAX_EFFV) : Ungultig
-DC5453	Botschaft Lenkwinkel Vorderachse effektiv (STEA_FTAX_EFFV, ID 0x302) Signal Alive Zahler (ALIV_STEA_FTAX_EFFV) : Fehler
-DC5454	Botschaft Lenkwinkel Vorderachse effektiv (STEA_FTAX_EFFV, ID 0x302) Signal Lenkwinkel Vorderachse effektiv (STEA_FTAX_EFFV) : Ungultig
-DC5455	Botschaft Lenkwinkel Vorderachse effektiv (STEA_FTAX_EFFV, ID 0x302) Signal Qualifier (QU_STEA_FTAX_EFFV) : Ungultig
-DC5460	Botschaft Bremsmoment (AVL_BRTORQ_SUM, ID 0xEF) : Timeout
-DC5461	Botschaft Bremsmoment (AVL_BRTORQ_SUM, ID 0xEF) Signal Prufsumme (CRC_AVL_BRTORQ_SUM) : Fehler
-DC5462	Botschaft Bremsmoment (AVL_BRTORQ_SUM, ID 0xEF) Signal Alive Zahler (ALIV_AVL_BRTORQ_SUM) : Ungultig
-DC5463	Botschaft Bremsmoment (AVL_BRTORQ_SUM, ID 0xEF) Signal Alive Zahler (ALIV_AVL_BRTORQ_SUM) : Fehler
-DC5465	Botschaft Bremsmoment (AVL_BRTORQ_SUM, ID 0xEF) Signal Summen-Bremsmoment (AVL_BRTORQ_SUM) : Ungultig
-DC5466	Botschaft Bremsmoment (AVL_BRTORQ_SUM, ID 0xEF) Signal Qualifier Summen-Bremsmoment (QU_AVL_BRTORQ_SUM) : Ungultig
-DC5468	Botschaft Bremsmoment (AVL_BRTORQ_SUM, ID 0xEF) Signal Summen-Bremsmoment Fahrerwunsch (AVL_BRTORQ_SUM_DVCH) : Ungultig
-DC5469	Botschaft Bremsmoment (AVL_BRTORQ_SUM, ID 0xEF) Signal Qualifier Summen-Bremsmoment Fahrerwunsch (QU_AVL_BRTORQ_SUM_DVCH) : Ungultig
-DC5470	Botschaft Winkel Fahrpedal (ANG_ACPD, ID 0xD9) : Timeout
-DC5471	Botschaft Winkel Fahrpedal (ANG_ACPD, ID 0xD9) Signal Prufsumme (CRC_ANG_ACPD) : Fehler
-DC5472	Botschaft Winkel Fahrpedal (ANG_ACPD, ID 0xD9) Signal Alive Zahler (ALIV_ANG_ACPD) : Ungultig
-DC5473	Botschaft Winkel Fahrpedal (ANG_ACPD, ID 0xD9) Signal Alive Zahler (ALIV_ANG_ACPD) : Fehler
-DC5475	Botschaft Winkel Fahrpedal (ANG_ACPD, ID 0xD9) Signal Winkel Fahrpedal (AVL_ANG_ACPD) : Ungultig
-DC5476	Botschaft Winkel Fahrpedal (ANG_ACPD, ID 0xD9) Signal Qualifier Winkel Fahrpedal (QU_AVL_ANG_ACPD) : Ungultig
+DC5436	Lateral acceleration at centre of gravity message (ACLNY_MASSCNTR, ID 0x19A) Signal Qualifier (QU_ACLNY_COG) : invalid
+DC5440	Vehicle speed message (V_VEH, ID 0x1A1) : timeout
+DC5441	Vehicle speed message (V_VEH, ID 0x1A1) Signal Prufsumme (CRC_V_VEH) : fault
+DC5442	Vehicle speed message (V_VEH, ID 0x1A1) Signal Alive Zahler (ALIV_V_VEH) : invalid
+DC5443	Vehicle speed message (V_VEH, ID 0x1A1) Signal Alive Zahler (ALIV_V_VEH) : fault
+DC5445	Vehicle speed message (V_VEH, ID 0x1A1) Signal Fahrzeuggeschwindigkeit (V_VEH_COG) : invalid
+DC5446	Vehicle speed message (V_VEH, ID 0x1A1) Signal Qualifier (QU_V_VEH_COG) : invalid
+DC5450	Effective front axle steering angle message (STEA_FTAX_EFFV, ID 0x302) : timeout
+DC5451	Effective front axle steering angle message (STEA_FTAX_EFFV, ID 0x302) Signal Prufsumme (CRC_STEA_FTAX_EFFV) : fault
+DC5452	Effective front axle steering angle message (STEA_FTAX_EFFV, ID 0x302) Signal Alive Zahler (ALIV_STEA_FTAX_EFFV) : invalid
+DC5453	Effective front axle steering angle message (STEA_FTAX_EFFV, ID 0x302) Signal Alive Zahler (ALIV_STEA_FTAX_EFFV) : fault
+DC5454	Effective front axle steering angle message (STEA_FTAX_EFFV, ID 0x302) Signal Lenkwinkel Vorderachse effektiv (STEA_FTAX_EFFV) : invalid
+DC5455	Effective front axle steering angle message (STEA_FTAX_EFFV, ID 0x302) Signal Qualifier (QU_STEA_FTAX_EFFV) : invalid
+DC5460	Braking torque message (AVL_BRTORQ_SUM, ID 0xEF) : timeout
+DC5461	Braking torque message (AVL_BRTORQ_SUM, ID 0xEF) Signal Prufsumme (CRC_AVL_BRTORQ_SUM) : fault
+DC5462	Braking torque message (AVL_BRTORQ_SUM, ID 0xEF) Signal Alive Zahler (ALIV_AVL_BRTORQ_SUM) : invalid
+DC5463	Braking torque message (AVL_BRTORQ_SUM, ID 0xEF) Signal Alive Zahler (ALIV_AVL_BRTORQ_SUM) : fault
+DC5465	Braking torque message (AVL_BRTORQ_SUM, ID 0xEF) Signal Summen-Bremsmoment (AVL_BRTORQ_SUM) : invalid
+DC5466	Braking torque message (AVL_BRTORQ_SUM, ID 0xEF) Signal Qualifier Summen-Bremsmoment (QU_AVL_BRTORQ_SUM) : invalid
+DC5468	Braking torque message (AVL_BRTORQ_SUM, ID 0xEF) Signal Summen-Bremsmoment Fahrerwunsch (AVL_BRTORQ_SUM_DVCH) : invalid
+DC5469	Braking torque message (AVL_BRTORQ_SUM, ID 0xEF) Signal Qualifier Summen-Bremsmoment Fahrerwunsch (QU_AVL_BRTORQ_SUM_DVCH) : invalid
+DC5470	Accelerator pedal angle message (ANG_ACPD, ID 0xD9) : timeout
+DC5471	Accelerator pedal angle message (ANG_ACPD, ID 0xD9) Signal Prufsumme (CRC_ANG_ACPD) : fault
+DC5472	Accelerator pedal angle message (ANG_ACPD, ID 0xD9) Signal Alive Zahler (ALIV_ANG_ACPD) : invalid
+DC5473	Accelerator pedal angle message (ANG_ACPD, ID 0xD9) Signal Alive Zahler (ALIV_ANG_ACPD) : fault
+DC5475	Accelerator pedal angle message (ANG_ACPD, ID 0xD9) Signal Winkel Fahrpedal (AVL_ANG_ACPD) : invalid
+DC5476	Accelerator pedal angle message (ANG_ACPD, ID 0xD9) Signal Qualifier Winkel Fahrpedal (QU_AVL_ANG_ACPD) : invalid
 DC5480	Botschaft Klemmen (ID 0x12F) : Timeout
 DC5481	Botschaft Klemmen (ID 0x12F) Signal Prufsumme (CRC_KL CRC) : Fehler
-DC5482	Botschaft Klemmen (ID 0x12F) Signal Alive Zahler (ALIV_COU_KL) : Ungultig
-DC5483	Botschaft Klemmen (ID 0x12F) Signal Alive Zahler (ALIV_COU_KL) : Fehler
+DC5482	Terminal status message (ID 0x12F) signal alive counter (ALIV_COU_KL) : invalid
+DC5483	Terminal status message (ID 0x12F) signal alive counter (ALIV_COU_KL) : fault
 DC5484	Botschaft Klemmen (ID 0x12F) Signal Fahrzeugzustand (ST_VEH_CON) : Ungultig
 DC5485	Botschaft Klemmen (ID 0x12F) Signal Status Klemmen (ST_KL) : Ungultig
-DC5490	Botschaft Gurtstatus/Sitzbelegung (ST_BLT_CT_SOCCU, ID 0x297) : Timeout
-DC5491	Botschaft Gurtstatus/Sitzbelegung (ST_BLT_CT_SOCCU, ID 0x297) Signal Gurtstatus Fahrer (SW_BLTB_SW_DR) : Ungultig
-DC5492	Botschaft Gurtstatus/Sitzbelegung (ST_BLT_CT_SOCCU, ID 0x297) Signal Gurtstatus Beifahrer (SW_BLTB_SW_PS) : Ungultig
-DC54A0	Botschaft Turkontakte/Klappen/Zentralverriegelung (STAT_ZV_KLAPPEN, ID 0x2FC) : Timeout
-DC54A1	Botschaft Turkontakte/Klappen/Zentralverriegelung (STAT_ZV_KLAPPEN, ID 0x2FC) Signal Turkontakt Fahrer (ST_DSW_DRD) : Ungultig
-DC54A2	Botschaft Turkontakte/Klappen/Zentralverriegelung (STAT_ZV_KLAPPEN, ID 0x2FC) Signal Turkontakt Beifahrer (ST_DSW_PSD) : Ungultig
+DC5490	Seat belt status/seat occupancy message (ST_BLT_CT_SOCCU, ID 0x297) : timeout
+DC5491	Seat belt status/seat occupancy message (ST_BLT_CT_SOCCU, ID 0x297) Signal Gurtstatus Fahrer (SW_BLTB_SW_DR) : invalid
+DC5492	Seat belt status/seat occupancy message (ST_BLT_CT_SOCCU, ID 0x297) Signal Gurtstatus Beifahrer (SW_BLTB_SW_PS) : invalid
+DC54A0	Door contacts/flaps/central locking message (STAT_ZV_KLAPPEN, ID 0x2FC) : timeout
+DC54A1	Door contacts/flaps/central locking message (STAT_ZV_KLAPPEN, ID 0x2FC) Signal Turkontakt Fahrer (ST_DSW_DRD) : invalid
+DC54A2	Door contacts/flaps/central locking message (STAT_ZV_KLAPPEN, ID 0x2FC) Signal Turkontakt Beifahrer (ST_DSW_PSD) : invalid
 DC54B1	Botschaft CRASH (ID 0x1FE) Signal Uberschreitung Beschleunigungsschwelle (ST_EXCE_THRV_ACLN) : Ungultig
 DC54B2	Botschaft CRASH (ID 0x1FE) Signal Anzahl ausgeloste Zundpillen (QUAN_TRG_SQBS) : Ungultig
-DC54C0	Botschaft Fahrzeugzustand (FZZSTD, ID 0x3A0) : Timeout
+DC54C0	Vehicle condition message (FZZSTD, ID 0x3A0) : timeout
 DC54C2	Botschaft Fahrzeugzustand (FZZSTD, ID 0x3A0) Signal Status Energieversorgung (ST_ENERG_FZM) : Ungultig
 DC54C3	Botschaft Fahrzeugzustand (FZZSTD, ID 0x3A0) Signal Sperre Fehlerspeicher (ST_ILK_ERRM_FZM) : Ungultig
 DC54D0	Botschaft Relativzeit (ID 0x328) : Timeout
 DC54D1	Botschaft Relativzeit (ID 0x328) Signal Sekundenzahler relativ (T_SEC_COU_REL) : Ungultig
 DC54F0	Botschaft Kilometerstand (ID 0x330) : Timeout
 DC54F1	Botschaft Kilometerstand (ID 0x330) Signal Kilometerstand (MILE_KM) : Ungultig
-DC5500	Botschaft Aussentemperatur (A_TEMP, ID 0x2CA) : Timeout
+DC5500	Outside temperature message (A_TEMP, ID 0x2CA) : timeout
 DC5501	Botschaft Aussentemperatur (A_TEMP, ID 0x2CA) Signal Aussentemperatur (TEMP_EX) : Ungultig
 DC5511	Botschaft Status Stabilisierung DSC (ST_STAB_DSC, ID 0x173) : Signal Prufsumme (CRC_ST_STAB_DSC) : Fehler
 DC5513	Botschaft Status Stabilisierung DSC (ST_STAB_DSC, ID 0x173) : Signal Alive Zahler (ALIV_ST_STAB_DSC) : Fehler
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

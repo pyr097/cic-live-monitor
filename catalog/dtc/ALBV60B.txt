@@ -29,4 +29,4 @@
 00A785	AYS-Offset
 00A787	Energiesparmode aktiv
 00DF87	Bus Kommunikationsfehler Pt-CAN
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

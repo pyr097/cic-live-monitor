@@ -14,4 +14,4 @@
 00D104	Fehler CAN Eindrahtbetrieb
 00D107	Fehler CAN Bus Off
 00D13E	Fehler CAN Telegramm Timeout beim Empfang
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

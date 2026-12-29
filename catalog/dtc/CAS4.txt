@@ -11,27 +11,27 @@
 400402	DM queue deleted
 401001	DM Event Zeitbotschaft Timeout
 402847	PIA E Io Error
-93080C	Unterspannung
+93080C	Undervoltage
 93080D	Uberspannung KL30L/KL30E
 930820	CAS4-Versorgung KL30L / KL30E: Unterspannung
-930821	Bremssignale BLSH: Kurzschluss Masse
-930822	P-Signal PN_KUPPL: Kurzschluss Masse
+930821	Bremssignale BLSH: short circuit to ground
+930822	P-Signal PN_KUPPL: short circuit to ground
 930823	Kupplungssignal PN_KUPPL
 930824	Bedientaster MSA
-930825	Komfortstartleitung A_S_START: Kurzschluss Masse
-930826	Fehler Motorstart bei Anlasserbetrieb: Kurzschluss Masse
+930825	Comfort start line A_S_START: short circuit to ground
+930826	Engine start fault during starter operation: short circuit to ground
 930827	Geschwindigkeitssignal DFA_EMF
 930828	Hallsensor SSTA
 930829	Hallsensor SSTB
 93082A	Treiber 15WUP
 93082B	KL15WUP_RS
-93082C	Treiber KL30B1: Kurzschluss Masse
+93082C	Treiber KL30B1: short circuit to ground
 93082D	Treiber KL30B2
 93082E	Treiber KL30B3
-93082F	Treiber KL15-1: Kurzschluss Masse
+93082F	Treiber KL15-1: short circuit to ground
 930830	Treiber KL15-2
 930831	Treiber KL15-3
-930832	Treiber KL15N: Kurzschluss Masse
+930832	Treiber KL15N: short circuit to ground
 930833	Treiber KL50L
 930834	Treiber KL5MSA / KL50L_RS
 930835	Treiber LED_SST
@@ -40,17 +40,17 @@
 930838	Treiber VC_HALL2
 930839	Fehler Freigabe CoProzessor
 93083A	Ungleiche CRC-Summe CoProzessor
-930841	Bremssignale BLSH: Kurzschluss Batteriespannung
-930842	Bremssgnale BLSL: Kurzschluss Batteriespannung
-930843	Bremssignale BLSL: Kurzschluss Masse
-930846	P-Signal PN_KUPPL: Kurzschluss Batteriespannung
-93084A	Komfortstartleitung A_S_START: Kurzschluss Masse
-930851	Fehler Motorstart bei Anlasserbetrieb: Relaiskleber
+930841	Bremssignale BLSH: short circuit to battery voltage
+930842	Bremssgnale BLSL: short circuit to battery voltage
+930843	Bremssignale BLSL: short circuit to ground
+930846	P-Signal PN_KUPPL: short circuit to battery voltage
+93084A	Comfort start line A_S_START: short circuit to ground
+930851	Engine start fault during starter operation: Relaiskleber
 930852	Fehler Motorstart bei Anlasserbetrieb: Motor dreht nicht
-930856	Treiber KL30B1: Kurzschluss Batteriespannung
-930861	Treiber KL15-1: Kurzschluss Batteriespannung
-930871	Treiber KL15N: Kurzschluss Batteriespannung
+930856	Treiber KL30B1: short circuit to battery voltage
+930861	Treiber KL15-1: short circuit to battery voltage
+930871	Treiber KL15N: short circuit to battery voltage
 D9045F	Body-CAN Bus
 D90468	Body-CAN Control Module Bus OFF
 D90BFF	DM_TEST_COM Standardcore Diagnosemodul Testfehlerspeichereintrag
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

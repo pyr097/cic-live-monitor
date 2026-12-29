@@ -1,10 +1,10 @@
 022900	Energiesparmode aktiv
-022908	Codierung: Steuergerat ist nicht codiert
-022909	Codierung: Fehler bei Codierdatentransaktion aufgetreten
-02290A	Codierung: Signatur der Codierdaten ungultig
-02290B	Codierung: Codierdaten passen nicht zum Fahrzeug
-02290C	Codierung: Unplausible Daten wahrend Codierdatentransaktion
-02FF29	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
+022908	Coding: control unit is not coded
+022909	Coding: error occurred during coding data transaction
+02290A	Coding: coding data signature invalid
+02290B	Coding: coding data do not match the vehicle
+02290C	Coding: implausible data during coding data transaction
+02FF29	Dummy fault memory entry in component fault range, for test purposes only
 480681	Weckleitung aktiv - Bus Sleep registriert bei aktiver Weckleitung
 480682	Verteilergetriebe - Kupplungsposition unbekannt
 480683	EMF - Montagemodus aktiv
@@ -16,30 +16,30 @@
 48069B	RDCi Funkverbindung durch Fremdeinfluss gestoert
 48069C	Rollenbetrieb - Aktiviert
 48069E	RDCi Kalibrierung Raderkennung nicht moeglich
-48069F	Raddrehzahlsensor - Vorn Links - Anfahrerkennung fehlerhaft in Fahrt
+48069F	Wheel speed sensor - front left - drive-off detection faulty while driving
 4806A1	RDCi Alle Radelektroniken bedingt kompatibel keine Positionsanzeige
-4806A3	Raddrehzahlsensor - Vorn Rechts - Anfahrerkennung fehlerhaft in Fahrt
+4806A3	Wheel speed sensor - front right - drive-off detection faulty while driving
 4806A6	RDCi Radelektronik Position unbekannt Mischverbau
 4806AA	DSC-Pumpe - Ruckforderpume aufgrund zu langer Pumpenmotor- und Ventilansteuerung uberhitzt
 4806AB	Steuergerat intern - Bosch keine Unterstutzung HW Variante durch SW
 4806AC	Lenkwinkelsensor - Fehleramplitude des Linkwinkel-Signals ubersteigt zulaessigen Schwellwert (Phase 2)
 4806AD	Lenkwinkelsensor - Fehleramplitude des Linkwinkel-Signals ubersteigt zulaessigen Schwellwert (Phase 1)
-4806AE	Drucksensor - Hinten Links - Analog Digital Wandler: Selbsttest fehlgeschlagen
-4806AF	Drucksensor - Hinten Links - Leitungsfehler
-4806B0	Drucksensor - Hauptzylinder - Leitungsfehler
+4806AE	Pressure sensor - rear left - Analog Digital Wandler: Selbsttest fehlgeschlagen
+4806AF	Pressure sensor - rear left - line fault
+4806B0	Pressure sensor - master cylinder - line fault
 4806B1	Fahrzeugregler - Langsbeschleunigung - Phase 1: Fehleramplitude zu gross
 4806B2	Fahrzeugregler - Querbeschleunigung - Phase 1: Fehleramplitude zu gross
-4806B3	Drucksensor - Vorn Links - Analog Digital Wandler: Selbsttest fehlgeschlagen
-4806B5	Drucksensor - Vorn Links - Leitungsfehler
+4806B3	Pressure sensor - front left - Analog Digital Wandler: Selbsttest fehlgeschlagen
+4806B5	Pressure sensor - front left - line fault
 4806B8	RDCi Radelektronik vorn links kein Empfang
 4806BA	Vacuumsensor - Plausi: mit Hauptzylinderbremsdruck
 4806BC	Vacuumsensor - Analog/DigitalConverter - fehlerhafter Selbsttest
 4806BD	Lokale Spannungsversorgung - Unterhalb 6,6 Volt fur Vacuumsensor - Drucksensor
-4806C0	DSC Pumpe - Hydraulische Leakage festgestellt
-4806C3	Bremspedalwegsensor - Plausibilisierung - Signalleitung 1 Kurzschluss nach Plus
-4806C4	Bremspedalwegsensor - Plausibilisierung - Signalleitung 2 Kurzschluss nach Plus
-4806C5	Bremspedalwegsensor - Plausibilisierung - Versorgungsleitung Kurzschluss nach Masse
-4806C6	Bremspedalwegsensor - Plausibilisierung - Versorgungsleitung Kurzschluss nach Plus
+4806C0	DSC pump - Hydraulische Leakage festgestellt
+4806C3	Brake pedal travel sensor - plausibility check - signal line 1 short circuit to positive
+4806C4	Brake pedal travel sensor - plausibility check - signal line 2 short circuit to positive
+4806C5	Brake pedal travel sensor - plausibility check - supply line short circuit to ground
+4806C6	Brake pedal travel sensor - plausibility check - supply line short circuit to positive
 4806C7	Bremspedalwegsensor - Plausibilisierung - Wegsignal zu gross
 4806C8	Bremspedalwegsensor - Plausibilisierung - Wegsignal zu klein
 4806C9	Bremspedalwegsensor - Plausibilisierung - Null - Punkt Offset zu gross
@@ -55,7 +55,7 @@
 4806DF	Fading Control - aktiv und Bremsscheibentemperatur oberhalb Grenzwert 700 Grad - Infoeintrag -
 4806E0	LDM - ACC Stop&Go oder DCC deaktiviert wegen Bremsenuberhitzung, Uberhitzung wahrend ECBA-Bremsung
 4806E1	LDM - Ventile im DSC-SG uberhitzt wahrend LDM-Regelung Schwelle 2
-4806E6	Raddrehzahlsensor - Hinten Links - Anfahrerkennung fehlerhaft in Fahrt
+4806E6	Wheel speed sensor - rear left - drive-off detection faulty while driving
 4806ED	Fahrzeugregler - Gierrate - Ist - Fehleramplitude des Gierraten-Signals ubersteigt zulassigen Schwellwert - Phase 1
 4806EE	Fahrzeugregler - Gierrate - Ist - Fehleramplitude des Gierraten-Signals ubersteigt zulassigen Schwellwert - Phase 2 und 3
 4806F0	RDCi Radelektronik hinten links kein Empfang
@@ -64,10 +64,10 @@
 4806FD	Bremspedalwegsensor - Nullstellung - nicht initialisiert
 480702	RDCi Radelektronik vorn rechts defekt
 48070F	RDCi Radelektronik hinten links defekt
-480710	Raddrehzahlsensor - Vorn Links - Plausi: Drehrichtung
-480713	Raddrehzahlsensor - Vorn Rechts - Plausi: Drehrichtung
-480716	Raddrehzahlsensor - Hinten Links - Plausi: Drehrichtung
-480719	Raddrehzahlsensor - Hinten Rechts - Plausi: Drehrichtung
+480710	Wheel speed sensor - front left - plausibility: direction of rotation
+480713	Wheel speed sensor - front right - plausibility: direction of rotation
+480716	Wheel speed sensor - rear left - plausibility: direction of rotation
+480719	Wheel speed sensor - rear right - plausibility: direction of rotation
 48071D	Entwicklungsphase Codierung XCP Parameter ungultig
 48071F	RDCi Radelektronik Position unbekannt
 480728	RDCi Radelektronik hinten rechts defekt
@@ -84,7 +84,7 @@
 48077F	RDCi Radelektronik hinten rechts Batterie Unterspannung
 480780	RDCi Radelektronik Bandmode
 480782	RDCi SW-Integration Ausnahmefehler
-480788	Seperationsventil HA - Allgemeiner Fehler
+480788	Seperationsventil HA - general fault
 480789	Druckregelventil - Allgemeiner Fehler
 48078B	Vorderachslenkwinkel Lenkwinkelsignal oberhalb VFUSI nicht initialisiert
 48078D	Bremspedalwegsensor - Plausibilisierung - Offsetfehler Sensor 1
@@ -92,25 +92,25 @@
 48078F	Bremspedalwegsensor - Plausibilisierung - Vergleich Sensor 1 zu Sensor 2
 480791	Elektrohydraulischer Bremsaktuator Systemdruck zu hoch
 480792	Rekuperation - Plausibilitat - Bremsmoment
-48079E	Seperationsventil HA - Allgemeiner Fehler - OBD
+48079E	Seperationsventil HA - general fault - OBD
 4807B2	Bremspedalwegsensor - Plausibilisierung Bremsdruck zu niedrig
 4807B6	Steuergerat intern - Bosch - ECU - Betriebssystem Ausnahmefehler - OBD
-4807B7	Steuergerat intern - Bosch - ECU - Allgemeiner Fehler - OBD
-4807B8	Steuergerat intern - Bosch - ECU - Allgemeiner Fehler - RAM - OBD
-4807BA	Steuergerat intern - Bosch - ECU - Allgemeiner Fehler - ASIC - OBD
+4807B7	Control unit internal - Bosch - ECU - general fault - OBD
+4807B8	Control unit internal - Bosch - ECU - general fault - RAM - OBD
+4807BA	Control unit internal - Bosch - ECU - general fault - ASIC - OBD
 4807BB	Elektrohydraulischer Bremsaktuator Bosch Versorgungsspannung - OBD-Unterspannung
 4807BC	Ventil Relais - Allgemein - OBD
 4807BD	Steuergerat intern - Bosch EEPROM Allgemeiner Fehler - OBD
-4807C3	Botschaft (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) Timeout
-4807C4	Botschaft (Radmoment Antrieb 3, ID: WMOM_DRV_3) Timeout
-4807C5	Botschaft (Radmoment Antrieb 7, ID: WMOM_DRV_7) Timeout
+4807C3	Message (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) Timeout
+4807C4	Message (wheel torque drive 3, ID: WMOM_DRV_3) Timeout
+4807C5	Message (wheel torque drive 7, ID: WMOM_DRV_7) Timeout
 4807C6	Signal (Radmoment Antrieb 7, ID: WMOM_DRV_7) ungultig
 4807C7	Bremspedalwegsensor - Hybrid - Plausibilisierung - Wegsignal zu gross
 4807C8	Bremspedalwegsensor - Hybrid - Plausibilisierung - Wegsignal zu klein
 4807C9	FlexRay Hardware - OBD Allgemeiner Fehler
 4807CA	Lokale Spannungsversorgung - OBD Uberspannung
 4807F5	Steuergerat intern HBC Funktion aktiv - Infoeintrag
-4807F6	Seperationsventil HA - Plausifehler
+4807F6	Seperationsventil HA - plausibility fault
 480929	Bremspedalwegsensor - Plausibilisierung - Sensor 1/2 Leitungen vertauscht
 48092D	Rollenbetrieb - Missbrauch
 480931	Bremspedalwegsensor - Plausibilisierung Signalleitung 1
@@ -120,59 +120,59 @@
 480936	Vacuumsensor - Vakuum zu niedrig - Hbc-Funktion degradiert
 48093A	EMF - Rucksprung auf Init erkannt oder Init zu lang
 480942	Ventil Relais - Startuptest: Spannungsversorgung VR zu niedrig
-480946	Einlassventil - vorn links - Allgemeiner Fehler
-480949	Auslassventil - vorn links - Allgemeiner Fehler
-48094B	Einlassventil - vorn rechts - Allgemeiner Fehler
-48094D	Auslassventil - vorn rechts - Allgemeiner Fehler
-48094F	Einlassventil - hinten links - Allgemeiner Fehler
-480952	Auslassventil - hinten links - Allgemeiner Fehler
-480954	Einlassventil - hinten rechts - Allgemeiner Fehler
-480956	Auslassventil - hinten rechts - Allgemeiner Fehler
-480958	Trennventil - Kreis 1 - Allgemeiner Fehler
-48095A	Trennventil - Kreis 2 - Allgemeiner Fehler
-48095C	Vorladeventil - Kreis 1 - Allgemeiner Fehler
-48095D	Lokale Spannungsversorgung - Unterspannung
+480946	Inlet valve - front left - general fault
+480949	Outlet valve - front left - general fault
+48094B	Inlet valve - front right - general fault
+48094D	Outlet valve - front right - general fault
+48094F	Inlet valve - rear left - general fault
+480952	Outlet valve - rear left - general fault
+480954	Inlet valve - rear right - general fault
+480956	Outlet valve - rear right - general fault
+480958	Trennventil - Kreis 1 - general fault
+48095A	Trennventil - Kreis 2 - general fault
+48095C	Vorladeventil - Kreis 1 - general fault
+48095D	Local power supply - undervoltage
 48095E	Globale Spannungsversorgung - Unterspannung intern
-480960	Vorladeventil - Kreis 2 - Allgemeiner Fehler
-480961	Lokale Spannungsversorgung - Uberspannung
+480960	Vorladeventil - Kreis 2 - general fault
+480961	Local power supply - overvoltage
 480962	DSC Pumpe Intern ADC oder ASIC Fehler
 480963	Lokale Spannungsversorgung - leichte Unterspannung
-480964	Lokale Spannungsversorgung - schwere Unterspannung
+480964	Local power supply - severe undervoltage
 480966	Raddrehzahlsensor - Allgemein - Kurzschluss einer Raddrehzahlfuehler-Spannungsleitung auf UBatt
 480968	Steuergerat intern - Bosch - Ecu - Gemessene Uz Versorgungsspannung_Klemme_15 zu niedrig (Spannungsteiler-Fehler)
 48096D	ECBA - Momentenanforderung zu hoch
 480970	Steuergerat intern - Bosch - Ecu - Watchdog-Ueberwachung meldet: Datenfehler aufgetreten
 480978	Allradkupplung Kupplungsmoment voruebergehend reduziert
-480979	Steuergerat intern - Bosch - Ecu - ROM Checksummentest fehlgeschlagen
-48097A	Steuergerat intern - Bosch - Ecu - RAM Adressierungstest fehlgeschlagen
+480979	Control unit internal - Bosch - Ecu - ROM Checksummentest fehlgeschlagen
+48097A	Control unit internal - Bosch - Ecu - RAM Adressierungstest fehlgeschlagen
 48097D	Verteilergetriebe - Kupplungsposition offen, nur Heckantrieb
-480981	Steuergerat intern - Bosch - Ecu - Betriebssystem Ausnahmefehler.
-480989	Steuergerat intern - Bosch - Ecu - Aufstarttest: Enable dauerhaft aus
+480981	Control unit internal - Bosch - Ecu - operating system exception error.
+480989	Control unit internal - Bosch - Ecu - Aufstarttest: Enable dauerhaft aus
 48099D	Codierung - Falsches Steuergerat (Anzahl Drucksensoren)
 4809A2	Steuergerat intern - Bosch - Ecu - Analog Digital Wandler: Start-Fehler
-4809A3	Steuergerat intern - Bosch - Ecu - Allgemeiner Fehler
-4809A5	Raddrehzahlsensor - Vorn Links - Fehler-Modus wegen dauerhaftem Fehlerverdacht
-4809A6	Raddrehzahlsensor - Vorn Links - Signalflanke fehlt
-4809A8	Raddrehzahlsensor - Vorn Links - Luftspalt zu gross
-4809AB	Globale Spannungsversorgung - Unterspannung extern
-4809AC	Globale Spannungsversorgung - Uberspannung extern
+4809A3	Control unit internal - Bosch - Ecu - general fault
+4809A5	Wheel speed sensor - front left - fault mode due to permanent suspected fault
+4809A6	Wheel speed sensor - front left - Signalflanke fehlt
+4809A8	Wheel speed sensor - front left - air gap too large
+4809AB	Global power supply - external undervoltage
+4809AC	Global power supply - external overvoltage
 4809AE	EMF Tasterleitung unterbrochen
 4809AF	EMF Rolluberwachungsfehler
-4809B1	Raddrehzahlsensor - Hinten Links - Fehler-Modus wegen dauerhaftem Fehlerverdacht
-4809B2	Raddrehzahlsensor - Hinten Links - Signalflanke fehlt
-4809B4	Raddrehzahlsensor - Hinten Links - Luftspalt zu gross
-4809BA	Raddrehzahlsensor - Hinten Rechts - Fehler-Modus wegen dauerhaftem Fehlerverdacht
-4809BB	Raddrehzahlsensor - Hinten Rechts - Signalflanke fehlt
-4809BD	Raddrehzahlsensor - Hinten Rechts - Luftspalt zu gross
+4809B1	Wheel speed sensor - rear left - fault mode due to permanent suspected fault
+4809B2	Wheel speed sensor - rear left - Signalflanke fehlt
+4809B4	Wheel speed sensor - rear left - air gap too large
+4809BA	Wheel speed sensor - rear right - fault mode due to permanent suspected fault
+4809BB	Wheel speed sensor - rear right - Signalflanke fehlt
+4809BD	Wheel speed sensor - rear right - air gap too large
 4809C1	EMF - Uebernahme nicht moglich
-4809C4	Raddrehzahlsensor - Hinten Rechts - Anfahrerkennung fehlerhaft in Fahrt
-4809C5	Raddrehzahlsensor - Vorn Rechts - Fehler-Modus wegen dauerhaftem Fehlerverdacht
-4809C6	Raddrehzahlsensor - Vorn Rechts - Signalflanke fehlt
-4809C8	Raddrehzahlsensor - Vorn Rechts - Luftspalt zu gross
-4809CE	Codierung - Falsche Software (Allrad/Heckantieb)
-4809D0	Raddrehzahlsensor - Allgemein - Drehrichtung unplausibel
-4809D1	Raddrehzahlsensor - Allgemein - Unplausibilitaet bei ABS-Regelung.
-4809D4	Bremslichtschalter - permanent getretenes Bremspedal (Verdacht)
+4809C4	Wheel speed sensor - rear right - drive-off detection faulty while driving
+4809C5	Wheel speed sensor - front right - fault mode due to permanent suspected fault
+4809C6	Wheel speed sensor - front right - Signalflanke fehlt
+4809C8	Wheel speed sensor - front right - air gap too large
+4809CE	Coding - Falsche Software (Allrad/Heckantieb)
+4809D0	Wheel speed sensor - Allgemein - direction of rotation implausible
+4809D1	Wheel speed sensor - general - implausibility during ABS control.
+4809D4	Brake light switch - permanent getretenes Bremspedal (Verdacht)
 4809DD	Globale Spannungsversorgung - Uberspannung intern
 4809DE	DSC Pumpe Generatorspannung zu hoch
 4809EA	RDCi Radelektronik Position unbekannt defekt
@@ -181,31 +181,31 @@
 480A01	Notbremse - Wegen unplausibler Regelung: Blockieren der Raeder wird moeglich gemacht, Notbremse ausgelost
 480A03	Status Ruckwartsgang - Plausi: Geschwindigkeit zu hoch im Ruckwartsgang
 480A04	Status Ruckwartsgang - Plausi: Gangwahlschalter passt nicht zu Fahrtrichtung
-480A05	Codierung - Variantencodierung - Ungultig
-480A07	FlexRay Hardware - Allgemeiner Fehler
+480A05	Coding - variant coding - Ungultig
+480A07	FlexRay Hardware - general fault
 480A0D	EMF Geschwindigkeitserkennung fehlerhaft
 480A0F	Raddrehzahlsensor - Allgemein - Fehlerverdacht bei RDF SAE
 480A11	Bremsbelagsensor - Vorderachse - Verschleissgrenze erreicht
 480A12	Bremsbelagsensor - Hinterachse - Verschleissgrenze erreicht
 480A13	Bremsbelagsensor - Vorderachse - Plausibilitat
 480A14	Bremsbelagsensor - Hinterachse - Plausibilitat
-480A16	Steuergerat intern - Bosch - Ecu - HET-Modul: Exception
+480A16	Control unit internal - Bosch - Ecu - HET-Modul: Exception
 480A17	Fahrleistungsreduzierung - Fahrleistungsreduzierung durch DSC-Befehl aktiv - Infoeintrag -
-480A1F	Ventile allgemein - Uberhitzung
+480A1F	Ventile allgemein - overheating
 480A34	DSC Pumpe - Motorrelais Ueberlast erkannt
-480A36	Steuergerat intern - Bosch - Ecu - Analog Digital Wandler: Selbsttest
-480A39	Raddrehzahlsensor - Vorn Links - Versorgungsleitung: Kurzschluss nach Masse
-480A3A	Raddrehzahlsensor - Vorn Links - Sensorleitung: Kurzschluss nach Masse oder Unterbrechung
-480A3B	Raddrehzahlsensor - Vorn Links - Sensorleitung: Kurzschluss nach KL30
-480A3C	Raddrehzahlsensor - Hinten Links - Versorgungsleitung: Kurzschluss nach Masse
-480A3D	Raddrehzahlsensor - Hinten Links - Sensorleitung: Kurzschluss nach Masse oder Unterbrechung
-480A3E	Raddrehzahlsensor - Hinten Links - Sensorleitung: Kurzschluss nach KL30
-480A3F	Raddrehzahlsensor - Hinten Rechts - Versorgungsleitung: Kurzschluss nach Masse
-480A40	Raddrehzahlsensor - Hinten Rechts - Sensorleitung: Kurzschluss nach Masse oder Unterbrechung
-480A41	Raddrehzahlsensor - Hinten Rechts - Sensorleitung: Kurzschluss nach KL30
-480A42	Raddrehzahlsensor - Vorn Rechts - Versorgungsleitung: Kurzschluss nach Masse
-480A43	Raddrehzahlsensor - Vorn Rechts - Sensorleitung: Kurzschluss nach Masse oder Unterbrechung
-480A44	Raddrehzahlsensor - Vorn Rechts - Sensorleitung: Kurzschluss nach KL30
+480A36	Control unit internal - Bosch - Ecu - Analog Digital Wandler: Selbsttest
+480A39	Wheel speed sensor - front left - supply line: short circuit to ground
+480A3A	Wheel speed sensor - front left - sensor line: short circuit to ground or open circuit
+480A3B	Wheel speed sensor - front left - sensor line: short circuit to KL30
+480A3C	Wheel speed sensor - rear left - supply line: short circuit to ground
+480A3D	Wheel speed sensor - rear left - sensor line: short circuit to ground or open circuit
+480A3E	Wheel speed sensor - rear left - sensor line: short circuit to KL30
+480A3F	Wheel speed sensor - rear right - supply line: short circuit to ground
+480A40	Wheel speed sensor - rear right - sensor line: short circuit to ground or open circuit
+480A41	Wheel speed sensor - rear right - sensor line: short circuit to KL30
+480A42	Wheel speed sensor - front right - supply line: short circuit to ground
+480A43	Wheel speed sensor - front right - sensor line: short circuit to ground or open circuit
+480A44	Wheel speed sensor - front right - sensor line: short circuit to KL30
 480A45	Elektrohydraulischer Bremsaktuator Bosch Spannungsversorgung Signalverarbeitungsregler
 480A46	RDCi Gateway oder Antennen Fehler
 480A47	FUSI - Ubergang aktiv
@@ -221,12 +221,12 @@
 480A65	Automatik Hold - Taster Unterbrechung oder Kurzschluss nach Masse
 480A66	Drucksensor - Drucksensor gegenuber Bremslichtschalter unplausibel
 480A67	Drucksensor - alle Drucksensoren gegenuber Bremslichtschalter unplausibel
-480A68	Drucksensor - Hauptzylinder - Offsetfehler
-480A69	Drucksensor - Hauptzylinder - Impulstest fehlgeschlagen
-480A6A	Drucksensor - Vorn Links - Offsetfehler
-480A6B	Drucksensor - Hinten Links - Offsetfehler
-480A6C	Drucksensor - Vorn Links - Impulstest fehlgeschlagen
-480A6D	Drucksensor - Hinten Links - Impulstest fehlgeschlagen
+480A68	Pressure sensor - master cylinder - offset error
+480A69	Pressure sensor - master cylinder - Impulstest fehlgeschlagen
+480A6A	Pressure sensor - front left - offset error
+480A6B	Pressure sensor - rear left - offset error
+480A6C	Pressure sensor - front left - Impulstest fehlgeschlagen
+480A6D	Pressure sensor - rear left - Impulstest fehlgeschlagen
 480A76	EMF - Tasterfehler - Richtung anziehen
 480A77	EMF - Tasterfehler - Richtung losen
 480A7A	EMF - Stellvorgang nicht umgesetzt
@@ -234,240 +234,240 @@
 480A7C	EMF - Einbremsen aktiv (Infoeintrag)
 480A7E	EMF - Zeitverzug EGS - wahrend Anforderung Getriebe-P, wahrend Elektrohydraulischen Modus
 480A80	Codierung - ABS Ruckfallebene mit EMF Funktion aktiv
-480A81	Codierung - ABS Ruckfallebene ohne EMF Funktion aktiv
+480A81	Coding - ABS Ruckfallebene ohne EMF Funktion aktiv
 480A96	Steuergerat intern - Bosch - Hardware Raddrehzahlsensor allgemein
 480A97	Ventil Relais - Allgemein
 480A98	Raddrehzahlsensor - Allgemein - Fehlerverdacht bei RDF
 480A99	Ansteuerung Bremse Druckunterschied VA/HA zu hoch
 480A9A	Elektrohydraulischer Bremsaktuator Motorrelais Kurzschluss
-480A9C	Raddrehzahlsensor - Vorn Links - Falscher Sensortyp
-480A9F	Raddrehzahlsensor - Vorn Links - Rauschuberwachung
-480AA3	Raddrehzahlsensor - Vorn Rechts - Falscher Sensortyp
-480AA6	Raddrehzahlsensor - Vorn Rechts - Rauschuberwachung
-480AAA	Raddrehzahlsensor - Hinten Links - Falscher Sensortyp
-480AAD	Raddrehzahlsensor - Hinten Links - Rauschuberwachung
+480A9C	Wheel speed sensor - front left - wrong sensor type
+480A9F	Wheel speed sensor - front left - noise monitoring
+480AA3	Wheel speed sensor - front right - wrong sensor type
+480AA6	Wheel speed sensor - front right - noise monitoring
+480AAA	Wheel speed sensor - rear left - wrong sensor type
+480AAD	Wheel speed sensor - rear left - noise monitoring
 480AB0	Raddrehzahlsensor Unterspannung
-480AB1	Raddrehzahlsensor - Hinten Rechts - Falscher Sensortyp
-480AB4	Raddrehzahlsensor - Hinten Rechts - Rauschuberwachung
+480AB1	Wheel speed sensor - rear right - wrong sensor type
+480AB4	Wheel speed sensor - rear right - noise monitoring
 480AB6	DSC-Pumpe Ruckfoderpumpe schwergangig
 480AB9	Steuergerat intern - Bosch EEPROM Allgemeiner Fehler
 480ABA	Steuergerat intern - Bosch EEPROM Allgemeiner Fehler Codierbereich
-480ABB	Steuergerat intern - Bosch - Hardware System ASIC
-480ABC	Steuergerat intern - Bosch - Hardware Ventiltreiber
+480ABB	Control unit internal - Bosch - Hardware System ASIC
+480ABC	Control unit internal - Bosch - Hardware Ventiltreiber
 480AC1	Codierung - Falsche Antriebsvariante Hybrid
 480AC6	Elektrohydraulischer Bremsaktuator Generatorspannung zu niedrig
 480AC8	Entwicklungsphase Allgemeiner Fehler
 D3441F	FLEXRAY Bus 1
 D34420	FLEXRAY Controller Error Bus 1
 D34422	FLEXRAY Controller Error Bus 2
-D34BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
-D35418	Botschaftsfehler (Status Tursensoren Abgesichert, ID: STAT_DS_VRFD) - Timeout
-D35419	Botschaftsfehler (Status Tursensoren Abgesichert, ID: STAT_DS_VRFD) - Checksumme
-D3541A	Botschaftsfehler (Status Tursensoren Abgesichert, ID: STAT_DS_VRFD) - Alive
-D3541B	Botschaftsfehler (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - Timeout
-D35420	Botschaftsfehler (Anforderung Bremsmoment Summe, ID: RQ_BRTORQ_SUM) - Timeout
-D35421	Botschaftsfehler (Anforderung Bremsmoment Summe, ID: RQ_BRTORQ_SUM) - Checksumme
-D35422	Botschaftsfehler (Anforderung Bremsmoment Summe, ID: RQ_BRTORQ_SUM) - Alive
+D34BFF	Dummy fault memory entry in network fault range, for test purposes only
+D35418	Message fault (secured door sensor status, ID: STAT_DS_VRFD) - timeout
+D35419	Message fault (secured door sensor status, ID: STAT_DS_VRFD) - checksum
+D3541A	Message fault (secured door sensor status, ID: STAT_DS_VRFD) - Alive
+D3541B	Message fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) - timeout
+D35420	Message fault (total brake torque request, ID: RQ_BRTORQ_SUM) - timeout
+D35421	Message fault (total brake torque request, ID: RQ_BRTORQ_SUM) - checksum
+D35422	Message fault (total brake torque request, ID: RQ_BRTORQ_SUM) - alive
 D35424	Signalfehler (Coach-Tur Begrenzung Geschwindigkeit, ID: CODO_LIM_V) - Ungultig
-D35426	Signalfehler (Anforderung Bremsmoment Summe, ID: RQ_BRTORQ_SUM) - Ungultig
-D35428	Botschaftsfehler (Aussentemperatur, ID: A_TEMP) - Timeout
-D3542C	Signalfehler (Aussentemperatur, ID: A_TEMP) - Ungultig
-D35432	Botschaftsfehler (Ist Quermomentenverteilung Hinterachse, ID: AVL_LTRQD_BAX) - Timeout
-D35433	Botschaftsfehler (Ist Quermomentenverteilung Hinterachse, ID: AVL_LTRQD_BAX) - Checksumme
+D35426	Signal fault (total brake torque request, ID: RQ_BRTORQ_SUM) - invalid
+D35428	Message fault (outside temperature, ID: A_TEMP) - timeout
+D3542C	Signal fault (outside temperature, ID: A_TEMP) - Ungultig
+D35432	Message fault (rear axle lateral torque distribution actual, ID: AVL_LTRQD_BAX) - timeout
+D35433	Message fault (rear axle lateral torque distribution actual, ID: AVL_LTRQD_BAX) - checksum
 D35434	Signalfehler (Anforderung Differenz Bremsmoment Giermomentverteilung, ID: RQ_DIFF_BRTORQ_YMR) - Ungultig
-D35436	Botschaftsfehler (Ist Quermomentenverteilung Hinterachse, ID: AVL_LTRQD_BAX) - Alive
-D35437	Signalfehler (Ist Quermomentenverteilung Hinterachse, ID: AVL_LTRQD_BAX) - Ungultig
-D3543A	Signalfehler (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Ungultig
-D35442	Signalfehler (Bedienung Fahrwerk, ID: BEDIENUNG_FAHRWERK) - Ungultig
-D35444	Botschaftsfehler (Bedienung Wischertaster, ID: BEDIENUNG_WISCHER) - Timeout
-D35445	Botschaftsfehler (Status Gurt Kontakt Sitzbelegung, ID: ST_BLT_CT_SOCCU) - Checksumme
-D35448	Signalfehler (Bedienung Wischertaster, ID: BEDIENUNG_WISCHER) - Ungultig
-D3544A	Botschaftsfehler (Coach-Tur Begrenzung Geschwindigkeit, ID: CODO_LIM_V) - Timeout
-D3544B	Botschaftsfehler (Coach-Tur Begrenzung Geschwindigkeit, ID: CODO_LIM_V) - Checksumme
-D3544C	Botschaftsfehler (Coach-Tur Begrenzung Geschwindigkeit, ID: CODO_LIM_V) - Alive
+D35436	Message fault (rear axle lateral torque distribution actual, ID: AVL_LTRQD_BAX) - alive
+D35437	Signal fault (rear axle lateral torque distribution actual, ID: AVL_LTRQD_BAX) - invalid
+D3543A	Signal fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Ungultig
+D35442	Signal fault (chassis operation, ID: BEDIENUNG_FAHRWERK) - invalid
+D35444	Message fault (wiper button operation, ID: BEDIENUNG_WISCHER) - timeout
+D35445	Message fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) - checksum
+D35448	Signal fault (wiper button operation, ID: BEDIENUNG_WISCHER) - invalid
+D3544A	Message fault (coach door speed limitation, ID: CODO_LIM_V) - timeout
+D3544B	Message fault (coach door speed limitation, ID: CODO_LIM_V) - checksum
+D3544C	Message fault (coach door speed limitation, ID: CODO_LIM_V) - alive
 D3544D	Signalfehler (Steuerung Crash, ID: CTR_CR) - Ungultig
-D3544E	Signalfehler (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Ungultig
-D35452	Botschaftsfehler (Daten Antriebsstrang 3, ID: DT_PT_3) - Timeout
-D35454	Botschaftsfehler (Daten Antriebsstrang 3, ID: DT_PT_3) - Alive
-D35456	Signalfehler (Daten Antriebsstrang 3, ID: DT_PT_3) - Ungultig
-D3545D	Botschaftsfehler (Daten Bremssystem Motorsteuerung, ID: DT_BRKSYS_ENGMG) - Timeout
-D3545F	Botschaftsfehler (Daten Bremssystem Motorsteuerung, ID: DT_BRKSYS_ENGMG) - Checksumme
-D35460	Botschaftsfehler (Daten Bremssystem Motorsteuerung, ID: DT_BRKSYS_ENGMG) - Alive
-D35461	Signalfehler (Daten Bremssystem Motorsteuerung, ID: DT_BRKSYS_ENGMG) - Ungultig
-D35462	Botschaftsfehler (Anforderung Differenz Bremsmoment Giermomentverteilung, ID: RQ_DIFF_BRTORQ_YMR) - Timeout
+D3544E	Signal fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Ungultig
+D35452	Message fault (powertrain data 3, ID: DT_PT_3) - timeout
+D35454	Message fault (powertrain data 3, ID: DT_PT_3) - alive
+D35456	Signal fault (powertrain data 3, ID: DT_PT_3) - invalid
+D3545D	Message fault (engine control brake system data, ID: DT_BRKSYS_ENGMG) - timeout
+D3545F	Message fault (engine control brake system data, ID: DT_BRKSYS_ENGMG) - checksum
+D35460	Message fault (engine control brake system data, ID: DT_BRKSYS_ENGMG) - alive
+D35461	Signal fault (engine control brake system data, ID: DT_BRKSYS_ENGMG) - invalid
+D35462	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) - timeout
 D35466	Signalfehler (Dienste - Bedarfsorientierten Service Ruckstellung, ID: BOS_RUECKSTELLUNG) - Ungultig
-D3546F	Signalfehler (Dienste - Bedarfsorientierten Service Ruckstellung 2, ID: BOS_RUECKSTELLUNG_2) - Ungultig
-D35476	Signalfehler (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) - Ungultig
-D35482	Botschaftsfehler (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Timeout
-D354A9	Botschaftsfehler (Fehlerspeicher Bordnetz Spannung, ID: CTR_ERRM_BN_U) - Timeout
-D354AA	Signalfehler (Fehlerspeicher Bordnetz Spannung, ID: CTR_ERRM_BN_U) - Ungultig
-D354AC	Botschaftsfehler (Fahrzeugzustand, ID: FZZSTD) - Timeout
-D354B2	Signalfehler (Fahrzeugzustand, ID: FZZSTD) - Ungultig
-D354B6	Signalfehler (Status Gurt Kontakt Sitzbelegung, ID: ST_BLT_CT_SOCCU) - Ungultig
-D354B8	Botschaftsfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Timeout
-D354B9	Botschaftsfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Checksumme
-D354BA	Botschaftsfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Alive
-D354BE	Signalfehler (Geschwindigkeit Fahrzeug, ID: V_VEH) - Ungultig
-D354C2	Botschaftsfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Timeout
-D354C3	Botschaftsfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Checksumme
-D354C4	Botschaftsfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Alive
-D354C8	Signalfehler (Giergeschwindigkeit Fahrzeug, ID: VYAW_VEH) - Ungultig
-D354CC	Botschaftsfehler (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Timeout
-D354CD	Botschaftsfehler (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Checksumme
-D354CE	Botschaftsfehler (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Alive
-D354D0	Signalfehler (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Ungultig
-D354E5	Botschaftsfehler (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) - Checksumme
-D354E8	Botschaftsfehler (Ist Lenkwinkel Vorderachse, ID: AVL_STEA_FTAX) - Timeout
-D354E9	Botschaftsfehler (Ist Lenkwinkel Vorderachse, ID: AVL_STEA_FTAX) - Checksumme
-D354EA	Botschaftsfehler (Ist Lenkwinkel Vorderachse, ID: AVL_STEA_FTAX) - Alive
-D354EE	Signalfehler (Ist Lenkwinkel Vorderachse, ID: AVL_STEA_FTAX) - Ungultig
-D354F2	Botschaftsfehler (Kilometerstand/Reichweite, ID: KILOMETERSTAND) - Timeout
-D354F3	Botschaftsfehler (Status ZFM, ID: ST_ZFM) - Checksumme
-D354F4	Botschaftsfehler (Status ZFM, ID: ST_ZFM) - Alive
-D354F6	Signalfehler (Kilometerstand/Reichweite, ID: KILOMETERSTAND) - Ungultig
-D354F8	Botschaftsfehler (Klemmen, ID: KLEMMEN) - Timeout
-D354F9	Botschaftsfehler (Klemmen, ID: KLEMMEN) - Checksumme
-D354FA	Botschaftsfehler (Klemmen, ID: KLEMMEN) - Alive
-D354FC	Signalfehler (Klemmen, ID: KLEMMEN) - Ungultig
-D3550A	Botschaftsfehler (Konfiguration Schalter Fahrdynamik, ID: SU_SW_DRDY) - Timeout
-D35510	Signalfehler (Konfiguration Schalter Fahrdynamik, ID: SU_SW_DRDY) - Ungultig
-D35513	Botschaftsfehler (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) - Alive
-D3551C	Signalfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Ungultig
-D35538	Botschaftsfehler (Neigung Fahrbahn, ID: TLT_RW) - Timeout
-D35539	Botschaftsfehler (Neigung Fahrbahn, ID: TLT_RW) - Checksumme
-D3553A	Botschaftsfehler (Neigung Fahrbahn, ID: TLT_RW) - Alive
-D3553E	Signalfehler (Neigung Fahrbahn, ID: TLT_RW) - Ungultig
-D35542	Botschaftsfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Timeout
-D35543	Botschaftsfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Checksumme
-D35544	Botschaftsfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Alive
-D35548	Signalfehler (Querbeschleunigung Schwerpunkt, ID: ACLNY_MASSCNTR) - Ungultig
-D35552	Signalfehler (Radmoment Antrieb 1, ID: WMOM_DRV_1) - Ungultig
-D35557	Botschaftsfehler (Radmoment Antrieb 1, ID: WMOM_DRV_1) - Timeout
-D35558	Botschaftsfehler (Radmoment Antrieb 2, ID: WMOM_DRV_2) - Timeout
-D35559	Botschaftsfehler (Radmoment Antrieb 2, ID: WMOM_DRV_2) - Checksumme
-D3555A	Botschaftsfehler (Radmoment Antrieb 2, ID: WMOM_DRV_2) - Alive
-D3555E	Signalfehler (Radmoment Antrieb 2, ID: WMOM_DRV_2) - Ungultig
-D3556C	Signalfehler (Radmoment Antrieb 3, ID: WMOM_DRV_3) - Ungultig
-D3556D	Botschaftsfehler (Radmoment Antrieb 3, ID: WMOM_DRV_3) - Timeout
-D35570	Botschaftsfehler (Radmoment Antrieb 4, ID: WMOM_DRV_4) - Timeout
-D35571	Botschaftsfehler (Radmoment Antrieb 4, ID: WMOM_DRV_4) - Checksumme
-D35572	Botschaftsfehler (Radmoment Antrieb 4, ID: WMOM_DRV_4) - Alive
-D3557A	Signalfehler (Radmoment Antrieb 4, ID: WMOM_DRV_4) - Ungultig
-D35584	Signalfehler (Radmoment Antrieb 5, ID: WMOM_DRV_5) - Ungultig
-D35586	Botschaftsfehler (Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) - Timeout
-D3558A	Signalfehler (Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) - Ungultig
-D3558C	Botschaftsfehler (Relativzeit BN2020, ID: RELATIVZEIT) - Timeout
-D355A0	Botschaftsfehler (Status Anhanger, ID: STAT_ANHAENGER) - Timeout
-D355A4	Signalfehler (Status Anhanger, ID: STAT_ANHAENGER) - Ungultig
-D355A6	Botschaftsfehler (Status ARS, ID: ST_ARS) - Timeout
-D355AA	Signalfehler (Status ARS, ID: ST_ARS) - Ungultig
-D355CA	Botschaftsfehler (Status Lenkung Hinterachse, ID: ST_STE_BAX) - Timeout
-D355CB	Botschaftsfehler (Status Lenkung Hinterachse, ID: ST_STE_BAX) - Checksumme
-D355CC	Botschaftsfehler (Status Lenkung Hinterachse, ID: ST_STE_BAX) - Alive
-D355D0	Signalfehler (Status Lenkung Hinterachse, ID: ST_STE_BAX) - Ungultig
-D355E2	Botschaftsfehler (Status Parkbremse, ID: ST_PBRK) - Timeout
-D355E3	Botschaftsfehler (Status Parkbremse, ID: ST_PBRK) - Checksumme
-D355E4	Botschaftsfehler (Status Parkbremse, ID: ST_PBRK) - Alive
-D355E6	Signalfehler (Status Parkbremse, ID: ST_PBRK) - Ungultig
-D355EA	Botschaftsfehler (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD) - Timeout
-D355EB	Botschaftsfehler (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD) - Checksumme
-D355EC	Botschaftsfehler (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD) - Alive
-D355F0	Signalfehler (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD) - Ungultig
-D355F2	Botschaftsfehler (Steuerung Crash, ID: CTR_CR ) - Timeout
-D355F3	Botschaftsfehler (Steuerung Crash, ID: CTR_CR ) - Checksumme
-D355F4	Botschaftsfehler (Steuerung Crash, ID: CTR_CR ) - Alive
-D355F8	Signalfehler (xDrive Stellglied Information, ID: XDRV_AVT_INFO) - Ungultig
-D35646	Botschaftsfehler (Winkel Fahrpedal, ID: ANG_ACPD) - Timeout
-D35647	Botschaftsfehler (Winkel Fahrpedal, ID: ANG_ACPD) - Checksumme
-D35648	Botschaftsfehler (Winkel Fahrpedal, ID: ANG_ACPD) - Alive
-D3564C	Signalfehler (Winkel Fahrpedal, ID: ANG_ACPD) - Ungultig
-D3567D	Botschaftsfehler (Einheiten BN2020, ID: EINHEITEN_BN2020) Timeout
+D3546F	Signal fault (Dienste - Condition Based Service reset 2, ID: BOS_RUECKSTELLUNG_2) - invalid
+D35476	Signal fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) - Ungultig
+D35482	Message fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - timeout
+D354A9	Message fault (fault memory, vehicle system voltage, ID: CTR_ERRM_BN_U) - timeout
+D354AA	Signal fault (fault memory, vehicle system voltage, ID: CTR_ERRM_BN_U) - invalid
+D354AC	Message fault (vehicle condition, ID: FZZSTD) - timeout
+D354B2	Signal fault (vehicle condition, ID: FZZSTD) - Ungultig
+D354B6	Signal fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) - Ungultig
+D354B8	Message fault (vehicle speed, ID: V_VEH) - timeout
+D354B9	Message fault (vehicle speed, ID: V_VEH) - checksum
+D354BA	Message fault (vehicle speed, ID: V_VEH) - Alive
+D354BE	Signal fault (vehicle speed, ID: V_VEH) - Ungultig
+D354C2	Message fault (vehicle yaw rate, ID: VYAW_VEH) - timeout
+D354C3	Message fault (vehicle yaw rate, ID: VYAW_VEH) - checksum
+D354C4	Message fault (vehicle yaw rate, ID: VYAW_VEH) - Alive
+D354C8	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - Ungultig
+D354CC	Message fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - timeout
+D354CD	Message fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - checksum
+D354CE	Message fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Alive
+D354D0	Signal fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) - Ungultig
+D354E5	Message fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) - checksum
+D354E8	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) - timeout
+D354E9	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) - checksum
+D354EA	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) - Alive
+D354EE	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) - Ungultig
+D354F2	Message fault (mileage/range, ID: KILOMETERSTAND) - timeout
+D354F3	Message fault (Status ZFM, ID: ST_ZFM) - checksum
+D354F4	Message fault (Status ZFM, ID: ST_ZFM) - Alive
+D354F6	Signal fault (mileage/range, ID: KILOMETERSTAND) - Ungultig
+D354F8	Message fault (terminals, ID: KLEMMEN) - timeout
+D354F9	Message fault (terminals, ID: KLEMMEN) - checksum
+D354FA	Message fault (terminals, ID: KLEMMEN) - Alive
+D354FC	Signal fault (terminals, ID: KLEMMEN) - Ungultig
+D3550A	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) - timeout
+D35510	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) - Ungultig
+D35513	Message fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) - Alive
+D3551C	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Ungultig
+D35538	Message fault (road inclination, ID: TLT_RW) - timeout
+D35539	Message fault (road inclination, ID: TLT_RW) - checksum
+D3553A	Message fault (road inclination, ID: TLT_RW) - Alive
+D3553E	Signal fault (road inclination, ID: TLT_RW) - Ungultig
+D35542	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - timeout
+D35543	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - checksum
+D35544	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Alive
+D35548	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Ungultig
+D35552	Signal fault (drive wheel torque 1, ID: WMOM_DRV_1) - Ungultig
+D35557	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) - timeout
+D35558	Message fault (drive wheel torque 2, ID: WMOM_DRV_2) - timeout
+D35559	Message fault (drive wheel torque 2, ID: WMOM_DRV_2) - checksum
+D3555A	Message fault (drive wheel torque 2, ID: WMOM_DRV_2) - Alive
+D3555E	Signal fault (drive wheel torque 2, ID: WMOM_DRV_2) - Ungultig
+D3556C	Signal fault (drive wheel torque 3, ID: WMOM_DRV_3) - Ungultig
+D3556D	Message fault (drive wheel torque 3, ID: WMOM_DRV_3) - timeout
+D35570	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) - timeout
+D35571	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) - checksum
+D35572	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) - Alive
+D3557A	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) - Ungultig
+D35584	Signal fault (drive wheel torque 5, ID: WMOM_DRV_5) - Ungultig
+D35586	Message fault (Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) - timeout
+D3558A	Signal fault (Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) - Ungultig
+D3558C	Message fault (Relativzeit BN2020, ID: RELATIVZEIT) - timeout
+D355A0	Message fault (trailer status, ID: STAT_ANHAENGER) - timeout
+D355A4	Signal fault (trailer status, ID: STAT_ANHAENGER) - Ungultig
+D355A6	Message fault (Status ARS, ID: ST_ARS) - timeout
+D355AA	Signal fault (Status ARS, ID: ST_ARS) - Ungultig
+D355CA	Message fault (rear axle steering status, ID: ST_STE_BAX) - timeout
+D355CB	Message fault (rear axle steering status, ID: ST_STE_BAX) - checksum
+D355CC	Message fault (rear axle steering status, ID: ST_STE_BAX) - alive
+D355D0	Signal fault (rear axle steering status, ID: ST_STE_BAX) - invalid
+D355E2	Message fault (Status Parkbremse, ID: ST_PBRK) - timeout
+D355E3	Message fault (Status Parkbremse, ID: ST_PBRK) - checksum
+D355E4	Message fault (Status Parkbremse, ID: ST_PBRK) - Alive
+D355E6	Signal fault (Status Parkbremse, ID: ST_PBRK) - Ungultig
+D355EA	Message fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD) - timeout
+D355EB	Message fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD) - checksum
+D355EC	Message fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD) - Alive
+D355F0	Signal fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD) - Ungultig
+D355F2	Message fault (crash control, ID: CTR_CR ) - timeout
+D355F3	Message fault (crash control, ID: CTR_CR ) - checksum
+D355F4	Message fault (crash control, ID: CTR_CR ) - alive
+D355F8	Signal fault (xDrive Stellglied Information, ID: XDRV_AVT_INFO) - Ungultig
+D35646	Message fault (Winkel Fahrpedal, ID: ANG_ACPD) - timeout
+D35647	Message fault (Winkel Fahrpedal, ID: ANG_ACPD) - checksum
+D35648	Message fault (Winkel Fahrpedal, ID: ANG_ACPD) - Alive
+D3564C	Signal fault (Winkel Fahrpedal, ID: ANG_ACPD) - Ungultig
+D3567D	Message fault (Einheiten BN2020, ID: EINHEITEN_BN2020) Timeout
 D3568C	Botschaftsfehler (Soll Quermomentenverteilung Hinterachse, ID: TAR_LTRQD_BAX) - Timeout
-D35693	Botschaftsfehler (Daten Antriebsstrang 1, ID: DT_PT_1) Timeout
-D35694	Botschaftsfehler (RDC Daten Paket 1, ID: RDC_DT_PCKG_1) - Timeout
-D35695	Botschaftsfehler (RDC Daten Paket 2, ID: RDC_DT_PCKG_2) - Timeout
+D35693	Message fault (powertrain data 1, ID: DT_PT_1) Timeout
+D35694	Message fault (RDC Daten Paket 1, ID: RDC_DT_PCKG_1) - timeout
+D35695	Message fault (RDC Daten Paket 2, ID: RDC_DT_PCKG_2) - timeout
 D3569A	Botschaftsfehle (Daten Getriebestrang Antrieb, ID: DT_GRDT_DRV) - Timeout
-D356A1	Botschaftsfehler (Anforderung Differenz Bremsmoment Giermomentverteilung, ID: RQ_DIFF_BRTORQ_YMR) - Alive
-D356A2	Botschaftsfehler (Anforderung Differenz Bremsmoment Giermomentverteilung, ID: RQ_DIFF_BRTORQ_YMR) - Checksumme
-D356A4	Botschaftsfehler (Status Diagnose OBD 3 Fahrdynamik, ID: ST_DIAG_OBD_3_DRDY) - Timeout
-D356A8	Botschaftsfehler (Status Diagnose OBD 1 Fahrdynamik, ID: ST_DIAG_OBD_1_DRDY) - Timeout
+D356A1	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) - alive
+D356A2	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) - checksum
+D356A4	Message fault (Status Diagnose OBD 3 Fahrdynamik, ID: ST_DIAG_OBD_3_DRDY) - timeout
+D356A8	Message fault (Status Diagnose OBD 1 Fahrdynamik, ID: ST_DIAG_OBD_1_DRDY) - timeout
 D356B3	Botschaftsfehler (Steuerung Diagnose OBD Fahrdynamik, ID: CTR_DIAG_OBD_DRDY) - Timeout
 D356C8	Botschaftsfehler (Soll Quermomentenverteilung Hinterachse, ID: TAR_LTRQD_BAX) - Checksumme
-D356D4	Botschaftsfehler (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Timeout
-D356D5	Botschaftsfehler (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Alive
-D356D8	Botschaftsfehler (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Checksumme
-D356E4	Botschaftsfehler (Status Verteilung Langsmoment Vorderachse Hinterachse, ID: ST_REPAT_XTRQ_FTAX_BAX) - Timeout
-D356E5	Botschaftsfehler (Status Verteilung Langsmoment Vorderachse Hinterachse, ID: ST_REPAT_XTRQ_FTAX_BAX) - Checksumme
-D356E6	Botschaftsfehler (Status Verteilung Langsmoment Vorderachse Hinterachse, ID: ST_REPAT_XTRQ_FTAX_BAX) - Alive
-D356F1	Botschaftsfehler (Status Diagnose OBD 2 Fahrdynamik; ST_DIAG_OBD_2_DRDY) Timeout
-D356F5	Botschaftsfehler (Status Gurt Kontakt Sitzbelegung, ID: ST_BLT_CT_SOCCU) - Timeout
-D356F6	Botschaftsfehler (Status Gurt Kontakt Sitzbelegung, ID: ST_BLT_CT_SOCCU) - Alive
-D35713	Signalfehler (Einheiten BN2020, ID: EINHEITEN_BN2020) Ungultig
-D35720	Botschaftsfehler (RDC Daten Paket 1, ID: RDC_DT_PCKG_1) - Alive
-D35721	Botschaftsfehler (RDC Daten Paket 2, ID: RDC_DT_PCKG_2) - Alive
+D356D4	Message fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - timeout
+D356D5	Message fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - Alive
+D356D8	Message fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) - checksum
+D356E4	Message fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) - timeout
+D356E5	Message fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) - checksum
+D356E6	Message fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) - Alive
+D356F1	Message fault (Status Diagnose OBD 2 Fahrdynamik; ST_DIAG_OBD_2_DRDY) Timeout
+D356F5	Message fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) - timeout
+D356F6	Message fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) - Alive
+D35713	Signal fault (Einheiten BN2020, ID: EINHEITEN_BN2020) Ungultig
+D35720	Message fault (RDC Daten Paket 1, ID: RDC_DT_PCKG_1) - Alive
+D35721	Message fault (RDC Daten Paket 2, ID: RDC_DT_PCKG_2) - Alive
 D3572E	Botschaftsfehler (Daten Getriebestrang Antrieb, ID: DT_GRDT_DRV) - Alive
-D35742	Botschaftsfehler (Status Diagnose OBD 3 Fahrdynamik, ID: ST_DIAG_OBD_3_DRDY) - Alive
-D35743	Botschaftsfehler (Status Diagnose OBD 1 Fahrdynamik, ID: ST_DIAG_OBD_1_DRDY) - Alive
-D35744	Botschaftsfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Timeout
-D35745	Botschaftsfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Checksumme
-D35746	Botschaftsfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Alive
-D3574D	Botschaftsfehler (Radmoment Antrieb 3, ID: WMOM_DRV_3) - Checksumme
-D3574E	Botschaftsfehler (Radmoment Antrieb 3, ID: WMOM_DRV_3) - Alive
-D35750	Botschaftsfehler (Status Diagnose OBD 2 Fahrdynamik; ST_DIAG_OBD_2_DRDY) Alive
-D35751	Botschaftsfehler (Radmoment Antrieb 1, ID: WMOM_DRV_1) - Checksumme
-D35752	Botschaftsfehler (Radmoment Antrieb 1, ID: WMOM_DRV_1) - Alive
-D35755	Botschaftsfehler (Vorgabe Parametrisierung I-Brake/HDC, ID: SPEC_PRMSN_IBRK_HDC) - Timeout
-D35757	Botschaftsfehler (Vorgabe Parametrisierung I-Brake/HDC, ID: SPEC_PRMSN_IBRK_HDC) - Checksumme
-D35758	Botschaftsfehler (Vorgabe Parametrisierung I-Brake/HDC, ID: SPEC_PRMSN_IBRK_HDC) - Alive
+D35742	Message fault (Status Diagnose OBD 3 Fahrdynamik, ID: ST_DIAG_OBD_3_DRDY) - Alive
+D35743	Message fault (Status Diagnose OBD 1 Fahrdynamik, ID: ST_DIAG_OBD_1_DRDY) - Alive
+D35744	Message fault (powertrain data 2, ID: DT_PT_2) - timeout
+D35745	Message fault (powertrain data 2, ID: DT_PT_2) - checksum
+D35746	Message fault (powertrain data 2, ID: DT_PT_2) - alive
+D3574D	Message fault (drive wheel torque 3, ID: WMOM_DRV_3) - checksum
+D3574E	Message fault (drive wheel torque 3, ID: WMOM_DRV_3) - Alive
+D35750	Message fault (Status Diagnose OBD 2 Fahrdynamik; ST_DIAG_OBD_2_DRDY) Alive
+D35751	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) - checksum
+D35752	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) - Alive
+D35755	Message fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) - timeout
+D35757	Message fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) - checksum
+D35758	Message fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) - alive
 D35770	Botschaftsfehler (Soll Quermomentenverteilung Hinterachse, ID: TAR_LTRQD_BAX) - Alive
 D35774	Signalfehler (Soll Quermomentenverteilung Hinterachse, ID: TAR_LTRQD_BAX) - Ungultig
-D35775	Signalfehler (Daten Antriebsstrang 1, ID: DT_PT_1) Ungultig
+D35775	Signal fault (powertrain data 1, ID: DT_PT_1) Ungultig
 D35780	Signalfehler (Daten Getriebestrang Antrieb, ID: DT_GRDT_DRV) - Ungultig
-D35789	Signalfehler (Status Diagnose OBD 3 Fahrdynamik, ID: ST_DIAG_OBD_3_DRDY) - Ungultig
-D3578A	Signalfehler (Status Diagnose OBD 1 Fahrdynamik, ID: ST_DIAG_OBD_1_DRDY) - Ungultig
+D35789	Signal fault (Status Diagnose OBD 3 Fahrdynamik, ID: ST_DIAG_OBD_3_DRDY) - Ungultig
+D3578A	Signal fault (Status Diagnose OBD 1 Fahrdynamik, ID: ST_DIAG_OBD_1_DRDY) - Ungultig
 D35793	Signalfehler (Steuerung Diagnose OBD Fahrdynamik, ID: CTR_DIAG_OBD_DRDY) - Ungultig
-D3579C	Signalfehler (Status Diagnose OBD 2 Fahrdynamik; ST_DIAG_OBD_2_DRDY) Ungultig
+D3579C	Signal fault (Status Diagnose OBD 2 Fahrdynamik; ST_DIAG_OBD_2_DRDY) Ungultig
 D3583A	Signalfehler (Steuerung Diagnose OBD Fahrdynamik, ID: CTR_DIAG_OBD_DRDY) - Undefiniert
-D358E1	Botschaftsfehler (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) - Timeout
-D358F8	Signalfehler (Status Verteilung Langsmoment Vorderachse Hinterachse, ID: ST_REPAT_XTRQ_FTAX_BAX) - Ungultig
-D35907	Botschaftsfehler (Status ZFM, ID: ST_ZFM) - Timeout
-D35909	Signalfehler (Status ZFM, ID: ST_ZFM) - Ungultig
-D35932	Botschaftsfehler (Uhrzeit/Datum, ID: UHRZEIT_DATUM) - Timeout
-D35936	Signalfehler (Uhrzeit/Datum, ID: UHRZEIT_DATUM) - Ungultig
-D35937	Signalfehler (Uhrzeit/Datum, ID: UHRZEIT_DATUM) - Undefiniert
-D3593C	Botschaftsfehler (Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) - Timeout
-D3593E	Botschaftsfehler (Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) - Alive
-D35940	Signalfehler (Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) - Ungultig
-D35948	Signalfehler (Vorgabe Parametrisierung I-Brake/HDC, ID: SPEC_PRMSN_IBRK_HDC) - Ungultig
-D3594E	Botschaftsfehler (Wankmoment Fahrzeug, ID: MX_VEH) - Timeout
-D35952	Signalfehler (Wankmoment Fahrzeug, ID: MX_VEH) - Ungultig
-D359AB	Signalfehler (Daten Antriebsstrang 2, ID: DT_PT_2) - Ungultig
-D35A08	Botschaftsfehler (Radmoment Antrieb 6, ID: WMOM_DRV_6) - Timeout
-D35A09	Botschaftsfehler (Radmoment Antrieb 6, ID: WMOM_DRV_6) - Checksumme
-D35A0A	Botschaftsfehler (Radmoment Antrieb 6, ID: WMOM_DRV_6) - Alive
-D35A0C	Signalfehler (Radmoment Antrieb 6, ID: WMOM_DRV_6) - Ungultig
-D35A74	Botschaftsfehler (Status Motor Start Auto, ID: STAT_ENG_STA_AUTO) - Timeout
-D35A78	Signalfehler (Status Motor Start Auto, ID: STAT_ENG_STA_AUTO) - Ungultig
-D35B00	Botschaftsfehler (Anforderung Hydraulikfunktion, ID: RQ_HYDFN) - Timeout
-D35B01	Botschaftsfehler (Anforderung Hydraulikfunktion, ID: RQ_HYDFN) - Checksumme
-D35B02	Botschaftsfehler (Anforderung Hydraulikfunktion, ID: RQ_HYDFN) - Alive
-D35B04	Signalfehler (Anforderung Hydraulikfunktion, ID: RQ_HYDFN) - Ungultig
-D35B1C	Signalfehler (Hohenstand Fahrzeug, ID: HGLV_VEH) - Ungultig
+D358E1	Message fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) - timeout
+D358F8	Signal fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) - Ungultig
+D35907	Message fault (Status ZFM, ID: ST_ZFM) - timeout
+D35909	Signal fault (Status ZFM, ID: ST_ZFM) - Ungultig
+D35932	Message fault (time/date, ID: UHRZEIT_DATUM) - timeout
+D35936	Signal fault (time/date, ID: UHRZEIT_DATUM) - Ungultig
+D35937	Signal fault (time/date, ID: UHRZEIT_DATUM) - Undefiniert
+D3593C	Message fault (Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) - timeout
+D3593E	Message fault (Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) - Alive
+D35940	Signal fault (Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) - Ungultig
+D35948	Signal fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) - invalid
+D3594E	Message fault (Wankmoment Fahrzeug, ID: MX_VEH) - timeout
+D35952	Signal fault (Wankmoment Fahrzeug, ID: MX_VEH) - Ungultig
+D359AB	Signal fault (powertrain data 2, ID: DT_PT_2) - invalid
+D35A08	Message fault (drive wheel torque 6, ID: WMOM_DRV_6) - timeout
+D35A09	Message fault (drive wheel torque 6, ID: WMOM_DRV_6) - checksum
+D35A0A	Message fault (drive wheel torque 6, ID: WMOM_DRV_6) - Alive
+D35A0C	Signal fault (drive wheel torque 6, ID: WMOM_DRV_6) - Ungultig
+D35A74	Message fault (Status Motor Start Auto, ID: STAT_ENG_STA_AUTO) - timeout
+D35A78	Signal fault (Status Motor Start Auto, ID: STAT_ENG_STA_AUTO) - Ungultig
+D35B00	Message fault (hydraulic function request, ID: RQ_HYDFN) - timeout
+D35B01	Message fault (hydraulic function request, ID: RQ_HYDFN) - checksum
+D35B02	Message fault (hydraulic function request, ID: RQ_HYDFN) - alive
+D35B04	Signal fault (hydraulic function request, ID: RQ_HYDFN) - invalid
+D35B1C	Signal fault (Hohenstand Fahrzeug, ID: HGLV_VEH) - Ungultig
 D35B21	Botschaftsfehler (Diagnose OBD Motorsteuerung Elektrisch, ID: DIAG_OBD_ENGMG_EL) - Timeout
 D35B22	Signalfehler (Diagnose OBD Motorsteuerung Elektrisch, ID: DIAG_OBD_ENGMG_EL) - Ungultig
-D35B2C	Botschaftsfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Timeout
-D35B2E	Botschaftsfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Checksumme
-D35B2F	Botschaftsfehler (Langsbeschleunigung Schwerpunkt, ID: ACLNX_MASSCNTR) - Alive
-D35B3F	Botschaftsfehler (Radmoment Antrieb 5, ID: WMOM_DRV_5) - Timeout
-D35B40	Botschaftsfehler (Radmoment Antrieb 5, ID: WMOM_DRV_5) - Checksumme
-D35B41	Botschaftsfehler (Radmoment Antrieb 5, ID: WMOM_DRV_5) - Alive
-D35B43	Botschaftsfehler (Radmoment Antrieb 7, ID: WMOM_DRV_7) - Timeout
-D35B44	Botschaftsfehler (Radmoment Antrieb 7, ID: WMOM_DRV_7) - Checksumme
-D35B45	Botschaftsfehler (Radmoment Antrieb 7, ID: WMOM_DRV_7) - Alive
-D35B47	Signalfehler (Radmoment Antrieb 7, ID: WMOM_DRV_7) - Ungultig
-D35C1B	Botschaftsfehler (Status Energieerzeugung, ID: ST_ENERG_GEN) - Timeout
-D36500	Botschaftsfehler (xDrive Stellglied Information, ID: XDRV_AVT_INFO) - Timeout
-D36501	Botschaftsfehler (xDrive Stellglied Information, ID: XDRV_AVT_INFO) - Checksumme
-D36502	Botschaftsfehler (xDrive Stellglied Information, ID: XDRV_AVT_INFO) - Alive
-D36C81	Signalfehler (Status Tursensoren Abgesichert, ID: STAT_DS_VRFD) - Ungultig
-FFFFFF	unbekannter Fehlerort
+D35B2C	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - timeout
+D35B2E	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - checksum
+D35B2F	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Alive
+D35B3F	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) - timeout
+D35B40	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) - checksum
+D35B41	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) - Alive
+D35B43	Message fault (drive wheel torque 7, ID: WMOM_DRV_7) - timeout
+D35B44	Message fault (drive wheel torque 7, ID: WMOM_DRV_7) - checksum
+D35B45	Message fault (drive wheel torque 7, ID: WMOM_DRV_7) - Alive
+D35B47	Signal fault (drive wheel torque 7, ID: WMOM_DRV_7) - Ungultig
+D35C1B	Message fault (energy generation status, ID: ST_ENERG_GEN) - timeout
+D36500	Message fault (xDrive Stellglied Information, ID: XDRV_AVT_INFO) - timeout
+D36501	Message fault (xDrive Stellglied Information, ID: XDRV_AVT_INFO) - checksum
+D36502	Message fault (xDrive Stellglied Information, ID: XDRV_AVT_INFO) - Alive
+D36C81	Signal fault (secured door sensor status, ID: STAT_DS_VRFD) - Ungultig
+FFFFFF	Unknown fault location

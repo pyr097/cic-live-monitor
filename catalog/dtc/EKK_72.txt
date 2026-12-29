@@ -19,12 +19,12 @@
 00A9DB	Funktionseinschrankung wegen Spannungsbegrenzung - temporare Situation - Kompressor Tausch nicht erforderlich!
 00A9DC	Funktionseinschrankung wegen Ubertemperatur Inverter - temporare Situation - Kompressor Tausch nicht erforderlich!
 00A9DD	Funktionseinschrankung wegen Leistungsbegrenzung - temporare Situation - Kompressor Tausch nicht erforderlich!
-00DCC4	PT-CAN Bus: Kommunikationsfehler
+00DCC4	PT-CAN Bus: communication error
 00DCC6	Botschaft (ID 310h, Aussentemperatur/Referenzzeit): Zeituberwachung
-00DCC7	Botschaft (ID 29Ch, Freigabe Klimakompressor Elektrisch): Zeituberwachung
-00DCC8	Botschaft (ID 330h, Kilometerstand): Zeituberwachung
-00DCC9	Botschaft (ID 130h, Klemmenstatus): Zeituberwachung
+00DCC7	Message (ID 29Ch, Freigabe Klimakompressor Elektrisch): time monitoring
+00DCC8	Message (ID 330h, Kilometerstand): time monitoring
+00DCC9	Message (ID 130h, Klemmenstatus): time monitoring
 00DCCA	Botschaft (ID 2D2h, Status Druck Kaltekreislauf): Zeituberwachung
 00DCCC	Botschaft (ID 29Dh, Steuerung Klimakompressor Elektrisch): Zeituberwachung
-00DCCD	Botschaft (ID 2B7h, Status Hochvoltbatterie): Zeituberwachung
-00FFFF	Unbekannter Fehlerort
+00DCCD	Message (ID 2B7h, Status Hochvoltbatterie): time monitoring
+00FFFF	Unknown fault location

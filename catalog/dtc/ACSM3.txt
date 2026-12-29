@@ -1,283 +1,283 @@
 020100	Flashmode_aktiv: Aktivierung des Flashmode
 02FF01	Diagnosemaster Testfehler : Application
-930900	ZK1 : Airbag Fahrer 1. Stufe : Plausibilitaetsfehler
-930901	ZK1 : Airbag Fahrer 1. Stufe : Kurzschluss nach Masse
-930902	ZK1 : Airbag Fahrer 1. Stufe : Kurzschluss nach Plus
-930903	ZK1 : Airbag Fahrer 1. Stufe : Widerstand zu klein
-930904	ZK1 : Airbag Fahrer 1. Stufe : Widerstand zu gross
-930905	ZK1 : Airbag Fahrer 1. Stufe : Leitung verkoppelt
-930906	ZK2 : Airbag Fahrer 2. Stufe : Plausibilitaetsfehler
-930907	ZK2 : Airbag Fahrer 2. Stufe : Kurzschluss nach Masse
-930908	ZK2 : Airbag Fahrer 2. Stufe : Kurzschluss nach Plus
-930909	ZK2 : Airbag Fahrer 2. Stufe : Widerstand zu klein
-93090A	ZK2 : Airbag Fahrer 2. Stufe : Widerstand zu gross
-93090B	ZK2 : Airbag Fahrer 2. Stufe : Leitung verkoppelt
-93090C	ZK3 : Airbag Fahrer Ventil : Plausibilitaetsfehler
-93090D	ZK3 : Airbag Fahrer Ventil : Kurzschluss nach Masse
-93090E	ZK3 : Airbag Fahrer Ventil : Kurzschluss nach Plus
-93090F	ZK3 : Airbag Fahrer Ventil : Widerstand zu klein
-930910	ZK3 : Airbag Fahrer Ventil : Widerstand zu gross
-930911	ZK3 : Airbag Fahrer Ventil : Leitung verkoppelt
-930912	ZK4 : Airbag Beifahrer 1. Stufe : Plausibilitaetsfehler
-930913	ZK4 : Airbag Beifahrer 1. Stufe : Kurzschluss nach Masse
-930914	ZK4 : Airbag Beifahrer 1. Stufe : Kurzschluss nach Plus
-930915	ZK4 : Airbag Beifahrer 1. Stufe : Widerstand zu klein
-930916	ZK4 : Airbag Beifahrer 1. Stufe : Widerstand zu gross
-930917	ZK4 : Airbag Beifahrer 1. Stufe : Leitung verkoppelt
-930918	ZK5 : Airbag Beifahrer 2. Stufe : Plausibilitaetsfehler
-930919	ZK5 : Airbag Beifahrer 2. Stufe : Kurzschluss nach Masse
-93091A	ZK5 : Airbag Beifahrer 2. Stufe : Kurzschluss nach Plus
-93091B	ZK5 : Airbag Beifahrer 2. Stufe : Widerstand zu klein
-93091C	ZK5 : Airbag Beifahrer 2. Stufe : Widerstand zu gross
-93091D	ZK5 : Airbag Beifahrer 2. Stufe : Leitung verkoppelt
-93091E	ZK6 : Airbag Beifahrer Ventil : Plausibilitaetsfehler
-93091F	ZK6 : Airbag Beifahrer Ventil : Kurzschluss nach Masse
-930920	ZK6 : Airbag Beifahrer Ventil : Kurzschluss nach Plus
-930921	ZK6 : Airbag Beifahrer Ventil : Widerstand zu klein
-930922	ZK6 : Airbag Beifahrer Ventil : Widerstand zu gross
-930923	ZK6 : Airbag Beifahrer Ventil : Leitung verkoppelt
-930924	ZK7 : Gurtstrammer Fahrer : Plausibilitaetsfehler
-930925	ZK7 : Gurtstrammer Fahrer : Kurzschluss nach Masse
-930926	ZK7 : Gurtstrammer Fahrer : Kurzschluss nach Plus
-930927	ZK7 : Gurtstrammer Fahrer : Widerstand zu klein
-930928	ZK7 : Gurtstrammer Fahrer : Widerstand zu gross
-930929	ZK7 : Gurtstrammer Fahrer : Leitung verkoppelt
-93092A	ZK8 : Endbeschlagstrammer Fahrer : Plausibilitaetsfehler
-93092B	ZK8 : Endbeschlagstrammer Fahrer : Kurzschluss nach Masse
-93092C	ZK8 : Endbeschlagstrammer Fahrer : Kurzschluss nach Plus
-93092D	ZK8 : Endbeschlagstrammer Fahrer : Widerstand zu klein
-93092E	ZK8 : Endbeschlagstrammer Fahrer : Widerstand zu gross
-93092F	ZK8 : Endbeschlagstrammer Fahrer : Leitung verkoppelt
-930930	ZK9 : Gurtkraftbegrenzer Fahrer : Plausibilitaetsfehler
-930931	ZK9 : Gurtkraftbegrenzer Fahrer : Kurzschluss nach Masse
-930932	ZK9 : Gurtkraftbegrenzer Fahrer : Kurzschluss nach Plus
-930933	ZK9 : Gurtkraftbegrenzer Fahrer : Widerstand zu klein
-930934	ZK9 : Gurtkraftbegrenzer Fahrer : Widerstand zu gross
-930935	ZK9 : Gurtkraftbegrenzer Fahrer : Leitung verkoppelt
-930936	ZK10: Gurtstrammer Beifahrer : Plausibilitaetsfehler
-930937	ZK10: Gurtstrammer Beifahrer : Kurzschluss nach Masse
-930938	ZK10: Gurtstrammer Beifahrer : Kurzschluss nach Plus
-930939	ZK10: Gurtstrammer Beifahrer : Widerstand zu klein
-93093A	ZK10: Gurtstrammer Beifahrer : Widerstand zu gross
-93093B	ZK10: Gurtstrammer Beifahrer : Leitung verkoppelt
-93093C	ZK11: Endbeschlagstrammer Beifahrer : Plausibilitaetsfehler
-93093D	ZK11: Endbeschlagstrammer Beifahrer : Kurzschluss nach Masse
-93093E	ZK11: Endbeschlagstrammer Beifahrer : Kurzschluss nach Plus
-93093F	ZK11: Endbeschlagstrammer Beifahrer : Widerstand zu klein
-930940	ZK11: Endbeschlagstrammer Beifahrer : Widerstand zu gross
-930941	ZK11: Endbeschlagstrammer Beifahrer : Leitung verkoppelt
-930942	ZK12: Gurtkraftbegrenzer Beifahrer : Plausibilitaetsfehler
-930943	ZK12: Gurtkraftbegrenzer Beifahrer : Kurzschluss nach Masse
-930944	ZK12: Gurtkraftbegrenzer Beifahrer : Kurzschluss nach Plus
-930945	ZK12: Gurtkraftbegrenzer Beifahrer : Widerstand zu klein
-930946	ZK12: Gurtkraftbegrenzer Beifahrer : Widerstand zu gross
-930947	ZK12: Gurtkraftbegrenzer Beifahrer : Leitung verkoppelt
-930948	ZK13: Knieairbag Fahrer : Plausibilitaetsfehler
-930949	ZK13: Knieairbag Fahrer : Kurzschluss nach Masse
-93094A	ZK13: Knieairbag Fahrer : Kurzschluss nach Plus
-93094B	ZK13: Knieairbag Fahrer : Widerstand zu klein
-93094C	ZK13: Knieairbag Fahrer : Widerstand zu gross
-93094D	ZK13: Knieairbag Fahrer : Leitung verkoppelt
-93094E	ZK14: Knieairbag Beifahrer : Plausibilitaetsfehler
-93094F	ZK14: Knieairbag Beifahrer : Kurzschluss nach Masse
-930950	ZK14: Knieairbag Beifahrer : Kurzschluss nach Plus
-930951	ZK14: Knieairbag Beifahrer : Widerstand zu klein
-930952	ZK14: Knieairbag Beifahrer : Widerstand zu gross
-930953	ZK14: Knieairbag Beifahrer : Leitung verkoppelt
-930954	ZK15: Aktive Kopfstuetze Fahrer : Plausibilitaetsfehler
-930955	ZK15: Aktive Kopfstuetze Fahrer : Kurzschluss nach Masse
-930956	ZK15: Aktive Kopfstuetze Fahrer : Kurzschluss nach Plus
-930957	ZK15: Aktive Kopfstuetze Fahrer : Widerstand zu klein
-930958	ZK15: Aktive Kopfstuetze Fahrer : Widerstand zu gross
-930959	ZK15: Aktive Kopfstuetze Fahrer : Leitung verkoppelt
-93095A	ZK16: Aktive Kopfstuetze Beifahrer : Plausibilitaetsfehler
-93095B	ZK16: Aktive Kopfstuetze Beifahrer : Kurzschluss nach Masse
-93095C	ZK16: Aktive Kopfstuetze Beifahrer : Kurzschluss nach Plus
-93095D	ZK16: Aktive Kopfstuetze Beifahrer : Widerstand zu klein
-93095E	ZK16: Aktive Kopfstuetze Beifahrer : Widerstand zu gross
-93095F	ZK16: Aktive Kopfstuetze Beifahrer : Leitung verkoppelt
-930960	ZK17: Gurtstrammer hinten links : Plausibilitaetsfehler
-930961	ZK17: Gurtstrammer hinten links : Kurzschluss nach Masse
-930962	ZK17: Gurtstrammer hinten links : Kurzschluss nach Plus
-930963	ZK17: Gurtstrammer hinten links : Widerstand zu klein
-930964	ZK17: Gurtstrammer hinten links : Widerstand zu gross
-930965	ZK17: Gurtstrammer hinten links : Leitung verkoppelt
-930966	ZK18: Gurtstrammer hinten rechts : Plausibilitaetsfehler
-930967	ZK18: Gurtstrammer hinten rechts : Kurzschluss nach Masse
-930968	ZK18: Gurtstrammer hinten rechts : Kurzschluss nach Plus
-930969	ZK18: Gurtstrammer hinten rechts : Widerstand zu klein
-93096A	ZK18: Gurtstrammer hinten rechts : Widerstand zu gross
-93096B	ZK18: Gurtstrammer hinten rechts : Leitung verkoppelt
-93096C	ZK19: Seitenairbag Fahrer Ventil : Plausibilitaetsfehler
-93096D	ZK19: Seitenairbag Fahrer Ventil : Kurzschluss nach Masse
-93096E	ZK19: Seitenairbag Fahrer Ventil : Kurzschluss nach Plus
-93096F	ZK19: Seitenairbag Fahrer Ventil : Widerstand zu klein
-930970	ZK19: Seitenairbag Fahrer Ventil : Widerstand zu gross
-930971	ZK19: Seitenairbag Fahrer Ventil : Leitung verkoppelt
-930972	ZK20: Seitenairbag Beifahrer Ventil : Plausibilitaetsfehler
-930973	ZK20: Seitenairbag Beifahrer Ventil : Kurzschluss nach Masse
-930974	ZK20: Seitenairbag Beifahrer Ventil : Kurzschluss nach Plus
-930975	ZK20: Seitenairbag Beifahrer Ventil : Widerstand zu klein
-930976	ZK20: Seitenairbag Beifahrer Ventil : Widerstand zu gross
-930977	ZK20: Seitenairbag Beifahrer Ventil : Leitung verkoppelt
-930978	ZK21: Seitenairbag Fahrer : Plausibilitaetsfehler
-930979	ZK21: Seitenairbag Fahrer : Kurzschluss nach Masse
-93097A	ZK21: Seitenairbag Fahrer : Kurzschluss nach Plus
-93097B	ZK21: Seitenairbag Fahrer : Widerstand zu klein
-93097C	ZK21: Seitenairbag Fahrer : Widerstand zu gross
-93097D	ZK21: Seitenairbag Fahrer : Leitung verkoppelt
-93097E	ZK22: Seitenairbag Beifahrer : Plausibilitaetsfehler
-93097F	ZK22: Seitenairbag Beifahrer : Kurzschluss nach Masse
-930980	ZK22: Seitenairbag Beifahrer : Kurzschluss nach Plus
-930981	ZK22: Seitenairbag Beifahrer : Widerstand zu klein
-930982	ZK22: Seitenairbag Beifahrer : Widerstand zu gross
-930983	ZK22: Seitenairbag Beifahrer : Leitung verkoppelt
-930984	ZK23: Kopfairbag links : Plausibilitaetsfehler
-930985	ZK23: Kopfairbag links : Kurzschluss nach Masse
-930986	ZK23: Kopfairbag links : Kurzschluss nach Plus
-930987	ZK23: Kopfairbag links : Widerstand zu klein
-930988	ZK23: Kopfairbag links : Widerstand zu gross
-930989	ZK23: Kopfairbag links : Leitung verkoppelt
-93098A	ZK24: Kopfairbag rechts : Plausibilitaetsfehler
-93098B	ZK24: Kopfairbag rechts : Kurzschluss nach Masse
-93098C	ZK24: Kopfairbag rechts : Kurzschluss nach Plus
-93098D	ZK24: Kopfairbag rechts : Widerstand zu klein
-93098E	ZK24: Kopfairbag rechts : Widerstand zu gross
-93098F	ZK24: Kopfairbag rechts : Leitung verkoppelt
-930990	ZK25: Sicherheitsbatterieklemme : Plausibilitaetsfehler
-930991	ZK25: Sicherheitsbatterieklemme : Kurzschluss nach Masse
-930992	ZK25: Sicherheitsbatterieklemme : Kurzschluss nach Plus
-930993	ZK25: Sicherheitsbatterieklemme : Widerstand zu klein
-930994	ZK25: Sicherheitsbatterieklemme : Widerstand zu gross
-930995	ZK25: Sicherheitsbatterieklemme : Leitung verkoppelt
-930996	ZK26: Sicherheitsbatterieklemme 2 : Plausibilitaetsfehler
-930997	ZK26: Sicherheitsbatterieklemme 2 : Kurzschluss nach Masse
-930998	ZK26: Sicherheitsbatterieklemme 2 : Kurzschluss nach Plus
-930999	ZK26: Sicherheitsbatterieklemme 2 : Widerstand zu klein
-93099A	ZK26: Sicherheitsbatterieklemme 2 : Widerstand zu gross
-93099B	ZK26: Sicherheitsbatterieklemme 2 : Leitung verkoppelt
-93099C	ZK27: Reserve : Plausibilitaetsfehler
-93099D	ZK27: Reserve : Kurzschluss nach Masse
-93099E	ZK27: Reserve : Kurzschluss nach Plus
-93099F	ZK27: Reserve : Widerstand zu klein
-9309A0	ZK27: Reserve : Widerstand zu gross
-9309A1	ZK27: Reserve : Leitung verkoppelt
-9309A2	ZK28: Reserve : Plausibilitaetsfehler
-9309A3	ZK28: Reserve : Kurzschluss nach Masse
-9309A4	ZK28: Reserve : Kurzschluss nach Plus
-9309A5	ZK28: Reserve : Widerstand zu klein
-9309A6	ZK28: Reserve : Widerstand zu gross
-9309A7	ZK28: Reserve : Leitung verkoppelt
-9309A8	ZK29: Fussgaengerschutzsystem vorne links : Plausibilitaetsfehler
-9309A9	ZK29: Fussgaengerschutzsystem vorne links : Kurzschluss nach Masse
-9309AA	ZK29: Fussgaengerschutzsystem vorne links : Kurzschluss nach Plus
-9309AB	ZK29: Fussgaengerschutzsystem vorne links : Widerstand zu klein
-9309AC	ZK29: Fussgaengerschutzsystem vorne links : Widerstand zu gross
-9309AD	ZK29: Fussgaengerschutzsystem vorne links : Leitung verkoppelt
-9309AE	ZK30: Fussgaengerschutzsystem vorne rechts : Plausibilitaetsfehler
-9309AF	ZK30: Fussgaengerschutzsystem vorne rechts : Kurzschluss nach Masse
-9309B0	ZK30: Fussgaengerschutzsystem vorne rechts : Kurzschluss nach Plus
-9309B1	ZK30: Fussgaengerschutzsystem vorne rechts : Widerstand zu klein
-9309B2	ZK30: Fussgaengerschutzsystem vorne rechts : Widerstand zu gross
-9309B3	ZK30: Fussgaengerschutzsystem vorne rechts : Leitung verkoppelt
-9309B4	ZK31: Fussgaengerschutzsystem hinten links : Plausibilitaetsfehler
-9309B5	ZK31: Fussgaengerschutzsystem hinten links : Kurzschluss nach Masse
-9309B6	ZK31: Fussgaengerschutzsystem hinten links : Kurzschluss nach Plus
-9309B7	ZK31: Fussgaengerschutzsystem hinten links : Widerstand zu klein
-9309B8	ZK31: Fussgaengerschutzsystem hinten links : Widerstand zu gross
-9309B9	ZK31: Fussgaengerschutzsystem hinten links : Leitung verkoppelt
-9309BA	ZK32: Fussgaengerschutzsystem hinten rechts : Plausibilitaetsfehler
-9309BB	ZK32: Fussgaengerschutzsystem hinten rechts : Kurzschluss nach Masse
-9309BC	ZK32: Fussgaengerschutzsystem hinten rechts : Kurzschluss nach Plus
-9309BD	ZK32: Fussgaengerschutzsystem hinten rechts : Widerstand zu klein
-9309BE	ZK32: Fussgaengerschutzsystem hinten rechts : Widerstand zu gross
-9309BF	ZK32: Fussgaengerschutzsystem hinten rechts : Leitung verkoppelt
-9309C0	Gurtschlosskontakt Fahrer : Plausibilitaetsfehler
+930900	ZK1 : Airbag Fahrer 1. Stufe : plausibility fault
+930901	ZK1 : Airbag Fahrer 1. Stufe : short circuit to ground
+930902	ZK1 : Airbag Fahrer 1. Stufe : short circuit to positive
+930903	ZK1 : Airbag Fahrer 1. Stufe : resistance too low
+930904	ZK1 : Airbag Fahrer 1. Stufe : resistance too high
+930905	ZK1 : Airbag Fahrer 1. Stufe : lines cross-coupled
+930906	ZK2 : Airbag Fahrer 2. Stufe : plausibility fault
+930907	ZK2 : Airbag Fahrer 2. Stufe : short circuit to ground
+930908	ZK2 : Airbag Fahrer 2. Stufe : short circuit to positive
+930909	ZK2 : Airbag Fahrer 2. Stufe : resistance too low
+93090A	ZK2 : Airbag Fahrer 2. Stufe : resistance too high
+93090B	ZK2 : Airbag Fahrer 2. Stufe : lines cross-coupled
+93090C	ZK3 : Airbag Fahrer Ventil : plausibility fault
+93090D	ZK3 : Airbag Fahrer Ventil : short circuit to ground
+93090E	ZK3 : Airbag Fahrer Ventil : short circuit to positive
+93090F	ZK3 : Airbag Fahrer Ventil : resistance too low
+930910	ZK3 : Airbag Fahrer Ventil : resistance too high
+930911	ZK3 : Airbag Fahrer Ventil : lines cross-coupled
+930912	ZK4 : Airbag Beifahrer 1. Stufe : plausibility fault
+930913	ZK4 : Airbag Beifahrer 1. Stufe : short circuit to ground
+930914	ZK4 : Airbag Beifahrer 1. Stufe : short circuit to positive
+930915	ZK4 : Airbag Beifahrer 1. Stufe : resistance too low
+930916	ZK4 : Airbag Beifahrer 1. Stufe : resistance too high
+930917	ZK4 : Airbag Beifahrer 1. Stufe : lines cross-coupled
+930918	ZK5 : Airbag Beifahrer 2. Stufe : plausibility fault
+930919	ZK5 : Airbag Beifahrer 2. Stufe : short circuit to ground
+93091A	ZK5 : Airbag Beifahrer 2. Stufe : short circuit to positive
+93091B	ZK5 : Airbag Beifahrer 2. Stufe : resistance too low
+93091C	ZK5 : Airbag Beifahrer 2. Stufe : resistance too high
+93091D	ZK5 : Airbag Beifahrer 2. Stufe : lines cross-coupled
+93091E	ZK6 : Airbag Beifahrer Ventil : plausibility fault
+93091F	ZK6 : Airbag Beifahrer Ventil : short circuit to ground
+930920	ZK6 : Airbag Beifahrer Ventil : short circuit to positive
+930921	ZK6 : Airbag Beifahrer Ventil : resistance too low
+930922	ZK6 : Airbag Beifahrer Ventil : resistance too high
+930923	ZK6 : Airbag Beifahrer Ventil : lines cross-coupled
+930924	ZK7 : Gurtstrammer Fahrer : plausibility fault
+930925	ZK7 : Gurtstrammer Fahrer : short circuit to ground
+930926	ZK7 : Gurtstrammer Fahrer : short circuit to positive
+930927	ZK7 : Gurtstrammer Fahrer : resistance too low
+930928	ZK7 : Gurtstrammer Fahrer : resistance too high
+930929	ZK7 : Gurtstrammer Fahrer : lines cross-coupled
+93092A	ZK8 : Endbeschlagstrammer Fahrer : plausibility fault
+93092B	ZK8 : Endbeschlagstrammer Fahrer : short circuit to ground
+93092C	ZK8 : Endbeschlagstrammer Fahrer : short circuit to positive
+93092D	ZK8 : Endbeschlagstrammer Fahrer : resistance too low
+93092E	ZK8 : Endbeschlagstrammer Fahrer : resistance too high
+93092F	ZK8 : Endbeschlagstrammer Fahrer : lines cross-coupled
+930930	ZK9 : Gurtkraftbegrenzer Fahrer : plausibility fault
+930931	ZK9 : Gurtkraftbegrenzer Fahrer : short circuit to ground
+930932	ZK9 : Gurtkraftbegrenzer Fahrer : short circuit to positive
+930933	ZK9 : Gurtkraftbegrenzer Fahrer : resistance too low
+930934	ZK9 : Gurtkraftbegrenzer Fahrer : resistance too high
+930935	ZK9 : Gurtkraftbegrenzer Fahrer : lines cross-coupled
+930936	ZK10: Gurtstrammer Beifahrer : plausibility fault
+930937	ZK10: Gurtstrammer Beifahrer : short circuit to ground
+930938	ZK10: Gurtstrammer Beifahrer : short circuit to positive
+930939	ZK10: Gurtstrammer Beifahrer : resistance too low
+93093A	ZK10: Gurtstrammer Beifahrer : resistance too high
+93093B	ZK10: Gurtstrammer Beifahrer : lines cross-coupled
+93093C	ZK11: Endbeschlagstrammer Beifahrer : plausibility fault
+93093D	ZK11: Endbeschlagstrammer Beifahrer : short circuit to ground
+93093E	ZK11: Endbeschlagstrammer Beifahrer : short circuit to positive
+93093F	ZK11: Endbeschlagstrammer Beifahrer : resistance too low
+930940	ZK11: Endbeschlagstrammer Beifahrer : resistance too high
+930941	ZK11: Endbeschlagstrammer Beifahrer : lines cross-coupled
+930942	ZK12: Gurtkraftbegrenzer Beifahrer : plausibility fault
+930943	ZK12: Gurtkraftbegrenzer Beifahrer : short circuit to ground
+930944	ZK12: Gurtkraftbegrenzer Beifahrer : short circuit to positive
+930945	ZK12: Gurtkraftbegrenzer Beifahrer : resistance too low
+930946	ZK12: Gurtkraftbegrenzer Beifahrer : resistance too high
+930947	ZK12: Gurtkraftbegrenzer Beifahrer : lines cross-coupled
+930948	ZK13: Knieairbag Fahrer : plausibility fault
+930949	ZK13: Knieairbag Fahrer : short circuit to ground
+93094A	ZK13: Knieairbag Fahrer : short circuit to positive
+93094B	ZK13: Knieairbag Fahrer : resistance too low
+93094C	ZK13: Knieairbag Fahrer : resistance too high
+93094D	ZK13: Knieairbag Fahrer : lines cross-coupled
+93094E	ZK14: Knieairbag Beifahrer : plausibility fault
+93094F	ZK14: Knieairbag Beifahrer : short circuit to ground
+930950	ZK14: Knieairbag Beifahrer : short circuit to positive
+930951	ZK14: Knieairbag Beifahrer : resistance too low
+930952	ZK14: Knieairbag Beifahrer : resistance too high
+930953	ZK14: Knieairbag Beifahrer : lines cross-coupled
+930954	ZK15: Aktive Kopfstuetze Fahrer : plausibility fault
+930955	ZK15: Aktive Kopfstuetze Fahrer : short circuit to ground
+930956	ZK15: Aktive Kopfstuetze Fahrer : short circuit to positive
+930957	ZK15: Aktive Kopfstuetze Fahrer : resistance too low
+930958	ZK15: Aktive Kopfstuetze Fahrer : resistance too high
+930959	ZK15: Aktive Kopfstuetze Fahrer : lines cross-coupled
+93095A	ZK16: Aktive Kopfstuetze Beifahrer : plausibility fault
+93095B	ZK16: Aktive Kopfstuetze Beifahrer : short circuit to ground
+93095C	ZK16: Aktive Kopfstuetze Beifahrer : short circuit to positive
+93095D	ZK16: Aktive Kopfstuetze Beifahrer : resistance too low
+93095E	ZK16: Aktive Kopfstuetze Beifahrer : resistance too high
+93095F	ZK16: Aktive Kopfstuetze Beifahrer : lines cross-coupled
+930960	ZK17: belt tensioner rear left : plausibility fault
+930961	ZK17: belt tensioner rear left : short circuit to ground
+930962	ZK17: belt tensioner rear left : short circuit to positive
+930963	ZK17: belt tensioner rear left : resistance too low
+930964	ZK17: belt tensioner rear left : resistance too high
+930965	ZK17: belt tensioner rear left : lines cross-coupled
+930966	ZK18: belt tensioner rear right : plausibility fault
+930967	ZK18: belt tensioner rear right : short circuit to ground
+930968	ZK18: belt tensioner rear right : short circuit to positive
+930969	ZK18: belt tensioner rear right : resistance too low
+93096A	ZK18: belt tensioner rear right : resistance too high
+93096B	ZK18: belt tensioner rear right : lines cross-coupled
+93096C	ZK19: Seitenairbag Fahrer Ventil : plausibility fault
+93096D	ZK19: Seitenairbag Fahrer Ventil : short circuit to ground
+93096E	ZK19: Seitenairbag Fahrer Ventil : short circuit to positive
+93096F	ZK19: Seitenairbag Fahrer Ventil : resistance too low
+930970	ZK19: Seitenairbag Fahrer Ventil : resistance too high
+930971	ZK19: Seitenairbag Fahrer Ventil : lines cross-coupled
+930972	ZK20: Seitenairbag Beifahrer Ventil : plausibility fault
+930973	ZK20: Seitenairbag Beifahrer Ventil : short circuit to ground
+930974	ZK20: Seitenairbag Beifahrer Ventil : short circuit to positive
+930975	ZK20: Seitenairbag Beifahrer Ventil : resistance too low
+930976	ZK20: Seitenairbag Beifahrer Ventil : resistance too high
+930977	ZK20: Seitenairbag Beifahrer Ventil : lines cross-coupled
+930978	ZK21: Seitenairbag Fahrer : plausibility fault
+930979	ZK21: Seitenairbag Fahrer : short circuit to ground
+93097A	ZK21: Seitenairbag Fahrer : short circuit to positive
+93097B	ZK21: Seitenairbag Fahrer : resistance too low
+93097C	ZK21: Seitenairbag Fahrer : resistance too high
+93097D	ZK21: Seitenairbag Fahrer : lines cross-coupled
+93097E	ZK22: Seitenairbag Beifahrer : plausibility fault
+93097F	ZK22: Seitenairbag Beifahrer : short circuit to ground
+930980	ZK22: Seitenairbag Beifahrer : short circuit to positive
+930981	ZK22: Seitenairbag Beifahrer : resistance too low
+930982	ZK22: Seitenairbag Beifahrer : resistance too high
+930983	ZK22: Seitenairbag Beifahrer : lines cross-coupled
+930984	ZK23: head airbag left : plausibility fault
+930985	ZK23: head airbag left : short circuit to ground
+930986	ZK23: head airbag left : short circuit to positive
+930987	ZK23: head airbag left : resistance too low
+930988	ZK23: head airbag left : resistance too high
+930989	ZK23: head airbag left : lines cross-coupled
+93098A	ZK24: head airbag right : plausibility fault
+93098B	ZK24: head airbag right : short circuit to ground
+93098C	ZK24: head airbag right : short circuit to positive
+93098D	ZK24: head airbag right : resistance too low
+93098E	ZK24: head airbag right : resistance too high
+93098F	ZK24: head airbag right : lines cross-coupled
+930990	ZK25: Sicherheitsbatterieklemme : plausibility fault
+930991	ZK25: Sicherheitsbatterieklemme : short circuit to ground
+930992	ZK25: Sicherheitsbatterieklemme : short circuit to positive
+930993	ZK25: Sicherheitsbatterieklemme : resistance too low
+930994	ZK25: Sicherheitsbatterieklemme : resistance too high
+930995	ZK25: Sicherheitsbatterieklemme : lines cross-coupled
+930996	ZK26: Sicherheitsbatterieklemme 2 : plausibility fault
+930997	ZK26: Sicherheitsbatterieklemme 2 : short circuit to ground
+930998	ZK26: Sicherheitsbatterieklemme 2 : short circuit to positive
+930999	ZK26: Sicherheitsbatterieklemme 2 : resistance too low
+93099A	ZK26: Sicherheitsbatterieklemme 2 : resistance too high
+93099B	ZK26: Sicherheitsbatterieklemme 2 : lines cross-coupled
+93099C	ZK27: Reserve : plausibility fault
+93099D	ZK27: Reserve : short circuit to ground
+93099E	ZK27: Reserve : short circuit to positive
+93099F	ZK27: Reserve : resistance too low
+9309A0	ZK27: Reserve : resistance too high
+9309A1	ZK27: Reserve : lines cross-coupled
+9309A2	ZK28: Reserve : plausibility fault
+9309A3	ZK28: Reserve : short circuit to ground
+9309A4	ZK28: Reserve : short circuit to positive
+9309A5	ZK28: Reserve : resistance too low
+9309A6	ZK28: Reserve : resistance too high
+9309A7	ZK28: Reserve : lines cross-coupled
+9309A8	ZK29: pedestrian protection system front left : plausibility fault
+9309A9	ZK29: pedestrian protection system front left : short circuit to ground
+9309AA	ZK29: pedestrian protection system front left : short circuit to positive
+9309AB	ZK29: pedestrian protection system front left : resistance too low
+9309AC	ZK29: pedestrian protection system front left : resistance too high
+9309AD	ZK29: pedestrian protection system front left : lines cross-coupled
+9309AE	ZK30: pedestrian protection system front right : plausibility fault
+9309AF	ZK30: pedestrian protection system front right : short circuit to ground
+9309B0	ZK30: pedestrian protection system front right : short circuit to positive
+9309B1	ZK30: pedestrian protection system front right : resistance too low
+9309B2	ZK30: pedestrian protection system front right : resistance too high
+9309B3	ZK30: pedestrian protection system front right : lines cross-coupled
+9309B4	ZK31: pedestrian protection system rear left : plausibility fault
+9309B5	ZK31: pedestrian protection system rear left : short circuit to ground
+9309B6	ZK31: pedestrian protection system rear left : short circuit to positive
+9309B7	ZK31: pedestrian protection system rear left : resistance too low
+9309B8	ZK31: pedestrian protection system rear left : resistance too high
+9309B9	ZK31: pedestrian protection system rear left : lines cross-coupled
+9309BA	ZK32: pedestrian protection system rear right : plausibility fault
+9309BB	ZK32: pedestrian protection system rear right : short circuit to ground
+9309BC	ZK32: pedestrian protection system rear right : short circuit to positive
+9309BD	ZK32: pedestrian protection system rear right : resistance too low
+9309BE	ZK32: pedestrian protection system rear right : resistance too high
+9309BF	ZK32: pedestrian protection system rear right : lines cross-coupled
+9309C0	Gurtschlosskontakt Fahrer : plausibility fault
 9309C1	Gurtschlosskontakt Fahrer : Graubereich
-9309C2	Gurtschlosskontakt Fahrer : Kurzschluss nach Masse
-9309C3	Gurtschlosskontakt Fahrer : Kurzschluss nach Plus
-9309C4	Gurtschlosskontakt Fahrer : Unterbrechung
-9309C5	Gurtschlosskontakt Fahrer : Leitung verkoppelt
-9309C6	Gurtschlosskontakt Beifahrer : Plausibilitaetsfehler
+9309C2	Gurtschlosskontakt Fahrer : short circuit to ground
+9309C3	Gurtschlosskontakt Fahrer : short circuit to positive
+9309C4	Gurtschlosskontakt Fahrer : open circuit
+9309C5	Gurtschlosskontakt Fahrer : lines cross-coupled
+9309C6	Gurtschlosskontakt Beifahrer : plausibility fault
 9309C7	Gurtschlosskontakt Beifahrer : Graubereich
-9309C8	Gurtschlosskontakt Beifahrer : Kurzschluss nach Masse
-9309C9	Gurtschlosskontakt Beifahrer : Kurzschluss nach Plus
-9309CA	Gurtschlosskontakt Beifahrer : Unterbrechung
-9309CB	Gurtschlosskontakt Beifahrer : Leitung verkoppelt
-9309CC	Gurtschlosskontakt hinten links : Plausibilitaetsfehler
+9309C8	Gurtschlosskontakt Beifahrer : short circuit to ground
+9309C9	Gurtschlosskontakt Beifahrer : short circuit to positive
+9309CA	Gurtschlosskontakt Beifahrer : open circuit
+9309CB	Gurtschlosskontakt Beifahrer : lines cross-coupled
+9309CC	Seat belt buckle contact rear left : plausibility fault
 9309CD	Gurtschlosskontakt hinten links : Graubereich
-9309CE	Gurtschlosskontakt hinten links : Kurzschluss nach Masse
-9309CF	Gurtschlosskontakt hinten links : Kurzschluss nach Plus
-9309D0	Gurtschlosskontakt hinten links : Unterbrechung
-9309D1	Gurtschlosskontakt hinten links : Leitung verkoppelt
-9309D2	Gurtschlosskontakt hinten rechts : Plausibilitaetsfehler
+9309CE	Seat belt buckle contact rear left : short circuit to ground
+9309CF	Seat belt buckle contact rear left : short circuit to positive
+9309D0	Seat belt buckle contact rear left : open circuit
+9309D1	Seat belt buckle contact rear left : lines cross-coupled
+9309D2	Seat belt buckle contact rear right : plausibility fault
 9309D3	Gurtschlosskontakt hinten rechts : Graubereich
-9309D4	Gurtschlosskontakt hinten rechts : Kurzschluss nach Masse
-9309D5	Gurtschlosskontakt hinten rechts : Kurzschluss nach Plus
-9309D6	Gurtschlosskontakt hinten rechts : Unterbrechung
-9309D7	Gurtschlosskontakt hinten rechts : Leitung verkoppelt
-9309D8	Gurtschlosskontakt hinten Mitte : Plausibilitaetsfehler
+9309D4	Seat belt buckle contact rear right : short circuit to ground
+9309D5	Seat belt buckle contact rear right : short circuit to positive
+9309D6	Seat belt buckle contact rear right : open circuit
+9309D7	Seat belt buckle contact rear right : lines cross-coupled
+9309D8	Seat belt buckle contact rear centre : plausibility fault
 9309D9	Gurtschlosskontakt hinten Mitte : Graubereich
-9309DA	Gurtschlosskontakt hinten Mitte : Kurzschluss nach Masse
-9309DB	Gurtschlosskontakt hinten Mitte : Kurzschluss nach Plus
-9309DC	Gurtschlosskontakt hinten Mitte : Unterbrechung
-9309DD	Gurtschlosskontakt hinten Mitte : Leitung verkoppelt
-9309DE	POS : Schalter fuer Beifahrerairbag-Abschaltung : Plausibilitaetsfehler
-9309DF	POS : Schalter fuer Beifahrerairbag-Abschaltung : Graubereich
-9309E0	POS : Schalter fuer Beifahrerairbag-Abschaltung : Kurzschluss nach Masse
-9309E1	POS : Schalter fuer Beifahrerairbag-Abschaltung : Kurzschluss nach Plus
-9309E2	POS : Schalter fuer Beifahrerairbag-Abschaltung : Unterbrechung
-9309E3	POS : Schalter fuer Beifahrerairbag-Abschaltung : Leitung verkoppelt
-9309E4	Sitzpositionssensor Fahrer : Plausibilitaetsfehler
+9309DA	Seat belt buckle contact rear centre : short circuit to ground
+9309DB	Seat belt buckle contact rear centre : short circuit to positive
+9309DC	Seat belt buckle contact rear centre : open circuit
+9309DD	Seat belt buckle contact rear centre : lines cross-coupled
+9309DE	POS : passenger airbag deactivation switch : plausibility fault
+9309DF	POS : passenger airbag deactivation switch : Graubereich
+9309E0	POS : passenger airbag deactivation switch : short circuit to ground
+9309E1	POS : passenger airbag deactivation switch : short circuit to positive
+9309E2	POS : passenger airbag deactivation switch : open circuit
+9309E3	POS : passenger airbag deactivation switch : lines cross-coupled
+9309E4	Sitzpositionssensor Fahrer : plausibility fault
 9309E5	Sitzpositionssensor Fahrer : Graubereich
-9309E6	Sitzpositionssensor Fahrer : Kurzschluss nach Masse
-9309E7	Sitzpositionssensor Fahrer : Kurzschluss nach Plus
-9309E8	Sitzpositionssensor Fahrer : Unterbrechung
-9309E9	Sitzpositionssensor Fahrer : Leitung verkoppelt
-9309EA	SBR/PPD : Sitzbelegungsmatte Fahrer : Plausibilitaetsfehler
-9309EB	SBR/PPD : Sitzbelegungsmatte Fahrer : Kommunikationsstoerung
+9309E6	Sitzpositionssensor Fahrer : short circuit to ground
+9309E7	Sitzpositionssensor Fahrer : short circuit to positive
+9309E8	Sitzpositionssensor Fahrer : open circuit
+9309E9	Sitzpositionssensor Fahrer : lines cross-coupled
+9309EA	SBR/PPD : Sitzbelegungsmatte Fahrer : plausibility fault
+9309EB	SBR/PPD : Sitzbelegungsmatte Fahrer : communication fault
 9309EC	SBR/PPD : Sitzbelegungsmatte Fahrer : sendet internen Fehler
 9309ED	ODS-System : Sitzbelegungsmatte Beifahrer: ODS-System noch nicht freigegeben
 9309EE	SBR/PPD : Sitzbelegungsmatte Fahrer : sendet Matte Unterbrechung
 9309EF	SBR/PPD : Sitzbelegungsmatte Fahrer : sendet Matte Kurzschluss
 9309F0	SBR/PPD : Sitzbelegungsmatte Fahrer : sendet nicht
-9309F1	SBR/PPD : Sitzbelegungsmatte Beifahrer : Plausibilitaetsfehler
-9309F2	SBR/PPD : Sitzbelegungsmatte Beifahrer : Kommunikationsstoerung
+9309F1	SBR/PPD : Sitzbelegungsmatte Beifahrer : plausibility fault
+9309F2	SBR/PPD : Sitzbelegungsmatte Beifahrer : communication fault
 9309F3	SBR/PPD : Sitzbelegungsmatte Beifahrer : sendet internen Fehler
 9309F4	ODS-System : Sitzbelegungsmatte Beifahrer: ODS-System konnte nicht freigegeben werden
 9309F5	SBR/PPD : Sitzbelegungsmatte Beifahrer : sendet Matte Unterbrechung
 9309F6	SBR/PPD : Sitzbelegungsmatte Beifahrer : sendet Matte Kurzschluss
 9309F7	SBR/PPD : Sitzbelegungsmatte Beifahrer : sendet nicht
-9309F8	SBR/PPD : Sitzbelegungsmatte hinten links : Plausibilitaetsfehler
-9309F9	SBR/PPD : Sitzbelegungsmatte hinten links : Kommunikationsstoerung
+9309F8	SBR/PPD : seat occupancy mat rear left : plausibility fault
+9309F9	SBR/PPD : seat occupancy mat rear left : communication fault
 9309FA	SBR/PPD : Sitzbelegungsmatte hinten links : sendet internen Fehler
-9309FB	UpFront : Airbagfrontsensor links : Kurzschluss nach Plus oder Unterbrechung
+9309FB	UpFront : front airbag sensor left : short circuit to positive or open circuit
 9309FC	SBR/PPD : Sitzbelegungsmatte hinten links : sendet Matte Unterbrechung
 9309FD	SBR/PPD : Sitzbelegungsmatte hinten links : sendet Matte Kurzschluss
 9309FE	SBR/PPD : Sitzbelegungsmatte hinten links : sendet nicht
-9309FF	SBR/PPD : Sitzbelegungsmatte hinten rechts : Plausibilitaetsfehler
-930A00	SBR/PPD : Sitzbelegungsmatte hinten rechts : Kommunikationsstoerung
+9309FF	SBR/PPD : seat occupancy mat rear right : plausibility fault
+930A00	SBR/PPD : seat occupancy mat rear right : communication fault
 930A01	SBR/PPD : Sitzbelegungsmatte hinten rechts : sendet internen Fehler
-930A02	UpFront : Airbagfrontsensor rechts : Kurzschluss nach Plus oder Unterbrechung
+930A02	UpFront : front airbag sensor right : short circuit to positive or open circuit
 930A03	SBR/PPD : Sitzbelegungsmatte hinten rechts : sendet Matte Unterbrechung
 930A04	SBR/PPD : Sitzbelegungsmatte hinten rechts : sendet Matte Kurzschluss
 930A05	SBR/PPD : Sitzbelegungsmatte hinten rechts : sendet nicht
-930A06	ODS-System : Sitzbelegungsmatte Beifahrer : Plausibilitaetsfehler
+930A06	ODS-System : Sitzbelegungsmatte Beifahrer : plausibility fault
 930A07	ODS-System : Sitzbelegungsmatte Beifahrer : Signal ungueltig
 930A08	ODS-System : Sitzbelegungsmatte Beifahrer : Modul fuer ODS-System sendet Fehler #00
-930A09	Airbagsensor B-Saeule links (x-y-Richtung) : Kurzschluss nach Plus oder Unterbrechung
-930A0A	Airbagsensor B-Saeule rechts (x-y-Richtung) : Kurzschluss nach Plus oder Unterbrechung
-930A0B	Airbagsensor Tur vorne links : Kurzschluss nach Plus oder Unterbrechung
-930A0C	Airbagsensor Tur vorne rechts : Kurzschluss nach Plus oder Unterbrechung
+930A09	Airbag sensor B-pillar left (x-y direction) : short circuit to positive or open circuit
+930A0A	Airbag sensor B-pillar right (x-y direction) : short circuit to positive or open circuit
+930A0B	Airbag sensor front left door : short circuit to positive or open circuit
+930A0C	Airbag sensor front right door : short circuit to positive or open circuit
 930A0D	Airbagsensor-Cluster (high g und low g mit Drehrate) : Kurzschluss nach Plus oder Unterbrechung
-930A0E	Airbagsensor-Cluster (high g x-y-Richtung) : Kurzschluss nach Plus oder Unterbrechung
-930A0F	Airbagsensor-Cluster (low g Drehrate) : Kurzschluss nach Plus oder Unterbrechung
-930A10	Fussgaengerschutzsensor vorne links : Kurzschluss nach Plus oder Unterbrechung
+930A0E	Airbag sensor cluster (high g x-y direction) : short circuit to positive or open circuit
+930A0F	Airbagsensor-Cluster (low g Drehrate) : short circuit to positive or open circuit
+930A10	Pedestrian protection sensor front left : short circuit to positive or open circuit
 930A11	Fussgaengerschutzsensor vorne mitte : Kurzschluss nach Plus oder Unterbrechung
 930A12	ODS-System : Sitzbelegungsmatte Beifahrer: sendet nicht
 930A13	ODS-System : Sitzbelegungsmatte Beifahrer: Datenspeicher voll
-930A14	ODS-System : Sitzbelegungsmatte Beifahrer: Kommunikationsstoerung
-930A15	Fussgaengerschutzsensor vorne rechts : Kurzschluss nach Plus oder Unterbrechung
+930A14	ODS-System : Sitzbelegungsmatte Beifahrer: communication fault
+930A15	Pedestrian protection sensor front right : short circuit to positive or open circuit
 930A16	Sitzmodul Beifahrer : Nachricht Status-Sitzlehnenverriegelung Signal ungueltig
 930A17	SBR/PPD : Sitzbelegungsmatte Fahrer: Signal ungueltig
 930A18	SBR/PPD : Sitzbelegungsmatte Beifahrer: Signal ungueltig
@@ -290,96 +290,96 @@
 930A22	ODS-System : Sitzbelegungsmatte Beifahrer : Modul fuer ODS-System sendet Fehler #05
 930A23	ODS-System : Sitzbelegungsmatte Beifahrer : Modul fuer ODS-System sendet Fehler #06
 930A24	UpFront : Airbagfrontsensor links : Sensortyp falsch
-930A26	UpFront : Airbagfrontsensor links : Plausibilitaetsfehler
-930A27	UpFront : Airbagfrontsensor links : sendet Fehler
-930A28	UpFront : Airbagfrontsensor links : Kommunikationsstoerung
-930A2A	UpFront : Airbagfrontsensor links : Kurzschluss nach Masse
-930A2B	UpFront : Airbagfrontsensor links : Kurzschluss nach Plus
-930A2C	UpFront : Airbagfrontsensor links : Unterbrechung
+930A26	UpFront : front airbag sensor left : plausibility fault
+930A27	UpFront : front airbag sensor left : reports fault
+930A28	UpFront : front airbag sensor left : communication fault
+930A2A	UpFront : front airbag sensor left : short circuit to ground
+930A2B	UpFront : front airbag sensor left : short circuit to positive
+930A2C	UpFront : front airbag sensor left : open circuit
 930A2E	UpFront : Airbagfrontsensor rechts : Sensortyp falsch
-930A30	UpFront : Airbagfrontsensor rechts : Plausibilitaetsfehler
-930A31	UpFront : Airbagfrontsensor rechts : sendet Fehler
-930A32	UpFront : Airbagfrontsensor rechts : Kommunikationsstoerung
-930A34	UpFront : Airbagfrontsensor rechts : Kurzschluss nach Masse
-930A35	UpFront : Airbagfrontsensor rechts : Kurzschluss nach Plus
-930A36	UpFront : Airbagfrontsensor rechts : Unterbrechung
-930A38	Airbagsensor B-Saeule links (x-y-Richtung) : Plausibilitaetsfehler
-930A39	Airbagsensor B-Saeule links (x-y-Richtung) : Kommunikationsstoerung
-930A3B	Airbagsensor B-Saeule links (x-y-Richtung) : Kurzschluss nach Masse
-930A3C	Airbagsensor B-Saeule links (x-y-Richtung) : Kurzschluss nach Plus
-930A3D	Airbagsensor B-Saeule links (x-y-Richtung) : Unterbrechung
+930A30	UpFront : front airbag sensor right : plausibility fault
+930A31	UpFront : front airbag sensor right : reports fault
+930A32	UpFront : front airbag sensor right : communication fault
+930A34	UpFront : front airbag sensor right : short circuit to ground
+930A35	UpFront : front airbag sensor right : short circuit to positive
+930A36	UpFront : front airbag sensor right : open circuit
+930A38	Airbag sensor B-pillar left (x-y direction) : plausibility fault
+930A39	Airbag sensor B-pillar left (x-y direction) : communication fault
+930A3B	Airbag sensor B-pillar left (x-y direction) : short circuit to ground
+930A3C	Airbag sensor B-pillar left (x-y direction) : short circuit to positive
+930A3D	Airbag sensor B-pillar left (x-y direction) : open circuit
 930A3F	Airbagsensor B-Saeule links (x-Richtung) : Sensortyp falsch
 930A41	Airbagsensor B-Saeule links (x-Richtung) : sendet Fehler
 930A42	Airbagsensor B-Saeule links (y-Richtung) : Sensortyp falsch
 930A44	Airbagsensor B-Saeule links (y-Richtung) : sendet Fehler
-930A45	Airbagsensor B-Saeule rechts (x-y-Richtung) : Plausibilitaetsfehler
-930A46	Airbagsensor B-Saeule rechts (x-y-Richtung) : Kommunikationsstoerung
-930A48	Airbagsensor B-Saeule rechts (x-y-Richtung) : Kurzschluss nach Masse
-930A49	Airbagsensor B-Saeule rechts (x-y-Richtung) : Kurzschluss nach Plus
-930A4A	Airbagsensor B-Saeule rechts (x-y-Richtung) : Unterbrechung
+930A45	Airbag sensor B-pillar right (x-y direction) : plausibility fault
+930A46	Airbag sensor B-pillar right (x-y direction) : communication fault
+930A48	Airbag sensor B-pillar right (x-y direction) : short circuit to ground
+930A49	Airbag sensor B-pillar right (x-y direction) : short circuit to positive
+930A4A	Airbag sensor B-pillar right (x-y direction) : open circuit
 930A4C	Airbagsensor B-Saeule rechts (x-Richtung) : Sensortyp falsch
 930A4E	Airbagsensor B-Saeule rechts (x-Richtung) : sendet Fehler
 930A4F	Airbagsensor B-Saeule rechts (y-Richtung) : Sensortyp falsch
 930A51	Airbagsensor B-Saeule rechts (y-Richtung) : sendet Fehler
 930A52	Airbagsensor Tur vorne links : Sensortyp falsch
-930A53	Airbagsensor Tur vorne links : Druckwert ueber Grenzwert
-930A54	Airbagsensor Tur vorne links : Plausibilitaetsfehler
-930A55	Airbagsensor Tur vorne links : sendet Fehler
-930A56	Airbagsensor Tur vorne links : Sensorwerte liegen dauerhaft ueber Offset-Wert
-930A57	Airbagsensor Tur vorne links : Kommunikationsstoerung
-930A59	Airbagsensor Tur vorne links : Kurzschluss nach Masse
-930A5A	Airbagsensor Tur vorne links : Kurzschluss nach Plus
-930A5B	Airbagsensor Tur vorne links : Unterbrechung
+930A53	Airbag sensor front left door : pressure value above limit
+930A54	Airbag sensor front left door : plausibility fault
+930A55	Airbag sensor front left door : reports fault
+930A56	Airbag sensor front left door : sensor values permanently above offset value
+930A57	Airbag sensor front left door : communication fault
+930A59	Airbag sensor front left door : short circuit to ground
+930A5A	Airbag sensor front left door : short circuit to positive
+930A5B	Airbag sensor front left door : open circuit
 930A5C	Airbagsensor Tur vorne rechts : Sensortyp falsch
-930A5D	Airbagsensor Tur vorne rechts : Druckwert ueber Grenzwert
-930A5E	Airbagsensor Tur vorne rechts : Plausibilitaetsfehler
-930A5F	Airbagsensor Tur vorne rechts : sendet Fehler
+930A5D	Airbag sensor front right door : pressure value above limit
+930A5E	Airbag sensor front right door : plausibility fault
+930A5F	Airbag sensor front right door : reports fault
 930A60	ODS-System : Sitzbelegungsmatte Beifahrer : Modul fuer ODS-System sendet Fehler #07
-930A61	Airbagsensor Tur vorne rechts : Kommunikationsstoerung
-930A63	Airbagsensor Tur vorne rechts : Kurzschluss nach Masse
-930A64	Airbagsensor Tur vorne rechts : Kurzschluss nach Plus
-930A65	Airbagsensor Tur vorne rechts : Unterbrechung
-930A66	Airbagsensor-Cluster (high g x-y-Richtung) : Plausibilitaetsfehler
-930A67	Airbagsensor-Cluster (high g x-y-Richtung) : Kommunikationsstoerung
-930A69	Airbagsensor-Cluster (high g x-y-Richtung) : Kurzschluss nach Masse
-930A6A	Airbagsensor-Cluster (high g x-y-Richtung) : Kurzschluss nach Plus
-930A6B	Airbagsensor-Cluster (high g x-y-Richtung) : Unterbrechung
+930A61	Airbag sensor front right door : communication fault
+930A63	Airbag sensor front right door : short circuit to ground
+930A64	Airbag sensor front right door : short circuit to positive
+930A65	Airbag sensor front right door : open circuit
+930A66	Airbag sensor cluster (high g x-y direction) : plausibility fault
+930A67	Airbag sensor cluster (high g x-y direction) : communication fault
+930A69	Airbag sensor cluster (high g x-y direction) : short circuit to ground
+930A6A	Airbag sensor cluster (high g x-y direction) : short circuit to positive
+930A6B	Airbag sensor cluster (high g x-y direction) : open circuit
 930A6D	Airbagsensor-Cluster (high g x-Richtung) : Sensortyp falsch
 930A6F	Airbagsensor-Cluster (high g x-Richtung) : sendet Fehler
 930A70	Airbagsensor-Cluster (high g y-Richtung) : Sensortyp falsch
 930A72	Airbagsensor-Cluster (high g y-Richtung) : sendet Fehler
-930A73	Airbagsensor-Cluster (low g Drehrate) : Plausibilitaetsfehler
-930A74	Airbagsensor-Cluster (low g Drehrate) : Kommunikationsstoerung
-930A76	Airbagsensor-Cluster (low g Drehrate) : Kurzschluss nach Masse
-930A77	Airbagsensor-Cluster (low g Drehrate) : Kurzschluss nach Plus
-930A78	Airbagsensor-Cluster (low g Drehrate) : Unterbrechung
+930A73	Airbagsensor-Cluster (low g Drehrate) : plausibility fault
+930A74	Airbagsensor-Cluster (low g Drehrate) : communication fault
+930A76	Airbagsensor-Cluster (low g Drehrate) : short circuit to ground
+930A77	Airbagsensor-Cluster (low g Drehrate) : short circuit to positive
+930A78	Airbagsensor-Cluster (low g Drehrate) : open circuit
 930A7A	Airbagsensor-Cluster (low g y-Richtung) : Sensortyp falsch
 930A7C	Airbagsensor-Cluster (low g y-Richtung) : sendet Fehler
 930A7D	Airbagsensor-Cluster (low g z-Richtung) : Sensortyp falsch
 930A7F	Airbagsensor-Cluster (low g z-Richtung) : sendet Fehler
 930A80	Airbagsensor-Cluster (Drehsensor) : Sensortyp falsch
-930A82	Airbagsensor-Cluster (Drehsensor) : sendet Fehler
-930A84	Fussgaengerschutzsensor vorne links : Plausibilitaetsfehler
-930A85	Fussgaengerschutzsensor vorne links : sendet Fehler
+930A82	Airbagsensor-Cluster (Drehsensor) : reports fault
+930A84	Pedestrian protection sensor front left : plausibility fault
+930A85	Pedestrian protection sensor front left : reports fault
 930A86	Fussgaengerschutzsensor vorne links : Sensortyp falsch
-930A87	Fussgaengerschutzsensor vorne links : Kommunikationsstoerung
-930A89	Fussgaengerschutzsensor vorne links : Kurzschluss nach Masse
-930A8A	Fussgaengerschutzsensor vorne links : Kurzschluss nach Plus
-930A8B	Fussgaengerschutzsensor vorne links : Unterbrechung
-930A8E	Fussgaengerschutzsensor vorne Mitte : Plausibilitaetsfehler
-930A8F	Fussgaengerschutzsensor vorne Mitte : sendet Fehler
+930A87	Pedestrian protection sensor front left : communication fault
+930A89	Pedestrian protection sensor front left : short circuit to ground
+930A8A	Pedestrian protection sensor front left : short circuit to positive
+930A8B	Pedestrian protection sensor front left : open circuit
+930A8E	Pedestrian protection sensor front centre : plausibility fault
+930A8F	Pedestrian protection sensor front centre : reports fault
 930A90	Fussgaengerschutzsensor vorne Mitte : Sensortyp falsch
-930A91	Fussgaengerschutzsensor vorne Mitte : Kommunikationsstoerung
-930A93	Fussgaengerschutzsensor vorne Mitte : Kurzschluss nach Masse
-930A94	Fussgaengerschutzsensor vorne Mitte : Kurzschluss nach Plus
-930A95	Fussgaengerschutzsensor vorne Mitte : Unterbrechung
-930A98	Fussgaengerschutzsensor vorne rechts : Plausibilitaetsfehler
-930A99	Fussgaengerschutzsensor vorne rechts : sendet Fehler
+930A91	Pedestrian protection sensor front centre : communication fault
+930A93	Pedestrian protection sensor front centre : short circuit to ground
+930A94	Pedestrian protection sensor front centre : short circuit to positive
+930A95	Pedestrian protection sensor front centre : open circuit
+930A98	Pedestrian protection sensor front right : plausibility fault
+930A99	Pedestrian protection sensor front right : reports fault
 930A9A	Fussgaengerschutzsensor vorne rechts : Sensortyp falsch
-930A9B	Fussgaengerschutzsensor vorne rechts : Kommunikationsstoerung
-930A9D	Fussgaengerschutzsensor vorne rechts : Kurzschluss nach Masse
-930A9E	Fussgaengerschutzsensor vorne rechts : Kurzschluss nach Plus
-930A9F	Fussgaengerschutzsensor vorne rechts : Unterbrechung
+930A9B	Pedestrian protection sensor front right : communication fault
+930A9D	Pedestrian protection sensor front right : short circuit to ground
+930A9E	Pedestrian protection sensor front right : short circuit to positive
+930A9F	Pedestrian protection sensor front right : open circuit
 930AA1	Versorgungsspannung : Unterspannung
 930AA2	Versorgungsspannung : Ueberspannung
 930AA3	Versorgungsspannung : Unterspannung im Selbstest erkannt (PDC)
@@ -400,11 +400,11 @@
 930AB3	POL : Kontrollleuchte fuer Beifahrerairbag-Abschaltung : Kurzschluss nach Plus
 930AB4	Codierdatenfehler : (CBD-Block: CRC Fehler durch Schreiben der Codierdaten)
 930AB5	Codierpruefstempel stimmt nicht mit Fahrzeug-VIN ueberein
-930AB6	Crash-Botschaft gespeichert
+930AB6	Crash message stored
 930AB7	Drei Crash-Botschaften gespeichert
 930AB9	Recycling-Zuendung wurde ausgefuehrt
 930ABC	Steuergeraet nicht verriegelt
-930ABD	Interner Steuergeraetefehler
+930ABD	Internal control unit fault
 930ABE	Sitzmodul Fahrer : Nachricht Status-Sitzlehnenverriegelung Signal ungueltig
 930ABF	ODS-System : Sitzbelegungsmatte Beifahrer : Modul fuer ODS-System sendet Fehler #11
 930AC0	ODS-System : Sitzbelegungsmatte Beifahrer : Modul fuer ODS-System sendet Fehler #12
@@ -418,63 +418,63 @@
 930AC8	Die waehrend einer Codierdatentransaktion gesendeten Daten sind nicht plausibel
 930AC9	ODS-System : Sitzbelegungsmatte Beifahrer : Modul fuer ODS-System sendet Fehler #13
 930ACA	ODS-System : Sitzbelegungsmatte Beifahrer : Modul fuer ODS-System sendet Fehler #14
-930ACB	Fussgaengerschutzsystem : Crash-Botschaft gespeichert
-930ACC	UpFront : Airbagfrontsensor links : Kurzschluss nach Masse oder Plus
-930ACD	UpFront : Airbagfrontsensor rechts : Kurzschluss nach Masse oder Plus
-930ACE	Airbagsensor B-Saeule links (x-y-Richtung) : Kurzschluss nach Masse oder Plus
-930ACF	Airbagsensor B-Saeule rechts (x-y-Richtung) : Kurzschluss nach Masse oder Plus
-930AD0	Airbagsensor Tur vorne links : Kurzschluss nach Masse oder Plus
-930AD1	Airbagsensor Tur vorne rechts : Kurzschluss nach Masse oder Plus
-930AD2	Airbagsensor-Cluster (high g x-y-Richtung) : Kurzschluss nach Masse oder Plus
-930AD3	Airbagsensor-Cluster (low g Drehrate) : Kurzschluss nach Masse oder Plus
-930AD4	Fussgaengerschutzsensor vorne links : Kurzschluss nach Masse oder Plus
-930AD5	Fussgaengerschutzsensor vorne Mitte : Kurzschluss nach Masse oder Plus
-930AD6	Fussgaengerschutzsensor vorne rechts : Kurzschluss nach Masse oder Plus
+930ACB	Fussgaengerschutzsystem : crash message stored
+930ACC	UpFront : front airbag sensor left : short circuit to ground or positive
+930ACD	UpFront : front airbag sensor right : short circuit to ground or positive
+930ACE	Airbag sensor B-pillar left (x-y direction) : short circuit to ground or positive
+930ACF	Airbag sensor B-pillar right (x-y direction) : short circuit to ground or positive
+930AD0	Airbag sensor front left door : short circuit to ground or positive
+930AD1	Airbag sensor front right door : short circuit to ground or positive
+930AD2	Airbag sensor cluster (high g x-y direction) : short circuit to ground or positive
+930AD3	Airbagsensor-Cluster (low g Drehrate) : short circuit to ground or positive
+930AD4	Pedestrian protection sensor front left : short circuit to ground or positive
+930AD5	Pedestrian protection sensor front centre : short circuit to ground or positive
+930AD6	Pedestrian protection sensor front right : short circuit to ground or positive
 930AD7	ODS-System : Sitzbelegungsmatte Beifahrer : Modul fuer ODS-System sendet Fehler #15
-930AD8	ZK27: Rollover Schutz links : Plausibilitaetsfehler
-930AD9	ZK27: Rollover Schutz links : Kurzschluss nach Masse
-930ADA	ZK27: Rollover Schutz links : Kurzschluss nach Plus
-930ADB	ZK27: Rollover Schutz links : Widerstand zu klein
-930ADC	ZK27: Rollover Schutz links : Widerstand zu gross
-930ADD	ZK27: Rollover Schutz links : Leitung verkoppelt
-930ADE	ZK28: Rollover Schutz rechts : Plausibilitaetsfehler
-930ADF	ZK28: Rollover Schutz rechts : Kurzschluss nach Masse
-930AE0	ZK28: Rollover Schutz rechts : Kurzschluss nach Plus
-930AE1	ZK28: Rollover Schutz rechts : Widerstand zu klein
-930AE2	ZK28: Rollover Schutz rechts : Widerstand zu gross
-930AE3	ZK28: Rollover Schutz rechts : Leitung verkoppelt
+930AD8	ZK27: rollover protection left : plausibility fault
+930AD9	ZK27: rollover protection left : short circuit to ground
+930ADA	ZK27: rollover protection left : short circuit to positive
+930ADB	ZK27: rollover protection left : resistance too low
+930ADC	ZK27: rollover protection left : resistance too high
+930ADD	ZK27: rollover protection left : lines cross-coupled
+930ADE	ZK28: rollover protection right : plausibility fault
+930ADF	ZK28: rollover protection right : short circuit to ground
+930AE0	ZK28: rollover protection right : short circuit to positive
+930AE1	ZK28: rollover protection right : resistance too low
+930AE2	ZK28: rollover protection right : resistance too high
+930AE3	ZK28: rollover protection right : lines cross-coupled
 930AF0	Variable Zuendkreistabelle nicht eindeutig kodiert
 930AF1	Fussgaengerschutzfunktion nicht aktiv
 930AF2	Fehler in der Crashalgorithmuskennung
 930AF3	Airbagsensor-Cluster (Drehsensor) : unplausible Werte
 930AF4	Airbagsensor-Cluster (low g y-z-Richtung) : unplausible Werte
-930AF5	UpFront : Airbagfrontsensor links : Sensorwerte liegen dauerhaft ueber Offset-Wert
-930AF6	UpFront : Airbagfrontsensor rechts : Sensorwerte liegen dauerhaft ueber Offset-Wert
+930AF5	UpFront : front airbag sensor left : sensor values permanently above offset value
+930AF6	UpFront : front airbag sensor right : sensor values permanently above offset value
 930AF7	Airbagsensor B-Saeule links (x-Richtung) : Sensorwerte liegen dauerhaft ueber Offset-Wert
 930AF8	Airbagsensor B-Saeule links (y-Richtung) : Sensorwerte liegen dauerhaft ueber Offset-Wert
 930AF9	Airbagsensor B-Saeule rechts (x-Richtung) : Sensorwerte liegen dauerhaft ueber Offset-Wert
 930AFA	Airbagsensor B-Saeule rechts (y-Richtung) : Sensorwerte liegen dauerhaft ueber Offset-Wert
-930AFB	Airbagsensor Tur vorne rechts : Sensorwerte liegen dauerhaft ueber Offset-Wert
+930AFB	Airbag sensor front right door : sensor values permanently above offset value
 930AFC	Airbagsensor-Cluster (high g x-Richtung) : Sensorwerte liegen dauerhaft ueber Offset-Wert
 930AFD	Airbagsensor-Cluster (high g y-Richtung) : Sensorwerte liegen dauerhaft ueber Offset-Wert
 930AFE	Airbagsensor-Cluster (low g y-Richtung) : Sensorwerte liegen dauerhaft ueber Offset-Wert
 930AFF	Airbagsensor-Cluster (low g z-Richtung) : Sensorwerte liegen dauerhaft ueber Offset-Wert
-930B00	Airbagsensor-Cluster (Drehsensor) : Sensorwerte liegen dauerhaft ueber Offset-Wert
-930B01	Fussgaengerschutzsensor vorne links : Sensorwerte liegen dauerhaft ueber Offset-Wert
-930B02	Fussgaengerschutzsensor vorne Mitte : Sensorwerte liegen dauerhaft ueber Offset-Wert
-930B03	Fussgaengerschutzsensor vorne rechts : Sensorwerte liegen dauerhaft ueber Offset-Wert
-930B04	ZK19: Automatenstrammer Fahrer : Plausibilitaetsfehler
-930B05	ZK19: Automatenstrammer Fahrer : Kurzschluss nach Masse
-930B06	ZK19: Automatenstrammer Fahrer : Kurzschluss nach Plus
-930B07	ZK19: Automatenstrammer Fahrer : Widerstand zu klein
-930B08	ZK19: Automatenstrammer Fahrer : Widerstand zu gross
-930B09	ZK19: Automatenstrammer Fahrer : Leitung verkoppelt
-930B0A	ZK20: Automatenstrammer Beifahrer : Plausibilitaetsfehler
-930B0B	ZK20: Automatenstrammer Beifahrer : Kurzschluss nach Masse
-930B0C	ZK20: Automatenstrammer Beifahrer : Kurzschluss nach Plus
-930B0D	ZK20: Automatenstrammer Beifahrer : Widerstand zu klein
-930B0E	ZK20: Automatenstrammer Beifahrer : Widerstand zu gross
-930B0F	ZK20: Automatenstrammer Beifahrer : Leitung verkoppelt
+930B00	Airbagsensor-Cluster (Drehsensor) : sensor values permanently above offset value
+930B01	Pedestrian protection sensor front left : sensor values permanently above offset value
+930B02	Pedestrian protection sensor front centre : sensor values permanently above offset value
+930B03	Pedestrian protection sensor front right : sensor values permanently above offset value
+930B04	ZK19: Automatenstrammer Fahrer : plausibility fault
+930B05	ZK19: Automatenstrammer Fahrer : short circuit to ground
+930B06	ZK19: Automatenstrammer Fahrer : short circuit to positive
+930B07	ZK19: Automatenstrammer Fahrer : resistance too low
+930B08	ZK19: Automatenstrammer Fahrer : resistance too high
+930B09	ZK19: Automatenstrammer Fahrer : lines cross-coupled
+930B0A	ZK20: Automatenstrammer Beifahrer : plausibility fault
+930B0B	ZK20: Automatenstrammer Beifahrer : short circuit to ground
+930B0C	ZK20: Automatenstrammer Beifahrer : short circuit to positive
+930B0D	ZK20: Automatenstrammer Beifahrer : resistance too low
+930B0E	ZK20: Automatenstrammer Beifahrer : resistance too high
+930B0F	ZK20: Automatenstrammer Beifahrer : lines cross-coupled
 930B10	Produktions-Modus aktiv
 930B11	FGS_SB Fussgaengerschutzsensor Plausibilitaetsfehler
 930B12	FGS_SB Fussgaengerschutzsensor sendet Fehler
@@ -486,12 +486,12 @@
 930B18	FGS_SB Fussgaengerschutzsensor Kurzschluss nach Plus oder Unterbrechung
 930B19	FGS_SB Fussgaengerschutzsensor Unterbrechung
 930B1A	FGS_SB Fussgaengerschutzsensor defekt
-930B1B	Sitzpositionssensor Beifahrer : Plausibilitaetsfehler
+930B1B	Sitzpositionssensor Beifahrer : plausibility fault
 930B1C	Sitzpositionssensor Beifahrer : Graubereich
-930B1D	Sitzpositionssensor Beifahrer : Kurzschluss nach Masse
-930B1E	Sitzpositionssensor Beifahrer : Kurzschluss nach Plus
+930B1D	Sitzpositionssensor Beifahrer : short circuit to ground
+930B1E	Sitzpositionssensor Beifahrer : short circuit to positive
 930B1F	Sitzpositionssensor Beifahrer : Leitung Unterbrechung
-930B20	Sitzpositionssensor Beifahrer : Leitung verkoppelt
+930B20	Sitzpositionssensor Beifahrer : lines cross-coupled
 930BC1	FGS Safing-Sensor Plausibilitaetsfehler
 930BC2	FGS Safing-Sensor sendet Fehler
 930BC3	FGS Safing-Sensor Sensorwerte liegen dauerhaft ueber Offset -Wert
@@ -503,7 +503,7 @@
 930BC9	FGS Safing-Sensor Kurzschluss nach Plus oder Unterbrechung
 930BCA	FGS Safing-Sensor Unterbrechung
 930BCB	FGS Safing-Sensor Leitung verkoppelt
-C94401	FA-CAN : Sammelfehler
+C94401	FA-CAN : collective fault
 C9440A	FA-CAN : Control Module Bus OFF
 C94BFF	Diagnosemaster Testfehler : Netzwerk
 C94D1E	LIN_S (Fahrerseite) : Bus Error Slave 1
@@ -538,18 +538,18 @@ C94D3A	LIN_S : Bus Error Slave 29
 C94D3B	LIN_S : Bus Error Slave 30
 C94D3C	LIN_S : Bus Error Slave 31
 C94D3D	LIN_S : Bus Error Slave 32
-C95400	Ueberfallschalter : Modul sendet nicht
-C95401	Ueberfallschalter : Kommunikationsstoerung
+C95400	Panic/hold-up switch : module does not transmit
+C95401	Panic/hold-up switch : communication fault
 C95402	Ueberfallschalter : Alive-Signal-Fehler
-C95403	LCD Leuchtdichte : Modul sendet nicht
+C95403	LCD Leuchtdichte : module does not transmit
 C95404	LCD Leuchtdichte : Alive-Signal-Fehler
-C95405	Geschwindigkeit : Modul sendet nicht
-C95406	Geschwindigkeit : Kommunikationsstoerung
-C95407	Geschwindigkeit : Pruefsummenfehler
+C95405	Geschwindigkeit : module does not transmit
+C95406	Geschwindigkeit : communication fault
+C95407	Geschwindigkeit : checksum error
 C95408	Geschwindigkeit : Alive-Signal-Fehler
-C95409	Sitzmodul Fahrer : Modul sendet nicht
-C9540A	Sitzmodul Fahrer : Kommunikationsstoerung
-C9540B	Sitzmodul Beifahrer : Modul sendet nicht
-C9540C	Sitzmodul Beifahrer : Kommunikationsstoerung
+C95409	Sitzmodul Fahrer : module does not transmit
+C9540A	Sitzmodul Fahrer : communication fault
+C9540B	Sitzmodul Beifahrer : module does not transmit
+C9540C	Sitzmodul Beifahrer : communication fault
 C95417	Fahrzeugzustand: Ausfall der FZM-Botschaft Fahrzeugzustand
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

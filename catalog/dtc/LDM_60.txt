@@ -1,5 +1,5 @@
-0062CC	0x62CC - Steuergeratefehler
-0062CD	0x62CD - Codierdatenfehler
+0062CC	0x62CC - control unit fault
+0062CD	0x62CD - coding data fault
 0062CE	0x62CE - Uberspannungsfehler
 0062CF	0x62CF - Unterspannungsfehler
 0062D0	0x62D0 - Abschaltung Bremsenuberhitzung
@@ -39,7 +39,7 @@
 0063B3	0x63B3 - Bremsmomentenabbau
 0063CC	0x63CC - Ruckrolluberwachung
 0063CD	0x63CD - temporarer EEPROM Fehler
-0063CE	0x63CE - Kalibrierfehler
+0063CE	0x63CE - calibration error
 0063CF	0x63CF - Harte Abschaltung Antrieb oder Bremse
 0063D0	0x63D0 - LRR Sensor SG Zustand (Hinweiseintrag)
 0063D1	0x63D1 - SRR Rechts Sensor SG Fehler
@@ -67,7 +67,7 @@
 0063E7	0x63E7 - Schnittstelle SZM
 0063E8	0x63E8 - Schnittstelle DSC - Radgeschwindigkeiten Signal ungultig
 0063E9	0x63E9 - Schnittstelle DSC - Radgeschwindigkeiten Zustand ungultig
-00D004	0xD004 - Bus Kommunikationsfehler PT-CAN
+00D004	0xD004 - PT-CAN bus communication fault
 00D005	0xD005 - Bus Kommunikationsfehler S-CAN
 00D00E	0xD00E - Botschaft Navigation GPS 1, ID 34Ah
 00D00F	0xD00F - Botschaft Navigation GPS 2, ID 34Ch
@@ -79,22 +79,22 @@
 00D015	0xD015 - Botschaft Aussentemperatur/Relativzeit, ID 310h
 00D016	0xD016 - Botschaft Bedienung Lenkstock, ID 194h
 00D017	0xD017 - Botschaft Blinken, ID 1F6h
-00D018	0xD018 - Botschaft Drehmoment 1 PT-CAN, ID A8h
-00D019	0xD019 - Botschaft Drehmoment 2, ID A9h
-00D01A	0xD01A - Botschaft Drehmoment 3 PT-CAN, ID AAh
+00D018	0xD018 - torque message 1 PT-CAN, ID A8h
+00D019	0xD019 - torque message 2, ID A9h
+00D01A	0xD01A - torque message 3 PT-CAN, ID AAh
 00D01B	0xD01B - Botschaft Fahrzeugmodus, ID 315h
 00D01C	0xD01C - Botschaft Geschwindigkeit PT-CAN, ID 1A0h
-00D01D	0xD01D - Botschaft Getriebedaten, ID BAh
+00D01D	0xD01D - transmission data message, ID BAh
 00D01E	0xD01E - Botschaft Kilometerstand/Reichweite, ID 330h
-00D01F	0xD01F - Botschaft Klemmenstatus, ID 130h
+00D01F	0xD01F - terminal status message, ID 130h
 00D020	0xD020 - Botschaft Lenkradwinkel PT-CAN, ID C4h
 00D021	0xD021 - Botschaft Anforderung Radmoment Antriebsstrang, ID BFh
 00D022	0xD022 - Botschaft Raddrucke, ID 2B2h
 00D023	0xD023 - Botschaft Radgeschwindigkeit PT-CAN, ID CEh
-00D024	0xD024 - Botschaft Radmoment Antriebsstrang 1, ID B4h
-00D025	0xD025 - Botschaft Radmoment Antriebsstrang 2, ID ACh
+00D024	0xD024 - drivetrain wheel torque message 1, ID B4h
+00D025	0xD025 - drivetrain wheel torque message 2, ID ACh
 00D026	0xD026 - Botschaft Radmoment Bremse, ID E1h
-00D027	0xD027 - Botschaft Radtoleranzabgleich, ID 374h
+00D027	0xD027 - wheel tolerance calibration message, ID 374h
 00D028	0xD028 - Botschaft Sitzbelegung Gurtkontakte, ID 2F1h
 00D029	0xD029 - Botschaft Beschleunigungsdaten, ID 2B3h
 00D02A	0xD02A - Botschaft Status Anhanger, ID 2E4h
@@ -103,7 +103,7 @@
 00D02D	0xD02D - Botschaft Bedienung Wischertasten, ID 2A6h
 00D02E	0xD02E - Botschaft Anforderung Radmoment Bremse, ID D5h
 00D02F	0xD02F - Botschaft Sollmomentanforderung, ID BBh
-00D030	0xD030 - Botschaft Status Kombi, ID 1B4h
+00D030	0xD030 - instrument cluster status message, ID 1B4h
 00D031	0xD031 - Botschaft Fahrgestellnummer, ID 380h
 00D032	0xD032 - Botschaft Fahrzeugtyp, ID 388h
 00D033	0xD033 - Botschaft Status SRR Links, ID 72Ah
@@ -117,4 +117,4 @@
 00D041	0xD041 - Botschaft Lampenzustand, ID 21Ah
 00D042	0xD042 - Botschaft Regensensor - Wischergeschwindigkeit, ID 226h
 00D043	0xD043 - Botschaft Fahrlicht, ID 314h
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

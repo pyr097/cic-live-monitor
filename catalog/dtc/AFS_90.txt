@@ -1,7 +1,7 @@
 00612C	Hardware failure controller
 00612D	Yaw moment compensation error
 00612E	VIN comparison
-00612F	Codierdatenfehler
+00612F	Coding data fault
 006130	Boot or Flash error MPC
 006131	Flash process or Flash error NEC
 006132	no 2 SZL processor found or obstructed
@@ -22,7 +22,7 @@
 006141	Motordynamikueberwachung
 006142	ECO-valve
 006143	Servovalve
-006144	Selbsthemmungsueberwachung
+006144	Self-locking monitoring
 006145	no monitoring of the angle sum relationship
 006146	Engine temperature sensor
 006147	Sensor supply steering angle wheel (total steering angle)

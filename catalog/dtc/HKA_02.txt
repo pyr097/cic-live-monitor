@@ -12,8 +12,8 @@
 801889	Motor Mischluftklappe rechts: Intitialisierungsfehler
 80188A	Motor Mischluftklappe rechts mitte: interner Motorfehler
 80188B	Motor Mischluftklappe rechts mitte: Blockierung
-80188C	Verdampfertemperaturfuhler: Kurzschluss nach Plus oder Unterbrechung
-80188D	Verdampfertemperaturfuhler: Kurzschluss nach Minus
+80188C	Evaporator temperature sensor: short circuit to positive or open circuit
+80188D	Evaporator temperature sensor: short circuit to negative
 80188E	Ausblastemperaturfuhler links: Kurzschluss nach Plus oder Unterbrechung
 80188F	Ausblastemperaturfuhler links: Kurzschluss nach Minus
 801890	Ausblastemperaturfuhler rechts: Kurzschluss nach Plus oder Unterbrechung
@@ -23,24 +23,24 @@
 801894	Geblaseendstufe: Defekte Freilaufdiode
 801895	Geblaseendstufe: Blockierter Motor
 801896	Geblaseendstufe: Kurzschluss im Lastkreis
-801897	Geblaseendstufe: Ubertemperatur an Leiterplatte
-801898	Geblaseendstufe: Unter-/Uberspannung
+801897	Blower output stage: overtemperature on circuit board
+801898	Blower output stage: undervoltage/overvoltage
 801899	Geblaseendstufe: Unterbrechung im Lastkreis
 80189A	Geblaseendstufe: Uberlast am Geblasemotor
 80189B	LIN-Bus Versorgung: Kurzschluss gegen Masse
 80189C	Ubertemperatur im LIN Bedienteil
-80189D	Autoadressierung (LIN): Autoadressierung fehlgeschlagen
+80189D	Auto-addressing (LIN): auto-addressing failed
 80189E	keine Kommunikation uber ACF_LIN moglich
-80189F	Interner Steuergeratefehler
-8018A0	Unterspannung erkannt
-8018A1	Uberspannung erkannt
+80189F	Internal control unit fault
+8018A0	Undervoltage detected
+8018A1	Overvoltage detected
 8018A2	Absperrventil vorne: Kurzschluss nach Plus oder Unterbrechung
 8018A3	Absperrventil vorne: Kurzschluss nach Masse
-8018A4	Steuergerat wurde nach dem Flashen nicht codiert
+8018A4	Control unit was not coded after flashing
 8018A5	Codierung: Transaktionsfehler
-8018A6	Codierung: falsches Fahrzeug
-8018A7	Codierung: Signaturfehler
-8018A8	Codierung: falsche / ungultige Daten
+8018A6	Coding: falsches Fahrzeug
+8018A7	Coding: signature error
+8018A8	Coding: falsche / ungultige Daten
 8018A9	Heiz/Klimasystem: Leistung reduziert aufgrund Verbraucherreduzierung
 E7C40B	K-CAN Bus: Defekt erkannt
 E7C414	K-CAN: Control Module Bus OFF
@@ -52,25 +52,25 @@ E7CC21	ACF-LIN: Motor Mischluft Klappe rechts antwortet nicht, Bus Error Slave 4
 E7CC22	ACF-LIN: Geblase antwortet nicht, Bus Error Slave 5
 E7CC23	ACF-LIN: LIN Bedienteil antwortet nicht
 E7D400	Signal (Status_AC_Fond in 0x23E): ungultig empfangen
-E7D401	Botschaft (0x12F, Klemmen): Ausfall
-E7D402	Botschaft (0x3B3, Powermanagement Verbrauchersteuerung): Ausfall
-E7D403	Botschaft (0x246, Status Klima Front Bedienteil): Ausfall
-E7D404	Botschaft (0x23E, Status Klima Fond): Ausfall
-E7D405	Botschaft (0x242, Status Klima Front): Ausfall
+E7D401	Message (0x12F, terminals): failure
+E7D402	Message (0x3B3, power management consumer control): failure
+E7D403	Message (0x246, Status Klima Front Bedienteil): failure
+E7D404	Message (0x23E, Status Klima Fond): failure
+E7D405	Message (0x242, Status Klima Front): failure
 E7D406	Signal (Status_Klemme in 0x12F): ungultig empfangen
-E7D407	Signal (Steuerung_Leistung_Verbraucher in 0x3B3): ungultig empfangen
-E7D408	Botschaft (0x330, Kilometerstand/Reichweite): Ausfall
-E7D409	Signal (Temperatur_Motor_Antrieb in 0x3F9): ungultig empfangen
-E7D40A	Botschaft (0x3F9, Daten Antriebsstrang 2): Ausfall
-E7D40B	Signal (Temperatur_Aussen in 0x2CA): ungultig empfangen
-E7D40C	Botschaft (0x2CA, Aussentemperatur): Ausfall
+E7D407	Signal (consumer power control in 0x3B3): received invalid
+E7D408	Message (0x330, Kilometerstand/Reichweite): failure
+E7D409	Signal (drive motor temperature in 0x3F9): received invalid
+E7D40A	Message (0x3F9, powertrain data 2): failure
+E7D40B	Signal (outside temperature in 0x2CA): received invalid
+E7D40C	Message (0x2CA, outside temperature): failure
 E7D40D	Signal (Steuerung_Kalteabsperrventil_Front in Botschaft 0x246): ungultig empfangen
 E7D40E	Signal (Steuerung_Kalteabsperrventil_Fond in Botschaft 0x246): ungultig empfangen
-E7D40F	Botschaft (0x393, LCD Helligkeit Regelung): Ausfall
+E7D40F	Message (0x393, LCD brightness control): failure
 E7D410	Signal (Ziel_LCD_Leuchtdichte in 0x393): ungultig empfangen
 E7D411	Signal (Dampfung_LCD_Leuchtdichte in 0x393): ungultig empfangen
-E7D412	Botschaft (0x3A0, Fahrzeugzustand): Ausfall
-E7D413	Signal (Status_Antrieb_Fahrzeug in 0x3F9): ungultig empfangen
-E7D414	Botschaft (0x1A1, Geschwindigkeit Fahrzeug): Ausfall
+E7D412	Message (0x3A0, vehicle condition): failure
+E7D413	Signal (vehicle drive status in 0x3F9): received invalid
+E7D414	Message (0x1A1, vehicle speed): failure
 E7D415	Signal (Geschwindigkeit_Fahrzeug_Schwerpunkt in 0x1A1): ungultig empfangen
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

@@ -26,6 +26,6 @@
 00A161	Fehler Batterietrennung (Ruhestrom)
 00A162	Fehler Heckklappentaste klemmt
 00A163	Fehler Keine Busruhe der LM-Lasten
-00D9C4	CAN-Low, Physikalischer Busfehler
+00D9C4	CAN-Low, physical bus fault
 00D9C7	Controller, Bus off
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

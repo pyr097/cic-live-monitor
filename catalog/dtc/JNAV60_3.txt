@@ -28,6 +28,6 @@
 00A4FF	gespeicherte VIN ist fehlerhaft
 00D7CE	Shutdown(Execute) wurde gesendet, aber das Licht ging nicht aus (Error_Light_Not_Off).
 00D7D0	Ringbruch Diagnose durchgefuehrt (Error_Ring_Diagnose).
-00D7D1	Lange und/oder haeufige Unlocks (Error_Unlock_Long).
+00D7D1	Long and/or frequent unlocks (Error_Unlock_Long).
 00D7D2	Device schaltete sich auf Grund von Ubertemperatur ab (Error_Temp_Shutdown).
-00FFFF	Unbekannter Fehlerort
+00FFFF	Unknown fault location

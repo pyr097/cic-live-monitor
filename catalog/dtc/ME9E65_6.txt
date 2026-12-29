@@ -54,14 +54,14 @@
 002761	CDKSLS2 - Secondary air system bank2
 002762	CDKSLV - Secondary air valve
 002763	CDKSLV2 - Secondary air valve bank2
-002764	CDKSLPE - Control stagerelais secondary air pump
+002764	CDKSLPE - Secondary air pump control stage relay
 002765	CDKSLVE - Control air system valve
 002769	CDKDVEFO - Spring test DK-controller open spring
 00276B	CDKSLVE2 - Control secondary air valve bank2
-00276D	CDKTES - Tank-ventilation functional check
-00276E	CDKTES2 - Tank-ventilation functional check bank2
-002772	CDKTEVE - Control tank-ventilation valve
-002773	CDKTEVE2 - Control tank-ventilation valve bank2
+00276D	CDKTES - Tank ventilation functional check
+00276E	CDKTES2 - Tank ventilation functional check bank2
+002772	CDKTEVE - Tank ventilation valve control
+002773	CDKTEVE2 - Tank ventilation valve control bank2
 002775	CDKUFMV - engine moment monitoring level 2
 002776	CDKMFL - interface MFL
 002777	CDKUFSKA - Monitoring controller function
@@ -179,7 +179,7 @@
 00281E	CDKSUE - Control DISA
 00281F	CDKULSU2 - voltage-check sensor on air bank2
 002820	CDKDISA - Failure DISA
-002821	CDKDISAT - DISA temp. warn level engine protection model
+002821	CDKDISAT - DISA temperature warning level, engine protection model
 002822	CDKMTOEL - Forced switched EGS
 002823	CDKHSVSA - Lambda sensor heater befor cat (within accelaration)
 002824	CDKHSVSA2 - Lambda sensor heater befor cat (within accelaration) bank2
@@ -262,8 +262,8 @@
 00299C	CDKDIBS2 - IBS BSD error #2
 00299D	CDKDIBS3 - IBS BSD error #3
 0029A8	CDKPMBN - Powermanagement network error
-0029A9	CDKPMBATT - Powermanagement
-0029AE	CDKTESG - Tank ventilation system rude leakage
+0029A9	CDKPMBATT - Power management
+0029AE	CDKTESG - Tank ventilation system large leak
 00CD87	CDKCANA - PT - CAN bus off
 00CD8B	CDKCANB - Local CAN Bus Off
 00CD9B	CDKX315 - Status vehicle mode

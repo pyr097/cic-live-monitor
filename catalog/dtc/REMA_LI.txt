@@ -1,95 +1,95 @@
 024D00	Energiesparmode aktiv
-02FF4D	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
-481700	Interner Steuergeratefehler
+02FF4D	Dummy fault memory entry in component fault range, for test purposes only
+481700	Internal control unit fault
 481701	PIA_E_IO_ERROR
-481703	Interner Softwarefehler
-481704	Codierung: Unplausible Daten wahrend Transaktion
-481705	Codierung: Codierung passt nicht zum Fahrzeug
-481706	Codierung: Fehler bei Codierung aufgetreten
-481707	Codierung: Steuergerat ist nicht codiert
-481708	Codierung: Signatur fur Daten ungultig
+481703	Internal software fault
+481704	Coding: implausible data during transaction
+481705	Coding: coding does not match the vehicle
+481706	Coding: error occurred during coding
+481707	Coding: control unit is not coded
+481708	Coding: data signature invalid
 481714	Maximale Anzahl Aktivierungen Pre-Crash erreicht
 481715	Maximale Anzahl Aktivierungen Gurtlose-entfernen erreicht
 DC440A	FA-CAN Control Module Bus OFF
-DC4BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
-DC5400	Botschaft (0x104, PreCrash Erkennung): Ausfall
-DC5401	Botschaft (0x104, PreCrash Erkennung): Prufsummenfehler
+DC4BFF	Dummy fault memory entry in network fault range, for test purposes only
+DC5400	Message (0x104, PreCrash detection): failure
+DC5401	Message (0x104, PreCrash detection): checksum fault
 DC5402	Signal (0x104) ungultig empfangen: Alive_PreCrash_Erkennung
-DC5403	Botschaft (0x104, PreCrash Erkennung): Alive-Zahler-Fehler
+DC5403	Message (0x104, PreCrash detection): alive counter fault
 DC5404	Signal (0x104) ungultig empfangen: Ist_Verzogerung_I-Brake
 DC5405	Signal (0x104) ungultig empfangen: Qualifier_Funktion_PreCrash_Erkennung
 DC5406	Signal (0x104) ungultig empfangen: Zeit_Kollision_Voraussage
 DC5407	Signal (0x104) ungultig empfangen: Annaherungsgeschwindigkeit_PreCrash
-DC5410	Botschaft (0x19F, Giergeschwindigkeit Fahrzeug): Ausfall
-DC5411	Botschaft (0x19F, Giergeschwindigkeit Fahrzeug): Prufsummenfehler
+DC5410	Message (0x19F, Giergeschwindigkeit Fahrzeug): failure
+DC5411	Message (0x19F, Giergeschwindigkeit Fahrzeug): checksum fault
 DC5412	Signal (0x19F) ungultig empfangen: Alive_Giergeschwindigkeit_Fahrzeug
-DC5413	Botschaft (0x19F, Giergeschwindigkeit Fahrzeug): Alive-Zahler-Fehler
+DC5413	Message (0x19F, Giergeschwindigkeit Fahrzeug): alive counter fault
 DC5414	Signal (0x19F) ungultig empfangen: Giergeschwindigkeit_Fahrzeug
 DC5416	Signal (0x19F) ungultig empfangen: Qualifier_Giergeschwindigkeit_Fahrzeug
-DC5420	Botschaft (0x199, Langsbeschleunigung Schwerpunkt): Ausfall
-DC5421	Botschaft (0x199, Langsbeschleunigung Schwerpunkt): Prufsummenfehler
+DC5420	Message (0x199, longitudinal acceleration at centre of gravity): failure
+DC5421	Message (0x199, longitudinal acceleration at centre of gravity): checksum fault
 DC5422	Signal (0x199) ungultig empfangen: Alive_Langsbeschleunigung_Schwerpunkt
-DC5423	Botschaft (0x199, Langsbeschleunigung Schwerpunkt): Alive-Zahler-Fehler
+DC5423	Message (0x199, longitudinal acceleration at centre of gravity): alive counter fault
 DC5424	Signal (0x199) ungultig empfangen: Langsbeschleunigung_Schwerpunkt
 DC5426	Signal (0x199) ungultig empfangen: Qualifier_Langsbeschleunigung_Schwerpunkt
-DC5430	Botschaft (0x19A, Querbeschleunigung Schwerpunkt): Ausfall
-DC5431	Botschaft (0x19A, Querbeschleunigung Schwerpunkt): Prufsummenfehler
+DC5430	Message (0x19A, lateral acceleration at centre of gravity): failure
+DC5431	Message (0x19A, lateral acceleration at centre of gravity): checksum fault
 DC5432	Signal (0x19A) ungultig empfangen: Alive_Querbeschleunigung_Schwerpunkt
-DC5433	Botschaft (0x19A, Querbeschleunigung Schwerpunkt): Alive-Zahler-Fehler
+DC5433	Message (0x19A, lateral acceleration at centre of gravity): alive counter fault
 DC5434	Signal (0x19A) ungultig empfangen: Querbeschleunigung_Schwerpunkt
 DC5436	Signal (0x19A) ungultig empfangen: Qualifier_Querbeschleunigung_Schwerpunkt
-DC5440	Botschaft (0x1A1, Geschwindigkeit Fahrzeug): Ausfall
-DC5441	Botschaft (0x1A1, Geschwindigkeit Fahrzeug): Prufsummenfehler
+DC5440	Message (0x1A1, vehicle speed): failure
+DC5441	Message (0x1A1, Geschwindigkeit Fahrzeug): checksum fault
 DC5442	Signal (0x1A1) ungultig empfangen: Alive_Geschwindigkeit_Fahrzeug
-DC5443	Botschaft (0x1A1, Geschwindigkeit Fahrzeug): Alive-Zahler-Fehler
+DC5443	Message (0x1A1, Geschwindigkeit Fahrzeug): alive counter fault
 DC5445	Signal (0x1A1) ungultig empfangen: Geschwindigkeit_Fahrzeug_Schwerpunkt
 DC5446	Signal (0x1A1) ungultig empfangen: Qualifier_Geschwindigkeit_Fahrzeug_Schwerpunkt
 DC5447	Signal (0x1A1) ungultig empfangen: Fahrzustand_Fahrzeug
-DC5450	Botschaft (0x302, Lenkwinkel Vorderachse Effektiv): Ausfall
-DC5451	Botschaft (0x302, Lenkwinkel Vorderachse Effektiv): Prufsummenfehler
+DC5450	Message (0x302, Lenkwinkel Vorderachse Effektiv): failure
+DC5451	Message (0x302, Lenkwinkel Vorderachse Effektiv): checksum fault
 DC5452	Signal (0x302) ungultig empfangen: Alive_Lenkwinkel_Vorderachse_effektiv
-DC5453	Botschaft (0x302, Lenkwinkel Vorderachse Effektiv): Alive-Zahler-Fehler
+DC5453	Message (0x302, Lenkwinkel Vorderachse Effektiv): alive counter fault
 DC5454	Signal (0x302) ungultig empfangen: Lenkwinkel_Vorderachse_effektiv
 DC5455	Signal (0x302) ungultig empfangen: Qualifier_Lenkwinkel_Vorderachse_effektiv
-DC5460	Botschaft (0xEF, Ist Bremsmoment Summe): Ausfall
-DC5461	Botschaft (0xEF, Ist Bremsmoment Summe): Prufsummenfehler
+DC5460	Message (0xEF, actual total brake torque): failure
+DC5461	Message (0xEF, actual total brake torque): checksum fault
 DC5462	Signal (0xEF) ungultig empfangen: Alive_Ist_Bremsmoment_Summe
-DC5463	Botschaft (0xEF, Ist Bremsmoment Summe): Alive-Zahler-Fehler
+DC5463	Message (0xEF, actual total brake torque): alive counter fault
 DC5464	Signal (0xEF) ungultig empfangen: Ist_Bremsmoment_Summe
 DC5465	Signal (0xEF) ungultig empfangen: Qualifier_Ist_Bremsmoment_Summe
 DC5468	Signal (0xEF) ungultig empfangen: Ist_Bremsmoment_Summe_Fahrerwunsch
 DC5469	Signal (0xEF) ungultig empfangen: Qualifier_Ist_Bremsmoment_Summe_Fahrerwunsch
-DC5470	Botschaft (0xD9, Winkel Fahrpedal): Ausfall
-DC5471	Botschaft (0xD9, Winkel Fahrpedal): Prufsummenfehler
+DC5470	Message (0xD9, Winkel Fahrpedal): failure
+DC5471	Message (0xD9, Winkel Fahrpedal): checksum fault
 DC5472	Signal (0xD9) ungultig empfangen: Alive_Winkel_Fahrpedal
-DC5473	Botschaft (0xD9, Winkel Fahrpedal): Alive-Zahler-Fehler
+DC5473	Message (0xD9, Winkel Fahrpedal): alive counter fault
 DC5475	Signal (0xD9) ungultig empfangen: Ist_Winkel_Fahrpedal
 DC5476	Signal (0xD9) ungultig empfangen: Qualifier_Ist_Winkel_Fahrpedal
 DC5477	Signal (0xD9) ungultig empfangen: Ist_Winkel_Fahrpedal_Virtuell
 DC5478	Signal (0xD9) ungultig empfangen: Gradient_Ist_Winkel_Fahrpedal
-DC5480	Botschaft (0x12F, Klemmen): Ausfall
-DC5481	Botschaft (0x12F, Klemmen): Prufsummenfehler
+DC5480	Message (0x12F, terminals): failure
+DC5481	Message (0x12F, Klemmen): checksum fault
 DC5482	Signal (0x12F) ungultig empfangen: Alive_Zahler_Klemme
-DC5483	Botschaft (0x12F, Klemmen): Alive-Zahler-Fehler
+DC5483	Message (0x12F, Klemmen): alive counter fault
 DC5484	Signal (0x12F) ungultig empfangen: Status_Fahrzeug_Zustand
 DC5485	Signal (0x12F) ungultig empfangen: Status_Klemme
 DC5486	Signal (0x12F) ungultig empfangen: Steuerung_Motor_Stop
 DC5487	Signal (0x12F) ungultig empfangen: Status_Startbedingung_Kraftschluss
 DC5488	Signal (0x12F) ungultig empfangen: Status_Start-Stop-Taster
-DC5490	Botschaft (0x297, Status Gurt Kontakt Sitzbelegung): Ausfall
+DC5490	Message (0x297, seat belt contact and seat occupancy status): failure
 DC5491	Signal (0x297) ungultig empfangen: Status_Gurtschloss_Schalter_FA
 DC5492	Signal (0x297) ungultig empfangen: Status_Gurtschloss_Schalter_BF
-DC5493	Botschaft (0x297, Status Gurt Kontakt Sitzbelegung): Alive-Zahler-Fehler
-DC5494	Botschaft (0x297, Status Gurt Kontakt Sitzbelegung): Prufsummenfehler
+DC5493	Message (0x297, seat belt contact and seat occupancy status): alive counter fault
+DC5494	Message (0x297, seat belt contact and seat occupancy status): checksum fault
 DC549F	Signal (0x297) ungultig empfangen: Alive_Zahler_Status_Gurt_Kontakt_Sitzbelegung
-DC54B0	Botschaft (0x1FE, Crash): Ausfall
+DC54B0	Message (0x1FE, Crash): failure
 DC54B1	Signal (0x1FE) ungultig empfangen: Status_Uberschreitung_Schwellwert_Beschleunigung
 DC54B2	Signal (0x1FE) ungultig empfangen: Anzahl_Ausgeloste_Zundpillen
 DC54C2	Signal (0x3A0) ungultig empfangen: Status_Energie_FZM
-DC54C3	Signal (0x3A0) ungultig empfangen: Status_Sperre_Fehlerspeicher_FZM
-DC54D0	Botschaft (0x328, Relativzeit): Ausfall
+DC54C3	Signal (0x3A0) received invalid: Status_Sperre_Fehlerspeicher_FZM
+DC54D0	Message (0x328, relative time): failure
 DC54D1	Signal (0x328) ungultig empfangen: Zeit_Sekunde_Zahler_Relativ
-DC54E0	Botschaft (0x18D, Fahrzeug Dynamik Daten Geschatzt): Ausfall
+DC54E0	Message (0x18D, Fahrzeug Dynamik Daten Geschatzt): failure
 DC54E1	Signal (0x18D) ungultig empfangen: Schwimmwinkel_Geschatzt
 DC54E2	Signal (0x18D) ungultig empfangen: Qualifier_Fahrzeug_Dynamik_Daten_Geschatzt
 DC54E3	Signal (0x18D) ungultig empfangen: Schwimmwinkel_Geschatzt_Fehler_Amplitude
@@ -97,39 +97,39 @@ DC54E4	Signal (0x18D) ungultig empfangen: Schwimmwinkelgeschwindigkeit_Geschatzt
 DC54E5	Signal (0x18D) ungultig empfangen: Quergeschwindigkeit_Geschatzt_Fehler_Amplitude
 DC54E6	Signal (0x18D) ungultig empfangen: Schwimmwinkelgeschwindigkeit_Geschatzt_Fehler_Amplitude
 DC54E7	Signal (0x18D) ungultig empfangen: Quergeschwindigkeit_Geschatzt
-DC54F0	Botschaft (0x330, KilometerstandReichweite): Ausfall
+DC54F0	Message (0x330, KilometerstandReichweite): failure
 DC54F1	Signal (0x330) ungultig empfangen: Wegstrecke_Kilometer
-DC5500	Botschaft (0x2CA, Aussentemperatur): Ausfall
-DC5501	Signal (0x2CA) ungultig empfangen: Temperatur_Aussen
-DC5530	Botschaft (0x97, Status Precrash Master): Ausfall
-DC5531	Botschaft (0x97, Status Precrash Master): Prufsummenfehler
+DC5500	Message (0x2CA, outside temperature): failure
+DC5501	Signal (0x2CA) ungultig empfangen: outside temperature
+DC5530	Message (0x97, Status Precrash Master): failure
+DC5531	Message (0x97, Status Precrash Master): checksum fault
 DC5532	Signal (0x97) ungultig empfangen: Alive_Status_PreCrash_Master
-DC5533	Botschaft (0x97, Status Precrash Master): Alive-Zahler-Fehler
+DC5533	Message (0x97, Status Precrash Master): alive counter fault
 DC5534	Signal (0x97) ungultig empfangen: Status_Objekt_Typ_PreCrash_Master
 DC5535	Signal (0x97) ungultig empfangen: Status_Position_Objekt_PreCrash_Master
 DC5536	Signal (0x97) ungultig empfangen: Status_Winkel_Objekt_PreCrash_Master
 DC5537	Signal (0x97) ungultig empfangen: Status_Annaherungsgeschwindigkeit_Objekt_PreCrash_Master
 DC5538	Signal (0x97) ungultig empfangen: Steuerung_Funktion_PreCrash
 DC5539	Signal (0x97) ungultig empfangen: Vorgabe_Kraft_Kennlinie_Gurt_PreCrash
-DC5540	Botschaft (0x98, Status Precrash Sensor): Ausfall
-DC5541	Botschaft (0x98, Status Precrash Sensor): Prufsummenfehler
+DC5540	Message (0x98, Status Precrash Sensor): failure
+DC5541	Message (0x98, Status Precrash Sensor): checksum fault
 DC5542	Signal (0x98) ungultig empfangen: Alive_Status_PreCrash_Sensor
-DC5543	Botschaft (0x98, Status Precrash Sensor): Alive-Zahler-Fehler
+DC5543	Message (0x98, Status Precrash Sensor): alive counter fault
 DC5544	Signal (0x98) ungultig empfangen: Status_Objekt_Typ_PreCrash_Sensor
 DC5545	Signal (0x98) ungultig empfangen: Status_Position_Objekt_PreCrash_Sensor
 DC5546	Signal (0x98) ungultig empfangen: Status_Winkel_Objekt_PreCrash_Sensor
 DC5547	Signal (0x98) ungultig empfangen: Status_Annaherungsgeschwindigkeit_Objekt_PreCrash_Sensor
 DC5548	Signal (0x98) ungultig empfangen: Status_Aufprallzeit_Objekt_PreCrash_Sensor
 DC5549	Signal (0x98) ungultig empfangen: Qualifier_Funktion_PreCrash
-DC5550	Botschaft (0x19B, Steuerung Crash): Ausfall
-DC5551	Botschaft (0x19B, Steuerung Crash): Prufsummenfehler
+DC5550	Message (0x19B, crash control): failure
+DC5551	Message (0x19B, crash control): checksum fault
 DC5552	Signal (0x19B) ungultig empfangen: Alive_Steuerung_Crash
-DC5553	Botschaft (0x19B, Steuerung Crash): Alive-Zahler-Fehler
+DC5553	Message (0x19B, crash control): alive counter fault
 DC5554	Signal (0x19B) ungultig empfangen: Status_Uberschreitung_Beschleunigung_Schwellwert
 DC5555	Signal (0x19B) ungultig empfangen: Steuerung_PreCrash_Master
-DC5570	Botschaft (0x23F, Status Parametrisierung I-Brake): Ausfall
+DC5570	Message (0x23F, I-Brake parameterisation status): failure
 DC5571	Signal (0x23F) ungultig empfangen: Alive_Status_Parametrisierung_I-Brake
-DC5573	Botschaft (0x23F, Status Parametrisierung I-Brake): Alive-Zahler-Fehler
+DC5573	Message (0x23F, I-Brake parameterisation status): alive counter fault
 DC5574	Signal (0x23F) ungultig empfangen: Qualifier_Service_Vorbefullung_Bremse
 DC5575	Signal (0x23F) ungultig empfangen: Qualifier_Service_Parametrisierung_DBC
 DC557F	Signal (0x3A7) ungultig empfangen: Alive_Konfiguration_Schalter_Fahrdynamik
@@ -138,10 +138,10 @@ DC5581	Botschaft (0x3A7, Anforderung Konfiguration Schalter Fahrdynamik): Prufsu
 DC5583	Botschaft (0x3A7, Anforderung Konfiguration Schalter Fahrdynamik): Alive-Zahler-Fehler
 DC5584	Signal (0x3A7) ungultig empfangen: Anforderung_Konfiguration_Schalter_Fahrdynamik
 DC558F	Signal (0x3F9) ungultig empfangen: Alive_Zahler_Daten_Antriebstrang_2
-DC5590	Botschaft (0x3B0, Status Gang Ruckwarts): Ausfall
+DC5590	Message (0x3B0, Status Gang Ruckwarts): failure
 DC5594	Signal (0x3B0) ungultig empfangen: Status_Gang_Ruckwarts
-DC55A0	Botschaft (0x3F9, Daten Antriebsstrang 2): Ausfall
-DC55A1	Botschaft (0x3F9, Daten Antriebsstrang 2): Prufsummenfehler
-DC55A3	Botschaft (0x3F9, Daten Antriebsstrang 2): Alive-Zahler-Fehler
+DC55A0	Message (0x3F9, powertrain data 2): failure
+DC55A1	Message (0x3F9, powertrain data 2): checksum fault
+DC55A3	Message (0x3F9, powertrain data 2): alive counter fault
 DC55A4	Signal (0x3F9) ungultig empfangen: Status_Gangwahl_Antrieb
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

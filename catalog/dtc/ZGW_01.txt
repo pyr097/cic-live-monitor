@@ -1,6 +1,6 @@
 021000	Energiesparmode aktiv
 02FF10	Primaerer Anwendungs-Dummy DTC
-801C00	VcmErrorWriteVcmData - Schreibfehler: Schreibzugriff auf VCM-Daten
+801C00	VcmErrorWriteVcmData - write error: Schreibzugriff auf VCM-Daten
 801C01	VcmErrorReadVcmData - Lesefehler: Lesezugriff auf VCM Daten
 801C02	VcmErrorNoTasResponse - Testerassistent ist beschaftigt oder antwortet nicht
 801C03	VcmErrorSignatureCheck - Signaturprufung: Fehlerhafte Signatur beim Schreiben eines Datums
@@ -40,25 +40,25 @@ CD040A	FaCanBusOff
 CD040B	KCanPhyError
 CD0414	KCanBusOff
 CD041E	IuKCanBusOff
-CD041F	Physikalischer Fehler auf Flexraybus Branch 0
+CD041F	Physical fault on FlexRay bus branch 0
 CD0420	Fehler des Flexraykontroller auf Flexraybus
-CD0421	Physikalischer Fehler auf Flexraybus Branch 1
-CD0423	Physikalischer Fehler auf Flexraybus Branch 2
-CD0425	Physikalischer Fehler auf Flexraybus Branch 3
-CD0427	Physikalischer Fehler auf Flexraybus Branch 4
-CD0429	Physikalischer Fehler auf Flexraybus Branch 5
-CD042B	Physikalischer Fehler auf Flexraybus Branch 6
-CD042D	Physikalischer Fehler auf Flexraybus Branch 7
-CD042F	Physikalischer Fehler auf Flexraybus Branch 0
-CD0431	Physikalischer Fehler auf Flexraybus Branch 1
-CD0433	Physikalischer Fehler auf Flexraybus Branch 2
-CD0435	Physikalischer Fehler auf Flexraybus Branch 3
-CD0437	Physikalischer Fehler auf Flexraybus Branch 4
-CD0439	Physikalischer Fehler auf Flexraybus Branch 5
-CD043B	Physikalischer Fehler auf Flexraybus Branch 6
-CD043D	Physikalischer Fehler auf Flexraybus Branch 7
+CD0421	Physical fault on FlexRay bus branch 1
+CD0423	Physical fault on FlexRay bus branch 2
+CD0425	Physical fault on FlexRay bus branch 3
+CD0427	Physical fault on FlexRay bus branch 4
+CD0429	Physical fault on FlexRay bus branch 5
+CD042B	Physical fault on FlexRay bus branch 6
+CD042D	Physical fault on FlexRay bus branch 7
+CD042F	Physical fault on FlexRay bus branch 0
+CD0431	Physical fault on FlexRay bus branch 1
+CD0433	Physical fault on FlexRay bus branch 2
+CD0435	Physical fault on FlexRay bus branch 3
+CD0437	Physical fault on FlexRay bus branch 4
+CD0439	Physical fault on FlexRay bus branch 5
+CD043B	Physical fault on FlexRay bus branch 6
+CD043D	Physical fault on FlexRay bus branch 7
 CD043F	NAK-Empfangerknoten:hat Nachricht nicht abgenommen;Puffer voll
-CD0440	Uberwachungsschaltung hat Reset ausgelost
+CD0440	Monitoring circuit triggered a reset
 CD0441	MOST:Ringbruch
 CD0442	TempShutdown-Sender/Empfangerbaustein(FOT):Temperatur ubersteigt kritische Schwelle
 CD0443	TempShutdownExtern-Sender/Empfangerbaustein(FOT):Temperatur ubersteigt kritische Schwelle in anderem SG
@@ -75,4 +75,4 @@ CD1400	Empfang keine Fehlerspeichersperre
 CD1410	Empfang keine Systemzeit
 CD1411	Signal Status_Antrieb_Fahrzeug aus 0x3F9: Ausfall oder ungultig
 CD1412	Signal Nachlaufzeit_Stromversogung aus 0x3BE: Ausfall oder ungultig
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

@@ -11,7 +11,7 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.5.
-The current build is **0.9.5 Release 2** (version 0.9.5.2). Compared with the original:
+The current build is **0.9.5 Release 3** (version 0.9.5.3). Compared with the original:
 
 **Look**
 
@@ -31,7 +31,7 @@ The current build is **0.9.5 Release 2** (version 0.9.5.2). Compared with the or
 
 - New **Faults** tab, built on [BMW Diagnostics](https://github.com/josemalm32/cic-bmw-diagnostics) by the same author: scans
   every control unit, shows its faults with their stored data, and clears one unit or all of them after a confirmation.
-- Fault descriptions in **English** for the N57 diesel (D73N57B0), and English names for all control units.
+- Fault descriptions in **English**: 96% of the engines and 77% over all 566 fault lists, and English names for all control units.
 - The **Monitor** tab (Engine in the original) can be customised: choose which values it shows and in what order.
 - **German, French, Italian, Dutch, Portuguese, Polish and Russian** as well as English and Spanish, following the CIC or chosen in Settings.
 - The menu entry is called **Live Monitor** and opens the monitor directly, without a menu of views first.
@@ -103,9 +103,10 @@ The engine control unit found is shown at the top right of the screen and in **S
 | Lambda | yes | yes | 10 of 19 | yes | 14 of 33 |
 | Battery voltage | yes | yes | yes | yes | 32 of 33 |
 | Battery current and temperature, charging target | yes | **no** | **no** | **no** | **no** |
-| Fault descriptions in English | D73N57B0 only | no | no | no | no |
+| Fault descriptions in English | 98% or more | 96% or more | 82% or more | 93% or more | 83% or more |
 
-Fault descriptions of other control units are in German. All of this comes from the engine profiles and data files. **None
+The remaining fault descriptions are in German, or part English and part German. They are mostly in control units other than the
+engine, such as ICM, DSC, DXC, FEM / BDC and airbag. All of this comes from the engine profiles and data files. **None
 of it has been checked in a car of each group.**
 
 ## Battery and charging
@@ -259,7 +260,8 @@ fault to see the data stored with it, when the unit gives it and its format is k
   stopped and the ignition on. A fault that comes back at once is still present in the car.
 - Live values pause while the car is being asked, and come back on their own.
 - Stop the CSV log first: the two cannot run at the same time.
-- Descriptions are in English for the D73N57B0. For other control units they are still in German.
+- Descriptions are in English for most faults: 96% of the engines and 77% of all control units together. The rest is still in
+  German, or partly. Names of CAN messages stay as BMW writes them.
 
 ## Languages
 
@@ -383,7 +385,7 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.5.2 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.5.3 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 

@@ -2,4 +2,4 @@
 00A3E9	0xA3E9: GPS Antenne ist kurzgeschlossen
 00A3EA	0xA3EA: GPS Receiver defekt
 00A3EB	0xA3EB: Gyro defekt
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

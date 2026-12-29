@@ -1,4 +1,4 @@
-00A688	Speicherfehler
+00A688	Memory error
 00A689	Hallsensor VSW1.1
 00A68A	Hallsensor VSW1.2
 00A68B	Hallsensor VSW1.4
@@ -32,4 +32,4 @@
 00A6A7	Saving active
 00D204	Physical bus error
 00D207	Bus-Off
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

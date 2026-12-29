@@ -2,13 +2,13 @@
 005022	Schaltventil SV2: Uberstrom
 005023	Schaltventil SV3: Uberstrom
 005024	Schaltventil SV4: Uberstrom
-005025	Kupplung 1: Adaption Kisspoint
-005026	Kupplung 2: Adaption Kisspoint
+005025	Clutch 1: Adaption Kisspoint
+005026	Clutch 2: Adaption Kisspoint
 005027	Systemdruck: falscher Druck
 005028	PV6: Adaption
-005029	Kupplung 1: Befullzeit
-005030	Kupplung 2: Befullzeit
-005031	Kupplung 2: Adaption Referenzmoment
+005029	Clutch 1: Befullzeit
+005030	Clutch 2: Befullzeit
+005031	Clutch 2: Adaption Referenzmoment
 005054	Parksperre: Uberschreiten der Sicherheitszeit bei Betatigung
 005055	Parksperre: hangendes Absperrventil
 005056	Parksperrensensor
@@ -38,43 +38,43 @@
 005138	Anforderung CAN-Notlauf
 005139	Unerlaubtes Einfallen der Parksperre
 005A25	Botschaften Wahlhebel: fehlerhaft
-005A41	Drucksensor Kupplung 1: Totalausfall
-005A42	Kupplung 1: Adaption Referenzmoment
-005A43	Drucksensor Kupplung 2: Totalausfall
+005A41	Clutch pressure sensor 1: Totalausfall
+005A42	Clutch 1: Adaption Referenzmoment
+005A43	Clutch pressure sensor 2: Totalausfall
 005A44	Kupplung 1: falscher Druck
 005A45	Kupplung 2: falscher Druck
-005A46	Regelventil PV3: Kurzschluss/Wicklungsschluss
-005A47	Regelventil PV4: Kurzschluss/Wicklungsschluss
-005A48	Regelventil PV6: Kurzschluss/Wicklungsschluss
-005A4B	Regelventil PV1: Kurzschluss/Wicklungsschluss
-005A4C	Regelventil PV2: Kurzschluss/Wicklungsschluss
+005A46	Control valve PV3: short circuit/winding short
+005A47	Control valve PV4: short circuit/winding short
+005A48	Control valve PV6: short circuit/winding short
+005A4B	Control valve PV1: short circuit/winding short
+005A4C	Control valve PV2: short circuit/winding short
 005A52	Getriebeuberhitzung: Phase Gelb
 005A53	Getriebeuberhitzung: Phase Rot
 005A54	Getriebeuberhitzung: Phase Schwarz
-005A55	Regelventil PV7: Kurzschluss/Wicklungsschluss
+005A55	Control valve PV7: short circuit/winding short
 005A56	Kuhlung: kein Kuhlolstrom detektiert
 005A57	Abspritzsensor: Warmeeintrag
 005A58	Abspritzsensor: elektrischer Defekt
 005A59	Abschaltpfad 1: Cut-Off Ventil 1 schaltet nicht auf Tank
 005A5A	Abschaltpfad 2: Cut-Off Ventil 2 schaltet nicht auf Tank
 005A5B	Regelventil PV7: Ventil klemmt
-005A60	Getriebe: Uberdrehzahl
-005A61	Schaltstange 1/3: Fehler
-005A62	Schaltstange 2/R: Fehler
-005A63	Schaltstange 6/4: Fehler
-005A64	Schaltstange 5/7: Fehler
-005A65	Sensor Schaltstange 6/4: Fehler
-005A66	Sensor Schaltstange 5/7: Fehler
-005A67	Sensor Schaltstange 2/R: Fehler
-005A68	Sensor Schaltstange 1/3: Fehler
+005A60	Transmission: overspeed
+005A61	Schaltstange 1/3: fault
+005A62	Schaltstange 2/R: fault
+005A63	Schaltstange 6/4: fault
+005A64	Schaltstange 5/7: fault
+005A65	Sensor Schaltstange 6/4: fault
+005A66	Sensor Schaltstange 5/7: fault
+005A67	Sensor Schaltstange 2/R: fault
+005A68	Sensor Schaltstange 1/3: fault
 005A69	Nachadaptionswert Gang: Verschleissgrenze erreicht
 005A6A	Nachadaptionswert Neutrallage: Verschleissgrenze erreicht
 005A6B	Schaltstange 1/3: Fehler Gang
 005A6C	Schaltstange 2/R:Fehler Gang
 005A6D	Schaltstange 5/7: Fehler Gang
 005A6E	Schaltstange 6/4: Fehler Gang
-005A70	Temperatursensor 1: fehlerhaft
-005A71	Temperatursensor 2: fehlerhaft
+005A70	Temperature sensor 1: faulty
+005A71	Temperature sensor 2: faulty
 005A72	Sensor Versorgungsspannung: fehlerhaft
 005A73	Schaltwippen: fehlerhafter Spannungswert
 005A74	Eingangsdrehzahlsensor Teilgetriebe 1: Wert unplausibel
@@ -85,46 +85,46 @@
 005A82	Sensorversorgung SV1_ 5V: fehlerhaft
 005A83	Sensorversorgung SV2_ 5V: fehlerhaft
 005A84	Fehler mit gemultiplexten Umweltdaten
-005A85	Core Eigendiagnose: Fehler
+005A85	Core Eigendiagnose: fault
 005A86	Temperaturwerts TC1766: fehlerhafte Plausibilisierung
 005A87	Getriebesteuerung: interner Fehler (EEPROM Daten)
 005A88	Getriebesteuerung: interner Fehler (EEPROM Daten, Block C-E)
 005A8B	Ubertemperatur Getriebe
-00CF07	Kommunikationsfehler: PT-CAN
+00CF07	Communication error: PT-CAN
 00CF10	Botschaft (Anforderung Radmoment Antriebsstrang, PT-CAN) vom LDM
 00CF11	Botschaft (Aussentemperatur /Relativzeit, PT-CAN) vom Kombiinstrument
 00CF12	Botschaft (Bedienung Getriebewahlschalter 2, PT-CAN) vom GWS
-00CF13	Botschaft (Drehmoment 1, PT-CAN) von der Motorsteuerung
-00CF14	Botschaft (Drehmoment 2, PT-CAN) von der Motorsteuerung
-00CF15	Botschaft (Drehmoment 3, PT-CAN) von der Motorsteuerung
+00CF13	Message (Drehmoment 1, PT-CAN) from engine control
+00CF14	Message (Drehmoment 2, PT-CAN) from engine control
+00CF15	Message (Drehmoment 3, PT-CAN) from engine control
 00CF16	Botschaft (Drehmomentanforderung ACC, PT-CAN) vom ACC
-00CF17	Botschaft (Drehmomentanforderung DSC, PT-CAN) von der DSC
-00CF18	Botschaft (Geschwindigkeit, PT-CAN) von der DSC
+00CF17	Message (DSC torque request, PT-CAN) from DSC
+00CF18	Message (speed, PT-CAN) from DSC
 00CF19	Botschaft (Kilometerstand /Reichweite, PT-CAN) vom Kombiinstrument
 00CF1A	Botschaft (Klemmenstatus PT-CAN) vom CAS
-00CF1B	Botschaft (Lenkradwinkel, PT-CAN) von der DSC
+00CF1B	Message (steering wheel angle, PT-CAN) from DSC
 00CF1C	Botschaft (Motordaten, PT-CAN) vom der Motorsteuerung
 00CF1D	Botschaft (Raddrucke, PT-CAN) von der RDC
-00CF1E	Botschaft (Radgeschwindigkeit, PT-CAN) von der DSC
+00CF1E	Message (wheel speed, PT-CAN) from DSC
 00CF1F	Botschaft (Radmoment Antriebsstrang 2, PT-CAN) von der Motorsteuerung
-00CF20	Botschaft (Radtoleranzabgleich, PT-CAN) von der DSC
+00CF20	Message (Radtoleranzabgleich, PT-CAN) from DSC
 00CF21	Botschaft (Rohdaten Langsbeschleunigung, PT-CAN) von der DSC
 00CF22	Botschaft (Sitzbelegung/Gurtkontakte, PT-CAN) vom SSFA
 00CF23	Botschaft (Status Anhanger, PT-CAN) vom AHM
-00CF24	Botschaft (Status DSC, PT-CAN) von der DSC
+00CF24	Message (DSC status, PT-CAN) from DSC
 00CF25	Botschaft (Status Kontakt Handbremse, PT-CAN) vom JBBF
 00CF26	Botschaft (ZV und Klappenzustand, PT-CAN) vom CAS
 00CF27	Botschaft (Bedienung Getriebewahlschalter 2, LIN) vom GWS
-00CF28	Botschaft (OBD-Daten Motor, PT-CAN) von der Motorsteuerung
-00CF29	Botschaft (Status MSA, PT-CAN) von der Motorsteuerung
-00CF30	Signal von der DSC: Geschwindigkeit Rad VL
-00CF31	Signal von der DSC: Geschwindigkeit Rad VR
-00CF32	Signal von der DSC: Geschwindigkeit Rad HL
-00CF33	Signal von der DSC: Geschwindigkeit Rad HR
-00CF34	Signal von der Motorsteuerung: Drehmoment_Ist_DME
-00CF35	Signal von der Motorsteuerung: Bremslichtschalter
-00CF36	Signal von der Motorsteuerung: Winkel Fahrpedal
-00CF37	Signal von der DSC: Status_DSC
+00CF28	Message (OBD-Daten Motor, PT-CAN) from engine control
+00CF29	Message (Status MSA, PT-CAN) from engine control
+00CF30	Signal from the DSC: Geschwindigkeit Rad VL
+00CF31	Signal from the DSC: Geschwindigkeit Rad VR
+00CF32	Signal from the DSC: Geschwindigkeit Rad HL
+00CF33	Signal from the DSC: Geschwindigkeit Rad HR
+00CF34	Signal from engine control: Drehmoment_Ist_DME
+00CF35	Signal from engine control: brake light switch
+00CF36	Signal from engine control: Winkel Fahrpedal
+00CF37	Signal from the DSC: Status_DSC
 00CF38	Signal von der Motorsteuerung: Drehzahl_Leerlauf_Soll
 00CF39	Signal vom CAS: Status Klemme 15
 00CF3A	Signal vom CAS: Status Schlussel steckt
@@ -136,4 +136,4 @@
 00CF40	Signal vom CAS: Status Schlussel gultig
 00CF41	Signal vom SSFA: Schalter Gurtschloss FA
 00CF42	Signal von der DSC: Alle 4 Raddrehzahlen ungultig
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

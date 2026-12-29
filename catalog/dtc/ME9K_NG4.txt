@@ -1,5 +1,5 @@
-002711	CDKLDPE - Leakage diagnose pumpe output stage
-002712	CDKDMMVE - Ansteuerung Magnetventil DM-TL
+002711	CDKLDPE - Leak diagnosis pump output stage
+002712	CDKDMMVE - DM-TL solenoid valve control
 002713	CDKLSVV - Switched lambda sensor
 002714	CDKHSH2 - Oxygen sensor heater after cat. (bank2)
 002715	CDKHSV2 - Oxygen sensor heater before cat. (bank2)
@@ -87,13 +87,13 @@
 00276A	CDKSGA - Control-unit recognition
 00276B	CDKSLVE2 - Secondary air valve output stage bank2
 00276C	CDKPHP2 - Phase generator2 positioning failure
-00276D	CDKTES - Tank-ventilation functional check
-00276E	CDKTES2 - Tank-ventilation functional check bank2
+00276D	CDKTES - Tank ventilation functional check
+00276E	CDKTES2 - Tank ventilation functional check bank2
 00276F	CDKSLMM - failure within secondary air system
 002770	CDKSLM - failure within secondary air system
 002771	CDKSLG - Secondary air system locked
-002772	CDKTEVE - Controll gas ventilation valve
-002773	CDKTEVE2 - Tank-ventilation valve output stage bank2
+002772	CDKTEVE - Gas ventilation valve control
+002773	CDKTEVE2 - Tank ventilation valve output stage bank2
 002774	CDKMEMUM - Monitoring cyc. failurestoring
 002775	CDKUFMV - engine moment monitoring level 2
 002776	CDKMFL - Interface multifunction stearing wheel
@@ -124,7 +124,7 @@
 00278F	CDKGLOR - LowRange signal not plausible
 002790	CDKTGET - transmission temp.
 002791	CDKDVET - Parts exchange without adaption
-002792	CDKDVEL - Drosselklappe - Positionsuberwachung
+002792	CDKDVEL - Throttle valve - position monitoring
 002793	CDKDVER - DK-Actuator regulator area
 002794	CDKDVEE - DK-Actuator controlled
 002795	CDKDVEF - Spring test DK-controller closing spring
@@ -143,18 +143,18 @@
 0027A2	CDKTMP - Temp.sensor engine LR
 0027A3	CDKCHDEV2 - CAN timeout HDEV2 SG
 0027A4	CDKDWA - EWS3.3 Schnittstelle EWS-DME
-0027A6	CDKEV1 - Ansteuerung Einspritzventil 1
-0027A7	CDKEV2 - Ansteuerung Einspritzventil 3
-0027A8	CDKEV3 - Ansteuerung Einspritzventil 4
-0027A9	CDKEV4 - Ansteuerung Einspritzventil 2
-0027AA	CDKEV5 - Ansteuerung Einspritzventil
-0027AB	CDKEV6 - Ansteuerung Einspritzventil
-0027AC	CDKEV7 - Ansteuerung Einspritzventil
-0027AD	CDKEV8 - Ansteuerung Einspritzventil
-0027AE	CDKEV9 - Ansteuerung Einspritzventil
-0027AF	CDKEV10 - Ansteuerung Einspritzventil
-0027B0	CDKEV11 - Ansteuerung Einspritzventil
-0027B1	CDKEV12 - Ansteuerung Einspritzventil
+0027A6	CDKEV1 - Injection valve control 1
+0027A7	CDKEV2 - Injection valve control 3
+0027A8	CDKEV3 - Injection valve control 4
+0027A9	CDKEV4 - Injection valve control 2
+0027AA	CDKEV5 - Injection valve control
+0027AB	CDKEV6 - Injection valve control
+0027AC	CDKEV7 - Injection valve control
+0027AD	CDKEV8 - Injection valve control
+0027AE	CDKEV9 - Injection valve control
+0027AF	CDKEV10 - Injection valve control
+0027B0	CDKEV11 - Injection valve control
+0027B1	CDKEV12 - Injection valve control
 0027B3	CDKEGFE - Diagnose DK/HFM adjustment
 0027B4	CDKDSU - Ambient-pressure sensor
 0027B5	CDKENWSE - Control inlet-VANOS
@@ -176,7 +176,7 @@
 0027C7	CDKTESG - LDP Diagnose 1.0mm leak
 0027C8	CDKLDP - LDP system
 0027C9	CDKLDP - Leak diag. module
-0027CA	CDKDMPME - Ansteuerung DM-TL Pumpenmotor
+0027CA	CDKDMPME - DM-TL pump motor control
 0027CB	CDKDMTKNM - DM-TL 0.5mm leak MIL off
 0027CC	CDKDMTK - DM-TL 1mm & 0.5mm leak
 0027CD	CDKDMTL - DM-TL module
@@ -206,7 +206,7 @@
 0027EC	CDKCGE - CAN-Timeout EGS
 0027ED	CDKCAS - CAN-Timeout ASC/DSC
 0027EE	CDKCINS - CAN-Timeout Instrumentenkombination
-0027EF	CDKCACC - CAN ACC-Signalfehler
+0027EF	CDKCACC - CAN ACC signal error
 0027F0	CDKAS - Plausibility MSR-control
 0027F1	CDKACC - Plausibility ACC-control
 0027F3	CDKCVVT - CAN-Timeout VVT-Control unit
@@ -238,11 +238,11 @@
 002824	CDKHSVSA2 - Heating lambda sensor befor Cat bank2
 002825	CDKLAVH - Lambdasensor aging after Cat
 002826	CDKLAVH2 - Lambdasensor aging after Cat bank2
-002828	CDKCARS - CAN ARS-Signalfehler
-002829	CDKCCAS - CAN CAS-Signalfehler
-00282A	CDKCIHKA - CAN IHKA-Signalfehler
-00282B	CDKCPWML - CAN PWML-Signalfehler
-00282C	CDKCSZL - CAN SZL-Signalfehler
+002828	CDKCARS - CAN ARS signal error
+002829	CDKCCAS - CAN CAS signal error
+00282A	CDKCIHKA - CAN IHKA signal error
+00282B	CDKCPWML - CAN PWML signal error
+00282C	CDKCSZL - CAN SZL signal error
 00282E	CDKBWF - PWG-movement
 002832	CDKASR - Plausibility ASR-Torque
 002833	CDKCAS - Plausibility CAS
@@ -257,7 +257,7 @@
 00283C	CDKNWSE - Camshaft control output
 00283D	CDKCANA - PT - CAN bus off
 00283E	CDKVVTE - VVT enable controll
-00283F	CDKPOELS - Plausibilitaet Oeldruckschalter
+00283F	CDKPOELS - Oil pressure switch plausibility
 002841	CDKLUVE - Air flushed injector valves control
 00284F	CDKVAT -
 002850	CDKDVFFS - VVT-guiding sensor

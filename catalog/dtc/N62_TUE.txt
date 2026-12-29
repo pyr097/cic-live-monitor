@@ -28,7 +28,7 @@
 002A01	CDKSLV - Secondary air valve, mechanics
 002A02	CDKSLVE - secundary air valve, control
 002A03	CDKSLPE - Secondary air pump relay, actuation
-002A05	CDKSLV2 - Sekundary luftventil 2, Mechanics
+002A05	CDKSLV2 - Secondary air valve 2, mechanics
 002A08	CDKSLS2 - secondary air system 2
 002A09	CDKSLPPL - secondary airpump plausibility
 002A12	CDKDMMVE - DMTL-magnetic valve, control
@@ -195,9 +195,9 @@
 002DDD	CDKCVVT - Valvetronic message missing
 002DDE	CDKDVCAN - Local-CAN communication
 002DDF	CDKDVCAN2 - Local-CAN communication 2
-002DEB	CDKPMBN - Powermanagement, vehicle electrical system monitoring
-002DEC	CDKPMBAT - Powermanagement, battery control
-002DED	CDKPMRUHV - Powermanagement, quiescent current control
+002DEB	CDKPMBN - Power management, vehicle electrical system monitoring
+002DEC	CDKPMBAT - Power management, battery control
+002DED	CDKPMRUHV - Power management, quiescent current control
 002E24	CDKDZKU0 - Ignition coil cyl. 1
 002E25	CDKDZKU7 - Ignition coil cyl. 2
 002E26	CDKDZKU5 - Ignition coil cyl. 3
@@ -225,8 +225,8 @@
 002E8B	CDKIBSK - Intelligent batterysensor, signal
 002E8C	CDKIBSA - Intelligent batterysensor, function
 002E8D	CDKIBSP - Intelligent batterysensor, signal transmission
-002E97	CDKGEN - Generator
-002EA0	CDKQLT - Olzustandssensor
+002E97	CDKGEN - Alternator
+002EA0	CDKQLT - Oil condition sensor
 002EB8	CDKBSDD0 - BSD message from intelligent battery sensor missing
 002EB9	CDKBSDD1 - BSD message from glow ecu missing
 002EBA	CDKBSDD2 - BSD message from electric coolant pump missing, electronic missing
@@ -249,7 +249,7 @@
 002F0D	CDKGLFE - cooler jalousie, control, (GLF)
 002F0F	CDKALKS - cooler jalousie, above
 002F12	CDKKOSE - aircon compressor, control
-002F17	CDKMTOEL - engine oil temperature, temporary to high, EGS-Zwangsschaltung
+002F17	CDKMTOEL - Engine oil temperature, temporarily too high, EGS forced shift
 002F26	CDKWMKD - Koordinator thermal managment
 002F44	CDKWFS - EWS manipulation protection
 002F45	CDKDWA - interface EWS-DME

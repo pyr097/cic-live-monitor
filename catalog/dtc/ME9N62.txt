@@ -1,5 +1,5 @@
 002712	CDKDMMVE - magnetic valve DMTL control
-002713	CDKLSVV - interchanged O2-sensors
+002713	CDKLSVV - Interchanged O2 sensors
 002714	CDKHSH2 - Oxygen sensor heater after cat. (bank2)
 002715	CDKHSV2 - Oxygen sensor heater before cat. (bank2)
 002716	CDKHSHE - Control heater sensor after cat
@@ -50,13 +50,13 @@
 002761	CDKSLS2 - Secondary air system bank2
 002762	CDKSLV - secondary air injection control valve
 002763	CDKSLV2 - Secondary air valve bank2
-002764	CDKSLPE - Control stagerelais secondary air pumpe
+002764	CDKSLPE - Secondary air pump control stage relay
 002765	CDKSLVE - Control air system valve
 002769	CDKDVEFO - spring-check throttle-valve-actuator opening spring
 00276B	CDKSLVE2 - Control secondary air valve bank2
-00276D	CDKTES - Tank-ventilation functional check
-002772	CDKTEVE - Control tank-ventilation valve
-002773	CDKTEVE2 - Control tank-ventilation valve bank2
+00276D	CDKTES - Tank ventilation functional check
+002772	CDKTEVE - Tank ventilation valve control
+002773	CDKTEVE2 - Tank ventilation valve control bank2
 002774	CDKCUHR - Engine Off Time
 002775	CDKUFMV - engine moment monitoring level 2
 002776	CDKMFL - interface MFL
@@ -120,7 +120,7 @@
 0027C0	CDKPH4 - camshaft sensor outlet bank2
 0027C1	CDKPHM - Master camshaft sensor
 0027C2	CDKKOSE - Control A/C-compressor control
-0027C8	CDKTESG - tank-ventilation-system major leak
+0027C8	CDKTESG - Tank ventilation system major leak
 0027CA	CDKDMPME - Control DMTL pump motor
 0027CB	CDKDMTKNM - DM-TL 0.5mm leak MIL off
 0027CC	CDKDMTK - DM-TL Fine leak
@@ -160,7 +160,7 @@
 00281E	CDKSUE - Control DISA
 00281F	CDKULSU2 - voltage-monitoring O2-sensor on air bank2
 002820	CDKDISA - Failure DISA
-002821	CDKDISAT - DISA temp. warn level engine protection model
+002821	CDKDISAT - DISA temperature warning level, engine protection model
 002822	CDKMTOEL - Forced switched EGS
 002823	CDKHSVSA - Lambda sensor heater before cat (within accelaration)
 002824	CDKHSVSA2 - Lambda sensor heater before cat (within accelaration) bank2

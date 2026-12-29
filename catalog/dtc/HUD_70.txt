@@ -1,6 +1,6 @@
 00A4E8	Taster (ein/aus)
 00A4EA	Backlight LED
-00A4EB	Bordnetzspannung
+00A4EB	Vehicle system voltage
 00A4EC	Temperaturfuhler LED
 00A4ED	Schrittmotor Hohenverstellung defekt
 00A4EF	EEPROM - Kodierdatenfehler Lieferantenbereich
@@ -34,4 +34,4 @@
 00D850	MOST Error_Ring_Diagnose
 00D851	MOST Error_Unlock_Long
 00D852	MOST Error_Temp_Shutdown)
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

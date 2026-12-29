@@ -91,7 +91,7 @@
 0027BD	Camshaft control outlet bank1: controller
 0027C2	AC-compressor controller
 0027C3	Therm. oil level sensor
-0027C4	main relais
+0027C4	Main relay
 0027C5	break-light-test-switch: signal
 0027C7	Main relay: switching delay
 0027CA	DMTL pump: controlled
@@ -145,7 +145,7 @@
 00282F	PT-CAN communication error
 002830	DME-selftest: checksum
 002831	DME self diagnostics: CPU monitoring
-00283A	Olzustandssensor
+00283A	Oil condition sensor
 00283F	Oil pressure switch: signal un feasible
 002869	DME self diagnostics: RAM-check failed
 00286A	DME self diagnostics: knock sensor module
@@ -251,8 +251,8 @@
 002965	Lambdasensor before cat bank2: ceramic temp.
 002966	O2-sensor before KAT Bank 1: signal
 002967	O2-sensor before KAT Bank 2: signal
-00296A	Lambda sensors befor cat switched
-00296B	Lambda sensors after cat switched
+00296A	Lambda sensors before cat swapped
+00296B	Lambda sensors after cat swapped
 002973	O2-sensor before KAT Bank 1: lines
 002974	O2-sensor before KAT Bank 2: lines
 002986	Lambdasensor before cat bank1: systemcheck
@@ -290,14 +290,14 @@
 0029AF	telegram and signal monitoring KL.15
 0029B5	Secondar air system
 0029B6	cylinder switch off
-002AD8	EAC-Sensor, Control
+002AD8	EAC-Sensor, control
 002AD9	EAC-Sensor, Coding
 002ADA	EAC-Sensor, electrical error
 002ADC	EAC-Sensor, Communication
 002DC6	tank filling level value, Plausibility
 002EFF	electric ventilation, self diagnostics
 002F09	intake air temperature sensor, Plausibility
-002F4F	Fahrzeuggeschwindigkeit, Plausibility
+002F4F	Vehicle speed, Plausibility
 002F99	environment temperature sensor, Plausibility
 002F9A	environment temperature sensor, communication
 003C1D	crank shaft sensor: signal

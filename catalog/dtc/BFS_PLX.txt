@@ -44,7 +44,7 @@
 009E73	Error EFL adaptation range overstepping ago
 009E74	Error EFL adaptation range overstepping back
 009E75	defective Error EFL renewable energy sector
-009E76	FehlerUEKB current detection error
+009E76	FaultUEKB current detection error
 009E77	Error normalization SLV
 009EA8	no Hall pulses SLV
 009EA9	no Hall pulses SHV
@@ -92,7 +92,7 @@
 009ED3	Error EFL adaptation range overstepping ago
 009ED4	Error EFL adaptation range overstepping back
 009ED5	defective Error EFL renewable energy sector
-009ED6	FehlerUEKB current detection error
+009ED6	FaultUEKB current detection error
 009ED7	Error normalization SLV
 009F08	no Hall pulses SLV
 009F09	no Hall pulses SHV
@@ -140,7 +140,7 @@
 009F33	Error EFL adaptation range overstepping ago
 009F34	Error EFL adaptation range overstepping back
 009F35	defective Error EFL renewable energy sector
-009F36	FehlerUEKB current detection error
+009F36	FaultUEKB current detection error
 009F37	Error normalization SLV
 009F68	no Hall pulses SLV
 009F69	no Hall pulses SHV
@@ -188,7 +188,7 @@
 009F93	Error EFL adaptation range overstepping ago
 009F94	Error EFL adaptation range overstepping back
 009F95	defective Error EFL renewable energy sector
-009F96	FehlerUEKB current detection error
+009F96	FaultUEKB current detection error
 009F97	Error normalization SLV
 00E344	K-CAN: bus line fault
 00E347	off controller, bus

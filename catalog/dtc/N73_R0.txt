@@ -92,14 +92,14 @@
 0027A0	CDKELS - Activation of E box fan
 0027A2	CDKMLE - engine fan 2 activated
 0027A4	CDKDWA - EWS3.3 EWS-DME interface
-0027B0	CDKTUME - environment temperature sensor, Signal
+0027B0	CDKTUME - Environment temperature sensor, signal
 0027B1	CDKTUMP - environment temperature sensor, Plausibility
 0027B3	CDKEGFE - Throttle valve/HFM matching activation
 0027B4	CDKDSU - Pressure sensor environment
 0027B5	CDKENWSE - Activation of inlet VANOS
 0027B7	CDKKPE - Activation of fuel pump relay
 0027B8	CDKPDDSS - Plausibility differential pressure sensor
-0027B9	CDKPUE - Environment pressure sensor, Signal
+0027B9	CDKPUE - Environment pressure sensor, signal
 0027BA	CDKPUR - Environment pressure sensor, Plausibility
 0027BB	CDKANWS - camshaft control outlet
 0027BD	CDKANWSE - Activation of outlet VANOS
@@ -210,7 +210,7 @@
 00287D	CDKHDEVL4 - high pressure injection valve low side 12
 00287E	CDKHDEVL5 - high pressure injection valve low side 8
 00287F	CDKHDEVL6 - high pressure injection valve low side 10
-002880	CDKRBVE - activation return ventilation-valve
+002880	CDKRBVE - Return ventilation valve activation
 002889	CDKNVRMON - Plausibility monitor RAM backup
 0028C8	CDKFRST - LR deviation
 0028D6	CDKCOD - HO process error, no coding

@@ -1,32 +1,32 @@
 027800	Energiesparmode aktiv
-02FF78	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
+02FF78	Dummy fault memory entry in component fault range, for test purposes only
 801180	Motor Entfrostung oder Zentralantrieb: Intitialisierungsfehler
 801181	Motor Entfrostung oder Zentralantrieb: interner Motorfehler
 801182	Motor Entfrostung oder Zentralantrieb: Blockierung
-801186	Motor Mischluft oder Mischluft links: Initialisierungsfehler
-801187	Motor Mischluft oder Mischluft links: interner Motorfehler
-801188	Motor Mischluft oder Mischluft links: Blockierung
-801189	Motor Mischluft rechts: Intitialisierungsfehler
-80118A	Motor Mischluft rechts: interner Motorfehler
-80118B	Motor Mischluft rechts: Blockierung
+801186	Motor, mixed air or mixed air left: initialisation error
+801187	Motor, mixed air or mixed air left: internal motor fault
+801188	Motor, mixed air or mixed air left: blockage
+801189	Motor, mixed air right: initialisation error
+80118A	Motor, mixed air right: internal motor fault
+80118B	Motor, mixed air right: blockage
 80118F	Motor Beluftung-Fussraum links: Intitialisierungsfehler
 801190	Motor Beluftung-Fussraum links: interner Motorfehler
 801191	Motor Beluftung-Fussraum links: Blockierung
 801192	Motor Beluftung-Fussraum rechts: Intitialisierungsfehler
 801193	Motor Beluftung-Fussraum rechts: interner Motorfehler
 801194	Motor Beluftung-Fussraum rechts: Blockierung
-80119B	Motor Schichtung vorn links: Intitialisierungsfehler
-80119C	Motor Schichtung vorn links: interner Motorfehler
-80119D	Motor Schichtung vorn links: Blockierung
-80119E	Motor Schichtung vorn rechts: Intitialisierungsfehler
-80119F	Motor Schichtung vorn rechts: interner Motorfehler
-8011A0	Motor Schichtung vorn rechts: Blockierung
+80119B	Motor, stratification front left: initialisation error
+80119C	Motor, stratification front left: internal motor fault
+80119D	Motor, stratification front left: blockage
+80119E	Motor, stratification front right: initialisation error
+80119F	Motor, stratification front right: internal motor fault
+8011A0	Motor, stratification front right: blockage
 8011A1	Motor Temperatur-Luftmenge hinten: Intitialisierungsfehler
 8011A2	Motor Temperatur-Luftmenge hinten: interner Motorfehler
 8011A3	Motor Temperatur-Luftmenge hinten: Blockierung
-8011AA	Motor Umluft: Intitialisierungsfehler
-8011AB	Motor Umluft: interner Motorfehler
-8011AC	Motor Umluft: Blockierung
+8011AA	Motor Umluft: initialisation error
+8011AB	Motor Umluft: internal motor fault
+8011AC	Motor Umluft: blockage
 8011AF	Verdampfertemperatursensor: Kurzschluss nach Plus oder Unterbrechung
 8011B0	Verdampfertemperatursensor: Kurzschluss nach Minus
 8011B1	Fussraumtemperatursensor oder Fussraumtemperatursensor links: Kurzschluss nach Plus oder Unterbrechung
@@ -37,8 +37,8 @@
 8011B6	Beluftungstemperatursensor oder Beluftungstemperatursensor links: Kurzschluss nach Minus
 8011B7	Beluftungstemperatursensor rechts: Kurzschluss nach Plus oder Unterbrechung
 8011B8	Beluftungstemperatursensor rechts: Kurzschluss nach Minus
-8011B9	Schichtungspotentiometer: Kurzschluss nach Plus oder Unterbrechung
-8011BA	Schichtungspotentiometer: Kurzschluss nach Minus
+8011B9	Schichtungspotentiometer: short circuit to positive or open circuit
+8011BA	Schichtungspotentiometer: short circuit to negative
 8011C1	Externes FBM- und Audiobedienfeld: Tastenklemmer erkannt
 8011C4	Externes FBM- und Audiobedienfeld: Internen Elektronikfehler erkannt
 8011C6	Externes Klimabedienfeld: Tastenklemmer erkannt
@@ -46,37 +46,37 @@
 8011CA	Externes Klimabedienfeld: Internen Elektronikfehler erkannt
 8011CB	Externes Klimabedienfeld: Unter- oder Uberspannung erkannt
 8011F6	PTC-Modul: Kurzschluss oder Unterbrechung im Heizstrang
-8011F7	PTC-Modul: Kommunikationsfehler
-8011F8	PTC-Modul: Ubertemperatur
+8011F7	PTC-Modul: communication error
+8011F8	PTC-Modul: overtemperature
 8011F9	PTC-Modul: Reduzierung Heizleistung wegen Powermanagement
-8011FA	PTC-Modul: Unter- oder Uberspannung
+8011FA	PTC module: undervoltage or overvoltage
 801204	Geblaseendstufe: Kurzschluss oder blockiert
 801205	Geblaseendstufe: Ubertemperaturbegrenzung aktiv
 801206	Geblaseendstufe: Unter- oder Uberspannung erkannt
 801207	Geblaseendstufe: Unterbrechung zum Motor
 801208	Geblaseendstufe: Strombegrenzung aktiv
 801209	Geblaseendstufe: Kommunkationsfehler
-80120A	Autoadressierung (LIN): Autoadressierung fehlgeschlagen
-80120D	Unterspannung erkannt
-80120E	Uberspannung erkannt
+80120A	Auto-addressing (LIN): auto-addressing failed
+80120D	Undervoltage detected
+80120E	Overvoltage detected
 80120F	Keine Kommunikation uber AC_LIN1 moglich
 801218	eKMV: Abschaltung wegen Uber- oder Unterspannung HV-Versorgung
 801219	eKMV: Ubertemperatur Inverter
-801222	Kompressor: Abschaltung wegen fehlender DME-Freigabe
+801222	Compressor: shutdown due to missing DME enable
 801223	Kompressor: Abschaltung wegen funktionsbedingter Randbedingungen
-801224	Kompressor: Abschaltung wegen Uberdruck im Kaltemittelkreislauf
-801225	Kompressor: Abschaltung wegen Unterdruck im Kaltemittelkreislauf
+801224	Compressor: shutdown due to overpressure in refrigerant circuit
+801225	Compressor: shutdown due to underpressure in refrigerant circuit
 801228	Powermanagement: Reduzierung Geblaseleistung
 80122D	Kulisse Zentralantrieb: Nockenerkennung unplausibel
 80122E	Mikroschalter Zentralantrieb: Schaltzustand unplausibel
 80122F	Falsche Audiobedienteilvariante verbaut
-801230	Codierung: Fehler bei Codierung aufgetreten
-801231	Codierung: Codierung passt nicht zum Fahrzeug
-801232	Codierung: Unplausible Daten wahrend Transaktion
-801233	Codierung: Steuergerat ist nicht codiert
-801234	Codierung: Signatur fur Daten ungultig
+801230	Coding: error occurred during coding
+801231	Coding: coding does not match the vehicle
+801232	Coding: implausible data during transaction
+801233	Coding: control unit is not coded
+801234	Coding: data signature invalid
 801235	Mischverbau
-801236	Mikrofilter: Kurzschluss nach Plus oder Unterbrechung
+801236	Mikrofilter: short circuit to positive or open circuit
 801237	Heckscheibenheizung: Reduzierung HHS leistung wegen Powermanagement
 80124D	eKMV: Abschaltung wegen Fehler im Kaltemittelabsperrventil Klima
 80124E	eKMV: Abschaltung wegen Fehler im Kaltemittelabsperrventil Hochvoltspeicher
@@ -84,11 +84,11 @@
 801252	eKMV: interner Komponentenfehler
 801253	eKMV: Leistungsreduzierung vom Klimabetrieb durch Powermanagement
 801254	eKMV: Leistungsreduzierung der Standklimatisierung durch Powermanagement
-E7040B	K-CAN Physikalischer Busfehler
+E7040B	K-CAN physical bus fault
 E70414	K-CAN Control Module Bus OFF
-E70BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fuer Testzwecke
+E70BFF	Dummy fault memory entry in network fault range, for test purposes only
 E70C1E	AC-LIN: Motor Entfrostung oder Zentralantrieb antwortet nicht
-E70C20	AC-LIN: Motor Mischluft oder Mischluft links: antwortet nicht
+E70C20	AC-LIN: motor, mixed air or mixed air left: does not respond
 E70C21	AC-LIN: Motor Mischluft rechts antwortet nicht
 E70C23	AC-LIN: Motor Beluftung-Fussraum links antwortet nicht
 E70C24	AC-LIN: Motor Beluftung-Fussraum rechts antwortet nicht
@@ -150,12 +150,12 @@ E71438	K-CAN Botschaft (STAT_DRUCK_KAELTE, 0x2D2, FA): Timeout
 E71439	K-CAN Botschaft (STAT_DRUCK_KAELTE, 0x2D2, FA): DT_PSEN_RFCI invalid signal
 E7143A	K-CAN Botschaft (STAT_FAS, 0x232, FA): Timeout
 E7143B	K-CAN Botschaft (STAT_FAS, 0x232, FA): ST_SHTR_DR invalid signal
-E7143C	K-CAN Botschaft (ST_HVSTO_1, 0x1FA, FA): Timeout
-E7143D	K-CAN Botschaft (ST_HVSTO_1, 0x1FA, FA): RQ_COOL_HVSTO invalid signal
-E7143E	K-CAN Botschaft (ST_HVSTO_1, 0x1FA, FA): ST_VA_COOL_HVSTO invalid signal
-E7143F	K-CAN Botschaft (ST_HVSTO_1, 0x1FA, FA): ST_CSOV_HVSTO invalid signal
-E71440	K-CAN Botschaft (ST_HVSTO_1, 0x1FA, FA): AVL_TEMP_HVSTO invalid signal
-E71441	K-CAN Botschaft (ST_HVSTO_1, 0x1FA, FA): AVL_TEMP_HTEX_HVSTO invalid signal
+E7143C	K-CAN message (ST_HVSTO_1, 0x1FA, FA): timeout
+E7143D	K-CAN message (ST_HVSTO_1, 0x1FA, FA): RQ_COOL_HVSTO invalid signal
+E7143E	K-CAN message (ST_HVSTO_1, 0x1FA, FA): ST_VA_COOL_HVSTO invalid signal
+E7143F	K-CAN message (ST_HVSTO_1, 0x1FA, FA): ST_CSOV_HVSTO invalid signal
+E71440	K-CAN message (ST_HVSTO_1, 0x1FA, FA): AVL_TEMP_HVSTO invalid signal
+E71441	K-CAN message (ST_HVSTO_1, 0x1FA, FA): AVL_TEMP_HTEX_HVSTO invalid signal
 E71442	K-CAN Botschaft (STAT_ENG_STA_AUTO, 0x30B, FA): Timeout
 E71443	K-CAN Botschaft (STAT_ENG_STA_AUTO, 0x30B, FA): ST_FN_MSA invalid signal
 E71444	K-CAN Botschaft (STAT_SCHICHTUNG_FOND, 0x2D3, FA): Timeout
@@ -188,4 +188,4 @@ E71468	K-CAN Botschaft (FLLUPT_KLEMME_30G_F, 0x3AC, FA): FLLUPT_KL_30_ERCTR inva
 E71469	K-CAN Botschaft (FLLUPT_GPWSUP, 0x3BE, FA): Timeout
 E7146A	K-CAN Botschaft (FLLUPT_KLEMME_30G_F, 0x3BE, FA): FLLUPT_GPWSUP invalid signal
 E7146F	K-CAN Botschaft (STAT_FUNKSCHLUESSEL, 0x23A,FA): OP_KEY_BUT_SPFN invalid signal
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

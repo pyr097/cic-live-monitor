@@ -25,7 +25,7 @@
 00A6A0	@@
 00A6A1	@@
 00A6A2	Internal processor error
-00A6A3	Codierdatenfehler
+00A6A3	Coding data fault
 00A6A4	the speeding
 00A6A7	Energy-saving mode active
 00D204	K-CAN Physical bus error

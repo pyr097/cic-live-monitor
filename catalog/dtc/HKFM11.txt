@@ -1,39 +1,39 @@
 020D00	Energiesparmode aktiv
-02FF0D	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
-801701	Interner Steuergeratefehler
-801703	HKL: Unterspannung erkannt
-801704	HKL: Uberspannung erkannt
+02FF0D	Dummy fault memory entry in component fault range, for test purposes only
+801701	Internal control unit fault
+801703	HKL: undervoltage detected
+801704	HKL: overvoltage detected
 801706	HKL Spielschutz aktiv
-801707	HKL-Motor links: Kurzschluss nach Plus
-801708	HKL-Motor links: Kurzschluss nach Minus oder KL30 Sicherung defekt
-801709	HKL-Motor links: Unterbrechung
-801710	HKL-Motor rechts: Kurzschluss nach Plus
-801711	HKL-Motor rechts: Kurzschluss nach Minus oder KL30 Sicherung defekt
-801712	HKL-Motor rechts: Unterbrechung
-801713	HKL-Hallsensor 1 links: Kurzschluss nach Minus oder Unterbrechung
-801714	HKL-Hallsensor 1 links: Kurzschluss nach Plus
-801715	HKL-Hallsensor 2 links: Kurzschluss nach Minus oder Unterbrechung
-801716	HKL-Hallsensor 2 links: Kurzschluss nach Plus
-801717	HKL-Hallsensor 1 rechts: Kurzschluss nach Minus oder Unterbrechung
-801718	HKL-Hallsensor 1 rechts: Kurzschluss nach Plus
-801719	HKL-Hallsensor 2 rechts: Kurzschluss nach Minus oder Unterbrechung
-801720	HKL-Hallsensor 2 rechts: Kurzschluss nach Plus
+801707	HKL motor left: short circuit to positive
+801708	HKL motor left: short circuit to negative or KL30 fuse defective
+801709	HKL motor left: open circuit
+801710	HKL motor right: short circuit to positive
+801711	HKL motor right: short circuit to negative or KL30 fuse defective
+801712	HKL motor right: open circuit
+801713	HKL Hall sensor 1 left: short circuit to negative or open circuit
+801714	HKL Hall sensor 1 left: short circuit to positive
+801715	HKL Hall sensor 2 left: short circuit to negative or open circuit
+801716	HKL Hall sensor 2 left: short circuit to positive
+801717	HKL Hall sensor 1 right: short circuit to negative or open circuit
+801718	HKL Hall sensor 1 right: short circuit to positive
+801719	HKL Hall sensor 2 right: short circuit to negative or open circuit
+801720	HKL Hall sensor 2 right: short circuit to positive
 801721	HKL: Temperatur ausserhalb Betriebsbereich
 801722	Fahrzeugeschwindigkeit ungultig
 801723	Taster Weiterfahrt: Taste klemmt
 801724	Fahrzeuggeschwindigkeit bei Betatigung grosser Null
-801727	LARA: Uberspannung erkannt
+801727	LARA: overvoltage detected
 801728	LARA: Temperatur ausserhalb Betriebsbereich
-801729	LARA: Unterspannung erkannt
+801729	LARA: undervoltage detected
 801730	HKL-Sensorversorgungsspannung Hallsensor
 801732	HKL-Elektrisches Offnen der Heckklappe nach Abschaltung nicht moglich
-801740	LARA Hallsensor 1: Kurzschluss nach Minus oder Unterbrechung
-801741	LARA Hallsensor 1: Kurzschluss nach Plus
-801742	LARA-Motor: Kurzschluss nach Minus
-801743	LARA-Motor: Kurzschluss nach Plus
-801744	LARA-Motor: Unterbrechung
-801745	LARA Hallsensor 2: Kurzschluss nach Minus oder Unterbrechung
-801746	LARA Hallsensor 2: Kurzschluss nach Plus
+801740	LARA Hallsensor 1: short circuit to negative or open circuit
+801741	LARA Hallsensor 1: short circuit to positive
+801742	LARA-Motor: short circuit to negative
+801743	LARA-Motor: short circuit to positive
+801744	LARA-Motor: open circuit
+801745	LARA Hallsensor 2: short circuit to negative or open circuit
+801746	LARA Hallsensor 2: short circuit to positive
 801747	LARA: Spielschutz aktiv
 801749	LARA-Sensorversorgungsspannung Hallsensor
 801750	Betatigung wahrend Motorstart
@@ -42,25 +42,25 @@
 801753	ASP Hall Sensor fur obere Spoiler Position: Signal unbekannt
 801754	ASP Hall Sensor fur Spoiler-Motor: Kurzschluss nach Minus oder Unterbrechung
 801755	ASP Hall Sensor fur Spoiler-Motor: Kurzschluss nach Plus
-801756	ASP Motor: Kurzschluss nach Minus
-801757	ASP Motor: Kurzschluss nach Plus
-801758	ASP Motor: Unterbrechung
+801756	ASP Motor: short circuit to negative
+801757	ASP Motor: short circuit to positive
+801758	ASP Motor: open circuit
 801759	ASP Heckspoiler Reinigungstaster klemmt
 80175A	ASP Untere Endlage Sensor Signal unplausibel
 80175B	ASP Spielschutz aktiv
 80175C	ASP Heckspoiler Reinigungstaster-LED Kurzschluss nach Minus
 80175D	ASP Heckspoiler Reinigungstaster-LED hat Kurzschluss nach Plus
 80175E	ASP Motor: Kurzschluss Motorklemmen
-80175F	HKFM Buzzer: Kurzschluss nach Minus
-801760	HKFM Buzzer: Kurzschluss nach Plus
+80175F	HKFM Buzzer: short circuit to negative
+801760	HKFM Buzzer: short circuit to positive
 801761	ASP Obere Endlage Sensor Signal unplausibel
-801771	Codierung: Steuergerat ist nicht codiert
-801772	Codierung: Fehler bei Codierung aufgetreten
-801773	Codierung: Signatur fur Daten ungultig
-801774	Codierung: Codierung passt nicht zum Fahrzeug
-801775	Codierung: Unplausible Daten wahrend Transaktion
+801771	Coding: control unit is not coded
+801772	Coding: error occurred during coding
+801773	Coding: data signature invalid
+801774	Coding: coding does not match the vehicle
+801775	Coding: implausible data during transaction
 CC4468	BODY-CAN Control Module Bus OFF
-CC4BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
+CC4BFF	Dummy fault memory entry in network fault range, for test purposes only
 CC5401	Klemmenstatus ungultig(12Fh, ST_KL)
 CC5402	Innenraumtaster ungultig(2A0h, OP_PUBU_BTL_FTWL_DR)
 CC5403	Taster Heckklappe aussen und innen ungultig(ECh, OP_PUBU_DHD_BTL_LCL)
@@ -77,4 +77,4 @@ CC540D	Timeout Daten Antriebsstrang Signal (3F9h, DT_PT_2)
 CC540E	Alive Counter fur Klemmen-Signal defekt (12Fh, ALIV_COU_KL)
 CC540F	CRC fur Klemmen-Signal defekt (12Fh, CRC_KL)
 CC5410	Timeout Klemmen-Signal (12Fh, KLEMMEN)
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

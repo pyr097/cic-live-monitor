@@ -1,7 +1,7 @@
 020200	Energiesparmode aktiv
 02FF02	DM_TEST_APPL
-030360	Hands OFF Detection (HOD) (LIN): Versorgungsspannung
-030361	Hands OFF Detection (HOD) (LIN): Steuergerat defekt
+030360	Hands OFF Detection (HOD) (LIN): supply voltage
+030361	Hands OFF Detection (HOD) (LIN): control unit defective
 030362	Hands OFF Detection (HOD) (LIN): Sensormatte defekt
 030364	Hands OFF Detection (HOD) (LIN): fehlender LIN-Slave
 030365	Hands OFF Detection (HOD) (LIN): unerwarteter LIN-Slave
@@ -15,7 +15,7 @@
 803402	Lenkstock Blinker/Fernlicht: Taster haengt
 803403	Lenkstock Blinker/Fernlicht: Taster unplausibel
 803404	Hupe Schalter haengt
-803405	Interner Steuergeraetefehler
+803405	Internal control unit fault
 803406	Lenkradheizungsschalter (LHZ) haengt
 803407	Elektrische Lenksaulenverstellung (ELSV), Leitung zum Taster: Kurzschluss nach Plus oder Leitungsbruch
 803408	Elektrische Lenksaulenverstellung (ELSV), Leitung zum Taster: Kurzschluss nach Masse
@@ -24,7 +24,7 @@
 80340C	Lenkwinkelsensor: Lenkradwinkelgeschwindigkeit uber maximal zulassigem Wert
 80340D	Lenkwinkelsensor: nicht abgeglichen
 80340E	Lenkwinkelsensor: defekt
-803422	Lenkstock Wischer, Intervall-Randel: Leitungsbruch
+803422	Lenkstock Wischer, Intervall-Randel: broken wire
 803423	Lenkstock Wischer, Intervall-Randel: unplausibel
 803424	Lenkstock Wischer: axialer Taster (Regensensor) hangt
 803425	Lenkstock Wischer: Lenkstock hangt
@@ -33,7 +33,7 @@
 803428	Unterspannung LIN
 803429	Wakeupschaltung (15WUP) Kurzschluss nach Masse
 80342A	Wakeupschaltung (15WUP) unplausibel
-80342B	Schaltwippen (SMG), Analogport: Kurzschluss nach Masse
+80342B	Schaltwippen (SMG), Analogport: short circuit to ground
 80342C	Schaltwippen (SMG), Analogport: Kurzschluss nach Plus oder Leitungsbruch
 80342D	Schaltwippen (SMG): Wippe hangt
 803430	LIN Master KL30b Stromversorgung LIN Slaves Kurzschluss nach Masse
@@ -42,11 +42,11 @@
 803434	Unterspannung SZL
 803435	Ruhmestrom SZL zu hoch
 803437	Lenkstock Blinker/Fernlicht, Taster Fernlichtassistent: Taster haengt
-803440	Steuergerat ist nicht codiert
-803441	Fehler wahrend der Codierdaten-Transaktion aufgetreten
-803442	Signatur uber Nettocodierdaten ist ungultig
-803443	Steuergerat ist nicht fur das Fahrzeug codiert, in welchem es verbaut ist
-803444	Die wahrend einer Codierdaten-Transaktion gesendeten Daten sind unplausibel
+803440	Control unit is not coded
+803441	Error occurred during the coding data transaction
+803442	Signature over net coding data is invalid
+803443	Control unit is not coded for the vehicle, in which it is installed
+803444	Data sent during a coding data transaction are implausible
 C98401	FlexRay Botschaft (CTR_VIB_STW): Alive-Zaehler-Fehler
 C98402	FlexRay Botschaft (CTR_VIB_STW): Ausfall
 C98403	FlexRay Botschaft (CTR_VIB_STW): Pruefsummen-Fehler
@@ -77,4 +77,4 @@ C9AC0E	K_LIN_11 Signal Fehler_Status_Lenkrad_LIN: MFL Schalterblock rechts defek
 C9AC0F	K_LIN_11 Signal Fehler_Status_Lenkrad_LIN: MFL Tipprandel Widerspruch
 C9AC10	K_LIN_11 Signal Fehler_Status_Lenkrad_LIN: MFL Randel Widerspruch
 C9AC11	K_LIN_11 Signal Fehler_Status_Lenkrad_LIN: MFL Wippe Widerspruch
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

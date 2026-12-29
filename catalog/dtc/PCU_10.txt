@@ -1,6 +1,6 @@
 022E00	Energiesparmode aktiv
 02FF2E	PCU: Test-DTC Applikation
-803D00	PCU: Ubertemperatur
+803D00	PCU: overtemperature
 803D01	PCU: Uberspannung am Supercap
 803D02	PCU: Fehler in der Hardware
 803D03	PCU: Unterspannung am Supercap
@@ -26,11 +26,11 @@
 803D17	PCU: Supercap Spannungsbereich unplausibel
 803D18	PCU: BNE dauerhafter Systemfehler
 803D19	PCU: DSPSTAT
-803D41	Codierung: Steuergerat ist nicht codiert
-803D42	Codierung: Unplausible Daten wahrend Transaktion
-803D43	Codierung: Signatur fur Daten ungultig
-803D44	Codierung: Codierung passt nicht zum Fahrzeug
-803D45	Codierung: Fehler bei Codierung aufgetreten
+803D41	Coding: control unit is not coded
+803D42	Coding: implausible data during transaction
+803D43	Coding: data signature invalid
+803D44	Coding: coding does not match the vehicle
+803D45	Coding: error occurred during coding
 803D50	Flash: Fehler beim Loschen
 803D51	Flash: Fehler beim Schreiben
 803D52	Flash: Fehler beim Lesen
@@ -38,4 +38,4 @@
 D48486	PCU: CAN-BUS Fehler
 D48BFF	PCU: Test-DTC Netzwerk
 D49402	DM_EVENT_ZEITBOTSCHAFTTIMEOUT_ZGW
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

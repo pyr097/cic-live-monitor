@@ -11,4 +11,4 @@
 00A40E	Energiesparmode aktiv
 00DA04	Fehler K_CAN_LOW
 00DA07	Fehler CAN_Controller
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

@@ -16,10 +16,10 @@
 002737	0x2737 DMTL leak diagnosis pump control
 002738	0x2738 DMTL leak diagnosis pump control
 00273A	0x273A DMTL leak diagnosis pump control
-00273D	0x273D ignition coil cylinder 1, Zundkreisuberwachung
-00273E	0x273E ignition coil cylinder 3 Zundkreisuberwachung
-00273F	0x273F ignition coil cylinder 4, Zundkreisuberwachung
-002740	0x2740 ignition coil cylinder 2 Zundkreisuberwachung
+00273D	0x273D ignition coil cylinder 1, ignition circuit monitoring
+00273E	0x273E ignition coil cylinder 3 ignition circuit monitoring
+00273F	0x273F ignition coil cylinder 4, ignition circuit monitoring
+002740	0x2740 ignition coil cylinder 2 ignition circuit monitoring
 00274B	0x274B mixture adaptation 2, lower speed range
 00274C	0x274C mixture adaptation 2, lower speed range
 00274D	0x274D mixture adaptation, lower speed range
@@ -75,17 +75,17 @@
 002840	0x2840 VANOS solenoid valve outlet control
 002841	0x2841 VANOS solenoid valve outlet control
 002842	0x2842 VANOS solenoid valve outlet control
-002845	0x2845 VANOS, outlet: Steller movement
+002845	0x2845 VANOS, outlet: actuator movement
 002847	0x2847 valvetronic servomotor electrically
 00284E	0x284E Valvetronic position on restart: Plausibility
 00284F	0x284F Valvetronic servomotor control
 002850	0x2850 Valvetronic servomotor control
 002851	0x2851 Valvetronic servomotor control
 002852	0x2852 Valvetronic servomotor control
-002853	0x2853 Valvetronic, Exzenterwellensensor: Leadership
-002854	0x2854 Valvetronic, Exzenterwellensensor: Leadership
-002855	0x2855 Valvetronic, Exzenterwellensensor: Leadership
-002856	0x2856 Valvetronic, Exzenterwellensensor: Leadership
+002853	0x2853 Valvetronic, eccentric shaft sensor: Leadership
+002854	0x2854 Valvetronic, eccentric shaft sensor: Leadership
+002855	0x2855 Valvetronic, eccentric shaft sensor: Leadership
+002856	0x2856 Valvetronic, eccentric shaft sensor: Leadership
 002857	0x2857 Valvetronic, Exzenterwellensensor reference
 002858	0x2858 Valvetronic, Exzenterwellensensor reference
 002859	0x2859 Valvetronic, Exzenterwellensensor reference
@@ -94,7 +94,7 @@
 00285E	0x285E Valvetronic, adjustment
 00285F	0x285F Valvetronic, thermal overload protection
 002860	0x2860 Valvetronic, thermal overload protection
-002861	0x2861 Valvetronic, Exzenterwellensensor: Plausibility
+002861	0x2861 Valvetronic, eccentric shaft sensor: Plausibility
 002863	0x2863 Valvetronic, power limitation
 002865	0x2865 Valvetronic, power limitation
 002868	0x2868 Valvetronic servomotor, sluggishness
@@ -102,13 +102,13 @@
 00286A	0x286A valvetronic servomotor, power supply
 00286B	0x286B valvetronic servomotor, power supply
 00286C	0x286C valvetronic servomotor, power supply
-00286D	0x286D valvetronic, Exzenterwellensensor: Power supply
-00286E	0x286E valvetronic, Exzenterwellensensor: Power supply
+00286D	0x286D valvetronic, eccentric shaft sensor: Power supply
+00286E	0x286E valvetronic, eccentric shaft sensor: Power supply
 002870	0x2870 VANOS inlet: Adaptation stop
 002877	0x2877 VANOS solenoid valve inlet, control
 002878	0x2878 VANOS solenoid valve inlet, control
 00287A	0x287A VANOS solenoid valve inlet, control
-00287D	0x287D VANOS inlet: Steller movement
+00287D	0x287D VANOS inlet: actuator movement
 002888	0x2888 Valvetronic, minimum stroke
 002889	0x2889 Valvetronic, minimum stroke
 00288D	0x288D exhaust camshaft to crankshaft correlation
@@ -193,8 +193,8 @@
 002A95	0x2A95 lambda probe upstream of the catalyst 2, probe lines
 002A98	0x2A98 lambda probe upstream of the catalyst, probe lines
 002A99	0x2A99 lambda probe upstream of the catalyst, probe lines
-002A9F	0x2A9F Lambda probe before Katalysator2, Nernstleitung
-002AA3	0x2AA3 lambda probe upstream of the catalyst, Nernstleitung
+002A9F	0x2A9F oxygen sensor before catalytic converter2, Nernst line
+002AA3	0x2AA3 oxygen sensor before catalytic converter, Nernst line
 002AA7	0x2AA7 lambda probe upstream of the catalyst 2, virtual ground
 002AAB	0x2AAB lambda probe upstream of the catalyst, virtual ground
 002AB0	0x2AB0 lambda probe upstream of the catalyst 2, electrically
@@ -235,7 +235,7 @@
 002B25	0x2B25 Throttle, opening spring testing
 002B26	0x2B26 Throttle, opening spring testing
 002B2B	0x2B2B throttle actuator, position monitoring
-002B2F	0x2B2F Throttle, Notluftpunkt
+002B2F	0x2B2F Throttle, limp-home air point
 002B31	0x2B31 throttle actuator, control range
 002B32	0x2B32 throttle actuator, control range
 002B37	0x2B37 Throttle
@@ -386,8 +386,8 @@
 002F2F	0x2F2F ambient temperature sensor, plausibility
 002F30	0x2F30 ambient temperature sensor, plausibility
 002FAA	0x2FAA brake light switch
-002FAC	0x2FAC Motorabstellzeit, plausibility
-002FAD	0x2FAD Motorabstellzeit, plausibility
+002FAC	0x2FAC engine off time, plausibility
+002FAD	0x2FAD engine off time, plausibility
 002FB7	0x2FB7 power saving mode
 002FC1	0x2FC1 clutch switch signal
 002FC4	0x2FC4 oil pressure switch, plausibility

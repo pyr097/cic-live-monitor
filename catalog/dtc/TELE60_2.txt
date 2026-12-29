@@ -27,5 +27,5 @@
 00D68E	Obwohl Shutdown (Execute) geschickt wurde, ging das Licht nicht aus (Error_Light_Not_Off)
 00D690	Ringbruchdiagnose wurde durchgefuehrt (Error_Ring_Diagnose)
 00D691	Lange und/oder haeufige Unlocks (Error_Unlock_Long)
-00D692	Ein Device hat sich wegen Uebertemperatur abgeschaltet (Error_Temp_Shutdown)
-00FFFF	unbekannter Fehlerort
+00D692	A device has shut down due to overtemperature (Error_Temp_Shutdown)
+00FFFF	Unknown fault location

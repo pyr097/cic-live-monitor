@@ -51,9 +51,9 @@
 0028BA	0x28BA DME, internal error, control throttle: internal communication error
 0028BB	0x28BB throttle control: Line break
 0028BC	0x28BC throttle closing spring testing: Demolition testing, spring does not close
-0028BD	0x28BD throttle closing spring testing: Malfunction
+0028BD	0x28BD throttle closing spring testing: malfunction
 0028C0	0x28C0 throttle opening spring test: Demolition testing, spring does not open
-0028C1	0x28C1 throttle opening spring test: malfunction
+0028C1	0x28C1 throttle opening spring test: oxygen sensor
 0028C4	0x28C4 throttle, adaptation: not adapted emergency air
 0028CC	0x28CC throttle, adaptation: not met conditions
 0028CD	0x28CD throttle, adaptation: not met conditions, the battery voltage is too low
@@ -95,24 +95,24 @@
 002A03	0x2A03 injector cylinder 2 Control: low voltage side; Short circuit to positive
 002A04	0x2A04 injector cylinder 2 Control: high voltage side; Short circuit to positive
 002A05	0x2A05 injector cylinder 2 Control: low voltage side; Short circuit to ground
-002A06	0x2A06 injector cylinder 3, Control: high voltage side; Short circuit to ground
-002A07	0x2A07 injector cylinder 3, Control: low voltage side; Short circuit to positive
-002A08	0x2A08 injector cylinder 3, Control: high voltage side; Short circuit to positive
-002A09	0x2A09 injector cylinder 3, Control: low voltage side; Short circuit to ground
+002A06	0x2A06 injector cylinder 3, control: high voltage side; Short circuit to ground
+002A07	0x2A07 injector cylinder 3, control: low voltage side; Short circuit to positive
+002A08	0x2A08 injector cylinder 3, control: high voltage side; Short circuit to positive
+002A09	0x2A09 injector cylinder 3, control: low voltage side; Short circuit to ground
 002A0A	0x2A0A injector cylinder 4 Control: high voltage side; Short circuit to ground
 002A0B	0x2A0B injector cylinder 4 Control: low voltage side; Short circuit to positive
 002A0C	0x2A0C injector cylinder 4 Control: high voltage side; Short circuit to positive
 002A0D	0x2A0D injector cylinder 4 Control: low voltage side; Short circuit to ground
 002A30	0x2A30 injector cylinder 1, control: Short high voltage side to low-voltage side
-002A31	0x2A31 injector cylinder 2, Control: short circuit high voltage side to low-voltage side
+002A31	0x2A31 injector cylinder 2, control: short circuit high voltage side to low-voltage side
 002A32	0x2A32 injector cylinder 3, control: Short high voltage side to low-voltage side
 002A33	0x2A33 injector cylinder 4, control: Short high voltage side to low-voltage side
 002A40	0x2A40 injector cylinder 1, current rise: too slow
 002A41	0x2A41 injector cylinder 2, current rise: too slow
 002A42	0x2A42 injector cylinder 3, current rise: too slow
 002A43	0x2A43 injector cylinder 4, current rise: too slow
-002A4C	0x2A4C injector cylinder 1, Control: line break
-002A4D	0x2A4D injector cylinder 2, Control: line break
+002A4C	0x2A4C injector cylinder 1, control: line break
+002A4D	0x2A4D injector cylinder 2, control: line break
 002A4E	0x2A4E injector cylinder 3, control: Line break
 002A4F	0x2A4F injector cylinder 4, control: Line break
 002A5F	0x2A5F relay ignition and injectors, supply voltage injection: Short circuit to positive
@@ -136,32 +136,32 @@
 002AC8	0x2AC8 small amount of adaptation, injector cylinder 1, basic adaptation: settling of the failed controller
 002AC9	0x2AC9 small quantity adaptation, injector cylinder 1, basic adaptation, plausibility: Opening delay time implausible against default
 002ACA	0x2ACA small quantity adaptation, injector cylinder 1, basic adaptation, plausibility: Opening delay time implausible compared to last learned value
-002ACB	0x2ACB small quantity adaptation, injector cylinder 1, signal detection, basic adaptation: Malfunction
-002ACC	0x2ACC small quantity adaptation, injector cylinder 1, signal detection: Malfunction
+002ACB	0x2ACB small quantity adaptation, injector cylinder 1, signal detection, basic adaptation: malfunction
+002ACC	0x2ACC small quantity adaptation, injector cylinder 1, signal detection: malfunction
 002ACD	0x2ACD small amount of adaptation, injector cylinder 1 plausibility signal implausible
 002ACE	0x2ACE small amount of adaptation, injector cylinder 3: adaptation value outside a valid range
 002ACF	0x2ACF small amount of adaptation, injector cylinder 3: Control value outside a valid range
 002AD0	0x2AD0 small quantity adaptation, injector cylinder 3, basic adaptation: settling the controller failed
 002AD1	0x2AD1 small quantity adaptation, injector cylinder 3, basic adaptation, plausibility: Opening delay time implausible against default
 002AD2	0x2AD2 small quantity adaptation, injector cylinder 3, basic adaptation, plausibility: Opening delay time implausible compared to last learned value
-002AD3	0x2AD3 small quantity adaptation, injector cylinder 3, signal detection, basic adaptation: Malfunction
-002AD4	0x2AD4 small quantity adaptation, injector cylinder 3, signal detection: Malfunction
+002AD3	0x2AD3 small quantity adaptation, injector cylinder 3, signal detection, basic adaptation: malfunction
+002AD4	0x2AD4 small quantity adaptation, injector cylinder 3, signal detection: malfunction
 002AD5	0x2AD5 small amount of adaptation, injector cylinder 3, plausibility signal implausible
 002AD6	0x2AD6 small amount of adaptation, injector cylinder 4: adaptation value outside a valid range
 002AD7	0x2AD7 small amount of adaptation, injector cylinder 4: Control value outside a valid range
 002AD8	0x2AD8 small amount of adaptation, injector cylinder 4, basic adaptation: settling of the failed controller
 002AD9	0x2AD9 small quantity adaptation, injector cylinder 4, basic adaptation, plausibility: Opening delay time implausible against default
 002ADA	0x2ADA small quantity adaptation, injector cylinder 4, basic adaptation, plausibility: Opening delay time implausible compared to last learned value
-002ADB	0x2ADB small quantity adaptation, injector cylinder 4, signal detection, basic adaptation: Malfunction
-002ADC	0x2ADC small quantity adaptation, injector cylinder 4, signal detection: Malfunction
+002ADB	0x2ADB small quantity adaptation, injector cylinder 4, signal detection, basic adaptation: malfunction
+002ADC	0x2ADC small quantity adaptation, injector cylinder 4, signal detection: malfunction
 002ADD	0x2ADD small amount of adaptation, injector cylinder 4 plausibility signal implausible
 002ADE	0x2ADE small amount of adaptation, injector cylinder 2: adaptation value outside a valid range
 002ADF	0x2ADF small amount of adaptation, injector cylinder 2: Control value outside a valid range
 002AE0	0x2AE0 small quantity adaptation, injector cylinder 2, basic adaptation: settling the controller failed
 002AE1	0x2AE1 small quantity adaptation, injector cylinders 2, basic adaptation, plausibility: Opening delay time implausible against default
 002AE2	0x2AE2 small quantity adaptation, injector cylinder 2, basic adaptation, plausibility: Opening delay time implausible compared to last learned value
-002AE3	0x2AE3 small quantity adaptation, injector cylinder 2, signal detection, basic adaptation: Malfunction
-002AE4	0x2AE4 small quantity adaptation, injector cylinder 2, signal detection: Malfunction
+002AE3	0x2AE3 small quantity adaptation, injector cylinder 2, signal detection, basic adaptation: malfunction
+002AE4	0x2AE4 small quantity adaptation, injector cylinder 2, signal detection: malfunction
 002AE5	0x2AE5 small amount of adaptation, injector cylinder 2 plausibility signal implausible
 002BC0	0x2BC0 mixture control: mixture too lean
 002BC1	0x2BC1 mixture control: mixture too rich
@@ -221,7 +221,7 @@
 002CA1	0x2CA1 wastegate control: Short circuit to positive
 002CA2	0x2CA2 wastegate control: Short circuit to ground
 002CA3	0x2CA3 wastegate control: Line break
-002CA4	0x2CA4 electric wastegate, stop learning, cold start: Malfunction
+002CA4	0x2CA4 electric wastegate, stop learning, cold start: malfunction
 002CA5	0x2CA5 electric wastegate, stop learning: stop position (wastegate open) not found
 002CA6	0x2CA6 electric wastegate, stop learning: stop position (wastegate closed) not found
 002CA7	0x2CA7 electric wastegate, stop learning: starting position (wastegate open) not found
@@ -234,7 +234,7 @@
 002CAE	0x2CAE electric wastegate position sensor, supply voltage, plausibility: voltage too low
 002CAF	0x2CAF electric wastegate position sensor, electrical: Short circuit to positive
 002CB3	0x2CB3 wastegate control: suspected bug in the wastegate control
-002CB4	0x2CB4 electric wastegate, stop learning, cold start: Malfunction
+002CB4	0x2CB4 electric wastegate, stop learning, cold start: malfunction
 002CB5	0x2CB5 electric wastegate control: Line break
 002CB6	0x2CB6 electric wastegate control: Short
 002CB7	0x2CB7 electric wastegate, final stage: temperature too high
@@ -249,7 +249,7 @@
 002CF5	0x2CF5 lambda probe on the catalyst: Signal firmly lying on fat
 002CF6	0x2CF6 lambda probe on the catalyst: Signal firmly lying on skimmed
 002CF8	0x2CF8 lambda probe upstream of the catalyst: detected false air
-002CFA	0x2CFA lambda probe upstream of the catalyst, electrical: interruption Nernstleitung
+002CFA	0x2CFA oxygen sensor before catalytic converter, electrical: open circuit, Nernst line
 002CFF	0x2CFF lambda probe before catalytic converter, signal lines: Short circuit to positive
 002D00	0x2D00 lambda probe before catalytic converter, signal lines: short circuit to ground
 002D03	0x2D03 DME, internal error, Lambda probe before catalytic converter: lambda sensor module signal circuit adaptation values ??too high
@@ -295,9 +295,9 @@
 002D9B	0x2D9B VANOS solenoid valve outlet control: Short circuit to positive
 002D9C	0x2D9C VANOS solenoid valve outlet Control: Short circuit to ground
 002D9D	0x2D9D VANOS solenoid valve outlet Control: line breakage
-002D9F	0x2D9F intake camshaft sensor, plausibility: Signal implausible
+002D9F	0x2D9F intake camshaft sensor, plausibility: signal implausible
 002DA0	0x2DA0 intake camshaft: angular offset to the crankshaft out of tolerance
-002DA1	0x2DA1 exhaust camshaft, plausibility: Signal implausible
+002DA1	0x2DA1 exhaust camshaft, plausibility: signal implausible
 002DA2	0x2DA2 exhaust: angular offset to the crankshaft out of tolerance
 002DAD	0x2DAD VANOS, outlet: Group error
 002DAE	0x2DAE VANOS inlet: Group error
@@ -314,25 +314,25 @@
 002DBF	0x2DBF Valvetronic servomotor control: Short circuit to positive
 002DC0	0x2DC0 Valvetronic servomotor control: Short circuit to ground
 002DC4	0x2DC4 Valvetronic servomotor control: shutdown while driving
-002DC5	0x2DC5 Valvetronic servomotor control: Malfunction
-002DC6	0x2DC6 Valvetronic, supply voltage: Malfunction
+002DC5	0x2DC5 Valvetronic servomotor control: malfunction
+002DC6	0x2DC6 Valvetronic, supply voltage: malfunction
 002DCA	overloaded amplifier: 0x2DCA DME, internal error, Valvetronic
 002DCB	0x2DCB Valvetronic servomotor: Overload
-002DCC	0x2DCC DME, internal error, Valvetronic: exceeded warning threshold overload protection
-002DCD	0x2DCD Valvetronic servomotor: exceeded warning threshold overload protection
+002DCC	0x2DCC DME, internal error, Valvetronic: overload protection warning threshold exceeded
+002DCD	0x2DCD Valvetronic servomotor: overload protection warning threshold exceeded
 002DCE	0x2DCE Valvetronic system: no adjustment possible
 002DCF	0x2DCF Valvetronic system: not detected any movement
-002DD0	0x2DD0 Valvetronic system: exceeded warning threshold deviation
+002DD0	0x2DD0 Valvetronic system: deviation warning threshold exceeded
 002DD6	0x2DD6 Valvetronic actuator motor, position sensors: short circuit or open circuit
 002DD7	0x2DD7 Valvetronic actuator motor, position sensors: supply voltage error
-002DD8	0x2DD8 Valvetronic actuator motor, position sensors: Signal implausible
-002DE1	0x2DE1 Valvetronic actuator motor, position sensors, plausibility: Fine Hall signals to each other implausible
+002DD8	0x2DD8 Valvetronic actuator motor, position sensors: signal implausible
+002DE1	0x2DE1 Valvetronic actuator motor, position sensors, plausibility: fine Hall signals implausible relative to each other
 002DE2	0x2DE2 Valvetronic servomotor control phase U: Line break
 002DE3	0x2DE3 Valvetronic servomotor control phase V: line breakage
 002DE4	0x2DE4 Valvetronic servomotor control phase W: Line break
 002DE5	0x2DE5 Valvetronic servomotor: Overload
-002DE6	0x2DE6 Valvetronic: exceeded warning threshold overload protection
-002DE7	0x2DE7 Valvetronic servomotor: exceeded warning threshold overload protection
+002DE6	0x2DE6 Valvetronic: overload protection warning threshold exceeded
+002DE7	0x2DE7 Valvetronic servomotor: overload protection warning threshold exceeded
 002DE8	0x2DE8 Valvetronic: Components Protection, Shutdown System
 002DE9	0x2DE9 Valvetronic servomotor: Components Protection, Shutdown System
 002DEA	0x2DEA Valvetronic: overloaded amplifier
@@ -340,9 +340,9 @@
 002E0B	0x2E0B Valvetronic servomotor control phase V: line breakage
 002E0C	0x2E0C Valvetronic servomotor control phase W: Line break
 002E0D	0x2E0D Valvetronic actuator motor, position sensors: detected error
-002E0E	0x2E0E Valvetronic actuator motor, position sensors: Signals implausible
-002E0F	0x2E0F Valvetronic system: disabled to frequent Verstellfehler
-002E10	0x2E10 Valvetronic system: deactivated warning threshold deviation too often exceeded
+002E0E	0x2E0E Valvetronic actuator motor, position sensors: signals implausible
+002E0F	0x2E0F Valvetronic system: disabled due to frequent adjustment errors
+002E10	0x2E10 Valvetronic system: deactivated, deviation warning threshold exceeded too often
 002E11	0x2E11 Valvetronic system: learned lower stop
 002E4A	0x2E4A exhaust flap control: Short circuit to positive
 002E4B	0x2E4B exhaust flap control: Short circuit to ground
@@ -354,7 +354,7 @@
 002E80	0x2E80 radiator shutter, control: Short circuit to positive
 002E81	0x2E81 radiator shutter, control: Short circuit to ground
 002E82	0x2E82 radiator shutter, control: Line break
-002E84	0x2E84 radiator shutter, down, self-diagnosis, electrical: malfunction
+002E84	0x2E84 radiator shutter, down, self-diagnosis, electrical: oxygen sensor
 002EE0	0x2EE0 misfire, several cylinders: injection cut
 002EE1	0x2EE1 misfire, several cylinders: exhaust harmful
 002EE2	0x2EE2 combustion misfires, a plurality of cylinders: exhaust gas harmful to start operation
@@ -428,15 +428,15 @@
 003157	0x3157 tank ventilation valve control: Line break
 00315A	0x315A tank ventilation valve: stuck open
 003160	0x3160 tank ventilation system shut-off valve, control: Short circuit to positive
-003161	0x3161 tank ventilation system shut-Control: short circuit to ground
-003162	0x3162 tank ventilation system shut-Control: line break
+003161	0x3161 tank ventilation system shut-off control: short circuit to ground
+003162	0x3162 tank ventilation system shut-off control: line break
 003163	0x3163 tank ventilation system shut-off valve: stuck open
-003164	0x3164 tank ventilation system, the second initiating site: Malfunction
-003166	0x3166 tank ventilation system: malfunction
+003164	0x3164 tank ventilation system, the second initiating site: malfunction
+003166	0x3166 tank ventilation system: oxygen sensor
 003183	0x3183 tank level sensor, right, signal Short circuit to positive
 003184	0x3184 tank level sensor, right, signal: short circuit to ground
 003185	0x3185 tank level sensor, right, signal: CAN value implausible
-003187	0x3187 tank level sensor, left, Signal: Short to Plus
+003187	0x3187 tank level sensor, left, signal: Short to Plus
 003188	0x3188 tank level sensor, left, signal: short circuit to ground
 003189	0x3189 tank level sensor, left, signal: tank level signal implausible too high
 00318A	0x318A tank level sensor, left, signal: CAN value implausible
@@ -452,8 +452,8 @@
 003219	0x3219 DMTL solenoid valve control: Short circuit to positive
 00321A	0x321A DMTL solenoid valve control: Short circuit to ground
 00321B	0x321B DMTL solenoid valve control: Line break
-00321C	0x321C Tankentluftungs- and purge air fine leak: Leakage greater than 1.0 mm
-00321D	0x321D Tankentluftungs- and purge air Feinstleck: Leakage greater than 0.5 mm
+00321C	0x321C tank ventilation and purge air fine leak: Leakage greater than 1.0 mm
+00321D	0x321D tank ventilation and purge air very small leak: Leakage greater than 0.5 mm
 00321E	0x321E DMTL, System Error: Pump current too high for reference measurement
 00321F	0x321F DMTL, System Error: Pump current too small for reference measurement
 003220	0x3220 DMTL, System Error: Canceled because of current fluctuations in reference measurement
@@ -464,18 +464,18 @@
 003225	0x3225 DMTL leak diagnosis pump control: Short circuit to positive
 003226	0x3226 DMTL leak diagnosis pump control: Short circuit to ground
 003227	0x3227 DMTL leak diagnosis pump control: Line break
-003228	0x3228 tank ventilation system, the second initiating location tracking: Malfunction
+003228	0x3228 tank ventilation system, the second initiating location tracking: malfunction
 0032AB	0x32AB FA CAN message (EMS service DME1 / DDE1, 0x5C0): Frame Error
 0032C8	0x32C8 rough road detection: wheel speed too high
 0032C9	0x32C9 rough road detection: No receive wheel speed
 0032CC	0x32CC vehicle speed, plausibility: Combined invalid signal sent
 0032CD	0x32CD vehicle speed, plausibility: DSC signal implausible opposite combination display
 0032D0	0x32D0 vehicle speed, plausibility: speed too high
-0032D3	0x32D3 vehicle speed, wheel speed rear / left, electrical: malfunction
+0032D3	0x32D3 vehicle speed, wheel speed rear / left, electrical: oxygen sensor
 0032D4	0x32D4 vehicle speed: Group error
-0032D5	0x32D5 vehicle speed, wheel speed, front / left, electrical: malfunction
-0032D6	0x32D6 vehicle speed, wheel speed sensor rear / right, electrically: Malfunction
-0032D7	0x32D7 vehicle speed, wheel speed, front / right, electrical: malfunction
+0032D5	0x32D5 vehicle speed, wheel speed, front / left, electrical: oxygen sensor
+0032D6	0x32D6 vehicle speed, wheel speed sensor rear / right, electrically: malfunction
+0032D7	0x32D7 vehicle speed, wheel speed, front / right, electrical: oxygen sensor
 0032D8	0x32D8 vehicle speed, plausibility: minimum speed under load implausible
 0032D9	0x32D9 vehicle speed, plausibility: minimum speed in overrun implausible
 0032DA	0x32DA vehicle speed, plausibility: speed signal implausible
@@ -483,12 +483,12 @@
 0032DD	0x32DD vehicle speed, wheel speed, front / left signal change: implausible
 0032DE	0x32DE vehicle speed, rear wheel speed sensor / right signal change: implausible
 0032DF	0x32DF vehicle speed, wheel speed, front / right signal change: implausible
-0032E0	0x32E0 vehicle speed, wheel speed sensors / DSC: Malfunction
+0032E0	0x32E0 vehicle speed, wheel speed sensors / DSC: oxygen sensor
 0032E1	0x32E1 EWS manipulation protection: no programmed start value
 0032E2	0x32E2 EWS manipulation protection: Answer implausible
 0032E3	0x32E3 interface EWS-DME: Hardware failure
 0032E4	0x32E4 interface EWS-DME: Frame Error
-0032E5	0x32E5 interface EWS-DME: Timeout
+0032E5	0x32E5 interface EWS-DME: timeout
 0032E6	0x32E6 interface EWS-DME: reception error CAS interface
 0032E7	0x32E7 DME, internal error, EWS data: no available storage option
 0032E8	0x32E8 DME, internal error, EWS data: Error registration code storage
@@ -497,7 +497,7 @@
 0032EB	0x32EB EWS-tamper protection: Motor rotation blocked by EWS
 0032EC	0x32EC FA CAN message (EMS service DME1 / DDE1, 0x5C0): missing
 0032F0	0x32F0 FlexRay message (EWS information FEM, 103.1.4): missing
-003325	0x3325 brake light switch, plausibility: Signal implausible
+003325	0x3325 brake light switch, plausibility: signal implausible
 00332C	0x332C terminal 15_3, line by CAS, electrical: short circuit to ground
 00332D	0x332D terminal 15_3, line by CAS, electrical: Short circuit to positive
 00332E	0x332E terminal 87_1: no voltage
@@ -506,16 +506,16 @@
 00335B	0x335B brake vacuum sensor, plausibility: pressure difference implausible
 00335C	0x335C brake vacuum sensor, electric: Short circuit to positive
 00335D	0x335D brake vacuum sensor, electric: short circuit to ground
-003392	0x3392 Motorabstellzeit, plausibility: time too short in correlation to engine coolant cooling
-003393	0x3393 Motorabstellzeit, plausibility: time too long in correlation to engine coolant cooling
-003394	0x3394 Motorabstellzeit, time counter combi - time counter DME, comparison-life counter combination too high in the engine running
-003395	0x3395 Motorabstellzeit, time counter combi - time counter DME, comparison-life counter combination too low in the engine running
-003396	0x3396 Motorabstellzeit, Signal: missing
-003398	0x3398 Motorabstellzeit, time counter combi - time counter DME, comparison-life counter combination too high in the wake
-003399	0x3399 Motorabstellzeit, time counter combi - time counter DME, comparison-life counter combination too low in the wake
-00339A	0x339A Motorabstellzeit: Group error
+003392	0x3392 engine off time, plausibility: time too short in correlation to engine coolant cooling
+003393	0x3393 engine off time, plausibility: time too long in correlation to engine coolant cooling
+003394	0x3394 engine off time, time counter combi - time counter DME, comparison-life counter combination too high in the engine running
+003395	0x3395 engine off time, time counter combi - time counter DME, comparison-life counter combination too low in the engine running
+003396	0x3396 engine off time, signal: missing
+003398	0x3398 engine off time, time counter combi - time counter DME, comparison-life counter combination too high in the wake
+003399	0x3399 engine off time, time counter combi - time counter DME, comparison-life counter combination too low in the wake
+00339A	0x339A engine off time: Group error
 0033DB	0x33DB zero gear sensor, adaptation: not learned (MSA disabled)
-0033DC	0x33DC zero gear sensor, plausibility: Signal implausible
+0033DC	0x33DC zero gear sensor, plausibility: signal implausible
 0033DD	0x33DD zero gear sensor, signal: duty cycle too high
 0033DE	0x33DE zero gear sensor, signal: duty cycle too low
 0033DF	0x33DF zero gear sensor, electrical: Short circuit to positive
@@ -537,27 +537,27 @@
 003429	0x3429 engine oil pressure sensor, plausibility: pressure before engine start too high
 00342A	0x342A engine oil pressure sensor, plausibility: pressure before engine start too low
 00342B	0x342B engine oil pressure sensor signal: solid lying
-00342D	0x342D engine oil pressure temperature sensor, electrical: malfunction
+00342D	0x342D engine oil pressure temperature sensor, electrical: oxygen sensor
 00342E	0x342E engine oil pressure Temperature Sensor: Defective
-00342F	0x342F engine oil pressure temperature sensor plausibility: Signal implausible
-003430	0x3430 engine oil pressure temperature sensor plausibility: Signal implausible
+00342F	0x342F engine oil pressure temperature sensor plausibility: signal implausible
+003430	0x3430 engine oil pressure temperature sensor plausibility: signal implausible
 003431	0x3431 engine oil pressure temperature sensor plausibility: Pressure implausible
 003432	0x3432 engine oil pressure temperature sensor, working range: Pressure implausible
 003433	0x3433 engine oil pressure temperature sensor plausibility: Temperature implausible
 003434	0x3434 engine oil pressure temperature sensor, Working environment: Temperature implausible
-00343F	0x343F oil condition, status level: Malfunction
-003440	0x3440 oil condition sensor status temperature: Malfunction
+00343F	0x343F oil condition, status level: malfunction
+003440	0x3440 oil condition sensor status temperature: malfunction
 003447	0x3447 engine oil level: too low
-003449	0x3449 oil condition sensor: Malfunction
-00344C	0x344C engine oil temperature sensor, electrical: malfunction
-00344E	0x344E oil condition sensor, plausibility: Signal implausible
+003449	0x3449 oil condition sensor: malfunction
+00344C	0x344C engine oil temperature sensor, electrical: oxygen sensor
+00344E	0x344E oil condition sensor, plausibility: signal implausible
 00344F	0x344F oil condition sensor plausibility signal malfunction
 00348A	0x348A map-controlled thermostat: stuck open
 00348E	0x348E map-controlled thermostat, control: Short circuit to positive
 00348F	0x348F map-controlled thermostat, control: Short circuit to ground
 003490	0x3490 map-controlled thermostat, control: Line break
 0034A2	0x34A2 rear, plausibility: Translation implausible
-0034A3	0x34A3 clutch switch, plausibility: Signal implausible
+0034A3	0x34A3 clutch switch, plausibility: signal implausible
 0034A5	0x34A5 clutch switch: positions mutually implausible
 0034A6	0x34A6 communication: Signal (Drehzahl_Getriebestrang_Turbine) in A-CAN, message (data transmission path, 0x1AF): void
 0034A7	0x34A7 communication: Signal (Status_Gangwahl_Getriebe) in A / FA CAN message (status transmission control, 0x39A): void
@@ -566,7 +566,7 @@
 0034AD	easily damaged transmittable torque too low, coupling: 0x34AD clutch plausibility
 0034AE	damaged transmittable torque too low, coupling: 0x34AE clutch plausibility
 0034AF	severely damaged transmittable torque too low, coupling: 0x34AF clutch plausibility
-0034B0	0x34B0 transmission oil temperature transducer output: overtemperature detected with possible damage Getriebolkuhlerleitungen
+0034B0	0x34B0 transmission oil temperature transducer output: overtemperature detected with possible damage to transmission oil cooler lines
 0034B1	0x34B1 transmission oil temperature transducer output: overtemperature detected with damage to transmission oil
 0034B2	0x34B2 EGS: electrical emergency operation active
 003520	0x3520 idle speed control: Speed ??too high
@@ -584,7 +584,7 @@
 003586	0x3586 DME Temperature: overtemperature
 0036AE	0x36AE DME, internal error, Valvetronic: Current implausible
 0036AF	0x36AF DME, internal error, Valvetronic: Voltage out of valid range
-0036B0	0x36B0 DME, internal error, control Valvetronic: Malfunction
+0036B0	0x36B0 DME, internal error, control Valvetronic: malfunction
 0036B3	0x36B3 DME, internal error monitoring SPI communication: malfunction at block TLE6232 / 1
 0036B4	0x36B4 DME, internal error: Surveillance SPI communication
 0036B5	0x36B5 DME, internal error: Delete EEPROM defective
@@ -593,7 +593,7 @@
 0036B8	0x36B8 DME, internal error: error monitoring module
 0036B9	0x36B9 DME, internal error monitoring 5V supply: Overvoltage detected
 0036BA	0x36BA DME, internal error monitoring 5V supply: Undervoltage detected
-0036BB	0x36BB DME, internal error, Watchdog output: Malfunction
+0036BB	0x36BB DME, internal error, Watchdog output: malfunction
 0036BC	0x36BC DME, internal error, Watchdog output: incorrect question / answer communications
 0036BD	0x36BD DME, internal error, Watchdog output: overvoltage detection
 0036BE	0x36BE DME coding: missing or wrong chassis number
@@ -611,16 +611,16 @@
 0036CA	0x36CA DME, internal fault, safety function: torque comparison
 0036CB	0x36CB DME, internal fault, safety function: drivetrain ratio implausible
 0036CC	0x36CC drive, safety function: Transmission implausible
-0036CD	0x36CD DME, internal fault, safety function: Zundwinkeluberwachung
+0036CD	0x36CD DME, internal fault, safety function: ignition angle monitoring
 0036CE	0x36CE drive, safety function: shutdown test negative
-0036CF	0x36CF DME, internal fault, safety function: Plausiblisierung fuel mass
+0036CF	0x36CF DME, internal fault, safety function: fuel mass plausibility check
 0036D0	0x36D0 DME, internal error monitoring MSC Communication: malfunction at block R2S2 / 1
-0036D1	0x36D1 DME, internal error, control quantity control valve: Malfunction
+0036D1	0x36D1 DME, internal error, control quantity control valve: malfunction
 0036D3	0x36D3 DME, internal error monitoring SPI communication: malfunction at block TLE6232 / 2
-0036D4	0x36D4 DME, internal error, control Valvetronic: Malfunction
+0036D4	0x36D4 DME, internal error, control Valvetronic: malfunction
 0036D5	0x36D5 DME, internal fault, safety function: torque request implausible
 0036D6	0x36D6 electric wastegate, thermal overload protection: emergency operation active
-0036D7	exceeded warning threshold: 0x36D7 electric wastegate, thermal overload protection
+0036D7	Warning threshold exceeded: 0x36D7 electric wastegate, thermal overload protection
 0036D8	0x36D8 DME, internal fault, safety function: plausibility ethanol content
 0036D9	0x36D9 DME, internal fault, safety function: torque request implausible
 0036E2	0x36E2 monitoring sensor 5V supply: voltage out of valid range
@@ -638,9 +638,9 @@
 003714	0x3714-board voltage, DME main relay, operating range: High Voltage
 003719	0x3719 Valvetronic, supply voltage: Short circuit to ground
 00371A	0x371A Valvetronic, supply voltage: Line break
-00371B	0x371B relay ignition and injectors, Control: short circuit to ground
+00371B	0x371B relay ignition and injectors, control: short circuit to ground
 00371C	0x371C relay ignition and injectors control: Short circuit to positive
-00371E	0x371E relay ignition and injectors, Control: line break
+00371E	0x371E relay ignition and injectors, control: line break
 00375A	0x375A CBS client: Output of substitute value
 00375C	0x375C DME, manipulation protection: program or data manipulation recognized
 00375F	0x375F DME, false record: FA-CAN, message (vehicle type, 0x388): missing
@@ -658,17 +658,17 @@
 003792	0x3792 engine cooling system: speed coolant pump out of tolerance
 003794	0x3794 engine cooling system: component protection Temporary engine power reduction
 003796	0x3796 clutch switch, signal: missing
-003840	0x3840 generator, electrical: malfunction
-003841	0x3841 generator, electrical: malfunction
+003840	0x3840 generator, electrical: oxygen sensor
+003841	0x3841 generator, electrical: oxygen sensor
 003844	0x3844 generator, plausibility, electrically Calculated
 003846	0x3846 Generator: type incorrect
 003847	0x3847 generator Communication: Bus Error
 003848	0x3848 generator temperature: overtemperature
-003849	0x3849 generator, electrical: malfunction
+003849	0x3849 generator, electrical: oxygen sensor
 00384A	calculated: 0x384A generator, plausibility, electrically
 00384B	0x384B generator temperature: overtemperature
-00384D	0x384D generator mechanically: Malfunction
-003850	0x3850 generator mechanically: Malfunction
+00384D	0x384D generator mechanically: malfunction
+003850	0x3850 generator mechanically: malfunction
 003858	0x3858 Generator: type incorrect
 00385B	0x385B generator / starter generator: coding or program status false
 00385D	0x385D generator Communication: Bus Error
@@ -689,7 +689,7 @@
 003886	0x3886-board voltage, operating range: High Voltage
 003887	0x3887-board voltage, operating range: voltage too low
 003888	0x3888-board voltage: analog-to-digital converter defective
-0038A4	0x38A4 Advanced Communications, Intelligent Battery Sensor: Malfunction
+0038A4	0x38A4 Advanced Communications, Intelligent Battery Sensor: malfunction
 0038A7	0x38A7 Intelligent Battery Sensor, compatibility: Version not plausible
 0038A8	0x38A8 Intelligent Battery Sensor, self-diagnosis: system error
 0038A9	0x38A9 Intelligent Battery Sensor, plausibility: Temperature implausible
@@ -698,25 +698,25 @@
 0038AC	0x38AC Intelligent Battery sensor, wake-up line, electrical: short circuit to positive or earth
 0038B2	0x38B2 Intelligent Battery sensor, wake-up line, electric cable disruption
 0038B4	0x38B4 BSD, communication (Intelligent Battery Sensor): missing
-0038EF	0x38EF enable line, MSA, Control: Short circuit to positive
-0038F0	0x38F0 enable line, MSA, Control: short circuit to ground
-0038F1	0x38F1 enable line, MSA, Control: line break
-0038F2	0x38F2 MSA, Monitoring: Timeout
+0038EF	0x38EF enable line, MSA, control: Short circuit to positive
+0038F0	0x38F0 enable line, MSA, control: short circuit to ground
+0038F1	0x38F1 enable line, MSA, control: line break
+0038F2	0x38F2 MSA, Monitoring: timeout
 0038F3	0x38F3 MSA, monitoring: start delay
 0038F4	0x38F4 Start aggregate pinion Starter: exceeded number MSA-reflex starts
 0038F5	0x38F5 Start aggregate pinion Starter: exceeded number of motor starts
 003908	0x3908 battery charger: Internal error
-003909	0x3909 battery charger, line monitoring: Malfunction
+003909	0x3909 battery charger, line monitoring: malfunction
 00390A	0x390A battery charger: extra battery is defective
 00390B	0x390B battery charger: Fault in isolation relay or harness or additional battery deep discharge
 00390C	0x390C starting voltage converter / starter generator control: Short circuit to positive
 00390D	0x390D starting voltage converter / starter generator control: Short circuit to ground
 00390E	0x390E starting voltage converter / starter generator control: Line break
 003939	0x3939 engine: false start or engine starting without a driver influence
-00393A	0x393A engine torque limitation: due Notlaufanforderung from EME Notlaufmanager
-00393B	0x393B engine speed limitation, Step 1: As a result Notlaufanforderung from EME Notlaufmanager
-00393C	0x393C engine speed limitation, Step 2: As a result Notlaufanforderung from EME Notlaufmanager
-00393D	0x393D engine speed limitation, Step 3: As a result Notlaufanforderung from EME Notlaufmanager
+00393A	0x393A engine torque limitation: due to limp-home request from EME limp-home manager
+00393B	0x393B engine speed limitation, Step 1: as a result of limp-home request from EME limp-home manager
+00393C	0x393C engine speed limitation, Step 2: as a result of limp-home request from EME limp-home manager
+00393D	0x393D engine speed limitation, Step 3: as a result of limp-home request from EME limp-home manager
 00393E	0x393E emergency 1: Group error for coupling DME
 00393F	0x393F runflat 2: Group error for coupling DME
 003940	0x3940 runflat 3: Group error for coupling DME
@@ -799,8 +799,8 @@
 00CDB6	0xCDB6 PT-CAN, message (torque demand steering, 0xB1): Loss moment too big
 00CDB7	0xCDB7 PT-CAN, message (status Electric Fuel Pump, 0x335): missing
 00CDB8	0xCDB8 PT-CAN, message (status terminal requirement, 0x365): missing
-00CDB9	0xCDB9 PT-CAN, message (Status door sensors secured BN2000, 0x1E1): checksum wrong
-00CDBA	0xCDBA PT-CAN, message (Status door sensors secured BN2000, 0x1E1): missing
+00CDB9	0xCDB9 PT-CAN, message (secured door sensor status BN2000, 0x1E1): checksum wrong
+00CDBA	0xCDBA PT-CAN, message (secured door sensor status BN2000, 0x1E1): missing
 00CDBB	0xCDBB PT-CAN, message (status request EMF, 0x1FD): checksum wrong / examination Alive
 00CDBC	0xCDBC PT-CAN, message (status request EMF, 0x1FD): missing
 00CDBD	0xCDBD PT-CAN, message (operation button HDC, 0x31A): missing

@@ -27,9 +27,9 @@
 002A12	DMTL solenoid valve control
 002A13	DMTL leak diagnosis pump control
 002A15	DMTL, fine leak
-002A16	DMTL, Feinstleck
+002A16	DMTL, very small leak
 002A17	DMTL, system error
-002A18	DMTL, Heating: Control
+002A18	DMTL, Heating: control
 002A19	Tank ventilation valve actuation
 002A1A	Tank ventilation system function
 002A1B	filler cap
@@ -41,7 +41,7 @@
 002A2D	Low-pressure fuel system, fuel pressure
 002A3B	Valvetronic, actuator: the direction of rotation
 002A3C	Valvetronic relay control
-002A3D	Valvetronic servomotor: Control
+002A3D	Valvetronic servomotor: control
 002A40	Valvetronic, thermal overload protection
 002A41	Valvetronic, electrical overload protection
 002A45	Valvetronic servomotor: Plausibility
@@ -63,8 +63,8 @@
 002AA1	Camshaft sensor outlet signal
 002AA2	Intake camshaft sensor, gap loss
 002AA3	Camshaft sensor outlet gap loss
-002AA8	Variable suction control motor: Control
-002AA9	Variable intake system servomotor 2: Control
+002AA8	Variable suction control motor: control
+002AA9	Variable intake system servomotor 2: control
 002AAA	Variable intake system, plausibility
 002AAB	Variable intake system, self-diagnosis
 002AAC	Variable intake system 2, self-diagnosis
@@ -115,15 +115,15 @@
 002C6F	Lambda probe downstream of the catalyst, at full load signal
 002C70	Lambda probe downstream of the catalyst 2, signal at full load
 002C73	Lambda probe on the catalyst, signal
-002C74	Lambda probe downstream of the catalyst 2, Signal
+002C74	Lambda probe downstream of the catalyst 2, signal
 002C75	Lambda probe on the catalyst, signal
-002C76	Lambda probe downstream of the catalyst 2, Signal
+002C76	Lambda probe downstream of the catalyst 2, signal
 002C77	Lambda probe on the catalyst, signal
-002C78	Lambda probe downstream of the catalyst 2, Signal
+002C78	Lambda probe downstream of the catalyst 2, signal
 002C79	Lambda probe on the catalyst, signal
-002C7A	Lambda probe downstream of the catalyst 2, Signal
+002C7A	Lambda probe downstream of the catalyst 2, signal
 002C7B	Lambda probe on the catalyst, signal
-002C7C	Lambda probe downstream of the catalyst 2, Signal
+002C7C	Lambda probe downstream of the catalyst 2, signal
 002C7E	Lambda probe on the catalyst, trimming control
 002C7F	Lambda probe downstream of the catalyst 2, trimming control
 002C80	Lambda probe downstream of the catalyst, switching times
@@ -141,7 +141,7 @@
 002CEC	Throttle, caught briefly
 002CED	Throttle, stuck permanently
 002CEE	Throttle, stiff
-002CEF	Throttle, Control
+002CEF	Throttle, control
 002CF6	Throttle 1, plausibility to air mass
 002CF7	Throttle 2, plausibility to air mass
 002CF9	Throttle 1
@@ -159,7 +159,7 @@
 002D1E	Accelerator pedal module, pedal sensor 2, power supply
 002D1F	Accelerator pedal module, potentiometer pedal sensor, signal
 002D20	Accelerator pedal module, pedal sensor, plausibility between signal 1 and signal 2
-002D28	Differential pressure sensor, suction tube: Signal
+002D28	Differential pressure sensor, suction tube: signal
 002D29	Differential pressure sensor, intake manifold: Plausibility
 002D2A	Differential pressure sensor, intake manifold: Adaptation
 002D50	DME, internal error: monitoring cruise control
@@ -188,8 +188,8 @@
 002DCC	News of the ASC / DSC missing, ASC 1
 002DCD	News of the ASC / DSC missing ASC 3
 002DCE	News of the ASC / DSC missing ASC 4
-002DD0	Message of the instrument cluster is missing, I-Kombi 2
-002DD1	Message of the instrument cluster is missing, I-Kombi 3
+002DD0	Message of the instrument cluster is missing, instrument cluster 2
+002DD1	Message of the instrument cluster is missing, instrument cluster 3
 002DD2	News of the LWS-control device is missing, LWS
 002DD3	News of the SMG control unit is missing, SMG 1
 002DE0	Message of the electric fuel pump is missing, EKP
@@ -211,13 +211,13 @@
 002E83	Electric water pump, energy operation
 002E84	Electric water pump, communication
 002E85	Electric water pump, communication
-002E8B	Intelligent Battery Sensor, Signal
+002E8B	Intelligent Battery Sensor, signal
 002E8C	Intelligent battery sensor function
 002E8D	Intelligent battery sensor, signal transmission
 002E8E	Intelligent battery sensor, communication
-002E96	Generator, under excitation
+002E96	Alternator, under excitation
 002E97	generator
-002E98	Generator, communication
+002E98	Alternator, communication
 002E9F	Oil Condition Sensor
 002EA1	Oil condition sensor, communication
 002EAE	News of the nitrogen oxide sensor 1 is missing
@@ -227,9 +227,9 @@
 002EE0	Coolant temperature sensor signal
 002EE1	Coolant temperature sensor, plausibility
 002EE2	Coolant temperature sensor plausibility signal constant
-002EE3	Coolant temperature sensor, plausibility, Gradient
+002EE3	Coolant temperature sensor, plausibility, gradient
 002EEA	Temperature sensor radiator outlet, signal
-002EEB	Temperature sensor radiator outlet, plausibility, Gradient
+002EEB	Temperature sensor radiator outlet, plausibility, gradient
 002EEC	Temperature sensor radiator outlet, plausibility
 002EF4	Map-controlled thermostat, mechanics
 002EF5	Map-controlled thermostat, control
@@ -237,7 +237,7 @@
 002EFF	Electric fan, self-diagnosis
 002F08	Intake air temperature sensor signal
 002F09	Intake, plausibility
-002F0A	Ansauglufttemparatursensor, Signal
+002F0A	Intake air temperature sensor, signal
 002F0D	Radiator shutter, control, (GLF)
 002F0F	Radiator shutter, self-diagnosis (ALKS)
 002F12	Air compressor control
@@ -255,7 +255,7 @@
 002F76	Atmospheric pressure sensor signal
 002F77	Atmospheric pressure sensor, plausibility
 002F7B	Oil pressure switch, plausibility
-002F80	Motorabstellzeit, plausibility
+002F80	Engine off time, plausibility
 002F85	DME, internal fault: internal temperature sensor signal
 002F8F	Accelerator and brake pedal module, plausibility
 002F94	Fuel pump relay, control
@@ -321,7 +321,7 @@
 00CD9B	Message (vehicle mode, 315)
 00CD9C	Message (speed, 1A0)
 00CD9D	Message (transmission data, BA)
-00CD9E	Message (Getriebedaten2, 1A2)
+00CD9E	Message (transmission data2, 1A2)
 00CD9F	Message (mileage / range, 330)
 00CDA0	Message (terminal status, 130)
 00CDA1	Message (steering wheel angle, C4)

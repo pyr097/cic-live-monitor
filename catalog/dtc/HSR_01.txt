@@ -1,16 +1,16 @@
 022B00	Energiesparmode aktiv
 02FF2B	DM Test Application
 480380	Hardwarefehler Steuergerat
-480381	Uberwachung
+480381	Monitoring
 480382	Fahrgestellnummervergleich
 480383	Unterspannung Klemme 15n oder 30 (< 9 V)
 480384	Uberspannung Klemme 15n oder 30 (> 15 V)
 480385	Motorblockade
-480386	Codierdatenfehler
+480386	Coding data fault
 480387	Motorpositionssensor
 480388	Motorspannung, Motorstrom
 480389	Motorposition
-48038A	unbekannter Fehlerort
+48038A	Unknown fault location
 48038B	Selbsthemmungsuberwachung
 48038C	Kombinierte Lage- und Drehzahluberwachnung
 48038D	Spurstangenlagesensor
@@ -57,4 +57,4 @@ D3D40D	Botschaft (Radmoment Antrieb 1 von DME1) Fehler
 D3D40E	Botschaft (Ist Anzahl Geberflanken Rad von DSC) Fehler
 D3D40F	Botschaft (Drehmoment Kurbelwelle 1 von DME1) Fehler
 D3D410	Winkelfehler ICM
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

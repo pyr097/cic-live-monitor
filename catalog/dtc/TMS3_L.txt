@@ -1,92 +1,92 @@
 024100	Energiesparmode aktiv
-024108	Codierung: Steuergerat ist nicht codiert
-024109	Codierung: Fehler bei Codierdatentransaktion aufgetreten
-02410A	Codierung: Signatur der Codierdaten ungultig
-02410B	Codierung: Codierdaten passen nicht zum Fahrzeug
-02410C	Codierung: Unplausible Daten wahrend Codierdatentransaktion
-02410D	Codierung: Codierdaten nicht qualifiziert
-02FF41	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
-805C80	Akzentleuchte: Binningfehler
-805C81	Akzentleuchte: Einlernfehler
-805C82	Akzentleuchte: Kurzschluss Binning
-805C85	Akzentleuchte: Kurzschluss Temperatursensor
-805C86	Akzentleuchte: Leitungsunterbrechung Binning
-805C87	Akzentleuchte: Leitungsunterbrechung Temperatursensor
-805C88	Akzentleuchte: Strangspannung kleiner als Sollwert
+024108	Coding: control unit is not coded
+024109	Coding: error occurred during coding data transaction
+02410A	Coding: coding data signature invalid
+02410B	Coding: coding data do not match the vehicle
+02410C	Coding: implausible data during coding data transaction
+02410D	Coding: coding data not qualified
+02FF41	Dummy fault memory entry in component fault range, for test purposes only
+805C80	Accent light: binning error
+805C81	Accent light: teach-in error
+805C82	Accent light: binning short circuit
+805C85	Accent light: temperature sensor short circuit
+805C86	Accent light: binning open circuit
+805C87	Accent light: temperature sensor open circuit
+805C88	Accent light: string voltage below setpoint
 805C8A	Akzentleuchte: Strangstrom grosser als Sollwert
-805C8B	Akzentleuchte: Strangunterbrechung
-805C8C	Akzentleuchte: Ubertemperatur 2 (Abschaltung)
-805C8D	Akzentleuchte: Strangspannung grosser als Sollwert
+805C8B	Accent light: string open circuit
+805C8C	Accent light: overtemperature 2 (shutdown)
+805C8D	Accent light: string voltage above setpoint
 805C8E	Schrittmotortreiber Leuchtweitenregulierung: Low-Voltage-Warning (Warnung)
 805C8F	Schrittmotortreiber Leuchtweitenregulierung: High-Voltage-Warning (Warnung)
-805C90	Fahrtrichtungsanzeiger: Binningfehler
-805C91	Fahrtrichtungsanzeiger: Einlernfehler
-805C92	Fahrtrichtungsanzeiger: Kurzschluss Binning
-805C95	Fahrtrichtungsanzeiger: Kurzschluss Temperatursensor
-805C96	Fahrtrichtungsanzeiger: Leitungsunterbrechung Binning
-805C97	Fahrtrichtungsanzeiger: Leitungsunterbrechung Temperatursensor
-805C98	Fahrtrichtungsanzeiger: Strangspannung kleiner als Sollwert
+805C90	Turn indicator: binning error
+805C91	Turn indicator: teach-in error
+805C92	Turn indicator: binning short circuit
+805C95	Turn indicator: temperature sensor short circuit
+805C96	Turn indicator: binning open circuit
+805C97	Turn indicator: temperature sensor open circuit
+805C98	Turn indicator: string voltage below setpoint
 805C9A	Fahrtrichtungsanzeiger: Strangstrom grosser als Sollwert
-805C9B	Fahrtrichtungsanzeiger: Strangunterbrechung
-805C9C	Fahrtrichtungsanzeiger: Ubertemperatur 2 (Abschaltung)
-805C9D	Fahrtrichtungsanzeiger: Strangspannung grosser als Sollwert
-805C9E	Schrittmotortreiber Kurvenlicht: Low-Voltage-Warning (Warnung)
-805C9F	Schrittmotortreiber Kurvenlicht: High-Voltage-Warning (Warnung)
-805CA0	Seitenmarkierungsleuchte: Binningfehler
-805CA1	Seitenmarkierungsleuchte: Einlernfehler
-805CA2	Seitenmarkierungsleuchte: Kurzschluss Binning
-805CA5	Seitenmarkierungsleuchte: Kurzschluss Temperatursensor
-805CA6	Seitenmarkierungsleuchte: Leitungsunterbrechung Binning
-805CA7	Seitenmarkierungsleuchte: Leitungsunterbrechung Temperatursensor
-805CA8	Seitenmarkierungsleuchte: Strangspannung kleiner als Sollwert
+805C9B	Turn indicator: string open circuit
+805C9C	Turn indicator: overtemperature 2 (shutdown)
+805C9D	Turn indicator: string voltage above setpoint
+805C9E	Schrittmotortreiber Kurvenlicht: low-voltage warning
+805C9F	Schrittmotortreiber Kurvenlicht: high-voltage warning
+805CA0	Side marker light: binning error
+805CA1	Side marker light: teach-in error
+805CA2	Side marker light: binning short circuit
+805CA5	Side marker light: temperature sensor short circuit
+805CA6	Side marker light: binning open circuit
+805CA7	Side marker light: temperature sensor open circuit
+805CA8	Side marker light: string voltage below setpoint
 805CAA	Seitenmarkierungsleuchte: Strangstrom grosser als Sollwert
-805CAB	Seitenmarkierungsleuchte: Strangunterbrechung
-805CAC	Seitenmarkierungsleuchte: Ubertemperatur 2 (Abschaltung)
-805CAD	Seitenmarkierungsleuchte: Strangspannung grosser als Sollwert
-805CAE	Schrittmotortreiber BlendfreiesFernlicht: Low-Voltage-Warning (Warnung)
-805CAF	Schrittmotortreiber BlendfreiesFernlicht: High-Voltage-Warning (Warnung)
-805CB0	Tagfahrlicht: Binningfehler
-805CB1	Tagfahrlicht: Einlernfehler
+805CAB	Side marker light: string open circuit
+805CAC	Side marker light: overtemperature 2 (shutdown)
+805CAD	Side marker light: string voltage above setpoint
+805CAE	Schrittmotortreiber BlendfreiesFernlicht: low-voltage warning
+805CAF	Schrittmotortreiber BlendfreiesFernlicht: high-voltage warning
+805CB0	Daytime running light: binning error
+805CB1	Daytime running light: teach-in error
 805CB2	Tagfahrlicht: Funktion defekt
-805CB3	Tagfahrlicht: Kurzschluss Binning
-805CB6	Tagfahrlicht: Kurzschluss Temperatursensor
-805CB7	Tagfahrlicht: Leitungsunterbrechung Binning
-805CB8	Tagfahrlicht: Leitungsunterbrechung Temperatursensor
-805CB9	Tagfahrlicht: Strangspannung kleiner als Sollwert
+805CB3	Daytime running light: binning short circuit
+805CB6	Daytime running light: temperature sensor short circuit
+805CB7	Daytime running light: binning open circuit
+805CB8	Daytime running light: temperature sensor open circuit
+805CB9	Daytime running light: string voltage below setpoint
 805CBA	Tagfahrlicht: Strangstrom kleiner als Sollwert
 805CBB	Tagfahrlicht: Strangstrom grosser als Sollwert
-805CBC	Tagfahrlicht: Strangunterbrechung
-805CBD	Tagfahrlicht: Ubertemperatur 2 (Abschaltung)
-805CBE	Tagfahrlicht: Strangspannung grosser als Sollwert
+805CBC	Daytime running light: string open circuit
+805CBD	Daytime running light: overtemperature 2 (shutdown)
+805CBE	Daytime running light: string voltage above setpoint
 805CBF	FUSI Fehler Blinken
 805CC0	Plausibilisierungsfehler Blinken
-805CC1	Stellmotor Blendfreies Fernlicht: Kurzschluss an Wicklung 1
-805CC2	Stellmotor Blendfreies Fernlicht: Kurzschluss an Wicklung 1 nach Masse
-805CC3	Stellmotor Blendfreies Fernlicht: Kurzschluss an Wicklung 1 nach Plus
-805CC4	Stellmotor Blendfreies Fernlicht: Kurzschluss an Wicklung 2
-805CC5	Stellmotor Blendfreies Fernlicht: Kurzschluss an Wicklung 2 nach Masse
-805CC6	Stellmotor Blendfreies Fernlicht: Kurzschluss an Wicklung 2 nach Plus
-805CC7	Stellmotor Blendfreies Fernlicht: Leitungsunterbrechung an Wicklung 1
-805CC8	Stellmotor Blendfreies Fernlicht: Leitungsunterbrechung an Wicklung 2
-805CC9	Stellmotor Blendfreies Fernlicht: Ubertemperatur (Abschaltung)
-805CCA	Stellmotor Kurvenlicht: Kurzschluss an Wicklung 1
-805CCB	Stellmotor Kurvenlicht: Kurzschluss an Wicklung 1 nach Masse
-805CCC	Stellmotor Kurvenlicht: Kurzschluss an Wicklung 1 nach Plus
-805CCD	Stellmotor Kurvenlicht: Kurzschluss an Wicklung 2
-805CCE	Stellmotor Kurvenlicht: Kurzschluss an Wicklung 2 nach Masse
-805CCF	Stellmotor Kurvenlicht: Kurzschluss an Wicklung 2 nach Plus
-805CD0	Stellmotor Kurvenlicht: Leitungsunterbrechung an Wicklung 1
-805CD1	Stellmotor Kurvenlicht: Leitungsunterbrechung an Wicklung 2
-805CD2	Stellmotor Kurvenlicht: Ubertemperatur (Abschaltung)
-805CD3	Stellmotor Leuchtweitenregulierung: Kurzschluss an Wicklung 1
-805CD4	Stellmotor Leuchtweitenregulierung: Kurzschluss an Wicklung 1 nach Masse
-805CD5	Stellmotor Leuchtweitenregulierung: Kurzschluss an Wicklung 1 nach Plus
-805CD6	Stellmotor Leuchtweitenregulierung: Kurzschluss an Wicklung 2
-805CD7	Stellmotor Leuchtweitenregulierung: Kurzschluss an Wicklung 2 nach Masse
-805CD8	Stellmotor Leuchtweitenregulierung: Kurzschluss an Wicklung 2 nach Plus
-805CD9	Stellmotor Leuchtweitenregulierung: Leitungsunterbrechung an Wicklung 1
-805CDA	Stellmotor Leuchtweitenregulierung: Leitungsunterbrechung an Wicklung 2
-805CDB	Stellmotor Leuchtweitenregulierung: Ubertemperatur (Abschaltung)
+805CC1	Actuator motor, glare-free high beam: short circuit at winding 1
+805CC2	Actuator motor, glare-free high beam: short circuit at winding 1 to ground
+805CC3	Actuator motor, glare-free high beam: short circuit at winding 1 to positive
+805CC4	Actuator motor, glare-free high beam: short circuit at winding 2
+805CC5	Actuator motor, glare-free high beam: short circuit at winding 2 to ground
+805CC6	Actuator motor, glare-free high beam: short circuit at winding 2 to positive
+805CC7	Actuator motor, glare-free high beam: open circuit at winding 1
+805CC8	Actuator motor, glare-free high beam: open circuit at winding 2
+805CC9	Actuator motor, glare-free high beam: overtemperature (shutdown)
+805CCA	Actuator motor, cornering light: short circuit at winding 1
+805CCB	Actuator motor, cornering light: short circuit at winding 1 to ground
+805CCC	Actuator motor, cornering light: short circuit at winding 1 to positive
+805CCD	Actuator motor, cornering light: short circuit at winding 2
+805CCE	Actuator motor, cornering light: short circuit at winding 2 to ground
+805CCF	Actuator motor, cornering light: short circuit at winding 2 to positive
+805CD0	Actuator motor, cornering light: open circuit at winding 1
+805CD1	Actuator motor, cornering light: open circuit at winding 2
+805CD2	Actuator motor, cornering light: overtemperature (shutdown)
+805CD3	Actuator motor, headlight levelling: short circuit at winding 1
+805CD4	Actuator motor, headlight levelling: short circuit at winding 1 to ground
+805CD5	Actuator motor, headlight levelling: short circuit at winding 1 to positive
+805CD6	Actuator motor, headlight levelling: short circuit at winding 2
+805CD7	Actuator motor, headlight levelling: short circuit at winding 2 to ground
+805CD8	Actuator motor, headlight levelling: short circuit at winding 2 to positive
+805CD9	Actuator motor, headlight levelling: open circuit at winding 1
+805CDA	Actuator motor, headlight levelling: open circuit at winding 2
+805CDB	Actuator motor, headlight levelling: overtemperature (shutdown)
 805CE1	DWA Blinken: Funktion defekt
 805CE3	Fernlicht/Lichthupe: Funktion defekt
 805CE4	Fernlichtblinken: Funktion defekt
@@ -97,8 +97,8 @@
 805CEB	Standlicht: Funktion defekt
 805CEC	Uberfallalarm: Funktion defekt
 805CEE	Welcome Light: Funktion defekt
-805CF0	Uberspannung erkannt
-805CF1	Unterspannung erkannt
+805CF0	Overvoltage detected
+805CF1	Undervoltage detected
 805CF2	Steuergerat: Temperatursensor defekt
 805CF3	Steuergerat: Ubertemperatur 2
 805CF5	Verbauorterkennung unplausibel
@@ -110,11 +110,11 @@
 805CFC	Funktion Tagfahrlicht: Fremdfehler
 805CFD	Kurvenlicht: Notprogramm
 805CFE	Kurvenlicht: Sensorflanke fehlt
-805CFF	Sensoren: Uberspannung erkannt
-805D00	Sensoren: Unterspannung erkannt
+805CFF	Sensors: overvoltage detected
+805D00	Sensors: undervoltage detected
 805D01	Sensorversorgung: Storimpulse
-805D02	Schrittmotortreiber: Unterspannung erkannt
-805D03	Schrittmotortreiber: Uberspannung erkannt
+805D02	Schrittmotortreiber: undervoltage detected
+805D03	Schrittmotortreiber: overvoltage detected
 805D04	LIN defekt
 805D0B	LED Einlernvorgang: FRAZ_SYNC inaktiv
 805D0C	LED Einlernvorgang: Maximale Zeit ereicht
@@ -125,8 +125,8 @@
 805D11	Spannungsversorgung LED-DC/DC-Wandler gestort
 805D12	Spannungsversorgung TFL-DC/DC-Wandler gestort
 D94514	B2-CAN Control Module Bus OFF
-D94BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
-D95400	Botschaft (Blinken): Timeout
+D94BFF	Dummy fault memory entry in network fault range, for test purposes only
+D95400	Message (Blinken): timeout
 D95401	Botschaft (Steuerung_Licht_aussen 2): Timeout
 D95402	Botschaft (Steuerung_Licht_aussen): Timeout
 D96C00	Signal (Status_Blinken): ungultig
@@ -144,4 +144,4 @@ D96C0D	Signal (Steuerung_Funktion_Tagfahrlicht): ungultig
 D96C0E	Signal (Steuerung_Helligkeitswert_Licht_Aussen): ungultig
 D96C0F	Signal (Status_Blinken_STOP): ungultig
 D96C10	Signal (Takt_Blinken): ungultig
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

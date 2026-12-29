@@ -16,8 +16,8 @@
 009CB7	LWR-Treiberfehler
 009CB8	Kurzschlussfehler
 009CB9	Batterie tiefentladen
-009CBA	Tiefentladungsschutz der Batterie: Abschaltung Standlicht
-009CBB	Tiefentladungsschutz der Batterie: Abschaltung Parklicht
+009CBA	Battery deep discharge protection: side light shutdown
+009CBB	Battery deep discharge protection: parking light shutdown
 009CBC	Kommunikation mit StepperMoterBox links gestoert
 009CBD	Kommunikation mit StepperMoterBox rechts gestoert
 009CBE	Achtung: Elektronik am linken Scheinwerfer (SMC) meldet Fehler
@@ -30,24 +30,24 @@
 009CC5	RLS: NoResponse
 009CC6	Alive-Signal vom ALC-System fehlt
 009CC7	Tagfahrlichtsperre aktiv
-009CC8	LED-Hauptlicht-Modul (LHM) links: Fehler Steuergerateintern
-009CC9	LED-Hauptlicht-Modul (LHM) rechts: Fehler Steuergerateintern
+009CC8	LED main light module (LHM) left: control unit internal fault
+009CC9	LED main light module (LHM) right: control unit internal fault
 009CCA	LED-Hauptlicht-Modul (LHM) links: Defekt LED Abblendlicht
 009CCB	LED-Hauptlicht-Modul (LHM) rechts: Defekt LED Abblendlicht
 009CCC	LED-Hauptlicht-Modul (LHM) links: Defekt LED Fernlicht
 009CCD	LED-Hauptlicht-Modul (LHM) rechts: Defekt LED Fernlicht
-009CCE	LED-Hauptlicht-Modul (LHM) links: Fehler Hardwarekodierung LED-Binnings
-009CCF	LED-Hauptlicht-Modul (LHM) rechts: Fehler Hardwarekodierung LED-Binnings
-009CD0	LED-Hauptlicht-Modul (LHM) links: Kommunikationsfehler Thermomanagement
-009CD1	LED-Hauptlicht-Modul (LHM) rechts: Kommunikationsfehler Thermomanagement
+009CCE	LED main light module (LHM) left: LED binning hardware coding error
+009CCF	LED main light module (LHM) right: LED binning hardware coding error
+009CD0	LED main light module (LHM) left: thermal management communication fault
+009CD1	LED main light module (LHM) right: thermal management communication fault
 009CD2	LED-Hauptlicht-Modul (LHM) links: Ubertemperatur Scheinwerfer links
 009CD3	LED-Hauptlicht-Modul (LHM) rechts: Ubertemperatur Scheinwerfer rechts
 009CD4	LED-Hauptlicht-Modul (LHM) links: Defekt Lufter 1
 009CD5	LED-Hauptlicht-Modul (LHM) rechts: Defekt Lufter 1
 009CD6	LED-Hauptlicht-Modul (LHM) links: Defekt Lufter 2
 009CD7	LED-Hauptlicht-Modul (LHM) rechts: Defekt Lufter 2
-009CD8	LED-Hauptlicht-Modul (LHM) links: Defekt Temperatursensor
-009CD9	LED-Hauptlicht-Modul (LHM) rechts: Defekt Temperatursensor
+009CD8	LED main light module (LHM) left: temperature sensor defective
+009CD9	LED main light module (LHM) right: temperature sensor defective
 009CDA	LED-Hauptlicht-Modul (LHM) links: Unterspannung LHM links
 009CDB	LED-Hauptlicht-Modul (LHM) rechts: Unterspannung LHM rechts
 009CDC	LED-Hauptlicht-Modul (LHM) links: Fehler Kl. 30b am LHM links
@@ -92,7 +92,7 @@
 00A8C7	Bi-Xenonklappe defekt
 00E504	Bus Leitungsfehler K-CAN
 00E507	Bus Kommunikationsfehler K-CAN
-00E50B	Bus Kommunikationsfehler PT-CAN
+00E50B	PT-CAN bus communication fault
 00E514	Telegramm Lenkwinkel Timeout
 00E515	Telegramm Status-AHM Timeout
 00E516	Telegramm Bedienung Lenkstock Timeout
@@ -103,4 +103,4 @@
 00E51B	Telegramm Klemmenstatus Timeout
 00E51C	Telegramm Fernlichtassistent Timeout
 00E51D	Telegramm Lenkwinkel Timeout PT-CAN
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

@@ -3,7 +3,7 @@
 005D4E	Proportionalventil VA
 005D4F	Proportionalventil HA
 005D50	Versorgung Drucksensor VA
-005D51	Versorgung Drucksensor HA
+005D51	Rear axle pressure sensor supply
 005D52	Versorgung Schaltstellungssensor
 005D53	Versorgung Querbeschleunigungssensor
 005D54	Lernen Drucksensor VA
@@ -18,7 +18,7 @@
 005D60	Oelstandsensor
 005D61	KL30 ARS-SG
 005D62	ECU intern
-005D64	Codierdatenfehler
+005D64	Coding data fault
 005D65	Status Richtungsventil
 005D67	Konsistenz Fahrgestellnummer
 005D69	Fehlerspeicher defekt

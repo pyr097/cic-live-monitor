@@ -1,7 +1,7 @@
 00612C	Hardware failure Steuergeraet
 00612D	Hydraulikoeltemperatur
 00612E	VIN comparison
-00612F	Codierdatenfehler
+00612F	Coding data fault
 006130	Boot or Flash error MPC
 006131	Flash operation or error NEC
 006132	redundant driver steering angle above
@@ -21,7 +21,7 @@
 006141	Motordynamikueberwachung
 006142	ECO-valve in the SGM
 006143	Servo valve in SGM
-006144	Selbsthemmungsueberwachung
+006144	Self-locking monitoring
 006145	no monitoring of the angle sum relationship
 006146	Engine temperature sensor
 006147	Sensor supply steering angle wheel (total steering angle)

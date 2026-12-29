@@ -16,7 +16,7 @@
 800A13	Kamera Rollwinkelfehler
 800A20	Kamera Empfindlichkeitsanderung
 800A21	CAM: SPC failed
-800A22	Steuergerat interner Fehler
+800A22	Control unit internal fault
 800A23	ECU: VIN_INCORRECT
 800AB1	coding_event_not_coded
 800AB2	coding_event_transaction_failed
@@ -31,7 +31,7 @@ E06C01	Signal(19Fh) ungultig empfangen: Giergeschwindigkeit_Fahrzeug
 E06C02	Signal(1A1h) ungultig empfangen: Geschwindigkeit_Fahrzeug_Schwerpunkt
 E06C03	Signal(1EEh) ungultig empfangen: Bedienung_Lenkstocktaster
 E06C04	Signal(2A6h) ungultig empfangen: Bedienung_Wischertaster, Bedienung_Wischerpotentiometer
-E06C05	Signal(2CAh) ungultig empfangen: Temperatur_Aussen
+E06C05	Signal(2CAh) ungultig empfangen: outside temperature
 E06C06	Signal(278h) ungultig empfangen: Index_Segment_Nav-Graph, Index_Vater-Segment_Nav-Graph, Begrenzung_Geschwindigkeit_Nav-Graph
 E06C07	Signal(301h) ungultig empfangen: Ist_Lenkwinkel_Fahrer
 E06C08	Signal(330h) ungultig empfangen: Wegstrecke_Kilometer
@@ -97,4 +97,4 @@ E0D415	Botschaft(328h, Relativzeit):Ausfall
 E0D416	Botschaft(3A0h, Fahrzeugzustand):Ausfall
 E0D417	Botschaft(348h, Ubereinstimmung Navigationsgraph):Ausfall
 E0D418	Botschaft(27Ah NAV_GRAPH_SYNC (including Kill-all):Ausfall
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

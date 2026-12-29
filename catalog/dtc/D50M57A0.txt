@@ -24,15 +24,15 @@
 003F25	boost air hose monitoring
 003F30	(0193) rail pressure sensor
 003F31	(0192) rail pressure sensor
-003F35	boost air hose monitoring im Leerlauf
+003F35	Charge air hose monitoring at idle
 003F40	(3000) rail pressure sensor Offset-Test
 003F41	(3001) rail pressure sensor Offset-Test
-003F48	Redundante Auswertung break-light-/break-test-switch
+003F48	Redundant evaluation brake light/brake test switch
 003F50	(0503) driving speed signal
 003F51	driving speed signal
 003F52	driving speed signal
 003F53	(0501) driving speed signal
-003F62	(0500) driving speed signal ueber CAN
+003F62	(0500) driving speed signal via CAN
 003F70	input-air temperature sensor
 003F71	input-air temperature sensor
 003F72	input-air temperature sensor
@@ -63,20 +63,20 @@
 004040	DFP for SRC error of Tank 1 (nv)
 004041	DFP for SRC error of Tank 1 (nv)
 004042	DFP for SRC error of Tank 1 (nv)
-004060	(2229) Umgebungsdrucksensor (implemented in ECU)
-004061	(2228) Umgebungsdrucksensor (implemented in ECU)
-004062	Umgebungsdrucksensor (implemented in ECU)
-004063	(2227) Umgebungsdrucksensor (implemented in ECU)
+004060	(2229) ambient pressure sensor (implemented in ECU)
+004061	(2228) ambient pressure sensor (implemented in ECU)
+004062	Ambient pressure sensor (implemented in ECU)
+004063	(2227) ambient pressure sensor (implemented in ECU)
 004072	clutch switch
 004073	clutch switch
-004082	break-light-/break-test-switch
-004083	break-light-/break-test-switch
+004082	Brake light/brake test switch
+004083	Brake light/brake test switch
 004093	Sicherheitsfall
-0040E0	Generator
+0040E0	Alternator
 004112	Fault path of air condition power stage (nv)
 004113	Fault path of air condition power stage (nv)
-004120	DDE-main-relais
-004121	DDE-main-relais
+004120	DDE main relay
+004121	DDE main relay
 004130	(1425) twist flap
 004141	(1426) twist flap
 004152	(1427) twist flap
@@ -119,38 +119,38 @@
 0041F2	electric fan
 0041F3	electric fan
 004203	glow control unit
-004211	Glow plug zylinder 1
-004212	Glow plug zylinder 1
-004213	Glow plug zylinder 1
-004221	Glow plug zylinder 2
-004222	Glow plug zylinder 2
-004223	Glow plug zylinder 2
-004231	Glow plug zylinder 3
-004232	Glow plug zylinder 3
-004233	Glow plug zylinder 3
-004241	Glow plug zylinder 4
-004242	Glow plug zylinder 4
-004243	Glow plug zylinder 4
-004251	Glow plug zylinder 5
-004252	Glow plug zylinder 5
-004253	Glow plug zylinder 5
-004261	Glow plug zylinder 6
-004262	Glow plug zylinder 6
-004263	Glow plug zylinder 6
-004271	Glow plug zylinder 7
-004272	Glow plug zylinder 7
-004273	Glow plug zylinder 7
-004281	Glow plug zylinder 8
-004282	Glow plug zylinder 8
-004283	Glow plug zylinder 8
+004211	Glow plug cylinder 1
+004212	Glow plug cylinder 1
+004213	Glow plug cylinder 1
+004221	Glow plug cylinder 2
+004222	Glow plug cylinder 2
+004223	Glow plug cylinder 2
+004231	Glow plug cylinder 3
+004232	Glow plug cylinder 3
+004233	Glow plug cylinder 3
+004241	Glow plug cylinder 4
+004242	Glow plug cylinder 4
+004243	Glow plug cylinder 4
+004251	Glow plug cylinder 5
+004252	Glow plug cylinder 5
+004253	Glow plug cylinder 5
+004261	Glow plug cylinder 6
+004262	Glow plug cylinder 6
+004263	Glow plug cylinder 6
+004271	Glow plug cylinder 7
+004272	Glow plug cylinder 7
+004273	Glow plug cylinder 7
+004281	Glow plug cylinder 8
+004282	Glow plug cylinder 8
+004283	Glow plug cylinder 8
 004293	internal ECU 16
-0042B1	glow relais (nv)
-0042B2	glow relais (nv)
-0042B5	Drehzahlueberwachung
-0042C0	oil-pressure indicator lamp
-0042C1	oil-pressure indicator lamp
-0042C2	oil-pressure indicator lamp
-0042C3	oil-pressure indicator lamp
+0042B1	Glow relay (nv)
+0042B2	Glow relay (nv)
+0042B5	Speed monitoring
+0042C0	Oil pressure indicator lamp
+0042C1	Oil pressure indicator lamp
+0042C2	Oil pressure indicator lamp
+0042C3	Oil pressure indicator lamp
 0042C7	monitoring ZMS Oszillation
 0042D0	Power Stage fault status for MIL (nv)
 0042D1	Power Stage fault status for MIL (nv)
@@ -166,9 +166,9 @@
 004333	rail-pressure-regulation-valve
 004340	rail-pressure-regulation-valve
 004351	(0091) rail-pressure-regulation-valve
-004360	Stromregelung fuer rail-pressure-regulation-valve
-004361	Stromregelung fuer rail-pressure-regulation-valve
-004362	Stromregelung fuer rail-pressure-regulation-valve
+004360	Current control for rail pressure control valve
+004361	Current control for rail pressure control valve
+004362	Current control for rail pressure control valve
 004378	rail-pressure-regulation-valve test (nv)
 004382	rail-pressure-regulation-valve Stellertest
 004390	(1246) boost air temperature sensor
@@ -228,8 +228,8 @@
 004451	injector cylinder 5
 004452	injector cylinder 5
 004453	injector cylinder 5
-004457	message (LENKRADWINKEL, 0xC4)
-004458	message (LENKRADWINKEL, 0xC4)
+004457	Message (steering wheel angle, 0xC4)
+004458	Message (steering wheel angle, 0xC4)
 00445A	injector cylinder 5_1
 00445B	injector cylinder 5_1
 00445C	(0205) injector cylinder 5_1
@@ -264,14 +264,14 @@
 0044C0	number of wanted fuel injections limited
 0044C1	number of wanted fuel injections limited
 0044C2	number of wanted fuel injections limited
-0044D0	Generator
-0044D2	Generator
-0044D3	Generator
-0044E2	Generator
-0044E3	Generator
+0044D0	Alternator
+0044D2	Alternator
+0044D3	Alternator
+0044E2	Alternator
+0044E3	Alternator
 0044F0	plausibility rail-pressure pressure regulated (nv)
-004501	(0401) exhaust recirculation regulation
-004507	(0402) exhaust recirculation regulation
+004501	(0401) exhaust recirculation control
+004507	(0402) exhaust recirculation control
 004512	thermical sensor of oil level
 004513	thermical sensor of oil level
 004521	(1296) manifold pressure regulation
@@ -280,7 +280,7 @@
 004560	(3002) plausibility rail-pressure volume regulated
 004570	plausibility rail-pressure volume regulated
 004580	(3003) plausibility rail-pressure volume regulated
-004587	Kraftstofffilter
+004587	Fuel filter
 004590	plausibility rail-pressure volume regulated
 0045A0	(3004) plausibility rail-pressure volume regulated
 0045C0	plausibility rail-pressure volume regulated (nv)
@@ -323,9 +323,9 @@
 004712	internal ECU 8
 004713	internal ECU 8
 004723	internal ECU 9
-004730	volume-check-valve Stromregelung
-004731	volume-check-valve Stromregelung
-004732	volume-check-valve Stromregelung
+004730	Volume control valve current control
+004731	Volume control valve current control
+004732	Volume control valve current control
 004740	internal ECU 11
 004750	internal ECU 12
 004753	internal ECU 12
@@ -351,22 +351,22 @@
 004830	input-air temperature sensor
 004831	input-air temperature sensor
 004832	input-air temperature sensor
-004841	(1491) exhaust recirculation regulation 2
-004850	(1492) exhaust recirculation regulation 2
+004841	(1491) exhaust recirculation control 2
+004850	(1492) exhaust recirculation control 2
 004863	driving speed regulation
-004870	Aussetzerkennung in mehreren Zylindern
-004880	Aussetzerkennung Zylinder 1
-004890	Aussetzerkennung Zylinder 2
+004870	Misfire detection in several cylinders
+004880	Misfire detection cylinder 1
+004890	Misfire detection cylinder 2
 0048F2	CAN Bus A
 0048F3	CAN Bus A
 004900	torque intervention DSC (nv)
 004912	(3200) CAN Bus B
 004913	(3201) CAN Bus B
-004920	torque intervention Getriebe (nv)
-004930	Aussetzerkennung Zylinder 3
-004940	Aussetzerkennung Zylinder 4
-004950	Aussetzerkennung Zylinder 5
-004960	Aussetzerkennung Zylinder 6
+004920	Transmission torque intervention (nv)
+004930	Misfire detection cylinder 3
+004940	Misfire detection cylinder 4
+004950	Misfire detection cylinder 5
+004960	Misfire detection cylinder 6
 004991	message (STAT_KOMBI, 0x1B4)
 004992	message (STAT_KOMBI, 0x1B4)
 004993	message (STAT_KOMBI, 0x1B4)
@@ -403,8 +403,8 @@
 004AE1	E-box fan
 004AE2	E-box fan
 004AE3	E-box fan
-004AF0	ECU temperaturefuehler
-004AF1	ECU temperaturefuehler
+004AF0	ECU temperature sensor
+004AF1	ECU temperature sensor
 004B00	ECU temperature
 004B10	(1278) engine-roughness regulator
 004B11	(1279) engine-roughness regulator
@@ -429,9 +429,9 @@
 004BC0	(0102) air mass sensor
 004BC1	(0103) air mass sensor
 004BC2	(0101) air mass sensor
-004BC5	input-air temperature sensor (Referenzsignal fuer air mass sensor)
-004BC6	input-air temperature sensor (Referenzsignal fuer air mass sensor)
-004BC7	input-air temperature sensor (Referenzsignal fuer air mass sensor)
+004BC5	input-air temperature sensor (reference signal for air mass sensor)
+004BC6	input-air temperature sensor (reference signal for air mass sensor)
+004BC7	input-air temperature sensor (reference signal for air mass sensor)
 004BD2	torque requirement ARS
 004BD5	engine bearing
 004BD6	engine bearing
@@ -464,10 +464,10 @@
 004C23	message (TORQUE_DSC, 0xB6)
 004C27	message (VELOCITY, 0x1A0)
 004C28	message (VELOCITY, 0x1A0)
-004C40	Partikelfilterheizung
-004C41	Partikelfilterheizung
-004C42	Partikelfilterheizung
-004C43	Partikelfilterheizung
+004C40	Particulate filter heater
+004C41	Particulate filter heater
+004C42	Particulate filter heater
+004C43	Particulate filter heater
 004C71	fault path for the additive tank component driver
 004C80	MFC error path for Misfire cylinder 6 (nv)
 004C90	MFC error path for Misfire cylinder 7 (nv)

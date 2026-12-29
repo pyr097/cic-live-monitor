@@ -1,27 +1,27 @@
 022400	Energiesparmode aktiv
-022408	Codierung: Steuergerat ist nicht codiert
-022409	Codierung: Fehler bei Codierdatentransaktion aufgetreten
-02240A	Codierung: Signatur der Codierdaten ungultig
-02240B	Codierung: Codierdaten passen nicht zum Fahrzeug
-02240C	Codierung: Unplausible Daten wahrend Codierdatentransaktion
-02FF24	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
-805000	Verdeck, Position Dachpaket/Verdeck aufgestellt, VSW 1.1 : Unterbrechung oder Kurzschluss
+022408	Coding: control unit is not coded
+022409	Coding: error occurred during coding data transaction
+02240A	Coding: coding data signature invalid
+02240B	Coding: coding data do not match the vehicle
+02240C	Coding: implausible data during coding data transaction
+02FF24	Dummy fault memory entry in component fault range, for test purposes only
+805000	Verdeck, Position Dachpaket/Verdeck aufgestellt, VSW 1.1 : open circuit or short circuit
 805001	Verdeck, Position Dachpaket/Verdeck aufgestellt, VSW 1.1 : Signal ungultig
-805002	Verdeck, Position Dachpaket/Verdeck abgelegt, VSW 1.2 : Unterbrechung oder Kurzschluss
+805002	Verdeck, Position Dachpaket/Verdeck abgelegt, VSW 1.2 : open circuit or short circuit
 805003	Verdeck, Position Dachpaket/Verdeck abgelegt, VSW 1.2 : Signal ungultig
 805004	Verdeck, Dampfung Dachteil schliessen, VSW 2.3 : Unterbrechung oder Kurzschluss
 805005	Verdeck, Dampfung Dachteil schliessen, VSW 2.3 : Signal ungultig
 805006	Verdeck, Dampfung Dachteil offnen, VSW 2.4 : Unterbrechung oder Kurzschluss
 805007	Verdeck, Dampfung Dachteil offnen, VSW 2.4 : Signal ungultig
-805008	Verdeck, Verriegelung Windlauf verriegelt, VSW 4.1 : Unterbrechung oder Kurzschluss
-805009	Verdeck, Verriegelung Windlauf verriegelt, VSW 4.1 : Signal ungultig
+805008	Convertible top, cowl panel lock locked, VSW 4.1 : open circuit or short circuit
+805009	Convertible top, cowl panel lock locked, VSW 4.1 : signal invalid
 80500A	Verdeck, Verriegelung Windlauf entriegelt, VSW 4.2 : Unterbrechung oder Kurzschluss
 80500B	Verdeck, Verriegelung Windlauf entriegelt, VSW 4.2 : Signal ungultig
-80500C	Verdeck, Verdeckklappe geschlossen, VSW 5.1 : Unterbrechung oder Kurzschluss
-80500D	Verdeck, Verdeckklappe geschlossen, VSW 5.1 : Signal ungultig
-80500E	Verdeck, Verdeckklappe/Beladehilfe offen, VSW 5.2 : Unterbrechung oder Kurzschluss
-80500F	Verdeck, Verdeckklappe/Beladehilfe offen, VSW 5.2 : Signal ungultig
-805010	Verdeck, gedampftes Heckmodul, VSW 5.3 : Unterbrechung oder Kurzschluss
+80500C	Convertible top, convertible top lid closed, VSW 5.1 : open circuit or short circuit
+80500D	Convertible top, convertible top lid closed, VSW 5.1 : signal invalid
+80500E	Convertible top, convertible top lid/loading aid open, VSW 5.2 : open circuit or short circuit
+80500F	Convertible top, convertible top lid/loading aid open, VSW 5.2 : signal invalid
+805010	Verdeck, gedampftes Heckmodul, VSW 5.3 : open circuit or short circuit
 805011	Verdeck, gedampftes Heckmodul, VSW 5.3 : Signal ungultig
 805012	Verdeck, Koppelverschluss rechts geschlossen, VSW 6.1 : Unterbrechung oder Kurzschluss
 805013	Verdeck, Koppelverschluss rechts geschlossen, VSW 6.1 : Signal ungultig
@@ -46,18 +46,18 @@
 805026	Verdeck, Position Dachpaket abgelegt links, VSW 1.4 : Unterbrechung oder Kurzschluss
 805027	Verdeck, Position Dachpaket abgelegt links, VSW 1.4 : Signal ungultig
 80503C	Temperatursensor Hydraulikpumpe: Unterbrechung oder Kurzschluss
-80503F	Verdeckstecker nicht gesteckt
+80503F	Convertible top connector not plugged in
 805040	Versorgungsspannung der Positionssensoren Verdeckstecker: Kurzschluss
 805041	Versorgungsspannung der Positionssensoren Karosseriestecker: Kurzschluss
 805042	Versorgungsspannung der Endlagensensoren Verdeckstecker: Kurzschluss
 805043	Versorgungsspannung der Endlagensensoren Karosseriestecker: Kurzschluss
-805045	Klemme 30 Spannung fehlerhaft
+805045	Terminal 30 voltage faulty
 805046	Fusspunkt Endlagensensoren wegen KS +Ub eines Sensors zum Schutz der Messwiderstande abgeschaltet
 805047	Fusspunkt Positionssensoren wegen KS +Ub eines Sensors zum Schutz der Messwiderstande abgeschaltet
-805048	Verdeckschalter Zu: Unterbrechung oder Kurzschluss nach Minus
-805049	Verdeckschalter Zu: Kurzschluss nach Plus
-80504A	Verdeckschalter Auf: Unterbrechung oder Kurzschluss nach Minus
-80504B	Verdeckschalter Auf: Kurzschluss nach Plus
+805048	Convertible top switch close: open circuit or short circuit to negative
+805049	Convertible top switch close: short circuit to positive
+80504A	Convertible top switch open: open circuit or short circuit to negative
+80504B	Convertible top switch open: short circuit to positive
 80504F	Masse-Schalter (Bedientaster, SCA-Kontakte, Verdeckkastenboden): Kurzschluss nach Plus
 805050	Kontakte Softcloseautomatik links unplausibel
 805051	Kontakte Softcloseautomatik rechts unplausibel
@@ -66,62 +66,62 @@
 805054	Beladehilfstaster Zu: Unterbrechung oder Kurzschluss nach Minus
 805055	Beladehilfstaster Zu: Kurzschluss nach Plus
 805056	Beladehilfstaster Zu: Signal ungultig
-805057	Beladehilfstaster Auf: Unterbrechung oder Kurzschluss nach Minus
-805058	Beladehilfstaster Auf: Kurzschluss nach Plus
+805057	Beladehilfstaster Auf: open circuit or short circuit to negative
+805058	Beladehilfstaster Auf: short circuit to positive
 805059	Beladehilfstaster Auf: Signal ungultig
-805060	Ventil V1: Unterbrechung oder Kurzschluss
-805061	Ventil V2: Unterbrechung oder Kurzschluss
-805062	Ventil V3: Unterbrechung oder Kurzschluss
-805063	Ventil V4: Unterbrechung oder Kurzschluss
-805064	Ventil V5: Unterbrechung oder Kurzschluss
-805065	Ventil V6: Unterbrechung oder Kurzschluss
-805067	Relais PM1: Unterbrechung oder Kurzschluss
-805068	Relais PM2: Unterbrechung oder Kurzschluss
-80506F	Verriegelungsmotor Windlauf: Unterbrechung oder Kurzschluss
+805060	Ventil V1: open circuit or short circuit
+805061	Ventil V2: open circuit or short circuit
+805062	Ventil V3: open circuit or short circuit
+805063	Ventil V4: open circuit or short circuit
+805064	Ventil V5: open circuit or short circuit
+805065	Ventil V6: open circuit or short circuit
+805067	Relais PM1: open circuit or short circuit
+805068	Relais PM2: open circuit or short circuit
+80506F	Verriegelungsmotor Windlauf: open circuit or short circuit
 805073	Softcloseautomatik Heckklappe: Kurzschluss
 805075	Softcloseautomatik Heckklappe links: Unterbrechung
 805076	Softcloseautomatik Heckklappe rechts: Unterbrechung
 805077	Umschaltung Beladehilfe links: Unterbrechung
 805078	Umschaltung Beladehilfe rechts: Unterbrechung
-805080	Speicherfehler RAM
-805081	Speicherfehler ROM
-805082	Funktionseinschrankung: Motorstartautomatik aktiv
-805083	Funktionseinschrankung: Standverbraucherabschaltung aktiv
+805080	RAM memory error
+805081	ROM memory error
+805082	Functional restriction: Motorstartautomatik aktiv
+805083	Functional restriction: stationary consumer cut-off active
 805084	Geschwindigkeit in Zwischenposition zu hoch
-805085	Funktionseinschrankung: Aussentemperatur zu niedrig
-805086	Funktionseinschrankung: Fensterheberposition unbekannt
-805087	Funktionseinschrankung: Geschwindigkeit zu hoch
-805088	Funktionseinschrankung: Heckklappe offen
-805089	Funktionseinschrankung: Unbekannte Dachposition
-80508A	Funktionseinschrankung: ID-Geber hat Nahbereich verlassen
-80508B	Funktionseinschrankung: Verdeckkastenboden nicht abgesenkt
-80508C	Funktionseinschrankung: Wiederholsperre Hydraulikpumpe
-80508D	Funktionseinschrankung: Wiederholsperre Verriegelungsmotor
-80508E	Funktionseinschrankung: Uberlastschutz Ventile
+805085	Functional restriction: outside temperature too low
+805086	Functional restriction: Fensterheberposition unbekannt
+805087	Functional restriction: speed too high
+805088	Functional restriction: tailgate open
+805089	Functional restriction: Unbekannte Dachposition
+80508A	Functional restriction: ID transmitter has left the close range
+80508B	Functional restriction: convertible top compartment floor not lowered
+80508C	Functional restriction: hydraulic pump repeat lockout
+80508D	Functional restriction: Wiederholsperre Verriegelungsmotor
+80508E	Functional restriction: Uberlastschutz Ventile
 80508F	Funktionseinschrankung: Zeituberschreitung Freigabe SHD/CVM/CTM
-805090	Funktionseinschrankung: Zeituberschreitung beim Ablegen-Ausheben des Verdecks
-805091	Funktionseinschrankung: Zeituberschreitung beim Ent-Verriegeln
-805092	Zeituberschreitung beim Offnen-Schliessen der Verdeckklappe
+805090	Functional restriction: timeout while stowing/raising the convertible top
+805091	Functional restriction: timeout while unlocking/locking
+805092	Timeout while opening/closing the convertible top lid
 805093	Zeituberschreitung beim Packen-Entpacken der Dachschalen
 805094	Zeituberschreitung beim Offnen-Schliessen des Koppelverschlusses
 805095	Funktionseinschrankung wegen Unterspannung
 805096	Funktionseinschrankung wegen Uberspannung
 805097	Zeituberschreitung beim Dampfen des Heckmoduls
-805098	Uberspannung erkannt
-805099	Unterspannung erkannt
+805098	Overvoltage detected
+805099	Undervoltage detected
 80509A	Funktionseinschrankung: Fehlbeladung Kofferraum
 80509B	Funktionseinschrankung: Querbeschleunigung zu hoch in Zwischenstellung
 80509D	Zeituberschreitung beim Umschalten des Gelenks Beladehilfe
 80509E	Haltezeit Heckmodul abgelaufen
 D20468	BODY-CAN Control Module Bus OFF
-D20BFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
-D21400	Ausfall Botschaft GESCHWINDIGKEIT
-D21401	Ausfall Botschaft KLEMMEN
-D21402	Ausfall Botschaft POWERMGMT_CTR_COS
+D20BFF	Dummy fault memory entry in network fault range, for test purposes only
+D21400	GESCHWINDIGKEIT message failed
+D21401	KLEMMEN message failed
+D21402	POWERMGMT_CTR_COS message failed
 D21403	Botschaft (Steuerung Fensterheber FAT, 0xFA) fehlt, Empfanger CTM, Sender FEM
-D21404	Ausfall Botschaft CTR_FH_SHD_ZENTRALE
-D21405	Ausfall Botschaft STAT_ZV_KLAPPEN
-D21406	Ausfall Botschaft A_TEMP
-D21407	Ausfall Botschaft DT_PT_2
+D21404	CTR_FH_SHD_ZENTRALE message failed
+D21405	STAT_ZV_KLAPPEN message failed
+D21406	A_TEMP message failed
+D21407	DT_PT_2 message failed
 D21408	Ausfall Botschaft Fahrzeugzustand
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

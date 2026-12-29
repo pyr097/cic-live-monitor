@@ -15,8 +15,8 @@
 800B91	Top View Camera links: Ubertemperatur erkannt
 800B92	Top View Camera rechts: Ubertemperatur erkannt
 800B93	Side View Camera links: Ubertemperatur erkannt
-800B94	Side View Camerarechts: Ubertemperatur erkannt
-800B95	Rear View Camera: Ubertemperatur erkannt
+800B94	Side View Camerarechts: overtemperature detected
+800B95	Rear View Camera: overtemperature detected
 800B96	Rear View Camera: Dejustage erkannt
 800B97	Top View Camera rechts nicht kalibriert
 800B98	Top View Camera links nicht kalibriert
@@ -25,8 +25,8 @@
 800B9B	Interner Steuergeratefehler: DSP Programmierfehler
 800B9C	Interner Steuergeratefehler: Flash Module und DSP passen nicht zusammen
 800B9D	Ubertemperatur im Steuergerat erkannt
-800B9E	Uberspannung erkannt
-800B9F	Unterspannung erkannt
+800B9E	Overvoltage detected
+800B9F	Undervoltage detected
 800BA1	Top View Camera rechts: interne Kamerafehler
 800BA2	Top View Camera links: interne Kamerafehler
 800BA3	Side View Camera rechts: interne Kamerafehler
@@ -34,14 +34,14 @@
 800BA5	Rear View Camera: interne Kamerafehler
 800BA7	Interner Steuergeratefehler: Interner Spannungsfehler
 800BA8	Interner Steuergeratefehler: Host Controller RAM Defekt
-800BA9	FBAS-Ausgang: Kurzschluss
+800BA9	FBAS-Ausgang: short circuit
 800BAA	FBAS-Ausgang: Unterbrechung oder nicht verbunden
 800BAF	Rear View Camera: Verschmutzung erkannt
-800BD1	Codierung: Steuergerat nicht codiert
-800BD2	Codierung: Fehler bei Codierung aufgetreten
-800BD3	Codierung: Signatur fur Daten ungultig
-800BD4	Codierung: Codierung passt nicht zum Fahrzeug
-800BD5	Codierung: Unplausible Daten wahrend Transaktion
+800BD1	Coding: control unit not coded
+800BD2	Coding: error occurred during coding
+800BD3	Coding: data signature invalid
+800BD4	Coding: coding does not match the vehicle
+800BD5	Coding: implausible data during transaction
 800BD6	Heizung Rear View Camera: Kurzschluss
 800BD7	Heizung Rear View Camera: Unterbrechung
 800BD8	TV_L Kamera nicht angeschlossen
@@ -54,7 +54,7 @@
 800BDF	SV_L Kamera nicht angelernt
 800BE0	SV_R Kamera nicht angelernt
 800BE1	RV Kamera nicht angelernt
-CA840B	CAN-Fehler
+CA840B	CAN error
 CA8414	CAN: Control-Modul Bus OFF
 CA8BFF	DM_TEST_COM
 CA8C00	LIN-Bus: Top View Camera rechts antwortet nicht
@@ -103,4 +103,4 @@ CAAC12	K-Can ID 3B0h Status Gang Rueckwaerts Defaultfehler, dies ist kein TRSVC 
 CAAC13	K-CAN ID 3AFh Status System Parken Defaultfehler, dies ist kein TRSVC ECU Fehler
 CAAC14	K-CAN ID 377h (Status Funktion PDC)
 CAAC16	K-CAN ID 41Ah (Status Emblem) Dafaultfehler
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

@@ -5,124 +5,124 @@
 803182	CODING_EVENT_SIGNATURE_ERROR
 803183	CODING_EVENT_WRONG_VEHICLE
 803184	CODING_EVENT_INVALID_DATA
-803190	Interner Steuergeratefehler
-8031D2	Unterspannung erkannt
-8031D3	Uberspannung erkannt
+803190	Internal control unit fault
+8031D2	Undervoltage detected
+8031D3	Overvoltage detected
 803200	Spannungsversorgung Ultraschallsensoren: Kurzschluss zwischen Plus und Minus
-803201	Spannungsversorgung Ultraschallsensoren vorn: Kurzschluss zwischen Plus und Minus
-803202	Spannungsversorgung Ultraschallsensoren hinten: Kurzschluss zwischen Plus und Minus
-803203	Ultraschallsensor hinten Seite links, Signalleitung: Kurzschluss nach Plus
-803204	Ultraschallsensor hinten Seite links, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+803201	Power supply, front ultrasonic sensors: short circuit between positive and negative
+803202	Power supply, rear ultrasonic sensors: short circuit between positive and negative
+803203	Ultrasonic sensor rear side left, signal line: short circuit to positive
+803204	Ultrasonic sensor rear side left, signal line: short circuit to ground or signal line open circuit or ground open circuit
 803205	Ultraschallsensor hinten Seite links: Sensor defekt (Ausschwingzeit)
 803206	Ultraschallsensor hinten Seite links: Sensor defekt (Receivezweig)
-803207	Ultraschallsensor hinten Seite links: Sensor antwortet nicht
-803208	Ultraschallsensor hinten Seite links: Sensor defekt (Verify-Fehler)
-803209	Ultraschallsensor hinten Aussen links, Signalleitung: Kurzschluss nach Plus
-80320A	Ultraschallsensor hinten Aussen links, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+803207	Ultrasonic sensor rear side left: sensor does not respond
+803208	Ultrasonic sensor rear side left: sensor defective (verify error)
+803209	Ultrasonic sensor rear outer left, signal line: short circuit to positive
+80320A	Ultrasonic sensor rear outer left, signal line: short circuit to ground or signal line open circuit or ground open circuit
 80320B	Ultraschallsensor hinten Aussen links: Sensor defekt (Ausschwingzeit)
 80320C	Ultraschallsensor hinten Aussen links: Sensor defekt (Receivezweig)
-80320D	Ultraschallsensor hinten Aussen links: Sensor antwortet nicht
-80320E	Ultraschallsensor hinten Aussen links: Sensor defekt (Verify-Fehler)
-80320F	Ultraschallsensor hinten Mitte links, Signalleitung: Kurzschluss nach Plus
-803210	Ultraschallsensor hinten Mitte links, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+80320D	Ultrasonic sensor rear outer left: sensor does not respond
+80320E	Ultrasonic sensor rear outer left: sensor defective (verify error)
+80320F	Ultrasonic sensor rear middle left, signal line: short circuit to positive
+803210	Ultrasonic sensor rear middle left, signal line: short circuit to ground or signal line open circuit or ground open circuit
 803211	Ultraschallsensor hinten Mitte links: Sensor defekt (Ausschwingzeit)
 803212	Ultraschallsensor hinten Mitte links: Sensor defekt (Receivezweig)
-803213	Ultraschallsensor hinten Mitte links: Sensor antwortet nicht
-803214	Ultraschallsensor hinten Mitte links: Sensor defekt (Verify-Fehler)
-803215	Ultraschallsensor hinten Mitte rechts, Signalleitung: Kurzschluss nach Plus
-803216	Ultraschallsensor hinten Mitte rechts, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+803213	Ultrasonic sensor rear middle left: sensor does not respond
+803214	Ultrasonic sensor rear middle left: sensor defective (verify error)
+803215	Ultrasonic sensor rear middle right, signal line: short circuit to positive
+803216	Ultrasonic sensor rear middle right, signal line: short circuit to ground or signal line open circuit or ground open circuit
 803217	Ultraschallsensor hinten Mitte rechts: Sensor defekt (Ausschwingzeit)
 803218	Ultraschallsensor hinten Mitte rechts: Sensor defekt (Receivezweig)
-803219	Ultraschallsensor hinten Mitte rechts: Sensor antwortet nicht
-80321A	Ultraschallsensor hinten Mitte rechts: Sensor defekt (Verify-Fehler)
-80321B	Ultraschallsensor hinten Aussen rechts, Signalleitung: Kurzschluss nach Plus
-80321C	Ultraschallsensor hinten Aussen rechts, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+803219	Ultrasonic sensor rear middle right: sensor does not respond
+80321A	Ultrasonic sensor rear middle right: sensor defective (verify error)
+80321B	Ultrasonic sensor rear outer right, signal line: short circuit to positive
+80321C	Ultrasonic sensor rear outer right, signal line: short circuit to ground or signal line open circuit or ground open circuit
 80321D	Ultraschallsensor hinten Aussen rechts: Sensor defekt (Ausschwingzeit)
 80321E	Ultraschallsensor hinten Aussen rechts: Sensor defekt (Receivezweig)
-80321F	Ultraschallsensor hinten Aussen rechts: Sensor antwortet nicht
-803220	Ultraschallsensor hinten Aussen rechts: Sensor defekt (Verify-Fehler)
-803221	Ultraschallsensor hinten Seite rechts, Signalleitung: Kurzschluss nach Plus
-803222	Ultraschallsensor hinten Seite rechts, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+80321F	Ultrasonic sensor rear outer right: sensor does not respond
+803220	Ultrasonic sensor rear outer right: sensor defective (verify error)
+803221	Ultrasonic sensor rear side right, signal line: short circuit to positive
+803222	Ultrasonic sensor rear side right, signal line: short circuit to ground or signal line open circuit or ground open circuit
 803223	Ultraschallsensor hinten Seite rechts: Sensor defekt (Ausschwingzeit)
 803224	Ultraschallsensor hinten Seite rechts: Sensor defekt (Receivezweig)
-803225	Ultraschallsensor hinten Seite rechts: Sensor antwortet nicht
-803226	Ultraschallsensor hinten Seite rechts: Sensor defekt (Verify-Fehler)
-803227	Ultraschallsensor vorn Seite links, Signalleitung: Kurzschluss nach Plus
-803228	Ultraschallsensor vorn Seite links, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+803225	Ultrasonic sensor rear side right: sensor does not respond
+803226	Ultrasonic sensor rear side right: sensor defective (verify error)
+803227	Ultrasonic sensor front side left, signal line: short circuit to positive
+803228	Ultrasonic sensor front side left, signal line: short circuit to ground or signal line open circuit or ground open circuit
 803229	Ultraschallsensor vorn Seite links: Sensor defekt (Ausschwingzeit)
 80322A	Ultraschallsensor vorn Seite links: Sensor defekt (Receivezweig)
-80322B	Ultraschallsensor vorn Seite links: Sensor antwortet nicht
-80322C	Ultraschallsensor vorn Seite links: Sensor defekt (Verify-Fehler)
-80322D	Ultraschallsensor vorn Aussen links, Signalleitung: Kurzschluss nach Plus
-80322E	Ultraschallsensor vorn Aussen links, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+80322B	Ultrasonic sensor front side left: sensor does not respond
+80322C	Ultrasonic sensor front side left: sensor defective (verify error)
+80322D	Ultrasonic sensor front outer left, signal line: short circuit to positive
+80322E	Ultrasonic sensor front outer left, signal line: short circuit to ground or signal line open circuit or ground open circuit
 80322F	Ultraschallsensor vorn Aussen links: Sensor defekt (Ausschwingzeit)
 803230	Ultraschallsensor vorn Aussen links: Sensor defekt (Receivezweig)
-803231	Ultraschallsensor vorn Aussen links: Sensor antwortet nicht
-803232	Ultraschallsensor vorn Aussen links: Sensor defekt (Verify-Fehler)
-803233	Ultraschallsensor vorn Mitte links, Signalleitung: Kurzschluss nach Plus
-803234	Ultraschallsensor vorn Mitte links, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+803231	Ultrasonic sensor front outer left: sensor does not respond
+803232	Ultrasonic sensor front outer left: sensor defective (verify error)
+803233	Ultrasonic sensor front middle left, signal line: short circuit to positive
+803234	Ultrasonic sensor front middle left, signal line: short circuit to ground or signal line open circuit or ground open circuit
 803235	Ultraschallsensor vorn Mitte links: Sensor defekt (Ausschwingzeit)
 803236	Ultraschallsensor vorn Mitte links: Sensor defekt (Receivezweig)
-803237	Ultraschallsensor vorn Mitte links: Sensor antwortet nicht
-803238	Ultraschallsensor vorn Mitte links: Sensor defekt (Verify-Fehler)
-803239	Ultraschallsensor vorn Mitte rechts, Signalleitung: Kurzschluss nach Plus
-80323A	Ultraschallsensor vorn Mitte rechts, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+803237	Ultrasonic sensor front middle left: sensor does not respond
+803238	Ultrasonic sensor front middle left: sensor defective (verify error)
+803239	Ultrasonic sensor front middle right, signal line: short circuit to positive
+80323A	Ultrasonic sensor front middle right, signal line: short circuit to ground or signal line open circuit or ground open circuit
 80323B	Ultraschallsensor vorn Mitte rechts: Sensor defekt (Ausschwingzeit)
 80323C	Ultraschallsensor vorn Mitte rechts: Sensor defekt (Receivezweig)
-80323D	Ultraschallsensor vorn Mitte rechts: Sensor antwortet nicht
-80323E	Ultraschallsensor vorn Mitte rechts: Sensor defekt (Verify-Fehler)
-80323F	Ultraschallsensor vorn Aussen rechts, Signalleitung: Kurzschluss nach Plus
-803240	Ultraschallsensor vorn Aussen rechts, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+80323D	Ultrasonic sensor front middle right: sensor does not respond
+80323E	Ultrasonic sensor front middle right: sensor defective (verify error)
+80323F	Ultrasonic sensor front outer right, signal line: short circuit to positive
+803240	Ultrasonic sensor front outer right, signal line: short circuit to ground or signal line open circuit or ground open circuit
 803241	Ultraschallsensor vorn Aussen rechts: Sensor defekt (Ausschwingzeit)
 803242	Ultraschallsensor vorn Aussen rechts: Sensor defekt (Receivezweig)
-803243	Ultraschallsensor vorn Aussen rechts: Sensor antwortet nicht
-803244	Ultraschallsensor vorn Aussen rechts: Sensor defekt (Verify-Fehler)
-803245	Ultraschallsensor vorn Seite rechts, Signalleitung: Kurzschluss nach Plus
-803246	Ultraschallsensor vorn Seite rechts, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+803243	Ultrasonic sensor front outer right: sensor does not respond
+803244	Ultrasonic sensor front outer right: sensor defective (verify error)
+803245	Ultrasonic sensor front side right, signal line: short circuit to positive
+803246	Ultrasonic sensor front side right, signal line: short circuit to ground or signal line open circuit or ground open circuit
 803247	Ultraschallsensor vorn Seite rechts: Sensor defekt (Ausschwingzeit)
 803248	Ultraschallsensor vorn Seite rechts: Sensor defekt (Receivezweig)
-803249	Ultraschallsensor vorn Seite rechts: Sensor antwortet nicht
-80324A	Ultraschallsensor vorn Seite rechts: Sensor defekt (Verify-Fehler)
-80325B	Ultraschallsensor vorn Zentral, Signalleitung: Kurzschluss nach Plus
-80325C	Ultraschallsensor vorn Zentral, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+803249	Ultrasonic sensor front side right: sensor does not respond
+80324A	Ultrasonic sensor front side right: sensor defective (verify error)
+80325B	Ultraschallsensor vorn Zentral, signal line: short circuit to positive
+80325C	Ultraschallsensor vorn Zentral, signal line: short circuit to ground or signal line open circuit or ground open circuit
 80325D	Ultraschallsensor vorn Zentral: Sensor defekt (Ausschwingzeit)
 80325E	Ultraschallsensor vorn Zentral: Sensor defekt (Receivezweig)
-80325F	Ultraschallsensor vorn Zentral: Sensor antwortet nicht
-803260	Ultraschallsensor vorn Zentral: Sensor defekt (Verify-Fehler)
-803261	Ultraschallsensor hinten Zentral, Signalleitung: Kurzschluss nach Plus
-803262	Ultraschallsensor hinten Zentral, Signalleitung: Kurzschluss nach Masse oder Unterbrechung der Signalleitung oder Unterbrechung der Masse
+80325F	Ultraschallsensor vorn Zentral: sensor does not respond
+803260	Ultraschallsensor vorn Zentral: sensor defective (verify error)
+803261	Ultrasonic sensor rear centre, signal line: short circuit to positive
+803262	Ultrasonic sensor rear centre, signal line: short circuit to ground or signal line open circuit or ground open circuit
 803263	Ultraschallsensor hinten Zentral: Sensor defekt (Ausschwingzeit)
 803264	Ultraschallsensor hinten Zentral: Sensor defekt (Receivezweig)
-803265	Ultraschallsensor hinten Zentral: Sensor antwortet nicht
-803266	Ultraschallsensor hinten Zentral: Sensor defekt (Verify-Fehler)
+803265	Ultrasonic sensor rear centre: sensor does not respond
+803266	Ultrasonic sensor rear centre: sensor defective (verify error)
 803271	Akustische Abstandwarnung nicht moglich
 803281	TOP VIEW nicht verfugbar
 803282	REAR VIEW nicht verfugbar
 803283	Parkassistent nicht verfugbar
-803294	PDC aktiv ohne Aktivierung
+803294	PDC active without activation
 803295	TOP VIEW aktiv ohne Aktivierung
 803296	REAR VIEW aktiv ohne Aktivierung
 803297	Parkassistent aktiv ohne Aktivierung
 E20468	Body-CAN Control Module Bus OFF
 E20BFF	DM_TEST_COM
-E21400	Botschaft (12Fh, Klemmen): Ausfall
+E21400	Message (12Fh, terminals): failure
 E21401	Botschaft (30Ah, Bedienung Taster Parken): Ausfall
-E21402	Botschaft (330h, Kilometerstand/Reichweite): Ausfall
-E21403	Botschaft (2CAh, Aussentemperatur): Ausfall
-E21404	Botschaft (379h, Status Qualifier Top-View): Ausfall
-E21405	Botschaft (37Ah, Status Qualifier Rear-View): Ausfall
-E21406	Botschaft (378h, Status Parkassistent): Ausfall
-E21407	Botschaft (3F9h, Daten Antriebsstrang 2): Ausfall
-E21408	Botschaft (3B0h, Status Gang Ruckwarts): Ausfall
-E21409	Botschaft (2BBh, Wegstrecke Fahrzeug): Ausfall
-E2140A	Botschaft (2E4h, Status Anhanger): Ausfall
-E2140B	Botschaft (1A1h, Geschwindigkeit Fahrzeug): Ausfall
-E21500	Botschaft (378h, Status Parkassistent): Alive-Zahler-Fehler
-E21501	Botschaft (379h, Status Qualifier Top-View): Alive-Zahler-Fehler
-E21502	Botschaft (37Ah, Status Qualifier Rear-View): Alive-Zahler-Fehler
-E21600	Botschaft (378h, Status Parkassistent): Prufsummenfehler
-E21601	Botschaft (379h, Status Qualifier Top-View): Prufsummenfehler
-E21602	Botschaft (37Ah, Status Qualifier Rear-View): Prufsummenfehler
+E21402	Message (330h, Kilometerstand/Reichweite): failure
+E21403	Message (2CAh, outside temperature): failure
+E21404	Message (379h, Status Qualifier Top-View): failure
+E21405	Message (37Ah, Status Qualifier Rear-View): failure
+E21406	Message (378h, Status Parkassistent): failure
+E21407	Message (3F9h, powertrain data 2): failure
+E21408	Message (3B0h, Status Gang Ruckwarts): failure
+E21409	Message (2BBh, Wegstrecke Fahrzeug): failure
+E2140A	Message (2E4h, Status Anhanger): failure
+E2140B	Message (1A1h, vehicle speed): failure
+E21500	Message (378h, Status Parkassistent): alive counter fault
+E21501	Message (379h, Status Qualifier Top-View): alive counter fault
+E21502	Message (37Ah, Status Qualifier Rear-View): alive counter fault
+E21600	Message (378h, Status Parkassistent): checksum fault
+E21601	Message (379h, Status Qualifier Top-View): checksum fault
+E21602	Message (37Ah, Status Qualifier Rear-View): checksum fault
 E21700	Signal (1A1h) ungultig empfangen: Fahrzustand_Fahrzeug
 E21701	Signal (3AEh) ungultig empfangen: Anfrage_Aktivierung_Funktion_Parken
 E21702	Signal (330h) ungultig empfangen: Wegstrecke_Kilometer
@@ -135,7 +135,7 @@ E21708	Signal (3B0h) ungultig empfangen: Status_Gang_Ruckwarts
 E21709	Signal (3F9h) ungultig empfangen: Status_Gangwahl_Antrieb
 E2170A	Signal (12Fh) ungultig empfangen: Status_Klemme
 E2170B	Signal (2E4h) ungultig empfangen: Status_Anhanger
-E2170C	Signal (2CAh) ungultig empfangen: Temperatur_Aussen
+E2170C	Signal (2CAh) ungultig empfangen: outside temperature
 E2170D	Signal (1A1h) ungultig empfangen: Geschwindigkeit_Fahrzeug_Schwerpunkt
 E2170F	Signal (3A0h) ungultig empfangen: Status_Sperre_Fehlerspeicher_FZM
 E21710	Signal (378h) ungultig empfangen: Alive_Status_Parkassistent
@@ -144,4 +144,4 @@ E21712	Signal (37Ah) ungultig empfangen: Alive_Status_Rear-View
 E21716	Signal (3AEh) ungultig empfangen: Anzeige_Menu
 E21717	Signal (38Ah) ungultig empfangen: Status_MMI-Funktion_PDC
 E21718	Signal (2E4h) ungultig empfangen: Status_Position_AHV
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

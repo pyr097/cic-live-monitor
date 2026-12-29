@@ -1,5 +1,5 @@
-0062CC	0x62CC - Steuergeratefehler
-0062CD	0x62CD - Codierdatenfehler
+0062CC	0x62CC - control unit fault
+0062CD	0x62CD - coding data fault
 0062CE	0x62CE - Uberspannungfehler
 0062CF	0x62CF - Unterspannungsfehler
 0062D1	0x62D1 - Sicherheitsabschaltung durch den Hauptrechner
@@ -24,7 +24,7 @@
 0063B0	0x63B0 - DAF nicht programmiert
 0063B3	0x63B3 - Bremsmomentenabbau
 0063B5	0x63B5 - Stillstandsmanagement
-0063CE	0x63CE - Kalibrierfehler
+0063CE	0x63CE - calibration error
 0063D0	0x63D0 - FRR Sensor SG Zustand (Hinweiseintrag)
 0063D8	0x63D8 - Schnittstelle AHM
 0063D9	0x63D9 - Schnittstelle ASE / ACSM / MRSZ
@@ -42,7 +42,7 @@
 0063E9	0x63E9 - Schnittstelle DSC - Radgeschwindigkeiten Zustand ungultig
 0063EA	0x63EA - Schnittstelle EMF
 0063EB	0x63EB - Schnittstelle FRMFA
-00CE47	0xCE47 - Bus Kommunikationsfehler PT-CAN
+00CE47	0xCE47 - PT-CAN bus communication fault
 00CE4B	0xCE4B - Bus Kommunikationsfehler SF-CAN
 00CE4F	0xCE4F - Botschaft Navigation GPS 2, ID 34Ch
 00CE50	0xCE50 - Botschaft Navigation System Information, ID 34Eh
@@ -52,21 +52,21 @@
 00CE55	0xCE55 - Botschaft Aussentemperatur / Relativzeit, ID 310h
 00CE56	0xCE56 - Botschaft Bedienung Lenkstock, ID 194h
 00CE57	0xCE57 - Botschaft Blinken, ID 1F6h
-00CE58	0xCE58 - Botschaft Drehmoment 1 PT-CAN, ID A8h
-00CE59	0xCE59 - Botschaft Drehmoment 2, ID A9h
-00CE5A	0xCE5A - Botschaft Drehmoment 3 PT-CAN, ID AAh
+00CE58	0xCE58 - torque message 1 PT-CAN, ID A8h
+00CE59	0xCE59 - torque message 2, ID A9h
+00CE5A	0xCE5A - torque message 3 PT-CAN, ID AAh
 00CE5C	0xCE5C - Botschaft Geschwindigkeit PT-CAN, ID 1A0h
-00CE5D	0xCE5D - Botschaft Getriebedaten, ID BAh
+00CE5D	0xCE5D - transmission data message, ID BAh
 00CE5E	0xCE5E - Botschaft Kilometerstand / Reichweite, ID 330h
-00CE5F	0xCE5F - Botschaft Klemmenstatus, ID 130h
+00CE5F	0xCE5F - terminal status message, ID 130h
 00CE60	0xCE60 - Botschaft Lenkradwinkel PT-CAN, ID C4h
 00CE61	0xCE61 - Botschaft Anforderung Radmoment Antriebsstrang, ID BFh
 00CE62	0xCE62 - Botschaft Raddrucke PT-CAN, ID 2B2h
 00CE63	0xCE63 - Botschaft Radgeschwindigkeit PT-CAN, ID CEh
-00CE64	0xCE64 - Botschaft Radmoment Antriebsstrang 1, ID B4h
-00CE65	0xCE65 - Botschaft Radmoment Antriebsstrang 2, ID ACh
+00CE64	0xCE64 - drivetrain wheel torque message 1, ID B4h
+00CE65	0xCE65 - drivetrain wheel torque message 2, ID ACh
 00CE66	0xCE66 - Botschaft Radmoment Bremse, ID E1h
-00CE67	0xCE67 - Botschaft Radtoleranzabgleich, ID 374h
+00CE67	0xCE67 - wheel tolerance calibration message, ID 374h
 00CE68	0xCE68 - Botschaft Sitzbelegung Gurtkontakte, ID 2F1h
 00CE69	0xCE69 - Botschaft Beschleunigungsdaten, ID 2B3h
 00CE6A	0xCE6A - Botschaft Status Anhanger, ID 2E4h
@@ -74,7 +74,7 @@
 00CE6C	0xCE6C - Botschaft Status Tuersensoren Abgesichert BN2000, ID 1E1h
 00CE6E	0xCE6E - Botschaft Anforderung Radmoment Bremse, ID D5h
 00CE6F	0xCE6F - Botschaft Sollmomentanforderung, ID BBh
-00CE70	0xCE70 - Botschaft Status Kombi, ID 1B4h
+00CE70	0xCE70 - instrument cluster status message, ID 1B4h
 00CE72	0xCE72 - Botschaft Status EMF PT-CAN, ID 201h
 00CE73	0xCE73 - Botschaft Stellanforderung EMF, ID 1A7h
 00CE76	0xCE76 - Botschaft Sensordaten Frontraumuberwachung, ID 70Fh
@@ -83,4 +83,4 @@
 00CE79	0xCE79 - Botschaft Daten Frontraumuberwachung, ID 719h
 00CE80	0xCE80 - Botschaft Motordaten, ID 1D0h
 00CE83	0xCE83 - Botschaft Status Fahrlicht, ID 314h
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

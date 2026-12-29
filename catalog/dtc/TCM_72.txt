@@ -30,15 +30,15 @@
 01079B	TCM: Kupplungselement C2 Kupplungsschlupf vorhanden Zeitdauer hoher als zulassig
 01079C	TCM: Kupplungselement C3 Kupplungsschlupf vorhanden Zeitdauer hoher als zulassig
 01079D	TCM: Kupplungselement C4 Kupplungsschlupf vorhanden Zeitdauer hoher als zulassig
-010961	TCM: Elektronisches Drucksteuerventil 1 Messbereichs- oder Leistungsproblem
-010962	TCM: Elektronisches Drucksteuerventil 1 Kurzschluss nach Masse
-010963	TCM: Elektronisches Drucksteuerventil 1 Leitungsunterbrechung oder Kurzschluss nach Plus
-010965	TCM: Elektronisches Drucksteuerventil 2 Messbereichs- oder Leistungsproblem
-010966	TCM: Elektronisches Drucksteuerventil 2 Kurzschluss nach Masse
-010967	TCM: Elektronisches Drucksteuerventil 2 Leitungsunterbrechung oder Kurzschluss nach Plus
-010969	TCM: Elektronisches Drucksteuerventil 3 Messbereichs- oder Leistungsproblem
-010970	TCM: Elektronisches Drucksteuerventil 3 Kurzschluss nach Masse
-010971	TCM: Elektronisches Drucksteuerventil 3 Leitungsunterbrechung oder Kurzschluss nach Plus
+010961	TCM: electronic pressure control valve 1 measuring range or performance problem
+010962	TCM: electronic pressure control valve 1 short circuit to ground
+010963	TCM: electronic pressure control valve 1 open circuit or short circuit to positive
+010965	TCM: electronic pressure control valve 2 measuring range or performance problem
+010966	TCM: electronic pressure control valve 2 short circuit to ground
+010967	TCM: electronic pressure control valve 2 open circuit or short circuit to positive
+010969	TCM: electronic pressure control valve 3 measuring range or performance problem
+010970	TCM: electronic pressure control valve 3 short circuit to ground
+010971	TCM: electronic pressure control valve 3 open circuit or short circuit to positive
 010973	TCM: Magnetventil 1 Kurzschluss nach Masse
 010974	TCM: Magnetventil 1 Leitungsunterbrechung oder Kurzschluss nach Plus
 010976	TCM: Magnetventil 2 Kurzschluss nach Masse
@@ -57,12 +57,12 @@
 012534	TCM: Eingangssignal Zundung Kurzschluss nach Masse
 012714	TCM: Elektronisches Drucksteuerventil 4 klemmt offen
 012715	TCM: Elektronisches Drucksteuerventil 4 klemmt geschlossen
-012719	TCM: Elektronisches Drucksteuerventil 4 Messbereichs- oder Leistungsproblem
-012720	TCM: Elektronisches Drucksteuerventil 4 Kurzschluss nach Masse
-012721	TCM: Elektronisches Drucksteuerventil 4 Leitungsunterbrechung oder Kurzschluss nach Plus
+012719	TCM: electronic pressure control valve 4 measuring range or performance problem
+012720	TCM: electronic pressure control valve 4 short circuit to ground
+012721	TCM: electronic pressure control valve 4 open circuit or short circuit to positive
 01C073	TCM: HL-CAN Bus Leitungsfehler
 01C100	TCM: Botschaft vom Steuergerat DME fehlt
 01C293	TCM: Botschaft vom Steuergerat HCP (Hybrid Control Prozessor) fehlt
 01D1A8	TCM: EWS-Botschaft vom CAS-Steuergerat fehlt
 01D809	TCM: Botschaft vom Steuergerat HIM (Hybrid-Interface-Modul) uber HL-CAN fehlt
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

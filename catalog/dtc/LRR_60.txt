@@ -1,7 +1,7 @@
 005D0C	Steuergeraetefehler
 005D0E	Betriebsspannung
 005D0F	Fehler Linsenheizung
-005D10	Kodierdaten fehlerhaft
+005D10	Coding data faulty
 005D14	Sensor dejustiert
 005D25	Temperaturabschaltung SCU
 00CD38	LRR von Partnersteuergerat nicht erkannt
@@ -15,4 +15,4 @@
 00D17D	unplausibles Signal empfangen
 00D17E	CAN-Timeout beim Empfang
 00D181	unplausibles Signal gesendet
-00FFFF	unbekannter Fehlerort
+00FFFF	Unknown fault location

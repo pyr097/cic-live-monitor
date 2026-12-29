@@ -1,6 +1,6 @@
 00612C	Hardware failure controller
 00612E	VIN comparison
-00612F	Codierdatenfehler
+00612F	Coding data fault
 006130	Boot or Flash error MPC
 006131	Flash operation or error NEC
 006133	motor voltage
@@ -14,7 +14,7 @@
 006141	Modellueberwachung (sums) steering angle
 006142	ECO-valve
 006143	Servovalve
-006144	Selbsthemmungsueberwachung
+006144	Self-locking monitoring
 006145	Diversified Computing
 006146	Steuergeraet can not switch to the active mode
 006147	motor blockade

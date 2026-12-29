@@ -1,12 +1,12 @@
 021600	Energiesparmode aktiv
 02FF16	DM Test Application
 480200	Hardwarefehler Steuergerat
-480201	Uberwachung
+480201	Monitoring
 480202	Fahrgestellnummervergleich
 480203	Unterspannung Klemme 15n oder 30 (< 9 V)
 480204	Uberspannung Klemme 15n oder 30 (> 15 V)
 480205	Motorblockade
-480206	Codierdatenfehler
+480206	Coding data fault
 480207	Motorpositionssensor
 480208	Motorspannung, Motorstrom
 480209	Motorposition
@@ -40,4 +40,4 @@ CE9401	Botschaft (Sollwinkel von ICM-QL) Fehler
 CE9402	Botschaft (Klemmen von CAS) Fehler
 CE9403	Botschaft (Fahrgestellnummer von CAS) Fehler
 CE9404	Winkelfehler ICM
-FFFFFF	unbekannter Fehlerort
+FFFFFF	Unknown fault location

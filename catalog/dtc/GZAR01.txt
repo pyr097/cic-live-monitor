@@ -1,23 +1,23 @@
 024700	Energiesparmode aktiv
-024708	Codierung: Steuergerat ist nicht codiert
-024709	Codierung: Fehler bei Codierdatentransaktion aufgetreten
-02470A	Codierung: Signatur der Codierdaten ungultig
-02470B	Codierung: Codierdaten passen nicht zum Fahrzeug
-02470C	Codierung: Unplausible Daten wahrend Codierdatentransaktion
-02FF47	Dummy-Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
+024708	Coding: control unit is not coded
+024709	Coding: error occurred during coding data transaction
+02470A	Coding: coding data signature invalid
+02470B	Coding: coding data do not match the vehicle
+02470C	Coding: implausible data during coding data transaction
+02FF47	Dummy fault memory entry in component fault range, for test purposes only
 805800	Spotlight: Kurzschluss Kathode
 805801	LED Versorgung: Kurzschluss
-805802	Spotlight: Leitungsunterbrechung
+805802	Spotlight: open circuit
 805803	Designleuchte: Kurzschluss Kathode
-805805	Designleuchte: Leitungsunterbrechung
+805805	Designleuchte: open circuit
 805806	Schrittmotor defekt
 805807	Schrittmotortreiber defekt
-80580B	Abschaltung wegen Ubertemperatur
-80580F	Unterspannung
-805810	Uberspannung
+80580B	Shutdown due to overtemperature
+80580F	Undervoltage
+805810	Overvoltage
 805815	Botschaft 0x22C (CTR_GZA) - Timeout
 805816	Signal CTR_GZADL ungultig
 805817	Steuersignal Gezieltes Anleuchten ungultig
 DAC514	B2-CAN Control Module Bus OFF
-DACBFF	Dummy-Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
-FFFFFF	unbekannter Fehlerort
+DACBFF	Dummy fault memory entry in network fault range, for test purposes only
+FFFFFF	Unknown fault location
