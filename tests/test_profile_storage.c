@@ -12,8 +12,12 @@ int main(void){
  unsigned char bytes[]={0x62,0x12,0x34,0x2e,0xe0};unsigned i;
  assert(n57_profile_load("profiles/n57-d73-ident.profile",&p,err,sizeof err)==0);
  assert(p.verified && !p.count && !p.dtc.size);
- assert(n57_profile_load("profiles/candidates/dde.profile",&p,err,sizeof err)==0);
- assert(p.verified && p.match_size==60 && p.count && p.dtc.size);
+ put("N57PROFILE 3\nname fixture\ntarget 12\ntester f7\nverified 1\nevidence synthetic-test-only\n"
+     "provenance 0000000000000000000000000000000000000000000000000000000000000000\n"
+     "reference 0000000000000000000000000000000000000000\nidentity 5a8000010203\n"
+     "job 0 RPM 2C101881 6C10\nvalue 0 0 2 2 0 0 0.5 0\ndtc 1802FFFF 58\n");
+ assert(n57_profile_load("out/host/test.profile",&p,err,sizeof err)==0);
+ assert(p.verified && p.match_size==6 && p.count==1 && p.dtc.size);
  assert(n57_profile_load("profiles/candidates/dde-kwp.profile",&p,err,sizeof err)<0);
  put("N57PROFILE 1\nname fixture\ntarget 12\ntester f4\nverified 1\nevidence synthetic-test-only\nidentity 62f150010203\nread 0 221234 621234 3 2 0 0 0.25 0\n");
  assert(n57_profile_load("out/host/test.profile",&p,err,sizeof err)==0);
@@ -37,11 +41,11 @@ int main(void){
  strcpy(fake_folder[CFW_DATA],"out/host/data");strcpy(fake_folder[CFW_USB],"out/host/usb");
  assert(n57_settings_load(&m)<0);
  n57_init(&n,0);assert(n57_settings_load(&n)<0 && n.layout==0); /* a clean install starts on the Gauges layout */
- n57_init(&m,1);m.units_cv=0;m.favorites[0]=N57_RAIL;
+ n57_init(&m,1);m.power=N57_POWER_HP;m.units=N57_UNITS_US;m.favorites[0]=N57_RAIL;
  assert(n57_settings_save(&m)==0);
  n57_init(&n,1);assert(n57_settings_load(&n)==0);
- assert(n.units_cv==0 && n.favorites[0]==N57_RAIL && n.demo==1);
- cfw_file_write(CFW_DATA,"settings.ini","N57SETTINGS 1\nunits_cv 1\nfavorites 1 2 3\n",41);assert(!n57_settings_load(&n) && n.units_cv);
+ assert(n.power==N57_POWER_HP && n.units==N57_UNITS_US && n.favorites[0]==N57_RAIL && n.demo==1);
+ cfw_file_write(CFW_DATA,"settings.ini","N57SETTINGS 1\nunits_cv 1\nfavorites 1 2 3\n",41);assert(!n57_settings_load(&n) && n.power);
  cfw_file_write(CFW_DATA,"settings.ini","N57SETTINGS 1\nunits_cv 1\nfavorites 1 2 3\nx",42);assert(n57_settings_load(&n)<0);
  cfw_file_write(CFW_DATA,"session-00000001.csv","kept",4);              /* a log the index does not know */
  assert(n57_log_open(&log,512,2048)==0 && log.index==2 && cfw_file_size(CFW_DATA,"session-00000001.csv")==4);

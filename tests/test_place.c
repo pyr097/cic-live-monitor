@@ -31,6 +31,13 @@ int main(void)
  assert(!n57_place_speed(b,wide("87.5",0,0),&v) && v==87.5);
  {static const unsigned char n[]={0,4,0,0,0,120},far[]={0,4,0,9,0,120};assert(!n57_place_speed(n,6,&v) && v==120 && n57_place_speed(far,6,&v)<0);}
  assert(n57_place_speed(b,wide("-5",1,0),&v)<0 && n57_place_speed(b,wide("1,2",1,0),&v)<0);
+{unsigned car=99;
+  for(i=0;i<4;i++)assert(!n57_place_units(b,wide("1,1,1,1,1,1,1",(int)i&1,(int)i>>1),&car) && !car);
+  assert(!n57_place_units(b,wide("2,2,2,3,2,3,2",1,0),&car) && car==(N57_CAR_PSI|N57_CAR_F|N57_CAR_MILES));
+  assert(!n57_place_units(b,wide("1,1,1,2,1,1,1",1,0),&car) && car==N57_CAR_KPA);
+  assert(n57_place_units(b,wide("0,0,0,0,0,0,0",1,0),&car)<0 && n57_place_units(b,wide("1,1,1,3,2,1",1,0),&car)<0);
+  assert(n57_place_units(b,wide("1,1,1,3,2,1,1,1",1,0),&car)<0 && n57_place_units(b,0,&car)<0 && car==N57_CAR_KPA);
+ }
  assert(n57_place_read(&m,"N57/1 POS 119304647 -59652324",700) && fabs(m.place.lat-10.0)<1e-6 && fabs(m.place.lon+5.0)<1e-6);
  assert(n57_place_read(&m,"N57/1 SPEED 87.5",800) && m.place.speed==87.5 && m.place.speed_stamp==800);
  assert(!n57_place_read(&m,"N57/1 POS 1",0) && !n57_place_read(&m,"N57/1 POS 1 2 3",0) && !n57_place_read(&m,"N57/1 PAGE 0 0 0",0));

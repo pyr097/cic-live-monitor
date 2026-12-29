@@ -105,6 +105,10 @@ def host_test(sdk):
                     'tests/test_ui.c','tests/fake_cfw.c','tests/fake_car.c',
                     *lvgl_link(out,sdk),'-lm',*([] if os.name=='nt' else ['-lpthread']),'-o',str(binary)],cwd=ROOT,check=True)
     (ROOT/'out/preview').mkdir(parents=True,exist_ok=True)
+    # The Faults page of the test reads its catalog from here, under the names it has on the car.
+    from verify_package import catalog_files
+    (ROOT/'out/assets').mkdir(exist_ok=True)
+    for name,path in catalog_files().items():(ROOT/'out/assets'/name).write_bytes(path.read_bytes())
     runs=[subprocess.Popen([str(binary),w],cwd=ROOT) for w in ('1280','800')]
     if any([r.wait() for r in runs]):raise RuntimeError('UI test failed')
     for ppm in (ROOT/'out/preview').glob('*.ppm'):png_from_ppm(ppm)

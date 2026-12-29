@@ -101,8 +101,12 @@ static void drive_slant(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned 
   unsigned id=order[i];N57Slant *s=&u->slant[i];int foot=left+(int)i*pitch+(wide?70:4),x=foot-(wide?24:0);
   const lv_font_t *f=wide?&lv_font_montserrat_40:&lv_font_montserrat_28;
   memset(s,0,sizeof *s);s->id=id;s->width=bw;s->pos=-2;
-  s->min=0;s->max=id==N57_TORQUE?640:id==N57_POWER?(m->units_cv?400:360):id==N57_BOOST?3:id==N57_OIL || id==N57_COOLANT?150:
-   id==N57_RPM?rpm_max(m):(float)n57_definition[id].max;
+  if(id==N57_POWER || id==N57_TORQUE){s->min=0;s->max=(float)sport_max(m,id);}
+  else {
+   s->min=0;s->max=id==N57_BOOST?3:id==N57_OIL || id==N57_COOLANT?150:id==N57_RPM?rpm_max(m):(float)n57_definition[id].max;
+   n57_scale(m,id,&s->min,&s->max);
+   if(id!=N57_RPM && (id==N57_OIL || id==N57_COOLANT))s->min=(float)n57_convert(m,id,0); /* the bars start at 0 C */
+  }
   s->box=lv_obj_create(u->screen);lv_obj_remove_style_all(s->box);art(s->box);
   lv_obj_set_pos(s->box,foot-SLANT_LEFT(bw),50);lv_obj_set_size(s->box,SLANT_WIDTH(bw),SLANT_ALL);
   lv_obj_clear_flag(s->box,LV_OBJ_FLAG_SCROLLABLE);

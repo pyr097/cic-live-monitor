@@ -10,19 +10,21 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 
 ## What's new:
 
-This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.1.
-The current build is **0.9.1 Release 7** (version 0.9.1.7). Compared with the original:
+This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.5.
+The current build is **0.9.5 Release 1** (version 0.9.5.1). Compared with the original:
 
 **Look**
 
 - New design in the style of BMW's Sport displays, with the same dark blue and red colours on every page.
 - **Gauges** layout: power and torque dials with glowing bands, with RPM, boost, oil and coolant around them.
 - **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
-- Power in **hp** instead of PS (kW is still available). The power dial goes up to 400 hp.
+- Power in **kW** by default, the official unit in Germany (the original shows PS). hp and PS are in **Settings**; in
+  Spanish and Italian PS is written CV, in French ch.
 - Power and torque never go below zero on the Gauges and Bars layouts, and no bar does.
 - The highest power and torque of the session are shown under the live numbers.
 - Oil temperature is blue while the oil is cold, up to 74 °C, wherever it is shown.
 - Needles, bars and shift lights glide at a steady speed between samples, on your own screens too.
+- Every screen of this fork follows the **Units** setting of the original: °F, psi, miles and lb-ft as well as metric.
 - Larger tab names, and captions that shorten themselves instead of being cut off.
 
 **Functions**
@@ -38,12 +40,15 @@ The current build is **0.9.1 Release 7** (version 0.9.1.7). Compared with the or
   started, finished or interrupted, coolant or oil over your limit, and engine oil warm.
 - On your own screens, a value your engine does not give is marked **Not available on this engine**.
 - **DPF history**: the last regenerations with distance, duration and soot, and the average distance between them.
-- **0-100 km/h** timer with your five best times, as a fifth Live layout.
+- **0-100 km/h** timer (**0-60 mph** with miles) with your five best times, as a fifth Live layout.
 - **Engine check** at idle on diesels: injectors, rail pressure, boost, DPF back pressure and coolant, each marked
   **Good** or **Take a look**, with earlier results kept.
 - **Pull recorder**: ten seconds of hard acceleration drawn as curves of boost and rail pressure against their targets.
 - **Settings** in sections, with an on/off switch for each pop-up.
-- **Battery and charging** values on the Monitor tab, on engines that give them.
+- **Battery and charging**: current, temperature and charging target beside the battery voltage, on the Monitor tab and on
+  your own screens, on engines that give them.
+- The [screen editor](https://pyr097.github.io/cic-live-monitor/editor.html) knows which engines give the battery values.
+- Fixes a fault of 0.9.5 of the original, where the battery voltage was never asked from the car.
 
 **Removed**
 
@@ -56,13 +61,14 @@ The current build is **0.9.1 Release 7** (version 0.9.1.7). Compared with the or
 - **Five layouts for the Live tab**: gauges, digital with shift lights, slanted bars, a minimal view and a 0-100 timer.
 - **Fault codes** of every control unit, with their stored data, and clearing after a confirmation.
 - **Lean rendering**: only what changes is redrawn, needles and bars glide between samples.
-- **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels; ignition advance, lambda,
+- **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels, with lambda before the filter on 26 diesel
+  control units; ignition advance, lambda,
   throttle, wastegate and low-pressure fuel on petrol engines.
 - **Charts** of any three signals over five minutes.
 - **Engine check** and **pull recorder** on diesel engines that give the values they need.
 - **Personal alerts** for coolant, oil and boost, session peaks, CSV logging with export to USB.
 - **A Monitor tab you arrange yourself**, directly on the iDrive.
-- **Your own screens**: design pages in the [screen editor](https://josemalm32.github.io/cic-live-monitor/editor.html)
+- **Your own screens**: design pages in the [screen editor](https://pyr097.github.io/cic-live-monitor/editor.html)
   and import them from the USB drive.
 - **Live values are read-only.** The monitor never writes or codes anything. Only the Faults tab changes something in the car:
   it clears fault codes, and always asks first.
@@ -85,7 +91,7 @@ The engine control unit found is shown at the top right of the screen and in **S
 
 | Feature | A | B | C | D | E |
 | --- | --- | --- | --- | --- | --- |
-| Live, Monitor, Charts, Faults, 0-100 | yes | yes | yes | yes | yes |
+| Live, Monitor, Charts, Faults, 0-100 / 0-60 | yes | yes | yes | yes | yes |
 | DPF tab | yes | yes | most | no (Petrol tab) | no (Petrol tab) |
 | DPF history and DPF pop-up | yes | yes | **no** | no | no |
 | Engine check | yes | yes | 7 of 19 | **no** | **no** |
@@ -94,7 +100,8 @@ The engine control unit found is shown at the top right of the screen and in **S
 | Oil temperature and oil pop-ups | yes | yes | 7 of 19 | yes | 18 of 33 |
 | Torque and power | yes | yes | 11 of 19 | all but DME BX8 | 14 of 33 |
 | Boost | yes | yes | yes | 15 of 17 | 11 of 33 |
-| Battery voltage | yes | yes | **no** | yes | **no** |
+| Lambda | yes | yes | 10 of 19 | yes | 14 of 33 |
+| Battery voltage | yes | yes | yes | yes | 32 of 33 |
 | Battery current and temperature, charging target | yes | **no** | **no** | **no** | **no** |
 | Fault descriptions in English | D73N57B0 only | no | no | no | no |
 
@@ -103,10 +110,15 @@ of it has been checked in a car of each group.**
 
 ## Battery and charging
 
-On the Monitor tab: **Battery voltage**, **Battery current**, **Battery temperature** and **Charging target** (the voltage the
-engine control unit asks of the alternator). Groups A have all four, B and D only the voltage, C and E none.
+On the Monitor tab: **Battery** (voltage), **Battery current**, **Battery temperature** and **Charging target** (the voltage the
+engine control unit asks of the alternator).
 
-- Group A values come from the battery sensor (IBS). Groups B and D report the supply voltage of the engine control unit.
+| Value | Engine control units |
+| --- | --- |
+| Voltage | all but EDME82 (84 of 85) |
+| Current, temperature, charging target | **group A only** (DDE 7 diesels of the N47 and N57) |
+
+- The voltage is the one the engine control unit measures. Current and temperature come from the battery sensor (IBS).
 - If you have arranged the Monitor tab yourself, add them with **Edit**.
 - If your control unit refuses a value, its card disappears after a few attempts.
 - A positive battery current means the battery is charging, a negative one that it is discharging.
@@ -166,7 +178,7 @@ follow regenerations while its screen is closed.
 ![0-100 timer with the best times](docs/images/timer.png)
 
 Move up or down on the Live tab to the timer. It starts by itself when the car drives off from standstill and stops at
-100 km/h. Press twice to clear the best times. The speed comes from the CIC, not from a measuring device: the screen shows how
+100 km/h. With **Units** in miles it is a 0-60 mph timer, with best times of its own. Press twice to clear the best times. The speed comes from the CIC, not from a measuring device: the screen shows how
 often it arrives, and a time is only as exact as that. Use it where it is safe and legal.
 
 ## Engine check
@@ -214,8 +226,8 @@ fast the engine ECU answers, which has not been measured in a car. A recording i
 | ![DPF regeneration](docs/images/dpf.png) | ![Ignition, lambda, throttle, wastegate and fuel pressure](docs/images/petrol.png) |
 | **Charts** | **Settings** |
 | ![Five-minute history](docs/images/charts.png) | ![Monitor settings](docs/images/settings.png) |
-| **800 x 480 screens** | |
-| ![Gauges on an 800 x 480 CIC](docs/images/drive-gauges-800.png) | |
+| **800 x 480 screens** | **US units** |
+| ![Gauges on an 800 x 480 CIC](docs/images/drive-gauges-800.png) | ![Gauges with US units](docs/images/units-us.png) |
 
 Only the pages and values the ECU provides are shown. Diesel engines get the **DPF** page, petrol
 engines the **Petrol** page in the same place. The ECU found is shown at the top right and in **Settings**, and a short status
@@ -273,7 +285,8 @@ control unit does not give stays in its place and says **Not available on this e
 
 ![Own page on an engine without some of its values](docs/images/own-screen-unavailable.png)
 
-The battery values of the Monitor page cannot be put on your own screens yet, on any engine.
+The battery values can be put on your own screens too: the voltage on all but one engine, current, temperature and charging
+target only on group A. With an engine chosen, the editor offers only what it gives.
 
 ![Page made with the editor](docs/images/own-screen.png)
 
@@ -316,13 +329,16 @@ to USB** copies the sessions to `CFW_DATA/n57-monitor/` on the stick. Columns: `
 Rows with `error` in place of the signal say why the engine did not give a value: `NRC` and the code of its refusal,
 `no reply`, `bad reply` or `failed`, followed by the request.
 
+The log goes on after leaving the app and while the camera or the PDC is on the screen. It ends when it is turned off, or after
+5 minutes without values from the engine.
+
 While the log is on, rows with `lat`, `lon` and `speed` in place of the signal give the position of the car in degrees and its
 speed in km/h, as the CIC reports them.
 
 > **The log contains where the car has been.** Before sharing one, for example in an issue, remove the position: the analyzer
 > has the button **Download CSV without position**.
 
-The [CSV analyzer](https://josemalm32.github.io/cic-live-monitor/analyzer.html) opens these files in the browser, without
+The [CSV analyzer](https://pyr097.github.io/cic-live-monitor/analyzer.html) opens these files in the browser, without
 uploading them: charts, map, acceleration runs and a report of unusual values. The map loads its images from OpenStreetMap,
 which therefore sees the area of the route.
 
@@ -340,8 +356,8 @@ which therefore sees the area of the route.
 | 10 | Air mass flow | 33 | Estimated power (derived) |
 | 11 | Injection quantity | 34 | DPF pressure drop, filtered (CSV only) |
 | 12, 13 | Exhaust temperature, DPF inlet temperature | 35 | DPF pressure drop, uncorrected (CSV only) |
-| 14 | DPF pressure drop (corrected, as INPA/ISTA) | | |
-| 15, 16 | Soot mass, ash mass | 36, 37 | Battery voltage, battery current |
+| 14 | DPF pressure drop (corrected, as INPA/ISTA) | 36 | Battery voltage |
+| 15, 16 | Soot mass, ash mass | 37 | Battery current |
 | 17 | Regeneration active | 38, 39 | Battery temperature, charging target |
 
 Values 34 and 35 are read only while logging and never appear on screen. Pressures are in hPa
@@ -357,7 +373,7 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier 0.9.1 of this fork or of the original is **updated automatically** to 0.9.1.7 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.5.1 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 
@@ -384,13 +400,18 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 
 | Section | Settings |
 | --- | --- |
-| Display | Power in hp or kW, Live layout, language |
+| Display | Power in kW, PS or hp, units, Live layout, language |
 | Pop-ups | DPF regeneration, engine oil warm, coolant or oil too hot: each on or off |
 | Warning limits | Coolant, oil and boost: left or right to change, down to **Off** |
 | Logging | CSV log, export logs to USB, reset session peaks |
 | Engine and screens | Primary or secondary ECU on dual-controller engines, import screens from USB, back to the standard screens |
 
-Move up or down to choose and press to change.
+Move up or down to choose and press to change. A choice saved by an earlier version is kept: if you see hp after updating,
+change **Power** once.
+
+**Units as set in the car** follows the units of the BMW settings: °C or °F, bar, kPa or psi, km or miles. Torque is in lb-ft when
+the car is set to miles. The 2009 CICs do not tell their apps the units: choose metric or US there. The CSV log and the numbers in
+the screens file are always in °C, bar, hPa, Nm, km and kW.
 
 ## How it works
 

@@ -51,7 +51,7 @@ overlap. A page takes up to 12.
 | `chart`, one to three signals with commas | 4 x 2 | `color` of the first | 1 |
 | `text "words"` | 1 x 1 | `color` | |
 
-- `min` and `max` are the scale, in the unit on screen; power is always in kW. `min` needs `max`.
+- `min` and `max` are the scale, always in °C, bar, hPa, Nm, km and kW. The app converts them to the units on screen. `min` needs `max`.
 - `z1` and `z2` are where the middle and the high colour start. They go together and need `max`.
 - `color` is `RRGGBB`.
 
@@ -59,7 +59,9 @@ overlap. A page takes up to 12.
 
 `rpm` `coolant` `oil` `map` `baro` `torque` `boost_target` `rail` `rail_target` `iat` `maf` `injection` `egt` `egt_dpf`
 `dpf_diff` `soot` `ash` `regen` `regen_distance` `pedal` `corr1` to `corr6` `ignition` `lambda1` `lambda2` `throttle`
-`wastegate` `fuel_low` `boost` `power`
+`wastegate` `fuel_low` `boost` `power` `battery` `battery_current` `battery_temp` `charge_target`
+
+The last three are only given by the DDE 7 diesel control units of the N47 and N57.
 
 The [CSV log](../README.md#csv-log) table describes them. A signal that the engine does not give is not requested: its box says "Not available on this engine". `--` is a value that has not arrived.
 The file only chooses among these signals: it cannot define requests to the car.

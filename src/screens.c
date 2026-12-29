@@ -1,15 +1,16 @@
 #include "n57/screens.h"
 #include <string.h>
-static const char *const key[N57_DPF_DIFF_FLT]={
+static const char *const key[N57_SIGNALS]={
  "rpm","coolant","oil","map","baro","torque","boost_target","rail","rail_target","iat","maf","injection",
  "egt","egt_dpf","dpf_diff","soot","ash","regen","regen_distance","pedal","corr1","corr2","corr3","corr4",
- "corr5","corr6","ignition","lambda1","lambda2","throttle","wastegate","fuel_low","boost","power"
+ "corr5","corr6","ignition","lambda1","lambda2","throttle","wastegate","fuel_low","boost","power",
+ [N57_BATTERY]="battery",[N57_BATT_A]="battery_current",[N57_BATT_T]="battery_temp",[N57_CHARGE]="charge_target"
 };
-const char *n57_signal_key(unsigned id){return id<N57_DPF_DIFF_FLT?key[id]:NULL;}
+const char *n57_signal_key(unsigned id){return id<N57_SIGNALS?key[id]:NULL;}
 int n57_signal_find(const char *name)
 {
  unsigned i;
- for(i=0;i<N57_DPF_DIFF_FLT;i++)if(!strcmp(key[i],name))return (int)i;
+ for(i=0;i<N57_SIGNALS;i++)if(key[i] && !strcmp(key[i],name))return (int)i;
  return -1;
 }
 const char *n57_screens_error(int code)

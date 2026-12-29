@@ -72,6 +72,16 @@ int main(void) {
  m.page=N57_SETTINGS;m.selected=4;n57_key(&m,12,1,1);assert(m.limits[0]==105);
  n57_init(&m,0);m.detail=1;m.page=N57_CHARTS;m.selected=N57_RAIL;
  n57_key(&m,12,1,1);assert(m.favorites[0]==N57_RAIL && m.favorite_slot==1);
+ {/* Scales: round numbers in another unit, untouched in the own one. */
+  float a=40,z=140;n57_init(&m,0);n57_scale(&m,N57_OIL,&a,&z);assert(a==40 && z==140);
+  m.car_units=N57_CAR_F|N57_CAR_PSI|N57_CAR_MILES;n57_scale(&m,N57_OIL,&a,&z);assert(a==100 && z==300);
+  a=0;z=3;n57_scale(&m,N57_BOOST,&a,&z);assert(a==0 && z==45);
+  a=0;z=220;n57_scale(&m,N57_POWER,&a,&z);assert(z==220); /* kW unless another unit is chosen */
+  m.power=N57_POWER_CV;a=0;z=220;n57_scale(&m,N57_POWER,&a,&z);assert(z>299 && z<299.2f);
+  assert(!strcmp(n57_display_unit(&m,N57_REGEN_DISTANCE),"mi") && !strcmp(n57_display_unit(&m,N57_MAF),"g/s"));
+  m.units=N57_UNITS_METRIC;assert(!strcmp(n57_display_unit(&m,N57_RAIL),"bar"));
+  m.units=N57_UNITS_CAR;m.car_units=N57_CAR_KPA;assert(!strcmp(n57_display_unit(&m,N57_RAIL),"bar") && !strcmp(n57_display_unit(&m,N57_MAP),"kPa"));
+ }
  puts("core: validity, wrap, derived values, IPC, demo, navigation, history, scheduler OK");
  return 0;
 }

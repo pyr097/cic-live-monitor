@@ -24,7 +24,7 @@ typedef struct {
  unsigned char count,signal[3];        /* a chart has up to three */
  unsigned char ranged,zoned,colored;   /* 0 = the usual one for the signal */
  unsigned color;                       /* RRGGBB */
- float min,max,zone[2];                /* in the unit on screen; power always in kW */
+ float min,max,zone[2];                /* in the unit of n57_definition, whatever is on screen */
  char text[N57_TITLE];
 } N57Widget;
 typedef struct {

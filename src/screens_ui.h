@@ -1,7 +1,7 @@
 /* Pages of the screens file (screens.h), drawn with the parts of ui.c. Included by it. */
 #include "n57/screens.h"
 static const char *say(const N57Model *m,const char *en,const char *es); /* extra_ui.h */
-static double shown(const N57Model *m,unsigned id,double v){return id==N57_POWER && m->units_cv?v*N57_HP_PER_KW:v;}
+#define shown n57_convert
 /* Scale of a widget without its own, in the unit of the file. */
 static void usual_range(const N57Model *m,const N57Widget *w,float *min,float *max)
 {
@@ -11,6 +11,7 @@ static void usual_range(const N57Model *m,const N57Widget *w,float *min,float *m
  if(id==N57_RPM)*max=!strncmp(m->identity,"DME / ",6)?(w->kind==N57_W_GAUGE?10000.0f:7500.0f):(w->kind==N57_W_GAUGE?6000.0f:5000.0f);
  else if(id==N57_BOOST)*max=w->kind==N57_W_GAUGE?3.0f:2.5f;
  else if(id==N57_COOLANT || id==N57_OIL){*min=40;*max=w->kind==N57_W_GAUGE?140.0f:130.0f;}
+ else if(id==N57_BATTERY){*min=10;*max=16;}
  else if(id==N57_POWER)*max=220;
  else if(id==N57_TORQUE)*max=800;
  else if(id==N57_LAMBDA1 || id==N57_LAMBDA2)*max=2;
@@ -151,7 +152,7 @@ static void user_build(N57Ui *u,const N57Model *m)
   int x=left+w->x*cw+4,y=top+w->y*ch,width=w->w*cw-8,height=w->h*ch-8,bar_height=height>120?16:height>70?10:6,tight=w->kind==N57_W_BAR && height<=70;
   if(w->kind!=N57_W_TEXT && w->kind!=N57_W_CHART){
    usual_range(m,w,&s->min,&s->max);
-   s->min=(float)shown(m,w->signal[0],s->min);s->max=(float)shown(m,w->signal[0],s->max);
+   n57_scale(m,w->signal[0],&s->min,&s->max);
   }
   if(w->kind!=N57_W_TEXT){
    unsigned k,none=1;
@@ -192,7 +193,7 @@ static void user_trace(N57Ui *u,const N57Model *m,uint32_t now)
  if(!m->screens || !m->screens->pages)return;
  if(u->trace_mask!=m->available || u->trace_bank!=m->secondary){u->trace_mask=m->available;u->trace_bank=m->secondary;u->trace_count=0;}
  if(u->trace_count && (uint32_t)(now-u->trace_stamp)<1000u)return;
- for(i=0;i<N57_DPF_DIFF_FLT;i++)u->trace[i][u->trace_head]=n57_valid(m,i,now)?(float)m->sample[i].value:N57_NO_VALUE;
+ for(i=0;i<N57_SIGNALS;i++)u->trace[i][u->trace_head]=n57_valid(m,i,now)?(float)m->sample[i].value:N57_NO_VALUE;
  u->trace_head=(u->trace_head+1u)%N57_HISTORY;if(u->trace_count<N57_HISTORY)u->trace_count++;
  u->trace_stamp=now;u->traced++;
 }

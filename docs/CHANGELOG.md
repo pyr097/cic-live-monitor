@@ -2,6 +2,57 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.5 Release 1 (0.9.5.1)
+
+This fork on top of 0.9.5 of the original, so it has everything listed under 0.9.2 to 0.9.5 below.
+
+From the original:
+
+- **Units** in Settings: as set in the car, metric or US. The CSV log stays in metric units.
+- Battery voltage as the engine control unit measures it, for 84 of the 85 engine control units.
+- Lambda before the particulate filter, on 26 diesel control units.
+- Oil temperature as in the instrument cluster, on the DDE 6 and DDE 7 diesels.
+- The CSV log goes on with the monitor closed, and ends after 5 minutes without values from the engine.
+- `dde.profile` is no longer in the package.
+
+In this fork:
+
+- Every screen of the fork follows **Units**: the dials, bars, Monitor tab, engine check, pull recorder, DPF history and the
+  stored data of faults. With miles, the timer is 0-60 mph and keeps its own best times.
+- Power is shown in **kW** by default, with PS (CV, ch) and hp in Settings. A saved choice of hp or kW is kept.
+- Fixed a fault of 0.9.5 of the original: the battery voltage was never asked from the car.
+- Battery current, temperature and charging target stay, on the DDE 7 control units of the N47 and N57. The voltage now comes
+  from the engine control unit on every engine that has it, and no longer from the battery sensor.
+- The battery values can be put on your own screens. The editor and the CSV analyzer know them.
+
+## 0.9.5 - Lambda on diesels
+
+- Lambda measured before the particulate filter, on 26 diesel ECUs (M47, M57, M67, N47, N57, B37 and B47 whose BMW table has it): on
+  the DPF page, in the CSV log and as `lambda1` in the screens file. Above 16, as with the throttle closed, no value is shown (issue 50).
+
+## 0.9.4 - Units and battery voltage
+
+- **Units** in Settings: as set in the car, metric or US. As set in the car follows the BMW settings for temperature (°C, °F),
+  pressure (bar, kPa, psi) and distance (km, miles; with miles the torque is in lb-ft). It applies to the lists, the graphic view,
+  the dials, the alerts and the pages of the screens file. The CSV log stays in metric units.
+- Power can also be shown in hp.
+- Battery voltage as the engine ECU measures it, for 84 of the 85 engine ECUs: on the Engine page, in the CSV log and as `battery`
+  in the screens file.
+- The package no longer has `dde.profile`, made from one D73N57B0 car before the engine table existed. On that car it took the
+  place of the built-in profile, so the oil temperature of 0.9.3 and the two DPF channels of the CSV log were missing.
+
+## 0.9.3 - Oil temperature as in the instrument cluster
+
+- On the M47, M57, M67, N47 and N57 diesels with DDE 6 or DDE 7, oil temperature is now the value the engine ECU sends to the
+  instrument cluster. It used to come from the oil level sensor or from a separate sensor, several degrees off or wrong
+  (issues 28 and 33).
+
+## 0.9.2 - The CSV log goes on without the app in front
+
+- The CSV log no longer stops 20 seconds after leaving the app, or when the camera, PDC or another page covers it for longer. It
+  ends when it is turned off, or after 5 minutes without values from the engine, for example with the ignition off.
+- The early end of the log was found by [@AdamOnDrive](https://github.com/AdamOnDrive).
+
 ## 0.9.1 Release 7 (0.9.1.7)
 
 - Bars, shift lights and the dials of your own pages move at the same steady speed as the needles of the Live dials,

@@ -422,7 +422,7 @@ static unsigned group_kind(const N57Profile *p,unsigned job,unsigned length,unsi
  const N57Job *j=&p->jobs[job];unsigned i;
  *size=length;
  /* A battery value the ECU does not have must not spoil the request of the others. */
- for(i=0;i<p->count;i++)if(p->reads[i].job==job && p->reads[i].signal>=N57_BATT_V)return ALONE;
+ for(i=0;i<p->count;i++)if(p->reads[i].job==job && p->reads[i].signal>=N57_BATTERY)return ALONE;
  if(!length)return ALONE;
  if(j->read.request[0]==0x2c)return IDS_10;
  if(j->step_count==2 && j->read.request[0]==0x21)return j->steps[1].request[4]==length?BLOCK_F0:ALONE;

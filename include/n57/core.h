@@ -2,19 +2,19 @@
 #define N57_CORE_H
 #include <stddef.h>
 #include <stdint.h>
-#define N57_VERSION "0.9.1.7"
+#define N57_VERSION "0.9.5.1"
 #define N57_HISTORY 301
-#define N57_HP_PER_KW 1.3410220896 /* mechanical horsepower */
 #define N57_PAGES 6
 #define N57_LAYOUTS 5 /* Driving page: gauges, digital, bars, minimal, 0-100 */
 #define N57_TIMER_LAYOUT 4
-#define N57_SETTINGS_ITEMS 15 /* 12, 13, 14: the pop-ups */
-/* The order on the screen: five sections of three. */
+#define N57_SETTINGS_ITEMS 16 /* 12, 13, 14: the pop-ups; 15: units */
+/* The order on the screen: five sections. */
 #define N57_SETTINGS_SECTIONS 5
 extern const unsigned char n57_settings_order[N57_SETTINGS_ITEMS];
-#define N57_SETTING_GROUP 3
+extern const unsigned char n57_settings_group[N57_SETTINGS_SECTIONS]; /* rows of each section */
 #define N57_SETTINGS_ROWS 12  /* on the screen at once */
 #define N57_WIRE_MAX 192
+#define N57_KM_PER_MILE 1.609344
 enum N57Signal {
  N57_RPM, N57_COOLANT, N57_OIL, N57_MAP, N57_BARO, N57_TORQUE,
  N57_BOOST_TARGET, N57_RAIL, N57_RAIL_TARGET, N57_IAT, N57_MAF,
@@ -25,8 +25,9 @@ enum N57Signal {
  N57_BOOST, N57_POWER,
  /* CSV export only: never on screen, read only while logging. */
  N57_DPF_DIFF_FLT, N57_DPF_DIFF_RAW,
- /* Battery and charging, only where the engine ECU gives them. After the export channels: the CSV numbers stay. */
- N57_BATT_V, N57_BATT_A, N57_BATT_T, N57_CHARGE, N57_SIGNALS
+ /* Battery and charging. After the export channels: the numbers in logs, settings and profiles stay.
+  * N57_BATTERY is the voltage the engine ECU measures; the other three only some ECUs give. */
+ N57_BATTERY, N57_BATT_A, N57_BATT_T, N57_CHARGE, N57_SIGNALS
 };
 typedef unsigned long long N57Mask; /* one bit per signal: more than 32 signals */
 #define N57_BIT(id) ((N57Mask)1<<(id))
@@ -36,16 +37,22 @@ typedef unsigned long long N57Mask; /* one bit per signal: more than 32 signals 
 #define N57_DRIVE_SLOTS 6
 #define N57_PAGE_SLOTS 20 /* most values on one page */
 #define N57_TABS 10       /* most pages of the graphic view: 8 of the user and Settings */
-#define N57_BATT_MASK N57_RANGE(N57_BATT_V,N57_SIGNALS)
+#define N57_BATT_MASK N57_RANGE(N57_BATTERY,N57_SIGNALS)
 #define N57_ENGINE_MASK (N57_BATT_MASK|N57_BIT(N57_MAP)|N57_RANGE(N57_BOOST_TARGET,N57_EGT)|N57_RANGE(N57_PEDAL,N57_IGNITION))
-#define N57_EXPORT_MASK N57_RANGE(N57_DPF_DIFF_FLT,N57_BATT_V)
+#define N57_EXPORT_MASK N57_RANGE(N57_DPF_DIFF_FLT,N57_BATTERY)
 /* Signals a profile may read: measured values and export-only channels, not derived ones. */
 #define N57_READABLE(id) ((id)<N57_BOOST || ((id)>=N57_DPF_DIFF_FLT && (id)<N57_SIGNALS))
 #define N57_PETROL_MASK N57_RANGE(N57_IGNITION,N57_BOOST) /* shown on the DPF page slot */
-/* Values that go from the collector to the screen as they are read. */
-#define N57_WIRED(id) ((id)<N57_BOOST || ((id)>=N57_BATT_V && (id)<N57_SIGNALS))
-#define N57_CARD(id) ((id)<N57_DPF_DIFF_FLT || ((id)>=N57_BATT_V && (id)<N57_SIGNALS)) /* can be shown */
+#define N57_LIVE(id) ((id)<N57_BOOST || ((id)>=N57_BATTERY && (id)<N57_SIGNALS)) /* read from the ECU for the screen */
+#define N57_CARD(id) ((id)<N57_DPF_DIFF_FLT || ((id)>=N57_BATTERY && (id)<N57_SIGNALS)) /* can be shown */
 #define N57_READ_MASK ((N57_BIT(N57_BOOST)-1u)|N57_BATT_MASK) /* derived signals are never read */
+/* Units on screen. Samples, limits, the CSV log and the screens file are always in those of n57_definition. */
+enum N57Units { N57_UNITS_CAR, N57_UNITS_METRIC, N57_UNITS_US, N57_UNITS_MODES };
+enum N57PowerUnit { N57_POWER_KW, N57_POWER_CV, N57_POWER_HP, N57_POWER_UNITS };
+#define N57_CAR_F 1u     /* what the settings of the car ask for; none of them = C, bar, km */
+#define N57_CAR_KPA 2u
+#define N57_CAR_PSI 4u
+#define N57_CAR_MILES 8u
 enum N57Quality { N57_MISSING, N57_VALID, N57_REJECTED };
 enum N57Source { N57_DIAG=1, N57_CIC=2, N57_DEMO=3 };
 enum N57Page { N57_DRIVE, N57_ENGINE, N57_DPF, N57_CHARTS, N57_SETTINGS, N57_FAULTS };
@@ -78,7 +85,8 @@ typedef struct {
  unsigned mon_count,mon_at,edit,edit_at,edit_held,edit_serial,arr_n,arr_shown;
  unsigned char mon[N57_PAGE_SLOTS],arr[N57_SIGNALS];
  unsigned history_head, history_count, page, selected, detail, demo;
- unsigned favorites[3], favorite_slot, units_cv, logging, log_error, layout;
+ unsigned units, car_units; /* enum N57Units, N57_CAR_* */
+ unsigned favorites[3], favorite_slot, power, logging, log_error, layout;
  double limits[3]; /* Personal upper limits: coolant C, oil C, relative boost bar. 0=off. */
  uint32_t history_stamp;
  double peaks[N57_SIGNALS];
@@ -125,6 +133,11 @@ int n57_wire_sample(char *out, size_t cap, unsigned id, const N57Sample *s);
 /* Packets that carry values: S one, P RPM and torque of the same reply, X value lost. */
 int n57_wire_is_value(const char *wire);
 int n57_wire_read(N57Model *m, const char *wire, size_t bytes);
+/* A value in the units on screen, and back. */
+double n57_convert(const N57Model *m, unsigned id, double value);
+int n57_decimals(const N57Model *m, unsigned id);
+/* Ends of a scale, given in the units of the definition: to those on screen, round when they are other ones. */
+void n57_scale(const N57Model *m, unsigned id, float *min, float *max);
 double n57_display_value(const N57Model *m, unsigned id);
 const char *n57_display_unit(const N57Model *m, unsigned id);
 unsigned n57_alert(const N57Model *m,uint32_t now);

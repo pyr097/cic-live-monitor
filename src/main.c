@@ -15,6 +15,7 @@
 
 #define LAUNCH_MS 200u    /* after the start: CFW must know the app before it can show it */
 #define KEEP_MS 20000u    /* after leaving, the engine stays connected in case the monitor is opened again */
+#define LOG_KEEP_MS 300000u /* a log goes on without a view until the ECU gives nothing for this long */
 #define FRAME_MS 33u      /* gliding needles and bars run at this rate */
 #define BARS_MS 15u       /* the Bars layout repaints so little that every turn of CFW can draw it */
 #define PAGE_MS 300u      /* what to read is repeated: the queue may have been full */
@@ -57,8 +58,6 @@ static void history_load(void)
  loaded=1;
  n=cfw_file_read(CFW_DATA,DPF_FILE,0,text,sizeof text-1u);
  if(n>0){text[n]=0;n57_dpf_read(&dpf,text);}else n57_dpf_clear(&dpf);
- n=cfw_file_read(CFW_DATA,TIMES_FILE,0,text,sizeof text-1u);
- if(n>0){text[n]=0;n57_timer_read(&timer,text);}
  n=cfw_file_read(CFW_DATA,CHECK_FILE,0,text,sizeof text-1u);
  if(n>0){text[n]=0;n57_check_read(&check,text);}
 }
@@ -67,10 +66,21 @@ static void dpf_save(void)
  static char text[N57_DPF_FILE_BYTES];int n=n57_dpf_write(&dpf,text,sizeof text);
  if(n<0 || cfw_file_write(CFW_DATA,DPF_FILE,text,(uint32_t)n))cfw_log("DPF history not saved");
 }
+static const char *times_file(void){return timer.mph?"times-mph.txt":TIMES_FILE;}
 static void times_save(void)
 {
  char text[128];int n=n57_timer_write(&timer,text,sizeof text);
- if(n<0 || cfw_file_write(CFW_DATA,TIMES_FILE,text,(uint32_t)n))cfw_log("times not saved");
+ if(n<0 || cfw_file_write(CFW_DATA,times_file(),text,(uint32_t)n))cfw_log("times not saved");
+}
+/* Best times of 0-100 km/h and, with miles, of 0-60 mph: each in its own file. */
+static void times_mode(void)
+{
+ static int was=-1;char text[128];long n;
+ int mph=!strcmp(n57_display_unit(&model,N57_REGEN_DISTANCE),"mi");
+ if(mph==was)return;
+ was=mph;n57_timer_mode(&timer,(unsigned)mph);
+ n=cfw_file_read(CFW_DATA,times_file(),0,text,sizeof text-1u);
+ if(n>0){text[n]=0;n57_timer_read(&timer,text);}
 }
 static void check_save(void)
 {
@@ -107,11 +117,11 @@ static void language_load(N57Model *m)
 /* A fresh model: nothing is known about the car. The screens of the user and the language stay. */
 static void reset(void)
 {
- unsigned serial=model.screens_serial,spanish=model.spanish;char note[sizeof model.screens_note];
+ unsigned serial=model.screens_serial,spanish=model.spanish,car=model.car_units;char note[sizeof model.screens_note];
  strcpy(note,model.screens_note);
  n57_init(&model,0);memset(&client,0,sizeof client);loaded=0;
  model.screens=&screens;model.screens_serial=serial;strcpy(model.screens_note,note);
- model.available=0;model.spanish=spanish;
+ model.available=0;model.spanish=spanish;model.car_units=car;
 }
 static void begin(void)
 {
@@ -264,7 +274,7 @@ static void visible(int on)
 }
 static int key(const CicFwKeyEventV1 *k)
 {
- N57Model *m=&model;unsigned bank=m->secondary,cv=m->units_cv,layout=m->layout,popups=m->popups;
+ N57Model *m=&model;unsigned bank=m->secondary,power=m->power,units=m->units,layout=m->layout,popups=m->popups;
  unsigned favorites[3];double limits[3];int command;
  memcpy(favorites,m->favorites,sizeof favorites);memcpy(limits,m->limits,sizeof limits);
  if(m->page==N57_FAULTS && k->pressed){
@@ -291,7 +301,7 @@ static int key(const CicFwKeyEventV1 *k)
   apply_language();
  }
  else if(command!=N57_CMD_NONE)n57_client_command(m,&client,command);
- if(cv!=m->units_cv || layout!=m->layout || popups!=m->popups || memcmp(favorites,m->favorites,sizeof favorites) ||
+ if(power!=m->power || units!=m->units || layout!=m->layout || popups!=m->popups || memcmp(favorites,m->favorites,sizeof favorites) ||
     memcmp(limits,m->limits,sizeof limits))save();
  return 1;
 }
@@ -350,6 +360,14 @@ static void look(uint32_t now)
  if(what>=0 && cfw_hmi_notice(n57_watch_text(what,n57_language),10000u,0))
   watch.pending|=1u<<what; /* try again */
 }
+/* A CSV log does not need a view. It ends some time after the ignition: asking for ever could keep the car awake. */
+static int in_use(uint32_t now)
+{
+ unsigned i;
+ if(shown)return 1;
+ if(model.logging)for(i=0;i<N57_SIGNALS;i++)if(n57_valid(&model,i,now))return 1;
+ return 0;
+}
 static void tick(uint32_t elapsed)
 {
  char packet[N57_WIRE_MAX];int n;uint32_t now=cfw_time_ms();
@@ -357,16 +375,32 @@ static void tick(uint32_t elapsed)
  if(reading && running){
   while((n=n57_link_recv(N57_TO_VIEW,packet))>0)n57_client_packet(&model,&client,packet,(size_t)n);
   ask(now);
-  if(loaded){look(now);measure(now);}
-  if(!shown && (uint32_t)(now-closed_ms)>=KEEP_MS && !model.logging && !(loaded && n57_watch_mask(&model)))stop_reading();
+  if(loaded){times_mode();look(now);measure(now);}
+  if(in_use(now))closed_ms=now;
+  else if((uint32_t)(now-closed_ms)>=(model.logging?LOG_KEEP_MS:KEEP_MS)){
+   /* The pop-ups go on reading; a forgotten log still ends. */
+   if(!(loaded && n57_watch_mask(&model)))stop_reading();
+   else if(model.logging && !client.pending.id)n57_client_command(&model,&client,N57_CMD_LOG);
+  }
  }
  if(held && !running && !faults_busy()){if(shown)resume();else held=0;}
  if(shown)draw(now,elapsed);
 }
-/* Position and speed of the car: for the CSV log, and the speed for the 0-100 times. */
+/* Position and speed of the car: for the CSV log, the speed also for the acceleration times; and the units set in the car. */
 static void data(uint32_t id,const uint8_t *bytes,unsigned size)
 {
- static int told;char packet[N57_WIRE_MAX];int32_t lat,lon;double speed;
+ static int told,told_units;char packet[N57_WIRE_MAX];int32_t lat,lon;double speed;
+ if(id==239u){
+  static unsigned seen=~0u;unsigned car;int bad=n57_place_units(bytes,size,&car);
+  if(bad?!told_units:car!=seen){
+   char hex[81];unsigned i;
+   for(i=0;i<size && i<40u;i++)snprintf(hex+2*i,3,"%02X",bytes[i]);
+   hex[2*i]=0;cfw_log("units: %s %s",bad?"unknown":"ok",hex);told_units=1;
+  }
+  if(bad)return;
+  seen=model.car_units=car;
+  return;
+ }
  if(id==230u){
   if(n57_place_position(bytes,size,&lat,&lon))return; /* also right after the start of the CIC */
   snprintf(packet,sizeof packet,"N57/1 POS %ld %ld",(long)lat,(long)lon);
@@ -376,6 +410,7 @@ static void data(uint32_t id,const uint8_t *bytes,unsigned size)
    told=1;cfw_log("speed: %u bytes %02X%02X%02X%02X%02X%02X %s",size,bytes[0],bytes[1],bytes[2],bytes[3],bytes[4],bytes[5],bad?"unknown":"ok");
   }
   if(bad)return;
+  times_mode();
   {unsigned before=timer.serial;n57_timer_feed(&timer,speed,cfw_time_ms());if(timer.serial!=before)times_save();}
   snprintf(packet,sizeof packet,"N57/1 SPEED %.5g",speed);
  }else return;
@@ -387,7 +422,7 @@ static void language(uint32_t id)
 }
 static const CfwApp app={
  .abi=CFW_APP_ABI,.struct_size=sizeof(CfwApp),.flags=CFW_APP_OWN_UI|CFW_APP_BACKGROUND,.contract=CICFW_UI_CONTRACT,
- .data_mask=CICFW_DATA_LOCATION|CICFW_DATA_SPEED,.data=data,
+ .data_mask=CICFW_DATA_LOCATION|CICFW_DATA_SPEED|CICFW_DATA_UNITS,.data=data,
  .start=start,.stop=stop,.open=open_screen,.visible=visible,.key=key,.tick=tick,
  .select=select_row,.hmi=hmi,.language=language,
 };

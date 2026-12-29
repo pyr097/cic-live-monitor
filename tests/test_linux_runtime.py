@@ -41,21 +41,21 @@ class RuntimeTests(unittest.TestCase):
     def test_battery_values_the_engine_ecu_refuses_are_hidden_and_nothing_else(self):
         session=self.out/'battery';session.mkdir();data=self.out/'battery-data';data.mkdir()
         ui=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);ui.bind(str(session/'ui'));ui.settimeout(.2)
-        battery=('01b9','01b2','01b8','01af')
+        battery=('01b2','01b8','01af') # current, temperature, charging target; the voltage is answered
         self.simulated_car(lambda q:'5a80'+'00'*8+'001057440000'+'00'*44 if q=='1a80' else
                            '7f2c31' if q[:4]=='2c10' and q[4:8] in battery else
                            '6c10'+''.join('6400' if q[i:i+4]=='07d1' else '2000' for i in range(4,len(q),4)) if q[:4]=='2c10' else '7f%s11'%q[:2])
         process=subprocess.Popen([str(self.out/'n57-collect'),str(session),str(data),str(data)],stderr=subprocess.DEVNULL)
         try:
             masks=[];coolant=0;deadline=time.monotonic()+20
-            while time.monotonic()<deadline and not (masks and not masks[-1]>>36 and coolant>5):
+            while time.monotonic()<deadline and not (masks and not masks[-1]>>37 and coolant>5):
                 try:parts=ui.recv(192).decode().split()
                 except socket.timeout:continue
                 if parts[1]=='CAP':masks.append(int(parts[2],16))
-                if parts[1]=='S' and parts[2]=='1' and masks and not masks[-1]>>36:coolant+=1
+                if parts[1]=='S' and parts[2]=='1' and masks and not masks[-1]>>37:coolant+=1
             self.assertEqual(masks[0]>>36,0xf)            # offered at first
-            self.assertEqual(masks[-1]>>36,0)             # hidden after the refusals
-            self.assertEqual(masks[-1],masks[0]&((1<<36)-1))  # and only them
+            self.assertEqual(masks[-1]>>36,1)             # hidden after the refusals; the voltage stays
+            self.assertEqual(masks[-1],masks[0]&((1<<37)-1))  # and only them
             self.assertGreater(coolant,5)                 # the others go on
         finally:
             process.kill();process.wait();ui.close()
@@ -172,7 +172,7 @@ class RuntimeTests(unittest.TestCase):
                 if q[8:12]=='4232':return '7f2c31'          # the pedal does not exist at all
                 state['did']=q[8:];return '6c01f303'
             if q=='22f303':
-                entries=state['did'];plausible={'4cf0':'8000','4517':'2710','45d4':'8000','48a5':'5556','44f8':'5556','44fa':'5556','44ed':'5556',
+                entries=state['did'];plausible={'4cf0':'8000','428e':'6b30','45d4':'8000','48a5':'5556','44f8':'5556','44fa':'5556','44ed':'5556',
                     '5591':'8000','5592':'8000','5593':'8000','5594':'8000','44bd':'0000','44be':'0000','44bf':'00000000'}
                 return '62f303'+''.join(plausible.get(entries[i:i+4],'20'*int(entries[i+6:i+8],16)) for i in range(0,len(entries),8))
             return '7f%s31'%q[:2]
@@ -213,9 +213,9 @@ class RuntimeTests(unittest.TestCase):
             log.seek(0);text=log.read().decode(errors='replace');log.close()
         if errors:raise errors[0]
         self.assertIn('ECU index=0F17B0 profile=D73N57E0',text)
-        self.assertEqual(requests.count('224517'),1,text)              # direct read asked once
-        self.assertGreaterEqual(requests.count('2c01f30345170102'),1,text)  # then through F303, alone and with others
-        self.assertTrue(any(len(q)>16 and '45170102' in q for q in requests if q.startswith('2c01f303')),text)
+        self.assertEqual(requests.count('22428e'),1,text)              # direct read asked once
+        self.assertGreaterEqual(requests.count('2c01f303428e0102'),1,text)  # then through F303, alone and with others
+        self.assertTrue(any(len(q)>16 and '428e0102' in q for q in requests if q.startswith('2c01f303')),text)
         self.assertFalse(any(len(q)>16 and '42320102' in q for q in requests),'a missing value joined a group')
         self.assertEqual(requests.count('2c01f30342320102'),2,text)    # pedal: disabled after two refusals
         self.assertIn('disabled',text)
@@ -225,7 +225,7 @@ class RuntimeTests(unittest.TestCase):
         """N55 MEVD172Y. block answers the F303 definition; every value also exists as 22 <did>."""
         session=self.out/name;session.mkdir();data=self.out/(name+'-data');data.mkdir()
         ui=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);ui.bind(str(session/'ui'));ui.settimeout(.2)
-        dids={'4201':'6400','4205':'3000','4402':'00b8','4600':'0400','4a49':'0064','5889':'1000'}
+        dids={'4201':'6400','4205':'3000','4402':'00b8','4600':'0400','460a':'0320','4a49':'0064','5889':'1000'} # 460A: battery voltage
         requests=[];errors=[];done=threading.Event()
         server=socket.socket();server.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
         server.bind(('127.0.0.1',10200));server.listen(4);server.settimeout(.2);self.start_service()
@@ -267,7 +267,7 @@ class RuntimeTests(unittest.TestCase):
         log=open(self.out/(name+'.log'),'w+b')
         process=subprocess.Popen([str(self.out/'n57-collect'),str(session),str(data),str(data)],
                                  stdout=subprocess.DEVNULL,stderr=log)
-        want={2,3,4,26,27,29};values={};sent=False;end=time.monotonic()+45
+        want={2,3,4,26,27,29,36};values={};sent=False;end=time.monotonic()+45
         try:
             while time.monotonic()<end:
                 try:p=ui.recv(256).decode().split()
@@ -281,7 +281,7 @@ class RuntimeTests(unittest.TestCase):
             log.seek(0);text=log.read().decode(errors='replace');log.close()
         if errors:raise errors[0]
         self.assertIn('profile=MEVD172Y',text)
-        self.assertEqual({k:values.get(k) for k in want},{2:{90.0},3:{960.0},4:{1000.0},26:{10.0},27:{1.0},29:{25.0}},text)
+        self.assertEqual({k:values.get(k) for k in want},{2:{90.0},3:{960.0},4:{1000.0},26:{10.0},27:{1.0},29:{25.0},36:{12.0}},text)
         self.assertNotIn('disabled',text)
         self.assertFalse(any(q.startswith('2c01f303') and len(q)>16 for q in requests),'grouped again through F303')
         csv=''.join(f.read_text() for f in sorted(data.rglob('session-*.csv')))
@@ -291,22 +291,22 @@ class RuntimeTests(unittest.TestCase):
 
     def test_refused_block_is_read_directly(self):
         requests,text,csv=self.petrol_f303('direct','7f2c31')
-        self.assertEqual(sum(q.startswith('2c01f303') for q in requests),6,'one refusal per value is enough\n'+text)
+        self.assertEqual(sum(q.startswith('2c01f303') for q in requests),7,'one refusal per value is enough\n'+text)
         self.assertEqual(requests.count('22f150'),1,'the session was dropped\n'+text)
-        self.assertEqual(csv.count(',error,NRC 31,2C01F303'),6,csv[:600])
+        self.assertEqual(csv.count(',error,NRC 31,2C01F303'),7,csv[:600])
 
     def test_unanswered_block_is_read_directly(self):
         requests,text,csv=self.petrol_f303('silent','')
         self.assertIn('trying direct read',text)
         self.assertIn(',error,no reply,2C01F303',csv)
-        self.assertLessEqual(sum(q.startswith('2c01f303') for q in requests),7,'every value waited for its own timeouts\n'+text)
+        self.assertLessEqual(sum(q.startswith('2c01f303') for q in requests),8,'every value waited for its own timeouts\n'+text)
 
     def test_missed_replies_keep_the_session_and_never_mix_values(self):
         """E92 N55 (MEVD176K), 2026-12-22: single replies are missed. Every block is read as 21 F0 -> 61 F0,
         so a late reply looks like the answer to the next job."""
         session=self.out/'missed';session.mkdir();data=self.out/'missed-data';data.mkdir()
         ui=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);ui.bind(str(session/'ui'));ui.settimeout(.2)
-        blocks={'02420101':'6400','02420501':'3000','02440201':'00b8','02460001':'0400','01580e01':'14','02588901':'1000'}
+        blocks={'02420101':'6400','02420501':'3000','02440201':'00b8','02460001':'0400','01580e01':'14','02588901':'1000','02460a01':'0320'}
         ident='5a80'+'00'*8+'000159512012'+'00'*44
         state={'connections':0,'idents':[],'reads':0,'faults':[],'defined':[]};errors=[];done=threading.Event()
         server=socket.socket();server.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
@@ -372,8 +372,8 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(state['idents'][0],5,text)                    # route, identification and one per missed reply
         self.assertEqual({k:values.get(k) for k in (2,3,4)},{2:{90.0},3:{960.0},4:{1000.0}},text)
         self.assertEqual(blanked,[],text)
-        self.assertEqual(state['defined'][:7],[1]*6+[6],'read alone once, then together')
-        self.assertEqual(set(state['defined'][6:]),{6},text)
+        self.assertEqual(state['defined'][:8],[1]*7+[6],'read alone once, then together')
+        self.assertEqual(set(state['defined'][7:]),{1,6},text) # the battery voltage is slower: often on its own
         self.assertLess(len(state['defined']),state['reads']-15,'the block is defined again for every read')
         self.assertNotIn('open failed',text);self.assertIn('MOST error 20',text)
 
@@ -381,7 +381,7 @@ class RuntimeTests(unittest.TestCase):
         """E90 diesel (D73N57B0): 2C 10 <id>... answers the values in order. This one refuses more than eight ids."""
         session=self.out/'ids';session.mkdir();data=self.out/'ids-data';data.mkdir()
         ui=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);ui.bind(str(session/'ui'));ui.settimeout(.2)
-        ids={'1881':'0e10','0005':'7d','0458':'4650','0454':'0000','0c1c':'8000','076d':'4000','07d1':'6400'}
+        ids={'1881':'0e10','0005':'7d','01ba':'81cd','0c1c':'8000','076d':'4000','07d1':'6400'}
         requests=[];errors=[];done=threading.Event()
         server=socket.socket();server.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
         server.bind(('127.0.0.1',10200));server.listen(4);server.settimeout(.2);self.start_service()

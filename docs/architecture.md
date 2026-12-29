@@ -24,7 +24,8 @@ car. It links no library and uses no QNX header. There is no link with Android A
 - The entry opens the monitor itself. Nothing is sent to the car until it opens.
 - Opening it starts the collector as a CFW job.
 - While it is not in front (menu, camera, PDC, another BMW page) nothing is read, except a CSV log in progress and what the
-  pop-ups need. After 20 s the collector ends; opening the monitor starts it again.
+  pop-ups need. With neither on, the collector ends after 20 s; while a log is on, it ends after 5 minutes without values.
+  Opening the monitor starts it again.
 - Back leaves the monitor. The entry then shows one row, **Live Monitor**, which opens it again. The screen belongs to CFW,
   which takes it away for the camera and PDC.
 - If the app fails, CFW ends its process and gives the screen back. The BMW interface is not affected.

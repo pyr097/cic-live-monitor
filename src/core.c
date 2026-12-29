@@ -24,8 +24,9 @@ const N57Definition n57_definition[N57_SIGNALS] = {
  {"Wastegate","%",0,100,2000}, {"Baja presion gasolina","bar",0,12,2000},
  {"Turbo relativo","bar",-1,4,2000}, {"Potencia estimada","kW",-200,600,2000},
  {"Diferencial DPF filtrado","hPa",-20,1000,15000}, {"Diferencial DPF sin corregir","hPa",-20,1000,15000},
- /* The lowest voltage and temperature are what a car without the sensor answers with: not shown. */
- {"Tension bateria","V",6.1,30,5000}, {"Corriente bateria","A",-1000,200,5000},
+ {"Bateria","V",0,30,15000},
+ /* The lowest temperature is what a car without the sensor answers with: not shown. */
+ {"Corriente bateria","A",-1000,200,5000},
  {"Temperatura bateria","C",-49,150,5000}, {"Carga objetivo","V",5,30,5000}
 };
 
@@ -36,7 +37,7 @@ void n57_init(N57Model *m, int demo)
 #endif
  memset(m,0,sizeof *m);
  m->available=(N57_BIT(N57_SIGNALS)-1u)&~N57_PETROL_MASK&~N57_EXPORT_MASK; /* the demo is an N57 diesel */
- m->demo=demo!=0; m->units_cv=1; m->popups=7;
+ m->demo=demo!=0; m->power=N57_POWER_KW; m->popups=7;
  m->favorites[0]=N57_RPM; m->favorites[1]=N57_BOOST; m->favorites[2]=N57_OIL;
  strcpy(m->status,demo?"DEMO - sin conexion al vehiculo":"ECU sin identificar");
  strcpy(m->identity,demo?"N57 3.0 / datos simulados":"Sin identificacion verificada");
@@ -131,13 +132,13 @@ void n57_demo(N57Model *m,uint32_t now)
   case N57_THROTTLE:v=4+80*load;break;
   case N57_WASTEGATE:v=12+70*load;break;
   case N57_FUEL_LOW:v=5.0;break;
-  case N57_BATT_V:v=14.3-0.2*load;break;
+  case N57_BATTERY:v=14.2;break;
   case N57_BATT_A:v=12-6*load;break;
   case N57_BATT_T:v=31;break;
   case N57_CHARGE:v=14.6;break;
   default:if(i>=N57_CORR1 && i<=N57_CORR6)v=((int)i-22)*0.12;break;
   }
-  if(N57_WIRED(i)) n57_sample(m,i,v,now,N57_DEMO);
+  if(N57_LIVE(i)) n57_sample(m,i,v,now,N57_DEMO);
  }
  n57_derive(m,now);
 }
@@ -168,15 +169,16 @@ unsigned n57_first_page(const N57Model *m)
 unsigned n57_setting_visible(const N57Model *m,unsigned index)
 {
  static const unsigned alert[]={N57_COOLANT,N57_OIL,N57_BOOST};
- if((index>=7 && index<=9) || index==11 || index==13)return 1;
+ if((index>=7 && index<=9) || index==11 || index==13 || index==15)return 1;
  if(index==12)return !m->available || !!(m->available & N57_BIT(N57_REGEN));
  if(index==14)return !m->available || !!(m->available & N57_BIT(N57_OIL));
  if(index==10)return m->screens && (m->screens->pages || m->screens->lists);
  if(index==0)return !!(m->available & N57_BIT(N57_POWER));
  return index<4 || (index<7 && (m->available & N57_BIT(alert[index-4])));
 }
+const unsigned char n57_settings_group[N57_SETTINGS_SECTIONS]={4,3,3,3,3};
 const unsigned char n57_settings_order[N57_SETTINGS_ITEMS]={
- 0,8,11,   /* display: power, layout, language */
+ 0,15,8,11, /* display: power, units, layout, language */
  12,14,13, /* pop-ups: filter, warm oil, too hot */
  4,5,6,    /* warning limits: coolant, oil, boost */
  1,2,3,    /* logging: CSV, export, peaks */
@@ -325,7 +327,8 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
   if(m->page==N57_SETTINGS) {
    if(m->selected==7)m->secondary=!m->secondary;
    else if(m->selected==8)m->layout=(m->layout+1u)%N57_LAYOUTS;
-   else if(m->selected==0)m->units_cv=!m->units_cv;
+   else if(m->selected==0)m->power=(m->power+1u)%N57_POWER_UNITS;
+   else if(m->selected==15)m->units=(m->units+1u)%N57_UNITS_MODES;
    else if(m->selected==1)return N57_CMD_LOG;
    else if(m->selected==2)return N57_CMD_EXPORT;
    else if(m->selected==9)return N57_CMD_IMPORT;
@@ -389,7 +392,7 @@ unsigned n57_page_signals(const N57Model *m,unsigned page,unsigned ids[N57_PAGE_
 {
  static const unsigned engine[]={N57_MAP,N57_BOOST_TARGET,N57_RAIL,N57_RAIL_TARGET,N57_IAT,N57_MAF,N57_INJECTION,N57_PEDAL,
   N57_CORR1,N57_CORR2,N57_CORR3,N57_CORR4,N57_CORR5,N57_CORR6,
-  N57_BATT_V,N57_BATT_A,N57_BATT_T,N57_CHARGE};
+  N57_BATTERY,N57_BATT_A,N57_BATT_T,N57_CHARGE};
  static const unsigned dpf[]={N57_REGEN,N57_SOOT,N57_ASH,N57_DPF_DIFF,N57_EGT,N57_EGT_DPF,N57_REGEN_DISTANCE,
   N57_IGNITION,N57_LAMBDA1,N57_LAMBDA2,N57_THROTTLE,N57_WASTEGATE,N57_FUEL_LOW};
  const unsigned *list;unsigned i,count;const N57UserPage *p=user_page(m,page);
@@ -438,7 +441,7 @@ N57Mask n57_needed(const N57Model *m)
 unsigned n57_interval(unsigned id,unsigned page)
 {
  unsigned base;
- if(!N57_WIRED(id)) return 0;
+ if(!N57_LIVE(id)) return 0;
  base=n57_definition[id].ttl==15000?5000u:(n57_definition[id].ttl==5000?1000u:100u);
  if(page!=N57_ENGINE && (id==N57_RAIL || id==N57_RAIL_TARGET ||
     id==N57_INJECTION || id==N57_MAF || (id>=N57_CORR1 && id<=N57_CORR6))) base=1000;
@@ -447,7 +450,7 @@ unsigned n57_interval(unsigned id,unsigned page)
 
 int n57_wire_sample(char *out,size_t cap,unsigned id,const N57Sample *s)
 {
- if(cap<N57_WIRE_MAX || !N57_WIRED(id)) return -1;
+ if(cap<N57_WIRE_MAX || !N57_LIVE(id)) return -1;
  if(s->quality!=N57_VALID)return sprintf(out,"N57/1 X %u",id);
  return sprintf(out,"N57/1 S %u %.9g %lu %u",id,s->value,(unsigned long)s->stamp,s->source);
 }
@@ -474,22 +477,66 @@ int n57_wire_read(N57Model *m,const char *wire,size_t bytes)
   n57_sample(m,N57_TORQUE,torque,(uint32_t)stamp,source);
   return 0;
  }
- if(sscanf(b,"N57/1 X %u %n",&id,&n)==1 && n && !b[n] && N57_WIRED(id)){
+ if(sscanf(b,"N57/1 X %u %n",&id,&n)==1 && n && !b[n] && N57_LIVE(id)){
   m->sample[id].quality=N57_MISSING;return 0;
  }
  n=0;
  if(sscanf(b,"N57/1 S %u %lf %lu %u %n",&id,&value,&stamp,&source,&n)!=4 ||
-    !n || b[n] || stamp>0xffffffffUL || !N57_WIRED(id)) return -1;
+    !n || b[n] || stamp>0xffffffffUL || !N57_LIVE(id)) return -1;
  return n57_sample(m,id,value,(uint32_t)stamp,source);
 }
 
-double n57_display_value(const N57Model *m,unsigned id)
+/* factor and offset of the unit on screen; NULL = the one of the definition */
+static const char *unit_of(const N57Model *m,unsigned id,double *factor,double *offset)
 {
- return m->sample[id].value*(id==N57_POWER && m->units_cv?N57_HP_PER_KW:1.0);
+ const char *u=n57_definition[id].unit;
+ unsigned car=m->units==N57_UNITS_US?N57_CAR_F|N57_CAR_PSI|N57_CAR_MILES:m->units==N57_UNITS_METRIC?0u:m->car_units;
+ *offset=0;
+ if(id==N57_POWER){
+  if(m->power==N57_POWER_CV){*factor=1.3596216173;return "CV";}
+  if(m->power==N57_POWER_HP){*factor=1.3410220896;return "hp";}
+ }else if(!strcmp(u,"C")){
+  if(car&N57_CAR_F){*factor=1.8;*offset=32;return "F";}
+ }else if(!strcmp(u,"hPa")){
+  if(car&N57_CAR_PSI){*factor=0.0145037738;return "psi";}
+  if(car&N57_CAR_KPA){*factor=0.1;return "kPa";}
+ }else if(!strcmp(u,"bar")){
+  if(car&N57_CAR_PSI){*factor=14.5037738;return "psi";}
+  if((car&N57_CAR_KPA) && id!=N57_RAIL && id!=N57_RAIL_TARGET){*factor=100;return "kPa";} /* rail: six digits */
+ }else if(!strcmp(u,"Nm")){
+  if(car&N57_CAR_MILES){*factor=0.7375621493;return "lb-ft";}
+ }else if(!strcmp(u,"km")){
+  if(car&N57_CAR_MILES){*factor=0.6213711922;return "mi";}
+ }
+ *factor=1;return NULL;
 }
+double n57_convert(const N57Model *m,unsigned id,double value)
+{
+ double factor,offset;unit_of(m,id,&factor,&offset);
+ return value*factor+offset;
+}
+double n57_display_value(const N57Model *m,unsigned id){return n57_convert(m,id,m->sample[id].value);}
 const char *n57_display_unit(const N57Model *m,unsigned id)
 {
- return id==N57_POWER && m->units_cv?"hp":n57_definition[id].unit;
+ double factor,offset;const char *u=unit_of(m,id,&factor,&offset);
+ return u?u:n57_definition[id].unit;
+}
+int n57_decimals(const N57Model *m,unsigned id)
+{
+ const char *u=n57_display_unit(m,id);
+ if(!strcmp(u,"psi"))return id==N57_DPF_DIFF?2:id==N57_RAIL || id==N57_RAIL_TARGET?0:1;
+ if(!strcmp(u,"kPa"))return id==N57_DPF_DIFF?1:0;
+ return id==N57_BOOST || (id>=N57_CORR1 && id<=N57_CORR6) || id==N57_LAMBDA1 || id==N57_LAMBDA2 || id==N57_FUEL_LOW?2:id==N57_IGNITION || id==N57_BATTERY || id==N57_CHARGE?1:0;
+}
+void n57_scale(const N57Model *m,unsigned id,float *min,float *max)
+{
+ double factor,offset,lo,hi,step=0.01;const char *u=unit_of(m,id,&factor,&offset);unsigned i;
+ lo=*min*factor+offset;hi=*max*factor+offset;
+ if(u && id!=N57_POWER && hi>lo){
+  for(i=0;step*10<hi-lo;i++)step*=i%3==1?2.5:2; /* 1, 2, 5, 10... */
+  lo=step*floor(lo/step+1e-6);hi=step*ceil(hi/step-1e-6);
+ }
+ *min=(float)lo;*max=(float)hi;
 }
 unsigned n57_alert(const N57Model *m,uint32_t now)
 {

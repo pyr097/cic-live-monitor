@@ -60,12 +60,12 @@ static int identify(N57Session *s,const N57Profile *p,int automatic,N57Response 
  cfw_log("identify ECU=%02X rc=%d nrc=%02X %s bytes=%u",p->target,rc,r->nrc,rc?"-":(*kwp?"KWP":"UDS"),r->size);
  return rc;
 }
-#define SLOTS_SENT (N57_BOOST+3u+(N57_SIGNALS-N57_BATT_V))
-/* A job that only gives battery values: not every engine ECU has them. */
+#define SLOTS_SENT (N57_BOOST+3u+(N57_SIGNALS-N57_BATTERY))
+/* A job that only gives battery current, temperature or charging target: not every engine ECU has them. */
 static int optional_job(const N57Profile *p,unsigned job)
 {
  unsigned i;
- for(i=0;i<p->count;i++)if(p->reads[i].job==job && p->reads[i].signal>=N57_BATT_V)return 1;
+ for(i=0;i<p->count;i++)if(p->reads[i].job==job && p->reads[i].signal>=N57_BATT_A)return 1;
  return 0;
 }
 static N57Mask job_signals(const N57Profile *p,unsigned job)
@@ -87,7 +87,7 @@ static void publish(const N57Model *m,const char *status,
   if(slot==N57_TORQUE && pair){*cursor=(*cursor+1u)%SLOTS_SENT;continue;}
   if(slot==N57_RPM && pair)snprintf(b,sizeof b,"N57/1 P %.9g %.9g %lu %u",rpm->value,torque->value,(unsigned long)rpm->stamp,rpm->source);
   else if(slot<N57_BOOST)n57_wire_sample(b,sizeof b,slot,&m->sample[slot]);
-  else if(slot>=N57_BOOST+3u){unsigned id=N57_BATT_V+slot-(N57_BOOST+3u);n57_wire_sample(b,sizeof b,id,&m->sample[id]);}
+  else if(slot>=N57_BOOST+3u){unsigned id=N57_BATTERY+slot-(N57_BOOST+3u);n57_wire_sample(b,sizeof b,id,&m->sample[id]);}
   else if(slot==N57_BOOST)snprintf(b,sizeof b,"N57/1 T %.95s",status);
   else if(slot==N57_BOOST+1 && !m->available)snprintf(b,sizeof b,"N57/1 I %.95s",identity);
   else if(slot==N57_BOOST+1)snprintf(b,sizeof b,"N57/1 CAP %llx %u %.95s",(unsigned long long)m->available,m->secondary,identity);

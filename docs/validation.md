@@ -1,8 +1,8 @@
 # Validation status
 
-The USB ZIP contains 90 separate `.profile` files in `plugins/n57-monitor/`. The 85 E/F definitions are also embedded. The extra D71N47A0 and MSV70 variants use a `candidate-` prefix to prevent filename collisions. External telemetry overrides still require an exact identity match.
+The USB ZIP contains 89 separate `.profile` files in `plugins/n57-monitor/`. The 85 E/F definitions are also embedded. The extra D71N47A0 and MSV70 variants use a `candidate-` prefix to prevent filename collisions. External telemetry overrides still require an exact identity match.
 
-The D73N57B0 dde.profile includes the original 1A80 response. Its measurement definitions were checked offline. Published profiles use `verified 1`. Built-ins require a matching ECU selector. External telemetry overrides still require the exact identity. The v1 identification probe has no telemetry jobs. Vehicle validation remains pending.
+Published profiles use `verified 1`. Built-ins require a matching ECU selector. External telemetry overrides still require the exact identity. The v1 identification probe has no telemetry jobs. Vehicle validation remains pending.
 
 
 ## 0.4.0 profile coverage
@@ -47,6 +47,7 @@ checks). Neither proves behaviour in a vehicle.
 | Refused, unanswered, missed and late replies: session kept, values never mixed, reason in the CSV | pass | n/a |
 | Several values per request: `2C F0`, `F303` and `2C 10`, smaller groups when refused | pass | n/a |
 | LVGL pages at 1280x480 and 800x480 | pass | n/a |
+| Screens of this fork in US units (°F, psi, miles, 0-60 mph) at 800 and 1280 | pass | n/a |
 | Only functions and services that CFW gives to isolated apps | n/a | pass |
 | Package: closed file list, receipt, hashes, SH4 ELF | n/a | pass |
 

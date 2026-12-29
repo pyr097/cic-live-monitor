@@ -26,7 +26,9 @@ def profile_files():
         if name in files:
             raise ValueError('Duplicate profile: ' + name)
         files[name] = path
-    if len(files) < 90 or len(list((root / 'ef').glob('*.profile'))) < 85:
+    if 'dde.profile' in files:
+        raise ValueError('dde.profile replaces the built-in profile of a car: only for a private package')
+    if len(files) < 89 or len(list((root / 'ef').glob('*.profile'))) < 85:
         raise ValueError('Incomplete profile catalog')
     return files
 

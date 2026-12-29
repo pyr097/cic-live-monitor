@@ -40,9 +40,14 @@ def engines():
     """Signals of every engine ECU, for the editor. Boost and power are worked out, as in n57_available()."""
     found={}
     for entry in json.loads((ROOT/'profiles/ef/coverage.json').read_text(encoding='utf8')):
-        ids=found.setdefault(entry['ecu'],set());ids.update(int(i) for i in entry.get('signals',{}) if int(i)<32)
+        ids=found.setdefault(entry['ecu'],set());ids.update(int(i) for i in entry.get('signals',{}) if int(i)<32 or int(i)==36)
         if {3,4}<=ids:ids.add(32)
         if {0,5}<=ids:ids.add(33)
+        # Battery current, temperature and charging target (37-39) are in the profiles, not in the coverage index.
+        profile=ROOT/'profiles/ef'/(entry['ecu']+'.profile')
+        if profile.is_file():
+            ids.update(int(l.split()[1]) for l in profile.read_text(encoding='ascii').splitlines()
+                       if l.startswith('value ') and 37<=int(l.split()[1])<=39)
     lines=[json.dumps(k)+': '+json.dumps(sorted(v)) for k,v in sorted(found.items()) if v]
     return '{\n'+',\n'.join(lines)+'\n}\n'
 

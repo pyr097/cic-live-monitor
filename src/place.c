@@ -38,6 +38,16 @@ int n57_place_speed(const unsigned char *b,unsigned size,double *kmh)
  if(!(v>=0 && v<=400))return -1;
  *kmh=v;return 0;
 }
+/* "date,time,fuel,pressure,temperature,consumption,distance" as BMW writes it: pressure 1 bar 2 kPa 3 psi,
+ * temperature 1 C 2 F, distance 1 km 2 miles. */
+int n57_place_units(const unsigned char *b,unsigned size,unsigned *car)
+{
+ char text[40];unsigned date,time,fuel,pressure,temperature,consumption,distance;int used=0;
+ if(text_of(b,size,text) || sscanf(text,"%u,%u,%u,%u,%u,%u,%u%n",&date,&time,&fuel,&pressure,&temperature,&consumption,&distance,&used)!=7 ||
+    text[used] || (!pressure && !temperature && !distance))return -1; /* all 0 = not known yet */
+ *car=(pressure==2?N57_CAR_KPA:pressure==3?N57_CAR_PSI:0u)|(temperature==2?N57_CAR_F:0u)|(distance==2?N57_CAR_MILES:0u);
+ return 0;
+}
 int n57_place_read(N57Model *m,const char *packet,uint32_t now)
 {
  long lat,lon;double v;int used=0;

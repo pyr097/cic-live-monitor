@@ -29,6 +29,11 @@ static int has_text(lv_obj_t *o,const char *wanted){
  for(i=0;i<lv_obj_get_child_cnt(o);i++)if(has_text(lv_obj_get_child(o,(int)i),wanted))return 1;
  return 0;
 }
+static int has_part(lv_obj_t *o,const char *wanted){ /* any label that contains it */
+ unsigned i;if(lv_obj_check_type(o,&lv_label_class) && strstr(lv_label_get_text(o),wanted))return 1;
+ for(i=0;i<lv_obj_get_child_cnt(o);i++)if(has_part(lv_obj_get_child(o,(int)i),wanted))return 1;
+ return 0;
+}
 static void image(const char *path){
  opaque();
  FILE *f=fopen(path,"wb");unsigned i;assert(f);fprintf(f,"P6\n%u %u\n255\n",width,height);
@@ -219,6 +224,19 @@ int main(int argc,char **argv){
  snprintf(name,sizeof name,"out/preview/dpf-active-%u.ppm",width);image(name);
  n57_sample(&m,N57_REGEN,0,149000,N57_DEMO);n57_ui_update(&ui,&m,149000);
  assert(has_text(ui.screen,"Inactiva"));
+ {/* US units: dials, limits and the settings page. */
+  unsigned l;m.spanish=0;m.units=N57_UNITS_US;m.power=N57_POWER_HP;m.limits[1]=120;
+  n57_sample(&m,N57_RPM,2600,149000,N57_DEMO);n57_sample(&m,N57_MAP,2300,149000,N57_DEMO);n57_sample(&m,N57_BARO,1000,149000,N57_DEMO);
+  n57_sample(&m,N57_OIL,100,149000,N57_DEMO);n57_sample(&m,N57_COOLANT,90,149000,N57_DEMO);n57_sample(&m,N57_TORQUE,400,149000,N57_DEMO);n57_derive(&m,149000);
+  m.page=N57_DRIVE;
+  for(l=0;l<N57_LAYOUTS;l++){m.layout=l;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
+   if(!l)assert(has_text(ui.screen,"18.9 psi") && has_text(ui.screen,"lb-ft") && ui.dial_max[1]==480);
+   snprintf(name,sizeof name,"out/preview/us-%u-%u.ppm",l,width);image(name);}
+  m.layout=0;m.page=N57_SETTINGS;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
+  assert(has_text(ui.screen,"Units") && has_text(ui.screen,"F, psi, mi") && has_text(ui.screen,"248.0 F") && has_text(ui.screen,"hp"));
+  snprintf(name,sizeof name,"out/preview/us-settings-%u.ppm",width);image(name);
+  m.units=0;m.power=N57_POWER_CV;m.limits[1]=0;
+ }
  m.spanish=0;strcpy(m.identity,"DME / MSD80 N53/N54");
  n57_available(&m,N57_BIT(N57_RPM)|N57_BIT(N57_COOLANT)|N57_BIT(N57_OIL)|N57_BIT(N57_MAP)|
     N57_BIT(N57_BARO)|N57_BIT(N57_TORQUE)|N57_BIT(N57_BOOST_TARGET)|N57_BIT(N57_RAIL)|
@@ -275,7 +293,7 @@ int main(int argc,char **argv){
  }
  { static N57Ui pu;static N57Model p;char name[96];unsigned k;
   for(k=0;k<2;k++){
-   n57_init(&p,1);p.units_cv=1;n57_demo(&p,1000);n57_tick(&p,1000);
+   n57_init(&p,1);p.power=N57_POWER_HP;n57_demo(&p,1000);n57_tick(&p,1000);
    n57_sample(&p,N57_OIL,k?96:46,1000,N57_DEMO);p.page=N57_DRIVE;
    assert(!n57_ui_init(&pu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
    n57_ui_update(&pu,&p,1000);lv_refr_now(display);
@@ -290,7 +308,7 @@ int main(int argc,char **argv){
  { static N57Ui mu;static N57Model mm;char name[96];unsigned ids[N57_PAGE_SLOTS],n,first,second,i;
 #define KEY(k) n57_key(&mm,k,1,1)
 #define SHOT(what) do{n57_ui_update(&mu,&mm,1000);lv_obj_update_layout(mu.screen);lv_refr_now(display);snprintf(name,sizeof name,"out/preview/%s-%u.ppm",what,width);image(name);}while(0)
-  n57_init(&mm,1);mm.units_cv=1;n57_demo(&mm,1000);n57_tick(&mm,1000);mm.page=N57_ENGINE;
+  n57_init(&mm,1);mm.power=N57_POWER_HP;n57_demo(&mm,1000);n57_tick(&mm,1000);mm.page=N57_ENGINE;
   assert(!n57_ui_init(&mu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
   n=n57_page_signals(&mm,N57_ENGINE,ids);first=ids[0];second=ids[1];SHOT("monitor");
   KEY(8);assert(mm.edit && mm.arr_shown==n && mm.edit_at==2);
@@ -313,7 +331,7 @@ int main(int argc,char **argv){
   static N57Ui bu;static N57Model b;char name[96];unsigned k,t;
 #define PUT(id,v,at) n57_sample(&b,id,v,at,N57_DEMO)
 #define BLUE() (lv_obj_get_style_text_color(bu.values[N57_OIL],0).full==lv_color_hex(0x3da5ff).full)
-  n57_init(&b,1);b.units_cv=1;n57_demo(&b,1000);n57_tick(&b,1000);b.page=N57_DRIVE;
+  n57_init(&b,1);b.power=N57_POWER_HP;n57_demo(&b,1000);n57_tick(&b,1000);b.page=N57_DRIVE;
   assert(!n57_ui_init(&bu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
   for(k=0;k<2;k++){
    b.layout=2;PUT(N57_TORQUE,k?545:410,1000);PUT(N57_TORQUE,k?520:235,1000);PUT(N57_POWER,k?205:150,1000);PUT(N57_POWER,k?190:52,1000);
@@ -350,7 +368,7 @@ int main(int argc,char **argv){
   static const N57Regen regens[]={{1798300000u,412,14,28.5f,4.1f,N57_REGEN_DONE},{1797900000u,188,6,27.0f,19.2f,N57_REGEN_STOPPED},
    {1797500000u,455,13,29.1f,3.8f,N57_REGEN_DONE},{0,390,-1,-1,-1,N57_REGEN_UNSEEN}};
 #define SHOT(what) do{n57_ui_update(&xu,&x,at);lv_obj_update_layout(xu.screen);lv_refr_now(display);opaque();fits(xu.screen);snprintf(name,sizeof name,"out/preview/%s-%u.ppm",what,width);image(name);}while(0)
-  n57_init(&x,1);x.units_cv=1;n57_demo(&x,1000);n57_tick(&x,1000);strcpy(x.identity,"DDE / D73N57B0 N57");
+  n57_init(&x,1);x.power=N57_POWER_HP;n57_demo(&x,1000);n57_tick(&x,1000);strcpy(x.identity,"DDE / D73N57B0 N57");
   x.dpf=&d;x.timer=&t;n57_dpf_clear(&d);
   assert(!n57_ui_init(&xu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
   x.page=N57_DPF;SHOT("dpf-chip");assert(has_text(xu.screen,"History"));
@@ -367,6 +385,14 @@ int main(int argc,char **argv){
   at+=8000u;SHOT("timer-done");assert(has_text(xu.screen,"Stop to start a new run") && t.count==1);
   assert(n57_key(&x,8,1,1)==N57_CMD_NONE && x.times_armed);SHOT("timer-clear");
   assert(n57_key(&x,8,1,1)==N57_CMD_TIMES && !x.times_armed);
+  /* Miles: the run ends at 60 mph and the history counts miles. */
+  x.units=N57_UNITS_US;n57_timer_mode(&t,1);n57_timer_feed(&t,0,at);
+  for(l=1;l<=16;l++)n57_timer_feed(&t,7.5*l,at+l*500u);
+  at+=8000u;SHOT("timer-mph");assert(has_text(xu.screen,"0-60 MPH") && has_text(xu.screen,"75 mph") && t.count==1 && t.best[0]>6.3f && t.best[0]<6.6f);
+  x.page=N57_DPF;x.dpf_at=0;n57_key(&x,8,1,1);SHOT("dpf-history-us");assert(has_text(xu.screen,"224 mi") && has_text(xu.screen,"256 mi") && !has_part(xu.screen," km"));
+  n57_key(&x,2,1,1);x.page=N57_DRIVE;x.units=0;n57_timer_mode(&t,0);n57_timer_feed(&t,0,at);
+  for(l=1;l<=16;l++)n57_timer_feed(&t,7.5*l,at+l*500u);
+  at+=8000u;SHOT("timer-again");assert(has_text(xu.screen,"0-100 KM/H") && t.count==1);
   x.page=N57_SETTINGS;x.selected=0;SHOT("settings-top");
   for(k=0;k<N57_SETTINGS_ITEMS;k++)n57_key(&x,10,1,1);
   x.selected=14;SHOT("settings-end");assert(has_text(xu.screen,"Engine oil warm"));
@@ -383,7 +409,7 @@ int main(int argc,char **argv){
   static const unsigned looks[]={0,1u<<N57_ITEM_DPF,0,0};static const uint32_t when[]={1798300000u,1795900000u,1793500000u,1791100000u};
 #define SHOT(what) do{n57_ui_update(&cu,&c,at);lv_obj_update_layout(cu.screen);lv_refr_now(display);opaque();fits(cu.screen);snprintf(name,sizeof name,"out/preview/%s-%u.ppm",what,width);image(name);}while(0)
 #define PUT(id,v) assert(!n57_sample(&c,id,v,at,N57_DEMO))
-  n57_init(&c,1);c.units_cv=1;n57_demo(&c,1000);n57_tick(&c,1000);strcpy(c.identity,"DDE / D73N57B0 N57");
+  n57_init(&c,1);c.power=N57_POWER_HP;n57_demo(&c,1000);n57_tick(&c,1000);strcpy(c.identity,"DDE / D73N57B0 N57");
   c.check=&ck;c.pull=&pl;
   assert(!n57_ui_init(&cu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
   c.page=N57_ENGINE;c.mon_at=1;SHOT("monitor-check-button");assert(has_text(cu.screen,"Engine check"));
@@ -408,6 +434,8 @@ int main(int argc,char **argv){
    {char what[32];snprintf(what,sizeof what,"engine-check-%u",lang);SHOT(what);}
   }
   c.spanish=1;n57_language=N57_LANG_ES;ck.serial++;SHOT("engine-check-es");c.spanish=0;n57_language=N57_LANG_EN;
+  c.units=N57_UNITS_US;ck.serial++;SHOT("engine-check-us");assert(has_part(cu.screen," psi, target ") && has_part(cu.screen,"190 F") && !has_part(cu.screen,"hPa"));
+  c.units=0;ck.serial++;
   n57_key(&c,10,1,1);n57_key(&c,8,1,1);assert(!c.view_at && c.page==N57_ENGINE);
   c.page=N57_CHARTS;c.chart_at=0;for(k=0;k<150;k++){at=200000+k*1000;n57_demo(&c,at);n57_tick(&c,at);}
   SHOT("charts");assert(has_text(cu.screen,"Pull recorder") && has_text(cu.screen,"Change lines"));
@@ -423,6 +451,8 @@ int main(int argc,char **argv){
    if(k==20)SHOT("pull-recording");
   }
   assert(pl.state==N57_PULL_DONE);SHOT("pull-recorder");
+  c.units=N57_UNITS_US;pl.serial++;SHOT("pull-recorder-us");assert(has_part(cu.screen," psi") && !has_part(cu.screen,"hPa"));
+  c.units=0;pl.serial++;
   n57_language=N57_LANG_DE;pl.serial++;SHOT("pull-recorder-de");n57_language=N57_LANG_FR;pl.serial++;SHOT("pull-recorder-fr");
   n57_language=N57_LANG_EN;
   n57_key(&c,13,1,1);assert(!c.view_at && c.page!=N57_CHARTS);
@@ -446,11 +476,23 @@ int main(int argc,char **argv){
    for(k=0;k<fs.rows;k++)printf("%s|%d%d %s\n",shot[s].name,fs.row[k].kind,fs.row[k].cursor,fs.row[k].text);
    snprintf(name,sizeof name,"out/preview/%s-%u.ppm",shot[s].name,width);image(name);
    if(s<7)assert(!fake_clears);
+   if(s==3){ /* the same freeze frame in miles and Fahrenheit */
+#define DRAW do{n57_ui_update(&fu,&m,1000);lv_obj_update_layout(fu.screen);lv_refr_now(NULL);}while(0)
+    assert(has_part(fu.screen,"98760 km"));
+    m.units=N57_UNITS_US;DRAW;
+    assert(has_part(fu.screen,"61367 mi") && !has_part(fu.screen," km"));
+    for(k=0;k<3;k++)faults_key(10,1); /* down to the temperatures */
+    DRAW;snprintf(name,sizeof name,"out/preview/faults-detail-us-%u.ppm",width);image(name);
+    assert(has_part(fu.screen,"\xc2\xb0""F") && !has_part(fu.screen,"\xc2\xb0""C"));
+    m.units=0;DRAW;assert(has_part(fu.screen,"\xc2\xb0""C"));
+    for(k=0;k<3;k++)faults_key(9,1);
+#undef DRAW
+   }
   }
   assert(fake_clears==1);n57_ui_finish(&fu);
  }
  { static N57Ui nu;static N57Model n;
-  n57_init(&n,1);n.units_cv=1;n57_demo(&n,1000);n57_tick(&n,1000);
+  n57_init(&n,1);n.power=N57_POWER_HP;n57_demo(&n,1000);n57_tick(&n,1000);
   n57_sample(&n,N57_TORQUE,-40,1000,N57_DEMO);n57_derive(&n,1000);n.page=N57_DRIVE;
   assert(!n57_ui_init(&nu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
   n57_ui_update(&nu,&n,1000);assert(nu.sport && !strcmp(lv_label_get_text(nu.values[N57_TORQUE]),"0") &&

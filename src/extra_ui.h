@@ -12,7 +12,7 @@ static lv_obj_t *card_box(N57Ui *u,const char *title,int x,int y,int w,int h)
 static void timer_page(N57Ui *u,const N57Model *m,int top,int bottom)
 {
  const N57Timer *t=m->timer;int w=u->width,high=bottom-top-8,left=(w-48)*3/5,right=w-48-left-8,row=(high-78)/(int)N57_BESTS;
- unsigned i;lv_obj_t *p=card_box(u,"0-100 km/h",24,top,left,high);
+ unsigned i;lv_obj_t *p=card_box(u,in_miles(m)?"0-60 mph":"0-100 km/h",24,top,left,high);
  u->timer_time=centred(label(p,"--",16,high/2-92,left-32,&lv_font_montserrat_48,TEXT));
  u->timer_speed=centred(label(p,"--",16,high/2-28,left-32,&lv_font_montserrat_28,CAPTION));
  u->timer_note=centred(label(p,"",16,high/2+22,left-32,&lv_font_montserrat_20,TEXT));
@@ -34,7 +34,8 @@ static void timer_update(N57Ui *u,const N57Model *m,uint32_t now)
  s=t?n57_timer_now(t,now):0;
  if(t && (s>0 || t->state==N57_TIMER_RUNNING))snprintf(b,sizeof b,"%.1f s",(double)s);else strcpy(b,"--");
  set_text(u->timer_time,b);
- if(fresh)snprintf(b,sizeof b,"%.0f km/h",(double)t->speed);else strcpy(b,"-- km/h");
+ if(!fresh)snprintf(b,sizeof b,"-- %s",in_miles(m)?"mph":"km/h");
+ else snprintf(b,sizeof b,"%.0f %s",in_miles(m)?(double)t->speed/N57_KM_PER_MILE:(double)t->speed,in_miles(m)?"mph":"km/h");
  set_text(u->timer_speed,b);
  set_text(u->timer_note,!fresh?say(m,"No speed from the car yet","El coche aun no da velocidad"):
   t->state==N57_TIMER_READY?say(m,"Ready: drive off","Listo: arranca"):
@@ -56,6 +57,8 @@ static void history_page(N57Ui *u,const N57Model *m,int top,int bottom)
 {
  const N57Dpf *d=m->dpf;int w=u->width,high=bottom-top-8,i,k,rows,full=w-48;
  static const int at[]={2,16,31,43,68,99};
+ const float to=in_miles(m)?(float)(1.0/N57_KM_PER_MILE):1.0f;
+ const char *distance=in_miles(m)?"%.0f mi":"%.0f km";
  lv_obj_t *p=panel(u->screen,24,top,full,high);
  char b[192],one[32],two[32];float sum=0;unsigned known=0;
  if(!d || (!d->count && !d->soots)){
@@ -64,7 +67,7 @@ static void history_page(N57Ui *u,const N57Model *m,int top,int bottom)
  }else{
   const char *head[6];
   for(k=0;k<(int)d->count;k++)if(d->regen[k].km>0){sum+=d->regen[k].km;known++;}
-  number(one,sizeof one,known?sum/(float)known:-1,"%.0f km");number(two,sizeof two,d->km,"%.0f km");
+  number(one,sizeof one,known?sum*to/(float)known:-1,distance);number(two,sizeof two,d->km<0?-1:d->km*to,distance);
   label(p,say(m,"Average between regenerations","Media entre regeneraciones"),20,12,full/2-30,&lv_font_montserrat_14,CAPTION);
   raw_label(p,one,20,32,full/2-30,&lv_font_montserrat_28,TEXT);
   label(p,say(m,"Since the last one","Desde la ultima"),full/2,12,full/2-20,&lv_font_montserrat_14,CAPTION);
@@ -76,7 +79,7 @@ static void history_page(N57Ui *u,const N57Model *m,int top,int bottom)
   rows=(high-96-34)/30;if(rows>(int)d->count)rows=(int)d->count;
   for(k=0;k<rows;k++){
    const N57Regen *r=&d->regen[k];const char *cell[5];char date[16],km[32],min[32],soot[48];int y=104+k*30;
-   date_text(r->time,date);number(km,sizeof km,r->km,"%.0f km");number(min,sizeof min,r->minutes,"%.0f min");
+   date_text(r->time,date);number(km,sizeof km,r->km<0?-1:r->km*to,distance);number(min,sizeof min,r->minutes,"%.0f min");
    number(one,sizeof one,r->soot_from,"%.1f");number(two,sizeof two,r->soot_to,"%.1f");
    snprintf(soot,sizeof soot,"%.8s > %.8s %.6s",one,two,n57_definition[N57_SOOT].unit);
    cell[0]=date;cell[1]=km;cell[2]=min;cell[3]=r->kind==N57_REGEN_UNSEEN?"--":soot;

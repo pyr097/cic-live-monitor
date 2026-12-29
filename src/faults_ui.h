@@ -24,6 +24,27 @@ static void tidy(char *s)
  if((p=strstr(s,".00")) && !p[3])*p=0;
  while((p=strstr(s,"degC"))){memcpy(p,"\xc2\xb0""C",3);memmove(p+3,p+4,strlen(p+4)+1);}
 }
+/* The value of a "name: 45.00 degC" detail line in the units of the settings. The ECU data is metric;
+ * a line that needs no conversion is left as it is. */
+static void in_units(const N57Model *m,char *value,size_t size)
+{
+ static const struct {const char *unit;unsigned id;} of[]={
+  {"degC",N57_COOLANT},{"C",N57_COOLANT},{"Grad C",N57_COOLANT},{"Grd C",N57_COOLANT},{"deg C",N57_COOLANT},
+  {"GradC",N57_COOLANT},{"Grad Celsius",N57_COOLANT},{"km",N57_REGEN_DISTANCE},{"km/h",N57_REGEN_DISTANCE},
+  {"hPa",N57_MAP},{"mbar",N57_MAP},{"bar",N57_FUEL_LOW},{"Nm",N57_TORQUE}};
+ char *unit;double v=strtod(value,&unit);unsigned i;
+ if(unit==value || *unit!=' ')return;
+ unit++;
+ for(i=0;i<sizeof of/sizeof *of;i++)if(!strcmp(unit,of[i].unit)){
+  unsigned id=of[i].id;const char *to=n57_display_unit(m,id);
+  if(!strcmp(to,n57_definition[id].unit))return;
+  if(!strcmp(unit,"km/h"))to="mph";
+  v=n57_convert(m,id,v);
+  snprintf(value,size,"%.*f %s",v>=1000 || v<=-1000?0:n57_decimals(m,id),v,
+    !strcmp(to,"F")?"\xc2\xb0""F":to);
+  return;
+ }
+}
 static lv_obj_t *right_label(lv_obj_t *p,const char *s,int x,int y,int w,const lv_font_t *f,unsigned color)
 {
  lv_obj_t *o=raw_label(p,s,x,y,w,f,color);lv_obj_set_style_text_align(o,LV_TEXT_ALIGN_RIGHT,0);return o;
@@ -37,12 +58,14 @@ static lv_obj_t *choice(N57Ui *u,int x,int y,int w,int h,int on,unsigned fill)
  if(on){lv_obj_t *mark=bar(p,0,0,5,h-2,HOT);lv_obj_set_style_radius(mark,0,0);}
  return p;
 }
-static void fault_row(N57Ui *u,const FaultRow *r,int page,int y,int x,int width)
+static void fault_row(N57Ui *u,const N57Model *m,const FaultRow *r,int page,int y,int x,int width)
 {
  char text[160],note[160],*p;
  int on=r->cursor,h=38;
  lv_obj_t *card;
- plain(r->text,text,sizeof text);plain(r->note,note,sizeof note);tidy(text);
+ plain(r->text,text,sizeof text);plain(r->note,note,sizeof note);
+ if(!r->kind && page==2 && (p=strstr(text,": ")))in_units(m,p+2,sizeof text-(size_t)(p+2-text));
+ tidy(text);
  if(r->kind){
   card=choice(u,x,y,width,h,on,PANEL);
   if(page==0 && text[0]=='(' && (p=strchr(text,')'))){ /* "(2) SGBD name": count, unit, what it is */
@@ -73,7 +96,7 @@ static void fault_row(N57Ui *u,const FaultRow *r,int page,int y,int x,int width)
   raw_label(u->screen,shown,x+18,y+7,width-36,&lv_font_montserrat_20,page==3?MUTED:TEXT);
  }
 }
-static void faults_page(N57Ui *u)
+static void faults_page(N57Ui *u,const N57Model *m)
 {
  static FaultScreen s; /* too large for the stack of the app thread */
  int w=u->width,wide=w>=1100,notch=wide?560:520,x=24,width=w-48,bw;
@@ -96,7 +119,7 @@ static void faults_page(N57Ui *u)
    centered(card,text,bw/2,f==&n57_font_16?11:9,bw-12,f,danger?0xff6a5c:TEXT);}
  }
  {char text[256];plain(s.status,text,sizeof text);raw_label(u->screen,tr(text),x+2,101,width-4,&n57_font_16,CAPTION);}
- for(i=0;i<s.rows;i++)fault_row(u,&s.row[i],s.page,126+(int)i*42,x,width);
+ for(i=0;i<s.rows;i++)fault_row(u,m,&s.row[i],s.page,126+(int)i*42,x,width);
  if(!s.rows && !faults_busy() && s.page==0)
   centered(u->screen,spanish?"La diagnosis automatica lee todas las unidades":"Automatic diagnosis reads every control unit",
     w/2,230,width,&lv_font_montserrat_20,MUTED);

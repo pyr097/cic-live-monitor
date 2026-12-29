@@ -96,16 +96,22 @@ static lv_obj_t *centered(lv_obj_t *p,const char *s,int cx,int y,int w,const lv_
 }
 /* Art that others are drawn over (the UI test skips it in its overlap check). */
 static void art(lv_obj_t *o){lv_obj_add_flag(o,LV_OBJ_FLAG_USER_1);}
+/* The top of the power and torque scales, in the unit on screen. */
+static int sport_max(const N57Model *m,unsigned id)
+{
+ if(id==N57_TORQUE)return !strcmp(n57_display_unit(m,id),"lb-ft")?480:640;
+ return m->power==N57_POWER_KW?360:400;
+}
 static void sport_dial(N57Ui *u,const N57Model *m,unsigned g,unsigned id,int cx,int cy,int r)
 {
- int k,max=id==N57_TORQUE?640:(m->units_cv?400:360);char text[8];
+ int k,max=sport_max(m,id);char text[8];
  lv_obj_t *face=lv_img_create(u->screen),*o;lv_meter_scale_t *scale;
  art(face);lv_img_set_src(face,&sport_image);lv_obj_set_pos(face,cx-r-6,cy-r-6);
  for(k=0;k<5;k++){
   int x,y;number_at(r,k,&x,&y);snprintf(text,sizeof text,"%d",max*k/4);
   centered(u->screen,text,cx+x,cy+y-11,56,&lv_font_montserrat_20,TEXT);
  }
- centered(u->screen,id==N57_TORQUE?"Nm":(m->units_cv?"hp":"kW"),cx,cy-44,130,&lv_font_montserrat_48,TEXT);
+ centered(u->screen,id==N57_TORQUE?n57_display_unit(m,id):power_unit(m),cx,cy-44,130,&lv_font_montserrat_48,TEXT);
  u->value_fonts[id]=&lv_font_montserrat_28;
  u->values[id]=centered(u->screen,"--",cx,cy+14,110,&lv_font_montserrat_28,TEXT);
  centered(u->screen,id==N57_POWER?(spanish?"Potencia":"Power"):(spanish?"Par motor":"Torque"),cx,cy+r*82/100,2*r,&lv_font_montserrat_28,TEXT);
@@ -114,15 +120,15 @@ static void sport_dial(N57Ui *u,const N57Model *m,unsigned g,unsigned id,int cx,
  scale=lv_meter_add_scale(o);lv_meter_set_scale_ticks(o,scale,0,0,0,lv_color_hex(LINE));
  lv_meter_set_scale_range(o,scale,0,max,250,145);
  u->dial_min[g]=0;u->dial_max[g]=max;
- u->dial_scale[g]=id==N57_POWER && m->units_cv?(float)N57_HP_PER_KW:1.0f;
+ u->dial_scale[g]=1.0f;
  u->needle[g]=lv_meter_add_needle_line(o,scale,5,lv_color_hex(0xfff3ea),0);
  lv_obj_add_event_cb(o,sport_needle,LV_EVENT_DRAW_PART_BEGIN,NULL);
  lv_obj_add_event_cb(o,sport_needle,LV_EVENT_DRAW_PART_END,NULL);
 }
-/* Cold oil is blue wherever its temperature is shown: up to 74 degrees C as displayed. */
+/* Cold oil is blue wherever its temperature is shown: up to 74 degrees C (165 F). */
 #define OIL_WARM 74.5
 #define COLD 0x3da5ff
-static int oil_cold(const N57Model *m,uint32_t now){return n57_valid(m,N57_OIL,now) && n57_display_value(m,N57_OIL)<OIL_WARM;}
+static int oil_cold(const N57Model *m,uint32_t now){return n57_valid(m,N57_OIL,now) && m->sample[N57_OIL].value<OIL_WARM;}
 /* The session peaks under the live numbers. Called on every update. */
 static void sport_update(N57Ui *u,const N57Model *m)
 {
@@ -130,7 +136,7 @@ static void sport_update(N57Ui *u,const N57Model *m)
  for(g=0;g<2;g++){
   unsigned id=g?N57_TORQUE:N57_POWER;char text[24]="";
   if(m->peak_valid[id]){
-   v=m->peaks[id]*(id==N57_POWER && m->units_cv?N57_HP_PER_KW:1.0);
+   v=n57_convert(m,id,m->peaks[id]);
    snprintf(text,sizeof text,"max %.0f",v>0?v:0);
   }
   if(u->peak[g] && strcmp(lv_label_get_text(u->peak[g]),text))lv_label_set_text(u->peak[g],text);

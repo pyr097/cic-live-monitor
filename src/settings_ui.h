@@ -14,7 +14,7 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
  static const char *const languages[]={"Auto","English","Espanol","Deutsch","Francais","Italiano"};
  *on=-1;b[0]=0;
  switch(i){
- case 0:*name=say(m,"Power","Potencia");return m->units_cv?"hp":"kW";
+ case 0:*name=say(m,"Power","Potencia");return power_unit(m);
  case 1:*name=say(m,"CSV log","Registro CSV");*on=!!m->logging;return NULL;
  case 2:*name=say(m,"Export logs to USB","Exportar registros a USB");return NULL;
  case 3:*name=say(m,"Reset session peaks","Reiniciar maximos de sesion");return NULL;
@@ -22,7 +22,10 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
   *name=i==4?say(m,"Coolant","Refrigerante"):i==5?say(m,"Oil","Aceite"):"Turbo";
   if(i==6 && !m->spanish)*name="Boost";
   if(m->limits[i-4]<=0)return say(m,"Off","No");
-  snprintf(b,128,"%.1f %s",m->limits[i-4],i==6?"bar":"C");return b;
+  {static const unsigned of[]={N57_COOLANT,N57_OIL,N57_BOOST};unsigned id=of[i-4];
+   const char *unit=n57_display_unit(m,id);
+   snprintf(b,128,"%.1f %s",n57_convert(m,id,m->limits[i-4]),unit);}
+  return b;
  case 7:
   *name=say(m,"Engine control unit","Centralita de motor");
   snprintf(b,128,"%s: %.95s",m->secondary?say(m,"Secondary","Secundaria"):say(m,"Primary","Principal"),m->identity);return b;
@@ -30,23 +33,25 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
   *name=say(m,"Layout","Presentacion");
   switch(m->layout%N57_LAYOUTS){
   case 0:return say(m,"Gauges","Relojes");case 1:return say(m,"Digital","Digital");case 2:return say(m,"Bars","Barras");
-  case 3:return say(m,"Minimal","Minima");default:return "0-100";}
+  case 3:return say(m,"Minimal","Minima");default:return in_miles(m)?"0-60":"0-100";}
  case 9:*name=say(m,"Import screens from USB","Importar pantallas del USB");return m->screens_note[0]?m->screens_note:NULL;
  case 10:*name=say(m,"Back to the standard screens","Volver a las pantallas de serie");return NULL;
  case 11:*name=say(m,"Language","Idioma");return languages[m->lang_choice%N57_LANGS];
  case 12:*name=say(m,"DPF regeneration","Regeneracion del DPF");*on=!!(m->popups&N57_POP_DPF);return NULL;
  case 13:*name=say(m,"Coolant or oil too hot","Refrigerante o aceite muy caliente");*on=!!(m->popups&N57_POP_WARN);return NULL;
- default:*name=say(m,"Engine oil warm","Aceite del motor caliente");*on=!!(m->popups&N57_POP_WARM);return NULL;
+ case 14:*name=say(m,"Engine oil warm","Aceite del motor caliente");*on=!!(m->popups&N57_POP_WARM);return NULL;
+ default:*name=say(m,"Units","Unidades");
+  return m->units==N57_UNITS_US?"F, psi, mi":m->units==N57_UNITS_METRIC?"C, bar, km":say(m,"As set in the car","Las del coche");
  }
 }
 static void settings_page(N57Ui *u,const N57Model *m,int top,int bottom)
 {
  int w=u->width,row=(bottom-top)/(int)N57_SETTINGS_ROWS;
  unsigned entry[N57_SETTINGS_ITEMS+N57_SETTINGS_SECTIONS],n=0,at=0,first,i,k; /* 100+: a heading */
- for(k=0;k<N57_SETTINGS_SECTIONS;k++){
+ for(k=0,first=0;k<N57_SETTINGS_SECTIONS;first+=n57_settings_group[k++]){
   int headed=0;
-  for(i=0;i<N57_SETTING_GROUP;i++){
-   unsigned id=n57_settings_order[k*N57_SETTING_GROUP+i];
+  for(i=0;i<n57_settings_group[k];i++){
+   unsigned id=n57_settings_order[first+i];
    if(!n57_setting_visible(m,id))continue;
    if(!headed){entry[n++]=100+k;headed=1;}
    if(id==m->selected)at=n;

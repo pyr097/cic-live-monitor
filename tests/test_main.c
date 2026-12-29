@@ -76,7 +76,7 @@ int main(void)
  assert(jobs==1 && n57_collect_wanted());
  n57_link_send(N57_TO_VIEW,"N57/1 CAP fffff 0 DDE / test");
  n57_link_send(N57_TO_VIEW,"N57/1 T ECU identificada / valores de solo lectura");
- run(100);assert(drawn && !strncmp(asked,"N57/1 PAGE 0 ",13) && seen.layout==0 && seen.units_cv);
+ run(100);assert(drawn && !strncmp(asked,"N57/1 PAGE 0 ",13) && seen.layout==0 && seen.power==N57_POWER_HP);
  /* Covered (camera): nothing is read. Uncovered: the same page and session. */
  a->visible(0);run(320);assert(!strcmp(asked,"N57/1 PAGE 4 0 0"));
  a->visible(1);run(320);assert(!strncmp(asked,"N57/1 PAGE 0 ",13) && jobs==1);
@@ -131,6 +131,11 @@ int main(void)
   assert(seen.page==N57_FAULTS); /* and the tab is still in front */
   n57_link_send(N57_TO_VIEW,"N57/1 LOGSTATE 1 0");run(40);
   press(8);assert(frefused==1 && fruns==1 && n57_collect_wanted()); /* not while the CSV log runs */
+  /* A log goes on without a view while the engine gives values, and ends 5 minutes after the last one. */
+  a->visible(0);
+  {char q[80];int i;
+   for(i=0;i<60;i++){snprintf(q,sizeof q,"N57/1 P 1500 200 %lu 1",(unsigned long)now);n57_link_send(N57_TO_VIEW,q);run(1000);assert(n57_collect_wanted());}
+   run(290000);assert(n57_collect_wanted());run(20000);assert(!n57_collect_wanted());}
  }
  a->stop();assert(!n57_collect_wanted());
  (void)work;

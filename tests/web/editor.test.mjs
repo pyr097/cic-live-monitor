@@ -34,8 +34,9 @@ test('designs: accepted by the app for every engine, without holes and only with
   for (let n = 1; n <= 12; n++) assert.equal(tile(n, 0, 0, 12, 6).length, n);
 });
 test('every signal is in one group of the library, with a scale that the app takes', () => {
-  assert.deepEqual(GROUPS.flatMap((g) => g.keys).sort(), [...live.signals].sort());
-  assert.deepEqual(Object.keys(CATALOG).sort(), [...live.signals].sort());
+  const named = live.signals.filter(Boolean).sort(); // the two of the CSV log alone have no name
+  assert.deepEqual(GROUPS.flatMap((g) => g.keys).sort(), named);
+  assert.deepEqual(Object.keys(CATALOG).sort(), named);
   for (const [key, c] of Object.entries(CATALOG)) {
     const [min, max, z1, z2] = c.scale;
     assert.ok(M.goodScale({ min, max, z1, z2 }), key);

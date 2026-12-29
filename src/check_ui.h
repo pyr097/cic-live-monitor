@@ -17,6 +17,15 @@ static const char *check_note(const N57Model *m,const N57Check *c,char b[96])
   say(m,"Waiting for the values","Esperando los valores");
  return c->done?"":say(m,"Press Run check at idle","Al ralenti: pulsa Revisar");
 }
+/* A measured value of signal id in the unit on screen, without and with the unit. */
+static const char *measured(const N57Model *m,unsigned id,double v,char b[24])
+{
+ snprintf(b,24,"%.*f",n57_decimals(m,id),n57_convert(m,id,v));return b;
+}
+static void with_unit(const N57Model *m,unsigned id,double v,char *b,size_t n)
+{
+ char value[24];snprintf(b,n,"%s %s",measured(m,id,v,value),n57_display_unit(m,id));
+}
 static void check_row(N57Ui *u,const N57Model *m,const char *title,const char *detail,unsigned verdict,int x,int y,int w,int h)
 {
  lv_obj_t *p=card_box(u,title,x,y,w,h);
@@ -68,16 +77,20 @@ static void check_page(N57Ui *u,const N57Model *m,int top,int bottom)
   strcpy(detail,"--");
   if(item==N57_ITEM_RAIL){
    title=say(m,"Rail pressure","Presion de rail");
-   if(c->done && (c->has>>N57_AT_RAIL&3u)==3u)snprintf(detail,sizeof detail,"%.0f bar, %s %.0f",
-      (double)c->value[N57_AT_RAIL],say(m,"target","objetivo"),(double)c->value[N57_AT_RAIL_TARGET]);
+   if(c->done && (c->has>>N57_AT_RAIL&3u)==3u){
+    char target[24];with_unit(m,N57_RAIL,c->value[N57_AT_RAIL],one,sizeof one);
+    snprintf(detail,sizeof detail,"%s, %s %s",one,say(m,"target","objetivo"),measured(m,N57_RAIL,c->value[N57_AT_RAIL_TARGET],target));
+   }
   }else if(item==N57_ITEM_BOOST){
    title=say(m,"Boost at idle","Turbo al ralenti");
-   if(c->done && (c->has>>N57_AT_BOOST&3u)==3u)snprintf(detail,sizeof detail,"%.0f hPa, %s %.0f",
-      (double)c->value[N57_AT_BOOST],say(m,"target","objetivo"),(double)c->value[N57_AT_BOOST_TARGET]);
+   if(c->done && (c->has>>N57_AT_BOOST&3u)==3u){
+    char target[24];with_unit(m,N57_MAP,c->value[N57_AT_BOOST],one,sizeof one);
+    snprintf(detail,sizeof detail,"%s, %s %s",one,say(m,"target","objetivo"),measured(m,N57_MAP,c->value[N57_AT_BOOST_TARGET],target));
+   }
   }else if(item==N57_ITEM_DPF){
    title=say(m,"DPF back pressure at idle","Contrapresion DPF al ralenti");
    if(c->done && (c->has>>N57_AT_DPF&1u)){
-    int n=snprintf(detail,sizeof detail,"%.0f hPa",(double)c->value[N57_AT_DPF]);
+    int n;with_unit(m,N57_DPF_DIFF,c->value[N57_AT_DPF],detail,sizeof detail);n=(int)strlen(detail);
     if(c->has>>N57_AT_ASH&1u)snprintf(detail+n,sizeof detail-(size_t)n,", %s %.0f g",say(m,"ash","ceniza"),(double)c->value[N57_AT_ASH]);
    }
   }else{
@@ -85,9 +98,12 @@ static void check_page(N57Ui *u,const N57Model *m,int top,int bottom)
    /* Followed all the time, with or without a check. */
    if(c->seen){
     verdict=n57_check_coolant_verdict(c,c->coolant_at);
-    if(c->warm && c->cold && !c->dropped)snprintf(detail,sizeof detail,"%.0f C, %s %u min",(double)c->coolant,
-       say(m,"reached after","alcanzada en"),(unsigned)((c->warm_at-c->cold_at+30000u)/60000u));
-    else snprintf(detail,sizeof detail,"%.0f C",(double)c->coolant);
+    with_unit(m,N57_COOLANT,c->coolant,detail,sizeof detail);
+    if(c->warm && c->cold && !c->dropped){
+     int n=(int)strlen(detail);
+     snprintf(detail+n,sizeof detail-(size_t)n,", %s %u min",say(m,"reached after","alcanzada en"),
+       (unsigned)((c->warm_at-c->cold_at+30000u)/60000u));
+    }
    }
   }
   check_row(u,m,title,detail,verdict,x,y,right,row);
@@ -108,6 +124,7 @@ static void check_page(N57Ui *u,const N57Model *m,int top,int bottom)
 static void pull_graph(N57Ui *u,const N57Model *m,const N57Pull *q,int first,const char *title,int floor_value,int x,int y,int w,int h)
 {
  lv_obj_t *p=card_box(u,title,x,y,w,h);
+ unsigned id=first==N57_TRACE_BOOST?N57_MAP:N57_RAIL;float low,top_value;
  int left=58,top=36,wide=w-left-16,high=h-top-28,i,k,ceiling=floor_value+1000;char b[96];
  lv_obj_set_width(lv_obj_get_child(p,-1),w-220);fit_caption(lv_obj_get_child(p,-1));
  bar(p,w-208,17,22,3,RED);label(p,say(m,"Actual","Real"),w-180,10,70,&lv_font_montserrat_14,TEXT);
@@ -115,9 +132,10 @@ static void pull_graph(N57Ui *u,const N57Model *m,const N57Pull *q,int first,con
  if(q->state==N57_PULL_DONE)
   for(k=first;k<first+2;k++)while(q->peak[k]>(float)ceiling)ceiling+=500;
  else ceiling=floor_value+2000;
+ low=(float)floor_value;top_value=(float)ceiling;n57_scale(m,id,&low,&top_value);
  for(i=0;i<3;i++){
   bar(p,left,top+high*i/2,wide,1,LINE);
-  snprintf(b,sizeof b,"%d",ceiling-(ceiling-floor_value)*i/2);
+  snprintf(b,sizeof b,"%.0f",(double)(top_value-(top_value-low)*(float)i/2.0f));
   righted(raw_label(p,b,4,top+high*i/2-9,left-10,&lv_font_montserrat_14,MUTED));
  }
  for(i=0;i<=10;i+=2){
@@ -129,7 +147,7 @@ static void pull_graph(N57Ui *u,const N57Model *m,const N57Pull *q,int first,con
   lv_point_t *at=u->pull_line[k];unsigned j,n=q->n[k];lv_obj_t *o;
   if(n<2)continue;
   for(j=0;j<n;j++){
-   float v=(q->point[k][j].value-(float)floor_value)/(float)(ceiling-floor_value);
+   float v=((float)n57_convert(m,id,q->point[k][j].value)-low)/(top_value-low);
    v=v<0?0:(v>1?1:v);
    at[j].x=(lv_coord_t)((int)q->point[k][j].ms*wide/(int)N57_PULL_MS);at[j].y=(lv_coord_t)(high-(int)(v*(float)high));
   }
@@ -155,7 +173,8 @@ static void pull_page(N57Ui *u,const N57Model *m,int top,int bottom)
  wide_chip(u,say(m,"Record","Grabar"),210,130,m->view_button==0);
  wide_chip(u,say(m,"Back","Volver"),350,104,m->view_button==1);
  pull_graph(u,m,q,N57_TRACE_BOOST,say(m,"Boost (abs.)","Turbo (abs.)"),1000,24,top,wide,each);
- pull_graph(u,m,q,N57_TRACE_RAIL,say(m,"Rail pressure (bar)","Presion de rail (bar)"),0,24,top+each+8,wide,high-each-8);
+ snprintf(b,sizeof b,"%s (%s)",say(m,"Rail pressure","Presion de rail"),n57_display_unit(m,N57_RAIL));
+ pull_graph(u,m,q,N57_TRACE_RAIL,b,0,24,top+each+8,wide,high-each-8);
  if(q->state==N57_PULL_OFF)note=say(m,"Press Record, then accelerate hard","Pulsa Grabar y acelera a fondo");
  else if(q->state==N57_PULL_ARMED)note=say(m,"Ready: accelerate hard","Listo: acelera a fondo");
  else if(q->state==N57_PULL_RUNNING){snprintf(b,sizeof b,"%s %u s",say(m,"Recording...","Grabando..."),q->left);note=b;}
@@ -168,11 +187,12 @@ static void pull_page(N57Ui *u,const N57Model *m,int top,int bottom)
   strcpy(value,"--");below[0]=0;
   if(i<2){
    title=i?say(m,"Peak rail","Rail maximo"):say(m,"Peak boost","Turbo maximo");
-   if(done && q->n[k])snprintf(value,sizeof value,"%.0f %s",(double)q->peak[k],i?"bar":"hPa");
-   if(done && q->n[k+1])snprintf(below,sizeof below,"%s %.0f",say(m,"target","objetivo"),(double)q->peak[k+1]);
+   unsigned id=i?N57_RAIL:N57_MAP;char target[24];
+   if(done && q->n[k])with_unit(m,id,q->peak[k],value,sizeof value);
+   if(done && q->n[k+1])snprintf(below,sizeof below,"%s %s",say(m,"target","objetivo"),measured(m,id,q->peak[k+1],target));
   }else if(i==2){
    title=say(m,"Peak exhaust","Escape maximo");
-   if(done && q->exhaust>=0)snprintf(value,sizeof value,"%.0f C",(double)q->exhaust);
+   if(done && q->exhaust>=0)with_unit(m,N57_EGT,q->exhaust,value,sizeof value);
   }else{
    title=say(m,"Engine speed","Regimen");
    if(done && q->rpm_to>=0)snprintf(value,sizeof value,"%.0f-%.0f",(double)q->rpm_from,(double)q->rpm_to);
