@@ -40,7 +40,7 @@ checks). Neither proves behaviour in a vehicle.
 | Pages of the screens file at 800 and 1280; standard pages identical, pixel by pixel, to 0.8.0 except Settings | pass | n/a |
 | Web editor preview against the same pages drawn by the PC test, pixel by pixel | pass | n/a |
 | Web editor in Chrome on a PC: a design, the four standard pages, both screen widths, the dialog for the car | pass | n/a |
-| Own pages with values the control unit does not give: message at every size, 800 and 1280, five languages | pass | n/a |
+| Own pages with values the control unit does not give: message at every size, 800 and 1280, nine languages | pass | n/a |
 | Bars, shift lights and dials of an own page glide between two samples, and jump when frames are slow | pass | n/a |
 | Position and speed in the CSV log, from synthetic Parcels | pass | n/a |
 | Shared diagnosis service of CFW in front of a simulated car: identification, reads, reconnection | pass | n/a |

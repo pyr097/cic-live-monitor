@@ -2437,7 +2437,9 @@ static lv_font_fmt_txt_dsc_t font_dsc = {
 
 /*Initialize a public general font descriptor*/
 #if LV_VERSION_CHECK(8, 0, 0)
+extern const lv_font_t n57_text_16; /* cyrillic.c */
 const lv_font_t n57_font_16 = {
+    .fallback = &n57_text_16,
 #else
 lv_font_t n57_font_16 = {
 #endif

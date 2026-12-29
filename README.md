@@ -11,7 +11,7 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.5.
-The current build is **0.9.5 Release 1** (version 0.9.5.1). Compared with the original:
+The current build is **0.9.5 Release 2** (version 0.9.5.2). Compared with the original:
 
 **Look**
 
@@ -19,7 +19,7 @@ The current build is **0.9.5 Release 1** (version 0.9.5.1). Compared with the or
 - **Gauges** layout: power and torque dials with glowing bands, with RPM, boost, oil and coolant around them.
 - **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
 - Power in **kW** by default, the official unit in Germany (the original shows PS). hp and PS are in **Settings**; in
-  Spanish and Italian PS is written CV, in French ch.
+  Spanish and Italian PS is written CV, in French ch, in Dutch pk, in Polish KM, in Russian л.с.
 - Power and torque never go below zero on the Gauges and Bars layouts, and no bar does.
 - The highest power and torque of the session are shown under the live numbers.
 - Oil temperature is blue while the oil is cold, up to 74 °C, wherever it is shown.
@@ -33,7 +33,7 @@ The current build is **0.9.5 Release 1** (version 0.9.5.1). Compared with the or
   every control unit, shows its faults with their stored data, and clears one unit or all of them after a confirmation.
 - Fault descriptions in **English** for the N57 diesel (D73N57B0), and English names for all control units.
 - The **Monitor** tab (Engine in the original) can be customised: choose which values it shows and in what order.
-- **German, French and Italian** as well as English and Spanish, following the CIC or chosen in Settings.
+- **German, French, Italian, Dutch, Portuguese, Polish and Russian** as well as English and Spanish, following the CIC or chosen in Settings.
 - The menu entry is called **Live Monitor** and opens the monitor directly, without a menu of views first.
 - Session maxima survive the reversing camera and other menus. They start over after leaving with Back.
 - **Pop-ups** on the BMW screen while the monitor is closed, for example on the radio or navigation: DPF regeneration
@@ -72,7 +72,7 @@ The current build is **0.9.5 Release 1** (version 0.9.5.1). Compared with the or
   and import them from the USB drive.
 - **Live values are read-only.** The monitor never writes or codes anything. Only the Faults tab changes something in the car:
   it clears fault codes, and always asks first.
-- English, Spanish, German, French and Italian, following the CIC language or set by hand.
+- English, Spanish, German, French, Italian, Dutch, Portuguese, Polish and Russian, following the CIC language or set by hand.
 
 ## What works on which engine
 
@@ -158,7 +158,7 @@ Each of the three has its own switch under **Settings > Pop-ups**, red when on:
 
 For pop-ups from the moment the car is switched on, open **Settings > CFW > Live Monitor** and
 set **Start with the CIC** to **On** (needs the CFW fork). Without it, they work once you have opened the monitor.
-The pop-ups are written in the language of the app.
+The pop-ups are written in the language of the app, except in Russian: see [Languages](#languages).
 
 While a pop-up is switched on, the monitor goes on asking the car with its screen closed, every 30 seconds once the car stops
 answering. With all three off and CSV logging off, it stops reading shortly after you leave it.
@@ -266,11 +266,21 @@ fault to see the data stored with it, when the unit gives it and its format is k
 | Italian | German |
 | --- | --- |
 | ![Settings in Italian](docs/images/language-italian.png) | ![Live tab in German](docs/images/language-german.png) |
+| **Russian** | **Polish** |
+| ![Live tab in Russian](docs/images/language-russian.png) | ![Settings in Polish](docs/images/language-polish.png) |
+| **Portuguese** | **Dutch** |
+| ![Live tab in Portuguese](docs/images/language-portuguese.png) | ![Settings in Dutch](docs/images/language-dutch.png) |
 
 With **Settings > Language** on **Auto** the app follows the CIC, and uses English when the CIC is in a language it does not have.
 Menus, pages, messages and pop-ups are translated. Names of control units and fault descriptions come from the fault
 catalog and are not translated.
-Accented letters are written without the accent, because the fonts on the CIC do not include them.
+In Spanish, German, French and Italian, accented letters are written without the accent. Dutch, Portuguese, Polish and Russian have
+all their letters.
+
+The CIC draws the **pop-ups** with its own font, which may not have every letter:
+
+- In **Polish** the pop-ups are written without the Polish accents.
+- In **Russian** the pop-ups are in Russian when the CIC itself is in Russian, and in English on any other CIC.
 
 ## Your own screens
 
@@ -373,7 +383,7 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.5.1 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.5.2 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 

@@ -21,7 +21,7 @@ import urllib.request
 ROOT=Path(__file__).resolve().parents[1]
 LOCK=json.loads((ROOT/'dependencies.lock.json').read_text())
 OUT=ROOT/'web/wasm'
-APP=['src/ui.c','src/core.c','src/check.c','src/screens.c','src/timer.c','src/i18n.c','src/fonts/font16.c','src/fonts/font24.c',
+APP=['src/ui.c','src/core.c','src/check.c','src/screens.c','src/timer.c','src/i18n.c','src/fonts/font16.c','src/fonts/font24.c','src/fonts/letters.c',
      'web/wasm/live.c']
 HEADERS=['src/screens_ui.h','src/text.h','src/i18n_table.h','src/sport.h','src/slant.h','src/monitor_ui.h',
          'src/settings_ui.h','src/faults_ui.h','src/check_ui.h','src/extra_ui.h','include/n57/faults.h','include/n57/ui.h','include/n57/core.h','include/n57/screens.h']

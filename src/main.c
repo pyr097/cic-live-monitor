@@ -357,7 +357,7 @@ static void look(uint32_t now)
  if(n57_watch(&watch,&dpf,&model,now,cfw_unix_time()))dpf_save();
  if(shown)return;
  what=n57_watch_take(&watch);
- if(what>=0 && cfw_hmi_notice(n57_watch_text(what,n57_language),10000u,0))
+ if(what>=0 && cfw_hmi_notice(n57_watch_text(what,n57_language_bmw(n57_language,cic_code)),10000u,0))
   watch.pending|=1u<<what; /* try again */
 }
 /* A CSV log does not need a view. It ends some time after the ignition: asking for ever could keep the car awake. */

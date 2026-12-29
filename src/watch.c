@@ -144,18 +144,24 @@ int n57_watch_take(N57Watch *w)
 }
 const char *n57_watch_text(int what,unsigned lang)
 {
- static const char *const text[N57_SAYS][5]={
+ static const char *const text[N57_SAYS][N57_LANGS-1]={
   {"DPF regeneration: keep driving","Regenerando filtro DPF: sigue circulando","DPF-Regeneration: bitte weiterfahren",
-   "R\xc3\xa9g\xc3\xa9n\xc3\xa9ration FAP : continuez \xc3\xa0 rouler","Rigenerazione DPF: continua a guidare"},
+   "R\xc3\xa9g\xc3\xa9n\xc3\xa9ration FAP : continuez \xc3\xa0 rouler","Rigenerazione DPF: continua a guidare",
+   "DPF-regeneratie: blijf rijden","Regeneração DPF: continue a conduzir","Regeneracja DPF: jedz dalej","Регенерация DPF: продолжайте"},
   {"DPF regeneration finished","Regeneraci\xc3\xb3n del DPF terminada","DPF-Regeneration beendet",
-   "R\xc3\xa9g\xc3\xa9n\xc3\xa9ration FAP termin\xc3\xa9" "e","Rigenerazione DPF terminata"},
+   "R\xc3\xa9g\xc3\xa9n\xc3\xa9ration FAP termin\xc3\xa9" "e","Rigenerazione DPF terminata",
+   "DPF-regeneratie voltooid","Regeneração DPF terminada","Regeneracja DPF zakonczona","Регенерация DPF завершена"},
   {"DPF regeneration interrupted","Regeneraci\xc3\xb3n del DPF interrumpida","DPF-Regeneration unterbrochen",
-   "R\xc3\xa9g\xc3\xa9n\xc3\xa9ration FAP interrompue","Rigenerazione DPF interrotta"},
+   "R\xc3\xa9g\xc3\xa9n\xc3\xa9ration FAP interrompue","Rigenerazione DPF interrotta",
+   "DPF-regeneratie onderbroken","Regeneração DPF interrompida","Regeneracja DPF przerwana","Регенерация DPF прервана"},
   {"Warning: coolant temperature high","Aviso: refrigerante muy caliente","Achtung: K\xc3\xbchlmittel zu hei\xc3\x9f",
-   "Attention : liquide de refroidissement chaud","Attenzione: liquido di raffreddamento caldo"},
+   "Attention : liquide de refroidissement chaud","Attenzione: liquido di raffreddamento caldo",
+   "Let op: koelvloeistof te heet","Aviso: refrigerante muito quente","Uwaga: goracy plyn chlodzacy","Внимание: перегрев ОЖ"},
   {"Warning: oil temperature high","Aviso: aceite muy caliente","Achtung: \xc3\x96l zu hei\xc3\x9f",
-   "Attention : huile trop chaude","Attenzione: olio troppo caldo"},
-  {"Engine oil is warm","El aceite ya est\xc3\xa1 caliente","Motor\xc3\xb6l ist warm","L'huile moteur est chaude","L'olio motore \xc3\xa8 caldo"}};
+   "Attention : huile trop chaude","Attenzione: olio troppo caldo",
+   "Let op: olie te heet","Aviso: óleo muito quente","Uwaga: olej za goracy","Внимание: перегрев масла"},
+  {"Engine oil is warm","El aceite ya est\xc3\xa1 caliente","Motor\xc3\xb6l ist warm","L'huile moteur est chaude","L'olio motore \xc3\xa8 caldo",
+   "Motorolie is warm","O óleo do motor está quente","Olej silnika jest rozgrzany","Масло прогрето"}};
  if(what<0 || what>=N57_SAYS)return "";
  return text[what][lang>N57_LANG_AUTO && lang<N57_LANGS?lang-N57_LANG_EN:0];
 }

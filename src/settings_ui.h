@@ -11,7 +11,7 @@ static void on_off(lv_obj_t *row,int x,int y,int on)
 /* What stands on the right of a row: a text, or NULL for a switch (on >= 0) or an action. */
 static const char *setting(const N57Model *m,unsigned i,const char **name,int *on,char b[128])
 {
- static const char *const languages[]={"Auto","English","Espanol","Deutsch","Francais","Italiano"};
+ static const char *const languages[]={"Auto","English","Espanol","Deutsch","Francais","Italiano","Nederlands","Português","Polski","Русский"};
  *on=-1;b[0]=0;
  switch(i){
  case 0:*name=say(m,"Power","Potencia");return power_unit(m);

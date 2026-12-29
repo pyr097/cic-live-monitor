@@ -40,9 +40,23 @@ static void image(const char *path){
  for(i=0;i<width*height;i++){unsigned char rgb[3]={pixels[i*4+2],pixels[i*4+1],pixels[i*4]};assert(fwrite(rgb,1,3,f)==3);}
  assert(!fclose(f));
 }
+/* Every letter of every text is in its font, and no letter was cut in two. */
+static void letters(lv_obj_t *o){
+ unsigned i;
+ if(lv_obj_check_type(o,&lv_label_class)){
+  const char *s=lv_label_get_text(o);uint32_t at=0;lv_font_glyph_dsc_t g;
+  while(s[at]){
+   unsigned c=(unsigned char)s[at];uint32_t from=at,code=_lv_txt_encoded_next(s,&at);
+   if(c>=0x80 && (!code || at-from<2 || at>strlen(s))){printf("half a letter: %s\n",s);assert(0);}
+   if(code!='\n' && !lv_font_get_glyph_dsc(lv_obj_get_style_text_font(o,0),&g,code,0)){printf("no letter U+%04X: %s\n",(unsigned)code,s);assert(0);}
+  }
+ }
+ for(i=0;i<lv_obj_get_child_cnt(o);i++)letters(lv_obj_get_child(o,(int)i));
+}
 /* Every control inside its parent, and no two panels or dials on top of each other. */
 static void fits(lv_obj_t *screen){
  unsigned i,j,n=lv_obj_get_child_cnt(screen);
+ letters(screen);
  for(i=0;i<n;i++){
   lv_area_t a,b,x;lv_obj_t *o=lv_obj_get_child(screen,(int)i);lv_obj_get_coords(o,&a);
   assert(a.x1>=0 && a.y1>=0 && a.x2<(int)width && a.y2<(int)height);
@@ -137,7 +151,7 @@ static void user_pages(lv_disp_t *display){
  assert(!ui.widget[0].value && !ui.widget[0].gauge && !ui.widget[6].segments);
  assert(!strcmp(lv_label_get_text(ui.widget[2].value),"--"));
  {unsigned was=n57_language,spanish=m.spanish,language;
-  for(language=0;language<5;language++){
+  for(language=0;language<9;language++){
    n57_language=language<2?N57_LANG_EN:N57_LANG_DE+language-2;m.spanish=language==1;
    for(i=0;i<3;i++){
     m.page=N57_PAGES+i;m.screens_serial++;n57_ui_update(&ui,&m,900000);lv_refr_now(display);
@@ -155,6 +169,7 @@ static void user_pages(lv_disp_t *display){
  }
  n57_ui_finish(&ui);
 }
+LV_FONT_DECLARE(n57_text_28)
 int main(int argc,char **argv){
  lv_disp_draw_buf_t buffer;lv_disp_drv_t drv;lv_disp_t *display;lv_color_t *draw;
  N57Ui ui;N57Model m;unsigned i,page;char name[128];
@@ -171,7 +186,7 @@ int main(int argc,char **argv){
  for(page=0;page<N57_PAGES;page++){
   m.page=page;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
   assert(!strncmp(lv_label_get_text(ui.status),"DEMO",4) && lv_obj_has_flag(ui.status,LV_OBJ_FLAG_HIDDEN));assert(presents);
-  if(page==N57_DRIVE)assert(ui.sport && lv_obj_get_style_text_font(ui.values[N57_POWER],0)==&lv_font_montserrat_28);
+  if(page==N57_DRIVE)assert(ui.sport && lv_obj_get_style_text_font(ui.values[N57_POWER],0)==&n57_text_28);
   if(page==N57_CHARTS){
    unsigned x,y,series_pixels=0;
    assert(lv_obj_get_width(ui.chart)>500 && lv_obj_get_height(ui.chart)>100);
@@ -401,6 +416,18 @@ int main(int argc,char **argv){
   x.page=N57_DPF;x.dpf_at=0;n57_key(&x,8,1,1);SHOT("dpf-history-de");n57_key(&x,2,1,1);
   n57_language=N57_LANG_FR;x.page=N57_DRIVE;t.serial++;SHOT("timer-fr");x.page=N57_DPF;SHOT("dpf-chip-fr");
   n57_language=N57_LANG_IT;x.page=N57_SETTINGS;SHOT("settings-it");
+  n57_language=N57_LANG_RU;x.lang_choice=N57_LANG_RU;t.serial++;SHOT("settings-ru");assert(has_text(xu.screen,"Русский") && has_text(xu.screen,"Настройки"));
+  x.page=N57_DRIVE;x.layout=0;SHOT("drive-ru");assert(has_text(xu.screen,"Мощность"));
+  x.power=N57_POWER_CV;SHOT("drive-ru-ps");assert(has_text(xu.screen,"л.с."));x.power=N57_POWER_HP;
+  x.page=N57_DPF;SHOT("dpf-ru");x.page=N57_ENGINE;SHOT("monitor-ru");
+  {static const struct{unsigned lang;const char *code,*own,*power;}more[]={{N57_LANG_NL,"nl","Nederlands","Vermogen"},{N57_LANG_PT,"pt","Português","Potência"},{N57_LANG_PL,"pl","Polski","Moc"}};
+   char shot[32];
+   for(k=0;k<3;k++){
+    n57_language=x.lang_choice=more[k].lang;x.page=N57_SETTINGS;t.serial++;
+    snprintf(shot,sizeof shot,"settings-%s",more[k].code);SHOT(shot);assert(has_text(xu.screen,more[k].own));
+    x.page=N57_DRIVE;snprintf(shot,sizeof shot,"drive-%s",more[k].code);SHOT(shot);assert(has_text(xu.screen,more[k].power));
+   }}
+  x.lang_choice=0;x.page=N57_SETTINGS;
   n57_language=N57_LANG_EN;n57_ui_finish(&xu);
 #undef SHOT
  }
@@ -500,10 +527,16 @@ int main(int argc,char **argv){
   n57_ui_finish(&nu);
  }
  { /* The language follows the CIC; anything else is English; a choice in Settings wins. */
-  static const unsigned cic[]={0,1,2,3,4,5,6,9,15,16},want[]={1,3,1,1,2,5,4,1,4,2};unsigned i;char out[64];
+  static const unsigned cic[]={0,1,2,3,4,5,6,7,8,9,10,14,15,16,17,18,19,240},want[]={1,3,1,1,2,5,4,6,6,1,1,7,4,2,9,8,1,1};unsigned i;char out[64];
   for(i=0;i<sizeof cic/sizeof *cic;i++)assert(n57_language_for(N57_LANG_AUTO,cic[i])==want[i]);
   assert(n57_language_for(N57_LANG_IT,1)==N57_LANG_IT);
   n57_language=N57_LANG_DE;assert(!strcmp(n57_translate("Oil warning: off",out,sizeof out),"Warnung Oel: aus"));
+  n57_language=N57_LANG_RU;assert(!strcmp(n57_translate("Oil warning: off",out,sizeof out),"Предел масла: выкл."));
+  assert(!strcmp(n57_translate("Oil warning",out,10),"Пред")); /* no half letter at the end */
+  n57_upper(out,"Ёлка, Oil: яр",sizeof out);assert(!strcmp(out,"ЁЛКА, OIL: ЯР"));
+  n57_upper(out,"Żółć gęś, ação è",sizeof out);assert(!strcmp(out,"ŻÓŁĆ GĘŚ, AÇÃO È"));
+  n57_upper(out,"ёр",4);assert(!strcmp(out,"Ё"));
+  assert(n57_language_for(N57_LANG_RU,1)==N57_LANG_RU);
   n57_language=N57_LANG_EN;
  }
  { /* A needle crosses from one sample to the next at a steady speed. */

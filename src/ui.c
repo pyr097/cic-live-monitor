@@ -7,6 +7,19 @@
 #include <stdlib.h>
 #include <string.h>
 #include "text.h"
+LV_FONT_DECLARE(n57_font_16)
+LV_FONT_DECLARE(n57_font_24)
+/* The LVGL fonts, with the Cyrillic letters they do not have (fonts/letters.c). */
+#define lv_font_montserrat_14 n57_text_14
+#define lv_font_montserrat_20 n57_text_20
+#define lv_font_montserrat_28 n57_text_28
+#define lv_font_montserrat_40 n57_text_40
+#define lv_font_montserrat_48 n57_text_48
+LV_FONT_DECLARE(n57_text_14)
+LV_FONT_DECLARE(n57_text_20)
+LV_FONT_DECLARE(n57_text_28)
+LV_FONT_DECLARE(n57_text_40)
+LV_FONT_DECLARE(n57_text_48)
 /* The renderer owns one LVGL display on its UI thread. */
 static unsigned spanish;
 #ifdef N57_PRODUCTION
@@ -50,15 +63,24 @@ static void boost_ticks(lv_event_t *event)
   snprintf(d->text,16,"%.1f",value);
  }
 }
-/* CV is written PS in German and English, ch in French. */
+/* CV is written PS in German and English, ch in French, pk in Dutch, KM in Polish, and in Cyrillic in Russian. */
 static const char *power_unit(const N57Model *m)
 {
  if(m->power==N57_POWER_KW)return "kW";
  if(m->power==N57_POWER_HP)return "hp";
- return spanish || n57_language==N57_LANG_IT?"CV":n57_language==N57_LANG_FR?"ch":"PS";
+ if(spanish)return "CV";
+ switch(n57_language){
+ case N57_LANG_IT:return "CV";
+ case N57_LANG_FR:return "ch";
+ case N57_LANG_NL:return "pk";
+ case N57_LANG_PT:return "cv";
+ case N57_LANG_PL:return "KM";
+ case N57_LANG_RU:return "л.с.";
+ default:return "PS";
+ }
 }
 static int in_miles(const N57Model *m){return !strcmp(n57_display_unit(m,N57_REGEN_DISTANCE),"mi");}
-/* A string of the app in German, French or Italian; catalog and user text never passes here. */
+/* A string of the app in the language of the app; catalog and user text never passes here. */
 static const char *tr(const char *s){static char out[192];return n57_translate(s,out,sizeof out);}
 static lv_obj_t *label(lv_obj_t *p,const char *s,int x,int y,int w,const lv_font_t *font,unsigned color)
 {
@@ -103,20 +125,35 @@ static void fit_caption(lv_obj_t *o)
   {"Da rigenerazione","Da rigen."},
   {"Battery temperature","Battery temp."},{"Temperatura bateria","Temp. bateria"},{"Batterietemperatur","Akku-Temp."},{"Temperature batterie","Temp. batterie"},{"Temperatura batteria","Temp. batteria"},
   {"Soll-Ladespannung","Ladesoll"},{"Tension de charge","Charge"},{"Tensione di carica","Carica"},
- {"Potenza stimata","Potenza"},{"Pressione atmosferica","Atmosfera"}};
- unsigned i,k;char text[64];const char *now=lv_label_get_text(o);
+ {"Potenza stimata","Potenza"},{"Pressione atmosferica","Atmosfera"},
+  {"Давление впуска (абс.)","Впуск (абс.)"},{"Цель наддува (абс.)","Цель наддува"},{"Цель давления в рампе","Цель рампы"},{"Температура ОЖ","Темп. ОЖ"},
+  {"Расчётная мощность","Мощность"},{"Крутящий момент","Момент"},{"Расход воздуха","Воздух"},{"Дроссель","Дросс."},{"Угол зажигания","УОЗ"},
+  {"Низкое давление топлива","Топливо НД"},{"Атмосферное давление","Атмосф."},{"После регенерации","После рег."},{"Регенерация","Реген."},
+  {"Противодавление DPF на холостых","Противодавление DPF"},{"Температура батареи","Темп. батареи"},
+  {"Koelvloeistoftemp.","Koelvl.-temp."},{"Koelvloeistof","Koelvl."},{"Turbodruk doel (abs.)","Turbo doel"},{"Laadspanning doel","Laaddoel"},
+  {"Geschat vermogen","Vermogen"},{"Luchtmassa","Lucht"},{"Ontstekingstijdstip","Ontsteking"},{"Ontsteking","Ontst."},
+  {"Atmosferische druk","Luchtdruk"},{"Luchtdruk","Atmosf."},{"Regeneratie","Regen."},{"Sinds regeneratie","Sinds reg."},
+  {"Turbodruk","Turbo"},{"Pressão admissão (abs.)","Admissão (abs.)"},{"Corrente da bateria","Corrente bat."},{"Temperatura da bateria","Temp. bateria"},
+  {"Potência estimada","Potência"},{"Fluxo de ar","Ar"},{"Borboleta","Borb."},{"Avanço da ignição","Avanço"},
+  {"Pressão atmosférica","Atmosfera"},{"Atmosfera","Atmosf."},{"Pressão rail alvo","Rail alvo"},{"Desde a regeneração","Desde reg."},
+  {"Regeneração","Regen."},{"Doładowanie","Doład."},{"Doładowanie (abs.)","Doład. (abs.)"},{"Ciśnienie dolotu (abs.)","Dolot (abs.)"},
+  {"Zadane doładowanie (abs.)","Zadane doład."},{"Zadane ciśnienie szyny","Zadana szyna"},{"Zadane ładowanie","Zad. ładow."},{"Przepływ powietrza","Powietrze"},
+  {"Powietrze","Pow."},{"Prąd akumulatora","Prąd akum."},{"Temperatura akumulatora","Temp. akum."},{"Temperatura płynu","Temp. płynu"},
+  {"Różnica ciśnień DPF","Różnica DPF"},{"Przepustnica","Przep."},{"Kąt zapłonu","Zapłon"},{"Ciśnienie atmosferyczne","Atmosfera"},
+  {"Atmosfera","Atmosf."},{"Ciśnienie szyny","Szyna"},{"Moc szacowana","Moc"},{"Regeneracja","Regen."},
+  {"Od regeneracji","Od reg."},{"Przeciwciśnienie DPF na jałowym","Przeciwciśnienie DPF"},{"Niskie ciśnienie paliwa","Paliwo NC"},{"Мощность","Мощн."}};
+ unsigned i;char text[64],big[96];const char *now=lv_label_get_text(o);
  if(!too_wide(o,now))return;
  lv_obj_set_style_text_letter_space(o,0,0);
  if(!too_wide(o,now))return;
  for(i=0;i<sizeof shorter/sizeof *shorter;i++){
-  const char *full=shorter[i][0];int upper=1;
-  for(k=0;full[k] && (now[k]|32)==(full[k]|32);k++)if(now[k]>='a' && now[k]<='z')upper=0;
-  if(full[k] || now[k])continue;
+  n57_upper(big,shorter[i][0],sizeof big);
+  if(strcmp(now,big) && strcmp(now,shorter[i][0]))continue;
   /* "Refrigerante" is also the Italian word; "Agua" is only Spanish. */
-  snprintf(text,sizeof text,"%s",!spanish && !strcmp(shorter[i][1],"Agua")?"Liquido":shorter[i][1]);
-  if(upper)for(k=0;text[k];k++)if(text[k]>='a' && text[k]<='z')text[k]=(char)(text[k]-32);
-  lv_label_set_text(o,text);
-  break;
+  snprintf(text,sizeof text,"%s",!spanish && !strcmp(shorter[i][1],"Agua")?n57_language==N57_LANG_PT?"Líquido":"Liquido":shorter[i][1]);
+  if(!strcmp(now,big))n57_upper(text,text,sizeof text);
+  lv_label_set_text(o,text);now=lv_label_get_text(o);
+  if(!too_wide(o,now))break; /* else a shorter one further down */
  }
  if(too_wide(o,lv_label_get_text(o))){
   lv_label_set_long_mode(o,LV_LABEL_LONG_DOT);
@@ -125,9 +162,7 @@ static void fit_caption(lv_obj_t *o)
 }
 static lv_obj_t *caps(lv_obj_t *o)
 {
- char t[128];const char *s=lv_label_get_text(o);size_t i;
- for(i=0;s[i] && i<sizeof t-1;i++)t[i]=(char)(s[i]>='a' && s[i]<='z'?s[i]-32:s[i]);
- t[i]=0;
+ char t[128];n57_upper(t,lv_label_get_text(o),sizeof t);
  lv_label_set_text(o,t);lv_obj_set_style_text_letter_space(o,1,0);fit_caption(o);return o;
 }
 static unsigned accent(unsigned id){(void)id;return ACCENT;}
@@ -227,8 +262,6 @@ static void drive_gauges(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned
                         cols==2 && i%2==0 && i+1==nc?2*cw-10:cw-10,ch-10);
  }
 }
-LV_FONT_DECLARE(n57_font_16)
-LV_FONT_DECLARE(n57_font_24)
 #include "sport.h"
 static lv_obj_t *raw_label(lv_obj_t *p,const char *s,int x,int y,int w,const lv_font_t *font,unsigned color);
 /* The shortest and longest glide: a lone change still moves quickly, a slow car never lags far. */

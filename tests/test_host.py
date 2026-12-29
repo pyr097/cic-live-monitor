@@ -77,7 +77,7 @@ class CoreTests(unittest.TestCase):
         out.mkdir(parents=True, exist_ok=True)
         exe = out / ('test_watch.exe' if os.name == 'nt' else 'test_watch')
         subprocess.run(['gcc', '-std=c99', '-pedantic', '-Wall', '-Wextra', '-Werror', '-Iinclude', 'tests/test_watch.c',
-                        'src/core.c','src/check.c', 'src/watch.c', 'src/timer.c', '-lm', '-o', str(exe)],cwd=ROOT,check=True)
+                        'src/core.c','src/check.c', 'src/watch.c', 'src/timer.c', 'src/i18n.c', '-lm', '-o', str(exe)],cwd=ROOT,check=True)
         subprocess.run([str(exe)],cwd=ROOT,check=True)
 
     def test_core(self):

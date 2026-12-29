@@ -2,6 +2,16 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.5 Release 2 (0.9.5.2)
+
+- **Four new languages: Dutch, Portuguese, Polish and Russian**, in all pages, settings and messages.
+- With **Settings > Language** on **Auto** the app follows the CIC in these languages too. It uses English when the CIC is in a
+  language that the app does not have.
+- The pop-ups are drawn by the CIC with its own font. In Polish they have no Polish accents. In Russian they are in Russian on a
+  CIC that is itself in Russian, and in English on any other.
+- Fault descriptions stay as they are in the catalog, as in every language.
+- The pages in the other languages do not change.
+
 ## 0.9.5 Release 1 (0.9.5.1)
 
 Changes since 0.9.1 Release 7. The base is now version 0.9.5 of the original (before: 0.9.1).

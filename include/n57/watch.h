@@ -37,6 +37,7 @@ N57Mask n57_watch_mask(const N57Model *m);
 int n57_watch(N57Watch *w,N57Dpf *d,const N57Model *m,uint32_t now,uint32_t unix_time);
 /* The next pop-up to show, or -1. */
 int n57_watch_take(N57Watch *w);
-/* Text of a pop-up; lang: N57_LANG_*. UTF-8, for the BMW fonts. */
+/* Text of a pop-up; lang: N57_LANG_*. UTF-8, for the BMW fonts: use
+ * n57_language_bmw(). Polish without its own letters, which that font may not have on every CIC. */
 const char *n57_watch_text(int what,unsigned lang);
 #endif

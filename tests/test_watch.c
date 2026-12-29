@@ -1,5 +1,6 @@
 /* Pop-ups, the history of the filter and the 0-100 times, without the app around them. */
 #include "n57/core.h"
+#include "n57/i18n.h"
 #include "n57/timer.h"
 #include "n57/watch.h"
 #include <assert.h>
@@ -51,6 +52,9 @@ static void warnings(void)
  m.popups=0;put(N57_COOLANT,120);step(100);assert(n57_watch_take(&w)<0 && !n57_watch_mask(&m));
  m.popups=N57_POP_ALL;m.limits[0]=m.limits[1]=0;assert(n57_watch_mask(&m)&N57_BIT(N57_COOLANT) && n57_watch_mask(&m)&N57_BIT(N57_OIL)); /* coolant: for the engine check */
  assert(strlen(n57_watch_text(N57_SAY_REGEN,0)) && strlen(n57_watch_text(N57_SAY_WARM,5)));
+ {int say;unsigned l;const char *t;
+  for(say=0;say<N57_SAYS;say++)for(l=N57_LANG_EN;l<N57_LANGS;l++){t=n57_watch_text(say,l);assert(t && *t && strlen(t)<64);}}
+ assert(n57_language_bmw(N57_LANG_RU,17)==N57_LANG_RU && n57_language_bmw(N57_LANG_RU,2)==N57_LANG_EN && n57_language_bmw(N57_LANG_NL,2)==N57_LANG_NL);
 }
 /* 0 to 120 km/h at a steady rate, sampled every `every` ms: 100 is reached after `seconds`. */
 static void run(N57Timer *t,uint32_t *at,double seconds,unsigned every)
