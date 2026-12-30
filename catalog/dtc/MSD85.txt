@@ -9,7 +9,7 @@
 0029D3	0x29D3 misfire, cylinder 7
 0029D4	0x29D4 misfire, cylinder 8
 0029D9	0x29D9 misfire at low fuel level
-0029DA	0x29DA Kurbelwellensensor, Segmentadaption
+0029DA	0x29DA crankshaft sensor, segment adaptation
 0029DB	0x29DB rough running, segment time measurement
 0029DC	0x29DC cylinder injection shutoff
 0029DF	0x29DF rail pressure sensor 2, electrical
@@ -31,10 +31,10 @@
 002A18	0x2A18 DMTL, heater: control
 002A19	0x2A19 tank vent valve, control
 002A1A	0x2A1A tank vent system, function
-002A1B	0x2A1B Tankdeckel
-002A22	0x2A22 Tankfullstand, correlation
-002A24	0x2A24 fuel system, mixture control: emissions-worsening
-002A25	0x2A25 fuel system, mixture control 2: emissions-worsening
+002A1B	0x2A1B fuel filler cap
+002A22	0x2A22 tank fill level, correlation
+002A24	0x2A24 fuel system, mixture control: emission-relevant
+002A25	0x2A25 fuel system, mixture control 2: emission-relevant
 002A28	0x2A28 low fuel pressure, operating range
 002A2B	0x2A2B mixture control
 002A2C	0x2A2C mixture control 2
@@ -59,18 +59,18 @@
 002A95	0x2A95 crankshaft sensor, synchronisation
 002A96	0x2A96 crankshaft sensor, tooth error
 002A97	0x2A97 crankshaft sensor, gap error
-002A98	0x2A98 Kurbelwelle - Einlassnockenwelle, Referenz
-002A99	0x2A99 Kurbelwelle - Auslassnockenwelle, Referenz
-002A9A	0x2A9A Kurbelwelle - Einlassnockenwelle, synchronisation
-002A9B	0x2A9B Kurbelwelle - Auslassnockenwelle, synchronisation
-002A9C	0x2A9C Kurbelwelle - Einlassnockenwelle 2, Referenz
-002A9D	0x2A9D Kurbelwelle - Auslassnockenwelle 2, Referenz
-002A9E	0x2A9E Nockenwellensensor Einlass, Synchonisation
-002A9F	0x2A9F Nockenwellensensor Auslass, synchronisation
-002AA0	0x2AA0 Nockenwellensensor Einlass, signal
-002AA1	0x2AA1 Nockenwellensensor Auslass, signal
-002AA2	0x2AA2 Nockenwellensensor Einlass, gap loss
-002AA3	0x2AA3 Nockenwellensensor Auslass, gap loss
+002A98	0x2A98 crankshaft - inlet camshaft, reference
+002A99	0x2A99 crankshaft - exhaust camshaft, reference
+002A9A	0x2A9A crankshaft - inlet camshaft, synchronisation
+002A9B	0x2A9B crankshaft - exhaust camshaft, synchronisation
+002A9C	0x2A9C crankshaft - inlet camshaft 2, reference
+002A9D	0x2A9D crankshaft - exhaust camshaft 2, reference
+002A9E	0x2A9E camshaft sensor inlet, Synchronisation
+002A9F	0x2A9F camshaft sensor outlet, synchronisation
+002AA0	0x2AA0 camshaft sensor inlet, signal
+002AA1	0x2AA1 camshaft sensor outlet, signal
+002AA2	0x2AA2 camshaft sensor inlet, gap loss
+002AA3	0x2AA3 camshaft sensor outlet, gap loss
 002AA4	0x2AA4 intake camshaft, position monitoring
 002AA5	0x2AA5 exhaust camshaft, position monitoring
 002AA6	0x2AA6 intake camshaft 2, position monitoring
@@ -78,24 +78,24 @@
 002AAD	0x2AAD fuel pump, emergency shutdown
 002AAE	0x2AAE fuel pump
 002AAF	0x2AAF fuel pump, plausibility
-002AB0	0x2AB0 Kurbelwelle - Einlassnockenwelle 2, synchronisation
-002AB1	0x2AB1 Kurbelwelle - Auslassnockenwelle 2, synchronisation
+002AB0	0x2AB0 crankshaft - inlet camshaft 2, synchronisation
+002AB1	0x2AB1 crankshaft - exhaust camshaft 2, synchronisation
 002AB2	0x2AB2 DME, internal error: RAM
 002AB3	0x2AB3 DME, internal error: checksum
 002AB4	0x2AB4 DME, internal error: RAM checksum
 002AB5	0x2AB5 DME, internal error: knock sensor module
 002AB6	0x2AB6 DME, internal error: multiple output stage module
-002AB8	0x2AB8 Nockenwellensensor Einlass Bank 2, synchronisation
-002AB9	0x2AB9 Nockenwellensensor Auslass Bank 2, synchronisation
-002ABA	0x2ABA Nockenwellensensor Einlass, Bank 2: signal
-002ABB	0x2ABB Nockenwellensensor Auslass, Bank 2: signal
+002AB8	0x2AB8 camshaft sensor inlet bank 2, synchronisation
+002AB9	0x2AB9 camshaft sensor outlet bank 2, synchronisation
+002ABA	0x2ABA camshaft sensor inlet, Bank 2: signal
+002ABB	0x2ABB camshaft sensor outlet, Bank 2: signal
 002ABC	0x2ABC boost pressure sensor, electrical
 002ABD	0x2ABD boost pressure sensor, after-run
 002ABE	0x2ABE boost pressure sensor 2, electrical
 002ABF	0x2ABF boost pressure sensor 2, plausibility, after-run
 002AC0	0x2AC0 low-pressure fuel system, control
-002AC2	0x2AC2 Nockenwellensensor Einlass, Bank 2: gap loss
-002AC3	0x2AC3 Nockenwellensensor Auslass, Bank 2: gap loss
+002AC2	0x2AC2 camshaft sensor inlet, Bank 2: gap loss
+002AC3	0x2AC3 camshaft sensor outlet, Bank 2: gap loss
 002AC4	0x2AC4 low fuel pressure control, plausibility
 002AC9	0x2AC9 EGS
 002ACA	0x2ACA terminal 15_3, line from CAS, electrical
@@ -103,7 +103,7 @@
 002ACC	0x2ACC DME main relay, shift delay
 002ACD	0x2ACD transmission oil temperature at converter outlet
 002ACE	0x2ACE transmission oil temperature at converter outlet
-002ACF	0x2ACF Schaltzeitpunkt
+002ACF	0x2ACF shift time
 002AD1	0x2AD1 clutch, plausibility
 002AD2	0x2AD2 clutch, plausibility
 002AD3	0x2AD3 clutch, plausibility
@@ -111,9 +111,9 @@
 002ADF	0x2ADF idle speed control, speed
 002AE0	0x2AE0 idle speed control at cold start, plausibility
 002AE4	0x2AE4 crankcase breather heater relay, control
-002B00	0x2B00 overspeed, Magerbereich
-002B02	0x2B02 Warm Reset Diagnose
-002B0F	0x2B0F Kurbelwellensensor, Segmentadaption
+002B00	0x2B00 overspeed, lean range
+002B02	0x2B02 warm reset diagnosis
+002B0F	0x2B0F crankshaft sensor, segment adaptation
 002B10	0x2B10 rough running measurement
 002B12	0x2B12 cylinder injection shutoff
 002B16	0x2B16 misfire, cylinder 1
@@ -200,8 +200,8 @@
 002CA7	0x2CA7 oxygen sensor heater before catalytic converter 2, function
 002CA8	0x2CA8 oxygen sensor heater after catalytic converter, function
 002CA9	0x2CA9 oxygen sensor heater after catalytic converter 2, function
-002CAA	0x2CAA oxygen sensor before catalytic converter, Temperatur
-002CAB	0x2CAB oxygen sensor 2 before catalytic converter, Temperatur
+002CAA	0x2CAA oxygen sensor before catalytic converter, temperature
+002CAB	0x2CAB oxygen sensor 2 before catalytic converter, temperature
 002CF3	0x2CF3 throttle valve 2, throttle potentiometer 1 and 2
 002CF4	0x2CF4 throttle valve, start test
 002CF5	0x2CF5 throttle valve 2, start test
@@ -296,11 +296,11 @@
 002DA8	0x2DA8 cylinder-selective mixture monitoring, adaptation, cylinder 7
 002DA9	0x2DA9 cylinder-selective mixture monitoring, adaptation, cylinder 8
 002DBE	0x2DBE active cruise control, disabled for driving cycle
-002DC0	0x2DC0 Langsdynamikmanagement
+002DC0	0x2DC0 longitudinal dynamics management
 002DC3	0x2DC3 terminal 15 monitoring
 002DC5	0x2DC5 torque request via CAN, plausibility
-002DE4	0x2DE4 Tankfullstandssensor, left: signal
-002DE5	0x2DE5 Tankfullstandssensor, right: signal
+002DE4	0x2DE4 tank fill level sensor, left: signal
+002DE5	0x2DE5 tank fill level sensor, right: signal
 002DEB	0x2DEB power management, vehicle electrical system monitoring
 002DEC	0x2DEC power management, battery monitoring
 002DED	0x2DED power management, closed-circuit current monitoring
@@ -335,14 +335,14 @@
 002E77	0x2E77 ignition, power supply
 002E7A	0x2E7A ignition timing adjustment at idle, cold start
 002E7B	0x2E7B ignition timing adjustment at part load, cold start
-002E7C	0x2E7C Bitserielle Datenschnittstelle, signal
+002E7C	0x2E7C bitserial data interface, signal
 002E7F	0x2E7F A and FA CAN, messages (transmission)
 002E8B	0x2E8B intelligent battery sensor, signal
 002E8C	0x2E8C intelligent battery sensor, function
 002E8D	0x2E8D intelligent battery sensor, signal transmission
 002E8E	0x2E8E intelligent battery sensor, communication
-002E9F	0x2E9F Olzustandssensor
-002EA1	0x2EA1 Olzustandssensor, communication
+002E9F	0x2E9F oil condition sensor
+002EA1	0x2EA1 oil condition sensor, communication
 002EA2	0x2EA2 coolant pump for charge air cooler 2, communication plausibility
 002EA3	0x2EA3 coolant pump for charge air cooler 2, shutdown
 002EA4	0x2EA4 charge air cooling system
@@ -361,10 +361,10 @@
 002ECD	0x2ECD Generator, electrical
 002ECE	0x2ECE Generator, plausibility: electrical
 002ECF	0x2ECF Generator, overtemperature
-002ED0	0x2ED0 Generator, plausibility: Temperatur
+002ED0	0x2ED0 Generator, plausibility: temperature
 002ED1	0x2ED1 Generator, mechanical
 002ED2	0x2ED2 Generator, wrong controller
-002ED3	0x2ED3 Generator, Typ falsch
+002ED3	0x2ED3 Generator, type incorrect
 002ED4	0x2ED4 injector cylinder 1, mechanical
 002ED5	0x2ED5 injector cylinder 2, mechanical
 002ED6	0x2ED6 injector cylinder 3, mechanical
@@ -375,7 +375,7 @@
 002EDB	0x2EDB injector cylinder 8, mechanical
 002EE0	0x2EE0 coolant temperature sensor, signal
 002EE1	0x2EE1 coolant temperature sensor, plausibility
-002EE2	0x2EE2 coolant temperature sensor, plausibility: Signal konstant
+002EE2	0x2EE2 coolant temperature sensor, plausibility: signal constant
 002EE3	0x2EE3 coolant temperature sensor, plausibility: gradient
 002EE6	0x2EE6 coolant temperature sensor, measuring range
 002EE7	0x2EE7 coolant temperature sensor, signal
@@ -421,13 +421,13 @@
 002F3B	0x2F3B mass air flow sensor 2, correction signal, electrical
 002F3E	0x2F3E mass air flow sensor, correction signal, operating range
 002F3F	0x2F3F mass air flow sensor 2, correction signal, operating range
-002F49	0x2F49 EWS Manipulationsschutz
-002F4A	0x2F4A Schnittstelle EWS-DME
+002F49	0x2F49 EWS tamper protection
+002F4A	0x2F4A interface EWS-DME
 002F4B	0x2F4B DME, internal error: EWS data
 002F4C	0x2F4C EWS-DME message faulty
 002F4D	0x2F4D DME lock
-002F4E	0x2F4E Fahrzeuggeschwindigkeit, signal
-002F4F	0x2F4F Fahrzeuggeschwindigkeit, plausibility
+002F4E	0x2F4E vehicle speed, signal
+002F4F	0x2F4F vehicle speed, plausibility
 002F52	0x2F52 vehicle speed, wheel speed sensor front left, signal change
 002F53	0x2F53 vehicle speed, wheel speed sensor front right, signal change
 002F54	0x2F54 vehicle speed, wheel speed sensor rear left, signal change
@@ -435,10 +435,10 @@
 002F56	0x2F56 vehicle speed, plausibility
 002F57	0x2F57 vehicle speed, signal change
 002F58	0x2F58 automatic start, control
-002F5B	0x2F5B Fahrzeuggeschwindigkeit, signal
-002F5C	0x2F5C Fahrzeuggeschwindigkeit, plausibility
-002F5D	0x2F5D Fahrzeuggeschwindigkeit, signal
-002F5F	0x2F5F Fahrzeuggeschwindigkeit, plausibility
+002F5B	0x2F5B vehicle speed, signal
+002F5C	0x2F5C vehicle speed, plausibility
+002F5D	0x2F5D vehicle speed, signal
+002F5F	0x2F5F vehicle speed, plausibility
 002F60	0x2F60 vehicle speed, plausibility
 002F63	0x2F63 brake light switch, plausibility
 002F64	0x2F64 brake light test switch, plausibility
@@ -459,27 +459,27 @@
 002F85	0x2F85 DME, internal error: interior temperature sensor, signal
 002F8F	0x2F8F accelerator pedal module and brake pedal, plausibility
 002F91	0x2F91 speed limitation with vehicle stationary
-002F99	0x2F99 Aussentemperatursensor, plausibility
-002F9A	0x2F9A Aussentemperatursensor, communication
-002F9E	0x2F9E Thermischer Olniveausensor
+002F99	0x2F99 outside temperature sensor, plausibility
+002F9A	0x2F9A outside temperature sensor, communication
+002F9E	0x2F9E thermal oil level sensor
 002FA3	0x2FA3 coding missing
-002FA4	0x2FA4 Falscher Datensatz
+002FA4	0x2FA4 incorrect data record
 002FC1	0x2FC1 volume control valve
 002FC2	0x2FC2 volume control valve 2
 002FC4	0x2FC4 fuel pressure range, measuring range
-002FC5	0x2FC5 fuel pressure range, Messbereich 2
-002FC6	0x2FC6 Energiesparmodus aktiv
-002FC7	0x2FC7 Energiesparmodus 2, active
+002FC5	0x2FC5 fuel pressure range, measuring range 2
+002FC6	0x2FC6 energy saving mode active
+002FC7	0x2FC7 energy saving mode 2, active
 002FC8	0x2FC8 high fuel pressure, operating range
 002FC9	0x2FC9 high fuel pressure 2, operating range
 002FCA	0x2FCA high fuel pressure at injection enable
 002FCB	0x2FCB high fuel pressure 2 at injection enable
 002FD5	0x2FD5 high fuel pressure at injection enable
 002FD6	0x2FD6 high fuel pressure 2 at injection enable
-002FE4	0x2FE4 Fahrzeuggeschwindigkeit, wheel speed sensor rear left, electrical
-002FE5	0x2FE5 Fahrzeuggeschwindigkeit, wheel speed sensor front left, electrical
-002FE6	0x2FE6 Fahrzeuggeschwindigkeit, wheel speed sensor rear right, electrical
-002FE7	0x2FE7 Fahrzeuggeschwindigkeit, wheel speed sensor front right, electrical
+002FE4	0x2FE4 vehicle speed, wheel speed sensor rear left, electrical
+002FE5	0x2FE5 vehicle speed, wheel speed sensor front left, electrical
+002FE6	0x2FE6 vehicle speed, wheel speed sensor rear right, electrical
+002FE7	0x2FE7 vehicle speed, wheel speed sensor front right, electrical
 0030A0	0x30A0 ignition coil cylinder 1, control
 0030A1	0x30A1 ignition coil cylinder 2, control
 0030A2	0x30A2 ignition coil cylinder 3, control

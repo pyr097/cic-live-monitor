@@ -1,14 +1,14 @@
-00A088	Fehler Bedienschalter
-00A08A	Fehler Dimmung
-00A08D	Fehler Kodierung
-00A090	Fehler Dacheinheit SHD
-00A091	Fehler Antrieb SHD
-00A092	Fehler Normierung SHD
-00A0A0	Fehler Dacheinheit SoS
-00A0A1	Fehler Antrieb SoS
-00A0A2	Fehler Normierung SoS
-00A40D	Fehler Eeprom Schreibfehler
-00A40E	Energiesparmode aktiv
-00DA04	Fehler K_CAN_LOW
-00DA07	Fehler CAN_Controller
+00A088	Fault operating switch
+00A08A	Fault dimming
+00A08D	Fault coding
+00A090	Fault roof unit SHD
+00A091	Fault drive SHD
+00A092	Fault standardisation SHD
+00A0A0	Fault roof unit SoS
+00A0A1	Fault drive SoS
+00A0A2	Fault standardisation SoS
+00A40D	Fault EEPROM write error
+00A40E	Energy saving mode active
+00DA04	Fault K_CAN_LOW
+00DA07	Fault CAN_Controller
 00FFFF	Unknown fault location

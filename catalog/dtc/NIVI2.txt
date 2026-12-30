@@ -1,70 +1,70 @@
-025700	Energiesparmodus aktiv
-02FF57	Test-DTC fur Diagnose-Master-Client, DM_TEST_APPL
-800480	NiVi control unit, FBAS-Ausgang (+): short circuit to positive
-800481	NiVi control unit, FBAS-Ausgang (-): short circuit to positive
-800484	LVDS-Leitungen: Defekt erkannt
-800486	NiVi-Steuergerat, Video-Eingangssignal: Kein Sync-Signal oder Video-Signal von Kamera
-800487	NiVi-Kamera: undervoltage detected
-800488	NiVi-Steuergerat: Stromaufnahme der Kamera zu hoch
+025700	Energy saving mode active
+02FF57	Test-DTC for diagnosis master client, DM_TEST_APPL
+800480	NiVi control unit, FBAS output (+): short circuit to positive
+800481	NiVi control unit, FBAS output (-): short circuit to positive
+800484	LVDS lines: defect detected
+800486	NiVi control unit, video input signal: no sync signal or video signal from camera
+800487	NiVi camera: undervoltage detected
+800488	NiVi control unit: current consumption of the camera too high
 80048A	NiVi control unit: undervoltage detected
 80048B	NiVi control unit: overvoltage detected
-80048C	NiVi-Kamera: shutdown due to overtemperature
-80048E	NiVi-Kamera: Heizwendel der Linse defekt
-800490	NiVi-Kamera: Kamera dejustiert
-800491	NiVi-Kamera: IR-Sensor defekt
-800492	NiVi-Kamera: Blendenmotor defekt
-800493	NiVi-Kamera: Maximale Anzahl defekter Pixel uberschritten
-800494	NiVi-Kamera: internal software fault
-800495	Diebstahlschutz: falsche Zuordnung der Komponenten
-800496	Diebstahlschutz: Freischaltcode fur Steuergerat ungultig
-800497	Diebstahlschutz: Freischaltcode fur Kamera ungultig
-800498	NiVi-Kamera: Eingefrorenes Bild
-800499	NiVi-Steuergerat: Unzulassige Softwarekonfiguration; Codierung nicht durchgefuhrt
+80048C	NiVi camera: shutdown due to overtemperature
+80048E	NiVi camera: heating coil of the lens defective
+800490	NiVi camera: camera misaligned
+800491	NiVi camera: IR sensor defective
+800492	NiVi camera: shutter motor defective
+800493	NiVi camera: maximum number defective Pixel exceeded
+800494	NiVi camera: internal software fault
+800495	Anti-theft protection: incorrect assignment of the components
+800496	Anti-theft protection: enabling code for control unit invalid
+800497	Anti-theft protection: enabling code for camera invalid
+800498	NiVi camera: frozen image
+800499	NiVi control unit: impermissible software configuration; coding not carried out
 80049A	NiVi control unit: internal software fault
 80049B	NiVi control unit: shutdown due to overtemperature
-80049C	NiVi-Steuergerat: Interner Hardwarefehler
-80049D	NiVi-Taster: Unzulassigen Tastenstatus erkannt (bei E70)
-80049E	NiVi control unit: Eingefrorenes Bild
+80049C	NiVi control unit: internal hardware fault
+80049D	NiVi button: impermissible button status detected (on E70)
+80049E	NiVi control unit: frozen image
 8004B0	Coding: control unit not coded
 8004B1	Coding: error occurred during coding
-8004B2	Codierung: Signatur fur Daten nicht gultig
+8004B2	Coding: signature for data not valid
 8004B3	Coding: coding does not match the vehicle
-8004B4	Codierung: unplausible Daten wahrend der Transaktion
-8004B5	Gezieltes Anleuchten konnte nicht ausgefuhrt werden
-8004B6	Blindheit erkannt
+8004B4	Coding: implausible data during the transaction
+8004B5	Targeted illumination could not be carried out
+8004B6	Blindness detected
 DEC40A	FA-CAN Control Module Bus OFF
-DECBFF	Test-DTC fur Diagnose-Master-Client, DM_TEST_COM
+DECBFF	Test-DTC for diagnosis master client, DM_TEST_COM
 DECC1D	CAN_X-Bus: Module Bus Off
-DEE400	Botschaft (0x28A, Bedienung Taster Night-Vision): Ausfall
+DEE400	Message (0x28A, Night Vision button operation, Bedienung Taster Night-Vision): failure
 DEE402	Message (0x3A0, vehicle condition): failure
 DEE403	Message (0x1A1, vehicle speed): failure
-DEE404	Message (0x19F, Giergeschwindigkeit Fahrzeug): failure
-DEE405	Message (0x330, Kilometerstand/Reichweite): failure
-DEE406	Message (0x21A, Lampenzustand): failure
+DEE404	Message (0x19F, vehicle yaw rate, Giergeschwindigkeit Fahrzeug): failure
+DEE405	Message (0x330, mileage/range, Kilometerstand/Reichweite): failure
+DEE406	Message (0x21A, lamp state, Lampenzustand): failure
 DEE407	Message (0x199, longitudinal acceleration at centre of gravity): failure
 DEE409	Message (0x328, relative time): failure
-DEE40A	Message (0x314, Status Fahrlicht): failure
+DEE40A	Message (0x314, driving light status, Status Fahrlicht): failure
 DEE40B	Message (0x23A, radio key status): failure
-DEE40C	Message (0x380, Fahrgestellnummer): failure
-DEE40D	Botschaft (0x2A5, Status Helligkeit Umgebung): Ausfall
+DEE40C	Message (0x380, vehicle identification number, Fahrgestellnummer): failure
+DEE40D	Message (0x2A5, ambient brightness status, Status Helligkeit Umgebung): failure
 DEE40E	Message (0x2CA, outside temperature): failure
 DEE410	Message (0x213, Status HUD): failure
 DEE411	Message (0x3F9, powertrain data 2): failure
-DEE412	Botschaft (0x1D7, Status GZA Rechts): Ausfall
-DEE413	Botschaft (0x1BE, Status GZA Links): Ausfall
-DEE414	Message (0x95, Objektdaten blendfreier Fernlicht-Assistent): failure
-DEE415	Botschaft (0x163, Neigung Fahrbahn): Ausfall
-DEEC04	Signal (0x28A) ungultig empfangen: Bedienung_Taster_Night-Vision
-DEEC07	Signal (0x19F) ungultig empfangen: Giergeschwindigkeit_Fahrzeug
-DEEC09	Signal (0x199) ungultig empfangen: Langsbeschleunigung_Schwerpunkt
-DEEC0A	Signal (0x226) ungultig empfangen: Status_Regensensor
-DEEC0B	Signal (0x314) ungultig empfangen: Status_Sensor_Fahrlicht
-DEEC0C	Signal (0x380) ungultig empfangen: Nummer_Fahrgestell
-DEEC0D	Signal (0x2A5) ungultig empfangen: Wert_Helligkeit_Umgebung
-DEEC0E	Signal (0x2CA) ungultig empfangen: outside temperature
-DEEC0F	Signal (0x252) ungultig empfangen: Position_Wischerblatt
-DEEC10	Signal (0x213) ungultig empfangen: Status_Backlight_HUD
-DEEC11	Signal (0x3F9) received invalid: vehicle drive status
-DEEC12	Signal (0x95) ungultig empfangen: Objektdaten blendfreier Fernlicht-Assistent
-DEEC13	Signal (0x163) ungultig empfangen: Neigung_Fahrbahn
+DEE412	Message (0x1D7, GZA right status, Status GZA Rechts): failure
+DEE413	Message (0x1BE, GZA left status, Status GZA Links): failure
+DEE414	Message (0x95, glare-free high beam assistant object data, Objektdaten blendfreier Fernlicht-Assistent): failure
+DEE415	Message (0x163, road inclination, Neigung Fahrbahn): failure
+DEEC04	Invalid signal (0x28A) received: Night Vision button operation, Bedienung_Taster_Night-Vision
+DEEC07	Invalid signal (0x19F) received: vehicle yaw rate, Giergeschwindigkeit_Fahrzeug
+DEEC09	Invalid signal (0x199) received: longitudinal acceleration at centre of gravity, Langsbeschleunigung_Schwerpunkt
+DEEC0A	Invalid signal (0x226) received: rain sensor status, Status_Regensensor
+DEEC0B	Invalid signal (0x314) received: driving light sensor status, Status_Sensor_Fahrlicht
+DEEC0C	Invalid signal (0x380) received: vehicle identification number, Nummer_Fahrgestell
+DEEC0D	Invalid signal (0x2A5) received: ambient brightness value, Wert_Helligkeit_Umgebung
+DEEC0E	Invalid signal (0x2CA) received: outside temperature
+DEEC0F	Invalid signal (0x252) received: wiper blade position, Position_Wischerblatt
+DEEC10	Invalid signal (0x213) received: Status_Backlight_HUD
+DEEC11	Invalid signal (0x3F9) received: vehicle drive status
+DEEC12	Invalid signal (0x95) received: glare-free high beam assistant object data, Objektdaten blendfreier Fernlicht-Assistent
+DEEC13	Invalid signal (0x163) received: road inclination, Neigung_Fahrbahn
 FFFFFF	Unknown fault location

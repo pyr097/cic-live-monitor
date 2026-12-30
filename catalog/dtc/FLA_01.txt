@@ -3,50 +3,50 @@
 002713	Coding: data signature invalid
 002714	Coding: coding does not match the vehicle
 002715	Coding: implausible data during transaction
-025F00	Energiesparmode aktiv
+025F00	Energy saving mode active
 027E00	VSM_EVENT_OPMODE
 02FF5F	DUMMY_APPLICATION_DTC
-800600	Interner Komponentenfehler Steuergerat
-800601	Interner Komponentenfehler Kamera
+800600	Internal component fault control unit
+800601	Internal component fault camera
 800603	Internal software fault
-800604	Temperatur unterhalb des Arbeitsbereichs
-800605	Temperatur oberhalb des Arbeitsbereichs
+800604	Temperature below the working range
+800605	Temperature above the working range
 800606	Undervoltage detected
 800607	Overvoltage detected
-800608	Sensorsichtfeld verdeckt
-800609	Horizontale Dejustage erkannt
-80060A	Vertikale Dejustage erkannt
-80060B	Sensitivitat verstellt
-80060C	Interner Komponentenfehler ALS-Sensor
+800608	Sensor field of view covered
+800609	Horizontal misalignment detected
+80060A	Vertical misalignment detected
+80060B	Sensitivity misadjusted
+80060C	Internal component fault ALS sensor
 800611	Coding: control unit not coded
 800612	Coding: error occurred during coding
 800613	Coding: data signature invalid
 800614	Coding: coding does not match the vehicle
 800615	Coding: implausible data during transaction
-E0C40B	K-CAN Bus: Defekt erkannt
+E0C40B	K-CAN Bus: defect detected
 E0C414	K-CAN Control Module Bus OFF
 E0CBFF	DUMMY_NETWORK_DTC
 E0D400	Message (0x2ca , outside temperature): failure
-E0D401	Botschaft (0x1ee ,Bedienung Lenkstocktaster): Ausfall
+E0D401	Message (0x1ee ,steering column stalk button operation, Bedienung Lenkstocktaster): failure
 E0D402	Message (0x3f9 , powertrain data 2): failure
 E0D403	Message (0x202 , dimming): failure
-E0D404	Message (0x380 , Fahrgestellnummer): failure
+E0D404	Message (0x380 , vehicle identification number, Fahrgestellnummer): failure
 E0D405	Message (0x3a0 , vehicle condition): failure
 E0D406	Message (0x1a1 , vehicle speed): failure
-E0D407	Message (0x19f , Giergeschwindigkeit Fahrzeug): failure
-E0D408	Message (0x330 , Kilometerstand Reichweite): failure
-E0D409	Message (0x21a , Lampenzustand): failure
-E0D40A	Botschaft (0x199 , Laengsbeschleunignung Schwerpunkt): Ausfall
-E0D40B	Message (0x226 , Regensensor Wischgeschwindigkeit): failure
+E0D407	Message (0x19f , vehicle yaw rate, Giergeschwindigkeit Fahrzeug): failure
+E0D408	Message (0x330 , mileage/range, Kilometerstand Reichweite): failure
+E0D409	Message (0x21a , lamp state, Lampenzustand): failure
+E0D40A	Message (0x199 , longitudinal acceleration at centre of gravity, Laengsbeschleunignung Schwerpunkt): failure
+E0D40B	Message (0x226 , rain sensor/wiper speed, Regensensor Wischgeschwindigkeit): failure
 E0D40C	Message (0x328 , relative time): failure
 E0D40D	Message (0x36a, Status FLA): failure
-E0D40E	Message (0x3b0 , Status Gang Rueckwaerts): failure
-E0D40F	Message (0x12f, Klemmenstatus): failure
-E0EC00	Signal (0x1ee) ungultig empfangen: Bedienung Lenkstocktaster
-E0EC01	Signal (0x3f9) ungultig empfangen: Status Gangwahl Antrieb
-E0EC02	Signal (0x202) ungultig empfangen: Steuerung Beleuchtung Schalter
-E0EC03	Signal (0x1a1) ungultig empfangen: Fahrzustand Fahrzeug
-E0EC04	Signal (0x1a1) ungultig empfangen: Geschwindigkeit Fahrzeug Schwerpunkt
-E0EC05	Signal (0x19f) ungultig empfangen: Giergeschwindigkeit Fahrzeug
-E0EC06	Signal (0x3b0) ungultig empfangen: Status Gang Ruckwarts
+E0D40E	Message (0x3b0 , reverse gear status, Status Gang Rueckwaerts): failure
+E0D40F	Message (0x12f, terminal status, Klemmenstatus): failure
+E0EC00	Invalid signal (0x1ee) received: steering column stalk button operation, Bedienung Lenkstocktaster
+E0EC01	Invalid signal (0x3f9) received: drive gear selection status, Status Gangwahl Antrieb
+E0EC02	Invalid signal (0x202) received: switch lighting control, Steuerung Beleuchtung Schalter
+E0EC03	Invalid signal (0x1a1) received: vehicle driving condition, Fahrzustand Fahrzeug
+E0EC04	Invalid signal (0x1a1) received: vehicle speed at centre of gravity, Geschwindigkeit Fahrzeug Schwerpunkt
+E0EC05	Invalid signal (0x19f) received: vehicle yaw rate, Giergeschwindigkeit Fahrzeug
+E0EC06	Invalid signal (0x3b0) received: reverse gear status, Status Gang Ruckwarts
 FFFFFF	Unknown fault location

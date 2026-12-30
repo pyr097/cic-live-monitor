@@ -5,5 +5,5 @@
 00A12C	reserved A12C
 00A12D	Hardware Error Light-Sensor A12D
 00A12E	Calibration Error Light-Sensor A12E
-00DA44	Can-Low physic.Bus Error DA44
+00DA44	Can-Low physical Bus Error DA44
 00FFFF	Unknown error location

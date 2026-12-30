@@ -1,30 +1,30 @@
 00A828	Function indicator faulty
 00A829	Search lighting faulty
-00A82A	Parktaster fehlerhaft
-00A82B	Unlocktaster fehlerhaft
-00A82E	Sperre E fehlerhaft
-00A830	Rueckstellsystem fehlehaft
-00A831	Energiesparmode aktiv
-00A832	Checksummenerror Kodierparameter
-00A833	Kodierparameter ungueltig
-00A834	Hall Sensoren Einfachfehler
-00A835	Hall Sensoren Zweifachfehler
-00A836	SBC V2 Unterspannung
-00A837	SBC V2 Temperaturwarnung
-00A838	Spielschutz Sperren aktiv
-00A839	Spielschutz Rueckstellsystem aktiv
-00A83A	Hebel ungueltige Position
+00A82A	Parking button faulty
+00A82B	Unlock button faulty
+00A82E	Lock E faulty
+00A830	Return system faulty
+00A831	Energy saving mode active
+00A832	Checksum error coding parameters
+00A833	Coding parameters invalid
+00A834	Hall sensors single fault
+00A835	Hall sensors double fault
+00A836	SBC V2 undervoltage
+00A837	SBC V2 temperature warning
+00A838	Anti-play protection locking active
+00A839	Anti-play protection return system active
+00A83A	Lever invalid position
 00A83B	Undervoltage
 00A83C	Overvoltage
-00A83D	Prozessor fehlerhaft
-00A83E	Ansteuerung P Magnet fehlerhaft
-00E087	Bus Kommunikationsfehler CAN
-00E088	Bus Kommunikationsfehler LIN
-00E094	Botschaft Anzeige Getriebedaten CAN
-00E095	Botschaft Anzeige Getriebedaten LIN
+00A83D	Processor faulty
+00A83E	Activation P solenoid faulty
+00E087	Bus communication fault CAN
+00E088	Bus communication fault LIN
+00E094	Message transmission data CAN display, Anzeige Getriebedaten CAN
+00E095	Message transmission data LIN display, Anzeige Getriebedaten LIN
 00E096	Terminal status message
-00E097	Botschaft Dimmung
-00E098	Botschaft LCD Leuchtdichte
-00E099	Botschaft Daempferprogramm
-00E09A	Botschaft Geschwindigkeit
+00E097	Message dimming, DIMMUNG
+00E098	Message LCD luminance, LCD Leuchtdichte
+00E099	Message damper program, Daempferprogramm
+00E09A	Message vehicle speed, Geschwindigkeit
 00FFFF	Unknown fault location

@@ -1,10 +1,10 @@
-00A2A9	Heckklappenkontaktschalter unten: Kurzschluss nach Plus
+00A2A9	Tailgate contact switch bottom: short circuit to positive
 00A2AA	Internal control unit fault
-00A2AB	Hallsensor-Versorgung defekt
-00A2AC	Physikalischer Taster: Defekt oder Kurzschluss nach Plus
-00A2AD	Unterspannung oder Ueberspannung erkannt
-00A2AF	Spielschutz aktiv
-00A2B0	Energiesparmode aktiv
+00A2AB	Hall sensor supply defective
+00A2AC	Physical button: defective or short circuit to positive
+00A2AD	Undervoltage or overvoltage detected
+00A2AF	Anti-play protection active
+00A2B0	Energy saving mode active
 00A2B1	HKL motor left: short circuit to positive
 00A2B2	HKL motor left: short circuit to negative
 00A2B3	HKL motor left: open circuit

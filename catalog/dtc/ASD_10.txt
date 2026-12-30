@@ -1,16 +1,16 @@
-023F00	Energiesparmode aktiv
+023F00	Energy saving mode active
 02FF3F	Dummy fault memory entry in component fault range, for test purposes only
 805380	Internal control unit fault, hardware
 805381	Internal control unit fault, software
 805382	Undervoltage detected
 805383	Overvoltage detected
-805385	RAD ON line: short circuit to positive or open circuit
-805386	RAD ON line: short circuit to ground
+805385	Wheel ON line: short circuit to positive or open circuit
+805386	Wheel ON line: short circuit to ground
 805388	Control unit: overtemperature detected
-805390	Fehler Lautsprecherkanal links vorne (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-805391	Fehler Lautsprecherkanal rechts vorne (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-805392	Fehler Lautsprecherkanal links hinten (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-805393	Fehler Lautsprecherkanal rechts hinten (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
+805390	Fault loudspeaker channel left front (open circuit or short circuit to ground or positive)
+805391	Fault loudspeaker channel right front (open circuit or short circuit to ground or positive)
+805392	Fault loudspeaker channel left rear (open circuit or short circuit to ground or positive)
+805393	Fault loudspeaker channel right rear (open circuit or short circuit to ground or positive)
 8053A0	Coding: control unit is not coded
 8053A1	Coding: error occurred during coding
 8053A2	Coding: data signature invalid
@@ -20,7 +20,7 @@
 D8C41E	IuK-CAN Control Module Bus OFF
 D8C468	BODY-CAN Control Module Bus OFF
 D8CBFF	Dummy fault memory entry in network fault range, for test purposes only
-D8D400	Botschaft (Daten Antriebsstrang 2, 0x3F9): Ausfall oder Signal ungultig
-D8D401	Botschaft (Drehmoment Kurbelwelle 1, 0xA5): Ausfall oder Signal ungultig
-D8D402	Botschaft (Bedienung Individualisierung ASD 0x315): Ausfall oder Signal ungultig
+D8D400	Message (powertrain data 2, Daten Antriebsstrang 2, 0x3F9): failure or signal invalid
+D8D401	Message (crankshaft torque 1, Drehmoment Kurbelwelle 1, 0xA5): failure or signal invalid
+D8D402	Message (ASD personalisation operation, Bedienung Individualisierung ASD 0x315): failure or signal invalid
 FFFFFF	Unknown fault location

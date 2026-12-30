@@ -1,53 +1,53 @@
-440000	DSM: Leitungsfehler. KL30 Unterspannung
-440001	DSM: Leitungsfehler. KL30 Uberspannung
-440002	DSM: Leitungsfehler. AUX Versorgung Kurzschluss nach Plus oder Dauer-Bestromung durch HCP
-440010	DSM: interner Fehler. Laufzeit-Fehler
-440011	DSM: interner Fehler. Testroutine fehlerhaft
-440012	DSM: interner Fehler. Leichter EEPROM Fehler
-440013	DSM: interner Fehler. Unerwartete Prozessor Anweisung
-440014	DSM: interner Fehler. RAM Check
-440015	DSM: interner Fehler. ROM Check
-440016	DSM: interner Fehler. Frequenz- oder Pulsweiten-Modulation fehlerhaft
-440017	DSM: interner Fehler. Positionssensor fehlerhaft
-440018	DSM: interner Fehler. Bauteil H-Brucke Hauptmotor fehlerhaft
-440019	DSM: interner Fehler. Schwerer EEPROM Fehler
-440020	DSM: interner Fehler. Abgleichwerte fehlen
-440021	DSM: interner Fehler. AUX Motor Sensor
-440022	DSM: interner Fehler. Bauteil H-Brucke Hilfsmotor fehlerhaft
-440030	DSM: Sollposition unerreichbar. Fehler Motorfunktion oder Parksperre
-440031	DSM: Sollposition unerreichbar. Fehler Notmotor oder Ruckstellfeder
-440032	DSM: Sollposition unerreichbar. Fehler AUX Motor Ruckstellung
-440033	DSM: Sollposition unerreichbar. Ruckfallebene deaktiviert. Fehlerfallzahler grosser 100
-440034	DSM: Sollposition unerreichbar. Kalibrierung/ Einlernroutine fehlerhaft durchgefuhrt
-440040	DSM: Ereignisfehler. Ersatzsystem ausgelost
-440041	DSM: Ereignisfehler. Programmierbedingungen unerfullt
-440042	DSM: Ereignisfehler. Eigenstandiges P-Einlegen infolge fehlender Information des HCP
-440043	DSM: Ereignisfehler. DSM Ruhestromfehler
-440044	DSM: Ereignisfehler. EWS unerlaubterweise aktiv
-440045	DSM: Ereignisfehler. Kalibrierung verloren oder Einlernroutine nicht durchgefuhrt
-440046	DSM: Ereignisfehler. Unterspannung wahrend Verstellung Parksperre
-440047	DSM: Ereignisfehler. Unterspannung wahrend Spannen der Ruckstellfeder
+440000	DSM: line fault. KL30 undervoltage
+440001	DSM: line fault. KL30 overvoltage
+440002	DSM: line fault. AUX supply short circuit to positive or permanent energisation by HCP
+440010	DSM: internal fault. runtime fault
+440011	DSM: internal fault. test routine faulty
+440012	DSM: internal fault. slight EEPROM fault
+440013	DSM: internal fault. unexpected processor instruction
+440014	DSM: internal fault. RAM Check
+440015	DSM: internal fault. ROM Check
+440016	DSM: internal fault. frequency or pulse width modulation faulty
+440017	DSM: internal fault. position sensor faulty
+440018	DSM: internal fault. component H-bridge main motor faulty
+440019	DSM: internal fault. serious EEPROM fault
+440020	DSM: internal fault. adjustment values missing
+440021	DSM: internal fault. AUX Motor Sensor
+440022	DSM: internal fault. component H-bridge auxiliary motor faulty
+440030	DSM: target position unreachable. fault engine function or parking lock
+440031	DSM: target position unreachable. fault emergency motor or return spring
+440032	DSM: target position unreachable. fault AUX motor reset
+440033	DSM: target position unreachable. fallback level deactivated. fault case counter greater than 100
+440034	DSM: target position unreachable. calibration/ teach-in routine carried out incorrectly
+440040	DSM: event fault. substitute system triggered
+440041	DSM: event fault. programming conditions not fulfilled
+440042	DSM: event fault. automatic engagement of P due to missing information from HCP
+440043	DSM: event fault. DSM closed-circuit current fault
+440044	DSM: event fault. EWS impermissibly active
+440045	DSM: event fault. calibration lost or teach-in routine not carried out
+440046	DSM: event fault. undervoltage during adjustment parking lock
+440047	DSM: event fault. undervoltage during clamping of the return spring
 EE4400	DSM: HL-CAN: communication error
-EE5401	Message (Daten HCP, 0x300) fehlt, Empfanger DSM, Sender HCP
-EE5402	Botschaft (Daten HCP, 0x300) nicht aktuell, Empfanger DSM, Sender HCP
-EE5403	Message (Daten HCP, 0x300) Prufsumme falsch, Empfanger DSM, Sender HCP
-EE5404	Message (Radgeschwindigkeit Hybrid, 0xB2) fehlt, Empfanger DSM, Sender HIM
-EE5405	Message (ETEI Hybrid General Status 1, 0xB4) fehlt, Empfanger DSM, Sender HCP
-EE5406	Message (Klemmenstatus Hybrid, 0x130) fehlt, Empfanger DSM, Sender HIM
-EE5407	Botschaft (Klemmenstatus Hybrid, 0x130) nicht aktuell, Empfanger DSM, Sender HIM
-EE5408	Message (Klemmenstatus Hybrid, 0x130) Prufsumme falsch, Empfanger DSM, Sender HIM
-EE5409	Message (PPEI_Vehicle_Speed_and_Distance, 0x3E9) fehlt, Empfanger DSM, Sender DME
-EE5410	Message (KOMBI_39Fh, 0x39F) fehlt, Empfanger DSM, Sender HIM
-EE5411	Message (HGM100, 0x396) fehlt, Empfanger DSM, Sender HIM
-EE6C00	Schnittstelle HCP (SL_POSN_RQ, 0x300): Signal ungultig
-EE6C01	Schnittstelle HIM (KM_KI, 0x396): Signal ungultig
-EE6C02	Schnittstelle HIM (ST_KL_15_HYB, 0x130): Signal ungultig
-EE6C03	Schnittstelle HIM (DAT_ZEIT_JAHR, 0x39F): Signal ungultig
-EE6C04	Schnittstelle HIM (DAT_ZEIT_MONAT, 0x39F): Signal ungultig
-EE6C05	Schnittstelle HIM (DAT_ZEIT_TAG, 0x39F): Signal ungultig
-EE6C06	Schnittstelle HIM (V_WHL_RRH_HYB, 0xB2): Signal ungultig
-EE6C07	Schnittstelle HIM (V_WHL_RLH_HYB, 0xB2): Signal ungultig
-EE6C08	Schnittstelle HIM (V_WHL_FRH_HYB, 0xB2): Signal ungultig
-EE6C09	Schnittstelle HIM (V_WHL_FLH_HYB, 0xB2): Signal ungultig
-EE6C10	Schnittstelle DME (VehSpdAvgNDrvnV, 0x3E9): Signal ungultig
+EE5401	Message (HCP data, Daten HCP, 0x300) missing, receiver DSM, transmitter HCP
+EE5402	Message (HCP data, Daten HCP, 0x300) not current, receiver DSM, transmitter HCP
+EE5403	Message (HCP data, Daten HCP, 0x300) checksum incorrect, receiver DSM, transmitter HCP
+EE5404	Message (hybrid wheel speed, Radgeschwindigkeit Hybrid, 0xB2) missing, receiver DSM, transmitter HIM
+EE5405	Message (ETEI Hybrid General Status 1, 0xB4) missing, receiver DSM, transmitter HCP
+EE5406	Message (hybrid terminal status, Klemmenstatus Hybrid, 0x130) missing, receiver DSM, transmitter HIM
+EE5407	Message (hybrid terminal status, Klemmenstatus Hybrid, 0x130) not current, receiver DSM, transmitter HIM
+EE5408	Message (hybrid terminal status, Klemmenstatus Hybrid, 0x130) checksum incorrect, receiver DSM, transmitter HIM
+EE5409	Message (PPEI_Vehicle_Speed_and_Distance, 0x3E9) missing, receiver DSM, transmitter DME
+EE5410	Message (KOMBI_39Fh, 0x39F) missing, receiver DSM, transmitter HIM
+EE5411	Message (HGM100, 0x396) missing, receiver DSM, transmitter HIM
+EE6C00	Interface HCP (SL_POSN_RQ, 0x300): signal invalid
+EE6C01	Interface HIM (KM_KI, 0x396): signal invalid
+EE6C02	Interface HIM (ST_KL_15_HYB, 0x130): signal invalid
+EE6C03	Interface HIM (date/time year, DAT_ZEIT_JAHR, 0x39F): signal invalid
+EE6C04	Interface HIM (date/time month, DAT_ZEIT_MONAT, 0x39F): signal invalid
+EE6C05	Interface HIM (date/time day, DAT_ZEIT_TAG, 0x39F): signal invalid
+EE6C06	Interface HIM (V_WHL_RRH_HYB, 0xB2): signal invalid
+EE6C07	Interface HIM (V_WHL_RLH_HYB, 0xB2): signal invalid
+EE6C08	Interface HIM (V_WHL_FRH_HYB, 0xB2): signal invalid
+EE6C09	Interface HIM (V_WHL_FLH_HYB, 0xB2): signal invalid
+EE6C10	Interface DME (VehSpdAvgNDrvnV, 0x3E9): signal invalid
 FFFFFF	Unknown fault location

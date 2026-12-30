@@ -21,7 +21,7 @@
 003EE5	air mass sensor 2
 003EE6	air mass sensor 2
 003EE7	air mass sensor 2
-003EF3	coolant temperature sensor Plausibilitaet
+003EF3	coolant temperature sensor plausibility
 003EF5	input-air temperature sensor 2 (reference signal for air mass sensor)
 003EF6	input-air temperature sensor 2 (reference signal for air mass sensor)
 003EF7	input-air temperature sensor 2 (reference signal for air mass sensor)
@@ -57,9 +57,9 @@
 003F71	input-air temperature sensor
 003F72	input-air temperature sensor
 003F77	manifold pressure actuator
-003F80	surrounding temperature sensor (nv)
-003F81	surrounding temperature sensor (nv)
-003F82	surrounding temperature sensor (nv)
+003F80	ambient temperature sensor (nv)
+003F81	ambient temperature sensor (nv)
+003F82	ambient temperature sensor (nv)
 003F87	manifold pressure actuator 2
 003F90	oil pressure sensor (nv)
 003F91	oil pressure sensor (nv)
@@ -73,27 +73,27 @@
 003FB6	monitoring Master/Slave
 003FB7	monitoring Master/Slave
 003FC0	air mass sensor
-003FC5	monitoring Master/Slave faultpath for irreversible faults (BIT2 is set in status byte 2)
+003FC5	monitoring Master/Slave fault path for irreversible faults (BIT2 is set in status byte 2)
 003FD0	air mass sensor
 003FE0	air mass sensor
 003FE1	air mass sensor
-003FE5	monitoring Master/Slave faultpath for irreversible faults (BIT3 is set in status byte 2)
+003FE5	monitoring Master/Slave fault path for irreversible faults (BIT3 is set in status byte 2)
 003FF0	air mass sensor
 003FF1	air mass sensor
-003FF5	monitoring Master/Slave faultpath for irreversible faults (BIT0 is set in status byte 2)
+003FF5	monitoring Master/Slave fault path for irreversible faults (BIT0 is set in status byte 2)
 004000	fuel temperature sensor
 004001	fuel temperature sensor
-004005	monitoring Master/Slave faultpath for shut off Vehicle (BIT4 is set in status byte 2)
+004005	monitoring Master/Slave fault path for shut off Vehicle (BIT4 is set in status byte 2)
 004010	exhaust backpressure sensor before particle filter
 004011	exhaust backpressure sensor before particle filter
-004015	monitoring Master/Slave faultpath for reversible faults (BIT5 is set in status byte 2)
+004015	monitoring Master/Slave fault path for reversible faults (BIT5 is set in status byte 2)
 004020	exhaust temperature sensor before particle filter
 004021	exhaust temperature sensor before particle filter
-004025	monitoring Master/Slave faultpath for reversible faults (BIT6 is set in status byte 2)
+004025	monitoring Master/Slave fault path for reversible faults (BIT6 is set in status byte 2)
 004030	exhaust temperature sensor before catalyst
 004031	exhaust temperature sensor before catalyst
 004032	exhaust temperature sensor before catalyst
-004035	monitoring Master/Slave faultpath for reversible faults (BIT1 is set in status byte 2)
+004035	monitoring Master/Slave fault path for reversible faults (BIT1 is set in status byte 2)
 004040	DFP for SRC error of Tank 1 (nv)
 004041	DFP for SRC error of Tank 1 (nv)
 004042	DFP for SRC error of Tank 1 (nv)
@@ -101,22 +101,22 @@
 004061	Ambient pressure sensor (implemented in ECU)
 004062	Ambient pressure sensor (implemented in ECU)
 004063	Ambient pressure sensor (implemented in ECU)
-004065	monitoring Master/Slave faultpath for private CAN (BIT7 is set in status byte 2)
+004065	monitoring Master/Slave fault path for private CAN (BIT7 is set in status byte 2)
 004072	clutch switch
 004073	clutch switch
-004075	monitoring Master/Slave faultpath for Mil Lamp activation
+004075	monitoring Master/Slave fault path for Mil Lamp activation
 004082	Brake light/brake test switch
 004083	Brake light/brake test switch
-004085	monitoring Master/Slave faultpath for SysLamp activation
-004093	Sicherheitsfall
-004095	monitoring Master/Slave faultpath for fuel quantity limitation (BIT7 is set in status byte)
-0040A5	monitoring Master/Slave faultpath for coordination drive train (BIT5 is set in status byte)
-0040B5	monitoring Master/Slave faultpath for coordination vehicle (BIT6 is set in status byte)
-0040C5	monitoring Master/Slave faultpath for external desired torque (BIT4 is set in status byte)
-0040D5	monitoring Master/Slave faultpath for torque limitation (BIT0 is set in status byte)
+004085	monitoring Master/Slave fault path for SysLamp activation
+004093	Safety case
+004095	monitoring Master/Slave fault path for fuel quantity limitation (BIT7 is set in status byte)
+0040A5	monitoring Master/Slave fault path for coordination powertrain (BIT5 is set in status byte)
+0040B5	monitoring Master/Slave fault path for coordination vehicle (BIT6 is set in status byte)
+0040C5	monitoring Master/Slave fault path for external desired torque (BIT4 is set in status byte)
+0040D5	monitoring Master/Slave fault path for torque limitation (BIT0 is set in status byte)
 0040E0	Alternator
-0040E5	monitoring Master/Slave faultpath for torque limitation (BIT1 is set in status byte)
-0040F5	monitoring Master/Slave faultpath for torque limitation (BIT2 is set in status byte)
+0040E5	monitoring Master/Slave fault path for torque limitation (BIT1 is set in status byte)
+0040F5	monitoring Master/Slave fault path for torque limitation (BIT2 is set in status byte)
 004107	monitoring Master/Slave
 004108	monitoring Master/Slave
 004112	Fault path of air condition power stage (nv)
@@ -135,10 +135,10 @@
 004146	supply voltage 6
 004152	twist flap
 004153	twist flap
-004155	exhaust thottle
-004156	exhaust thottle
-004157	exhaust thottle
-004158	exhaust thottle
+004155	exhaust throttle
+004156	exhaust throttle
+004157	exhaust throttle
+004158	exhaust throttle
 004165	particle filter system
 004166	particle filter system
 004170	additive dosing pump (nv)
@@ -153,19 +153,19 @@
 004186	particle filter system
 004188	particle filter system
 004191	manifold pressure actuator
-004195	torque requirement Klimaanlage
+004195	torque requirement climate control system
 0041A2	manifold pressure actuator
 0041A3	manifold pressure actuator
 0041A6	message (CBS_RESET, 0x580)
 0041A7	message (CBS_RESET, 0x580)
 0041A8	message (CBS_RESET, 0x580)
 0041B0	exhaust recirculation actuator
-0041B5	Fault path for Gearbox Temperature
+0041B5	Fault path for Transmission Temperature
 0041C0	exhaust air flap activation
 0041C1	exhaust air flap activation
 0041C2	exhaust air flap activation
 0041C3	exhaust air flap activation
-0041C5	monitoring Master/Slave faultpath for air system 7
+0041C5	monitoring Master/Slave fault path for air system 7
 0041D1	exhaust recirculation actuator
 0041E2	exhaust recirculation actuator
 0041E3	exhaust recirculation actuator
@@ -214,12 +214,12 @@
 0042D6	injector cylinder 7
 0042D7	injector cylinder 7
 0042D8	injector cylinder 7
-0042E2	rail-pressure-regulation switching PCV
+0042E2	rail pressure control switchover PCV
 0042E5	injector cylinder 7_1
 0042E6	injector cylinder 7_1
 0042E7	injector cylinder 7_1
 0042E8	injector cylinder 7_1
-0042F2	rail-pressure-regulation switching MeUn
+0042F2	rail pressure control switchover MeUn
 0042F5	injector cylinder 8
 0042F6	injector cylinder 8
 0042F7	injector cylinder 8
@@ -231,50 +231,50 @@
 004307	injector cylinder 8_1
 004308	injector cylinder 8_1
 004310	volume-check-valve
-004315	monitoring Master/Slave faultpath for CAN Error
-004316	monitoring Master/Slave faultpath for CAN Error
-004317	monitoring Master/Slave faultpath for CAN Error
-004318	monitoring Master/Slave faultpath for CAN Error
+004315	monitoring Master/Slave fault path for CAN Error
+004316	monitoring Master/Slave fault path for CAN Error
+004317	monitoring Master/Slave fault path for CAN Error
+004318	monitoring Master/Slave fault path for CAN Error
 004321	volume-check-valve
-004332	rail-pressure-regulation-valve
-004333	rail-pressure-regulation-valve
-004340	rail-pressure-regulation-valve
-004351	rail-pressure-regulation-valve
-004355	monitoring Master/Slave faultpath for ARS error
+004332	rail pressure control valve
+004333	rail pressure control valve
+004340	rail pressure control valve
+004351	rail pressure control valve
+004355	monitoring Master/Slave fault path for ARS error
 004360	Current control for rail pressure control valve
 004361	Current control for rail pressure control valve
 004362	Current control for rail pressure control valve
-004365	monitoring Master/Slave faultpath for air system 0
+004365	monitoring Master/Slave fault path for air system 0
 004373	Air mass plausibility
-004378	rail-pressure-regulation-valve test (nv)
-004382	rail-pressure-regulation-valve Stellertest
-004385	monitoring Master/Slave faultpath for air system 1
+004378	rail pressure control valve test (nv)
+004382	rail pressure control valve actuator test
+004385	monitoring Master/Slave fault path for air system 1
 004390	boost air temperature sensor
 004391	boost air temperature sensor
 004392	boost air temperature sensor
-004397	volume-check-valve Stellertest
+004397	volume check valve actuator test
 0043A0	Starter lock relay
 0043A1	Starter lock relay
 0043A2	Starter lock relay
 0043A3	Starter lock relay
-0043A5	monitoring Master/Slave faultpath for air system 2
+0043A5	monitoring Master/Slave fault path for air system 2
 0043B0	Power Stage fault status for System lamp (nv)
 0043B1	Power Stage fault status for System lamp (nv)
 0043B2	Power Stage fault status for System lamp (nv)
 0043B3	Power Stage fault status for System lamp (nv)
-0043B5	monitoring Master/Slave faultpath for air system 3
+0043B5	monitoring Master/Slave fault path for air system 3
 0043C0	Throttle valve
-0043C5	monitoring Master/Slave faultpath for air system 4
+0043C5	monitoring Master/Slave fault path for air system 4
 0043D1	Throttle valve
 0043E2	Throttle valve
 0043E3	Throttle valve
-0043E5	monitoring Master/Slave faultpath for DSC error (torque switch off)
+0043E5	monitoring Master/Slave fault path for DSC error (torque switch off)
 0043F0	electric coolant temperature heater
 0043F1	electric coolant temperature heater
 0043F2	electric coolant temperature heater
 0043F3	electric coolant temperature heater
 004403	internal ECU 17
-004405	monitoring Master/Slave faultpath for EGS error (torque switch off)
+004405	monitoring Master/Slave fault path for EGS error (torque switch off)
 004410	injector cylinder 1
 004411	injector cylinder 1
 004412	injector cylinder 1
@@ -357,42 +357,42 @@
 0044D3	Alternator
 0044E2	Alternator
 0044E3	Alternator
-0044F0	plausibility rail-pressure pressure regulated (nv)
+0044F0	plausibility rail pressure pressure regulated (nv)
 004501	exhaust recirculation regulation
 004507	exhaust recirculation regulation
 004512	Thermal level sensor
 004513	Thermal level sensor
-004521	manifold pressure regulation
-004530	manifold pressure regulation
+004521	manifold pressure control
+004530	manifold pressure control
 004541	Thermal level sensor
 004550	manifold pressure actuator 2
-004560	plausibility rail-pressure volume regulated
-004570	plausibility rail-pressure volume regulated
-004580	plausibility rail-pressure volume regulated
+004560	plausibility rail pressure volume regulated
+004570	plausibility rail pressure volume regulated
+004580	plausibility rail pressure volume regulated
 004587	Fuel filter
-004590	plausibility rail-pressure volume regulated
-0045A0	plausibility rail-pressure volume regulated
+004590	plausibility rail pressure volume regulated
+0045A0	plausibility rail pressure volume regulated
 0045A5	boost air temperature sensor 2
 0045A6	boost air temperature sensor 2
 0045A7	boost air temperature sensor 2
-0045B5	monitoring Master/Slave faultpath for FrmMng_CoEng error (torque switch off)
-0045C0	plausibility rail-pressure volume regulated (nv)
-0045C5	monitoring Master/Slave faultpath for FrmMngPT2 error (torque switch off)
-0045D5	monitoring Master/Slave faultpath for FrmMngPT3 error (torque switch off)
+0045B5	monitoring Master/Slave fault path for FrmMng_CoEng error (torque switch off)
+0045C0	plausibility rail pressure volume regulated (nv)
+0045C5	monitoring Master/Slave fault path for FrmMngPT2 error (torque switch off)
+0045D5	monitoring Master/Slave fault path for FrmMngPT3 error (torque switch off)
 0045E3	monitoring Master/Slave
-0045E5	monitoring Master/Slave faultpath for stFrmMng_CoEng error (torque is limited)
+0045E5	monitoring Master/Slave fault path for stFrmMng_CoEng error (torque is limited)
 0045F2	monitoring Master/Slave
 0045F3	monitoring Master/Slave
-0045F5	message (DREHMOMENT_ANF_ACC, 0xB7)
-0045F6	message (DREHMOMENT_ANF_ACC, 0xB7)
-0045F7	message (DREHMOMENT_ANF_ACC, 0xB7)
-0045F8	message (DREHMOMENT_ANF_ACC, 0xB7)
-004600	plausibility rail-pressure pressure regulated
-004610	plausibility rail-pressure pressure regulated
-004620	plausibility rail-pressure pressure regulated
-004630	plausibility rail-pressure pressure regulated
-004640	plausibility rail-pressure pressure regulated
-004650	plausibility rail-pressure pressure regulated (nv)
+0045F5	message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+0045F6	message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+0045F7	message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+0045F8	message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+004600	plausibility rail pressure pressure regulated
+004610	plausibility rail pressure pressure regulated
+004620	plausibility rail pressure pressure regulated
+004630	plausibility rail pressure pressure regulated
+004640	plausibility rail pressure pressure regulated
+004650	plausibility rail pressure pressure regulated (nv)
 004660	Supply voltage
 004661	Supply voltage
 004670	supply voltage 1
@@ -435,8 +435,8 @@
 004783	internal ECU 15
 004792	monitoring Master/Slave
 004793	monitoring Master/Slave
-0047F7	message (STAT_SITZBELEGUNG_GURT, 0x2FA)
-0047F8	message (STAT_SITZBELEGUNG_GURT, 0x2FA)
+0047F7	message (seat occupancy/belt status, STAT_SITZBELEGUNG_GURT, 0x2FA)
+0047F8	message (seat occupancy/belt status, STAT_SITZBELEGUNG_GURT, 0x2FA)
 004803	torque monitoring ACC
 004810	torque intervention ACC
 004830	input-air temperature sensor
@@ -460,15 +460,15 @@
 004960	Misfire detection cylinder 6
 004975	Misfire detection cylinder 7
 004985	Misfire detection cylinder 8
-004991	message (STAT_KOMBI, 0x1B4)
-004992	message (STAT_KOMBI, 0x1B4)
-004993	message (STAT_KOMBI, 0x1B4)
-0049A2	message (A_TEMP_RELATIVZEIT, 0x310)
-0049A3	message (A_TEMP_RELATIVZEIT, 0x310)
+004991	message (instrument cluster status, STAT_KOMBI, 0x1B4)
+004992	message (instrument cluster status, STAT_KOMBI, 0x1B4)
+004993	message (instrument cluster status, STAT_KOMBI, 0x1B4)
+0049A2	message (outside temperature/relative time, A_TEMP_RELATIVZEIT, 0x310)
+0049A3	message (outside temperature/relative time, A_TEMP_RELATIVZEIT, 0x310)
 0049F2	message (WHEEL_SPEED, 0xCE)
 0049F3	message (WHEEL_SPEED, 0xCE)
-004A02	Clamp 15
-004A03	Clamp 15
+004A02	Terminal 15
+004A03	Terminal 15
 004A10	bit-serial data interface BSD
 004A13	bit-serial data interface BSD
 004A22	manifold pressure actuator 2
@@ -487,7 +487,7 @@
 004A61	EWS manipulation
 004A62	EWS manipulation
 004A63	EWS manipulation
-004A70	characteristic diagram FMTC_trq2qBas_MAP falsch
+004A70	characteristic diagram FMTC_trq2qBas_MAP incorrect
 004A80	boost air hose monitoring
 004AB0	electric coolant temperature heater
 004AB2	electric coolant temperature heater
@@ -502,8 +502,8 @@
 004AF0	ECU temperature sensor
 004AF1	ECU temperature sensor
 004B00	ECU temperature
-004B10	engine-roughness regulator
-004B11	engine-roughness regulator
+004B10	rough running controller
+004B11	rough running controller
 004B20	electric fan
 004B22	electric fan
 004B30	electric fan 2 (nv)
@@ -513,7 +513,7 @@
 004B50	volume adjustment
 004B60	volume drift compensation
 004B71	ZMS pulsation
-004B80	plausibility rail-pressure volume regulated (nv)
+004B80	plausibility rail pressure volume regulated (nv)
 004B90	rail pressure monitoring at engine-start
 004BA0	input-air temperature sensor
 004BA1	input-air temperature sensor
@@ -567,8 +567,8 @@
 004C71	fault path for the additive tank component driver
 004C75	Supply voltage air mass sensor 2
 004C76	Supply voltage air mass sensor 2
-004CA2	message (POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
-004CA3	message (POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
+004CA2	message (power management battery voltage, POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
+004CA3	message (power management battery voltage, POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
 004CA5	air mass sensor 2
 004CA6	air mass sensor 2
 004CB2	message (PWRMNG_LOADV, 0x334)
@@ -583,15 +583,15 @@
 004D40	particle filter system
 004D73	particle filter system
 004D81	manifold pressure actuator 2
-004DA3	manifold pressure regulation
+004DA3	manifold pressure control
 004DB0	exhaust recirculation actuator 2
 004DC1	exhaust recirculation actuator 2
 004DD2	exhaust recirculation actuator 2
 004DD3	exhaust recirculation actuator 2
-004DE0	monitoring Master/Slave privater CAN
-004DE1	monitoring Master/Slave privater CAN
-004DE2	monitoring Master/Slave privater CAN
-004DE3	monitoring Master/Slave privater CAN
+004DE0	monitoring master/Slave private CAN
+004DE1	monitoring master/Slave private CAN
+004DE2	monitoring master/Slave private CAN
+004DE3	monitoring master/Slave private CAN
 004DF0	message (TORQUE_GEARBX, 0xB5)
 004DF1	message (TORQUE_GEARBX, 0xB5)
 004DF2	message (TORQUE_GEARBX, 0xB5)

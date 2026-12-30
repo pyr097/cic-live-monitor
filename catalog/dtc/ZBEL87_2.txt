@@ -1,5 +1,5 @@
-00A2CB	Fehler Schiebefunktion
-00A2CC	Energiesparmode aktiv
+00A2CB	Fault sliding function
+00A2CC	Energy saving mode active
 00E2C4	Bus low line fault
 00E2C7	Bus communication fault
 00FFFF	Unknown fault location

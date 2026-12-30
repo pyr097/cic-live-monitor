@@ -69,8 +69,8 @@
 0040E9	EGR actuator, position control
 004120	DDE main relay
 004121	DDE main relay
-00412E	Message (STAT_ZV_KLAPPEN, 0x2FC)
-00412F	Message (STAT_ZV_KLAPPEN, 0x2FC)
+00412E	Message (central locking and door/flap status, STAT_ZV_KLAPPEN, 0x2FC)
+00412F	Message (central locking and door/flap status, STAT_ZV_KLAPPEN, 0x2FC)
 004134	Neutral gear sensor, signal
 004139	Neutral gear sensor, signal
 00413E	Neutral gear sensor, signal
@@ -81,8 +81,8 @@
 004175	Exhaust temperature sensor before particulate filter, signal
 004176	Exhaust temperature sensor before particulate filter, signal
 004180	Boost pressure actuator, control
-004185	Exhaust temperature sensor before cat, signal
-004186	Exhaust temperature sensor before cat, signal
+004185	Exhaust temperature sensor before catalytic converter, signal
+004186	Exhaust temperature sensor before catalytic converter, signal
 004191	Boost pressure actuator, control
 00419A	Ambient pressure sensor (built into control unit)
 00419B	Ambient pressure sensor (built into control unit)
@@ -129,7 +129,7 @@
 0042E2	Rail pressure control changeover PCV
 0042F2	Rail pressure control changeover MeUn
 004300	Volume control valve, control
-00430E	Message (FAHRZEUGTYP, 0x388)
+00430E	Message (vehicle type, FAHRZEUGTYP, 0x388)
 004310	Volume control valve, control
 004320	Volume control valve, control
 004324	Cooling air flap system
@@ -157,8 +157,8 @@
 0043D1	Throttle actuator, control
 0043E2	Throttle actuator, control
 0043E3	Throttle actuator, control
-0043EA	Mengenmittelwertadaption
-0043EB	Mengenmittelwertadaption
+0043EA	Quantity mean value adaptation
+0043EB	Quantity mean value adaptation
 0043F0	Electric auxiliary heater, control
 0043F1	Electric auxiliary heater, control
 0043F2	Electric auxiliary heater, control
@@ -170,10 +170,10 @@
 00441C	Injector cylinder 1, control
 00442C	Injector cylinder 2, control
 00443C	Injector cylinder 3, control
-004445	Message (DREHMOMENT_ANF_AFS, 0xB9)
-004446	Message (DREHMOMENT_ANF_AFS, 0xB9)
-004447	Message (DREHMOMENT_ANF_AFS, 0xB9)
-004448	Message (DREHMOMENT_ANF_AFS, 0xB9)
+004445	Message (torque request from AFS, DREHMOMENT_ANF_AFS, 0xB9)
+004446	Message (torque request from AFS, DREHMOMENT_ANF_AFS, 0xB9)
+004447	Message (torque request from AFS, DREHMOMENT_ANF_AFS, 0xB9)
+004448	Message (torque request from AFS, DREHMOMENT_ANF_AFS, 0xB9)
 00444C	Injector cylinder 4, control
 004457	Message (steering wheel angle, 0xC4)
 004458	Message (steering wheel angle, 0xC4)
@@ -211,22 +211,22 @@
 004501	EGR control, control deviation
 004507	EGR control, control deviation
 004521	Boost pressure control, control deviation
-00452A	Info - Partikelfiltersystem
+00452A	Info - particulate filter system
 004530	Boost pressure control, control deviation
 004560	Rail pressure plausibility, volume controlled
 004570	Rail pressure plausibility, volume controlled
 004577	Message (CTR_CRASH_SWO_EKP, 0x135)
 004578	Message (CTR_CRASH_SWO_EKP, 0x135)
-00457A	Exhaust temperature before cat, plausibility
-00457D	Exhaust temperature before cat, plausibility
+00457A	Exhaust temperature before catalytic converter, plausibility
+00457D	Exhaust temperature before catalytic converter, plausibility
 004580	Rail pressure plausibility, volume controlled
 004587	Fuel filter
-00458A	Exhaust temperature before cat during regeneration, plausibility
+00458A	Exhaust temperature before catalytic converter during regeneration, plausibility
 004590	Rail pressure plausibility, volume controlled
 00459A	Exhaust temperature before particulate filter, plausibility
 00459D	Exhaust temperature before particulate filter, plausibility
 0045A0	Rail pressure plausibility, volume controlled
-0045A1	Glow plug control unit, Bandmodus aktiv
+0045A1	Glow plug control unit, end-of-line mode active
 0045AA	Exhaust temperature before particulate filter during regeneration, plausibility
 004600	Rail pressure plausibility, pressure controlled
 004610	Rail pressure plausibility, pressure controlled
@@ -289,13 +289,13 @@
 004821	A/C power output, control
 004822	A/C power output, control
 004823	A/C power output, control
-004824	Message (ANF_RADMOM_PT, 0xBF)
-004829	Message (ANF_RADMOM_PT, 0xBF)
+004824	Message (powertrain wheel torque request, ANF_RADMOM_PT, 0xBF)
+004829	Message (powertrain wheel torque request, ANF_RADMOM_PT, 0xBF)
 00482A	Energy saving mode active
 00482B	Energy saving mode active
 00482C	Energy saving mode active
-00482E	Message (ANF_RADMOM_PT, 0xBF)
-00482F	Message (ANF_RADMOM_PT, 0xBF)
+00482E	Message (powertrain wheel torque request, ANF_RADMOM_PT, 0xBF)
+00482F	Message (powertrain wheel torque request, ANF_RADMOM_PT, 0xBF)
 004830	Intake air temperature sensor
 004831	Intake air temperature sensor
 00483D	Throttle actuator
@@ -324,7 +324,7 @@
 0048A8	Message (VEH_MOD, 0x315)
 0048A9	Rail pressure sensor, plausibility
 0048B4	Brake vacuum sensor, plausibility
-0048F2	DDE control unit internal (Antriebsstrang CAN Bus)
+0048F2	DDE control unit internal (powertrain CAN bus)
 0048FE	Intake air temperature sensor, plausibility
 004905	Rail pressure control mode, plausibility
 004909	Reset quantity drift compensation
@@ -355,16 +355,16 @@
 004979	Enable line to CAS, control
 00497C	Exhaust pressure sensor before turbine, plausibility
 00497D	Exhaust pressure sensor before turbine, plausibility
-00497E	Message (STAT_GANG_RUECKWAERTS, 0x3B0)
-00497F	Message (STAT_GANG_RUECKWAERTS, 0x3B0)
+00497E	Message (reverse gear status, STAT_GANG_RUECKWAERTS, 0x3B0)
+00497F	Message (reverse gear status, STAT_GANG_RUECKWAERTS, 0x3B0)
 00498E	Oil level sensor
 004990	Exhaust pressure sensor before turbine, plausibility
-004991	Message (STAT_KOMBI, 0x1B4)
-004992	Message (STAT_KOMBI, 0x1B4)
-004993	Message (STAT_KOMBI, 0x1B4)
+004991	Message (instrument cluster status, STAT_KOMBI, 0x1B4)
+004992	Message (instrument cluster status, STAT_KOMBI, 0x1B4)
+004993	Message (instrument cluster status, STAT_KOMBI, 0x1B4)
 004999	DDE control unit internal (TLE6232)
-0049A2	Message (A_TEMP_RELATIVZEIT, 0x310)
-0049A3	Message (A_TEMP_RELATIVZEIT, 0x310)
+0049A2	Message (outside temperature/relative time, A_TEMP_RELATIVZEIT, 0x310)
+0049A3	Message (outside temperature/relative time, A_TEMP_RELATIVZEIT, 0x310)
 0049A5	LIN bus, communication
 0049A6	LIN bus, communication
 0049AF	Thermal oil level sensor
@@ -377,8 +377,8 @@
 0049E4	Oxygen sensor, pump current signal, Nernst voltage or virtual ground
 0049E7	Throttle actuator
 0049EF	Oxygen sensor, pump current signal, Nernst voltage or virtual ground
-0049F2	Message (GESCHWINDIGKEIT_RAD, 0xCE)
-0049F3	Message (GESCHWINDIGKEIT_RAD, 0xCE)
+0049F2	Message (wheel speed, GESCHWINDIGKEIT_RAD, 0xCE)
+0049F3	Message (wheel speed, GESCHWINDIGKEIT_RAD, 0xCE)
 0049F4	Engine off time, plausibility
 0049F9	DDE control unit internal (MonUMinSupply1)
 0049FE	DDE control unit internal (MonUMaxSupply1)
@@ -428,7 +428,7 @@
 004A6F	Glow plug control unit
 004A70	Maps PhyMod_trq2qBasX_MAP incorrectly calibrated
 004A74	Message (Status_GSG_LIN, 0x18, LIN)
-004A79	Message (Fehler_Status_GSG_LIN, 0x17, LIN)
+004A79	Message (GSG LIN fault status, Fehler_Status_GSG_LIN, 0x17, LIN)
 004A7D	DCC torque monitoring
 004A7E	Glow plug control unit, diagnostic feedback
 004A7F	Glow plug control unit, diagnostic feedback
@@ -438,11 +438,11 @@
 004A8C	Dummy fault (Layer_FltMngTst)
 004A8D	Dummy fault (Layer_FltMngTst)
 004A9C	Alternator
-004AA7	Message (STAT_ANHAENGER, 0x2E4)
-004AA8	Message (STAT_ANHAENGER, 0x2E4)
+004AA7	Message (trailer status, STAT_ANHAENGER, 0x2E4)
+004AA8	Message (trailer status, STAT_ANHAENGER, 0x2E4)
 004AB2	Electric auxiliary heater
-004AB7	Message (UHRZEIT_DATUM, 0x2F8)
-004AB8	Message (UHRZEIT_DATUM, 0x2F8)
+004AB7	Message (time/date, UHRZEIT_DATUM, 0x2F8)
+004AB8	Message (time/date, UHRZEIT_DATUM, 0x2F8)
 004ABC	Oil condition sensor
 004AC2	Electric auxiliary heater 2 (nv)
 004AD2	Electric auxiliary heater 3 (nv)
@@ -497,8 +497,8 @@
 004B25	Zero quantity adaptation injector cylinder 6
 004B26	Zero quantity adaptation injector cylinder 6
 004B29	EGR actuator output 2 (DC-), control
-004B2C	Message (BEDIENUNG_MSA, 0x195)
-004B2D	Message (BEDIENUNG_MSA, 0x195)
+004B2C	Message (MSA operation, BEDIENUNG_MSA, 0x195)
+004B2D	Message (MSA operation, BEDIENUNG_MSA, 0x195)
 004B2E	EGR actuator output 1 (DC+), control
 004B2F	EGR actuator output 2 (DC-), control
 004B32	Electric fan
@@ -510,12 +510,12 @@
 004B3E	EGR actuator, control
 004B3F	EGR actuator, control
 004B42	Electric fan
-004B4A	Message (DREHMOMENT_ANF_STE, 0xB1)
-004B4B	Message (DREHMOMENT_ANF_STE, 0xB1)
-004B4C	Message (DREHMOMENT_ANF_STE, 0xB1)
-004B4D	Message (DREHMOMENT_ANF_STE, 0xB1)
-004B50	DDE control unit internal (Mengenabgleich)
-004B60	DDE control unit internal (Mengendriftkompensation)
+004B4A	Message (torque request from steering, DREHMOMENT_ANF_STE, 0xB1)
+004B4B	Message (torque request from steering, DREHMOMENT_ANF_STE, 0xB1)
+004B4C	Message (torque request from steering, DREHMOMENT_ANF_STE, 0xB1)
+004B4D	Message (torque request from steering, DREHMOMENT_ANF_STE, 0xB1)
+004B50	DDE control unit internal (quantity adjustment)
+004B60	DDE control unit internal (quantity drift compensation)
 004B64	Engine oil, critical oil mass
 004B69	Engine oil, critical oil mass
 004B6E	Engine oil, condition
@@ -545,7 +545,7 @@
 004BC5	Intake air temperature sensor (reference signal for mass air flow sensor)
 004BC6	Intake air temperature sensor (reference signal for mass air flow sensor)
 004BC9	Injector cylinder 2, control
-004BCA	Diagnosemodus Kompressionstest
+004BCA	Diagnosis mode compression test
 004BCE	Injector cylinder 3, control
 004BCF	Injector cylinder 4, control
 004BD4	Injector cylinder 5, control
@@ -559,30 +559,30 @@
 004BDC	Low-pressure fuel supply control (Layer_NDR1)
 004BDD	Low-pressure fuel supply control (Layer_NDR1)
 004BDE	DDE control unit internal (EEP)
-004BDF	Message (CODIERUNG_PM, 0x395)
+004BDF	Message (power management coding, CODIERUNG_PM, 0x395)
 004BE2	Message (transmission data, 0xBA)
 004BE3	Message (transmission data, 0xBA)
 004BE4	Overspeed detection
-004BE5	Message (GETRIEBEDATEN_2, 0x1A2)
-004BE6	Message (GETRIEBEDATEN_2, 0x1A2)
-004BE7	Message (GETRIEBEDATEN_2, 0x1A2)
-004BE8	Message (GETRIEBEDATEN_2, 0x1A2)
+004BE5	Message (transmission data 2, GETRIEBEDATEN_2, 0x1A2)
+004BE6	Message (transmission data 2, GETRIEBEDATEN_2, 0x1A2)
+004BE7	Message (transmission data 2, GETRIEBEDATEN_2, 0x1A2)
+004BE8	Message (transmission data 2, GETRIEBEDATEN_2, 0x1A2)
 004BEA	Low-pressure fuel supply control (Layer_NDR2)
 004BEB	Low-pressure fuel supply control (Layer_NDR2)
 004BED	Low-pressure fuel supply control (Layer_NDR2)
 004BEE	xDFC_EnhSRCMaxT3ExhTMon
-004BF2	Message (WAERMESTROM_KLIMA, 0x1B5)
-004BF3	Message (WAERMESTROM_KLIMA, 0x1B5)
+004BF2	Message (climate control heat flow, WAERMESTROM_KLIMA, 0x1B5)
+004BF3	Message (climate control heat flow, WAERMESTROM_KLIMA, 0x1B5)
 004BF4	Particulate filter differential pressure sensor, signal
-004BF7	Message (KILOMETERSTAND, 0x330)
-004BF8	Message (KILOMETERSTAND, 0x330)
+004BF7	Message (mileage, KILOMETERSTAND, 0x330)
+004BF8	Message (mileage, KILOMETERSTAND, 0x330)
 004BF9	Particulate filter differential pressure sensor, signal
 004BFE	xDFC_EnhSRCMinT3ExhTMon
-004C00	Message (BEDIENUNG_TEMPOMAT, 0x194)
-004C01	Message (BEDIENUNG_TEMPOMAT, 0x194)
-004C02	Message (BEDIENUNG_TEMPOMAT, 0x194)
-004C03	Message (BEDIENUNG_TEMPOMAT, 0x194)
-004C04	Exhaust temperature sensor before cat, plausibility
+004C00	Message (cruise control operation, BEDIENUNG_TEMPOMAT, 0x194)
+004C01	Message (cruise control operation, BEDIENUNG_TEMPOMAT, 0x194)
+004C02	Message (cruise control operation, BEDIENUNG_TEMPOMAT, 0x194)
+004C03	Message (cruise control operation, BEDIENUNG_TEMPOMAT, 0x194)
+004C04	Exhaust temperature sensor before catalytic converter, plausibility
 004C06	Message (STAT_ARS, 0x1AC)
 004C07	Message (STAT_ARS, 0x1AC)
 004C08	Message (STAT_ARS, 0x1AC)
@@ -592,28 +592,28 @@
 004C12	Message (STAT_DSC, 0x19E)
 004C13	Message (STAT_DSC, 0x19E)
 004C14	xDFC_ExhTMonT1Plaus
-004C15	Message (KLEMMENSTATUS, 0x130)
-004C16	Message (KLEMMENSTATUS, 0x130)
-004C17	Message (KLEMMENSTATUS, 0x130)
-004C18	Message (KLEMMENSTATUS, 0x130)
+004C15	Message (terminal status, KLEMMENSTATUS, 0x130)
+004C16	Message (terminal status, KLEMMENSTATUS, 0x130)
+004C17	Message (terminal status, KLEMMENSTATUS, 0x130)
+004C18	Message (terminal status, KLEMMENSTATUS, 0x130)
 004C19	xDFC_ExhTMonT2Plaus
 004C1D	EGR actuator position sensor, range
 004C1E	xDFC_ExhTMonT3Plaus
-004C20	Message (DREHMOMENT_ANF_DSC, 0xB6)
-004C21	Message (DREHMOMENT_ANF_DSC, 0xB6)
-004C22	Message (DREHMOMENT_ANF_DSC, 0xB6)
-004C23	Message (DREHMOMENT_ANF_DSC, 0xB6)
+004C20	Message (torque request from DSC, DREHMOMENT_ANF_DSC, 0xB6)
+004C21	Message (torque request from DSC, DREHMOMENT_ANF_DSC, 0xB6)
+004C22	Message (torque request from DSC, DREHMOMENT_ANF_DSC, 0xB6)
+004C23	Message (torque request from DSC, DREHMOMENT_ANF_DSC, 0xB6)
 004C24	Injector quantity calibration
 004C25	EGR actuator position sensor, range
-004C27	Message (GESCHWINDIGKEIT, 0x1A0)
-004C28	Message (GESCHWINDIGKEIT, 0x1A0)
+004C27	Message (vehicle speed, GESCHWINDIGKEIT, 0x1A0)
+004C28	Message (vehicle speed, GESCHWINDIGKEIT, 0x1A0)
 004C29	DDE control unit internal (MonLimCurr)
 004C2E	DDE control unit internal (MonLimLead)
 004C2F	DDE control unit internal (MonLimSet)
 004C34	xDFC_ExhTMonPlaus
 004C39	xDFC_RailPCV42
-004C3C	Message (SOLL_MOM_ANF, 0xBB)
-004C3D	Message (SOLL_MOM_ANF, 0xBB)
+004C3C	Message (target torque request, SOLL_MOM_ANF, 0xBB)
+004C3D	Message (target torque request, SOLL_MOM_ANF, 0xBB)
 004C3E	xDFC_RailPCV22
 004C3F	xDFC_RailMeUn5
 004C44	xDFC_RailMeUn42
@@ -642,7 +642,7 @@
 004CAF	DDE control unit internal (EngICO)
 004CB4	Enable line to CAS, control
 004CB7	Clutch switch, plausibility
-004CB8	Message (ANZEIGE_GETRIEBE, 0x1D2)
+004CB8	Message (transmission display, ANZEIGE_GETRIEBE, 0x1D2)
 004CB9	Enable line to CAS, control
 004CBE	Enable line to CAS, control
 004CC6	Boost pressure actuator
@@ -668,10 +668,10 @@
 004D2B	Message (STATUS_EMF, 0x201)
 004D2C	Message (STATUS_EMF, 0x201)
 004D2D	Message (STATUS_EMF, 0x201)
-004D3A	Message (STELLANF_EMF, 0x1A7)
-004D3B	Message (STELLANF_EMF, 0x1A7)
-004D3C	Message (STELLANF_EMF, 0x1A7)
-004D3D	Message (STELLANF_EMF, 0x1A7)
+004D3A	Message (actuation request EMF, STELLANF_EMF, 0x1A7)
+004D3B	Message (actuation request EMF, STELLANF_EMF, 0x1A7)
+004D3C	Message (actuation request EMF, STELLANF_EMF, 0x1A7)
+004D3D	Message (actuation request EMF, STELLANF_EMF, 0x1A7)
 004D40	Particulate filter system
 004D4A	Particulate filter system
 004D5E	DDE control unit internal (MoCADCCmp)
@@ -696,14 +696,14 @@
 004DAF	Particulate filter system
 004DB4	EWS tamper protection
 004DBF	EWS tamper protection
-004DDC	Message (ANZEIGE_GETRIEBE, 0x1D2)
-004DDD	Message (ANZEIGE_GETRIEBE, 0x1D2)
+004DDC	Message (transmission display, ANZEIGE_GETRIEBE, 0x1D2)
+004DDD	Message (transmission display, ANZEIGE_GETRIEBE, 0x1D2)
 004DE4	EWS-DDE message faulty
 004DEE	EWS-DDE message faulty
-004DF0	Message (DREHMOMENT_ANF_EGS, 0xB5)
-004DF1	Message (DREHMOMENT_ANF_EGS, 0xB5)
-004DF2	Message (DREHMOMENT_ANF_EGS, 0xB5)
-004DF3	Message (DREHMOMENT_ANF_EGS, 0xB5)
+004DF0	Message (torque request from EGS, DREHMOMENT_ANF_EGS, 0xB5)
+004DF1	Message (torque request from EGS, DREHMOMENT_ANF_EGS, 0xB5)
+004DF2	Message (torque request from EGS, DREHMOMENT_ANF_EGS, 0xB5)
+004DF3	Message (torque request from EGS, DREHMOMENT_ANF_EGS, 0xB5)
 004DF9	Throttle actuator position sensor, signal
 004DFE	Throttle actuator position sensor, signal
 004DFF	Swirl flap actuator, position control
@@ -715,4 +715,4 @@
 004E19	Swirl flap actuator position sensor, signal
 004E1E	Swirl flap actuator position sensor, signal
 004E1F	Electric auxiliary heater 4 (nv)
-00CD87	Antriebsstrang CAN Bus
+00CD87	Powertrain CAN bus

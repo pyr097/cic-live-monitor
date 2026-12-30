@@ -1,6 +1,6 @@
 000000	000000 fault location not defined
 021200	0x021200 Energy saving mode active
-02FF12	0x02FF12 Fault memory entry: nur zum Test
+02FF12	0x02FF12 Fault memory entry: only to test
 100001	0x100001 Throttle valve, function: sticks briefly
 100101	0x100101 Throttle valve, function: sticks permanently
 100201	0x100201 Throttle valve, function: sluggish, too slow
@@ -63,8 +63,8 @@
 10B102	0x10B102 Outside temperature sensor, electrical: short circuit to ground
 10B104	0x10B104 Outside temperature sensor, signal: CAN message faulty
 10BA30	0x10BA30 Outside temperature sensor, collective fault: electrical and plausibility
-10BA40	0x10BA40 Outside temperature sensor, plausibility: Aussentemperatur grosser als Modelltemperatur
-10BA41	0x10BA41 Outside temperature sensor, plausibility: Aussentemperatur kleiner als Modelltemperatur
+10BA40	0x10BA40 Outside temperature sensor, plausibility: outside temperature higher than model temperature
+10BA41	0x10BA41 Outside temperature sensor, plausibility: outside temperature lower than model temperature
 10BA52	0x10BA52 Charge air temperature sensor: collective fault
 10C001	0x10C001 Charge air temperature sensor, signal change: too fast
 110001	0x110001 Cylinder injection shutoff: pressure too low in high-pressure system
@@ -183,9 +183,9 @@
 123412	0x123412 Electric wastegate, end stop learning: end stop position (wastegate closed) not found
 123421	0x123421 Electric wastegate, end stop learning: start position (wastegate open) not found
 123422	0x123422 Electric wastegate, end stop learning: start position (wastegate closed) not found
-123431	0x123431 Electric wastegate, end stop learning: Anschlagposition (Wastegate offen) ausserhalb Toleranz
-123432	0x123432 Electric wastegate, end stop learning: Anschlagposition (Wastegate geschlossen) ausserhalb Toleranz
-123433	0x123433 Electric wastegate, end stop learning: Verstellbereich ausserhalb Toleranz
+123431	0x123431 Electric wastegate, end stop learning: stop position (Wastegate open) outside tolerance
+123432	0x123432 Electric wastegate, end stop learning: stop position (Wastegate closed) outside tolerance
+123433	0x123433 Electric wastegate, end stop learning: adjustment range outside tolerance
 123511	0x123511 Electric wastegate, wastegate flap: sluggish
 123512	0x123512 Electric wastegate, wastegate flap, cold start: sluggish
 123513	0x123513 Electric wastegate, position sensor, supply voltage, plausibility: voltage too low
@@ -215,7 +215,7 @@
 12AD01	0x12AD01 Oxygen sensor after catalytic converter: signal stuck lean
 12AE01	0x12AE01 Oxygen sensor after catalytic converter: signal stuck rich
 12AF20	0x12AF20 Oxygen sensor after catalytic converter, during overrun, lean: signal stuck
-12AF21	0x12AF21 Oxygen sensor after catalytic converter, during overrun, Fett: signal stuck
+12AF21	0x12AF21 Oxygen sensor after catalytic converter, during overrun, rich: signal stuck
 12B101	0x12B101 Oxygen sensor heater before catalytic converter, control: short circuit to positive
 12B102	0x12B102 Oxygen sensor heater before catalytic converter, control: short circuit to ground
 12B104	0x12B104 Oxygen sensor heater before catalytic converter, control: open circuit
@@ -255,11 +255,11 @@
 133202	0x133202 Valvetronic actuator motor, control: short circuit to ground
 133206	0x133206 Valvetronic actuator motor, control: shutdown while driving
 133304	0x133304 DME, internal error, Valvetronic: component protection, system shutdown
-133710	0x133710 Valvetronic, Exzenterwellenadaption: unterer Anschlag erreicht
+133710	0x133710 Valvetronic, eccentric shaft adaptation: lower end stop reached
 133B04	0x133B04 Valvetronic system: no adjustment possible
 133E10	0x133E10 Valvetronic system: deactivated, adjustment error too frequent
 134A02	0x134A02 Valvetronic actuator motor: overload
-134F01	0x134F01 Valvetronic, adjustment range: Urlernen ausserhalb Toleranzen
+134F01	0x134F01 Valvetronic, adjustment range: relearning outside tolerances
 134F02	0x134F02 Valvetronic, adjustment range: end stop not learned
 134F04	0x134F04 Valvetronic, adjustment range: range check error
 134F08	0x134F08 Valvetronic, adjustment range: range check deviation from initial learning
@@ -271,7 +271,7 @@
 135608	0x135608 Valvetronic system: no movement detected
 135704	0x135704 Valvetronic system: control deviation warning threshold exceeded
 135705	0x135705 Valvetronic system: deactivated, control deviation warning threshold exceeded too often
-135706	0x135706 Valvetronic system: unterer Anschlag gelernt
+135706	0x135706 Valvetronic system: lower end stop learned
 135808	0x135808 Valvetronic actuator motor, position sensors: short circuit or open circuit
 135908	0x135908 Valvetronic actuator motor, position sensors: supply voltage faulty
 135A08	0x135A08 Valvetronic actuator motor, position sensors: signal implausible
@@ -337,7 +337,7 @@
 152418	0x152418 Super knock cylinder 4: permanent injection shutdown
 152D08	0x152D08 Super knock: injection shutdown
 160001	0x160001 Crankshaft sensor, signal: missing
-160020	0x160020 Crankshaft sensor: Gestortes Kurbelwellensignal
+160020	0x160020 Crankshaft sensor: crankshaft signal faulty
 160501	0x160501 Crankcase breather heater, control: short circuit to positive
 160502	0x160502 Crankcase breather heater, control: short circuit to ground
 160504	0x160504 Crankcase breather heater, control: open circuit
@@ -361,7 +361,7 @@
 168A51	0x168A51 Knock sensor 2, electrical: signal input A, short circuit to ground
 168A60	0x168A60 Knock sensor 2, electrical: signal input B, short circuit to positive
 168A61	0x168A61 Knock sensor 2, electrical: signal input B, short circuit to ground
-180001	0x180001 Catalytic converter: Wirkungsgrad unterhalb Grenzwert
+180001	0x180001 Catalytic converter: efficiency below limit
 191001	0x191001 Tank vent valve, control: short circuit to positive
 191002	0x191002 Tank vent valve, control: short circuit to ground
 191004	0x191004 Tank vent valve, control: open circuit
@@ -374,16 +374,16 @@
 1B0A20	0x1B0A20 Rough road detection: wheel speed too high
 1B0A21	0x1B0A21 Rough road detection: no wheel speed signal received
 1B0A40	0x1B0A40 Vehicle speed, plausibility: speed too high
-1B0A60	0x1B0A60 Vehicle speed, plausibility: Mindestgeschwindigkeit unter Last unplausibel
+1B0A60	0x1B0A60 Vehicle speed, plausibility: minimum speed below last implausible
 1B0A61	0x1B0A61 Vehicle speed, plausibility: minimum speed during overrun implausible
-1B0A62	0x1B0A62 Vehicle speed, plausibility: Geschwindigkeitssignal unplausibel
+1B0A62	0x1B0A62 Vehicle speed, plausibility: speed signal implausible
 1B0A64	0x1B0A64 Vehicle speed, wheel speed sensor rear left, signal change: implausible
 1B0A65	0x1B0A65 Vehicle speed, wheel speed sensor front left, signal change: implausible
 1B0A66	0x1B0A66 Vehicle speed, wheel speed sensor rear right, signal change: implausible
 1B0A67	0x1B0A67 Vehicle speed, wheel speed sensor front right, signal change: implausible
 1B2001	0x1B2001 EWS tamper protection: engine running blocked by EWS
 1B2002	0x1B2002 EWS tamper protection: no start value programmed
-1B2008	0x1B2008 EWS tamper protection: Antwort unplausibel
+1B2008	0x1B2008 EWS tamper protection: response implausible
 1B2201	0x1B2201 DME, internal error, EWS data: no storage option available
 1B2202	0x1B2202 DME, internal error, EWS data: fault enable code storage
 1B2208	0x1B2208 DME, internal error, EWS data: checksum error
@@ -401,15 +401,15 @@
 1BC101	0x1BC101 Neutral gear sensor, plausibility: signal implausible
 1BC115	0x1BC115 Gear sensor, electrical: short circuit to positive
 1BC116	0x1BC116 Gear sensor, electrical: short circuit to ground
-1BC117	0x1BC117 Gear sensor, plausibility, Position unplausibel
+1BC117	0x1BC117 Gear sensor, plausibility, position implausible
 1BC118	0x1BC118 Gear sensor, learned values: implausible or saving failed
-1BC119	0x1BC119 Gear sensor: Schalthebelpositon ungultig
+1BC119	0x1BC119 Gear sensor: shift lever position invalid
 1BC11A	0x1BC11A Gear sensor, communication: status information faulty
 1BC11B	0x1BC11B Gear sensor, plausibility: temperature too high
 1BC11C	0x1BC11C Gear sensor, communication: missing
-1BC11D	0x1BC11D Gear sensor, plausibility: Wackelkontakt erkannt
-1BC11E	0x1BC11E Gear sensor, communication, Fast Kanal: faulty
-1BC11F	0x1BC11F Gear sensor, communication, Slow Kanal: faulty
+1BC11D	0x1BC11D Gear sensor, plausibility: loose contact detected
+1BC11E	0x1BC11E Gear sensor, communication, fast channel: faulty
+1BC11F	0x1BC11F Gear sensor, communication, slow channel: faulty
 1BD401	0x1BD401 Wheel speed sensor rear left, electrical: short circuit to positive
 1BD402	0x1BD402 Wheel speed sensor rear left, electrical: short circuit to ground
 1BD404	0x1BD404 Wheel speed sensor rear left, electrical: open circuit
@@ -439,10 +439,10 @@
 1C3108	0x1C3108 Engine oil pressure sensor, signal: stuck
 1C4002	0x1C4002 Engine oil level: too low
 1C4110	0x1C4110 Oil condition sensor, electrical: malfunction
-1C4116	0x1C4116 Oil condition sensor, electrical: Niveau Fehlfunktion
-1C4118	0x1C4118 Oil condition sensor, electrical: Temperatur Fehlfunktion
+1C4116	0x1C4116 Oil condition sensor, electrical: level malfunction
+1C4118	0x1C4118 Oil condition sensor, electrical: temperature malfunction
 1C4119	0x1C4119 Engine oil temperature sensor, electrical: malfunction
-1C4121	0x1C4121 Oil condition sensor: Signal fehlt
+1C4121	0x1C4121 Oil condition sensor: signal missing
 1C4122	0x1C4122 Oil condition sensor: signal implausible
 1D2401	0x1D2401 Map-controlled thermostat, control: short circuit to positive
 1D2402	0x1D2402 Map-controlled thermostat, control: short circuit to ground
@@ -454,7 +454,7 @@
 1D3212	0x1D3212 Clutch temperature: warning threshold 2 exceeded without damage
 1D3650	0x1D3650 Rear axle differential, plausibility: transmission ratio implausible
 1D3701	0x1D3701 Shift point: adjustment
-1D3810	0x1D3810 Clutch switch: Positionen zueinander unplausibel
+1D3810	0x1D3810 Clutch switch: positions to each other implausible
 1D3901	0x1D3901 EGS, signal monitoring (turbine speed): invalid signal content
 1D3A01	0x1D3A01 EGS, signal monitoring (output speed): invalid signal content
 1D3B01	0x1D3B01 EGS, signal monitoring (gear information): invalid signal content
@@ -529,12 +529,12 @@
 20A904	0x20A904 Engine cooling system, reduced power operation: coolant pump temperature threshold 1 exceeded
 20A908	0x20A908 Engine cooling system, reduced power operation: coolant pump temperature threshold 2 exceeded
 20AB08	0x20AB08 Engine cooling system: no limp-home signal to coolant pump
-20BA20	0x20BA20 Clutch switch, signal: Signal fehlt
+20BA20	0x20BA20 Clutch switch, signal: signal missing
 210201	0x210201 Alternator, electrical: malfunction
-210301	0x210301 Alternator, plausibility, electrical: berechnet
-210401	0x210401 Alternator, Temperatur: overtemperature
+210301	0x210301 Alternator, plausibility, electrical: calculated
+210401	0x210401 Alternator, temperature: overtemperature
 210601	0x210601 Alternator, mechanical: malfunction
-210801	0x210801 Alternator: Typ falsch
+210801	0x210801 Alternator: type incorrect
 210C01	0x210C01 Alternator, communication: bus error
 211A21	0x211A21 BSD-Bus: communication error
 211F01	0x211F01 Alternator/starter-generator: coding missing
@@ -551,13 +551,13 @@
 213A21	0x213A21 Vehicle system voltage, operating range: voltage too low
 213B08	0x213B08 Power management, battery condition detection: battery defective
 213C08	0x213C08 Power management, battery condition detection: deep discharge
-215001	0x215001 Erweiterte Kommunikation, intelligent battery sensor: malfunction
+215001	0x215001 extended communication, intelligent battery sensor: malfunction
 215101	0x215101 Intelligent battery sensor, plausibility: temperature implausible
 215104	0x215104 Intelligent battery sensor, plausibility: voltage implausible
 215108	0x215108 Intelligent battery sensor, plausibility: current implausible
 215701	0x215701 Intelligent battery sensor, self-diagnosis: system error
 215801	0x215801 Intelligent battery sensor, wake-up line, electrical: short circuit to positive or ground
-215901	0x215901 Intelligent battery sensor, compatibility: version not plausible
+215901	0x215901 Intelligent battery sensor, compatibility: version implausible
 215A01	0x215A01 Intelligent battery sensor, wake-up line, electrical: open circuit
 216002	0x216002 MSA, monitoring: timeout
 216104	0x216104 MSA, monitoring: start delay
@@ -567,23 +567,23 @@
 218101	0x218101 Battery charging unit: line monitoring faulty
 218201	0x218201 Battery charging unit: auxiliary battery defective
 218301	0x218301 Battery charging unit: fault in isolating relay or wiring harness, or auxiliary battery deeply discharged
-21A001	0x21A001 Montagemode: active
-21A210	0x21A210 Jump start terminal, signal monitoring (Status_Welligkeit_FSSP): signal content invalid
-21A411	0x21A411 Breakdown data memory, Messwert: Adresse ungultig
-21A412	0x21A412 Breakdown data memory: Applikationsparameter ungultig
+21A001	0x21A001 assembly mode: active
+21A210	0x21A210 Jump start terminal, signal monitoring (ripple status, Status_Welligkeit_FSSP): signal content invalid
+21A411	0x21A411 Breakdown data memory, measured value: address invalid
+21A412	0x21A412 Breakdown data memory: application parameters invalid
 21A413	0x21A413 Breakdown data memory: application changed during runtime
-21A414	0x21A414 Breakdown data memory, Messwert: Pointer ungultig
-21A415	0x21A415 Breakdown data memory, Messwert: Applikation ungultig
-21A416	0x21A416 Breakdown data memory: Fehlfunktion Speicherzugriff
-21A417	0x21A417 Breakdown data memory: maximaler Sektorwechsel erreicht
-21A418	0x21A418 Breakdown data memory, Header: Adresse ungultig
-21A419	0x21A419 Breakdown data memory, Header: Pointer ungultig
-21A41A	0x21A41A Breakdown data memory, Header: Applikation ungultig
-230008	0x230008 Sleep coordinator communication: Nachricht unplausibel
-231501	0x231501 Fault memory entry: Sendepuffer voll
-231502	0x231502 Fault memory entry: Senden fehlgeschlagen
+21A414	0x21A414 Breakdown data memory, measured value: Pointer invalid
+21A415	0x21A415 Breakdown data memory, measured value: application invalid
+21A416	0x21A416 Breakdown data memory: malfunction memory access
+21A417	0x21A417 Breakdown data memory: maximum sector change reached
+21A418	0x21A418 Breakdown data memory, Header: address invalid
+21A419	0x21A419 Breakdown data memory, Header: Pointer invalid
+21A41A	0x21A41A Breakdown data memory, Header: application invalid
+230008	0x230008 Sleep coordinator communication: message implausible
+231501	0x231501 Fault memory entry: transmit buffer full
+231502	0x231502 Fault memory entry: transmission failed
 231F04	0x231F04 A and FA CAN, messages (transmission): missing
-233004	0x233004 Dienst (0x5E0, OBD Sensor Diagnosestatus): missing
+233004	0x233004 service (0x5E0, OBD sensor diagnosis status): missing
 235805	0x235805 FlexRay, message(driving dynamics friction value status, 53.1.4): signal error
 CD840A	0xCD840A FA-CAN Bus: communication error
 CD841F	0xCD841F FlexRay Bus: communication error after FlexRay wake-up
@@ -592,11 +592,11 @@ CD8486	0xCD8486 A-CAN Bus: communication error
 CD8801	0xCD8801 FlexRay controller, startup: maximum startup time exceeded
 CD8B02	0xCD8B02 FlexRay, message (OBD diagnosis 1, 263.3.4): alive check
 CD8B04	0xCD8B04 FlexRay, message (OBD diagnosis 1, 263.3.4): missing
-CD8BFF	0xCD8BFF Network error: nur zum Test
+CD8BFF	0xCD8BFF Network error: only to test
 CD8E10	0xCD8E10 LIN bus: communication error
 CD8E11	0xCD8E11 LIN, communication (charging unit for auxiliary battery): missing
-CD8E12	0xCD8E12 LIN, Kommunikation (Generator): missing
-CD8F01	0xCD8F01 LIN, Kommunikation (intelligenter Batteriesensor): missing
+CD8E12	0xCD8E12 LIN, communication (Generator): missing
+CD8F01	0xCD8F01 LIN, communication (intelligent battery sensor): missing
 CD9010	0xCD9010 LIN, communication (engine coolant pump): missing
 CD9203	0xCD9203 LIN, communication (radiator shutter): missing
 CD9402	0xCD9402 FlexRay, message (driving dynamics crankshaft torque request, 58.1.4): alive check

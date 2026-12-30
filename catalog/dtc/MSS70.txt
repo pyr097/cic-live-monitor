@@ -7,7 +7,7 @@
 0029D1	Misfire, cylinder 5
 0029D2	Misfire, cylinder 6
 0029D9	Misfire at low fuel level
-0029DA	Crankshaft sensor, Segmentadaption
+0029DA	Crankshaft sensor, segment adaptation
 0029DB	Rough running, segment time measurement
 0029DC	Cylinder injection shutoff
 0029E0	Mixture control
@@ -33,11 +33,11 @@
 002A1C	Fuel level, plausibility
 002A30	Valvetronic, eccentric shaft sensor: power supply
 002A31	Valvetronic, eccentric shaft sensor: control
-002A32	Valvetronic, eccentric shaft sensor: Referenz
+002A32	Valvetronic, eccentric shaft sensor: reference
 002A33	Valvetronic, eccentric shaft sensor: control
-002A34	Valvetronic, eccentric shaft sensor: Referenz
+002A34	Valvetronic, eccentric shaft sensor: reference
 002A35	Valvetronic, eccentric shaft sensor: control
-002A36	Valvetronic, eccentric shaft sensor: Referenz
+002A36	Valvetronic, eccentric shaft sensor: reference
 002A37	Valvetronic, eccentric shaft sensor: plausibility
 002A38	Valvetronic, sluggishness monitoring
 002A39	Valvetronic, adjustment range
@@ -63,15 +63,15 @@
 002A95	Crankshaft sensor, synchronisation
 002A96	Crankshaft sensor, tooth error
 002A97	Crankshaft sensor, gap error
-002A98	Kurbelwelle - Einlassnockenwelle, correlation
-002A99	Kurbelwelle - Auslassnockenwelle, correlation
-002A9A	Nockenwellensensor Einlass, signal
-002A9B	Nockenwellensensor Auslass, signal
-002A9E	Nockenwellensensor Einlass, Synchonisation
-002A9F	Nockenwellensensor Auslass, synchronisation
-002AA0	Nockenwellensensor Einlass, signal
-002AA1	Nockenwellensensor Auslass, signal
-002AA2	Nockenwellensensor Einlass, gap loss
+002A98	Crankshaft - inlet camshaft, correlation
+002A99	Crankshaft - exhaust camshaft, correlation
+002A9A	Camshaft sensor inlet, signal
+002A9B	Camshaft sensor outlet, signal
+002A9E	Camshaft sensor inlet, Synchronisation
+002A9F	Camshaft sensor outlet, synchronisation
+002AA0	Camshaft sensor inlet, signal
+002AA1	Camshaft sensor outlet, signal
+002AA2	Camshaft sensor inlet, gap loss
 002AA3	Exhaust camshaft sensor, gap loss
 002AA8	Variable intake system actuator motor: control
 002AA9	Variable intake system actuator motor 2: control
@@ -86,7 +86,7 @@
 002AB5	Control unit, internal error: knock sensor module
 002AB6	Control unit, internal error: multiple output stage module
 002AC1	Sound flap, control
-002AC6	Taster Fahrdynamik-Control (SPORT-Taste), signal
+002AC6	Button driving dynamics control (SPORT button), signal
 002ACB	DME main relay, control
 002ACC	DME main relay, shift delay
 002AD0	Transmission control
@@ -183,10 +183,10 @@
 002DB6	Cruise control,multifunction steering wheel switch
 002DB7	Cruise control, data transmission time limit reached
 002DBE	Active cruise control, disabled for driving cycle
-002DC0	Langsdynamikmanagement
+002DC0	Longitudinal dynamics management
 002DC3	Terminal 15 monitoring
 002DC5	Torque request via CAN, plausibility
-002DC6	Tankfullstandswert, plausibility
+002DC6	Tank fill level value, plausibility
 002DC8	Message from EGS missing, EGS 1
 002DC9	Message from EGS missing, EGS 2
 002DCC	Message from ASC/DSC missing, ASC 1
@@ -240,7 +240,7 @@
 002EA1	Oil condition sensor, communication
 002EE0	Coolant temperature sensor, signal
 002EE1	Coolant temperature sensor, plausibility
-002EE2	Coolant temperature sensor, plausibility, Signal konstant
+002EE2	Coolant temperature sensor, plausibility, signal constant
 002EE3	Coolant temperature sensor, plausibility, gradient
 002EEA	Radiator outlet temperature sensor, signal
 002EEB	Radiator outlet temperature sensor, plausibility, gradient
@@ -252,11 +252,11 @@
 002F08	Intake air temperature sensor, signal
 002F09	Intake air temperature sensor, plausibility
 002F0D	Radiator shutter, control, (GLF)
-002F0F	Radiator shutter, Eigendiagnose (ALKS)
+002F0F	Radiator shutter, self-diagnosis (ALKS)
 002F12	A/C compressor, control
 002F44	EWS tamper protection
 002F45	EWS-DME interface
-002F46	EWS Wechselcode-Abspeicherng
+002F46	EWS rolling code storage
 002F47	EWS irreversible control unit error
 002F4E	Vehicle speed, signal
 002F4F	Vehicle speed, plausibility
@@ -273,12 +273,12 @@
 002F85	DME, internal error: interior temperature sensor, signal
 002F8F	Accelerator pedal module and brake pedal, plausibility
 002F94	Fuel pump relay, control
-002F99	Umgebungstemperatursensor, plausibility
-002F9A	Umgebungstemperatursensor, communication
+002F99	Ambient temperature sensor, plausibility
+002F9A	Ambient temperature sensor, communication
 002F9E	Thermal oil level sensor
 002FA3	Coding missing
 002FA4	Wrong data record
-002FC6	Energiesparmodus (Fertigungs-Transport-Werkstatt-Modus) aktiv
+002FC6	Energy saving mode (production, transport, workshop mode) active
 00CD87	PT-CAN communication error
 00CD8B	Local CAN communication error
 00CD8F	PT-CAN communication error

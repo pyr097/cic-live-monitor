@@ -1,22 +1,22 @@
-000001	Ungultiger Parameter
+000001	Invalid parameter
 000837	FI_BSDGLOB - global communication error
-000839	FI_TOENS - Oelzustand
-00083A	FI_H2KRNOT - H2 Klopfen Notlauf
+000839	FI_TOENS - oil condition
+00083A	FI_H2KRNOT - H2 knocking limp home mode
 00083B	FI_AKR - exhaust flap
-00083C	FI_BSD_4 - BSD Kanal
+00083C	FI_BSD_4 - BSD channel
 00083D	FI_ASK - intake flap
 00083E	FI_RAV - return shut-off valve
 00083F	FI_KFKE - map-controlled thermostat output stage
 000840	FI_H2DRE - H2 pressure regulator output stage
 000841	FI_EBOXL - E-box fan output stage
 000842	FI_BH2E - output stage changeover B/H2
-000843	FI_FST - Benzin Tankfullstand
+000843	FI_FST - petrol tank level
 002715	FI_HSV2 - oxygen sensor heater before catalytic converter bank 2
-00271A	FI_LSV - oxygen sensor before cat
+00271A	FI_LSV - oxygen sensor before catalytic converter
 00271D	FI_HSV - oxygen sensor heater before catalytic converter
-002722	FI_LSV2 - oxygen sensor before cat bank 2
+002722	FI_LSV2 - oxygen sensor before catalytic converter bank 2
 002731	FI_ENWS - intake camshaft control error
-002737	FI_EWS - EWS Kommunikation
+002737	FI_EWS - EWS communication
 002753	FI_ZKU1 - ignition circuit monitoring cyl 1
 002754	FI_ZKU5 - ignition circuit monitoring cyl 5
 002755	FI_ZKU3 - ignition circuit monitoring cyl 3
@@ -32,7 +32,7 @@
 002760	FI_PH0_PER - period error
 002761	FI_PH1_PER - period error
 002762	FI_PH0_PSN - position error
-002769	FI_DKAD_FOE - DK-Adaption Feder oeffnend
+002769	FI_DKAD_FOE - throttle valve adaptation spring opening
 00276C	FI_PH1_PSN - position error
 002774	FI_T_SYS - power module system time error
 00277D	FI_UB - battery voltage
@@ -44,7 +44,7 @@
 002785	FI_DK - throttle valve synchronisation, potentiometer1 or potentiometer2
 002786	FI_DKPOT1 - throttle valve potentiometer1
 002787	FI_DKPOT2 - throttle valve potentiometer2
-002788	FI_VFZG - Fahrzeuggeschwindigkeit
+002788	FI_VFZG - vehicle speed
 002789	FI_CAN_SWE - rough road detection
 00278A	FI_TUMG - ambient temperature error
 00278B	FI_TMOT - engine temperature
@@ -54,12 +54,12 @@
 002792	FI_DKPOS - throttle position monitoring
 002793	FI_DKST_REGB - throttle actuator control range
 002794	FI_DKST_ANST - throttle actuator control
-002795	FI_DKAD_FS - DK-Adaption Feder schliessend
-002796	FI_DKAD_UMA - DK-Adaption unterer Anschlag
+002795	FI_DKAD_FS - throttle valve adaptation spring closing
+002796	FI_DKAD_UMA - throttle valve adaptation lower stop
 002797	FI_DKAD_GAIN - throttle actuator amplifier calibration error
 002798	FI_DKAD_NLP - throttle adaptation, limp-home air position
 002799	FI_DKAD_UWBD - throttle adaptation aborted due to ambient conditions
-00279A	FI_DKST_UMA - throttle actuator UMA relearn aborted
+00279A	FI_DKST_UMA - throttle actuator UMA relearning aborted
 00279D	FI_ELUEE - electric fan output stage
 0027A4	FI_DWA - EWS line
 0027B4	FI_PUS - ambient pressure sensor
@@ -69,34 +69,34 @@
 0027C1	FI_PHM - camshaft sensor - master camshaft
 0027C2	FI_KOSE - A/C compressor control output stage
 0027DA	FI_GEN - alternator error
-0027DC	FI_WCA - EWS Speicher
+0027DC	FI_WCA - EWS memory
 0027EA	FI_CAN_H2BOX - CAN H2Box error
 0027EC	FI_EGS - CAN message error, automatic transmission
 0027ED	FI_ASC - CAN message error, ASC
 0027EE	FI_CAN_KOMBI - CAN message error, instrument cluster
-0027F2	FI_TANK_B - Plausibilitaet Tankfuellstand
+0027F2	FI_TANK_B - plausibility tank fill level
 0027F3	FI_VVTLC - LoCan message error, VVT
-0027F7	FI_PWG1 - Pedalwert Poti 1
-0027F8	FI_PWG2 - Pedalwert Poti 2
+0027F7	FI_PWG1 - pedal value potentiometer 1
+0027F8	FI_PWG2 - pedal value potentiometer 2
 002819	FI_CAN_DME - CAN DME error
 002828	FI_CAN_ARS - CAN ARS error
 002829	FI_CAN_CAS - CAN CAS error
 00282A	FI_INS - CAN message error from IHKA
 00282B	FI_CAN_PM - CAN power module error
 00282C	FI_CAN_SZL - CAN SZL error
-00283A	FI_QLT - Oelqualitaet
+00283A	FI_QLT - oil quality
 00283E	FI_VVTE - VVT output stage
 00284F	FI_V_FZG - vehicle speed from instrument cluster
 002850	FI_VVTFFS - VVT - guide sensor
-002852	FI_VVTFRS - VVT - Referenzsensor
+002852	FI_VVTFRS - VVT - reference sensor
 002854	FI_VVTPLA - VVT - sensor plausibility check
 002856	FI_VVTUSE - VVT - sensor supply voltage
-002858	FI_VVTLRN - VVT - Lernfunktion Anschlag
+002858	FI_VVTLRN - VVT - learning function end stop
 00285C	FI_CAN_VVT - fault message from VVT
 00285E	FI_VVTFSG - VVT control unit internal error
 002862	FI_VVTULV - VVT power supply
 002865	FI_DVPMN - VVT power limitation
-002866	FI_VVTAN - VVT Anschlaege lernen notwendig
+002866	FI_VVTAN - VVT end stops learning necessary
 002867	FI_VVTOVL - VVT system overload
 00286D	FI_EVZ9 - output stage diagnosis valve control H2Box
 00286E	FI_EVZ12 - output stage diagnosis valve control H2Box
@@ -130,7 +130,7 @@
 00291C	FI_EVHKS5 - injection valve high side short circuit5
 00291D	FI_EVHKS3 - injection valve high side short circuit3
 00291E	FI_EVHKS6 - injection valve high side short circuit6
-00291F	FI_H2BDEF - H2Box-Defaultwerte
+00291F	FI_H2BDEF - H2Box default values
 002920	FI_ESVLB1 - injection valve low side petrol 1
 002921	FI_ESVLB5 - injection valve low side petrol 5
 002922	FI_ESVLB3 - injection valve low side petrol 3
@@ -143,7 +143,7 @@
 002943	FI_ESVLB4 - injection valve low side petrol 4
 002944	FI_CAN_DME_K - CAN DME coupling error
 003001	FI_H2RT_NOT - temperature H2 rail emergency changeover
-003002	FI_H2RT - Temperatur H2-Rail
+003002	FI_H2RT - temperature H2-Rail
 003003	FI_H2RP_NOT - pressure H2 rail emergency changeover
 003004	FI_H2RP - pressure H2 rail
 003005	FI_CAN_NOX - CAN NOx sensor error
@@ -162,7 +162,7 @@
 003031	FI_EBVLH8 - injection blow-in valve low side H2 cyl 8
 003032	FI_EBVLH9 - injection blow-in valve low side H2 cyl 9
 003033	FI_H2BBOOST - H2Box output stage boost timeout
-003034	FI_H2BSEG - H2Box-Segmenteingang
+003034	FI_H2BSEG - H2Box segment input
 003035	FI_H2BSYS - H2Box system error
 003036	FI_H2BUB - H2Box operating voltage
 003037	FI_H2BUSENS - H2Box sensor supply
@@ -182,11 +182,11 @@
 00304B	FI_USENS_DK - throttle potentiometer sensor supply
 00304C	FI_USENS_PWG - pedal potentiometer sensor supply
 00304D	FI_USENS_HFM - mass air flow sensor supply
-00304E	FI_H2_AGA - Endstufendiagnose MSV
+00304E	FI_H2_AGA - output stage diagnosis MSV
 00304F	FI_DKPOT12 - throttle valve synchronisation, potentiometer1 and potentiometer2
 003050	FI_H2BMODE - H2Box mode input, fuel type
 003051	FI_CAN_DSC - CAN error DSC
-003052	FI_DKAD_OMA - DK-Adaption oberer Anschlag
+003052	FI_DKAD_OMA - throttle valve adaptation upper stop
 003053	FI_DKAD - sum error, throttle adaptation
 003054	FI_TKASIG - signal error TKA
 003055	FI_TKAPL - plausibility error TKA

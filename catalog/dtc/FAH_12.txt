@@ -1,4 +1,4 @@
-026900	Energiesparmode aktiv
+026900	Energy saving mode active
 02FF69	Dummy fault memory entry in component fault range, for test purposes only
 802D80	Hall sensor SLV: short circuit to negative
 802D81	Hall sensor SLV: short circuit to positive or open circuit
@@ -38,10 +38,10 @@
 802DA7	Temperature sensor, backrest heating pad: short circuit to positive
 802DA8	Temperature sensor, backrest heating pad: open circuit or short circuit to negative
 802DA9	Temperature sensor, backrest heating pad: sensor defective
-802DAA	Heizfeld Kissen: short circuit to positive or overload
-802DAB	Heizfeld Kissen: short circuit to negative or open circuit
-802DAC	Heizfeld Lehne: short circuit to positive or overload
-802DAD	Heizfeld Lehne: short circuit to negative or open circuit
+802DAA	Heating area cushion: short circuit to positive or overload
+802DAB	Heating area cushion: short circuit to negative or open circuit
+802DAC	Heating area backrest: short circuit to positive or overload
+802DAD	Heating area backrest: short circuit to negative or open circuit
 802DAF	Seat climate supply: short circuit to negative or overload
 802DB0	Seat climate supply: short circuit to positive or open circuit
 802DB1	Seat climate control, cushion: short circuit to negative or open circuit
@@ -50,25 +50,25 @@
 802DB4	Seat climate control, backrest: short circuit to negative or open circuit
 802DB5	Seat climate control, backrest: short circuit to positive
 802DB6	Seat climate control, backrest: at least one fan in alarm state
-802DB7	Motor Aktivsitz: Nockenmotor Kurzschluss oder Unterbrechung, Nockenschalter Kurzschluss oder Unterbrechung
-802DB8	Magnet Aktivsitz: short circuit to negative or overload
-802DB9	Magnet Aktivsitz: short circuit to positive or open circuit
-802DBA	Ventilblock Lordosenstutze: short circuit to negative or overload
+802DB7	Motor active seat: cam motor short circuit or open circuit, cam switch short circuit or open circuit
+802DB8	Solenoid active seat: short circuit to negative or overload
+802DB9	Solenoid active seat: short circuit to positive or open circuit
+802DBA	Valve block lumbar support: short circuit to negative or overload
 802DBB	Lumbar support valve block: short circuit to positive or valve not plugged in
 802DBC	Lumbar support pump: short circuit to negative or overload
 802DBD	Lumbar support pump: short circuit to positive or open circuit
 802DBE	Switch SVS: short circuit to negative
 802DBF	Switch SVS: short circuit to positive or open circuit
 802DC0	Switch SVS: switch stuck
-802DC1	Easy Entry switch: short circuit to negative on both sides
+802DC1	Easy Entry switch: short circuit to ground on both sides
 802DC2	Easy Entry switch: switch stuck
 802DC3	Switch LVK: short circuit to negative
 802DC4	Switch LVK: short circuit to positive or open circuit
 802DC5	Switch LVK: switch defective
 802DC6	Switch LIN: switch stuck
-802DC7	UKB: adaptation range exceeded on forward adjustment
-802DC8	UKB: adaptation range exceeded on backward adjustment
-802DCA	Sitzpositionsubergabe Frau-Mann: seat position not sent due to missing or invalid calibration (SLV front)
+802DC7	UKB: adaptation range exceeded in forward adjustment
+802DC8	UKB: adaptation range exceeded in backward adjustment
+802DCA	Seat position transfer woman/man: seat position not sent due to missing or invalid calibration (SLV front)
 802DCE	Relay supply voltage (30s): short circuit to negative or driver defective
 802DCF	Relay supply voltage (30s): short circuit to positive
 802DD2	Seat adjustment not resumed because engine start condition timer expired
@@ -82,7 +82,7 @@
 802E03	Coding: coding does not match the vehicle
 802E04	Coding: implausible data during transaction
 802E05	UKB: UKB shutdown due to missing calibration (SLV rear)
-802E06	Kennfeld Sitzbeluftung: eingeschrankte Verstellung wegen fehlender Kalibrierung (SLV vorn und/oder SNV oben)
+802E06	Characteristic map seat ventilation: restricted adjustment due to missing calibration (SLV front and/or SNV top)
 802E07	Switch LIN: wrong variant ID
 802E08	PIA: porting restricted due to missing calibration
 802E09	Massage pressure distributor: short circuit to negative or overload
@@ -111,20 +111,20 @@
 802E28	Motor LKV: shutdown due to adjustment time limit
 802E29	Backrest folding map: restricted adjustment due to missing calibration (SLV rear and-or SHV lower and-or KHV lower)
 802E2A	KHV map: restricted adjustment due to missing calibration (SHV lower and-or LNV front and-or KHV lower)
-802E2B	Konfiguration: Codierter Aktor oder Sensor von Hardwarevariante nicht unterstutzt
-802E2C	PreCrash: keine PreCrash Verstellung wegen fehlender Kalibrierung (LNV vorne bzw. LNV hinten bei F07 Fond)
-802E2D	Ein-Ausstiegshilfe: keine automatische Verstellung SLV wegen fehlender Kalibrierung (SLV hinten)
+802E2B	Configuration: coded actuator or sensor not supported by hardware variant
+802E2C	PreCrash: no PreCrash adjustment due to missing calibration (LNV front or. LNV rear at F07 rear)
+802E2D	Entry/exit aid: no automatic adjustment SLV due to missing calibration (SLV rear)
 802E40	Neck warmer control unit: undervoltage detected
 802E41	Neck warmer control unit: overvoltage detected
 802E42	Neck warmer control unit: circuit board overtemperature
 802E43	Neck warmer control unit: EEPROM fault
-802E44	Neck warmer control unit: Timeout Empfang Broadcast-Nachricht
-802E45	Neck warmer control unit: Ungultiges Signal Geschwindigkeit
-802E46	Neck warmer control unit: Ungultiges Signal Ta
-802E47	Neck warmer control unit: Ungultiges Signal Ti
+802E44	Neck warmer control unit: timeout reception Broadcast message
+802E45	Neck warmer control unit: invalid signal speed
+802E46	Neck warmer control unit: invalid signal Ta
+802E47	Neck warmer control unit: invalid signal Ti
 802E48	Neck warmer control unit: invalid roof position signal
-802E49	Neck warmer control unit: Ungultiges Signal Klemme
-802E4A	Neck warmer control unit: Ungultiges Signal Parametersatz
+802E49	Neck warmer control unit: invalid signal terminal
+802E4A	Neck warmer control unit: invalid signal parameter set
 802E4B	Neck warmer control unit: supply left KL30A missing
 802E4C	Neck warmer control unit: heater left open circuit
 802E4D	Neck warmer control unit: heater left short circuit to negative or overload
@@ -156,5 +156,5 @@ E34C1F	LIN-Bus: luggage compartment switch does not respond
 E34C20	LIN-Bus: neck warmer operating switch does not respond
 E34C21	LIN-Bus: neck warmer control unit does not respond
 E35400	Message (0x097, Status Precrash Master): failure
-E36C00	Signal (0x23A) received invalid: Nummer_Schlussel_Personalisierung_Aktuell
+E36C00	Invalid signal (0x23A) received: current personalisation key number, Nummer_Schlussel_Personalisierung_Aktuell
 FFFFFF	Unknown fault location

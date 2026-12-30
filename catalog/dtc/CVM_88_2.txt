@@ -25,8 +25,8 @@
 00D207	Bus Off
 00D214	Timeout CAN message ATEMP
 00D215	Timeout CAN message SPEED
-00D216	Timeout CAN message STAT_ZV_KLAPPEN
+00D216	Timeout CAN message central locking and door/flap status, STAT_ZV_KLAPPEN
 00D217	Timeout CAN message TERMINAL STATUS
 00D218	Timeout CAN message OP_PUBU_FLDT
-00D219	Timeout CAN message CTR_FH_SHD_ZENTRALE
+00D219	Timeout CAN message power window/sunroof central control, CTR_FH_SHD_ZENTRALE
 00FFFF	unknown fault

@@ -1,28 +1,28 @@
-027800	Energiesparmode aktiv
+027800	Energy saving mode active
 02FF78	Dummy fault memory entry in component fault range, for test purposes only
 801160	EDH: OBD voltage sensor between MOSFETs channel 1 - short circuit to negative / open circuit
 801161	EDH: OBD voltage sensor between MOSFETs channel 1 - short circuit to positive
 801162	EDH: OBD voltage sensor between MOSFETs channel 1 - open circuit
-801163	EDH: OBD voltage sensor between MOSFETs channel 1 - oberhalb des spezifizierten Betriebsbereich
-801164	EDH: OBD voltage sensor between MOSFETs channel 1 - unterhalb des spezifizierten Betriebsbereich
+801163	EDH: OBD voltage sensor between MOSFETs channel 1 - above the specified operating range
+801164	EDH: OBD voltage sensor between MOSFETs channel 1 - below the specified operating range
 801165	EDH: OBD voltage sensor between MOSFETs channel 1 - plausibility error
 801166	EDH: OBD voltage sensor between MOSFETs channel 2 - short circuit to negative / open circuit
 801167	EDH: OBD voltage sensor between MOSFETs channel 2 - short circuit to positive
 801168	EDH: OBD voltage sensor between MOSFETs channel 2 - open circuit
-801169	EDH: OBD voltage sensor between MOSFETs channel 2 - oberhalb des spezifizierten Betriebsbereich
-80116A	EDH: OBD voltage sensor between MOSFETs channel 2 - unterhalb des spezifizierten Betriebsbereich
+801169	EDH: OBD voltage sensor between MOSFETs channel 2 - above the specified operating range
+80116A	EDH: OBD voltage sensor between MOSFETs channel 2 - below the specified operating range
 80116B	EDH: OBD voltage sensor between MOSFETs channel 2 - plausibility error
 80116C	EDH: OBD voltage sensor between MOSFETs channel 3 - short circuit to negative / open circuit
 80116D	EDH: OBD voltage sensor between MOSFETs channel 3 - short circuit to positive
 80116E	EDH: OBD voltage sensor between MOSFETs channel 3 - open circuit
-80116F	EDH: OBD voltage sensor between MOSFETs channel 3 - oberhalb des spezifizierten Betriebsbereich
-801170	EDH: OBD voltage sensor between MOSFETs channel 3 - unterhalb des spezifizierten Betriebsbereich
+80116F	EDH: OBD voltage sensor between MOSFETs channel 3 - above the specified operating range
+801170	EDH: OBD voltage sensor between MOSFETs channel 3 - below the specified operating range
 801171	EDH: OBD voltage sensor between MOSFETs channel 3 - plausibility error
 801180	Motor, defrost: initialisation error
 801181	Motor, defrost: internal motor fault
 801182	Motor, defrost: blockage
 801186	Motor, ventilation centre left: initialisation error
-801187	Motor Beluftung links mitte: Interner Motorfehler
+801187	Motor ventilation left centre: internal motor fault
 801188	Motor, ventilation centre left: blockage
 801189	Motor, ventilation centre right: initialisation error
 80118A	Motor, ventilation centre right: internal motor fault
@@ -54,9 +54,9 @@
 8011A7	Motor, ram air: initialisation error
 8011A8	Motor, ram air: internal motor fault
 8011A9	Motor, ram air: blockage
-8011AA	Motor Frischluft-Umluft: initialisation error
-8011AB	Motor Frischluft-Umluft: internal motor fault
-8011AC	Motor Frischluft-Umluft: blockage
+8011AA	Motor fresh air recirculated air: initialisation error
+8011AB	Motor fresh air recirculated air: internal motor fault
+8011AC	Motor fresh air recirculated air: blockage
 8011AF	Evaporator temperature sensor: short circuit to positive or open circuit
 8011B0	Evaporator temperature sensor: short circuit to negative
 8011B1	Heat exchanger sensor left: short circuit to positive or open circuit
@@ -71,8 +71,8 @@
 8011BA	Stratification potentiometer left: short circuit to negative
 8011BB	Stratification potentiometer right: short circuit to positive or open circuit
 8011BC	Stratification potentiometer right: short circuit to negative
-8011BF	Externe 5 Volt Messung: Spannung uber 8 Volt
-8011C0	Externe 5 Volt Messung: Spannung unter 2 Volt
+8011BF	External 5 volt measurement: voltage via 8 volt
+8011C0	External 5 volt measurement: voltage below 2 volt
 8011C1	FBM button 1: button stuck or pressed longer than x seconds
 8011C2	FBM button 2: button stuck or pressed longer than x seconds
 8011C3	FBM button 3: button stuck or pressed longer than x seconds
@@ -81,151 +81,151 @@
 8011C6	FBM button 6: button stuck or pressed longer than x seconds
 8011C7	FBM button 7: button stuck or pressed longer than x seconds
 8011C8	FBM button 8: button stuck or pressed longer than x seconds
-8011C9	Eject-Taste: Taste klemmt oder langer als x Sekunden betatigt
-8011CA	MODE-Taste: Taste klemmt oder langer als x Sekunden betatigt
-8011CB	TP, AM/FM, TRF-Taste: Taste klemmt oder langer als x Sekunden betatigt
-8011CE	ON/OFF-Taste: Taste klemmt oder langer als x Sekunden betatigt
-8011CF	FBM-Modul nicht angeschlossen
-8011D5	Auxiliary heater unit, Brennluftgeblase: Blockierschutz
+8011C9	Eject button: button jammed or pressed for longer than x seconds
+8011CA	MODE button: button jammed or pressed for longer than x seconds
+8011CB	TP, AM/FM, TRF button: button jammed or pressed for longer than x seconds
+8011CE	ON/OFF button: button jammed or pressed for longer than x seconds
+8011CF	FBM module not connected
+8011D5	Auxiliary heater unit, combustion air blower: anti-lock protection
 8011D7	Auxiliary heater unit, water pump: short circuit to positive or open circuit
 8011D8	Auxiliary heater unit, water pump: short circuit to ground
-8011D9	Auxiliary heater unit, Umschaltventil: short circuit to positive or open circuit
-8011DA	Auxiliary heater unit, Umschaltventil: short circuit to ground
-8011DB	Standheizgerat, Dosierpumpe: Kurschluss nach Plus oder Unterbrechung
+8011D9	Auxiliary heater unit, changeover valve: short circuit to positive or open circuit
+8011DA	Auxiliary heater unit, changeover valve: short circuit to ground
+8011DB	Auxiliary heater, metering pump: short circuit to positive or open circuit
 8011DC	Auxiliary heater unit, dosing pump: short circuit to ground
 8011DF	Auxiliary heater unit: overvoltage detected
 8011E0	Auxiliary heater unit: undervoltage detected
-8011E1	Standheizgerat: Uberhitzung (Heizgerat verriegelt)
-8011E2	Standheizgerat: Heizgerat verriegelt
-8011E6	Auxiliary heater unit: Flammabbruch
-8011E7	Auxiliary heater unit: Flammabbruch - wiederholter Abbruch im Heizzyklus
-8011E8	Standheizgerat: Flamme - kein Start
-8011EC	Auxiliary heater unit: LIN-Kommunikation - Bit Error
-8011EF	Standheizgerat: LIN-Kommunikation - Signal mit Ungultigkeitssignatur
-8011F0	Standheizgerat: Uberschreitung der max. Heizzeitvorgabe
-8011F4	Standheizgerat: Systembedingte Abschaltung - Verbraucherabschaltung
-8011F5	Standheizgerat: Systembedingte Abschaltung - Tankreserve erreicht
-8011F6	Elektrischer Zuheizer: Kurzschluss oder Unterbrechung im Heizstrang
+8011E1	Auxiliary heater: overheating (heater locked)
+8011E2	Auxiliary heater: heater locked
+8011E6	Auxiliary heater unit: flame failure
+8011E7	Auxiliary heater unit: flame failure - repeated abort in heating cycle
+8011E8	Auxiliary heater: flame - no start
+8011EC	Auxiliary heater unit: LIN communication - Bit Error
+8011EF	Auxiliary heater: LIN communication - signal with invalidity signature
+8011F0	Auxiliary heater: exceeding of the max. heating time specification
+8011F4	Auxiliary heater: system-related shutdown - consumer shutdown
+8011F5	Auxiliary heater: system-related shutdown - fuel reserve reached
+8011F6	Electric auxiliary heater: short circuit or open circuit in heating element line
 8011F7	Electric auxiliary heater: communication error
 8011F8	Electric auxiliary heater: overtemperature
 8011FA	Electric auxiliary heater: undervoltage or overvoltage
-801203	Geblaseendstufe: internal fault
-801204	Geblaseendstufe: Kurzschluss oder blockiert
-801205	Geblaseendstufe: Ubertemperaturbegrenzung aktiv
-801206	Geblaseendstufe: Unter- oder Uberspannung erkannt
-801207	Geblaseendstufe: Unterbrechung zum Motor
-801208	Geblaseendstufe: Strombegrenzung aktiv
-801209	Geblaseendstufe: Kommunkationsfehler
+801203	Blower output stage: internal fault
+801204	Blower output stage: short circuit or blocked
+801205	Blower output stage: overtemperature limitation active
+801206	Blower output stage: below- or overvoltage detected
+801207	Blower output stage: interruption to motor
+801208	Blower output stage: current limitation active
+801209	Blower output stage: communication fault
 80120A	Auto-addressing (LIN): auto-addressing failed
 80120C	Internal control unit fault
 80120D	Undervoltage detected
 80120E	Overvoltage detected
-80120F	Keine Kommunikation uber AC_LIN1 moglich
-801210	Keine Kommunikation uber AC_LIN2 moglich
+80120F	No communication possible via AC_LIN1
+801210	No communication possible via AC_LIN2
 801211	Coding: control unit is not coded
 801212	Coding: implausible data during transaction
 801213	Coding: data signature invalid
 801214	Coding: coding does not match the vehicle
 801215	Coding: error occurred during coding
-801218	eKMV: Abschaltung wegen Uber- oder Unterspannung HV-Versorgung
-801219	eKMV: Leistungsreduzierung wegen Ubertemperatur Umrichter
-80121A	LIN-Bus Spannungsversorgung: Kurzschluss gegen Masse
+801218	eKMV: shutdown due to overvoltage or undervoltage of HV supply
+801219	eKMV: power reduction due to overtemperature converter
+80121A	LIN bus power supply: short circuit to ground
 801222	Compressor: shutdown due to missing DME enable
-801223	Kompressor: Abschaltung wegen funktionsbedingter Randbedingungen
+801223	Compressor: shutdown due to function-related boundary conditions
 801224	Compressor: shutdown due to overpressure in refrigerant circuit
 801225	Compressor: shutdown due to underpressure in refrigerant circuit
-801228	Powermanagement: Reduzierung Geblaseleistung
-80123A	Spannungsversorgung Audiobedienteil: Abschaltung wegen Uberspannung
-80123B	Spannungsversorgung Audiobedienteil: Abschaltung wegen Unterspannung
-80123C	Leiterplatte: Hardware Variante kann nicht erkannt werden
-801247	Standkuhlen: Abbruch wegen Fehler im eKMV
-801248	Standkuhlen, Erhaltungskuhlen: Abbruch, Verhinderung wegen Niedervolt-Powermanagement (Verbraucherabschaltung)
-801249	Parked cooling: Abbruch wegen Hochvoltpowermanagement (HVPM)
-80124A	Standkuhlen: Standkuhlen konnte nicht gestartet wegen Hochvoltpowermanagement (HVPM)
-80124B	Standkuhlen: Abbruch wegen ungultigem Drucksensorsignal
-80124C	Parked cooling: Abbruch wegen Kaltemittelabsperrventil
-80124D	eKMV: Abschaltung wegen Fehler im Kaltemittelabsperrventil Klima
-80124E	eKMV: Abschaltung wegen Fehler im Kaltemittelabsperrventil Hochvoltspeicher
-801251	eKMV: Abschaltung wegen Anlaufprobleme
-801252	eKMV: interner Komponentenfehler
-801253	eKMV: Leistungsreduzierung vom Kuhl- oder Heizbetrieb durch Powermanagement
-801254	Standkuhlen, Erhaltungskuhlen: Verhinderung wg. Mehrfachaktivierung zwischen zwei Fahrzyklen
-801257	Fuhler Innentemperatur (unbeluftet, solarkompensiert): Defekt erkannt
-801261	Heizung dritte Sitzreihe, PTC-Modul: Unterbrechung
-801262	Heizung dritte Sitzreihe, PTC-Modul: Kurzschluss
-801263	Heizung dritte Sitzreihe, Geblase: Kurzschluss
-801264	Heizung dritte Sitzreihe, Geblase: Unterbrechung
-801269	Standheizgerat: Unzureichender Kuhlmitteldurchfluss (Heizwasserkreislauf)
-80126A	Standheizgerat: Falsches Heizgerat (Kraftstoffvariante) verbaut
-80126B	Standheizgerat: Interner Fehler (Sensoren, Aktoren, Elektronik)
+801228	Powermanagement: reduction blower output
+80123A	Power supply audio operating unit: shutdown due to overvoltage
+80123B	Power supply audio operating unit: shutdown due to undervoltage
+80123C	Circuit board: hardware variant cannot be detected
+801247	Stationary cooling: abort due to fault in the eKMV
+801248	Stationary cooling, maintenance cooling: abort, prevention due too low-voltage power management (consumer shutdown)
+801249	Parked cooling: abort due too high-voltage power management (HVPM)
+80124A	Stationary cooling: stationary cooling could not be started due too high-voltage power management (HVPM)
+80124B	Stationary cooling: abort due to invalid pressure sensor signal
+80124C	Parked cooling: abort due to refrigerant shutoff valve
+80124D	eKMV: shutdown due to fault in the refrigerant shutoff valve of the climate control
+80124E	eKMV: shutdown due to fault in the refrigerant shutoff valve of the high-voltage battery
+801251	eKMV: shutdown due to starting problems
+801252	eKMV: internal component fault
+801253	eKMV: power reduction of cooling or heating operation by power management
+801254	Stationary cooling, maintenance cooling: prevention due to. multiple activation between two driving cycles
+801257	Sensor interior temperature (unventilated, solar compensated): defect detected
+801261	Heating third seat row, PTC module: interruption
+801262	Heating third seat row, PTC module: short circuit
+801263	Heating third seat row, blower: short circuit
+801264	Heating third seat row, blower: interruption
+801269	Auxiliary heater: insufficient coolant flow rate (heating water circuit)
+80126A	Auxiliary heater: incorrect heater (fuel variant) installed
+80126B	Auxiliary heater: internal fault (sensors, actuators, electronics)
 801372	EDH: OBD memory fault RAM
 801373	EDH: OBD memory fault EEPROM
 801374	EDH: OBD software fault, runtime monitoring
 801375	EDH: OBD software fault, watchdog
-801376	eDH: OBD Fehler in der Micro-Controller-Peripherie
-801380	EDH: interner EDH-Fehler
+801376	eDH: OBD fault in the micro controller peripherals
+801380	EDH: internal EDH fault
 801381	EDH: LIN-Timeout
-801382	EDH: OBD HV-Spannungssensor uber Betriebsbereich
-801383	EDH: OBD HV-Spannungssensor unter Betriebsbereich
-801384	EDH: Systemfehler - Kuhlmittelfluss
-801385	EDH: OBD Temperaturfuhler Platine uber Betriebsbereich
-801386	EDH: OBD Temperaturfuhler Kuhlmittel uber Betriebsbereich
+801382	EDH: OBD HV voltage sensor above operating range
+801383	EDH: OBD HV voltage sensor below operating range
+801384	EDH: system fault - coolant flow
+801385	EDH: OBD temperature sensor circuit board above operating range
+801386	EDH: OBD temperature sensor coolant above operating range
 801387	EDH: Degradation
-801388	EDH: OBD Temperaturfuhler Platine Kurzschluss zu Masse / Leitung unterbrochen
-801389	EDH: OBD Temperaturfuhler Kuhlmittel Kurzschluss zu Masse
-80138A	EDH: OBD Temperaturfuhler Kuhlmittel Kurzschluss zu Batterie / Leitung unterbrochen
+801388	EDH: OBD temperature sensor circuit board short circuit to ground / line interrupted
+801389	EDH: OBD temperature sensor coolant short circuit to ground
+80138A	EDH: OBD temperature sensor coolant short circuit to battery / line interrupted
 80138B	EDH: locking
-80138C	EDH: OBD Temperaturfuhler Platine unter Betriebsbereich
-80138D	EDH: OBD Temperaturfuhler Kuhlmittel unter Betriebsbereich
-80138E	EDH: Niederspannungsfehler/unplausible Prozessorkommunikation
-80138F	EDH: Systemfehler - unzulassige Heizanforderung
-801390	EDH: OBD Temperaturfuhler Platine Kurzschluss zu Batterie
-801391	eDH: OBD HV Spannungssensor Kurzschluss zu Masse / Leitung unterbrochen
-801392	eDH: OBD HV Spannungssensor Kurzschluss zu Batterie
-801393	eDH: OBD HV Spannungssensor offen
+80138C	EDH: OBD temperature sensor circuit board below operating range
+80138D	EDH: OBD temperature sensor coolant below operating range
+80138E	EDH: low-voltage fault/implausible processor communication
+80138F	EDH: system fault - impermissible heating request
+801390	EDH: OBD temperature sensor circuit board short circuit to battery
+801391	eDH: OBD HV voltage sensor short circuit to ground / line interrupted
+801392	eDH: OBD HV voltage sensor short circuit to battery
+801393	eDH: OBD HV voltage sensor open
 801394	EDH: OBD current sensor 2 plausibility check
-801395	eDH: OBD Stromsensor 2 offen
-801396	eDH: OBD HV Spannungssensor Plausibilisierung
+801395	eDH: OBD current sensor 2 open
+801396	eDH: OBD HV voltage sensor plausibility check
 801397	EDH: OBD current sensor 1 plausibility check
-801398	eDH: OBD Stromsensor 1 offen
-801399	eDH: OBD Stromsensor 1 unter Betriebsbereich
-80139A	eDH: OBD Stromsensor 1 uber Betriebsbereich
+801398	eDH: OBD current sensor 1 open
+801399	eDH: OBD current sensor 1 below operating range
+80139A	eDH: OBD current sensor 1 above operating range
 80139B	EDH: OBD current sensor 1 short circuit to ground / line interrupted
 80139C	EDH: OBD current sensor 1 short circuit to battery
-80139D	eDH: OBD Temperaturfuhler Platine Plausibilisierung
-80139E	eDH: OBD Temperaturfuhler Platine offen
-80139F	eDH: OBD Stromsensor 2 unter Betriebsbereich
-8013A0	eDH: OBD Stromsensor 2 uber Betriebsbereich
+80139D	eDH: OBD temperature sensor circuit board plausibility check
+80139E	eDH: OBD temperature sensor circuit board open
+80139F	eDH: OBD current sensor 2 below operating range
+8013A0	eDH: OBD current sensor 2 above operating range
 8013A1	EDH: OBD current sensor 2 short circuit to ground / line interrupted
-8013A2	nicht belegt
-8013A3	Funktionsfehler elektrischer Durchlauferhitzer
+8013A2	not occupied
+8013A3	Function fault electric instantaneous heater
 8013A4	EDH: OBD current sensor 2 short circuit to battery
 8013A5	EDH: OBD current sensor 3 short circuit to ground / line interrupted
 8013A6	EDH: OBD current sensor 3 short circuit to battery
-8013A7	eDH: OBD Temperaturfuhler Kuhlmittel offen
-8013A8	eDH: OBD Temperaturfuhler Kuhlmittel Plausibilisierung
+8013A7	eDH: OBD temperature sensor coolant open
+8013A8	eDH: OBD temperature sensor coolant plausibility check
 8013A9	EDH: OBD memory fault ROM
-8013AA	eDH: OBD Stromsensor 3 offen
-8013AB	eDH: OBD Stromsensor 3 uber Betriebsbereich
-8013AC	eDH: OBD Stromsensor 3 unter Betriebsbereich
+8013AA	eDH: OBD current sensor 3 open
+8013AB	eDH: OBD current sensor 3 above operating range
+8013AC	eDH: OBD current sensor 3 below operating range
 8013AD	EDH: OBD current sensor 3 plausibility check
 8013AE	EDH: OBD voltage sensor above MOSFETs 1 - short circuit to ground / line interrupted
 8013AF	EDH: OBD voltage sensor above MOSFETs 1 - short circuit to battery
-8013B0	EDH: OBD voltage sensor above MOSFETs 1 - offen
-8013B1	EDH: OBD voltage sensor above MOSFETs 1 - uber Betriebsbereich
-8013B2	EDH: OBD voltage sensor above MOSFETs 1 - unter Betriebsbereich
+8013B0	EDH: OBD voltage sensor above MOSFETs 1 - open
+8013B1	EDH: OBD voltage sensor above MOSFETs 1 - above operating range
+8013B2	EDH: OBD voltage sensor above MOSFETs 1 - below operating range
 8013B3	EDH: OBD voltage sensor above MOSFETs 1 - plausibility
 8013B4	EDH: OBD voltage sensor above MOSFETs 2 - short circuit to ground / line interrupted
 8013B5	EDH: OBD voltage sensor above MOSFETs 2 - short circuit to battery
-8013B6	EDH: OBD voltage sensor above MOSFETs 2 - offen
-8013B7	EDH: OBD voltage sensor above MOSFETs 2 - unter Betriebsbereich
-8013B8	EDH: OBD voltage sensor above MOSFETs 2 - uber Betriebsbereich
+8013B6	EDH: OBD voltage sensor above MOSFETs 2 - open
+8013B7	EDH: OBD voltage sensor above MOSFETs 2 - below operating range
+8013B8	EDH: OBD voltage sensor above MOSFETs 2 - above operating range
 8013B9	EDH: OBD voltage sensor above MOSFETs 2 - plausibility
 8013BA	EDH: OBD voltage sensor above MOSFETs 3 - short circuit to ground / line interrupted
 8013BB	EDH: OBD voltage sensor above MOSFETs 3 - short circuit to battery
-8013BC	EDH: OBD voltage sensor above MOSFETs 3 - offen
-8013BD	EDH: OBD voltage sensor above MOSFETs 3 - unter Betriebsbereich
-8013BE	EDH: OBD voltage sensor above MOSFETs 3 - uber Betriebsbereich
+8013BC	EDH: OBD voltage sensor above MOSFETs 3 - open
+8013BD	EDH: OBD voltage sensor above MOSFETs 3 - below operating range
+8013BE	EDH: OBD voltage sensor above MOSFETs 3 - above operating range
 8013BF	EDH: OBD voltage sensor above MOSFETs 3 - plausibility
 8013C0	EKMV: OBD board temperature sensor 1 short circuit to ground
 8013C1	EKMV: OBD board temperature sensor 1 short circuit to battery
@@ -239,140 +239,140 @@
 8013C9	EKMV: OBD board temperature sensor 2 above valid range
 8013CA	EKMV: OBD board temperature sensor 2 below valid range
 8013CB	EKMV: OBD board temperature sensor 2 plausibility
-8013CC	eKMV: OBD HV-Spannungssensor Kurzschluss zu Masse / Leitungsunterbrechung
-8013CD	eKMV: OBD HV-Spannungssensor Kurzschluss zu Batterie
-8013CE	eKMV: OBD HV-Spannungssensor Unterbrechung
-8013CF	eKMV: OBD HV-Spannungssensor Oberhalb des gultigen Wertebereiches
-8013D0	eKMV: OBD HV-Spannungssensor Unterhalb des gultigen Wertebereiches
-8013D1	eKMV: OBD HV-Spannungssensor Plausibilitat
-8013D2	eKMV: OBD Spannung am Motortreiber Kurzschluss nach Masse / Leitungsunterbrechung
-8013D3	eKMV: OBD Spannung am Motortreiber Kurzschluss nach Batterie
-8013D4	eKMV: OBD Spannung am Motortreiber Unterbrechung
-8013D5	eKMV: OBD Spannung am Motortreiber Oberhalb des gultigen Wertebereiches
-8013D6	eKMV: OBD Spannung am Motortreiber Unterhalb des gultigen Wertebereiches
-8013D7	eKMV: OBD Spannung am Motortreiber Plausibilitat
+8013CC	eKMV: OBD HV voltage sensor short circuit to ground / open circuit
+8013CD	eKMV: OBD HV voltage sensor short circuit to battery
+8013CE	eKMV: OBD HV voltage sensor interruption
+8013CF	eKMV: OBD HV voltage sensor above the valid value range
+8013D0	eKMV: OBD HV voltage sensor below the valid value range
+8013D1	eKMV: OBD HV voltage sensor plausibility
+8013D2	eKMV: OBD voltage at the motor driver short circuit to ground / open circuit
+8013D3	eKMV: OBD voltage at the motor driver short circuit to battery
+8013D4	eKMV: OBD voltage at the motor driver interruption
+8013D5	eKMV: OBD voltage at the motor driver above the valid value range
+8013D6	eKMV: OBD voltage at the motor driver below the valid value range
+8013D7	eKMV: OBD voltage at the motor driver plausibility
 8013D8	EKMV: OBD current sensor phase 1 short circuit to ground / open circuit
 8013D9	EKMV: OBD current sensor phase 1 short circuit to battery
 8013DA	EKMV: OBD current sensor phase 1 open circuit
-8013DB	eKMV: OBD Stromsensor Phase 1 Oberhalb des gultigen Wertebereiches
-8013DC	eKMV: OBD Stromsensor Phase 1 Unterhalb des gultigen Wertebereiches
-8013DD	eKMV: OBD Stromsensor Phase 1 Plausibilitat
+8013DB	eKMV: OBD current sensor phase 1 above the valid value range
+8013DC	eKMV: OBD current sensor phase 1 below the valid value range
+8013DD	eKMV: OBD current sensor phase 1 plausibility
 8013DE	EKMV: OBD current sensor phase 2 short circuit to ground / open circuit
 8013DF	EKMV: OBD current sensor phase 2 short circuit to battery
 8013E0	EKMV: OBD current sensor phase 2 open circuit
-8013E1	eKMV: OBD Stromsensor Phase 2 Oberhalb des gultigen Wertebereiches
-8013E2	eKMV: OBD Stromsensor Phase 2 Unterhalb des gultigen Wertebereiches
-8013E3	eKMV: OBD Stromsensor Phase 2 Plausibilitat
+8013E1	eKMV: OBD current sensor phase 2 above the valid value range
+8013E2	eKMV: OBD current sensor phase 2 below the valid value range
+8013E3	eKMV: OBD current sensor phase 2 plausibility
 8013E4	EKMV: OBD current sensor phase 3 short circuit to ground / open circuit
 8013E5	EKMV: OBD current sensor phase 3 short circuit to battery
 8013E6	EKMV: OBD current sensor phase 3 open circuit
-8013E7	eKMV: OBD Stromsensor Phase 3 Oberhalb des gultigen Wertebereiches
-8013E8	eKMV: OBD Stromsensor Phase 3 Unterhalb des gultigen Wertebereiches
-8013E9	eKMV: OBD Stromsensor Phase 3 Plausibilitat
+8013E7	eKMV: OBD current sensor phase 3 above the valid value range
+8013E8	eKMV: OBD current sensor phase 3 below the valid value range
+8013E9	eKMV: OBD current sensor phase 3 plausibility
 8013EA	EKMV: OBD memory fault RAM
 8013EB	EKMV: OBD memory fault ROM
 8013EC	EKMV: OBD memory fault EEPROM
 8013ED	EKMV: OBD software fault, runtime monitoring
 8013EE	EKMV: OBD software fault, watchdog
-8013EF	eKMV: OBD Fehler Micro-Controller-Peripherie
-8013F0	eKMV: OBD Stromsensor DC Kurzschluss zu Masse / Leitungsunterbrechung
-8013F1	eKMV: OBD Stromsensor DC Kurzschluss zu Batterie
-8013F2	eKMV: OBD Stromsensor DC Unterbrechung
-8013F3	eKMV: OBD Stromsensor DC Oberhalb des gultigen Wertebereiches
-8013F4	eKMV: OBD Stromsensor DC Unterhalb des gultigen Wertebereiches
-8013F5	eKMV: OBD Stromsensor DC Plausibilitat
-8013F6	Funktionsprufung eKMV (OBD)
-8013FA	Micro-Controller Peripherie Fehler (IHKA)
-8013FB	RAM Speicher Fehler (IHKA)
-8013FC	ROM/Flash Speicher Fehler (IHKA)
-8013FD	EEPROM Speicher Fehler (IHKA)
-8013FE	Software Laufzeitfehler (IHKA)
-8013FF	Software Watchdogfehler (IHKA)
+8013EF	eKMV: OBD fault micro controller peripherals
+8013F0	eKMV: OBD current sensor DC short circuit to ground / open circuit
+8013F1	eKMV: OBD current sensor DC short circuit to battery
+8013F2	eKMV: OBD current sensor DC interruption
+8013F3	eKMV: OBD current sensor DC above the valid value range
+8013F4	eKMV: OBD current sensor DC below the valid value range
+8013F5	eKMV: OBD current sensor DC plausibility
+8013F6	Function check eKMV (OBD)
+8013FA	Micro controller peripherals fault (IHKA)
+8013FB	RAM memory fault (IHKA)
+8013FC	ROM/flash memory fault (IHKA)
+8013FD	EEPROM memory fault (IHKA)
+8013FE	Software runtime fault (IHKA)
+8013FF	Software watchdog fault (IHKA)
 E7041E	IuK-CAN Control Module Bus OFF
 E70BFF	Dummy fault memory entry in network fault range, for test purposes only
-E70C1E	AC-LIN: Motor Entfrostung antwortet nicht
-E70C20	AC-LIN: Motor Beluftung links mitte antwortet nicht
-E70C21	AC-LIN: Motor Beluftung rechts mitte antwortet nicht
-E70C23	AC-LIN: Motor Fussraum oder Fussraum links antwortet nicht
-E70C24	AC-LIN: Motor Fussraum rechts antwortet nicht
-E70C25	AC-LIN: Motor Fussraum hinten links antwortet nicht
-E70C26	AC-LIN: Motor Fussraum hinten rechts antwortet nicht
-E70C27	AC-LIN: Motor Schichtung vorn links antwortet nicht
-E70C28	AC-LIN: Motor Schichtung vorn rechts antwortet nicht
-E70C29	AC-LIN: Motor Schichtung hinten links antwortet nicht
-E70C2A	AC-LIN: Motor Schichtung hinten rechts antwortet nicht
-E70C2B	AC-LIN: Motor Staudruck antwortet nicht
-E70C2C	AC-LIN: Motor Frischluft-Umluft antwortet nicht
-E70C2D	AC-LIN: Geblaseendstufe antwortet nicht
-E70C2E	AC-LIN: Elektrischer Zuheizer antwortet nicht
-E70C2F	AC-LIN: Standheizung antwortet nicht
-E70C30	AC-LIN: eKMV antwortet nicht
-E70C31	eKMV: Abschaltung wegen LIN-Kommunikationsfehler
-E70C32	AC-LIN: Heizung dritte Sitzreihe antwortet nicht
-E70C3A	AC-LIN: EDH antwortet nicht
+E70C1E	AC-LIN: motor defrosting not responding
+E70C20	AC-LIN: motor ventilation left centre not responding
+E70C21	AC-LIN: motor ventilation right centre not responding
+E70C23	AC-LIN: motor footwell or footwell left not responding
+E70C24	AC-LIN: motor footwell right not responding
+E70C25	AC-LIN: motor footwell rear left not responding
+E70C26	AC-LIN: motor footwell rear right not responding
+E70C27	AC-LIN: motor stratification front left not responding
+E70C28	AC-LIN: motor stratification front right not responding
+E70C29	AC-LIN: motor stratification rear left not responding
+E70C2A	AC-LIN: motor stratification rear right not responding
+E70C2B	AC-LIN: motor ram pressure not responding
+E70C2C	AC-LIN: motor fresh air recirculated air not responding
+E70C2D	AC-LIN: blower output stage not responding
+E70C2E	AC-LIN: electric auxiliary heater not responding
+E70C2F	AC-LIN: auxiliary heater not responding
+E70C30	AC-LIN: eKMV not responding
+E70C31	eKMV: shutdown due to LIN communication fault
+E70C32	AC-LIN: heating third seat row not responding
+E70C3A	AC-LIN: EDH not responding
 E71400	Message (0x2CA, outside temperature): failure
 E71401	Message (0x202, dimming): failure
 E71402	Message (0x3F9, powertrain data 2): failure
-E71403	Message (0x330, Kilometerstand/Reichweite): failure
+E71403	Message (0x330, mileage/range, Kilometerstand/Reichweite): failure
 E71404	Message (0x12F, terminals): failure
 E71405	Message (0x393, LCD brightness control): failure
 E71406	Message (0x3B3, power management consumer control): failure
-E71407	Message (0x3D3, Status Solarsensor): failure
+E71407	Message (0x3D3, solar sensor status, Status Solarsensor): failure
 E71408	Message (0x22A, Status BFS): failure
-E71409	Botschaft (0x2D2 Status Druck Kaltekreislauf): Ausfall
+E71409	Message (0x2D2 refrigerant circuit pressure status, Status Druck Kaltekreislauf): failure
 E7140A	Message (0x232, Status FAS): failure
-E7140B	Message (0x2D1, Status Beschlag Scheibe V): failure
-E7140C	Message (0x23E, Status Klima Fond): failure
+E7140B	Message (0x2D1, front window fogging status, Status Beschlag Scheibe V): failure
+E7140C	Message (0x23E, rear climate control status, Status Klima Fond): failure
 E7140E	Message (0x2D0, Status Sensor AUC): failure
-E7140F	Message (0x3FA, Status Soll Klima Fond): failure
-E71410	Message (0x2D6, Status Ventil Klimakompressor): failure
-E71411	Botschaft (0x2CF, Status Zusatzwasserpumpe): Ausfall
-E71412	Botschaft (0x2C2, Temperatur Ist Fond): Ausfall
-E71413	Message (0x0A5, Drehmoment Kurbelwelle 1): failure
+E7140F	Message (0x3FA, target rear climate control status, Status Soll Klima Fond): failure
+E71410	Message (0x2D6, A/C compressor valve status, Status Ventil Klimakompressor): failure
+E71411	Message (0x2CF, auxiliary water pump status, Status Zusatzwasserpumpe): failure
+E71412	Message (0x2C2, actual rear temperature, Temperatur Ist Fond): failure
+E71413	Message (0x0A5, crankshaft torque 1, Drehmoment Kurbelwelle 1): failure
 E71414	Message (0x1A1, vehicle speed): failure
 E71415	Message (0x3FB, powertrain data 1): failure
-E71416	Botschaft (0x1B9, Warmemanagement Motorsteuerung): Ausfall
+E71416	Message (0x1B9, engine control heat management, Warmemanagement Motorsteuerung): failure
 E71417	Signal (outside temperature in 0x2CA): received invalid
 E71418	Signal (lighting switch control in 0x202): received invalid
 E71419	Signal (vehicle drive status in 0x3F9): received invalid
 E7141A	Signal (drive motor temperature in 0x3F9): received invalid
-E7141B	Signal (Status_Klemme in 0x12F): ungultig empfangen
-E7141C	Signal (Status_Solarsensor_BF in 0x3D3): ungultig empfangen
-E7141D	Signal (Status_Solarsensor_FA in 0x3D3): ungultig empfangen
-E7141E	Signal (Status_Sitzheizung_BF in 0x22A): ungultig empfangen
-E7141F	Signal (Status_Sitzklima_BF in 0x22A): ungultig empfangen
-E71420	Signal (Daten_Drucksensor_Kaltekreislauf in 0x2D2): ungultig empfangen
-E71421	Signal (Status_Sitzheizung_FA in 0x232): ungultig empfangen
-E71422	Signal (Status_Sitzklima_FA in 0x232): ungultig empfangen
-E71423	Signal (Daten_Beschlag_Scheibe_V in 0x2D1): ungultig empfangen
-E71424	Signal (Status_AC_Fond in 0x23E): ungultig empfangen
-E71425	Signal (Bedienung_Schichtung_FAH in 0x23E): ungultig empfangen
-E71426	Signal (Bedienung_Schichtung_BFH in 0x23E): ungultig empfangen
-E71429	Signal (Daten_Sensor_AUC in 0x2D0): ungultig empfangen
-E7142A	Signal (Temperatur_Soll_BFH in 0x3FA): ungultig empfangen
-E7142B	Signal (Temperatur_Soll_FAH in 0x3FA): ungultig empfangen
-E7142C	Signal (Status_Klima_Kompressor_Kupplung in 0x2D6): ungultig empfangen
-E7142D	Signal (Status_Zusatzwasserpumpe in 0x2CF): ungultig empfangen
-E7142E	Signal (Temperatur_Beluftung_FAH in 0x2C2): ungultig empfangen
-E7142F	Signal (Temperatur_Beluftung_BFH in 0x2C2): ungultig empfangen
-E71431	Signal (Ist_Drehzahl_Motor_Kurbelwelle in 0x0A5): ungultig empfangen
-E71432	Signal (Geschwindigkeit_Fahrzeug_Schwerpunkt in 0x1A1): ungultig empfangen
-E71433	Signal (Ziel_LCD_Leuchtdichte in 0x393): ungultig empfangen
-E71434	Signal (Dampfung_LCD_Leuchtdichte in 0x393): ungultig empfangen
+E7141B	Signal (terminal status, Status_Klemme in 0x12F): invalid received
+E7141C	Signal (front passenger solar sensor status, Status_Solarsensor_BF in 0x3D3): invalid received
+E7141D	Signal (driver solar sensor status, Status_Solarsensor_FA in 0x3D3): invalid received
+E7141E	Signal (front passenger seat heating status, Status_Sitzheizung_BF in 0x22A): invalid received
+E7141F	Signal (front passenger seat climate control status, Status_Sitzklima_BF in 0x22A): invalid received
+E71420	Signal (refrigerant circuit pressure sensor data, Daten_Drucksensor_Kaltekreislauf in 0x2D2): invalid received
+E71421	Signal (driver seat heating status, Status_Sitzheizung_FA in 0x232): invalid received
+E71422	Signal (driver seat climate control status, Status_Sitzklima_FA in 0x232): invalid received
+E71423	Signal (front window fogging data, Daten_Beschlag_Scheibe_V in 0x2D1): invalid received
+E71424	Signal (rear A/C status, Status_AC_Fond in 0x23E): invalid received
+E71425	Signal (rear driver's side stratification operation, Bedienung_Schichtung_FAH in 0x23E): invalid received
+E71426	Signal (rear passenger side stratification operation, Bedienung_Schichtung_BFH in 0x23E): invalid received
+E71429	Signal (AUC sensor data, Daten_Sensor_AUC in 0x2D0): invalid received
+E7142A	Signal (rear passenger side target temperature, Temperatur_Soll_BFH in 0x3FA): invalid received
+E7142B	Signal (rear driver's side target temperature, Temperatur_Soll_FAH in 0x3FA): invalid received
+E7142C	Signal (A/C compressor clutch status, Status_Klima_Kompressor_Kupplung in 0x2D6): invalid received
+E7142D	Signal (auxiliary water pump status, Status_Zusatzwasserpumpe in 0x2CF): invalid received
+E7142E	Signal (rear driver's side ventilation temperature, Temperatur_Beluftung_FAH in 0x2C2): invalid received
+E7142F	Signal (rear passenger side ventilation temperature, Temperatur_Beluftung_BFH in 0x2C2): invalid received
+E71431	Signal (actual engine crankshaft speed, Ist_Drehzahl_Motor_Kurbelwelle in 0x0A5): invalid received
+E71432	Signal (vehicle speed at centre of gravity, Geschwindigkeit_Fahrzeug_Schwerpunkt in 0x1A1): invalid received
+E71433	Signal (target LCD luminance, Ziel_LCD_Leuchtdichte in 0x393): invalid received
+E71434	Signal (LCD luminance damping, Dampfung_LCD_Leuchtdichte in 0x393): invalid received
 E71435	Signal (consumer power control in 0x3B3): received invalid
-E71436	Signal (Steuerung_Standverbraucher in 0x3B3): ungultig empfangen
-E71437	Signal (Steuerung_Leistung_Sonderverbraucher in 0x3B3): ungultig empfangen
-E71438	Signal Status_Warmestrom_DME in 0x1B9): ungultig empfangen
+E71436	Signal (stationary load control, Steuerung_Standverbraucher in 0x3B3): invalid received
+E71437	Signal (special load power control, Steuerung_Leistung_Sonderverbraucher in 0x3B3): invalid received
+E71438	Signal heat flow DME status, Status_Warmestrom_DME in 0x1B9): invalid received
 E71439	Message (0x3A0, vehicle condition): failure
-E7143A	Botschaft (0x38C, Steuerung Klimakompressor): Ausfall
-E7143B	Signal (Freigabe_Klimakompressor in 0x38C): ungultig empfangen
-E7143C	Signal (Leistung_Klimakompressor_Maximal in 0x38C): ungultig empfangen
-E7143D	Message (0x1FA, Status Hochvoltspeicher 1): failure
-E7143E	Signal (Ist_Temperatur_Warmetauscher_Hochvoltspeicher in 0x1FA): ungultig empfangen
-E7143F	Signal (Anforderung_Kuhlung_Hochvoltspeicher in 0x1FA): ungultig empfangen
-E71440	Botschaft (0x389, Status Ventil Hochvoltbatterie-Kuhlung): Ausfall
-E71441	Signal (Status_Kalteabsperrventil_Klima in 0x389): ungultig empfangen
+E7143A	Message (0x38C, A/C compressor control, Steuerung Klimakompressor): failure
+E7143B	Signal (A/C compressor enable, Freigabe_Klimakompressor in 0x38C): invalid received
+E7143C	Signal (maximum A/C compressor power, Leistung_Klimakompressor_Maximal in 0x38C): invalid received
+E7143D	Message (0x1FA, high-voltage battery status 1, Status Hochvoltspeicher 1): failure
+E7143E	Signal (actual high-voltage battery heat exchanger temperature, Ist_Temperatur_Warmetauscher_Hochvoltspeicher in 0x1FA): invalid received
+E7143F	Signal (high-voltage battery cooling request, Anforderung_Kuhlung_Hochvoltspeicher in 0x1FA): invalid received
+E71440	Message (0x389, high-voltage battery cooling valve status, Status Ventil Hochvoltbatterie-Kuhlung): failure
+E71441	Signal (climate control refrigerant shutoff valve status, Status_Kalteabsperrventil_Klima in 0x389): invalid received
 E71448	Message (0x30B, Status Motor Start Auto): failure
-E71449	Signal (Status_Funktion_MSA in 0x30B): ungultig empfangen
-E7144D	Signal (Daten_Temperatur_Scheibe_V in 0x2D1): ungultig empfangen
+E71449	Signal (MSA function status, Status_Funktion_MSA in 0x30B): invalid received
+E7144D	Signal (front window temperature data, Daten_Temperatur_Scheibe_V in 0x2D1): invalid received
 FFFFFF	Unknown fault location

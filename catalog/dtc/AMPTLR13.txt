@@ -1,5 +1,5 @@
-023700	Energiesparmode aktiv
-02FF37	Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
+023700	Energy saving mode active
+02FF37	Fault memory entry in component fault range, for test purposes only
 B7F481	Coding: control unit not coded
 B7F482	Coding: error occurred during coding
 B7F483	Coding: data signature invalid
@@ -7,40 +7,40 @@ B7F484	Coding: coding does not match the vehicle
 B7F485	Coding: implausible data during transaction
 B7F490	Internal control unit fault, software
 B7F491	Internal control unit fault, hardware
-B7F492	Ungultige Codierdaten
-B7F4A0	Gerate-Hardware: Temperatur ubersteigt kritische Schwelle
-B7F4A1	Fehler Lautsprecherkanal links vorne (Mitteltoner, wenn getrennt angesteuert) (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4A2	Fehler Lautsprecherkanal rechts vorne (Mitteltoner, wenn getrennt angesteuert) (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4A3	Fehler Lautsprecherkanal Center vorne (Mitteltoner, wenn getrennt angesteuert) (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4A4	Fehler Lautsprecherkanal Ture hinten links (Mitteltoner, wenn getrennt angesteuert) (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4A5	Fehler Lautsprecherkanal Ture hinten rechts (Mitteltoner, wenn getrennt angesteuert) (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4A6	Fehler Lautsprecherkanal links hinten (Mitteltoner, wenn getrennt angesteuert) (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4A7	Fehler Lautsprecherkanal rechts hinten (Mitteltoner, wenn getrennt angesteuert) (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4A8	Fehler Lautsprecherkanal Bass vorne links (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4A9	Fehler Lautsprecherkanal Bass vorne rechts (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4AC	Fehler Lautsprecherkanal Center hinten (Mitteltoner, wenn getrennt angesteuert) (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4AD	Fehler Lautsprecherkanal Hochtoner links vorne (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4AE	Fehler Lautsprecherkanal Hochtoner rechts vorne (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4AF	Fehler Lautsprecherkanal Hochtoner Center vorne (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4B0	Fehler Lautsprecherkanal Hochtoner Ture hinten links (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4B1	Fehler Lautsprecherkanal Hochtoner Ture hinten rechts (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4B2	Fehler Lautsprecherkanal Hochtoner hinten links (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4B3	Fehler Lautsprecherkanal Hochtoner hinten rechts (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
-B7F4B4	Fehler Lautsprecherkanal Hochtoner Center hinten (Leitungsunterbrechung oder Kurzschluss nach Masse oder Plus)
+B7F492	Invalid coding data
+B7F4A0	Device hardware: temperature exceeds critical threshold
+B7F4A1	Fault loudspeaker channel left front (midrange speaker, when activated separately) (open circuit or short circuit to ground or positive)
+B7F4A2	Fault loudspeaker channel right front (midrange speaker, when activated separately) (open circuit or short circuit to ground or positive)
+B7F4A3	Fault loudspeaker channel centre front (midrange speaker, when activated separately) (open circuit or short circuit to ground or positive)
+B7F4A4	Fault loudspeaker channel door rear left (midrange speaker, when activated separately) (open circuit or short circuit to ground or positive)
+B7F4A5	Fault loudspeaker channel door rear right (midrange speaker, when activated separately) (open circuit or short circuit to ground or positive)
+B7F4A6	Fault loudspeaker channel left rear (midrange speaker, when activated separately) (open circuit or short circuit to ground or positive)
+B7F4A7	Fault loudspeaker channel right rear (midrange speaker, when activated separately) (open circuit or short circuit to ground or positive)
+B7F4A8	Fault loudspeaker channel bass front left (open circuit or short circuit to ground or positive)
+B7F4A9	Fault loudspeaker channel bass front right (open circuit or short circuit to ground or positive)
+B7F4AC	Fault loudspeaker channel centre rear (midrange speaker, when activated separately) (open circuit or short circuit to ground or positive)
+B7F4AD	Fault loudspeaker channel tweeter left front (open circuit or short circuit to ground or positive)
+B7F4AE	Fault loudspeaker channel tweeter right front (open circuit or short circuit to ground or positive)
+B7F4AF	Fault loudspeaker channel tweeter centre front (open circuit or short circuit to ground or positive)
+B7F4B0	Fault loudspeaker channel tweeter door rear left (open circuit or short circuit to ground or positive)
+B7F4B1	Fault loudspeaker channel tweeter door rear right (open circuit or short circuit to ground or positive)
+B7F4B2	Fault loudspeaker channel tweeter rear left (open circuit or short circuit to ground or positive)
+B7F4B3	Fault loudspeaker channel tweeter rear right (open circuit or short circuit to ground or positive)
+B7F4B4	Fault loudspeaker channel tweeter centre rear (open circuit or short circuit to ground or positive)
 B7F4B5	Connection amplifier to microphone 1: open circuit
 B7F4B6	Connection amplifier to microphone 1: short circuit to positive
 B7F4B7	Connection amplifier to microphone 1: short circuit to ground
-B7F4BC	Kein RADON-Signal obwohl Motor lauft
-B7F4BD	Pegel auf ASD-Eingang obwohl Motor nicht lauft
-B7F4BF	Inszenierung Licht 1: Kurzschluss nach Masse
-B7F4C1	Inszenierung Licht 2: Kurzschluss nach Masse
-B7F4E0	Logikteil: undervoltage detected
-B7F4E1	Lastteil: undervoltage detected
-B7F4E2	Logikteil: overvoltage detected
-B7F4E3	Lastteil: overvoltage detected
-D6C43F	Empfangerknoten: hat Nachricht nicht abgenommen; Puffer voll
+B7F4BC	No RADON signal although engine running
+B7F4BD	Level at ASD input although engine not running
+B7F4BF	Light staging 1: short circuit to ground
+B7F4C1	Light staging 2: short circuit to ground
+B7F4E0	Logic section: undervoltage detected
+B7F4E1	Load section: undervoltage detected
+B7F4E2	Logic section: overvoltage detected
+B7F4E3	Load section: overvoltage detected
+D6C43F	Receiver node: has not accepted message; buffer full
 D6C440	Monitoring circuit triggered a reset
 D6C442	Transceiver module (FOT): temperature exceeds critical threshold
 D6C445	Reset INIC
-D6CBFF	Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
+D6CBFF	Fault memory entry in network fault range, for test purposes only
 FFFFFF	Unknown fault location

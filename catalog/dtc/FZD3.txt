@@ -1,23 +1,23 @@
-025600	Energiesparmode aktiv
-02FF56	Diagnosemaster Test-DTC Applikation
+025600	Energy saving mode active
+02FF56	Diagnosis master test DTC application
 030200	SHD, open relay, output voltage missing: stuck relay or fuse defective or short circuit to ground
 030201	SHD, close relay, no output voltage: stuck relay or fuse defective or short circuit to ground
 030202	SHD, open relay: short circuit to battery voltage or stuck relay
 030203	SHD, close relay: short circuit to battery voltage or stuck relay
-030205	SHD, Hallelement A: Hall element defective or open circuit
-030206	SHD, Hallelement B: Hall element defective or open circuit
+030205	SHD, Hall element A: Hall element defective or open circuit
+030206	SHD, Hall element B: Hall element defective or open circuit
 030207	SHD, Hall elements A and B: motor unit defective or open circuit
 030209	SHD, Hall elements A and B: short circuit between supply lines or motor unit defective
-03020A	SHD, Hallelement A: short circuit to ground
-03020B	SHD, Hallelement B: short circuit to ground
-03020C	SHD, Hallelement A: short circuit to battery voltage
-03020D	SHD, Hallelement B: short circuit to battery voltage
-03020E	SHD, Hallelement A: open circuit
-03020F	SHD, Hallelement B: open circuit
-030210	SHD, Hallelemente zeigen fallsche Drehrichtung: Verpolung Stecker oder Kabelbaum
+03020A	SHD, Hall element A: short circuit to ground
+03020B	SHD, Hall element B: short circuit to ground
+03020C	SHD, Hall element A: short circuit to battery voltage
+03020D	SHD, Hall element B: short circuit to battery voltage
+03020E	SHD, Hall element A: open circuit
+03020F	SHD, Hall element B: open circuit
+030210	SHD, Hall elements indicate incorrect direction of rotation: reverse polarity connector or wiring harness
 030212	SHD: activation timeout, no blockage detection
 030213	SHD: position incorrect, normalisation lost
-030215	SHD: ungultige Kennlinie, not normalised
+030215	SHD: invalid characteristic curve, not normalised
 030216	SHD: no engine start due to overtemperature
 030217	SHD: motor operation interrupted due to overtemperature
 030218	SHD: no engine start due to overvoltage/undervoltage
@@ -28,117 +28,117 @@
 030281	ESH, close relay, no output voltage: stuck relay or fuse defective or short circuit to ground
 030282	ESH, open relay: short circuit to battery voltage or stuck relay
 030283	ESH, close relay: short circuit to battery voltage or stuck relay
-030285	ESH, Hallelement A: Hall element defective or open circuit
-030286	ESH, Hallelement B: Hall element defective or open circuit
+030285	ESH, Hall element A: Hall element defective or open circuit
+030286	ESH, Hall element B: Hall element defective or open circuit
 030287	ESH, Hall elements A and B: motor unit defective or open circuit
 030289	ESH, Hall elements A and B: short circuit between supply lines or motor unit defective
-03028A	ESH, Hallelement A: short circuit to ground
-03028B	ESH, Hallelement B: short circuit to ground
-03028C	ESH, Hallelement A: short circuit to battery voltage
-03028D	ESH, Hallelement B: short circuit to battery voltage
-03028E	ESH, Hallelement A: open circuit
-03028F	ESH, Hallelement B: open circuit
+03028A	ESH, Hall element A: short circuit to ground
+03028B	ESH, Hall element B: short circuit to ground
+03028C	ESH, Hall element A: short circuit to battery voltage
+03028D	ESH, Hall element B: short circuit to battery voltage
+03028E	ESH, Hall element A: open circuit
+03028F	ESH, Hall element B: open circuit
 030290	ESH, Hall elements indicate wrong direction of rotation: connector or wiring harness polarity reversed
 030292	ESH: activation timeout, no blockage detection
-030293	ESH: Ungultige Position, Normierungsverlust
-030295	ESH: ungultige Kennlinie, not normalised
+030293	ESH: invalid position, loss of standardisation
+030295	ESH: invalid characteristic curve, not normalised
 030296	ESH: no engine start due to overtemperature
 030297	ESH: motor operation interrupted due to overtemperature
 030298	ESH: no engine start due to overvoltage/undervoltage
 03029C	ESH: no initialisation due to invalid boundary conditions
-801A00	Diebstahlwarnanlage, Ultraschallsensorik: ein oder zwei Kanale defekt
-801A01	Diebstahlwarnanlage: LED oder Leitung LED Kurzschluss nach Plus
-801A02	Kodierdaten: control unit is not coded
-801A03	Schiebe-Hebe-Dach: Bedienschalter: unzulassige Kombination der Schaltereingange
-801A04	Kodierdaten: checksum fault
-801A05	Kodierdaten: Fehler wahrend Codierdaten-Transaktion aufgetreten
-801A06	Kodierdaten: Signatur uber Nettocodierdaten ungultig
-801A07	Kodierdaten: Steuergerat ist nicht fur das Fahrzeug kodiert in welchem es verbaut ist
+801A00	Anti-theft alarm system, ultrasonic sensors: one or two channels defective
+801A01	Anti-theft alarm system: LED or line LED short circuit to positive
+801A02	Coding data: control unit is not coded
+801A03	Sliding-Hebe-roof: operating switch: impermissible combination of the switch inputs
+801A04	Coding data: checksum fault
+801A05	Coding data: fault occurred during coding data transaction
+801A06	Coding data: signature via net coding data invalid
+801A07	Coding data: control unit is not coded for the vehicle in which it is installed
 801A08	Coding data: data sent during a coding data transaction are implausible
 801A0A	EEPROM: write error
-801A0B	EEPROM: Lesefehler
-801A0C	EEPROM: Fehler Ablaufsteuerung
-801A0D	EEPROM: Loschfehler
-801A0E	EEPROM: Schreibfehler alle Blocke schreiben
-801A0F	EEPROM: Lesefehler alle Blocke lesen
-801A10	EEPROM: ID ungultig
-801A22	Leselicht vorn rechts: Kurzschluss nach Masse
-801A24	Leselicht vorn links: Kurzschluss nach Masse
+801A0B	EEPROM: read error
+801A0C	EEPROM: fault sequence control
+801A0D	EEPROM: erase error
+801A0E	EEPROM: write error all blocks writing
+801A0F	EEPROM: read error all blocks reading
+801A10	EEPROM: ID invalid
+801A22	Reading light front right: short circuit to ground
+801A24	Reading light front left: short circuit to ground
 801A26	Reading light rear right: short circuit to ground
-801A27	Reading light rear right: broken wire or bulb defective
-801A28	Reading light rear left: broken wire or bulb defective
+801A27	Reading light rear right: open circuit or bulb defective
+801A28	Reading light rear left: open circuit or bulb defective
 801A29	Reading light rear left: short circuit to ground
-801A2A	Make-Up Beleuchtung vorne rechts: Kurzschluss nach Masse
-801A2C	Make-Up Beleuchtung vorne links: Kurzschluss nach Masse
-801A2E	Make-Up Beleuchtung hinten rechts: Kurzschluss nach Masse
-801A30	Make-Up Beleuchtung hinten links: Kurzschluss nach Masse
-801A32	Schiebe-Hebe-Dach, Bedienschalter: Taster hangt
-801A33	Leselicht vorn links: Taster hangt
-801A34	Leselicht vorn rechts: Taster hangt
-801A35	Leselicht hinten links: Taster hangt
-801A36	Leselicht hinten rechts: Taster hangt
-801A37	Programmspeicher: checksum fault
+801A2A	Make-Up lighting front right: short circuit to ground
+801A2C	Make-Up lighting front left: short circuit to ground
+801A2E	Make-Up lighting rear right: short circuit to ground
+801A30	Make-Up lighting rear left: short circuit to ground
+801A32	Sliding-Hebe-roof, operating switch: button stuck
+801A33	Reading light front left: button stuck
+801A34	Reading light front right: button stuck
+801A35	Reading light rear left: button stuck
+801A36	Reading light rear right: button stuck
+801A37	Program memory: checksum fault
 801A38	Undervoltage
 801A39	Overvoltage
-801A3A	DWA-Alarm, Details im Alarmspeicher
-801A4A	Deaktivierung IRS und Neigungsgeber per Kundenfunktion
-801A4B	SINE: Externe Versorgung Unterspannung
-801A4C	SINE: Interne Versorgung Unterspannung
-801A4D	SINE: EEPROM fehlerhaft
-801A4E	SINE: Aktiver Schutz fehlerhaft
-801A4F	SINE: Aufweckzeit fehlerhaft
-801A50	SINE: Sirenenschaltkreis defekt
-801A51	SINE: Neigungsgeber defekt
-801A52	SINE: Kodierdaten Schreibfehler
-801A53	SINE: Kodierdaten Lesefehler
-801A54	Diebstahlwarnanlage: DWA-LED: short circuit to ground
-801A55	Abschaltung Lasten wegen Ubertemperatur
-801A56	Temperatursensor 1 defekt
-801A57	Temperatursensor 2 defekt
-801A58	LIN-Bus Kurzschluss nach Masse
-801A59	Leselicht vorn links: Taster toggelt
-801A5A	Leselicht vorn rechts: Taster toggelt
-801A5B	Leselicht hinten links: Taster toggelt
-801A5C	Leselicht hinten rechts: Taster toggelt
-801A5D	CAN-Eingangssignal ST_STSR_ENB per Diagnose ubersteuert
-801A5E	SHD: Schlafbereitschaft per Diagnose abgeschaltet
-801A5F	SHD: Thermoschutz per Diagnose abgeschaltet
-801A60	ESH: Thermoschutz per Diagnose abgeschaltet
-801A61	SHD: Freigabe des Panikmodus per Diagnose erzwungen
-801A62	SHD: Einklemmschutz per Diagnose abgeschaltet
-801A63	ESH: Einklemmschutz per Diagnose abgeschaltet
+801A3A	DWA-Alarm, details in alarm memory
+801A4A	Deactivation of IRS and inclination sensor by customer function
+801A4B	SINE: external supply undervoltage
+801A4C	SINE: internal supply undervoltage
+801A4D	SINE: EEPROM faulty
+801A4E	SINE: active protection faulty
+801A4F	SINE: wake-up time faulty
+801A50	SINE: siren circuit defective
+801A51	SINE: inclination sensor defective
+801A52	SINE: coding data write error
+801A53	SINE: coding data read error
+801A54	Anti-theft alarm system: DWA-LED: short circuit to ground
+801A55	Shutdown of loads due to overtemperature
+801A56	Temperature sensor 1 defective
+801A57	Temperature sensor 2 defective
+801A58	LIN bus short circuit to ground
+801A59	Reading light front left: button toggles
+801A5A	Reading light front right: button toggles
+801A5B	Reading light rear left: button toggles
+801A5C	Reading light rear right: button toggles
+801A5D	CAN input signal ST_STSR_ENB overridden by diagnosis
+801A5E	SHD: sleep readiness per diagnosis switched off
+801A5F	SHD: thermal protection per diagnosis switched off
+801A60	ESH: thermal protection per diagnosis switched off
+801A61	SHD: enable of panic mode forced by diagnosis
+801A62	SHD: anti-trap protection switched off by diagnosis
+801A63	ESH: anti-trap protection switched off by diagnosis
 DE8468	Body-CAN Control Module Bus OFF
-DE8BFF	Diagnosemaster Test-DTC Netzwerk
+DE8BFF	Diagnosis master test DTC network
 DE8C5E	LIN Sine, communication error
 DE9400	Message (2CA, outside temperature): failure
 DE9403	Message (256, Challenge Passive Access): failure
 DE9406	Message (3F9, powertrain data 2): failure
 DE9409	Message (202, dimming): failure
-DE940C	Message (388, Fahrzeugtyp): failure
+DE940C	Message (388, vehicle type, Fahrzeugtyp): failure
 DE940F	Message (3A0, vehicle condition): failure
 DE9412	Message (1A1, vehicle speed): failure
 DE9415	Message (12F, terminals): failure
-DE9418	Message (3D6, Konfiguration DWA CKM): failure
-DE941B	Botschaft (3AC, Nachlaufzeit Klemme 30 fehlergesteuert): Ausfall
-DE941E	Message (3B8, Position Fenterheber BFT): failure
-DE9421	Message (3B9, Position Fenterheber BFTH): failure
-DE9424	Message (3B6, Position Fenterheber FAT): failure
-DE9427	Message (3B7, Position Fenterheber FATH): failure
-DE942A	Message (226, Regensensor Wischergeschwindigkeit): failure
+DE9418	Message (3D6, DWA CKM configuration, Konfiguration DWA CKM): failure
+DE941B	Message (3AC, fault-controlled terminal 30 after-run time, Nachlaufzeit Klemme 30 fehlergesteuert): failure
+DE941E	Message (3B8, power window position front passenger, BFT): failure
+DE9421	Message (3B9, power window position rear passenger, BFTH): failure
+DE9424	Message (3B6, power window position driver, FAT): failure
+DE9427	Message (3B7, power window position rear driver side, FATH): failure
+DE942A	Message (226, rain sensor/wiper speed, Regensensor Wischergeschwindigkeit): failure
 DE942D	Message (328, relative time): failure
-DE9430	Systemzeit fur DEM konnte nicht initialisiert werden (keine Systemzeit empfangen)
+DE9430	System time for DEM could not be initialised (no system time received)
 DE9433	Message (23A, radio key status): failure
-DE9436	Message (32E, Status Klima Interne Regelinfo): failure
-DE9439	Message (2F0, Status Klima Standfunktion): failure
-DE943C	Botschaft (0F2, Status Zentralverriegelung): Ausfall
-DE943F	Botschaft (284, Steuerung Fernstart Sicherheitsfahrzeug): Ausfall
-DE9442	Botschaft (26E, Steuerung FH/SHD Zentrale (Komfort)): Ausfall
-DE9445	Botschaft (2F6, Steuerung Licht): Ausfall
-DE9448	Message (2F8, Uhrzeit/Datum): failure
+DE9436	Message (32E, climate control internal control information status, Status Klima Interne Regelinfo): failure
+DE9439	Message (2F0, stationary climate control function status, Status Klima Standfunktion): failure
+DE943C	Message (0F2, central locking status, Status Zentralverriegelung): failure
+DE943F	Message (284, security vehicle remote start control, Steuerung Fernstart Sicherheitsfahrzeug): failure
+DE9442	Message (26E, power window/sunroof central unit control, Steuerung FH/SHD Zentrale (comfort)): failure
+DE9445	Message (2F6, light control, Steuerung Licht): failure
+DE9448	Message (2F8, time/date, Uhrzeit/Datum): failure
 DE944B	Message (2FC, central locking and door/flap status): failure
-DE944C	Message (242, Status Klima Front): failure
+DE944C	Message (242, front climate control status, Status Klima Front): failure
 DE944E	Message (97, Status Precrash Master): failure
 DE9450	Message (97, CRC error in Status Precrash Master): failure
-DE9451	Botschaft (19B, Status Steuerung Crash): Ausfall
-DE9453	Botschaft (19B, CRC error in Steuerung Crash): Ausfall
+DE9451	Message (19B, crash control status, Status Steuerung Crash): failure
+DE9453	Message (19B, CRC error in crash control, Steuerung Crash): failure
 FFFFFF	Unknown fault location

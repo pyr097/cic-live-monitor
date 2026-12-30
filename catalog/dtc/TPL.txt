@@ -1,36 +1,36 @@
-026100	Energiesparmode aktiv
+026100	Energy saving mode active
 026108	Coding: control unit is not coded
 026109	Coding: error occurred during coding data transaction
 02610A	Coding: coding data signature invalid
 02610B	Coding: coding data do not match the vehicle
 02610C	Coding: implausible data during coding data transaction
 02FF61	Dummy fault memory entry in component fault range, for test purposes only
-B7F30D	Keine Kommunikation mit GPS-Empfanger
+B7F30D	No communication with GPS receiver
 B7F311	No access to internal SIM card
-B7F313	SIM-Karte gesperrt
+B7F313	SIM card locked
 B7F318	Emergency call LED fault
-B7F319	Notruf-Taster: short circuit
-B7F31A	Notruf-Taster: open circuit
-B7F31B	Mikrofon 1: short circuit to positive
+B7F319	Emergency call button: short circuit
+B7F31A	Emergency call button: open circuit
+B7F31B	Microphone 1: short circuit to positive
 B7F320	Hardware Reset
 B7F321	Software Reset
 B7F323	Airbag alive signal faulty
-B7F324	Notruf-Lautsprecher: short circuit to positive
-B7F325	Notruf-Lautsprecher: open circuit
-B7F326	Notruf-Lautsprecher: short circuit to ground
-B7F327	Mikrofon 1: short circuit to ground
-B7F328	Mikrofon 1: open circuit
-B7F32E	Mikrofon 1: Leitungen kurzgeschlossen
+B7F324	Emergency call loudspeaker: short circuit to positive
+B7F325	Emergency call loudspeaker: open circuit
+B7F326	Emergency call loudspeaker: short circuit to ground
+B7F327	Microphone 1: short circuit to ground
+B7F328	Microphone 1: open circuit
+B7F32E	Microphone 1: lines short-circuited
 B7F335	Internal control unit fault, hardware
 B7F336	Internal control unit fault, software
-B7F338	Alive Signal Airbag fehlt
+B7F338	Alive signal airbag missing
 B7F339	Undervoltage detected
 B7F33A	Overvoltage detected
-B7F33E	Automatischer Notruf haufig ausgelost
-B7F33F	Notruf durch Diagnose deaktiviert
-B7F341	Backup-Batterie: Hardware defekt
-B7F342	Notruf-Lautsprecher: Leitungen kurzgeschlossen
-B7F343	Backup-Batterie: Before end of life
+B7F33E	Automatic emergency call triggered frequently
+B7F33F	Emergency call deactivated by diagnosis
+B7F341	Backup battery: hardware defective
+B7F342	Emergency call loudspeaker: lines short-circuited
+B7F343	Backup battery: Before end of life
 E14415	IuK-CAN physical bus fault
 E1441E	IuK-CAN Control Module Bus OFF
 E14BFF	Dummy fault memory entry in network fault range, for test purposes only

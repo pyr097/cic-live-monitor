@@ -11,14 +11,14 @@
 00A375	Communication with Airbag device not OK(Error_IBUS_CONNECTION_FAIL).
 00A376	No communication with PhoneBoard(Error_CAN_TELECOMMANDER_FAIL).
 00A377	Incorrect PhoneBoardpress(Error_TELCOMMANDER_KEYPAD_FAIL).
-00A378	unknown Portable error(Error Portable_Handset).
+00A378	unknown telephone fault(Error Portable_Handset).
 00A379	error in communication with Bluetooth-interface(Error_BT_INTERFACE).
 00A37A	energy saving mode active
 00A37C	Error with the telematics sim.
 00A37E	backup battery failure.
 00D68D	Waking device has unsuccessfully tried to wake up network. (Error_WAKEUP_Failed).
-00D68E	although shutdown (execute) was send, the light doesn't shut off. (Error_Light_Not_Off).
-00D690	Ring breakage diagnostics was performed (Error_Ring_Diagnose)
+00D68E	although shutdown (execute) was send, the light does not go out. (Error_Light_Not_Off).
+00D690	Ring breakage diagnostics was performed (ring diagnosis error, Error_Ring_Diagnose)
 00D691	to long or/and to much unlocks (Error_Unlock_Long).
 00D692	One device has been shut down by over temp (Error_Temp_Shutdown).
 00FFFF	unknown error message

@@ -1,5 +1,5 @@
-026800	Energiesparmode aktiv
-02FF68	Diag Master Applikation
+026800	Energy saving mode active
+02FF68	Diag Master application
 801585	Undervoltage detected
 801586	Overvoltage detected
 801590	Coding: control unit not coded
@@ -8,19 +8,19 @@
 801593	Coding: data signature invalid
 801594	Coding: implausible data during transaction
 801599	Internal control unit fault
-80159A	Wippe links-Taste: Taste klemmt oder langer als x Sekunden betatigt
-80159B	Wippe rechts-Taste: Taste klemmt oder langer als x Sekunden betatigt
-80159C	ON/OFF-Taste Lautstarken-Regler: Taste klemmt oder langer als x Sekunden betatigt
-80159D	MODE-Taste: Taste klemmt oder langer als x Sekunden betatigt
+80159A	Rocker switch left button: button jammed or pressed for longer than x seconds
+80159B	Rocker switch right button: button jammed or pressed for longer than x seconds
+80159C	ON/OFF button volumes controller: button jammed or pressed for longer than x seconds
+80159D	MODE button: button jammed or pressed for longer than x seconds
 E3040B	K-CAN Bus
 E30414	K-CAN Control Module Bus OFF
 E30BFF	Diag Master COM
 E31400	Message (0x202, dimming): failure
 E31401	Message (0x3A0, vehicle condition): failure
-E31402	Message (0x330,Kilometerstand/Reichweite): failure
-E31403	Message (0x12F,Klemmen): failure
-E32407	Signal (0x202) received invalid: lighting switch control
-E32408	Signal (0x330) ungultig empfangen: Wegstrecke_Kilometer
-E32409	Signal (0x12F) ungultig empfangen: Status_Fahrzeug_Zustand
-E3240A	Signal (0x12F) ungultig empfangen: Status_Klemme
+E31402	Message (0x330,mileage/range, Kilometerstand/Reichweite): failure
+E31403	Message (0x12F,terminals, Klemmen): failure
+E32407	Invalid signal (0x202) received: lighting switch control
+E32408	Invalid signal (0x330) received: distance travelled in kilometres, Wegstrecke_Kilometer
+E32409	Invalid signal (0x12F) received: vehicle condition status, Status_Fahrzeug_Zustand
+E3240A	Invalid signal (0x12F) received: terminal status, Status_Klemme
 FFFFFF	Unknown fault location

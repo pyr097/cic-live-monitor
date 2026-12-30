@@ -1,14 +1,14 @@
-009DE8	BEHO SG_FEHLER
+009DE8	BEHO control unit fault, SG_FEHLER
 00E004	K_CAN_LOW
 00E005	K_CAN_HIGH
 00E006	GroundShift
 00E007	CAN_Controller
-00E03C	Fehlerwert_erhalten
-00E03D	Unplausibles_Signal
-00E03E	Telegramm_Timeout_beim_Emfang
-00E03F	Fehler_beim_Empfang_NM_Botschaft
-00E040	Fehlerwert_gesendet
-00E041	Unplausibles_Signal
-00E042	Telegramm_Timeout_beim_Senden
-00E043	Fehler_beim_Senden_NM_Botschaft
+00E03C	error value received, Fehlerwert_erhalten
+00E03D	implausible signal, Unplausibles_Signal
+00E03E	telegram timeout on receiving, Telegramm_Timeout_beim_Emfang
+00E03F	fault receiving network management message, Fehler_beim_Empfang_NM_Botschaft
+00E040	error value sent, Fehlerwert_gesendet
+00E041	implausible signal, Unplausibles_Signal
+00E042	telegram timeout on sending, Telegramm_Timeout_beim_Senden
+00E043	fault sending network management message, Fehler_beim_Senden_NM_Botschaft
 00FFFF	Unknown fault location

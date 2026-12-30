@@ -1,97 +1,97 @@
-022900	Energiesparmode - aktiv
-02FF29	Diagnosemaster - Dummy Application DTC
-480680	Steuergerat intern - Bosch - Ecu - Robert Bosch Fehlerspeicher: Transfer nicht gestartet in AS
-480681	Weckleitung aktiv - Bus Sleep registriert bei aktiver Weckleitung
-480682	Verteilergetriebe - Kupplungsposition unbekannt
-480683	EMF - Montagemodus aktiv und hydraulisch gehalten
-480684	Codierung - Notlaufregler aktiv oder LMV inaktiv
-480685	EMF - Unter- oder Uberspannung, anziehen und losen nicht moglich
-480687	Bremspedalwegsensor - Leitung Masse - Leitungsunterbrechung
-480688	Bremspedalwegsensor - Plausibilisierung - Kurzschluss Signal auf Masse
-480689	ICM - Plausi: Initialisierung ICM SG dauert zu lange
-48068A	ICM - Langsbeschleunigung - Phase 2: Fehleramplitude zu gross
-48068B	ICM - Querbeschleunigung - Phase 2: Fehleramplitude zu gross
-48068C	Verteilergetriebe - Kupplung voruebergehend stillgelegt, evtl. Uberhitzung
-48068D	Control unit internal - Bosch - EEPROM Eintrag ungueltig - Entbremste Vorderachse - EVA
-48068F	Kombi - Ungultige Daten vom Kombi - Vorderachse
-480690	Kombi - Ungultige Daten vom Kombi - Hinterachse
-480691	DSC Pumpe - Plausi: System IC erkennt kein defektes Motorrelais wahrend FSA-Test
-480692	Bremsbelagsensor - Vorderachse - line fault
-480696	Bremsbelagsensor - Hinterachse - line fault
-480697	Bremspedalwegsensor - Plausibilisierung - Messung Signal nicht moglich
+022900	Energy saving mode - active
+02FF29	Diagnosis master - Dummy Application DTC
+480680	Control unit internal - Bosch - Ecu - Robert Bosch fault memory: transfer not started in AS
+480681	Wake-up line active - bus sleep registered with active wake-up line
+480682	Transfer case - clutch position unknown
+480683	EMF - assembly mode active and held hydraulically
+480684	Coding - limp home controller active or LMV inactive
+480685	EMF - below- or overvoltage, application and release not possible
+480687	Brake pedal travel sensor - line ground - open circuit
+480688	Brake pedal travel sensor - plausibility check - short circuit signal on ground
+480689	ICM - plausibility: initialisation ICM control unit takes too long
+48068A	ICM - longitudinal acceleration - Phase 2: fault amplitude too large
+48068B	ICM - lateral acceleration - Phase 2: fault amplitude too large
+48068C	Transfer case - clutch temporarily shut down, possibly. overheating
+48068D	Control unit internal - Bosch - EEPROM entry invalid - unbraked front axle - EVA
+48068F	Instrument cluster - invalid data from instrument cluster - front axle
+480690	Instrument cluster - invalid data from instrument cluster - rear axle
+480691	DSC pump - plausibility: system IC detects no defective motor relay during FSA test
+480692	Brake pad sensor - front axle - line fault
+480696	Brake pad sensor - rear axle - line fault
+480697	Brake pedal travel sensor - plausibility check - measurement signal not possible
 48069F	Wheel speed sensor - front left - drive-off detection faulty while driving
 4806A0	Wheel speed sensor - front left - drive-off detection faulty at standstill
 4806A2	Wheel speed sensor - front left - drive-off detection faulty, slow
 4806A3	Wheel speed sensor - front right - drive-off detection faulty while driving
 4806A4	Wheel speed sensor - front right - drive-off detection faulty at standstill
 4806A5	Wheel speed sensor - front right - drive-off detection faulty, slow
-4806A8	Steuergerat intern - Bosch - Vafs - VAFS Kommunikation zwischen Algorithm Server fehlerhaft
-4806AA	DSC-Pumpe - Ruckforderpume aufgrund zu langer Pumpenmotor- und Ventilansteuerung uberhitzt
-4806AB	Steuergerat intern - Bosch keine Unterstutzung HW Variante durch SW
-4806AC	Lenkwinkelsensor - Fehleramplitude des Linkwinkel-Signals ubersteigt zulaessigen Schwellwert (Phase 2)
-4806AD	Lenkwinkelsensor - Fehleramplitude des Linkwinkel-Signals ubersteigt zulaessigen Schwellwert (Phase 1)
-4806AE	Pressure sensor - rear left - Analog Digital Wandler: Selbsttest fehlgeschlagen
+4806A8	Control unit internal - Bosch - Vafs - VAFS communication between algorithm server faulty
+4806AA	DSC pump - return pump overheated due to excessively long pump motor and valve activation
+4806AB	Control unit internal - Bosch HW variant not supported by SW
+4806AC	Steering angle sensor - fault amplitude of the steering angle signal exceeds permissible threshold (Phase 2)
+4806AD	Steering angle sensor - fault amplitude of the steering angle signal exceeds permissible threshold (Phase 1)
+4806AE	Pressure sensor - rear left - analog-digital converter: self-test failed
 4806AF	Pressure sensor - rear left - line fault
 4806B0	Pressure sensor - master cylinder - line fault
-4806B1	ICM - Langsbeschleunigung - Phase 1: Fehleramplitude zu gross
-4806B2	ICM - Querbeschleunigung - Phase 1: Fehleramplitude zu gross
-4806B3	Pressure sensor - front left - Analog Digital Wandler: Selbsttest fehlgeschlagen
+4806B1	ICM - longitudinal acceleration - Phase 1: fault amplitude too large
+4806B2	ICM - lateral acceleration - Phase 1: fault amplitude too large
+4806B3	Pressure sensor - front left - analog-digital converter: self-test failed
 4806B5	Pressure sensor - front left - line fault
-4806B6	Steuergerat intern - Bosch - Ecu - Boot-Rom Checksummenfehler
-4806B7	LDM - Ventile im DSC-SG uberhitzt wahrend LDM-Regelung Schwelle 1
-4806B9	Drucksensor - Hauptzylinder - Sensor Test fehlgeschlagen Vergleich zu hoch
-4806BA	Vacuumsensor - Plausi: mit Hauptzylinderbremsdruck
-4806BB	Vacuumsensor - Signal ausserhalb des zulassigen Wertebereichs
-4806BC	Vacuumsensor - Analog/DigitalConverter - fehlerhafter Selbsttest
-4806BD	Lokale Spannungsversorgung - Unterhalb 6,6 Volt fur Vacuumsensor - Drucksensor
-4806BE	Bremspedalwegsensor - Plausibilisierung - Fehlersignal, interner Fehler, Leitungsfehler
-4806BF	Lokale Spannungsversorgung - Ausgangsspannung fur Vacuumsensor - Drucksensor fehlerhaft
-4806C0	DSC pump - Hydraulische Leakage festgestellt
-4806C1	Steuergerat intern - Bosch - EEPROM Eintrag ungueltig - Hydraulischer Bremskraftverstaerker Fehlerkompensation- Hbc -
-4806C2	Control unit internal - Bosch - EEPROM Eintrag ungueltig - Autohold-Funktion - Avh -
+4806B6	Control unit internal - Bosch - Ecu - boot ROM checksum error
+4806B7	LDM - valves in DSC-SG overheated during LDM control threshold 1
+4806B9	Pressure sensor - master cylinder - sensor test failed comparison too high
+4806BA	Vacuumsensor - plausibility: with master cylinder brake pressure
+4806BB	Vacuumsensor - signal outside the permissible value range
+4806BC	Vacuumsensor - Analog/DigitalConverter - faulty self-test
+4806BD	Local power supply - below 6,6 volt for Vacuumsensor - pressure sensor
+4806BE	Brake pedal travel sensor - plausibility check - fault signal, internal fault, line fault
+4806BF	Local power supply - output voltage for vacuum sensor - pressure sensor faulty
+4806C0	DSC pump - hydraulic leakage detected
+4806C1	Control unit internal - Bosch - EEPROM entry invalid - hydraulic brake booster fault compensation - Hbc -
+4806C2	Control unit internal - Bosch - EEPROM entry invalid - Autohold function - Avh -
 4806C3	Brake pedal travel sensor - plausibility check - signal line 1 short circuit to positive
 4806C4	Brake pedal travel sensor - plausibility check - signal line 2 short circuit to positive
 4806C5	Brake pedal travel sensor - plausibility check - supply line short circuit to ground
 4806C6	Brake pedal travel sensor - plausibility check - supply line short circuit to positive
-4806C7	Bremspedalwegsensor - Plausibilisierung - Wegsignal zu gross
-4806C8	Bremspedalwegsensor - Plausibilisierung - Wegsignal zu klein
-4806C9	Bremspedalwegsensor - Plausibilisierung - Null - Punkt Offset zu gross
-4806CA	Bremspedalwegsensor - Plausibilisierung - Wegsignal Gradient zu gross
-4806CB	Steuergerat intern - Bosch - EEPROM Eintrag ungueltig - Hydraulischer Bremskraftverstaerker - Hbb -
-4806CC	ICM - Gierrate - Soll - Fehleramplitude des Ackermann-Sollgierraten-Signals ubersteigt zulassigen Schwellwert - Phase 1
-4806CD	ICM - Gierrate - Soll - Fehleramplitude des Ackermann-Sollgierraten-Signals ubersteigt zulassigen Schwellwert - Phase 2 und 3
-4806CE	EMF - Schnittstelle inaktiv
-4806CF	EMF - Stellvorgang nicht umsetzbar
-4806D0	Drucksensor - Hauptzylinder - Sensor Test fehlgeschlagen Vergleich zu niedrig
-4806D1	Bremspedalwegsensor - Plausibilisierung - Wegsignal Gradient zu klein
-4806D2	Steuergerat intern - Bosch - EEPROM Eintrag ungueltig - Adaptive Brake Assist oder Adaptive Brake Prefill - AbaAbp -
+4806C7	Brake pedal travel sensor - plausibility check - travel signal too large
+4806C8	Brake pedal travel sensor - plausibility check - travel signal too small
+4806C9	Brake pedal travel sensor - plausibility check - Null - point offset too large
+4806CA	Brake pedal travel sensor - plausibility check - travel signal gradient too large
+4806CB	Control unit internal - Bosch - EEPROM entry invalid - hydraulic brake booster - Hbb -
+4806CC	ICM - yaw rate - Soll - fault amplitude of the Ackermann target yaw rate signal exceeds permissible threshold - Phase 1
+4806CD	ICM - yaw rate - Soll - fault amplitude of the Ackermann target yaw rate signal exceeds permissible threshold - phase 2 and 3
+4806CE	EMF - interface inactive
+4806CF	EMF - adjusting process not implementable
+4806D0	Pressure sensor - master cylinder - sensor test failed comparison too low
+4806D1	Brake pedal travel sensor - plausibility check - travel signal gradient too small
+4806D2	Control unit internal - Bosch - EEPROM entry invalid - Adaptive Brake Assist or Adaptive Brake Prefill - AbaAbp -
 4806D3	Control unit internal - Bosch - Asw - Timeout Software Startup Phase AX
-4806D4	Reifenpannenanzeige - FASTA-Daten unplausibel.
-4806D5	Reifenpannenanzeige - Standartisierungsdaten unplausibel
-4806D6	Reifenpannenanzeige - Codierdaten unplausibel
-4806D7	Reifenpannenanzeige - Inaktiv wegen zu grosser Luftfeder-Hoehendifferenz an Vorderachse.
-4806D8	Reifenpannenanzeige - Inaktiv wegen zu grosser Luftfeder-Hoehendifferenz an Hinterachse.
-4806DB	Control unit internal - Bosch - EEPROM Eintrag ungueltig - Bremsscheibenwischer - Bsw -
-4806DC	Steuergerat intern - Bosch - EEPROM Eintrag ungueltig - Elektron. Brems-Vorbefullung - Evb -
-4806DD	Control unit internal - Bosch - EEPROM Eintrag ungueltig - ACB HPS Fading Control
-4806DE	Fading Control - laenger als 500ms aktiv und Bremsscheibentemp. oberhalb Grenzwert 600 Grad - Infoeintrag -
-4806DF	Fading Control - aktiv und Bremsscheibentemperatur oberhalb Grenzwert 700 Grad - Infoeintrag -
-4806E0	LDM - ACC Stop&Go oder DCC deaktiviert wegen Bremsenuberhitzung, Uberhitzung wahrend ECBA-Bremsung
-4806E1	LDM - Ventile im DSC-SG uberhitzt wahrend LDM-Regelung Schwelle 2
-4806E2	DSC Pumpe - Freilauf Interrupt Fehler
-4806E3	Automatikhold - Temporare Deaktivierung zur Uberhitzungsvermeidung
-4806E5	Coding - variant coding - Anhangerschlingerlogik: Einstellungen ungultig
+4806D4	Tyre failure indicator - FASTA data implausible.
+4806D5	Tyre failure indicator - standardisation data implausible
+4806D6	Tyre failure indicator - coding data implausible
+4806D7	Tyre failure indicator - inactive due to excessive air spring height difference at front axle.
+4806D8	Tyre failure indicator - inactive due to excessive air spring height difference at rear axle.
+4806DB	Control unit internal - Bosch - EEPROM entry invalid - brake disc wiper - Bsw -
+4806DC	Control unit internal - Bosch - EEPROM entry invalid - electronic brake prefill - Evb -
+4806DD	Control unit internal - Bosch - EEPROM entry invalid - ACB HPS Fading Control
+4806DE	Fading Control - longer than 500ms active and brake disc temperature above limit 600 degrees - info entry -
+4806DF	Fading Control - active and brake disc temperature above limit 700 degrees - info entry -
+4806E0	LDM - ACC Stop&Go or DCC deactivated due to brake overheating, overheating during ECBA braking
+4806E1	LDM - valves in DSC-SG overheated during LDM control threshold 2
+4806E2	DSC pump - freewheeling interrupt fault
+4806E3	Automatic Hold - temporary deactivation to overheating prevention
+4806E5	Coding - variant coding - trailer sway logic: settings invalid
 4806E6	Wheel speed sensor - rear left - drive-off detection faulty while driving
 4806E7	Wheel speed sensor - rear left - drive-off detection faulty at standstill
 4806E8	Wheel speed sensor - rear left - drive-off detection faulty, slow
 4806E9	Wheel speed sensor - rear right - drive-off detection faulty at standstill
 4806EA	Wheel speed sensor - rear right - drive-off detection faulty, slow
-4806EB	Drucksensor - Hauptzylinder - Spannung zu niedrig Kein Drucksensorsignal
-4806EC	Drucksensor - Hauptzylinder - Spannung zu hoch Kein Drucksensorsignal
-4806ED	ICM - Gierrate - Ist - Fehleramplitude des Gierraten-Signals ubersteigt zulassigen Schwellwert - Phase 1
-4806EE	ICM - Gierrate - Ist - Fehleramplitude des Gierraten-Signals ubersteigt zulassigen Schwellwert - Phase 2 und 3
+4806EB	Pressure sensor - master cylinder - voltage too low no pressure sensor signal
+4806EC	Pressure sensor - master cylinder - voltage too high no pressure sensor signal
+4806ED	ICM - yaw rate - actual - fault amplitude of the yaw rate signal exceeds permissible threshold - Phase 1
+4806EE	ICM - yaw rate - actual - fault amplitude of the yaw rate signal exceeds permissible threshold - phase 2 and 3
 4806EF	Global power supply - undervoltage or overvoltage
-4806FD	Bremspedalwegsensor - Nullstellung - nicht initialisiert
+4806FD	Brake pedal travel sensor - zero position - not initialised
 4806FE	Brake pedal travel sensor - plausibility check - Reserve
 4806FF	Brake pedal travel sensor - plausibility check - Reserve
 480710	Wheel speed sensor - front left - plausibility: direction of rotation
@@ -99,29 +99,29 @@
 480716	Wheel speed sensor - rear left - plausibility: direction of rotation
 480719	Wheel speed sensor - rear right - plausibility: direction of rotation
 480927	Wheel speed sensor - front left - wheel slip monitoring
-480928	Wheel speed sensor - front left - Fehlender Zahn
+480928	Wheel speed sensor - front left - missing tooth
 48092A	Control unit internal - Bosch - Ecu - ECU internal fault / Valve Driver ASIC fault
-48092E	Control unit internal - Bosch - Ecu - Analog Digital Controler - Selftest failure on VAFS controller
-480930	Ventil Relais - DSC Versorgungsspannung Klemme 15 Fehler, Spannung zu niedrig fur Ventilrelais Test
-480932	Bremsflussigkeitssensor - Bremsflussigkeitsstand zu niedrig
-480934	Vacuumsensor - Unterdruck des Booster zu niedrig
-480936	Vacuumsensor - Vakuum zu niedrig - Hbc-Funktion degradiert
-480937	Bremspedalwegsensor - Plausibilisierung - Signalleitung 1 unterbrochen
-480938	Bremspedalwegsensor - Plausibilisierung - Signalleitung 2 unterbrochen
-480939	Codierung - Falsches Steuergerat (Vakuumsensor)
-48093A	EMF - Rucksprung auf Init erkannt oder Init zu lang
-48093B	DSC Pumpe - RFP laeuft staendig - obwohl nicht angesteuert -
-48093D	Ventile allgemein - zu viele erkannte Einzelfehler
-48093E	Ventil Relais - Startuptest: VR schliesst nicht wahrend Startuptest
-48093F	Ventil Relais - Ansteuerungsinformation via SP-Interface zeigt keinen Effekt.
-480940	Ventil Relais - Startuptest: Mittel- oder hochohmiger Kurzschluss von Spannungsversorgung_VR oder Ventil nach Masse
-480941	Ventil Relais - Startuptest: geschlossen
-480942	Ventil Relais - Startuptest: Spannungsversorgung VR zu niedrig
-480943	Ventil Relais - zyklischen Test: Kurzschluss zu Uz
-480944	Ventil Relais - zyklischen Test: Mittel- oder hochohmiger Kurzschluss der Spannungsversorgung_VR oder des Ventils auf Masse
+48092E	Control unit internal - Bosch - Ecu - Analog Digital Controller - Selftest failure on VAFS controller
+480930	Valve relay - DSC supply voltage terminal 15 fault, voltage too low for valve relay test
+480932	Brake fluid sensor - brake fluid level too low
+480934	Vacuumsensor - vacuum of the booster too low
+480936	Vacuumsensor - vacuum too low - Hbc function degraded
+480937	Brake pedal travel sensor - plausibility check - signal line 1 interrupted
+480938	Brake pedal travel sensor - plausibility check - signal line 2 interrupted
+480939	Coding - incorrect control unit (vacuum sensor)
+48093A	EMF - return jump on init detected or init too long
+48093B	DSC pump - RFP running constantly - although not activated -
+48093D	Valves general - too many single faults detected
+48093E	Valve relay - start-up test: VR does not close during start-up test
+48093F	Valve relay - activation information via SP interface shows no effect.
+480940	Valve relay - start-up test: medium- or high-resistance short circuit of VR power supply or valve to ground
+480941	Valve relay - start-up test: closed
+480942	Valve relay - start-up test: power supply VR too low
+480943	Valve relay - cyclic test: short circuit to Uz
+480944	Valve relay - cyclic test: medium- or high-resistance short circuit of the VR power supply or of the valve to ground
 480945	Inlet valve - front left - fault during cyclic valve and relay test
 480946	Inlet valve - front left - general fault
-480947	Einlassventil - vorn links - Driftfehler: Ventilspannung defekt
+480947	Inlet valve - front left - drift fault: valve voltage defective
 480948	Outlet valve - front left - fault during cyclic valve and relay test
 480949	Outlet valve - front left - general fault
 48094A	Inlet valve - front right - fault during cyclic valve and relay test
@@ -130,175 +130,175 @@
 48094D	Outlet valve - front right - general fault
 48094E	Inlet valve - rear left - fault during cyclic valve and relay test
 48094F	Inlet valve - rear left - general fault
-480950	Einlassventil - hinten links - Driftfehler: Ventilspannung defekt
+480950	Inlet valve - rear left - drift fault: valve voltage defective
 480951	Outlet valve - rear left - fault during cyclic valve and relay test
 480952	Outlet valve - rear left - general fault
 480953	Inlet valve - rear right - fault during cyclic valve and relay test
 480954	Inlet valve - rear right - general fault
 480955	Outlet valve - rear right - fault during cyclic valve and relay test
 480956	Outlet valve - rear right - general fault
-480957	Trennventil - Kreis 1 - fault during cyclic valve and relay test
-480958	Trennventil - Kreis 1 - general fault
-480959	Trennventil - Kreis 2 - fault during cyclic valve and relay test
-48095A	Trennventil - Kreis 2 - general fault
-48095B	Vorladeventil - Kreis 1 - fault during cyclic valve and relay test
-48095C	Vorladeventil - Kreis 1 - general fault
+480957	Isolating valve - circuit 1 - fault during cyclic valve and relay test
+480958	Isolating valve - circuit 1 - general fault
+480959	Isolating valve - circuit 2 - fault during cyclic valve and relay test
+48095A	Isolating valve - circuit 2 - general fault
+48095B	Precharge valve - circuit 1 - fault during cyclic valve and relay test
+48095C	Precharge valve - circuit 1 - general fault
 48095D	Local power supply - undervoltage
-48095E	Globale Spannungsversorgung - Unterspannung intern
-48095F	Vorladeventil - Kreis 2 - fault during cyclic valve and relay test
-480960	Vorladeventil - Kreis 2 - general fault
+48095E	Global power supply - undervoltage internal
+48095F	Precharge valve - circuit 2 - fault during cyclic valve and relay test
+480960	Precharge valve - circuit 2 - general fault
 480961	Local power supply - overvoltage
-480962	DSC Pumpe Intern ADC oder ASIC Fehler
-480963	Lokale Spannungsversorgung - leichte Unterspannung
+480962	DSC pump internal ADC or ASIC fault
+480963	Local power supply - slight undervoltage
 480964	Local power supply - severe undervoltage
 480965	Local power supply - overvoltage
-480966	Raddrehzahlsensor - Allgemein - Kurzschluss einer Raddrehzahlfuehler-Spannungsleitung auf UBatt
-480967	Lokale Spannungsversorgung - Spannungsspitze auf Uz
-480968	Steuergerat intern - Bosch - Ecu - Gemessene Uz Versorgungsspannung_Klemme_15 zu niedrig (Spannungsteiler-Fehler)
-480969	Steuergerat intern - Bosch - Ecu - Aufstarttest: Enable nicht einschaltbar
-48096A	Steuergerat intern - Bosch - Ecu - Aufstarttest: Enable nicht ausschaltbar
+480966	Wheel speed sensor - general - short circuit of a wheel speed sensor voltage line to UBatt
+480967	Local power supply - voltage peak on Uz
+480968	Control unit internal - Bosch - Ecu - measured Uz supply voltage_terminal_15 too low (voltage divider fault)
+480969	Control unit internal - Bosch - Ecu - start-up test: enable cannot be switched on
+48096A	Control unit internal - Bosch - Ecu - start-up test: enable cannot be switched off
 48096B	Control unit internal - Bosch - Ecu - System Startup: Synchronisations-Timeout
-48096C	Steuergerat intern - Bosch - Ecu - SP-Interface: Hardwarfehler erkannt
-48096D	ECBA - Momentenanforderung zu hoch
-48096E	EMF - Notentriegelt Hydraulische Stillstandsfunktionen nicht aktivierbar
-480970	Steuergerat intern - Bosch - Ecu - Watchdog-Ueberwachung meldet: Datenfehler aufgetreten
-480971	Steuergerat intern - Bosch - Ecu - Watchdog-Ueberwachung meldet: Status nicht korrekt
-480972	Steuergerat intern - Bosch - Ecu - Plausibilitat des VASP-U_Bit in Bezug zu Uz Versorgungsspannung_Klemme_15DS
-480973	Steuergerat intern - Bosch - Ecu - DePwm Status: Software-/ Hardwarekonfigurationen passen nicht zusammen (DF11i/s)
-480974	Steuergerat intern - Bosch - Ecu - Status_Raddrehzahlfuehlerausgang des SP-Interface passt nicht zur Konfiguration
-480977	Steuergerat intern - Bosch - Ecu - Serial Processing Interface Botschaft im Algorithmus Server fehlerhaft
-480979	Control unit internal - Bosch - Ecu - ROM Checksummentest fehlgeschlagen
-48097A	Control unit internal - Bosch - Ecu - RAM Adressierungstest fehlgeschlagen
-48097B	Control unit internal - Bosch - Ecu - RAM Checkpatterntest fehlgeschlagen
-48097C	Control unit internal - Bosch - Ecu - HET-Module: RAM Adressierungstest fehlgeschlagen
-48097D	Verteilergetriebe - Kupplungsposition offen, nur Heckantrieb
-48097E	Control unit internal - Bosch - Ecu - CAN RAM Checkpatterntest fehlgeschlagen
-48097F	Steuergerat intern - Bosch - Ecu - Betriebssystem Rechenzykluszeit zu hoch - Leitungsverbindung oder Endstufe defekt ?
-480980	Steuergerat intern - Bosch - Ecu - Betriebssystem: Geringe Background-Rechenzyklus(Task)- Aktivitaet - System ueberlastet !
+48096C	Control unit internal - Bosch - Ecu - SP-Interface: hardware fault detected
+48096D	ECBA - torque request too high
+48096E	EMF - emergency released hydraulic standstill functions not activatable
+480970	Control unit internal - Bosch - Ecu - watchdog monitoring reports: data error occurred
+480971	Control unit internal - Bosch - Ecu - watchdog monitoring reports: status not correct
+480972	Control unit internal - Bosch - Ecu - plausibility of the VASP-U_Bit in reference to Uz supply voltage_terminal_15DS
+480973	Control unit internal - Bosch - Ecu - DePwm Status: software/hardware configurations do not match (DF11i/s)
+480974	Control unit internal - Bosch - Ecu - wheel speed sensor output status, Status_Raddrehzahlfuehlerausgang of the SP interface does not match the configuration
+480977	Control unit internal - Bosch - Ecu - serial processing interface message in algorithm server faulty
+480979	Control unit internal - Bosch - Ecu - ROM checksum test failed
+48097A	Control unit internal - Bosch - Ecu - RAM addressing test failed
+48097B	Control unit internal - Bosch - Ecu - RAM check pattern test failed
+48097C	Control unit internal - Bosch - Ecu - HET-Module: RAM addressing test failed
+48097D	Transfer case - clutch position open, only rear-wheel drive
+48097E	Control unit internal - Bosch - Ecu - CAN RAM check pattern test failed
+48097F	Control unit internal - Bosch - Ecu - operating system computing cycle time too high - line connection or output stage defective?
+480980	Control unit internal - Bosch - Ecu - operating system: low background computing cycle(Task)- activity - system overloaded!
 480981	Control unit internal - Bosch - Ecu - operating system exception error.
-480982	Steuergerat intern - Bosch - Ecu - Betriebssystem: Rechenzyklus (Task) fehlt bzw. nicht aktiviert.
-480983	Control unit internal - Bosch - Ecu - Programm Abbruch -> Mikrocontroller-Mode: Paboard.
-480984	Control unit internal - Bosch - Ecu - ROM Checksummentest fehlgeschlagen
-480985	Control unit internal - Bosch - Ecu - RAM Adressierungstest fehlgeschlagen
-480986	Control unit internal - Bosch - Ecu - RAM Checkpatterntest fehlgeschlagen
-480987	Control unit internal - Bosch - Ecu - HET-Module: RAM Adressierungstest fehlgeschlagen
-480988	Control unit internal - Bosch - Ecu - HET-Module: RAM Checkpatterntest fehlgeschlagen
-480989	Control unit internal - Bosch - Ecu - Aufstarttest: Enable dauerhaft aus
-48098A	Steuergerat intern - Bosch - Ecu - interne Datenubertragung: Auftrag nicht angenommen
-48098B	Steuergerat intern - Bosch - Ecu - interne Datenubertragung: Auftrag nicht bearbeitet
-48098C	Steuergerat intern - Bosch - Ecu - interne Datenubertragung: Fehlerhafte Antwort
-48098D	Control unit internal - Bosch - Ecu - Selbsttest Kontinuitat
-48098E	Steuergerat intern - Bosch - Ecu - Selbsttest: Signature verschieden in AS oder SS
+480982	Control unit internal - Bosch - Ecu - operating system: computing cycle (Task) missing or not activated.
+480983	Control unit internal - Bosch - Ecu - program abort -> microcontroller mode: Paboard.
+480984	Control unit internal - Bosch - Ecu - ROM checksum test failed
+480985	Control unit internal - Bosch - Ecu - RAM addressing test failed
+480986	Control unit internal - Bosch - Ecu - RAM check pattern test failed
+480987	Control unit internal - Bosch - Ecu - HET-Module: RAM addressing test failed
+480988	Control unit internal - Bosch - Ecu - HET-Module: RAM check pattern test failed
+480989	Control unit internal - Bosch - Ecu - start-up test: enable permanently off
+48098A	Control unit internal - Bosch - Ecu - internal data transmission: job not accepted
+48098B	Control unit internal - Bosch - Ecu - internal data transmission: job not processed
+48098C	Control unit internal - Bosch - Ecu - internal data transmission: faulty response
+48098D	Control unit internal - Bosch - Ecu - self-test continuity
+48098E	Control unit internal - Bosch - Ecu - self-test: signature different in AS or SS
 48098F	Control unit internal - Bosch - Ecu - general fault
-480990	Steuergerat intern - Bosch - Ecu - FPS Fehler und Status Transfer: First-in-first-out-Overflow im System-Server aufgetreten.
-480991	Steuergerat intern - Bosch - Ecu - Selbsttest: Signature verschieden in AS oder SS
-480992	Control unit internal - Bosch - Ecu - Selbsttest: Timeout in AS
-480993	Control unit internal - Bosch - Ecu - operating system computing cycle time too high - falsches Rechenzyklus(Task)-Timing.
-480994	Steuergerat intern - Bosch - Ecu - Betriebssystem Rechenzyklus (Task) fehlt bzw. nicht aktiviert.
-480995	Steuergerat intern - Bosch - Ecu - Betriebssystem: geringe Background Rechenzyklus(Task)-Aktivitat - System ueberlastet !
-480996	Control unit internal - Bosch - Ecu - Undefiniertes Fast-Interrupt-Request (FIQ) aufgetreten
-480997	Control unit internal - Bosch - Ecu - Illegaler Opcode gefunden -> Mikrocontroller Mode: undefiniert
-480998	Control unit internal - Bosch - Ecu - Programm Abbruch -> Mikrocontroller Mode: Paboard.
-480999	Control unit internal - Bosch - Ecu - Daten Abbruch -> Mikrocontroller Mode: Daboard.
-48099A	Control unit internal - Bosch - Ecu - FPS Status Transfer: SP-Interface timeout im System-Server.
-48099B	Steuergerat intern - Bosch - Ecu - FPS Fehlertransfer: SP-Interface timeout im System-Server.
-48099C	Steuergerat intern - Bosch - Ecu - FPS Status Transfer: SP-Interface Fehler im System-Server.
-48099D	Codierung - Falsches Steuergerat (Anzahl Drucksensoren)
-48099E	Steuergerat intern - Bosch - Ecu - Serial-Peripheral-Interface (SPI): ID Anfrage nicht akzeptiert.
-48099F	Steuergerat intern - Bosch - Ecu - Serial-Peripheral-Interface (SPI): Uebersetzungsfehler multi IC.
-4809A0	Steuergerat intern - Bosch - Ecu - Serial-Peripheral-Interface (SPI): Uebersetzungsfehler im EEPROM.
-4809A1	Control unit internal - Bosch - Ecu - Bandluecke ausserhalb Bereich
-4809A2	Steuergerat intern - Bosch - Ecu - Analog Digital Wandler: Start-Fehler
+480990	Control unit internal - Bosch - Ecu - FPS fault and status transfer: first-in-first-out overflow occurred in system server.
+480991	Control unit internal - Bosch - Ecu - self-test: signature different in AS or SS
+480992	Control unit internal - Bosch - Ecu - self-test: Timeout in AS
+480993	Control unit internal - Bosch - Ecu - operating system computing cycle time too high - incorrect computing cycle(Task)-Timing.
+480994	Control unit internal - Bosch - Ecu - operating system computing cycle (Task) missing or not activated.
+480995	Control unit internal - Bosch - Ecu - operating system: low background computing cycle(Task)- activity - system overloaded!
+480996	Control unit internal - Bosch - Ecu - undefined fast interrupt request (FIQ) occurred
+480997	Control unit internal - Bosch - Ecu - illegal opcode found -> microcontroller mode: undefined
+480998	Control unit internal - Bosch - Ecu - program abort -> microcontroller mode: Paboard.
+480999	Control unit internal - Bosch - Ecu - data abort -> microcontroller mode: Daboard.
+48099A	Control unit internal - Bosch - Ecu - FPS Status Transfer: SP interface timeout in system server.
+48099B	Control unit internal - Bosch - Ecu - FPS fault transfer: SP interface timeout in system server.
+48099C	Control unit internal - Bosch - Ecu - FPS Status Transfer: SP interface fault in system server.
+48099D	Coding - incorrect control unit (number of pressure sensors)
+48099E	Control unit internal - Bosch - Ecu - Serial-Peripheral-Interface (SPI): ID request not accepted.
+48099F	Control unit internal - Bosch - Ecu - Serial-Peripheral-Interface (SPI): gear ratio fault multi IC.
+4809A0	Control unit internal - Bosch - Ecu - Serial-Peripheral-Interface (SPI): gear ratio fault in EEPROM.
+4809A1	Control unit internal - Bosch - Ecu - band gap outside range
+4809A2	Control unit internal - Bosch - Ecu - analog-digital converter: start fault
 4809A3	Control unit internal - Bosch - Ecu - general fault
 4809A4	Control unit internal - Bosch - Ecu - operating system exception error.
 4809A5	Wheel speed sensor - front left - fault mode due to permanent suspected fault
-4809A6	Wheel speed sensor - front left - Signalflanke fehlt
-4809A7	Wheel speed sensor - front left - Falsche Signalweite
+4809A6	Wheel speed sensor - front left - signal edge missing
+4809A7	Wheel speed sensor - front left - incorrect signal width
 4809A8	Wheel speed sensor - front left - air gap too large
-4809A9	Wheel speed sensor - front left - Dynamischer Signalverlust
+4809A9	Wheel speed sensor - front left - dynamic signal loss
 4809AA	Wheel speed sensor - front left - signal interference
 4809AB	Global power supply - external undervoltage
 4809AC	Global power supply - external overvoltage
 4809B1	Wheel speed sensor - rear left - fault mode due to permanent suspected fault
-4809B2	Wheel speed sensor - rear left - Signalflanke fehlt
-4809B3	Wheel speed sensor - rear left - Falsche Signalweite
+4809B2	Wheel speed sensor - rear left - signal edge missing
+4809B3	Wheel speed sensor - rear left - incorrect signal width
 4809B4	Wheel speed sensor - rear left - air gap too large
-4809B5	Wheel speed sensor - rear left - Dynamischer Signalverlust
+4809B5	Wheel speed sensor - rear left - dynamic signal loss
 4809B6	Wheel speed sensor - rear left - signal interference
-4809B7	Wheel speed sensor - rear left - Fehlender Zahn
+4809B7	Wheel speed sensor - rear left - missing tooth
 4809B8	Wheel speed sensor - rear left - wheel slip monitoring
 4809BA	Wheel speed sensor - rear right - fault mode due to permanent suspected fault
-4809BB	Wheel speed sensor - rear right - Signalflanke fehlt
-4809BC	Wheel speed sensor - rear right - Falsche Signalweite
+4809BB	Wheel speed sensor - rear right - signal edge missing
+4809BC	Wheel speed sensor - rear right - incorrect signal width
 4809BD	Wheel speed sensor - rear right - air gap too large
-4809BE	Wheel speed sensor - rear right - Dynamischer Signalverlust
+4809BE	Wheel speed sensor - rear right - dynamic signal loss
 4809BF	Wheel speed sensor - rear right - signal interference
-4809C1	EMF - Uebernahme nicht moglich
-4809C2	Wheel speed sensor - rear right - Fehlender Zahn
+4809C1	EMF - takeover not possible
+4809C2	Wheel speed sensor - rear right - missing tooth
 4809C3	Wheel speed sensor - rear right - wheel slip monitoring
 4809C4	Wheel speed sensor - rear right - drive-off detection faulty while driving
 4809C5	Wheel speed sensor - front right - fault mode due to permanent suspected fault
-4809C6	Wheel speed sensor - front right - Signalflanke fehlt
-4809C7	Wheel speed sensor - front right - Falsche Signalweite
+4809C6	Wheel speed sensor - front right - signal edge missing
+4809C7	Wheel speed sensor - front right - incorrect signal width
 4809C8	Wheel speed sensor - front right - air gap too large
-4809C9	Wheel speed sensor - front right - Dynamischer Signalverlust
+4809C9	Wheel speed sensor - front right - dynamic signal loss
 4809CA	Wheel speed sensor - front right - signal interference
-4809CB	Wheel speed sensor - front right - Fehlender Zahn
+4809CB	Wheel speed sensor - front right - missing tooth
 4809CC	Wheel speed sensor - front right - wheel slip monitoring
-4809CE	Coding - Falsche Software (Allrad/Heckantieb)
-4809CF	Raddrehzahlsensor - Allgemein - Mehrere Sekunden vorhandener Fehlerverdacht von 3-4 RDF fuhrte zu Fehler-Modus.
-4809D0	Wheel speed sensor - Allgemein - direction of rotation implausible
+4809CE	Coding - incorrect software (all-wheel/rear-wheel drive)
+4809CF	Wheel speed sensor - general - suspected fault of 3-4 RDF present for several seconds led to fault mode.
+4809D0	Wheel speed sensor - general - direction of rotation implausible
 4809D1	Wheel speed sensor - general - implausibility during ABS control.
-4809D2	Raddrehzahlsensor - Allgemein - Allg. Fehler bei Schlupfueberwachung (Lambda).
-4809D3	Raddrehzahlsensor - Allgemein - Wenige Sekunden vorhandener Fehlerverdacht von 2-3 RDF. Temporaer heilbarer Fehler.
-4809D4	Brake light switch - permanent getretenes Bremspedal (Verdacht)
-4809D5	Raddrehzahlsensor - Allgemein - Vertauschte Raddrehzahlfuehler an Vorderachse
-4809D6	Raddrehzahlsensor - Allgemein - Vertauschte Raddrehzahlfuehler an Hinterachse
-4809DD	Globale Spannungsversorgung - Uberspannung intern
-4809DE	DSC Pumpe Generatorspannung zu hoch
-480A00	Fahrzeugregler - Unplausibilitaet bei Gierratenregelung - FZR-Controlling -
-480A01	Notbremse - Wegen unplausibler Regelung: Blockieren der Raeder wird moeglich gemacht, Notbremse ausgelost
-480A03	Status Ruckwartsgang - Plausi: Geschwindigkeit zu hoch im Ruckwartsgang
-480A04	Status Ruckwartsgang - Plausi: Gangwahlschalter passt nicht zu Fahrtrichtung
-480A05	Coding - variant coding - Ungultig
-480A06	Coding - variant coding - Ausserhalb Bereich
+4809D2	Wheel speed sensor - general - General fault during slip monitoring (Lambda).
+4809D3	Wheel speed sensor - general - suspected fault of 2-3 RDF present for a few seconds. temporary recoverable fault.
+4809D4	Brake light switch - permanent pressed brake pedal (suspected)
+4809D5	Wheel speed sensor - general - interchanged wheel speed sensor at front axle
+4809D6	Wheel speed sensor - general - interchanged wheel speed sensor at rear axle
+4809DD	Global power supply - overvoltage internal
+4809DE	DSC pump generator voltage too high
+480A00	Vehicle controller - implausibility at yaw rate control - FZR-Controlling -
+480A01	Emergency brake - due to implausible control: locking of the wheels is made possible, emergency brake triggered
+480A03	Status reverse gear - plausibility: speed too high in reverse gear
+480A04	Status reverse gear - plausibility: gear selector switch does not match direction of travel
+480A05	Coding - variant coding - invalid
+480A06	Coding - variant coding - outside range
 480A07	FlexRay Hardware - general fault
 480A09	Control unit internal - Bosch - Asw - Timeout Software Startup Phase
-480A0A	Control unit internal - Bosch - Asw - Asynchroner Rechenzyklus Task-Counter in Software
-480A0B	Control unit internal - Bosch - EEPROM Eintrag ungueltig - Hill Decent Control - HDC
-480A0E	Steuergerat intern - Bosch - Ecu - Fehlerhafter Zugriff auf Ventilansteuerungs-Ausgang
-480A11	Bremsbelagsensor - Vorderachse - Verschleissgrenze erreicht
-480A12	Bremsbelagsensor - Hinterachse - Verschleissgrenze erreicht
-480A13	Bremsbelagsensor - Vorderachse - Plausibilitat
-480A14	Bremsbelagsensor - Hinterachse - Plausibilitat
-480A15	Steuergerat intern - Bosch - Ecu - Radgeschwindigkeit von Hauptprozessor und Coprozessor stimmen nicht ueberein
-480A16	Control unit internal - Bosch - Ecu - HET-Modul: Exception
-480A17	Fahrleistungsreduzierung - Fahrleistungsreduzierung durch DSC-Befehl aktiv - Infoeintrag -
-480A1A	Steuergerat intern - Bosch - EEPROM - Taster - AVH Taster Aktivierung
-480A1B	Steuergerat intern - Bosch - VarCode - Abgespeicherte ungultige Konfiguration oder EEPROM defekt
-480A1E	Trennventil - Kreis 2 - Driftfehler: Ventilspannung defekt
-480A1F	Ventile allgemein - overheating
-480A20	Control unit internal - Bosch - EEPROM Eintrag ungueltig - Hydraulischer Bremsassistent - Hba -
-480A21	Steuergerat intern - Bosch - EEPROM Eintrag ungueltig - Hydraulische Vollverzoegerung - Hvv -
-480A23	Coding - Falsches Fahrzeug
-480A27	Control unit internal - Bosch - EEPROM Eintrag ungueltig - Berg-Anfahrassistent - Hhc -
-480A28	Steuergerat intern - Bosch - Vafs - VAFS-Prozessor: VAFS-SP-Interface Ubertragungsfehler des VAFS-Controllers.
-480A29	Control unit internal - Bosch - Vafs - VAFS-Prozessor: Falscher Speicherzugriff auf den VAFS-Controller.
-480A2A	Codierung - Falsches Steuergerat MSA nicht moglich
-480A2B	Steuergerat intern - Bosch - Vafs - VAFS-Prozessor: ADC Konvertierungsstartfehler des VAFS-Controllers.
-480A2C	Steuergerat intern - Bosch - Vafs - VAFS-Prozessor: ADC Ubertragungsfehler des VAFS-Controllers
-480A2D	Steuergerat intern - Bosch - Vafs - VAFS-Prozessor: Softwareuebertragungsfehler (ASW-PSW).
-480A2E	Steuergerat intern - Bosch - Vafs - VAFS-Prozessor: Allg. HSW-Fehler des VAFS-Controllers.
-480A2F	Steuergerat intern - Bosch - Vafs - VAFS-Prozessor: CAN-Hardwarefehler des VAFS-Controllers.
-480A30	Steuergerat intern - Bosch - Vafs - VAFS-Prozessor: CAN Botschafts-Timeout des VAFS-Controllers.
-480A31	Steuergerat intern - Bosch - Vafs - VAFS-Prozessor: CAN Signalfehler des VAFS-Controllers.
-480A32	Steuergerat intern - Bosch - Vafs - VAFS-Prozessor: Allg. VAFS-Fehler des VAFS-Controllers
-480A33	DSC Pumpe - Motorrelais Kurzschluss nach KL 31
-480A34	DSC Pumpe - Motorrelais Ueberlast erkannt
-480A35	Control unit internal - Bosch - Ecu - Hydraulik: Flip Flop Reset fehlgeschlagen
-480A36	Control unit internal - Bosch - Ecu - Analog Digital Wandler: Selbsttest
-480A37	Steuergerat intern - Bosch - Ecu - System IC Ladungspumpe fehlerhaft
-480A38	Steuergerat intern - Bosch - Ecu - IC Taktung fehlerhaft
+480A0A	Control unit internal - Bosch - Asw - asynchronous computing cycle task counter in software
+480A0B	Control unit internal - Bosch - EEPROM entry invalid - Hill Descent Control - HDC
+480A0E	Control unit internal - Bosch - Ecu - faulty access to valve activation output
+480A11	Brake pad sensor - front axle - wear limit reached
+480A12	Brake pad sensor - rear axle - wear limit reached
+480A13	Brake pad sensor - front axle - plausibility
+480A14	Brake pad sensor - rear axle - plausibility
+480A15	Control unit internal - Bosch - Ecu - wheel speed of main processor and coprocessor do not match
+480A16	Control unit internal - Bosch - Ecu - HET module: Exception
+480A17	Driving power reduction - driving power reduction by DSC command active - info entry -
+480A1A	Control unit internal - Bosch - EEPROM - button - AVH button activation
+480A1B	Control unit internal - Bosch - VarCode - stored invalid configuration or EEPROM defective
+480A1E	Isolating valve - circuit 2 - drift fault: valve voltage defective
+480A1F	Valves general - overheating
+480A20	Control unit internal - Bosch - EEPROM entry invalid - hydraulic brake assistant - Hba -
+480A21	Control unit internal - Bosch - EEPROM entry invalid - hydraulic full deceleration - Hvv -
+480A23	Coding - wrong vehicle
+480A27	Control unit internal - Bosch - EEPROM entry invalid - hill start assistant - Hhc -
+480A28	Control unit internal - Bosch - Vafs - VAFS processor: VAFS-SP-interface transmission fault of the VAFS-Controllers.
+480A29	Control unit internal - Bosch - Vafs - VAFS processor: incorrect memory access to the VAFS controller.
+480A2A	Coding - incorrect control unit MSA not possible
+480A2B	Control unit internal - Bosch - Vafs - VAFS processor: ADC conversion start fault of the VAFS controller.
+480A2C	Control unit internal - Bosch - Vafs - VAFS processor: ADC transmission fault of the VAFS controller
+480A2D	Control unit internal - Bosch - Vafs - VAFS processor: software transmission fault (ASW-PSW).
+480A2E	Control unit internal - Bosch - Vafs - VAFS processor: General HSW fault of the VAFS controller.
+480A2F	Control unit internal - Bosch - Vafs - VAFS processor: CAN hardware fault of the VAFS controller.
+480A30	Control unit internal - Bosch - Vafs - VAFS processor: CAN message timeout of the VAFS controller.
+480A31	Control unit internal - Bosch - Vafs - VAFS processor: CAN signal fault of the VAFS controller.
+480A32	Control unit internal - Bosch - Vafs - VAFS processor: General VAFS fault of the VAFS-Controllers
+480A33	DSC pump - motor relay short circuit to KL 31
+480A34	DSC pump - motor relay overload detected
+480A35	Control unit internal - Bosch - Ecu - hydraulics: flip-flop reset failed
+480A36	Control unit internal - Bosch - Ecu - analog-digital converter: self-test
+480A37	Control unit internal - Bosch - Ecu - system IC charge pump faulty
+480A38	Control unit internal - Bosch - Ecu - IC clocking faulty
 480A39	Wheel speed sensor - front left - supply line: short circuit to ground
 480A3A	Wheel speed sensor - front left - sensor line: short circuit to ground or open circuit
 480A3B	Wheel speed sensor - front left - sensor line: short circuit to KL30
@@ -311,394 +311,394 @@
 480A42	Wheel speed sensor - front right - supply line: short circuit to ground
 480A43	Wheel speed sensor - front right - sensor line: short circuit to ground or open circuit
 480A44	Wheel speed sensor - front right - sensor line: short circuit to KL30
-480A49	Codierung - Variantencodierung - Nicht unterstutzt
-480A4B	Control unit internal - Bosch - Ecu - HET-Module: Execution Speed falsch
-480A4C	Control unit internal - Bosch - Ecu - HET-Module: Duty Cycle falsch
+480A49	Coding - variant coding - not supported
+480A4B	Control unit internal - Bosch - Ecu - HET-Module: execution speed incorrect
+480A4C	Control unit internal - Bosch - Ecu - HET-Module: duty cycle incorrect
 480A4D	Wheel speed sensor - front left - value implausible
 480A4E	Wheel speed sensor - rear left - value implausible
 480A4F	Wheel speed sensor - rear right - value implausible
 480A50	Wheel speed sensor - front right - value implausible
-480A51	EMF - Anziehen nicht moglich
-480A52	EMF - Parkbremse ueberhitzt
-480A53	EMF - Tasterfehler - Taster defekt
-480A54	EMF - Schnittstelle degradiert
-480A55	EMF - Notentriegelt
-480A56	Control unit internal - Bosch - Vafs - VAFS (Value Added Function Server) Versionen inkompatibel
+480A51	EMF - application not possible
+480A52	EMF - parking brake overheated
+480A53	EMF - button fault - button defective
+480A54	EMF - interface degraded
+480A55	EMF - emergency released
+480A56	Control unit internal - Bosch - Vafs - VAFS (Value Added Function Server) versions incompatible
 480A57	Control unit internal - Bosch - Vafs - VAFS (Value Added Function Server) Transfer Timeout
-480A58	Steuergerat intern - Bosch - Vafs - VAFS (Value Added Function Server) Data Checksum Fehler
-480A59	Steuergerat intern - Bosch - Vafs - VAFS (Value Added Function Server) allgemeiner Spi Fehler
-480A5A	DSC Pumpe - Freilauf Kurzschluss Fehler erkannt
-480A5B	DSC Pumpe - gemessene Drehzahl trotz Ansteuerung zu gering - RFP laeuft nicht
-480A5C	DSC Pumpe - gemessene Drehzahl bei Ansteuerung zu hoch.
-480A5D	DSC Pumpe - MRD Versorungsspannung falsch
+480A58	Control unit internal - Bosch - Vafs - VAFS (Value Added Function Server) data checksum error
+480A59	Control unit internal - Bosch - Vafs - VAFS (Value Added Function Server) general SPI fault
+480A5A	DSC pump - freewheeling short circuit fault detected
+480A5B	DSC pump - measured speed too low despite activation - RFP running not
+480A5C	DSC pump - measured speed too high on activation.
+480A5D	DSC pump - MRD supply voltage incorrect
 480A5E	Control unit internal - Bosch - Ecu - Ecu - System IC configuration for C3 motor actuation not possible
 480A5F	Control unit internal - Bosch - Ecu - Ecu - too much swapped blocks were inconsistent
-480A60	EMF - Montagemodus aktiv und elektrisch gehalten
-480A61	EMF - Schnittstelle ungultig
-480A62	EMF - Losen nicht moglich
-480A63	Steuergerat intern - Bosch - Temperature - Temperatursignal ausserhalb Wertebereich
-480A64	Steuergerat intern - Bosch - Temperature - Temperature Plausibilitatfehler gegen NTC
-480A65	Automatikhold - Taster Unterbrechung oder Kurzschluss nach Masse
-480A66	Drucksensor - Drucksensor gegenuber Bremslichtschalter unplausibel
-480A67	Drucksensor - alle Drucksensoren gegenuber Bremslichtschalter unplausibel
+480A60	EMF - assembly mode active and held electrically
+480A61	EMF - interface invalid
+480A62	EMF - release not possible
+480A63	Control unit internal - Bosch - Temperature - temperature signal outside value range
+480A64	Control unit internal - Bosch - Temperature - temperature plausibility fault to NTC
+480A65	Automatic Hold - button open circuit or short circuit to ground
+480A66	Pressure sensor - pressure sensor implausible compared to brake light switch
+480A67	Pressure sensor - all pressure sensors implausible compared to brake light switch
 480A68	Pressure sensor - master cylinder - offset error
-480A69	Pressure sensor - master cylinder - Impulstest fehlgeschlagen
+480A69	Pressure sensor - master cylinder - pulse test failed
 480A6A	Pressure sensor - front left - offset error
 480A6B	Pressure sensor - rear left - offset error
-480A6C	Pressure sensor - front left - Impulstest fehlgeschlagen
-480A6D	Pressure sensor - rear left - Impulstest fehlgeschlagen
-480A6E	Steuergerat intern - Bosch - Vr - Ventil Relais VR nicht aus, waehrend Watchdog unterdrueckt (FSA)
-480A6F	Trennventil - Kreis 2 - Kurzschluss im Umschaltventil - Spannungsversorung
-480A70	Steuergerat intern - Bosch - Ecu - System IC Watchdog Oszillator Fehler
-480A71	DSC pump - falsches MRAuC Signal erkannt
-480A72	DSC Pumpe - Freilauf Schalter Fehler
-480A73	DSC pump - MRG Test fehlgeschlagen
-480A74	DSC Pumpe - Freilauf Ueberlast Fehler
-480A76	EMF - Tasterfehler - Richtung anziehen
-480A77	EMF - Tasterfehler - Richtung losen
-480A78	Steuergerat intern - Bosch - EEPROM Eintrag ungueltig - EMF-Zaehler und Daten
-480A79	Control unit internal - Bosch - EEPROM Eintrag ungueltig - EMF Lerndaten im EEPROM unplausibel
-480A7A	EMF - Stellvorgang nicht umgesetzt
-480A7B	EMF - Stellvorgang nicht rechtzeitig abgeschlossen
-480A7C	EMF - Einbremsen aktiv (Infoeintrag)
-480A7D	EMF - Zeitverzug EGS - wahrend Anforderung Getriebe-P, wahrend nachziehen
-480A7E	EMF - Zeitverzug EGS - wahrend Anforderung Getriebe-P, wahrend Elektrohydraulischen Modus
+480A6C	Pressure sensor - front left - pulse test failed
+480A6D	Pressure sensor - rear left - pulse test failed
+480A6E	Control unit internal - Bosch - Vr - valve relay VR not off, during watchdog suppressed (FSA)
+480A6F	Isolating valve - circuit 2 - short circuit in changeover valve - power supply
+480A70	Control unit internal - Bosch - Ecu - system IC watchdog oscillator fault
+480A71	DSC pump - incorrect MRAuC signal detected
+480A72	DSC pump - freewheeling switch fault
+480A73	DSC pump - MRG test failed
+480A74	DSC pump - freewheeling overload fault
+480A76	EMF - button fault - direction apply
+480A77	EMF - button fault - direction release
+480A78	Control unit internal - Bosch - EEPROM entry invalid - EMF counters and data
+480A79	Control unit internal - Bosch - EEPROM entry invalid - EMF learned data in EEPROM implausible
+480A7A	EMF - adjusting process not implemented
+480A7B	EMF - adjusting process not completed in time
+480A7C	EMF - brake bedding-in active (info entry)
+480A7D	EMF - time delay EGS - during request transmission-P, during retightening
+480A7E	EMF - time delay EGS - during request transmission-P, during electrohydraulic mode
 480A7F	Coding - control unit not coded
-480A80	Codierung - ABS Ruckfallebene mit EMF Funktion aktiv
-480A81	Coding - ABS Ruckfallebene ohne EMF Funktion aktiv
-480A82	Steuergerat intern - Bosch - FlxSys - Unberechtigte ISR-Aktivierung
+480A80	Coding - ABS fallback level with EMF function active
+480A81	Coding - ABS fallback level without EMF function active
+480A82	Control unit internal - Bosch - FlxSys - unauthorised ISR activation
 480A83	Coding - signature faulty
-480A84	Coding - ungueltige Daten
-480A93	Coding - Transaktion gescheitert
-480A96	Steuergerat intern - Bosch - Hardware Raddrehzahlsensor allgemein
-480A97	Ventil Relais - Allgemein
-480A98	Raddrehzahlsensor - Allgemein - Fehlerverdacht bei RDF
-480AB0	Raddrehzahlsensor Unterspannung
-480AB6	DSC-Pumpe Ruckfoderpumpe schwergangig
-480AB9	Steuergerat intern - Bosch EEPROM Allgemeiner Fehler
-480ABA	Steuergerat intern - Bosch EEPROM Allgemeiner Fehler Codierbereich
+480A84	Coding - invalid data
+480A93	Coding - transaction failed
+480A96	Control unit internal - Bosch - hardware wheel speed sensor general
+480A97	Valve relay - general
+480A98	Wheel speed sensor - general - suspected fault in RDF
+480AB0	Wheel speed sensor undervoltage
+480AB6	DSC pump return pump sluggish
+480AB9	Control unit internal - Bosch EEPROM general fault
+480ABA	Control unit internal - Bosch EEPROM general fault coding area
 480ABB	Control unit internal - Bosch - Hardware System ASIC
-480ABC	Control unit internal - Bosch - Hardware Ventiltreiber
-480AC0	Codierung - Falsche Antriebsvariante Allrad
-480AC1	Codierung - Falsche Antriebsvariante Hybrid
-480AC6	Elektrohydraulischer Bremsaktuator Generatorspannung zu niedrig
+480ABC	Control unit internal - Bosch - hardware valve driver
+480AC0	Coding - incorrect drive variant all-wheel drive
+480AC1	Coding - incorrect drive variant hybrid
+480AC6	Electrohydraulic brake actuator generator voltage too low
 D3441F	Bus fault (FlexRay) - physical bus fault
 D34420	Bus fault (FlexRay) - controller fault
-D34BFF	Diagnosemaster - Dummy Network DTC
-D35418	Message fault (secured door sensor status, ID: STAT_DS_VRFD) Sender: FRMFA, FEM - timeout
-D35419	Message fault (secured door sensor status, ID: STAT_DS_VRFD) Sender: FRMFA, FEM - checksum
-D3541A	Message fault (secured door sensor status, ID: STAT_DS_VRFD) Sender: FRMFA, FEM - Alive
-D3541B	Message fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) Sender: ICM_QL - timeout
-D3541C	Message fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) Sender: ICM_QL - checksum
-D3541D	Message fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) Sender: ICM_QL - Alive
-D35420	Message fault (total brake torque request, ID: RQ_BRTORQ_SUM) Sender: ICM_QL - timeout
-D35421	Message fault (total brake torque request, ID: RQ_BRTORQ_SUM) Sender: ICM_QL - checksum
-D35422	Message fault (total brake torque request, ID: RQ_BRTORQ_SUM) Sender: ICM_QL - alive
-D35424	Signalfehler (Coach-Tur Begrenzung Geschwindigkeit, ID: CODO_LIM_V) Sender: CDM - Ungultig
-D35425	Signalfehler (Coach-Tur Begrenzung Geschwindigkeit, ID: CODO_LIM_V) Sender: CDM - Undefiniert
-D35426	Signal fault (total brake torque request, ID: RQ_BRTORQ_SUM) Sender: ICM_QL - invalid
-D35427	Signal fault (total brake torque request, ID: RQ_BRTORQ_SUM) Sender: ICM_QL - undefined
-D35428	Message fault (outside temperature, ID: A_TEMP) Sender: Kombi, Kombi_Basis - timeout
-D3542C	Signal fault (outside temperature, ID: A_TEMP) Sender: Kombi, Kombi_Basis - Ungultig
-D3542E	Signal fault (drive wheel torque 7, ID: WMOM_DRV_7) Sender: DME1 - Qualifier
-D35434	Signalfehler (Anforderung Differenz Bremsmoment Giermomentverteilung, ID: RQ_DIFF_BRTORQ_YMR) Sender: ICM_QL - Ungultig
-D35435	Signalfehler (Anforderung Differenz Bremsmoment Giermomentverteilung, ID: RQ_DIFF_BRTORQ_YMR) Sender: ICM_QL - Undefiniert
-D3543A	Signal fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) Sender: ICM_QL - Ungultig
-D3543B	Signal fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) Sender: ICM_QL - Undefiniert
-D3543E	Botschaftsfehler (Bedienung Fahrwerk, ID: BEDIENUNG_FAHRWERK) Sender: RAD1_2 - Timeout
-D35442	Signal fault (chassis operation, ID: BEDIENUNG_FAHRWERK) Sender: RAD1_2 - invalid
-D35443	Signal fault (chassis operation, ID: BEDIENUNG_FAHRWERK) Sender: RAD1_2 - undefined
-D35444	Message fault (wiper button operation, ID: BEDIENUNG_WISCHER) Sender: SZL_LWS - timeout
-D35445	Message fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) Sender: ACSM - checksum
-D35448	Signal fault (wiper button operation, ID: BEDIENUNG_WISCHER) Sender: SZL_LWS - invalid
-D3544A	Message fault (coach door speed limitation, ID: CODO_LIM_V) Sender: CDM - timeout
-D3544B	Message fault (coach door speed limitation, ID: CODO_LIM_V) Sender: CDM - checksum
-D3544C	Message fault (coach door speed limitation, ID: CODO_LIM_V) Sender: CDM - alive
-D3544D	Signalfehler (Steuerung Crash, ID: CTR_CR ) Sender: ACSM - Ungultig
-D3544E	Signal fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) Sender: CAS, FEM, ICM-QL - Ungultig
+D34BFF	Diagnosis master - Dummy Network DTC
+D35418	Message fault (secured door sensor status, ID: STAT_DS_VRFD) transmitter: FRMFA, FEM - timeout
+D35419	Message fault (secured door sensor status, ID: STAT_DS_VRFD) transmitter: FRMFA, FEM - checksum
+D3541A	Message fault (secured door sensor status, ID: STAT_DS_VRFD) transmitter: FRMFA, FEM - Alive
+D3541B	Message fault (extended driving dynamics sensor data, Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) transmitter: ICM_QL - timeout
+D3541C	Message fault (extended driving dynamics sensor data, Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) transmitter: ICM_QL - checksum
+D3541D	Message fault (extended driving dynamics sensor data, Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) transmitter: ICM_QL - Alive
+D35420	Message fault (total brake torque request, ID: RQ_BRTORQ_SUM) transmitter: ICM_QL - timeout
+D35421	Message fault (total brake torque request, ID: RQ_BRTORQ_SUM) transmitter: ICM_QL - checksum
+D35422	Message fault (total brake torque request, ID: RQ_BRTORQ_SUM) transmitter: ICM_QL - alive
+D35424	Signal fault (coach door speed limitation, Coach-Tur Begrenzung Geschwindigkeit, ID: CODO_LIM_V) transmitter: CDM - invalid
+D35425	Signal fault (coach door speed limitation, Coach-Tur Begrenzung Geschwindigkeit, ID: CODO_LIM_V) transmitter: CDM - undefined
+D35426	Signal fault (total brake torque request, ID: RQ_BRTORQ_SUM) transmitter: ICM_QL - invalid
+D35427	Signal fault (total brake torque request, ID: RQ_BRTORQ_SUM) transmitter: ICM_QL - undefined
+D35428	Message fault (outside temperature, ID: A_TEMP) transmitter: instrument cluster, Kombi_Basis - timeout
+D3542C	Signal fault (outside temperature, ID: A_TEMP) transmitter: instrument cluster, Kombi_Basis - invalid
+D3542E	Signal fault (drive wheel torque 7, ID: WMOM_DRV_7) transmitter: DME1 - Qualifier
+D35434	Signal fault (differential brake torque yaw moment distribution request, Anforderung Differenz Bremsmoment Giermomentverteilung, ID: RQ_DIFF_BRTORQ_YMR) transmitter: ICM_QL - invalid
+D35435	Signal fault (differential brake torque yaw moment distribution request, Anforderung Differenz Bremsmoment Giermomentverteilung, ID: RQ_DIFF_BRTORQ_YMR) transmitter: ICM_QL - undefined
+D3543A	Signal fault (driving dynamics single-track model data, Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) transmitter: ICM_QL - invalid
+D3543B	Signal fault (driving dynamics single-track model data, Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) transmitter: ICM_QL - undefined
+D3543E	Message fault (chassis operation, Bedienung Fahrwerk, ID: BEDIENUNG_FAHRWERK) transmitter: RAD1_2 - Timeout
+D35442	Signal fault (chassis operation, ID: BEDIENUNG_FAHRWERK) transmitter: RAD1_2 - invalid
+D35443	Signal fault (chassis operation, ID: BEDIENUNG_FAHRWERK) transmitter: RAD1_2 - undefined
+D35444	Message fault (wiper button operation, ID: BEDIENUNG_WISCHER) transmitter: SZL_LWS - timeout
+D35445	Message fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) transmitter: ACSM - checksum
+D35448	Signal fault (wiper button operation, ID: BEDIENUNG_WISCHER) transmitter: SZL_LWS - invalid
+D3544A	Message fault (coach door speed limitation, ID: CODO_LIM_V) transmitter: CDM - timeout
+D3544B	Message fault (coach door speed limitation, ID: CODO_LIM_V) transmitter: CDM - checksum
+D3544C	Message fault (coach door speed limitation, ID: CODO_LIM_V) transmitter: CDM - alive
+D3544D	Signal fault (crash control, Steuerung Crash, ID: CTR_CR ) transmitter: ACSM - invalid
+D3544E	Signal fault (vehicle identification number, Fahrgestellnummer, ID: FAHRGESTELLNUMMER) transmitter: CAS, FEM, ICM-QL - invalid
 D35452	Message fault (powertrain data 3, ID: DT_PT_3) transmitter: DME1 - timeout
 D35454	Message fault (powertrain data 3, ID: DT_PT_3) transmitter: DME1 - alive
 D35456	Signal fault (powertrain data 3, ID: DT_PT_3) transmitter: DME1 - invalid
 D35457	Signal fault (powertrain data 3, ID: DT_PT_3) transmitter: DME1 - undefined
-D3545D	Message fault (engine control brake system data, ID: ) Sender: DME - timeout
-D3545E	Botschaftsfehler (Dienste - Bedarfsorientierten Service Ruckstellung, ID: BOS_RUECKSTELLUNG) Sender: Kombi, Kombi_Basis - Timeout
-D3545F	Message fault (engine control brake system data, ID: ) Sender: DME - checksum
-D35460	Message fault (engine control brake system data, ID: ) Sender: DME - alive
-D35461	Signal fault (engine control brake system data, ID: ) Sender: DME - invalid
-D35462	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) Sender: ICM_QL - timeout
-D35463	Signal fault (engine control brake system data, ID: ) Sender: DME - undefined
-D35466	Signalfehler (Dienste - Bedarfsorientierten Service Ruckstellung, ID: BOS_RUECKSTELLUNG) Sender: Kombi, Kombi_Basis - Ungultig
-D35467	Signalfehler (Dienste - Bedarfsorientierten Service Ruckstellung, ID: BOS_RUECKSTELLUNG) Sender: Kombi, Kombi_Basis - Undefiniert
-D3546E	Message fault (Dienste - Condition Based Service reset 2, ID: BOS_RUECKSTELLUNG_2) Sender: instrument cluster, Kombi_Basis - timeout
-D3546F	Signal fault (Dienste - Condition Based Service reset 2, ID: BOS_RUECKSTELLUNG_2) Sender: instrument cluster, Kombi_Basis - invalid
-D35470	Signal fault (Dienste - Condition Based Service reset 2, ID: BOS_RUECKSTELLUNG_2) Sender: instrument cluster, Kombi_Basis - undefined
-D35473	Message fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) Sender: - Timeout
-D35476	Signal fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - Ungultig
-D35477	Signal fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) Sender: - Ungultig
-D35478	Message fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) Sender: ICM_QL - timeout
-D35479	Message fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) Sender: ICM_QL - checksum
-D3547A	Message fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) Sender: ICM_QL - Alive
-D3547C	Signal fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) Sender: - Qualifier
-D3547E	Signal fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) Sender: ICM_QL - Ungultig
-D3547F	Signal fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) Sender: ICM_QL - Undefiniert
-D35482	Message fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) Sender: CAS, FEM, ICM-QL - timeout
-D35494	Message fault (Fahrzeugtyp, ID: FAHRZEUGTYP) Sender: CAS, FEM - timeout
-D35498	Signal fault (Fahrzeugtyp, ID: FAHRZEUGTYP) Sender: CAS, FEM - Ungultig
-D35499	Signal fault (Fahrzeugtyp, ID: FAHRZEUGTYP) Sender: CAS, FEM - Undefiniert
-D354A9	Message fault (fault memory, vehicle system voltage, ID: ERRM_BN_U) Sender: DME1 - timeout
-D354AA	Signal fault (fault memory, vehicle system voltage, ID: ERRM_BN_U) Sender: DME1 - invalid
-D354AC	Message fault (vehicle condition, ID: FZZSTD) Sender: FEM, JBBF - timeout
-D354B2	Signal fault (vehicle condition, ID: FZZSTD) Sender: FEM, JBBF - Ungultig
-D354B3	Signal fault (vehicle condition, ID: FZZSTD) Sender: FEM, JBBF - Undefiniert
-D354B6	Signal fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) Sender: ACSM - Ungultig
-D354B7	Signal fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) Sender: ACSM - Undefiniert
-D354B8	Message fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - timeout
-D354B9	Message fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - checksum
-D354BA	Message fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - Alive
-D354BE	Signal fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - Ungultig
-D354BF	Signal fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - Undefiniert
-D354C1	Signalfehler (Coach-Tur Begrenzung Geschwindigkeit, ID: CODO_LIM_V) Sender: CDM - Qualifier
-D354C2	Message fault (vehicle yaw rate, ID: VYAW_VEH) Sender: ICM_QL - timeout
-D354C3	Message fault (vehicle yaw rate, ID: VYAW_VEH) Sender: ICM_QL - checksum
-D354C4	Message fault (vehicle yaw rate, ID: VYAW_VEH) Sender: ICM_QL - Alive
-D354C8	Signal fault (vehicle yaw rate, ID: VYAW_VEH) Sender: ICM_QL - Ungultig
-D354C9	Signal fault (vehicle yaw rate, ID: VYAW_VEH) Sender: ICM_QL - Undefiniert
-D354CC	Message fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) Sender: ICM_QL - timeout
-D354CD	Message fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) Sender: ICM_QL - checksum
-D354CE	Message fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) Sender: ICM_QL - Alive
-D354D0	Signal fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) Sender: ICM_QL - Ungultig
-D354D1	Signal fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) Sender: ICM_QL - Undefiniert
-D354E5	Message fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - checksum
-D354E8	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - timeout
-D354E9	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - checksum
-D354EA	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - Alive
-D354EE	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - Ungultig
-D354EF	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - Undefiniert
-D354F2	Message fault (mileage/range, ID: KILOMETERSTAND) Sender: Kombi, Kombi_Basis - timeout
-D354F3	Message fault (Status ZFM, ID: ST_ZFM) Sender: ICM_QL - checksum
-D354F4	Message fault (Status ZFM, ID: ST_ZFM) Sender: ICM_QL - Alive
-D354F6	Signal fault (mileage/range, ID: KILOMETERSTAND) Sender: Kombi, Kombi_Basis - Ungultig
-D354F8	Message fault (terminals, ID: KLEMMEN) Sender: CAS, FEM - timeout
-D354F9	Message fault (terminals, ID: KLEMMEN) Sender: CAS, FEM - checksum
-D354FA	Message fault (terminals, ID: KLEMMEN) Sender: CAS, FEM - Alive
-D354FC	Signal fault (terminals, ID: KLEMMEN) Sender: CAS, FEM - Ungultig
-D354FD	Signal fault (terminals, ID: KLEMMEN) Sender: CAS, FEM - Undefiniert
-D3550A	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) Sender: ICM_QL - timeout
-D3550B	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) Sender: ICM_QL - checksum
-D3550C	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) Sender: ICM_QL - Alive
-D35510	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) Sender: ICM_QL - Ungultig
-D35511	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) Sender: ICM_QL - Undefiniert
-D35513	Message fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - Alive
-D3551A	Signalfehler (LCD Helligkeit Regelung, ID: LCD_BRIG_CLCTR) Sender: Kombi, Kombi_Basis - Ungultig
-D3551C	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - Ungultig
-D3551D	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - Undefiniert
-D35528	Message fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - timeout
-D35529	Message fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - checksum
-D3552A	Message fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - Alive
-D3552E	Signal fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - Ungultig
-D3552F	Signal fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - Undefiniert
-D35538	Message fault (road inclination, ID: TLT_RW) Sender: ICM_QL - timeout
-D35539	Message fault (road inclination, ID: TLT_RW) Sender: ICM_QL - checksum
-D3553A	Message fault (road inclination, ID: TLT_RW) Sender: ICM_QL - Alive
-D3553E	Signal fault (road inclination, ID: TLT_RW) Sender: ICM_QL - Ungultig
-D3553F	Signal fault (road inclination, ID: TLT_RW) Sender: ICM_QL - Undefiniert
-D35542	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - timeout
-D35543	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - checksum
-D35544	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - Alive
-D35548	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - Ungultig
-D35549	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - Undefiniert
-D35552	Signal fault (drive wheel torque 1, ID: WMOM_DRV_1) Sender: DME1 - Ungultig
-D35553	Signal fault (drive wheel torque 1, ID: WMOM_DRV_1) Sender: DME1 - Undefiniert
-D35557	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) Sender: DME1 - timeout
-D35558	Message fault (drive wheel torque 2, ID: WMOM_DRV_2) Sender: DME1 - timeout
-D35559	Message fault (drive wheel torque 2, ID: WMOM_DRV_2) Sender: DME1 - checksum
-D3555A	Message fault (drive wheel torque 2, ID: WMOM_DRV_2) Sender: DME1 - Alive
-D3555E	Signal fault (drive wheel torque 2, ID: WMOM_DRV_2) Sender: DME1 - Ungultig
-D3556C	Signal fault (drive wheel torque 3, ID: WMOM_DRV_3) Sender: DME1 - Ungultig
-D3556D	Message fault (drive wheel torque 3, ID: WMOM_DRV_3) Sender: DME1 - timeout
-D35570	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - timeout
-D35571	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - checksum
-D35572	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - Alive
-D35577	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - Qualifier
-D3557A	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - Ungultig
-D3557B	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - Undefiniert
-D35584	Signal fault (drive wheel torque 5, ID: WMOM_DRV_5) Sender: DME1 - Ungultig
-D35585	Signal fault (drive wheel torque 5, ID: WMOM_DRV_5) Sender: DME1 - Undefiniert
-D35586	Message fault (Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) Sender: FEM, JBBF - timeout
-D3558A	Signal fault (Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) Sender: FEM, JBBF - Ungultig
-D3558B	Signal fault (Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) Sender: FEM, JBBF - Undefiniert
-D3558C	Message fault (relative time, ID: RELATIVZEIT) Sender: Kombi, Kombi_Basis - timeout
-D35590	Signal fault (relative time, ID: RELATIVZEIT) Sender: Kombi, Kombi_Basis - Ungultig
-D35591	Signal fault (relative time, ID: RELATIVZEIT) Sender: Kombi, Kombi_Basis - Undefiniert
-D35598	Message fault (steering control target share, ID: TAR_QTA_CTR_STE) Sender: ICM_QL - timeout
-D35599	Message fault (steering control target share, ID: TAR_QTA_CTR_STE) Sender: ICM_QL - checksum
-D3559A	Message fault (steering control target share, ID: TAR_QTA_CTR_STE) Sender: ICM_QL - alive
-D3559C	Signal fault (steering control target share, ID: TAR_QTA_CTR_STE) Sender: ICM_QL - invalid
-D3559D	Signal fault (steering control target share, ID: TAR_QTA_CTR_STE) Sender: ICM_QL - undefined
-D355A0	Message fault (trailer status, ID: STAT_ANHAENGER) Sender: AHM - timeout
-D355A4	Signal fault (trailer status, ID: STAT_ANHAENGER) Sender: AHM - Ungultig
-D355A5	Signal fault (trailer status, ID: STAT_ANHAENGER) Sender: AHM - Undefiniert
-D355A6	Message fault (Status ARS, ID: ST_ARS) Sender: ICM_V - timeout
-D355A7	Message fault (Status ARS, ID: ST_ARS) Sender: ICM_V - checksum
-D355A8	Message fault (Status ARS, ID: ST_ARS) Sender: ICM_V - Alive
-D355AA	Signal fault (Status ARS, ID: ST_ARS) Sender: ICM_V - Ungultig
-D355AB	Signal fault (Status ARS, ID: ST_ARS) Sender: ICM_V - Undefiniert
-D355AC	Message fault (Status Bedienelement Bremsassistent, ID: ST_OPEL_BRAS) Sender: FEM, FRMFA - timeout
-D355B0	Signal fault (Status Bedienelement Bremsassistent, ID: ST_OPEL_BRAS) Sender: FEM, FRMFA - Ungultig
-D355B1	Signal fault (Status Bedienelement Bremsassistent, ID: ST_OPEL_BRAS) Sender: FEM, FRMFA - Undefiniert
-D355B4	Message fault (Status Bedienelement HDC, ID: ST_OPEL_HDC) Sender: ICM_QL, ZBE - timeout
-D355B8	Signal fault (Status Bedienelement HDC, ID: ST_OPEL_HDC) Sender: ICM_QL, ZBE - Ungultig
-D355B9	Signal fault (Status Bedienelement HDC, ID: ST_OPEL_HDC) Sender: ICM_QL, ZBE - Undefiniert
-D355CA	Message fault (rear axle steering status, ID: ST_STE_BAX) Sender: HSR - timeout
-D355CB	Message fault (rear axle steering status, ID: ST_STE_BAX) Sender: HSR - checksum
-D355CC	Message fault (rear axle steering status, ID: ST_STE_BAX) Sender: HSR - alive
-D355D0	Signal fault (rear axle steering status, ID: ST_STE_BAX) Sender: HSR - invalid
-D355D1	Signal fault (rear axle steering status, ID: ST_STE_BAX) Sender: HSR - undefined
-D355E2	Message fault (Status Parkbremse, ID: ST_PBRK) Sender: EMF - timeout
-D355E3	Message fault (Status Parkbremse, ID: ST_PBRK) Sender: EMF - checksum
-D355E4	Message fault (Status Parkbremse, ID: ST_PBRK) Sender: EMF - Alive
-D355E6	Signal fault (Status Parkbremse, ID: ST_PBRK) Sender: EMF - Ungultig
-D355E7	Signal fault (Status Parkbremse, ID: ST_PBRK) Sender: EMF - Undefiniert
-D355EA	Message fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) Sender: ICM-QL - timeout
-D355EB	Message fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) Sender: ICM-QL - checksum
-D355EC	Message fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) Sender: ICM-QL - Alive
-D355F0	Signal fault (Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) Sender: ICM-QL - Ungultig
-D355F2	Message fault (crash control, ID: CTR_CR ) Sender: ACSM - timeout
-D355F3	Message fault (crash control, ID: CTR_CR ) Sender: ACSM - checksum
-D355F4	Message fault (crash control, ID: CTR_CR ) Sender: ACSM - alive
-D3561C	Message fault (Toleranzabgleich Rad, ID: TOMA_WHL) Sender: ICM_QL - timeout
-D35620	Signal fault (Toleranzabgleich Rad, ID: TOMA_WHL) Sender: ICM_QL - Ungultig
-D35621	Signal fault (Toleranzabgleich Rad, ID: TOMA_WHL) Sender: ICM_QL - Undefiniert
-D35646	Message fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - timeout
-D35647	Message fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - checksum
-D35648	Message fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - Alive
-D3564C	Signal fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - Ungultig
-D3564D	Signal fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - Undefiniert
+D3545D	Message fault (engine control brake system data, ID: ) transmitter: DME - timeout
+D3545E	Message fault (Dienste - condition based service reset, Bedarfsorientierten Service Ruckstellung, ID: BOS_RUECKSTELLUNG) transmitter: instrument cluster, Kombi_Basis - Timeout
+D3545F	Message fault (engine control brake system data, ID: ) transmitter: DME - checksum
+D35460	Message fault (engine control brake system data, ID: ) transmitter: DME - alive
+D35461	Signal fault (engine control brake system data, ID: ) transmitter: DME - invalid
+D35462	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) transmitter: ICM_QL - timeout
+D35463	Signal fault (engine control brake system data, ID: ) transmitter: DME - undefined
+D35466	Signal fault (Dienste - condition based service reset, Bedarfsorientierten Service Ruckstellung, ID: BOS_RUECKSTELLUNG) transmitter: instrument cluster, Kombi_Basis - invalid
+D35467	Signal fault (Dienste - condition based service reset, Bedarfsorientierten Service Ruckstellung, ID: BOS_RUECKSTELLUNG) transmitter: instrument cluster, Kombi_Basis - undefined
+D3546E	Message fault (services - Condition Based Service reset 2, ID: BOS_RUECKSTELLUNG_2) transmitter: instrument cluster, Kombi_Basis - timeout
+D3546F	Signal fault (services - Condition Based Service reset 2, ID: BOS_RUECKSTELLUNG_2) transmitter: instrument cluster, Kombi_Basis - invalid
+D35470	Signal fault (services - Condition Based Service reset 2, ID: BOS_RUECKSTELLUNG_2) transmitter: instrument cluster, Kombi_Basis - undefined
+D35473	Message fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) transmitter: - Timeout
+D35476	Signal fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - invalid
+D35477	Signal fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) transmitter: - invalid
+D35478	Message fault (vehicle self-steering behaviour, Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) transmitter: ICM_QL - timeout
+D35479	Message fault (vehicle self-steering behaviour, Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) transmitter: ICM_QL - checksum
+D3547A	Message fault (vehicle self-steering behaviour, Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) transmitter: ICM_QL - Alive
+D3547C	Signal fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) transmitter: - Qualifier
+D3547E	Signal fault (vehicle self-steering behaviour, Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) transmitter: ICM_QL - invalid
+D3547F	Signal fault (vehicle self-steering behaviour, Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) transmitter: ICM_QL - undefined
+D35482	Message fault (vehicle identification number, Fahrgestellnummer, ID: FAHRGESTELLNUMMER) transmitter: CAS, FEM, ICM-QL - timeout
+D35494	Message fault (vehicle type, Fahrzeugtyp, ID: FAHRZEUGTYP) transmitter: CAS, FEM - timeout
+D35498	Signal fault (vehicle type, Fahrzeugtyp, ID: FAHRZEUGTYP) transmitter: CAS, FEM - invalid
+D35499	Signal fault (vehicle type, Fahrzeugtyp, ID: FAHRZEUGTYP) transmitter: CAS, FEM - undefined
+D354A9	Message fault (fault memory, vehicle system voltage, ID: ERRM_BN_U) transmitter: DME1 - timeout
+D354AA	Signal fault (fault memory, vehicle system voltage, ID: ERRM_BN_U) transmitter: DME1 - invalid
+D354AC	Message fault (vehicle condition, ID: FZZSTD) transmitter: FEM, JBBF - timeout
+D354B2	Signal fault (vehicle condition, ID: FZZSTD) transmitter: FEM, JBBF - invalid
+D354B3	Signal fault (vehicle condition, ID: FZZSTD) transmitter: FEM, JBBF - undefined
+D354B6	Signal fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) transmitter: ACSM - invalid
+D354B7	Signal fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) transmitter: ACSM - undefined
+D354B8	Message fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - timeout
+D354B9	Message fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - checksum
+D354BA	Message fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - Alive
+D354BE	Signal fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - invalid
+D354BF	Signal fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - undefined
+D354C1	Signal fault (coach door speed limitation, Coach-Tur Begrenzung Geschwindigkeit, ID: CODO_LIM_V) transmitter: CDM - Qualifier
+D354C2	Message fault (vehicle yaw rate, ID: VYAW_VEH) transmitter: ICM_QL - timeout
+D354C3	Message fault (vehicle yaw rate, ID: VYAW_VEH) transmitter: ICM_QL - checksum
+D354C4	Message fault (vehicle yaw rate, ID: VYAW_VEH) transmitter: ICM_QL - Alive
+D354C8	Signal fault (vehicle yaw rate, ID: VYAW_VEH) transmitter: ICM_QL - invalid
+D354C9	Signal fault (vehicle yaw rate, ID: VYAW_VEH) transmitter: ICM_QL - undefined
+D354CC	Message fault (filtered vehicle ride height, Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) transmitter: ICM_QL - timeout
+D354CD	Message fault (filtered vehicle ride height, Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) transmitter: ICM_QL - checksum
+D354CE	Message fault (filtered vehicle ride height, Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) transmitter: ICM_QL - Alive
+D354D0	Signal fault (filtered vehicle ride height, Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) transmitter: ICM_QL - invalid
+D354D1	Signal fault (filtered vehicle ride height, Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) transmitter: ICM_QL - undefined
+D354E5	Message fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - checksum
+D354E8	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - timeout
+D354E9	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - checksum
+D354EA	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - Alive
+D354EE	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - invalid
+D354EF	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - undefined
+D354F2	Message fault (mileage/range, ID: KILOMETERSTAND) transmitter: instrument cluster, Kombi_Basis - timeout
+D354F3	Message fault (Status ZFM, ID: ST_ZFM) transmitter: ICM_QL - checksum
+D354F4	Message fault (Status ZFM, ID: ST_ZFM) transmitter: ICM_QL - Alive
+D354F6	Signal fault (mileage/range, ID: KILOMETERSTAND) transmitter: instrument cluster, Kombi_Basis - invalid
+D354F8	Message fault (terminals, ID: KLEMMEN) transmitter: CAS, FEM - timeout
+D354F9	Message fault (terminals, ID: KLEMMEN) transmitter: CAS, FEM - checksum
+D354FA	Message fault (terminals, ID: KLEMMEN) transmitter: CAS, FEM - Alive
+D354FC	Signal fault (terminals, ID: KLEMMEN) transmitter: CAS, FEM - invalid
+D354FD	Signal fault (terminals, ID: KLEMMEN) transmitter: CAS, FEM - undefined
+D3550A	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) transmitter: ICM_QL - timeout
+D3550B	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) transmitter: ICM_QL - checksum
+D3550C	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) transmitter: ICM_QL - Alive
+D35510	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) transmitter: ICM_QL - invalid
+D35511	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) transmitter: ICM_QL - undefined
+D35513	Message fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - Alive
+D3551A	Signal fault (LCD brightness control, LCD Helligkeit Regelung, ID: LCD_BRIG_CLCTR) transmitter: instrument cluster, Kombi_Basis - invalid
+D3551C	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - invalid
+D3551D	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - undefined
+D35528	Message fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - timeout
+D35529	Message fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - checksum
+D3552A	Message fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - Alive
+D3552E	Signal fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - invalid
+D3552F	Signal fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - undefined
+D35538	Message fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - timeout
+D35539	Message fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - checksum
+D3553A	Message fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - Alive
+D3553E	Signal fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - invalid
+D3553F	Signal fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - undefined
+D35542	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - timeout
+D35543	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - checksum
+D35544	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - Alive
+D35548	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - invalid
+D35549	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - undefined
+D35552	Signal fault (drive wheel torque 1, ID: WMOM_DRV_1) transmitter: DME1 - invalid
+D35553	Signal fault (drive wheel torque 1, ID: WMOM_DRV_1) transmitter: DME1 - undefined
+D35557	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) transmitter: DME1 - timeout
+D35558	Message fault (drive wheel torque 2, ID: WMOM_DRV_2) transmitter: DME1 - timeout
+D35559	Message fault (drive wheel torque 2, ID: WMOM_DRV_2) transmitter: DME1 - checksum
+D3555A	Message fault (drive wheel torque 2, ID: WMOM_DRV_2) transmitter: DME1 - Alive
+D3555E	Signal fault (drive wheel torque 2, ID: WMOM_DRV_2) transmitter: DME1 - invalid
+D3556C	Signal fault (drive wheel torque 3, ID: WMOM_DRV_3) transmitter: DME1 - invalid
+D3556D	Message fault (drive wheel torque 3, ID: WMOM_DRV_3) transmitter: DME1 - timeout
+D35570	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - timeout
+D35571	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - checksum
+D35572	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - Alive
+D35577	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - Qualifier
+D3557A	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - invalid
+D3557B	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - undefined
+D35584	Signal fault (drive wheel torque 5, ID: WMOM_DRV_5) transmitter: DME1 - invalid
+D35585	Signal fault (drive wheel torque 5, ID: WMOM_DRV_5) transmitter: DME1 - undefined
+D35586	Message fault (rain sensor/wiper speed, Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) transmitter: FEM, JBBF - timeout
+D3558A	Signal fault (rain sensor/wiper speed, Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) transmitter: FEM, JBBF - invalid
+D3558B	Signal fault (rain sensor/wiper speed, Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) transmitter: FEM, JBBF - undefined
+D3558C	Message fault (relative time, ID: RELATIVZEIT) transmitter: instrument cluster, Kombi_Basis - timeout
+D35590	Signal fault (relative time, ID: RELATIVZEIT) transmitter: instrument cluster, Kombi_Basis - invalid
+D35591	Signal fault (relative time, ID: RELATIVZEIT) transmitter: instrument cluster, Kombi_Basis - undefined
+D35598	Message fault (steering control target share, ID: TAR_QTA_CTR_STE) transmitter: ICM_QL - timeout
+D35599	Message fault (steering control target share, ID: TAR_QTA_CTR_STE) transmitter: ICM_QL - checksum
+D3559A	Message fault (steering control target share, ID: TAR_QTA_CTR_STE) transmitter: ICM_QL - alive
+D3559C	Signal fault (steering control target share, ID: TAR_QTA_CTR_STE) transmitter: ICM_QL - invalid
+D3559D	Signal fault (steering control target share, ID: TAR_QTA_CTR_STE) transmitter: ICM_QL - undefined
+D355A0	Message fault (trailer status, ID: STAT_ANHAENGER) transmitter: AHM - timeout
+D355A4	Signal fault (trailer status, ID: STAT_ANHAENGER) transmitter: AHM - invalid
+D355A5	Signal fault (trailer status, ID: STAT_ANHAENGER) transmitter: AHM - undefined
+D355A6	Message fault (Status ARS, ID: ST_ARS) transmitter: ICM_V - timeout
+D355A7	Message fault (Status ARS, ID: ST_ARS) transmitter: ICM_V - checksum
+D355A8	Message fault (Status ARS, ID: ST_ARS) transmitter: ICM_V - Alive
+D355AA	Signal fault (Status ARS, ID: ST_ARS) transmitter: ICM_V - invalid
+D355AB	Signal fault (Status ARS, ID: ST_ARS) transmitter: ICM_V - undefined
+D355AC	Message fault (brake assistant control element status, Status Bedienelement Bremsassistent, ID: ST_OPEL_BRAS) transmitter: FEM, FRMFA - timeout
+D355B0	Signal fault (brake assistant control element status, Status Bedienelement Bremsassistent, ID: ST_OPEL_BRAS) transmitter: FEM, FRMFA - invalid
+D355B1	Signal fault (brake assistant control element status, Status Bedienelement Bremsassistent, ID: ST_OPEL_BRAS) transmitter: FEM, FRMFA - undefined
+D355B4	Message fault (HDC control element status, Status Bedienelement HDC, ID: ST_OPEL_HDC) transmitter: ICM_QL, ZBE - timeout
+D355B8	Signal fault (HDC control element status, Status Bedienelement HDC, ID: ST_OPEL_HDC) transmitter: ICM_QL, ZBE - invalid
+D355B9	Signal fault (HDC control element status, Status Bedienelement HDC, ID: ST_OPEL_HDC) transmitter: ICM_QL, ZBE - undefined
+D355CA	Message fault (rear axle steering status, ID: ST_STE_BAX) transmitter: HSR - timeout
+D355CB	Message fault (rear axle steering status, ID: ST_STE_BAX) transmitter: HSR - checksum
+D355CC	Message fault (rear axle steering status, ID: ST_STE_BAX) transmitter: HSR - alive
+D355D0	Signal fault (rear axle steering status, ID: ST_STE_BAX) transmitter: HSR - invalid
+D355D1	Signal fault (rear axle steering status, ID: ST_STE_BAX) transmitter: HSR - undefined
+D355E2	Message fault (parking brake status, Status Parkbremse, ID: ST_PBRK) transmitter: EMF - timeout
+D355E3	Message fault (parking brake status, Status Parkbremse, ID: ST_PBRK) transmitter: EMF - checksum
+D355E4	Message fault (parking brake status, Status Parkbremse, ID: ST_PBRK) transmitter: EMF - Alive
+D355E6	Signal fault (parking brake status, Status Parkbremse, ID: ST_PBRK) transmitter: EMF - invalid
+D355E7	Signal fault (parking brake status, Status Parkbremse, ID: ST_PBRK) transmitter: EMF - undefined
+D355EA	Message fault (secured estimated vehicle dynamics data, Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) transmitter: ICM-QL - timeout
+D355EB	Message fault (secured estimated vehicle dynamics data, Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) transmitter: ICM-QL - checksum
+D355EC	Message fault (secured estimated vehicle dynamics data, Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) transmitter: ICM-QL - Alive
+D355F0	Signal fault (secured estimated vehicle dynamics data, Fahrzeug Dynamik Daten Geschatzt Abgesichert, ID:VEH_DYNMC_DT_ESTI_VRFD ) transmitter: ICM-QL - invalid
+D355F2	Message fault (crash control, ID: CTR_CR ) transmitter: ACSM - timeout
+D355F3	Message fault (crash control, ID: CTR_CR ) transmitter: ACSM - checksum
+D355F4	Message fault (crash control, ID: CTR_CR ) transmitter: ACSM - alive
+D3561C	Message fault (wheel tolerance adjustment, Toleranzabgleich Rad, ID: TOMA_WHL) transmitter: ICM_QL - timeout
+D35620	Signal fault (wheel tolerance adjustment, Toleranzabgleich Rad, ID: TOMA_WHL) transmitter: ICM_QL - invalid
+D35621	Signal fault (wheel tolerance adjustment, Toleranzabgleich Rad, ID: TOMA_WHL) transmitter: ICM_QL - undefined
+D35646	Message fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - timeout
+D35647	Message fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - checksum
+D35648	Message fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - Alive
+D3564C	Signal fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - invalid
+D3564D	Signal fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - undefined
 D35652	Message fault (central locking and door/flap status, ID: STAT_ZV_KLAPPEN) transmitter: CAS, FEM - timeout
 D35656	Signal fault (central locking and door/flap status, ID: STAT_ZV_KLAPPEN) transmitter: CAS, FEM - invalid
 D35657	Signal fault (central locking and door/flap status, ID: STAT_ZV_KLAPPEN) transmitter: CAS, FEM - undefined
-D35672	Signal fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - Qualifier
-D35677	Signal fault (drive wheel torque 5, ID: WMOM_DRV_5) Sender: DME1 - Qualifier
-D3567A	Signal fault (Status Parkbremse, ID: ST_PBRK) Sender: EMF - Qualifier
-D356A1	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) Sender: ICM_QL - alive
-D356A2	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) Sender: ICM_QL - checksum
-D356D4	Message fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) Sender: ICM_QL - timeout
-D356D5	Message fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) Sender: ICM_QL - Alive
-D356D8	Message fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) Sender: ICM_QL - checksum
-D356E4	Message fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) Sender: LMV - timeout
-D356E5	Message fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) Sender: LMV - checksum
-D356E6	Message fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) Sender: LMV - Alive
-D356F5	Message fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) Sender: ACSM - timeout
-D356F6	Message fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) Sender: ACSM - Alive
+D35672	Signal fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - Qualifier
+D35677	Signal fault (drive wheel torque 5, ID: WMOM_DRV_5) transmitter: DME1 - Qualifier
+D3567A	Signal fault (parking brake status, Status Parkbremse, ID: ST_PBRK) transmitter: EMF - Qualifier
+D356A1	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) transmitter: ICM_QL - alive
+D356A2	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) transmitter: ICM_QL - checksum
+D356D4	Message fault (driving dynamics single-track model data, Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) transmitter: ICM_QL - timeout
+D356D5	Message fault (driving dynamics single-track model data, Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) transmitter: ICM_QL - Alive
+D356D8	Message fault (driving dynamics single-track model data, Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) transmitter: ICM_QL - checksum
+D356E4	Message fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) transmitter: LMV - timeout
+D356E5	Message fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) transmitter: LMV - checksum
+D356E6	Message fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) transmitter: LMV - Alive
+D356F5	Message fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) transmitter: ACSM - timeout
+D356F6	Message fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_SOCCU) transmitter: ACSM - Alive
 D35744	Message fault (powertrain data 2, ID: DT_PT_2) transmitter: DME1 - timeout
 D35745	Message fault (powertrain data 2, ID: DT_PT_2) transmitter: DME1 - checksum
 D35746	Message fault (powertrain data 2, ID: DT_PT_2) transmitter: DME1 - alive
-D3574D	Message fault (drive wheel torque 3, ID: WMOM_DRV_3) Sender: DME1 - checksum
-D3574E	Message fault (drive wheel torque 3, ID: WMOM_DRV_3) Sender: DME1 - Alive
-D35751	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) Sender: DME1 - checksum
-D35752	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) Sender: DME1 - Alive
-D35755	Message fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) Sender: ICM_QL - timeout
-D35757	Message fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) Sender: ICM_QL - checksum
-D35758	Message fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) Sender: ICM_QL - alive
-D357E1	Signal fault (total brake torque request, ID: RQ_BRTORQ_SUM) Sender: ICM_QL - qualifier
-D357E2	Signalfehler (Anforderung Differenz Bremsmoment Giermomentverteilung, ID: RQ_DIFF_BRTORQ_YMR) Sender: ICM_QL - Qualifier
-D357EA	Botschaftsfehler (LCD Helligkeit Regelung, ID: LCD_BRIG_CLCTR) Sender: Kombi, Kombi_Basis - Timeout
-D358E1	Message fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - timeout
-D358F8	Signal fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) Sender: LMV - Ungultig
-D358F9	Signal fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) Sender: LMV - Undefiniert
-D35907	Message fault (Status ZFM, ID: ST_ZFM) Sender: ICM_QL - timeout
-D35909	Signal fault (Status ZFM, ID: ST_ZFM) Sender: ICM_QL - Ungultig
-D3590A	Signal fault (Status ZFM, ID: ST_ZFM) Sender: ICM_QL - Qualifier
-D3593C	Message fault (Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) Sender: ICM_V, VDC1 - timeout
-D3593E	Message fault (Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) Sender: ICM_V, VDC1 - Alive
-D35940	Signal fault (Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) Sender: ICM_V, VDC1 - Ungultig
-D35941	Signal fault (Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) Sender: ICM_V, VDC1 - Undefiniert
-D35948	Signal fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) Sender: ICM_QL - invalid
-D35949	Signal fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) Sender: ICM_QL - undefined
-D3594E	Message fault (Wankmoment Fahrzeug, ID: MX_VEH) Sender: ICM_V - timeout
-D35952	Signal fault (Wankmoment Fahrzeug, ID: MX_VEH) Sender: ICM_V - Ungultig
-D35953	Signal fault (Wankmoment Fahrzeug, ID: MX_VEH) Sender: ICM_V - Undefiniert
+D3574D	Message fault (drive wheel torque 3, ID: WMOM_DRV_3) transmitter: DME1 - checksum
+D3574E	Message fault (drive wheel torque 3, ID: WMOM_DRV_3) transmitter: DME1 - Alive
+D35751	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) transmitter: DME1 - checksum
+D35752	Message fault (drive wheel torque 1, ID: WMOM_DRV_1) transmitter: DME1 - Alive
+D35755	Message fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) transmitter: ICM_QL - timeout
+D35757	Message fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) transmitter: ICM_QL - checksum
+D35758	Message fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) transmitter: ICM_QL - alive
+D357E1	Signal fault (total brake torque request, ID: RQ_BRTORQ_SUM) transmitter: ICM_QL - qualifier
+D357E2	Signal fault (differential brake torque yaw moment distribution request, Anforderung Differenz Bremsmoment Giermomentverteilung, ID: RQ_DIFF_BRTORQ_YMR) transmitter: ICM_QL - Qualifier
+D357EA	Message fault (LCD brightness control, LCD Helligkeit Regelung, ID: LCD_BRIG_CLCTR) transmitter: instrument cluster, Kombi_Basis - Timeout
+D358E1	Message fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - timeout
+D358F8	Signal fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) transmitter: LMV - invalid
+D358F9	Signal fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) transmitter: LMV - undefined
+D35907	Message fault (Status ZFM, ID: ST_ZFM) transmitter: ICM_QL - timeout
+D35909	Signal fault (Status ZFM, ID: ST_ZFM) transmitter: ICM_QL - invalid
+D3590A	Signal fault (Status ZFM, ID: ST_ZFM) transmitter: ICM_QL - Qualifier
+D3593C	Message fault (passive damper share specification, Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) transmitter: ICM_V, VDC1 - timeout
+D3593E	Message fault (passive damper share specification, Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) transmitter: ICM_V, VDC1 - Alive
+D35940	Signal fault (passive damper share specification, Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) transmitter: ICM_V, VDC1 - invalid
+D35941	Signal fault (passive damper share specification, Vorgabe Dampfer Anteil passiv, ID: SPEC_DMP_QTA_PSV) transmitter: ICM_V, VDC1 - undefined
+D35948	Signal fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) transmitter: ICM_QL - invalid
+D35949	Signal fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) transmitter: ICM_QL - undefined
+D3594E	Message fault (vehicle roll torque, Wankmoment Fahrzeug, ID: MX_VEH) transmitter: ICM_V - timeout
+D35952	Signal fault (vehicle roll torque, Wankmoment Fahrzeug, ID: MX_VEH) transmitter: ICM_V - invalid
+D35953	Signal fault (vehicle roll torque, Wankmoment Fahrzeug, ID: MX_VEH) transmitter: ICM_V - undefined
 D359AB	Signal fault (powertrain data 2, ID: DT_PT_2) transmitter: DME1 - invalid
 D359CA	Signal fault (powertrain data 3, ID: DT_PT_3) transmitter: DME1 - qualifier
-D359F4	Signal fault (Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) Sender: ICM_QL - Qualifier
-D359FC	Message fault (Rad Last, ID: WHL_LD) Sender: ICM_V, VDC1 - timeout
-D359FD	Message fault (Rad Last, ID: WHL_LD) Sender: ICM_V, VDC1 - checksum
-D359FE	Message fault (Rad Last, ID: WHL_LD) Sender: ICM_V, VDC1 - Alive
-D35A00	Signal fault (Rad Last, ID: WHL_LD) Sender: ICM_V, VDC1 - Ungultig
-D35A01	Signal fault (Rad Last, ID: WHL_LD) Sender: ICM_V, VDC1 - Undefiniert
-D35A08	Message fault (drive wheel torque 6, ID: WMOM_DRV_6) Sender: DME1 - timeout
-D35A0A	Message fault (drive wheel torque 6, ID: WMOM_DRV_6) Sender: DME1 - Alive
-D35A0C	Signal fault (drive wheel torque 6, ID: WMOM_DRV_6) Sender: DME1 - Ungultig
-D35A0D	Signal fault (drive wheel torque 6, ID: WMOM_DRV_6) Sender: DME1 - Undefiniert
-D35A31	Signal fault (Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) Sender: ICM_QL - Qualifier
-D35A3E	Signal fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - Qualifier
-D35A3F	Signal fault (vehicle yaw rate, ID: VYAW_VEH) Sender: ICM_QL - Qualifier
-D35A41	Signal fault (Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) Sender: ICM_QL - Qualifier
-D35A53	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - Qualifier
-D35A57	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - Qualifier
-D35A61	Signal fault (road inclination, ID: TLT_RW) Sender: ICM_QL - Qualifier
-D35A62	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - Qualifier
-D35A64	Signal fault (Rad Last, ID: WHL_LD) Sender: ICM_V, VDC1 - Qualifier
-D35A69	Signal fault (steering control target share, ID: TAR_QTA_CTR_STE) Sender: ICM_QL - qualifier
-D35A74	Message fault (Status Motor Start Auto, ID: STAT_ENG_STA_AUTO) Sender: DME1 - timeout
-D35A78	Signal fault (Status Motor Start Auto, ID: STAT_ENG_STA_AUTO) Sender: DME1 - Ungultig
-D35A84	Signal fault (Toleranzabgleich Rad, ID: TOMA_WHL) Sender: ICM_QL - Qualifier
-D35A94	Signal fault (Wankmoment Fahrzeug, ID: MX_VEH) Sender: ICM_V - Qualifier
-D35A9C	Signal fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) Sender: ICM_QL - qualifier
-D35B00	Message fault (hydraulic function request, ID: RQ_HYDFN) Sender: EMF - timeout
-D35B01	Message fault (hydraulic function request, ID: RQ_HYDFN) Sender: EMF - checksum
-D35B02	Message fault (hydraulic function request, ID: RQ_HYDFN) Sender: EMF - alive
-D35B03	Signal fault (hydraulic function request, ID: RQ_HYDFN) Sender: EMF - qualifier
-D35B04	Signal fault (hydraulic function request, ID: RQ_HYDFN) Sender: EMF - invalid
-D35B05	Signal fault (hydraulic function request, ID: RQ_HYDFN) Sender: EMF - undefined
-D35B18	Message fault (Hohenstand Fahrzeug, ID: HGLV_VEH) Sender: ICM_QL - timeout
-D35B19	Message fault (Hohenstand Fahrzeug, ID: HGLV_VEH) Sender: ICM_QL - checksum
-D35B1A	Message fault (Hohenstand Fahrzeug, ID: HGLV_VEH) Sender: ICM_QL - Alive
-D35B1C	Signal fault (Hohenstand Fahrzeug, ID: HGLV_VEH) Sender: ICM_QL - Ungultig
-D35B21	Botschaftsfehler (Diagnose OBD Motorsteuerung Elektrisch, ID: DIAG_OBD_ENGMG_EL) Sender: EME15, EME20 - Timeout
-D35B22	Signalfehler (Diagnose OBD Motorsteuerung Elektrisch, ID: DIAG_OBD_ENGMG_EL) Sender: EME15, EME20 - Ungultig
-D35B23	Signalfehler (Diagnose OBD Motorsteuerung Elektrisch, ID: DIAG_OBD_ENGMG_EL) Sender: EME15, EME20 - Undefiniert
-D35B2C	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - timeout
-D35B2E	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - checksum
-D35B2F	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - Alive
-D35B30	Message fault (Lenkwinkel Offset, ID: STEA_OFFS) Sender: ICM_QL - timeout
-D35B31	Message fault (Lenkwinkel Offset, ID: STEA_OFFS) Sender: ICM_QL - checksum
-D35B32	Message fault (Lenkwinkel Offset, ID: STEA_OFFS) Sender: ICM_QL - Alive
-D35B34	Signal fault (Lenkwinkel Offset, ID: STEA_OFFS) Sender: ICM_QL - Ungultig
-D35B35	Signal fault (Lenkwinkel Offset, ID: STEA_OFFS) Sender: ICM_QL - Undefiniert
-D35B3F	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) Sender: DME1 - timeout
-D35B40	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) Sender: DME1 - checksum
-D35B41	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) Sender: DME1 - Alive
-D35B43	Message fault (drive wheel torque 7, ID: WMOM_DRV_7) Sender: DME1 - timeout
-D35B44	Message fault (drive wheel torque 7, ID: WMOM_DRV_7) Sender: DME1 - checksum
-D35B45	Message fault (drive wheel torque 7, ID: WMOM_DRV_7) Sender: DME1 - Alive
-D35B47	Signal fault (drive wheel torque 7, ID: WMOM_DRV_7) Sender: DME1 - Ungultig
-D35B48	Signal fault (drive wheel torque 7, ID: WMOM_DRV_7) Sender: DME1 - Undefiniert
-D35C09	Message fault (Fahrzeug Dynamik Daten Geschatzt, ID: VEH_DYNMC_DT_ESTI) Sender: ICM_QL - timeout
-D35C0B	Message fault (Hohenstande EHC, ID: Hoehenstand_EHC) Sender: EHC - timeout
+D359F4	Signal fault (driving dynamics single-track model data, Daten Einspurmodell Fahrdynamik, ID: DT_STMD_DRDY) transmitter: ICM_QL - Qualifier
+D359FC	Message fault (wheel load, Rad Last, ID: WHL_LD) transmitter: ICM_V, VDC1 - timeout
+D359FD	Message fault (wheel load, Rad Last, ID: WHL_LD) transmitter: ICM_V, VDC1 - checksum
+D359FE	Message fault (wheel load, Rad Last, ID: WHL_LD) transmitter: ICM_V, VDC1 - Alive
+D35A00	Signal fault (wheel load, Rad Last, ID: WHL_LD) transmitter: ICM_V, VDC1 - invalid
+D35A01	Signal fault (wheel load, Rad Last, ID: WHL_LD) transmitter: ICM_V, VDC1 - undefined
+D35A08	Message fault (drive wheel torque 6, ID: WMOM_DRV_6) transmitter: DME1 - timeout
+D35A0A	Message fault (drive wheel torque 6, ID: WMOM_DRV_6) transmitter: DME1 - Alive
+D35A0C	Signal fault (drive wheel torque 6, ID: WMOM_DRV_6) transmitter: DME1 - invalid
+D35A0D	Signal fault (drive wheel torque 6, ID: WMOM_DRV_6) transmitter: DME1 - undefined
+D35A31	Signal fault (vehicle self-steering behaviour, Eigenlenkverhalten Fahrzeug, ID: RSB_VEH) transmitter: ICM_QL - Qualifier
+D35A3E	Signal fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - Qualifier
+D35A3F	Signal fault (vehicle yaw rate, ID: VYAW_VEH) transmitter: ICM_QL - Qualifier
+D35A41	Signal fault (filtered vehicle ride height, Hohenstand Fahrzeug gefiltert, ID: HGLV_VEH_FILT) transmitter: ICM_QL - Qualifier
+D35A53	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - Qualifier
+D35A57	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - Qualifier
+D35A61	Signal fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - Qualifier
+D35A62	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - Qualifier
+D35A64	Signal fault (wheel load, Rad Last, ID: WHL_LD) transmitter: ICM_V, VDC1 - Qualifier
+D35A69	Signal fault (steering control target share, ID: TAR_QTA_CTR_STE) transmitter: ICM_QL - qualifier
+D35A74	Message fault (Status Motor Start Auto, ID: STAT_ENG_STA_AUTO) transmitter: DME1 - timeout
+D35A78	Signal fault (Status Motor Start Auto, ID: STAT_ENG_STA_AUTO) transmitter: DME1 - invalid
+D35A84	Signal fault (wheel tolerance adjustment, Toleranzabgleich Rad, ID: TOMA_WHL) transmitter: ICM_QL - Qualifier
+D35A94	Signal fault (vehicle roll torque, Wankmoment Fahrzeug, ID: MX_VEH) transmitter: ICM_V - Qualifier
+D35A9C	Signal fault (I-Brake/HDC parameterisation specification, ID: SPEC_PRMSN_IBRK_HDC) transmitter: ICM_QL - qualifier
+D35B00	Message fault (hydraulic function request, ID: RQ_HYDFN) transmitter: EMF - timeout
+D35B01	Message fault (hydraulic function request, ID: RQ_HYDFN) transmitter: EMF - checksum
+D35B02	Message fault (hydraulic function request, ID: RQ_HYDFN) transmitter: EMF - alive
+D35B03	Signal fault (hydraulic function request, ID: RQ_HYDFN) transmitter: EMF - qualifier
+D35B04	Signal fault (hydraulic function request, ID: RQ_HYDFN) transmitter: EMF - invalid
+D35B05	Signal fault (hydraulic function request, ID: RQ_HYDFN) transmitter: EMF - undefined
+D35B18	Message fault (vehicle ride height, Hohenstand Fahrzeug, ID: HGLV_VEH) transmitter: ICM_QL - timeout
+D35B19	Message fault (vehicle ride height, Hohenstand Fahrzeug, ID: HGLV_VEH) transmitter: ICM_QL - checksum
+D35B1A	Message fault (vehicle ride height, Hohenstand Fahrzeug, ID: HGLV_VEH) transmitter: ICM_QL - Alive
+D35B1C	Signal fault (vehicle ride height, Hohenstand Fahrzeug, ID: HGLV_VEH) transmitter: ICM_QL - invalid
+D35B21	Message fault (electric engine control OBD diagnosis, Diagnose OBD Motorsteuerung Elektrisch, ID: DIAG_OBD_ENGMG_EL) transmitter: EME15, EME20 - Timeout
+D35B22	Signal fault (electric engine control OBD diagnosis, Diagnose OBD Motorsteuerung Elektrisch, ID: DIAG_OBD_ENGMG_EL) transmitter: EME15, EME20 - invalid
+D35B23	Signal fault (electric engine control OBD diagnosis, Diagnose OBD Motorsteuerung Elektrisch, ID: DIAG_OBD_ENGMG_EL) transmitter: EME15, EME20 - undefined
+D35B2C	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - timeout
+D35B2E	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - checksum
+D35B2F	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - Alive
+D35B30	Message fault (steering angle offset, Lenkwinkel Offset, ID: STEA_OFFS) transmitter: ICM_QL - timeout
+D35B31	Message fault (steering angle offset, Lenkwinkel Offset, ID: STEA_OFFS) transmitter: ICM_QL - checksum
+D35B32	Message fault (steering angle offset, Lenkwinkel Offset, ID: STEA_OFFS) transmitter: ICM_QL - Alive
+D35B34	Signal fault (steering angle offset, Lenkwinkel Offset, ID: STEA_OFFS) transmitter: ICM_QL - invalid
+D35B35	Signal fault (steering angle offset, Lenkwinkel Offset, ID: STEA_OFFS) transmitter: ICM_QL - undefined
+D35B3F	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) transmitter: DME1 - timeout
+D35B40	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) transmitter: DME1 - checksum
+D35B41	Message fault (drive wheel torque 5, ID: WMOM_DRV_5) transmitter: DME1 - Alive
+D35B43	Message fault (drive wheel torque 7, ID: WMOM_DRV_7) transmitter: DME1 - timeout
+D35B44	Message fault (drive wheel torque 7, ID: WMOM_DRV_7) transmitter: DME1 - checksum
+D35B45	Message fault (drive wheel torque 7, ID: WMOM_DRV_7) transmitter: DME1 - Alive
+D35B47	Signal fault (drive wheel torque 7, ID: WMOM_DRV_7) transmitter: DME1 - invalid
+D35B48	Signal fault (drive wheel torque 7, ID: WMOM_DRV_7) transmitter: DME1 - undefined
+D35C09	Message fault (estimated vehicle dynamics data, Fahrzeug Dynamik Daten Geschatzt, ID: VEH_DYNMC_DT_ESTI) transmitter: ICM_QL - timeout
+D35C0B	Message fault (ride heights EHC, Hohenstande EHC, ride height EHC, ID: Hoehenstand_EHC) transmitter: EHC - timeout
 D35C1B	Message fault (energy generation status, ID: ST_ENERG_GEN) transmitter: DME1 - timeout
-D35C34	Message fault (Hohenstande EHC, ID: Hoehenstand_EHC) Sender: EHC - checksum
-D35C35	Message fault (Hohenstande EHC, ID: Hoehenstand_EHC) Sender: EHC - Alive
-D36C05	Signal fault (outside temperature, ID: A_TEMP) Sender: Kombi, Kombi_Basis - Undefiniert
-D36C09	Signal fault (wiper button operation, ID: BEDIENUNG_WISCHER) Sender: SZL_LWS - undefined
+D35C34	Message fault (ride heights EHC, Hohenstande EHC, ride height EHC, ID: Hoehenstand_EHC) transmitter: EHC - checksum
+D35C35	Message fault (ride heights EHC, Hohenstande EHC, ride height EHC, ID: Hoehenstand_EHC) transmitter: EHC - Alive
+D36C05	Signal fault (outside temperature, ID: A_TEMP) transmitter: instrument cluster, Kombi_Basis - undefined
+D36C09	Signal fault (wiper button operation, ID: BEDIENUNG_WISCHER) transmitter: SZL_LWS - undefined
 D36C0D	Signal fault (powertrain data 2, ID: DT_PT_2) transmitter: DME1 - undefined
-D36C19	Signal fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - Undefiniert
-D36C1A	Signal fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) Sender: CAS, FEM - Undefiniert
-D36C22	Signal fault (Hohenstande EHC, ID: Hoehenstand_EHC) Sender: EHC - Ungultig
-D36C23	Signal fault (Hohenstande EHC, ID: Hoehenstand_EHC) Sender: EHC - Undefiniert
-D36C2A	Signal fault (mileage/range, ID: KILOMETERSTAND) Sender: Kombi, Kombi_Basis - Undefiniert
-D36C2C	Signalfehler (LCD Helligkeit Regelung, ID: LCD_BRIG_CLCTR) Sender: Kombi, Kombi_Basis - Undefiniert
-D36C3A	Signal fault (drive wheel torque 2, ID: WMOM_DRV_2) Sender: DME1 - Undefiniert
-D36C3B	Signal fault (drive wheel torque 3, ID: WMOM_DRV_3) Sender: DME1 - Undefiniert
+D36C19	Signal fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - undefined
+D36C1A	Signal fault (vehicle identification number, Fahrgestellnummer, ID: FAHRGESTELLNUMMER) transmitter: CAS, FEM - undefined
+D36C22	Signal fault (ride heights EHC, Hohenstande EHC, ride height EHC, ID: Hoehenstand_EHC) transmitter: EHC - invalid
+D36C23	Signal fault (ride heights EHC, Hohenstande EHC, ride height EHC, ID: Hoehenstand_EHC) transmitter: EHC - undefined
+D36C2A	Signal fault (mileage/range, ID: KILOMETERSTAND) transmitter: instrument cluster, Kombi_Basis - undefined
+D36C2C	Signal fault (LCD brightness control, LCD Helligkeit Regelung, ID: LCD_BRIG_CLCTR) transmitter: instrument cluster, Kombi_Basis - undefined
+D36C3A	Signal fault (drive wheel torque 2, ID: WMOM_DRV_2) transmitter: DME1 - undefined
+D36C3B	Signal fault (drive wheel torque 3, ID: WMOM_DRV_3) transmitter: DME1 - undefined
 D36C44	Signal fault (energy generation status, ID: ST_ENERG_GEN) transmitter: DME1 - invalid
-D36C58	Signal fault (Status ZFM, ID: ST_ZFM) Sender: ICM_QL - Undefiniert
-D36C81	Signal fault (secured door sensor status, ID: STAT_DS_VRFD) Sender: FRMFA, FEM - Ungultig
-D36C82	Signal fault (secured door sensor status, ID: STAT_DS_VRFD) Sender: FRMFA, FEM - Undefiniert
-D36C84	Signal fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) Sender: ICM_QL - Ungultig
-D36C85	Signal fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) Sender: ICM_QL - Undefiniert
-D36C86	Signal fault (Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) Sender: ICM_QL - Qualifier
-D36D01	Signal fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - Qualifier
-D36D44	Signal fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) Sender: LMV - Qualifier
-D36D54	Signal fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - Qualifier
-D36D58	Signal fault (drive wheel torque 1, ID: WMOM_DRV_1) Sender: DME1 - Qualifier
+D36C58	Signal fault (Status ZFM, ID: ST_ZFM) transmitter: ICM_QL - undefined
+D36C81	Signal fault (secured door sensor status, ID: STAT_DS_VRFD) transmitter: FRMFA, FEM - invalid
+D36C82	Signal fault (secured door sensor status, ID: STAT_DS_VRFD) transmitter: FRMFA, FEM - undefined
+D36C84	Signal fault (extended driving dynamics sensor data, Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) transmitter: ICM_QL - invalid
+D36C85	Signal fault (extended driving dynamics sensor data, Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) transmitter: ICM_QL - undefined
+D36C86	Signal fault (extended driving dynamics sensor data, Daten Fahrdynamiksensor Erweitert, ID: DT_DRDYSEN_EXT) transmitter: ICM_QL - Qualifier
+D36D01	Signal fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - Qualifier
+D36D44	Signal fault (front/rear axle torque distribution status, ID: ST_REPAT_XTRQ_FTAX_BAX) transmitter: LMV - Qualifier
+D36D54	Signal fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - Qualifier
+D36D58	Signal fault (drive wheel torque 1, ID: WMOM_DRV_1) transmitter: DME1 - Qualifier
 FFFFFF	Unknown fault location

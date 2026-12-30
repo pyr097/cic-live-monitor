@@ -1,6 +1,6 @@
-00A288	Fehler Selbsttest! SVS defekt.
+00A288	Fault self-test! SVS defective.
 00D64E	Error_Light_Not_Off
-00D650	Ringbruchdiagnose wurde durchgefuehrt (Error_Ring_Diagnose).
-00D651	Lange und/oder haufige Unlocks (Error_Unlock_Long).
-00D652	Ein Device hat sich wegen Ubertemperatur abgeschaltet (Error_Temp_Shutdown).
+00D650	Ring break diagnosis was carried out (ring diagnosis error, Error_Ring_Diagnose).
+00D651	Long and/or frequent Unlocks (Error_Unlock_Long).
+00D652	A device has switched off due to overtemperature (Error_Temp_Shutdown).
 00FFFF	Unknown fault location

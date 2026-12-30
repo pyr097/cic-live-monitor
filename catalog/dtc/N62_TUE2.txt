@@ -32,19 +32,19 @@
 002A1A	CDKTES 0x2A1A - Tank vent system, function
 002A1D	CDKFSTP 0x2A1D - Fuel level, plausibility
 002A1E	CDKFSTSI 0x2A1E - Fuel level, signal
-002A21	CDKFSTS2 0x2A21 - Tankfullstand 2, signal
+002A21	CDKFSTS2 0x2A21 - tank fill level 2, signal
 002A22	CDKFSTP 0x2A22 - Fuel level, correlation
 002A58	CDKVVTE 0x2A58 - Valvetronic, power supply
 002A59	CDKDVFFS 0x2A59 - Valvetronic, eccentric shaft sensor: control
 002A5A	CDKDVFFS2 0x2A5A - Valvetronic, eccentric shaft sensor 2: control
-002A5B	CDKDVFRS 0x2A5B - Valvetronic, eccentric shaft sensor: Referenz
-002A5C	CDKDVFRS2 0x2A5C - Valvetronic, eccentric shaft sensor 2: Referenz
+002A5B	CDKDVFRS 0x2A5B - Valvetronic, eccentric shaft sensor: reference
+002A5C	CDKDVFRS2 0x2A5C - Valvetronic, eccentric shaft sensor 2: reference
 002A5D	CDKDVPLA 0x2A5D - Valvetronic, eccentric shaft sensor: plausibility
 002A5E	CDKDVPLA2 0x2A5E - Valvetronic, eccentric shaft sensor 2: plausibility
 002A5F	CDKDVUSE 0x2A5F - Valvetronic, eccentric shaft sensor: power supply
 002A60	CDKDVUSE2 0x2A60 - Valvetronic, eccentric shaft sensor 2: power supply
 002A61	CDKDVLRN 0x2A61 - Valvetronic, adjustment range
-002A62	CDKDVLRN2 0x2A62 - Valvetronic, Verstellbereich 2
+002A62	CDKDVLRN2 0x2A62 - Valvetronic, adjustment range 2
 002A63	CDKDVSTE 0x2A63 - Valvetronic, actuator motor: sluggishness monitoring, direction of rotation
 002A64	CDKDVSTE2 0x2A64 - Valvetronic, actuator motor 2: sluggishness monitoring, direction of rotation
 002A65	CDKDVFSG 0x2A65 - Valvetronic, internal error
@@ -57,19 +57,19 @@
 002A6C	CDKDVAN 0x2A6C - Valvetronic, position at restart: plausibility
 002A6D	CDKDVOVL 0x2A6D - Valvetronic, electrical overload protection
 002A6E	CDKDVOVL2 0x2A6E - Valvetronic, electrical overload protection 2
-002A6F	CDKMINHUB 0x2A6F - Valvetronic, Minimalhub
+002A6F	CDKMINHUB 0x2A6F - Valvetronic, minimum lift
 002A80	CDKENWSE 0x2A80 - Intake VANOS, control
 002A81	CDKENWSE2 0x2A81 - Intake VANOS, control 2
 002A83	CDKENWS 0x2A83 - Intake VANOS
-002A84	CDKENWS2 0x2A84 - Einlass-VANOS 2
+002A84	CDKENWS2 0x2A84 - inlet VANOS 2
 002A85	CDKANWSE 0x2A85 - Exhaust VANOS, control
 002A86	CDKANWSE2 0x2A86 - Exhaust VANOS, control 2
 002A88	CDKANWS 0x2A88 - Exhaust VANOS
-002A89	CDKANWS2 0x2A89 - Auslass-VANOS 2
-002A8A	CDKENWSAD 0x2A8A - Intake VANOS, Adaption Anschlag
-002A8B	CDKENWSAD2 0x2A8B - Intake VANOS, Adaption Anschlag 2
-002A8C	CDKANWSAD 0x2A8C - Exhaust VANOS, Adaption Anschlag
-002A8D	CDKANWSAD2 0x2A8D - Exhaust VANOS, Adaption Anschlag 2
+002A89	CDKANWS2 0x2A89 - exhaust VANOS 2
+002A8A	CDKENWSAD 0x2A8A - Intake VANOS, adaptation stop
+002A8B	CDKENWSAD2 0x2A8B - Intake VANOS, adaptation stop 2
+002A8C	CDKANWSAD 0x2A8C - Exhaust VANOS, adaptation stop
+002A8D	CDKANWSAD2 0x2A8D - Exhaust VANOS, adaptation stop 2
 002A8E	CDKNWEKW 0x2A8E - Intake camshaft, tooth offset to crankshaft
 002A8F	CDKNWEKW2 0x2A8F - Intake camshaft 2, tooth offset to crankshaft
 002A90	CDKNWAKW 0x2A90 - Exhaust camshaft, tooth offset to crankshaft
@@ -78,8 +78,8 @@
 002B5D	CDKBM 0x2B5D - Crankshaft sensor, plausibility
 002B62	CDKPH 0x2B62 - Camshaft sensor, intake
 002B63	CDKPH2 0x2B63 - Camshaft sensor, exhaust
-002B64	CDKPH3 0x2B64 - Nockenwellensensor 2, intake
-002B65	CDKPH4 0x2B65 - Nockenwellensensor 2, exhaust
+002B64	CDKPH3 0x2B64 - camshaft sensor 2, intake
+002B65	CDKPH4 0x2B65 - camshaft sensor 2, exhaust
 002B66	CDKPHM 0x2B66 - Camshaft sensor, master
 002B70	CDKSUE 0x2B70 - Variable intake system, control
 002B71	CDKDISA 0x2B71 - Variable intake system
@@ -95,8 +95,8 @@
 002B9D	CDKWDA 0x2B9D - Control unit, internal error: overvoltage
 002B9E	CDKFETRWE 0x2B9E - Control unit, speed limitation activated
 002BA2	CDKKL15AB 0x2BA2 - Terminal 15 shutdown, control
-002BC0	CDKTUMP 0x2BC0 - Umgebungstemperatursensor, plausibility
-002BC1	CDKTUME 0x2BC1 - Umgebungstemperatursensor, signal
+002BC0	CDKTUMP 0x2BC0 - ambient temperature sensor, plausibility
+002BC1	CDKTUME 0x2BC1 - ambient temperature sensor, signal
 002C24	CDKLSVV 0x2C24 - Oxygen sensors before catalytic converter, swapped
 002C31	CDKFTDLA 0x2C31 - Oxygen sensor before catalytic converter, trim control
 002C32	CDKFTDLA2 0x2C32 - Oxygen sensor before catalytic converter 2, trim control
@@ -175,8 +175,8 @@
 002DDB	CDKCIHKA 0x2DDB - CAN, IHKA: signal error
 002DDC	CDKCSZL 0x2DDC - Message from SZL missing
 002DDD	CDKCVVT 0x2DDD - Message from Valvetronic control unit missing
-002DDE	CDKDVCAN 0x2DDE - Local-CAN Kommunikation
-002DDF	CDKDVCAN2 0x2DDF - Local-CAN Kommunikation 2
+002DDE	CDKDVCAN 0x2DDE - local-CAN communication
+002DDF	CDKDVCAN2 0x2DDF - local-CAN communication 2
 002DEB	CDKPMBN 0x2DEB - Power management, vehicle electrical system monitoring
 002DEC	CDKPMBAT 0x2DEC - Power management, battery monitoring
 002DED	CDKPMRUHV 0x2DED - Power management, closed-circuit current monitoring
@@ -220,10 +220,10 @@
 002ECD	CDKGENEL 0x2ECD - Alternator, electrical
 002ECE	CDKGENELB 0x2ECE - Alternator, plausibility: electrical
 002ECF	CDKGENHT 0x2ECF - Alternator, overtemperature
-002ED0	CDKGENHTB 0x2ED0 - Alternator, plausibility: Temperatur
+002ED0	CDKGENHTB 0x2ED0 - Alternator, plausibility: temperature
 002ED1	CDKGENME 0x2ED1 - Alternator, mechanical
 002ED2	CDKGENREG 0x2ED2 - Alternator, wrong controller
-002ED3	CDKGENUPL 0x2ED3 - Alternator, Typ falsch
+002ED3	CDKGENUPL 0x2ED3 - Alternator, type incorrect
 002EE0	CDKTME 0x2EE0 - Coolant temperature sensor, signal
 002EE1	CDKTMP 0x2EE1 - Coolant temperature sensor, plausibility
 002EEA	CDKTKAE 0x2EEA - Radiator outlet temperature sensor, signal
@@ -233,7 +233,7 @@
 002EFE	CDKMLE 0x2EFE - Electric fan, control
 002F08	CDKTAE 0x2F08 - Intake air temperature sensor, signal
 002F09	CDKTAR 0x2F09 - Intake air temperature sensor, plausibility
-002F0B	CDKTACS 0x2F0B - Intake air temperature sensor, Kaltanteil: Plausibilitat (vorlaufig)
+002F0B	CDKTACS 0x2F0B - Intake air temperature sensor, cold air proportion: plausibility (provisional)
 002F0D	CDKGLFE 0x2F0D - Radiator shutter, control, (GLF)
 002F10	CDKPKKSFB 0x2F10 - Radiator shutter, lower
 002F11	CDKAKKSFB 0x2F11 - Radiator shutter, upper
@@ -241,12 +241,12 @@
 002F17	CDKMTOEL 0x2F17 - Engine oil temperature, intermittently too high, EGS forced shift
 002F44	CDKWFS 0x2F44 - EWS tamper protection
 002F45	CDKDWA 0x2F45 - EWS-DME interface
-002F46	CDKWCA 0x2F46 - EWS Wechselcode-Abspeicherng
+002F46	CDKWCA 0x2F46 - EWS rolling code storage
 002F4E	CDKVFZE 0x2F4E - Vehicle speed, signal
 002F4F	CDKVFZNP 0x2F4F - Vehicle speed, plausibility
 002F50	CDKVAT 0x2F50 - Vehicle speed, plausibility
 002F51	CDKVFZNP 0x2F51 - Vehicle speed, plausibility
-002F59	CDKSTS 0x2F59 - Automatic start, Startsignal
+002F59	CDKSTS 0x2F59 - Automatic start, start signal
 002F5A	CDKSTA 0x2F5A - Automatic start
 002F62	CDKBREMS 0x2F62 - Brake light switch
 002F67	CDKKUPPL 0x2F67 - Clutch switch, signal
@@ -265,7 +265,7 @@
 002F94	CDKKPE 0x2F94 - Fuel pump relay, control
 002F9E	CDKTOENS 0x2F9E - Thermal oil level sensor
 002FA3	CDKCOD 0x2FA3 - Coding missing
-002FC6	CDKFETRWE 0x2FC6 - Energiesparmodus aktiv
+002FC6	CDKFETRWE 0x2FC6 - energy saving mode active
 00CD87	CDKCANA 0xCD87 - PT-CAN communication error
 00CD8B	CDKCANB 0xCD8B - Local CAN communication error
 00CD97	CDKXB1 0xCD97 - Message (AFS torque request, B1)

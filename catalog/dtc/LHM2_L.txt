@@ -1,52 +1,52 @@
-024300	Energiesparmode aktiv
+024300	Energy saving mode active
 024308	Coding: control unit is not coded
 024309	Coding: error occurred during coding data transaction
 02430A	Coding: coding data signature invalid
 02430B	Coding: coding data do not match the vehicle
 02430C	Coding: implausible data during coding data transaction
 02FF43	Dummy fault memory entry in component fault range, for test purposes only
-805980	Abblendlicht defekt
-805981	Fernlicht defekt
-805982	Abbiegelicht defekt
-805983	Tagfahrlicht defekt
-80599E	Ausfall Temperatursensor intern
+805980	Low beam defective
+805981	High beam defective
+805982	Cornering light defective
+805983	Daytime running light defective
+80599E	Failure of temperature sensor, internal
 80599F	Temperature sensor 1 failure
 8059A0	Temperature sensor 2 failure
 8059A1	Temperature sensor 3 failure
 8059A2	Temperature sensor 4 failure
 8059A3	Overtemperature
-8059A4	Ubertemperaturabschaltung Abblendlicht
-8059A9	Lufter 1 defekt
-8059AA	Lufter 2 defekt
-8059C6	Ausfall Rechts-Linkserkennung
+8059A4	Overtemperature shutdown low beam
+8059A9	Fan 1 defective
+8059AA	Fan 2 defective
+8059C6	Failure of right link detection
 8059C7	LED binning 1 hardware coding error
 8059C8	Internal control unit fault
 8059C9	Undervoltage
 8059CA	Overvoltage
-8059CB	Codierdaten passen nicht zum Verbauort (Fahrer- /Beifahrerseite)
+8059CB	Coding data do not match the installation location (driver's/passenger side)
 8059CC	LED binning 3 hardware coding error
 8059CD	LED binning 4 hardware coding error
 8059CE	LED binning 5 hardware coding error
 8059CF	LED binning 6 hardware coding error
 8059D0	LED binning 7 hardware coding error
-8059D1	CRC-Fehler Codierdaten
+8059D1	CRC fault coding data
 8059D2	LED binning 2 hardware coding error
-D9C50B	B2-CAN Physikalischer Busfehler
+D9C50B	B2-CAN physical bus fault
 D9CBFF	Dummy fault memory entry in network fault range, for test purposes only
 D9D400	Message 0x1E4 (CTR_LP_EX_2) - timeout
 D9D401	Message 0x1E4 (CTR_LP_EX_2) - CRC fault
 D9D402	Message 0x1E4 (CTR_LP_EX_2) - alive counter fault
-D9D403	Botschaft 0x2EB (CTR_LP_EX) - Timeout
-D9D406	Message 0x1E4 (CTR_LP_EX_2) - Signal CTR_FN_DIPB_LH ungultig
-D9D407	Message 0x1E4 (CTR_LP_EX_2) - Signal CTR_LDSTR_LOWB_LH ungultig
+D9D403	Message 0x2EB (CTR_LP_EX) - Timeout
+D9D406	Message 0x1E4 (CTR_LP_EX_2) - signal CTR_FN_DIPB_LH invalid
+D9D407	Message 0x1E4 (CTR_LP_EX_2) - signal CTR_LDSTR_LOWB_LH invalid
 D9D408	Message 0x1A1 (V_VEH) - timeout
 D9D409	Message 0x1A1 (V_VEH) - CRC fault
 D9D40A	Message 0x1A1 (V_VEH) - alive counter fault
-D9D40B	Message 0x1A1 (V_VEH) - Signal V_VEH_COG ungultig
+D9D40B	Message 0x1A1 (V_VEH) - signal V_VEH_COG invalid
 D9D40C	Message 0x12F (terminals) - timeout
 D9D40D	Message 0x12F (terminals) - CRC fault
 D9D40E	Message 0x12F (terminals) - alive counter fault
-D9D40F	Message 0x12F (terminals) - Signal ST_KL ungultig
+D9D40F	Message 0x12F (terminals) - signal ST_KL invalid
 D9D410	Message 0x1AE (ST_OP_LP_EX) - timeout
-D9D411	Message 0x1AE (ST_OP_LP_EX) - Signal ST_LP_SW ungultig
+D9D411	Message 0x1AE (ST_OP_LP_EX) - signal ST_LP_SW invalid
 FFFFFF	Unknown fault location

@@ -1,4 +1,4 @@
-026D00	Energiesparmode aktiv
+026D00	Energy saving mode active
 02FF6D	Dummy fault memory entry in component fault range, for test purposes only
 802980	Hall sensor SLV: short circuit to negative
 802981	Hall sensor SLV: short circuit to positive or open circuit
@@ -38,10 +38,10 @@
 8029A7	Temperature sensor, backrest heating pad: short circuit to positive
 8029A8	Temperature sensor, backrest heating pad: open circuit or short circuit to negative
 8029A9	Temperature sensor, backrest heating pad: sensor defective
-8029AA	Heizfeld Kissen: short circuit to positive or overload
-8029AB	Heizfeld Kissen: short circuit to negative or open circuit
-8029AC	Heizfeld Lehne: short circuit to positive or overload
-8029AD	Heizfeld Lehne: short circuit to negative or open circuit
+8029AA	Heating area cushion: short circuit to positive or overload
+8029AB	Heating area cushion: short circuit to negative or open circuit
+8029AC	Heating area backrest: short circuit to positive or overload
+8029AD	Heating area backrest: short circuit to negative or open circuit
 8029AF	Seat climate supply: short circuit to negative or overload
 8029B0	Seat climate supply: short circuit to positive or open circuit
 8029B1	Seat climate control, cushion: short circuit to negative or open circuit
@@ -50,25 +50,25 @@
 8029B4	Seat climate control, backrest: short circuit to negative or open circuit
 8029B5	Seat climate control, backrest: short circuit to positive
 8029B6	Seat climate control, backrest: at least one fan in alarm state
-8029B7	Motor Aktivsitz: Nockenmotor Kurzschluss oder Unterbrechung, Nockenschalter Kurzschluss oder Unterbrechung
-8029B8	Magnet Aktivsitz: short circuit to negative or overload
-8029B9	Magnet Aktivsitz: short circuit to positive or open circuit
-8029BA	Ventilblock Lordosenstutze: short circuit to negative or overload
+8029B7	Motor active seat: cam motor short circuit or open circuit, cam switch short circuit or open circuit
+8029B8	Solenoid active seat: short circuit to negative or overload
+8029B9	Solenoid active seat: short circuit to positive or open circuit
+8029BA	Valve block lumbar support: short circuit to negative or overload
 8029BB	Lumbar support valve block: short circuit to positive or valve not plugged in
 8029BC	Lumbar support pump: short circuit to negative or overload
 8029BD	Lumbar support pump: short circuit to positive or open circuit
 8029BE	Switch SVS: short circuit to negative
 8029BF	Switch SVS: short circuit to positive or open circuit
 8029C0	Switch SVS: switch stuck
-8029C1	Easy Entry switch: short circuit to negative on both sides
+8029C1	Easy Entry switch: short circuit to ground on both sides
 8029C2	Easy Entry switch: switch stuck
 8029C3	Switch LVK: short circuit to negative
 8029C4	Switch LVK: short circuit to positive or open circuit
 8029C5	Switch LVK: switch defective
 8029C6	Switch LIN: switch stuck
-8029C7	UKB: adaptation range exceeded on forward adjustment
-8029C8	UKB: adaptation range exceeded on backward adjustment
-8029CA	Sitzpositionsubergabe Frau-Mann: seat position not sent due to missing or invalid calibration (SLV front)
+8029C7	UKB: adaptation range exceeded in forward adjustment
+8029C8	UKB: adaptation range exceeded in backward adjustment
+8029CA	Seat position transfer woman/man: seat position not sent due to missing or invalid calibration (SLV front)
 8029CE	Relay supply voltage (30s): short circuit to negative or driver defective
 8029CF	Relay supply voltage (30s): short circuit to positive
 8029D2	Seat adjustment not resumed because engine start condition timer expired
@@ -111,20 +111,20 @@
 802A28	Motor LKV: shutdown due to adjustment time limit
 802A29	Backrest folding map: restricted adjustment due to missing calibration (SLV rear and-or SHV lower and-or KHV lower)
 802A2A	KHV map: restricted adjustment due to missing calibration (SHV lower and-or LNV front and-or KHV lower)
-802A2B	Konfiguration: Codierter Aktor oder Sensor von Hardwarevariante nicht unterstutzt
-802A2C	PreCrash: keine PreCrash Verstellung wegen fehlender Kalibrierung (LNV vorne bzw. LNV hinten bei F07 Fond)
-802A2D	Ein-Ausstiegshilfe: keine automatische Verstellung SLV wegen fehlender Kalibrierung (SLV hinten)
+802A2B	Configuration: coded actuator or sensor not supported by hardware variant
+802A2C	PreCrash: no PreCrash adjustment due to missing calibration (LNV front or. LNV rear at F07 rear)
+802A2D	Entry/exit aid: no automatic adjustment SLV due to missing calibration (SLV rear)
 802A40	Neck warmer control unit: undervoltage detected
 802A41	Neck warmer control unit: overvoltage detected
 802A42	Neck warmer control unit: circuit board overtemperature
 802A43	Neck warmer control unit: EEPROM fault
-802A44	Neck warmer control unit: Timeout Empfang Broadcast-Nachricht
-802A45	Neck warmer control unit: Ungultiges Signal Geschwindigkeit
-802A46	Neck warmer control unit: Ungultiges Signal Ta
-802A47	Neck warmer control unit: Ungultiges Signal Ti
+802A44	Neck warmer control unit: timeout reception Broadcast message
+802A45	Neck warmer control unit: invalid signal speed
+802A46	Neck warmer control unit: invalid signal Ta
+802A47	Neck warmer control unit: invalid signal Ti
 802A48	Neck warmer control unit: invalid roof position signal
-802A49	Neck warmer control unit: Ungultiges Signal Klemme
-802A4A	Neck warmer control unit: Ungultiges Signal Parametersatz
+802A49	Neck warmer control unit: invalid signal terminal
+802A4A	Neck warmer control unit: invalid signal parameter set
 802A4B	Neck warmer control unit: supply left KL30A missing
 802A4C	Neck warmer control unit: heater left open circuit
 802A4D	Neck warmer control unit: heater left short circuit to negative or overload
@@ -156,5 +156,5 @@ E44C1F	LIN-Bus: luggage compartment switch does not respond
 E44C20	LIN-Bus: neck warmer operating switch does not respond
 E44C21	LIN-Bus: neck warmer control unit does not respond
 E45400	Message (0x097, Status Precrash Master): failure
-E46C00	Signal (0x23A) received invalid: Nummer_Schlussel_Personalisierung_Aktuell
+E46C00	Invalid signal (0x23A) received: current personalisation key number, Nummer_Schlussel_Personalisierung_Aktuell
 FFFFFF	Unknown fault location

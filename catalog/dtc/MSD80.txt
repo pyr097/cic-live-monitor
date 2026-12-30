@@ -1,4 +1,4 @@
-000000	not fault bedatet
+000000	not fault parameterised
 0029CC	Misfiring, several cylinders
 0029CD	Misfiring, Cylinder 1
 0029CE	Misfiring, Cylinder 2
@@ -12,7 +12,7 @@
 0029DC	Cylinder injection cut
 0029E0	mixture control
 0029E1	Mixture control 2
-0029E2	Fuel injection molding, pressure sensor
+0029E2	Fuel injection, pressure sensor
 0029E5	Mixture adaptation, upper speed range
 0029E6	Mixture adaptation 2, upper speed range
 0029F1	Fuel pressure plausibility
@@ -50,15 +50,15 @@
 002A85	Outlet VANOS, control
 002A87	Outlet VANOS, mechanics
 002A94	Crankshaft sensor signal
-002A95	Crankshaft sensor, synchronization
+002A95	Crankshaft sensor, synchronisation
 002A96	Crankshaft sensor tooth error
 002A97	Crankshaft sensor, gap error
 002A98	Crankshaft - intake camshaft, correlation
 002A99	Crankshaft - exhaust, correlation
 002A9A	Camshaft sensor inlet, signal
 002A9B	Camshaft sensor outlet signal
-002A9E	Intake camshaft sensor, synchonisation
-002A9F	Camshaft sensor outlet synchronization
+002A9E	Intake camshaft sensor, synchronisation
+002A9F	Camshaft sensor outlet synchronisation
 002AA0	Camshaft sensor inlet, signal
 002AA1	Camshaft sensor outlet signal
 002AA2	Intake camshaft sensor, gap loss
@@ -86,58 +86,58 @@
 002AE4	Engine breather heating relay control
 002AEE	NOx sensor
 002AEF	NOx sensor (bank 2)
-002C24	Lambda probe upstream of the catalyst, swapped
-002C27	Lambda probe upstream of the catalyst, System Check
-002C28	Lambda probe upstream of the catalyst 2, System Check
-002C2B	Lambda probe upstream of the catalyst, System Check
-002C2C	Lambda probe upstream of the catalyst 2, System Check
-002C2D	Lambda probe upstream of the catalyst, shear test
-002C2E	Lambda probe upstream of the catalyst 2, shear test
-002C31	Lambda probe upstream of the catalyst, trimming control
-002C32	Lambda probe upstream of the catalyst 2, trimming control
-002C37	Lambda probe upstream of the catalyst, heater input
-002C38	Lambda probe upstream of the catalyst 2, heater input
-002C39	Lambda probe upstream of the catalyst, dynamics
-002C3A	Lambda probe upstream of the catalyst 2, dynamics
-002C3B	Lambda probe before catalytic converter, not infected
-002C3C	Lambda probe before catalytic converter 2, not infected
-002C3D	Lambda probe upstream of the catalyst, line fault
-002C3E	Lambda probe upstream of the catalyst 2, line fault
-002C3F	Controller, internal error: lambda probe, evaluation module
-002C40	Controller, internal error: Lambda probe 2, evaluation module
-002C41	Controller, internal error: lambda probe
-002C42	Controller, internal error: Lambda probe 2
-002C6A	Lambda probe on the catalyst, swapped
-002C6B	Lambda probe on the catalyst, System Check
-002C6C	Lambda probe downstream of the catalyst 2, System Check
-002C6D	Lambda probe after catalyst aging
-002C6E	Lambda probe downstream of the catalyst 2, Aging
-002C6F	Lambda probe downstream of the catalyst, at full load signal
-002C70	Lambda probe downstream of the catalyst 2, signal at full load
-002C73	Lambda probe on the catalyst, signal
-002C74	Lambda probe downstream of the catalyst 2, signal
-002C75	Lambda probe on the catalyst, signal
-002C76	Lambda probe downstream of the catalyst 2, signal
-002C77	Lambda probe on the catalyst, signal
-002C78	Lambda probe downstream of the catalyst 2, signal
-002C79	Lambda probe on the catalyst, signal
-002C7A	Lambda probe downstream of the catalyst 2, signal
-002C7B	Lambda probe on the catalyst, signal
-002C7C	Lambda probe downstream of the catalyst 2, signal
-002C7E	Lambda probe on the catalyst, trimming control
-002C7F	Lambda probe downstream of the catalyst 2, trimming control
-002C80	Lambda probe downstream of the catalyst, switching times
-002C81	Lambda probe downstream of the catalyst 2, switching times
+002C24	Oxygen sensor upstream of the catalyst, swapped
+002C27	Oxygen sensor upstream of the catalyst, System Check
+002C28	Oxygen sensor upstream of the catalyst 2, System Check
+002C2B	Oxygen sensor upstream of the catalyst, System Check
+002C2C	Oxygen sensor upstream of the catalyst 2, System Check
+002C2D	Oxygen sensor upstream of the catalyst, shear test
+002C2E	Oxygen sensor upstream of the catalyst 2, shear test
+002C31	Oxygen sensor upstream of the catalyst, trimming control
+002C32	Oxygen sensor upstream of the catalyst 2, trimming control
+002C37	Oxygen sensor upstream of the catalyst, heater input
+002C38	Oxygen sensor upstream of the catalyst 2, heater input
+002C39	Oxygen sensor upstream of the catalyst, dynamics
+002C3A	Oxygen sensor upstream of the catalyst 2, dynamics
+002C3B	Oxygen sensor before catalytic converter, not connected
+002C3C	Oxygen sensor before catalytic converter 2, not connected
+002C3D	Oxygen sensor upstream of the catalyst, line fault
+002C3E	Oxygen sensor upstream of the catalyst 2, line fault
+002C3F	Controller, internal error: oxygen sensor, evaluation module
+002C40	Controller, internal error: Oxygen sensor 2, evaluation module
+002C41	Controller, internal error: oxygen sensor
+002C42	Controller, internal error: Oxygen sensor 2
+002C6A	Oxygen sensor on the catalyst, swapped
+002C6B	Oxygen sensor on the catalyst, System Check
+002C6C	Oxygen sensor downstream of the catalyst 2, System Check
+002C6D	Oxygen sensor after catalyst ageing
+002C6E	Oxygen sensor downstream of the catalyst 2, Ageing
+002C6F	Oxygen sensor downstream of the catalyst, at full load signal
+002C70	Oxygen sensor downstream of the catalyst 2, signal at full load
+002C73	Oxygen sensor on the catalyst, signal
+002C74	Oxygen sensor downstream of the catalyst 2, signal
+002C75	Oxygen sensor on the catalyst, signal
+002C76	Oxygen sensor downstream of the catalyst 2, signal
+002C77	Oxygen sensor on the catalyst, signal
+002C78	Oxygen sensor downstream of the catalyst 2, signal
+002C79	Oxygen sensor on the catalyst, signal
+002C7A	Oxygen sensor downstream of the catalyst 2, signal
+002C7B	Oxygen sensor on the catalyst, signal
+002C7C	Oxygen sensor downstream of the catalyst 2, signal
+002C7E	Oxygen sensor on the catalyst, trimming control
+002C7F	Oxygen sensor downstream of the catalyst 2, trimming control
+002C80	Oxygen sensor downstream of the catalyst, switching times
+002C81	Oxygen sensor downstream of the catalyst 2, switching times
 002C88	Exhaust gas temperature sensor 1
 002C89	Exhaust gas temperature sensor 2
-002C9C	Lambda probe heating before catalyst activation
-002C9D	Heating lambda probe upstream of the catalyst 2, control
-002C9E	Heating lambda probe on the catalyst, driving
-002C9F	Heating lambda probe downstream of the catalyst 2, control
-002CA6	Heating lambda probe upstream of the catalyst, function
-002CA7	Heating lambda probe upstream of the catalyst 2, function
-002CA8	Heating lambda probe on the catalyst, function
-002CA9	Heating lambda probe downstream of the catalyst 2, function
+002C9C	Oxygen sensor heating before catalyst activation
+002C9D	Heating oxygen sensor upstream of the catalyst 2, control
+002C9E	Heating oxygen sensor on the catalyst, driving
+002C9F	Heating oxygen sensor downstream of the catalyst 2, control
+002CA6	Heating oxygen sensor upstream of the catalyst, function
+002CA7	Heating oxygen sensor upstream of the catalyst 2, function
+002CA8	Heating oxygen sensor on the catalyst, function
+002CA9	Heating oxygen sensor downstream of the catalyst 2, function
 002CEC	Throttle, caught briefly
 002CED	Throttle, stuck permanently
 002CEE	Throttle, stiff
@@ -185,13 +185,13 @@
 002DC6	Tank level value, plausibility
 002DC8	Message of EGS missing EGS 1
 002DC9	Message of EGS missing EGS 2
-002DCC	News of the ASC / DSC missing, ASC 1
-002DCD	News of the ASC / DSC missing ASC 3
-002DCE	News of the ASC / DSC missing ASC 4
+002DCC	Message from the ASC / DSC missing, ASC 1
+002DCD	Message from the ASC / DSC missing ASC 3
+002DCE	Message from the ASC / DSC missing ASC 4
 002DD0	Message of the instrument cluster is missing, instrument cluster 2
 002DD1	Message of the instrument cluster is missing, instrument cluster 3
-002DD2	News of the LWS-control device is missing, LWS
-002DD3	News of the SMG control unit is missing, SMG 1
+002DD2	Message from the LWS-control device is missing, LWS
+002DD3	Message from the SMG control unit is missing, SMG 1
 002DE0	Message of the electric fuel pump is missing, EKP
 002DEB	Power management, network monitoring board
 002DEC	Power Management, Battery Monitoring
@@ -220,8 +220,8 @@
 002E98	Alternator, communication
 002E9F	Oil Condition Sensor
 002EA1	Oil condition sensor, communication
-002EAE	News of the nitrogen oxide sensor 1 is missing
-002EAF	News of the nitrogen oxide sensor 2 is missing
+002EAE	Message from the nitrogen oxide sensor 1 is missing
+002EAF	Message from the nitrogen oxide sensor 2 is missing
 002EB0	Nitrogen oxide sensor 1
 002EB1	Nitrogen oxide sensor 2
 002EE0	Coolant temperature sensor signal
@@ -243,7 +243,7 @@
 002F12	Air compressor control
 002F44	EWS manipulation protection
 002F45	Interface EWS-DME
-002F46	EWS rolling code Abspeicherng
+002F46	EWS rolling code storage
 002F4E	Vehicle speed signal
 002F4F	Vehicle speed, plausibility
 002F58	Launch control, control
@@ -267,18 +267,18 @@
 002FBC	Fuel pressure control valve signal
 002FBD	Fuel pressure control valve, plausibility
 002FC6	Power save mode active
-003070	Cylinder balancing on uneven running cylinder 1
-003071	Cylinder balancing on uneven running cylinder 2
-003072	Cylinder balancing on uneven running cylinder 3
-003073	Cylinder balancing on uneven running cylinder 4
-003074	Cylinder balancing on uneven running cylinder 5
-003075	Cylinder balancing on uneven running cylinder 6
-00307C	Cylinder equalization over Lambda cylinder 1
-00307D	Cylinder equalization over Lambda cylinder 2
-00307E	Cylinder equalization over Lambda cylinder 3
-00307F	Cylinder equalization over Lambda cylinder 4
-003080	Cylinder equalization over Lambda cylinder 5
-003081	Cylinder equalization over Lambda cylinder 6
+003070	Cylinder equalisation via rough running, cylinder 1
+003071	Cylinder equalisation via rough running, cylinder 2
+003072	Cylinder equalisation via rough running, cylinder 3
+003073	Cylinder equalisation via rough running, cylinder 4
+003074	Cylinder equalisation via rough running, cylinder 5
+003075	Cylinder equalisation via rough running, cylinder 6
+00307C	Cylinder equalisation via lambda, cylinder 1
+00307D	Cylinder equalisation via lambda, cylinder 2
+00307E	Cylinder equalisation via lambda, cylinder 3
+00307F	Cylinder equalisation via lambda, cylinder 4
+003080	Cylinder equalisation via lambda, cylinder 5
+003081	Cylinder equalisation via lambda, cylinder 6
 003088	Interrupt cylinder 1
 003089	Interruption, barrel 2
 00308A	Interrupt cylinder 3
@@ -331,13 +331,13 @@
 00CDA5	Message (DSC status, 19E)
 00CDA6	Message (status Electric Fuel Pump, 335)
 00CDA7	Message (status reverse, 3B0)
-00CDA8	Message (status combination, 1B4)
+00CDA8	Message (instrument cluster status, 1B4)
 00CDA9	Message (heat flow / load torque climate, 1B5)
 00CDAA	Message (status crash shutdown EKP, 135)
 00CDAB	Message (lamp condition, 21A)
 00CDAC	Message (state water valve, 3B5)
-00CDAD	Message (requirement wheel torque drive train, BF)
+00CDAD	Message (wheel torque request powertrain, BF)
 00CDAE	Message (time / date, 2F8)
 00CDAF	Message (Status trailers, 2E4)
 00CDB0	Message (display data transmission)
-00FFFF	unbek annter fault
+00FFFF	unknown assumed fault

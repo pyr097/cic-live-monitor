@@ -1,40 +1,40 @@
-022600	Energiesparmode aktiv
-02FF26	Diagnosemastertest: Dummy Applikation-DTC
+022600	Energy saving mode active
+02FF26	Diagnosis master test: dummy application DTC
 B7FC04	Connection RSE to infrared transmitter 1 (left): open line
 B7FC05	Connection RSE to infrared transmitter 1 (left): short circuit
 B7FC06	Connection RSE to infrared transmitter 2 (right): open line
 B7FC07	Connection RSE to infrared transmitter 2 (right): short circuit
-B7FC08	Video Eingang 1 (FBAS): no video or sync signal present
-B7FC09	Video Eingang 2 (FBAS oder Y von YC): kein Video- oder Synch-Signal vorhanden
-B7FC0A	Video Eingang 1 (FBAS): Signal ausserhalb Torleranz
-B7FC0B	Video Eingang 2 (FBAS oder Y von YC): Signal ausserhalb Torleranz
-B7FC0D	Video Eingang(gelb) von AV-in links: Signal ausserhalb Toleranz
-B7FC10	Video Eingang gelb von AV-in rechts: Signal ausserhalb Toleranz
-B7FC16	DVD Laufwerk: hardware fault
-B7FC17	DVD Laufwerk: software fault
-B7FC18	DVD Medium Fehler
-B7FC19	ATC Test negativ: DVD Laufwerk defekt
-B7FC1A	Ausfall der Kommunikation der linken hinteren Bildschirm
-B7FC1B	Ausfall der Kommunikation der rechten hinteren Bildschirm
-B7FC1C	Blende: communication error
-B7FC1D	Blende: hardware fault
+B7FC08	Video input 1 (FBAS): no video or sync signal present
+B7FC09	Video input 2 (FBAS or Y of YC): no video or sync signal present
+B7FC0A	Video input 1 (FBAS): signal outside tolerance
+B7FC0B	Video input 2 (FBAS or Y of YC): signal outside tolerance
+B7FC0D	Video input(yellow) from AV-in left: signal outside tolerance
+B7FC10	Video input yellow of AV-in right: signal outside tolerance
+B7FC16	DVD drive: hardware fault
+B7FC17	DVD drive: software fault
+B7FC18	DVD medium fault
+B7FC19	ATC test negative: DVD drive defective
+B7FC1A	Communication failure of the left rear screen
+B7FC1B	Communication failure of the right rear screen
+B7FC1C	Shutter: communication error
+B7FC1D	Shutter: hardware fault
 B7FC1E	Fan fault
-B7FC1F	Interner Spannungsfehler
-B7FC20	Interner Temperaturfehler
+B7FC1F	Internal voltage fault
+B7FC20	Internal temperature fault
 B7FC23	External undervoltage
 B7FC24	External overvoltage
-B7FC28	Codierungsfehler nicht codiert
-B7FC29	Codierungsfehler falsches Fahrzeug
+B7FC28	Coding fault not coded
+B7FC29	Coding fault wrong vehicle
 B7FC2A	Coding event data transfer failed
 B7FC2B	Coding event signature error
-B7FC2C	Codierungsereignis ungultige Daten
-B7FC2D	Hauptplatine: hardware fault
+B7FC2C	Coding event invalid data
+B7FC2D	Main board: hardware fault
 B7FC2E	Flash File System: faulty
-B7FC2F	Software Fehler (SWE x )
-D2843F	Empfangerknoten: hat Nachricht nicht abgenommen, Puffer voll
+B7FC2F	Software fault (SWE x )
+D2843F	Receiver node: has not accepted message, buffer full
 D28440	Monitoring circuit triggered a reset
 D28442	Transceiver module (FOT): temperature exceeds critical threshold
 D28444	MOST: ring does not wake up
 D28445	Host triggered a reset from the INIC after a fatal error
-D28BFF	Diagnosemastertest: Dummy Netzwerk-DTC
+D28BFF	Diagnosis master test: dummy network DTC
 FFFFFF	Unknown fault location

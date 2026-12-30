@@ -7,7 +7,7 @@
 00DAC9	The internal supply of 8.5V has failed the self test.
 00DACA	A watchdog reset occurred (HW or SW failures).
 00DACE	Error_Light_Not_Off.
-00DAD0	Ring fracture diagnosis was carried out (Error_Ring_Diagnose).
+00DAD0	Ring fracture diagnosis was carried out (ring diagnosis error, Error_Ring_Diagnose).
 00DAD1	Long or frequent unlocks (Error_Unlock_Long).
 00DAD2	The diversity is not connected.
 00DAD3	Error in connecting diversity to the antennas.

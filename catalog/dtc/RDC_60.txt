@@ -1,17 +1,17 @@
-00604C	Bandmode aktiv
-00604D	Fehler Steuergeraet
-00604E	Fehler RDC-System
-00604F	Fehler Uebertragungskanal VL
-006050	Fehler Uebertragungskanal VR
-006051	Fehler Uebertragungskanal HL
-006052	Fehler Uebertragungskanal HR
-006053	Fehler Uebertragungskanal Ant
-006054	Fehler Radsensor VL
-006055	Fehler Radsensor VR
-006056	Fehler Radsensor HL
-006057	Fehler Radsensor HR
-006059	Fehler Radsensor undefiniert
-00D104	Fehler CAN Eindrahtbetrieb
-00D107	Fehler CAN Bus Off
-00D13E	Fehler CAN Telegramm Timeout beim Empfang
+00604C	End-of-line mode active
+00604D	Fault control unit
+00604E	Fault RDC system
+00604F	Fault transmission channel front left
+006050	Fault transmission channel front right
+006051	Fault transmission channel rear left
+006052	Fault transmission channel rear right
+006053	Fault transmission channel Ant
+006054	Fault wheel sensor front left
+006055	Fault wheel sensor front right
+006056	Fault wheel sensor rear left
+006057	Fault wheel sensor rear right
+006059	Fault wheel sensor undefined
+00D104	Fault CAN single-wire operation
+00D107	Fault CAN bus off
+00D13E	Fault CAN telegram timeout during reception
 00FFFF	Unknown fault location

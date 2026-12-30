@@ -14,8 +14,8 @@
 005FE5	Valves rear OverCurrent
 005FE6	Valve error Front
 005FE7	Valve error rear axle
-005FE8	hard short-circuit valves Front
-005FE9	hard short-circuit valves rear axle
+005FE8	hard short circuit valves Front
+005FE9	hard short circuit valves rear axle
 005FF0	CAN vehicle speed: timeout or invalid
 005FF1	too big deviation: analogue wheel left
 005FF2	too big deviation: analogue wheel right

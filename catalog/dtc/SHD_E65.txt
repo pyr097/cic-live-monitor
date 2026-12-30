@@ -2,7 +2,7 @@
 00A089	Error Sunroof unit TSSR
 00A08A	Error Dimming
 00A08B	Error Drive
-00A08C	Error Normalization
+00A08C	Normalisation fault
 00DA04	Error K_CAN_LOW
 00DA07	Error CAN_Controller
 00DA43	Error Error_when_sending_NM_message - ONLY RELEVANT FOR DEVELOPMENT

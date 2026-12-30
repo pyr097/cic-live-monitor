@@ -1,2 +1,2 @@
-00A5E8	Fehler Speichertest MMI-Rechner
+00A5E8	Fault memory test MMI computer
 00FFFF	Unknown fault location

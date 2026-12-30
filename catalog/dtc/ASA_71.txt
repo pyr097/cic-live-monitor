@@ -1,23 +1,23 @@
 00612C	Control unit: hardware fault
-00612D	Steuergeraet: Programmablaufueberwachung
-00612E	Control unit: Fahrgestellnummer
+00612D	Control unit: program sequence monitoring
+00612E	Control unit: vehicle identification number
 00612F	Control unit: undervoltage
 006130	Control unit: overvoltage
-006131	Motordynamik
+006131	Engine dynamics
 006132	Control unit: coding error
-006133	Motorlagesensor
-006134	Motorstrom / Motorspannung
-006135	Motorlage
-006136	Sperrenfehler
+006133	Motor position sensor
+006134	Motor current / motor voltage
+006135	Motor position
+006136	Lock fault
 006137	Self-locking monitoring
-006138	Kombinierte Lage- Drehzahluberwachung
+006138	Combined position/speed monitoring
 006139	Not used
-00613A	Control unit: Diversitaeres Rechnen
-00613B	Steuergeraet: Flashfehler
-00613C	Control unit: Betriebssystem
-00613D	Klemme 30
-00613E	Motorlage initialisieren
-00613F	Steuergeraet: Aufstartverzoegerung
+00613A	Control unit: diverse calculation
+00613B	Control unit: flash fault
+00613C	Control unit: operating system
+00613D	Terminal 30
+00613E	Motor position initialise
+00613F	Control unit: start-up delay
 00CE84	Not used
 00CE85	Not used
 00CE86	Not used
@@ -25,7 +25,7 @@
 00CE88	Not used
 00CE89	Not used
 00CE8A	Not used
-00CE8B	ICM-CAN Kommunikationsfehler
+00CE8B	ICM-CAN communication fault
 00CE8C	Not used
 00CE8D	Not used
 00CE8E	Not used
@@ -34,8 +34,8 @@
 00CE91	Not used
 00CE92	Not used
 00CE93	Not used
-00CE94	Message (Solllenkwinkelvorgabe, ID=0x13B) von ICM auf ICM-CAN
-00CE95	Message (terminal status, ID=0x130) von CAS auf PT-CAN
-00CE96	Boschaft (Fahrgestellnummer, ID=0x130) von CAS auf PT-CAN
-00CE97	Message (Motordaten, ID=0x1D0) von DME auf PT-CAN
+00CE94	Message (target steering angle specification, Solllenkwinkelvorgabe, ID=0x13B) from ICM on ICM-CAN
+00CE95	Message (terminal status, ID=0x130) from CAS on PT-CAN
+00CE96	Message (vehicle identification number, ID=0x130) from CAS on PT-CAN
+00CE97	Message (engine data, Motordaten, ID=0x1D0) from DME on PT-CAN
 00FFFF	Unknown fault location

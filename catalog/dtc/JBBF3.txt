@@ -1,26 +1,26 @@
-020000	Energiesparmode aktiv
+020000	Energy saving mode active
 02FF00	DM_Test_APP
 030100	FH FAH, open relay, output voltage missing: stuck relay or fuse defective or short circuit to ground
 030101	FH FAH, close relay, no output voltage: stuck relay or fuse defective or short circuit to ground
 030102	FH FAH, open relay: short circuit to battery voltage or stuck relay
 030103	FH FAH, close relay: short circuit to battery voltage or stuck relay
-030105	FH FAH, Hallelement A: Hall element defective or open circuit
-030106	FH FAH, Hallelement B: Hall element defective or open circuit
+030105	FH FAH, Hall element A: Hall element defective or open circuit
+030106	FH FAH, Hall element B: Hall element defective or open circuit
 030107	FH FAH, Hall elements A and B: motor unit defective or open circuit
-03010A	FH FAH, Hallelement A: short circuit to ground
-03010B	FH FAH, Hallelement B: short circuit to ground
-03010C	FH FAH, Hallelement A: short circuit to battery voltage
-03010D	FH FAH, Hallelement B: short circuit to battery voltage
-03010E	FH FAH, Hallelement A: open circuit
-03010F	FH FAH, Hallelement B: open circuit
+03010A	FH FAH, Hall element A: short circuit to ground
+03010B	FH FAH, Hall element B: short circuit to ground
+03010C	FH FAH, Hall element A: short circuit to battery voltage
+03010D	FH FAH, Hall element B: short circuit to battery voltage
+03010E	FH FAH, Hall element A: open circuit
+03010F	FH FAH, Hall element B: open circuit
 030110	FH FAH, Hall elements indicate wrong direction of rotation: connector or wiring harness polarity reversed
 030111	FH FAH, wrong motor moving: connector or wiring harness polarity reversed
 030112	FH FAH: activation timeout, no blockage detection
-030114	FH FAH: Nullposition uberfahren, Normierungsverlust
-030115	FH FAH: ungultige Kennlinie, not normalised
+030114	FH FAH: zero position run over, loss of standardisation
+030115	FH FAH: invalid characteristic curve, not normalised
 030116	FH FAH: motor temperature 90% threshold exceeded
 030117	FH FAH: motor operation interrupted due to overtemperature
-030118	FH FAH: Kein Motorstart wegen Uberspannung/ Unterspannung
+030118	FH FAH: no engine start due to overvoltage/ undervoltage
 030119	FH_FAH: coding data faulty
 03011C	FH FAH: no initialisation due to invalid boundary conditions
 03011D	FH FAH: Hall supply shutdown due to overvoltage
@@ -29,207 +29,207 @@
 030181	FH BFH, close relay, no output voltage: stuck relay or fuse defective or short circuit to ground
 030182	FH BFH, open relay: short circuit to battery voltage or stuck relay
 030183	FH BFH, close relay: short circuit to battery voltage or stuck relay
-030185	FH BFH, Hallelement A: Hall element defective or open circuit
-030186	FH BFH, Hallelement B: Hall element defective or open circuit
+030185	FH BFH, Hall element A: Hall element defective or open circuit
+030186	FH BFH, Hall element B: Hall element defective or open circuit
 030187	FH BFH, Hall elements A and B: motor unit defective or open circuit
-03018A	FH BFH, Hallelement A: short circuit to ground
-03018B	FH BFH, Hallelement B: short circuit to ground
-03018C	FH BFH, Hallelement A: short circuit to battery voltage
-03018D	FH BFH, Hallelement B: short circuit to battery voltage
-03018E	FH BFH, Hallelement A: open circuit
-03018F	FH BFH, Hallelement B: open circuit
+03018A	FH BFH, Hall element A: short circuit to ground
+03018B	FH BFH, Hall element B: short circuit to ground
+03018C	FH BFH, Hall element A: short circuit to battery voltage
+03018D	FH BFH, Hall element B: short circuit to battery voltage
+03018E	FH BFH, Hall element A: open circuit
+03018F	FH BFH, Hall element B: open circuit
 030190	FH BFH, Hall elements indicate wrong direction of rotation: connector or wiring harness polarity reversed
 030191	FH BFH, wrong motor moving: connector or wiring harness polarity reversed
 030192	FH BFH: activation timeout, no blockage detection
-030194	FH BFH: Nullposition uberfahren, Normierungsverlust
-030195	FH BFH: ungultige Kennlinie, not normalised
+030194	FH BFH: zero position run over, loss of standardisation
+030195	FH BFH: invalid characteristic curve, not normalised
 030196	FH BFH: motor temperature 90% threshold exceeded
 030197	FH BFH: motor operation interrupted due to overtemperature
-030198	FH BFH: Kein Motorstart wegen Uberspannung/ Unterspannung
+030198	FH BFH: no engine start due to overvoltage/ undervoltage
 030199	FH_BFH: coding data faulty
 03019C	FH BFH: no initialisation due to invalid boundary conditions
 03019D	FH BFH: Hall supply shutdown due to overvoltage
 03019E	FH BFH: motor control not possible, no voltage at relay input
-030340	Schaltzentrum Lenksaule (SZL): Interner Hardware-Fehler
-030341	Schaltzentrum Lenksaule (SZL), Lenkstock Blinker: Unzulassiger Code
-030342	Schaltzentrum Lenksaule (SZL), Lenkstock Blinker: Unplausibles Signal BC/FLA-Taster
-030343	Schaltzentrum Lenksaule (SZL), Lenkstock Blinker: Taster hangt (FAS/ BC/ FLA)
-030344	Schaltzentrum Lenksaule (SZL), Lenkstock Wischer: Unzulassiger Code
-030345	Schaltzentrum Lenksaule (SZL), Lenkstock Wischer: Intervall-Randel defekt
-030346	Schaltzentrum Lenksaule (SZL), Lenkstock Wischer: Taster Regensensor unplausibles Signal
-030347	Schaltzentrum Lenksaule (SZL), Lenkstock Wischer: LED-Taster Regensensor hat Kurzschluss nach Masse
-030348	Schaltzentrum Lenksaule (SZL), Lenkstock Wischer: Taster hangt (SWS,AIC)
-030349	Schaltzentrum Lenksaule (SZL), steering wheel heating: Taster hangt
-03034A	Schaltzentrum Lenksaule (SZL), Lenkradheizung: Taster nicht verbaut oder LED Leitungsunterbrechung
-03034B	Schaltzentrum Lenksaule (SZL), Lenkradheizung: LED Kurzschluss nach Masse
-03034C	Schaltzentrum Lenksaule (SZL), Hupe: Taster hangt
-03034D	K-LIN 16, Schaltzentrum Lenksaule (SZL): communication error
-030350	K-LIN_16 SZL: Fehlender LIN-Slave
-030351	K-LIN_16 SZL: Falsche Variante
-030352	K_LIN 16, Schaltzentrum Lenksaule (SZL): (ST_SZL_LIN) Alive-Zaehler-Fehler
-030401	Multifunktions-Lenkrad(MFL): internal error
-030402	Multifunktions-Lenkrad(MFL): Schalterblock links defekt
-030403	Multifunktions-Lenkrad(MFL): Schalterblock rechts defekt
-030404	Multifunktions-Lenkrad(MFL): Tipprandel Widerspruch
-030405	Multifunktions-Lenkrad(MFL): Randel Widerspruch
-030406	Multifunktions-Lenkrad(MFL): Wippe Widerspruch
-030410	K-LIN_11 MFL: Fehlender LIN-Slave
-030411	K-LIN_11 MFL: Falsche Variante
+030340	Switch cluster steering column (SZL): internal hardware fault
+030341	Switch cluster steering column (SZL), steering column stalk turn indicator: impermissible code
+030342	Switch cluster steering column (SZL), steering column stalk turn indicator: implausible signal BC/FLA button
+030343	Switch cluster steering column (SZL), steering column stalk turn indicator: button stuck (FAS/ BC/ FLA)
+030344	Switch cluster steering column (SZL), steering column stalk wiper: impermissible code
+030345	Switch cluster steering column (SZL), steering column stalk wiper: interval thumbwheel defective
+030346	Switch cluster steering column (SZL), steering column stalk wiper: button rain sensor implausible signal
+030347	Switch cluster steering column (SZL), steering column stalk wiper: LED button rain sensor has short circuit to ground
+030348	Switch cluster steering column (SZL), steering column stalk wiper: button stuck (SWS,AIC)
+030349	Switch cluster steering column (SZL), steering wheel heating: button stuck
+03034A	Switch cluster steering column (SZL), steering wheel heating: button not installed or LED open circuit
+03034B	Switch cluster steering column (SZL), steering wheel heating: LED short circuit to ground
+03034C	Switch cluster steering column (SZL), horn: button stuck
+03034D	K-LIN 16, switch cluster steering column (SZL): communication error
+030350	K-LIN_16 SZL: missing LIN slave
+030351	K-LIN_16 SZL: incorrect variant
+030352	K_LIN 16, switch cluster steering column (SZL): (ST_SZL_LIN) alive counter fault
+030401	Multifunction steering wheel(MFL): internal error
+030402	Multifunction steering wheel(MFL): switch block left defective
+030403	Multifunction steering wheel(MFL): switch block right defective
+030404	Multifunction steering wheel(MFL): tip thumbwheel contradiction
+030405	Multifunction steering wheel(MFL): thumbwheel contradiction
+030406	Multifunction steering wheel(MFL): rocker switch contradiction
+030410	K-LIN_11 MFL: missing LIN slave
+030411	K-LIN_11 MFL: incorrect variant
 030412	K-LIN_11 MFL: unexpected LIN slave
-030413	K_LIN_11 Bootschaft(ST_STW_LIN): alive counter fault
-030414	K_LIN_11 Bootschaft(ST_STW_LIN): Pruefsummen-Fehler
-030480	Lenkradelektronic (LRE), Lenkradheizung Last: interner Fehler
-030481	Lenkradelektronic (LRE), Lenkradheizung NTC_Kontakt: interner Fehler
-030482	Lenkradelektronic (LRE), Lenkradheizung Kurzschluss
-030483	Lenkradelektronic (LRE), steering wheel heating: internal error
-030484	Lenkradelektronik (LRE), Lenkradvibration: voltage outside valid range
-030485	Lenkradelektronik (LRE), Lenkradvibration: Zulassige Stromaufnahme uberschritten
-030486	Lenkradelektronik (LRE), Lenkradvibration: overtemperature
-030487	Lenkradelektronik (LRE) Aktuator: open circuit
-030488	Lenkradelektronik (LRE) Aktuator: short circuit to ground
-030490	K-LIN_11 LRE: Fehlender LIN-Slave
-030491	K-LIN_11 LRE: Falsche Variante
+030413	K_LIN_11 message(ST_STW_LIN): alive counter fault
+030414	K_LIN_11 message(ST_STW_LIN): checksums fault
+030480	Steering wheel electronics (LRE), steering wheel heating last: internal fault
+030481	Steering wheel electronics (LRE), steering wheel heating NTC_Kontakt: internal fault
+030482	Steering wheel electronics (LRE), steering wheel heating short circuit
+030483	Steering wheel electronics (LRE), steering wheel heating: internal error
+030484	Steering wheel electronics (LRE), steering wheel vibration: voltage outside valid range
+030485	Steering wheel electronics (LRE), steering wheel vibration: permissible current consumption exceeded
+030486	Steering wheel electronics (LRE), steering wheel vibration: overtemperature
+030487	Steering wheel electronics (LRE) actuator: open circuit
+030488	Steering wheel electronics (LRE) actuator: short circuit to ground
+030490	K-LIN_11 LRE: missing LIN slave
+030491	K-LIN_11 LRE: incorrect variant
 030492	K-LIN_11 LRE: unexpected LIN slave
 030493	Message (CTR_VIB_STW): alive counter fault
 030494	Message (CTR_VIB_STW): failure
-030495	Botschaft (CTR_VIB_STW): Pruefsummen-Fehler
+030495	Message (CTR_VIB_STW): checksums fault
 802080	Pressure sensor: short circuit to ground
-802081	Pressure sensor: broken wire or short circuit to positive
-802082	Fondsschichtungspotentiometer: short circuit to ground
-802083	Fondsschichtungspotentiometer: broken wire or short circuit to positive
+802081	Pressure sensor: open circuit or short circuit to positive
+802082	Rear stratification potentiometer: short circuit to ground
+802083	Rear stratification potentiometer: open circuit or short circuit to positive
 802084	Rear window heating, relay: short circuit to ground
 802085	Rear window heating, relay: line to relay open or short circuit to positive
-80208B	Scheinwerferreinigungsanlage (SRA): Kurzschluss nach Plus, Relaiskleber oder Leitung von Relais zur SRA unterbrochen
-80208C	Scheinwerferreinigungsanlage (SRA): Relais defekt oder Leitung zum Relais unterbrochen
-80208D	Heckwischer: Blockiert
-80208E	Heckwischer, Relais: Relais defekt oder Leitung zum Relais unterbrochen
-80208F	Heckwischer, Relais: Kurzschluss nach Plus, Relaiskleber oder Leitung vom Relais zum Heckwischer unterbrochen
+80208B	Headlight cleaning system (SRA): short circuit to positive, sticking relay or line from relay to SRA interrupted
+80208C	Headlight cleaning system (SRA): relay defective or line to relay interrupted
+80208D	Rear wiper: blocked
+80208E	Rear wiper, relay: relay defective or line to relay interrupted
+80208F	Rear wiper, relay: short circuit to positive, sticking relay or line from relay to rear wiper interrupted
 802090	AUC-Sensor: short circuit to positive or open circuit
 802091	AUC-Sensor: short circuit to ground
-802092	AUC-Sensor: Ungultiges PWM-Signal
-802093	Kompressorventil: short circuit to positive or open circuit
-802094	Kompressorventil: short circuit to ground
+802092	AUC-Sensor: invalid PWM signal
+802093	Compressor valve: short circuit to positive or open circuit
+802094	Compressor valve: short circuit to ground
 802095	Auxiliary water pump: short circuit to positive or open circuit
 802096	Auxiliary water pump: short circuit to ground
-802097	Wasserventil Fahrer: short circuit to positive or open circuit
-802098	Wasserventil Fahrer: short circuit to ground
+802097	Water valve driver: short circuit to positive or open circuit
+802098	Water valve driver: short circuit to ground
 802099	Washer pump front: open circuit or short circuit to positive
 80209A	Washer pump front: short circuit to ground
-80209B	Zentralverriegelung, Relais Entriegeln: Relais defekt oder Sicherung F04 offen
-80209C	Zentralverriegelung, Relais Entriegeln: Kurzschluss nach Plus oder Relaiskleber
-80209D	Zentralverriegelung, Relais Verriegeln: Relais defekt oder Sicherung F04 offen
-80209E	Zentralverriegelung, Relais Verriegeln: Kurzschluss nach Plus oder Relaiskleber
-80209F	Zentralverriegelung, Relais Sichern: Relais defekt oder Sicherung F03 offen
-8020A0	Zentralverriegelung, Relais Sichern: Kurzschluss nach Plus oder Relaiskleber
-8020A1	Zentralverriegelung, Relais Selektives Verriegeln Fahrer: Relais defekt oder Sicherung F03 offen
-8020A2	Zentralverriegelung, Relais Selektives Verriegeln Fahrer: Kurzschluss nach Plus oder Relaiskleber
-8020A3	DC-DC-Wandler_2: open circuit or short circuit to positive
-8020A4	DC-DC-Wandler_2: overtemperature
-8020A5	DC-DC-Wandler_2: Defekt
+80209B	Central locking, relay release: relay defective or fuse F04 open
+80209C	Central locking, relay release: short circuit to positive or sticking relay
+80209D	Central locking, relay locking: relay defective or fuse F04 open
+80209E	Central locking, relay locking: short circuit to positive or sticking relay
+80209F	Central locking, relay lock: relay defective or fuse F03 open
+8020A0	Central locking, relay lock: short circuit to positive or sticking relay
+8020A1	Central locking, relay selective locking driver: relay defective or fuse F03 open
+8020A2	Central locking, relay selective locking driver: short circuit to positive or sticking relay
+8020A3	DC/DC converter 2, DC-DC-Wandler_2: open circuit or short circuit to positive
+8020A4	DC/DC converter 2, DC-DC-Wandler_2: overtemperature
+8020A5	DC/DC converter 2, DC-DC-Wandler_2: defective
 8020A7	Washer pump rear: open circuit or short circuit to positive
 8020A8	Washer pump rear: short circuit to ground
-8020A9	Sonnenrollo, Heck: open circuit
-8020AA	Sonnenrollo, Heck: short circuit
-8020AB	Aussenspiegel, heater: open circuit or short circuit to positive
-8020AC	Aussenspiegel, heater: short circuit to ground
-8020B3	Zentralverriegelung, Antrieb Heckklappe: Leitungsunterbrechung oder Kurzschluss nach Plus
-8020B4	Zentralverriegelung, Antrieb Heckklappe: Kurzschluss nach Masse
-8020B5	Zentralverriegelung, Antrieb Heckscheibe: Leitungsunterbrechung oder Kurzschluss nach Plus
-8020B6	Zentralverriegelung, Antrieb Heckscheibe: Kurzschluss nach Masse
+8020A9	Roller sunblind, rear: open circuit
+8020AA	Roller sunblind, rear: short circuit
+8020AB	Exterior mirror, heater: open circuit or short circuit to positive
+8020AC	Exterior mirror, heater: short circuit to ground
+8020B3	Central locking, drive tailgate: open circuit or short circuit to positive
+8020B4	Central locking, drive tailgate: short circuit to ground
+8020B5	Central locking, drive rear window: open circuit or short circuit to positive
+8020B6	Central locking, drive rear window: short circuit to ground
 8020B7	Tank sensor left: short circuit to ground
 8020B8	Tank sensor left: short circuit to positive or open circuit
-8020B9	Tanksensor links: Signal ungultig
+8020B9	Tank sensor left: signal invalid
 8020BA	Tank sensor right: short circuit to ground
 8020BB	Tank sensor right: short circuit to positive or open circuit
-8020BC	Tanksensor rechts: Signal ungultig
-8020BD	Window lifter front passenger, switch: short circuit to ground
-8020C1	Window lifter rear passenger, switch: short circuit to ground
-8020C2	Window lifter rear driver, switch: short circuit to ground
-8020C5	Wasserventil Beifahrer: short circuit to positive or open circuit
-8020C6	Wasserventil Beifahrer: short circuit to ground
+8020BC	Tank sensor right: signal invalid
+8020BD	Power window front passenger, switch: short circuit to ground
+8020C1	Power window rear passenger, switch: short circuit to ground
+8020C2	Power window rear driver, switch: short circuit to ground
+8020C5	Water valve front passenger: short circuit to positive or open circuit
+8020C6	Water valve front passenger: short circuit to ground
 8020C7	Compressor clutch: open circuit or short circuit to positive
 8020C8	Compressor clutch: short circuit to ground
-8020C9	Bistabiles Relais Front: Leitungsunterbrechung, KL30F nicht aktivierbar
-8020CA	Bistabiles Relais Front: Leitungsunterbrechung, KL30F nicht abschaltbar
-8020CB	Bistabiles Relais Heck, Leitungsunterbrechung, KL30F nicht aktivierbar
-8020CC	Bistabiles Relais Heck: Leitungsunterbrechung, KL30F nicht abschaltbar
-8020CD	Umschaltventil PHEV: open circuit or short circuit to positive
-8020CE	Umschaltventil PHEV: short circuit to ground
-8020D0	Sensorversorgungsspannung: Kurzschluss gegen Plus oder Unterbrechung
-8020D1	Sensorversorgungsspannung: Kurzschluss gegen Minus
-8020D7	Zentralverriegelung Heckscheibe Kontakt: Heckscheibe klemmt, Schloss defekt oder Kurzschluss nach Masse
-8020D8	Zentralverriegelung Heckklappe Kontakt: Heckklappe klemmt, Schloss defekt oder Kurzschluss nach Masse
-8020D9	Zentralverriegelung SCA Heck Kontakt:SCA und Heckklappe klemmt, Schloss defekt oder Kurzschluss nach Masse
-8020DA	Batteriesensor, WakeUp-Leitung (WUP): Kurzschluss Plus
-8020DB	Batteriesensor, WakeUp-Leitung (WUP): Kurzschluss nach Masse oder Leitungsunterbrechung
-8020DE	Batteriesensor: PWM-Signal ungultig
-8020E6	Zundung ein: Startfahigkeit gefahrdet
-8020E7	Klemme 30B aktiv: Startfahigkeitsgrenze erreicht oder Kl. 30B lange Zeit aktiv
-8020E8	Klemme 30F Reset/Abschaltung
-8020E9	DC-DC-Wandler_1: open circuit or short circuit to positive
-8020EA	DC-DC-Wandler_1: overtemperature
-8020EB	DC-DC-Wandler_1: Defekt
+8020C9	Bistable relay front: open circuit, KL30F cannot be activated
+8020CA	Bistable relay front: open circuit, KL30F cannot be switched off
+8020CB	Bistable relay rear, open circuit, KL30F cannot be activated
+8020CC	Bistable relay rear: open circuit, KL30F cannot be switched off
+8020CD	Changeover valve PHEV: open circuit or short circuit to positive
+8020CE	Changeover valve PHEV: short circuit to ground
+8020D0	Sensor supply voltage: short circuit to positive or open circuit
+8020D1	Sensor supply voltage: short circuit to ground
+8020D7	Central locking rear window contact: rear window jammed, lock defective or short circuit to ground
+8020D8	Central locking tailgate contact: tailgate jammed, lock defective or short circuit to ground
+8020D9	Central locking SCA rear contact:SCA and tailgate jammed, lock defective or short circuit to ground
+8020DA	Battery sensor, WakeUp line (WUP): short circuit to positive
+8020DB	Battery sensor, WakeUp line (WUP): short circuit to ground or open circuit
+8020DE	Battery sensor: PWM signal invalid
+8020E6	Ignition a: starting capability endangered
+8020E7	Terminal 30B active: starting capability limit reached or Kl. 30B long time active
+8020E8	Terminal 30F reset/shutdown
+8020E9	DC/DC converter 1, DC-DC-Wandler_1: open circuit or short circuit to positive
+8020EA	DC/DC converter 1, DC-DC-Wandler_1: overtemperature
+8020EB	DC/DC converter 1, DC-DC-Wandler_1: defective
 802102	Undervoltage detected
 802103	Overvoltage detected
-802104	Kodierdaten: Modul nicht kodiert
-802105	Kodierdaten: Abbruch der Transaktion
+802104	Coding data: module not coded
+802105	Coding data: abort of transaction
 802106	Coding data: signature error
-802107	Kodierdaten: Prufstempel stimmt nicht mit Fahrgestellnummer uberein
-802108	Kodierdaten: Abbruch aufgrund ungultiger Daten
-8021BD	Window lifter front passenger, switch: switch stuck
-8021C1	Window lifter rear passenger, switch: switch stuck
-8021C2	Window lifter rear driver, switch: switch stuck
-8021D1	Klima-Abschaltventil Hybrid: short circuit to positive or open circuit
-8021D2	Klima-Abschaltventil Hybrid: short circuit to ground
-8021D3	Klemme 30F: kein Reset/Abschaltung da Fehler in Klemme-30B-Eingang
-8021D4	Klemme 30F: kein Reset/Abschaltung da Steuerung Stromanforderung KL30_f ungueltig/Timeout
-8021D5	Koprozessor, falsche SW-Version
-8021D6	Koprozessor, keine SW vorhanden
-8021E0	Deaktivierung der Weckeingange JBBF durch Wackelkontakt
+802107	Coding data: test stamp does not match vehicle identification number
+802108	Coding data: abort due to invalid data
+8021BD	Power window front passenger, switch: switch stuck
+8021C1	Power window rear passenger, switch: switch stuck
+8021C2	Power window rear driver, switch: switch stuck
+8021D1	Climate control shutoff valve hybrid: short circuit to positive or open circuit
+8021D2	Climate control shutoff valve hybrid: short circuit to ground
+8021D3	Terminal 30F: no reset/shutdown because fault in terminal 30B input
+8021D4	Terminal 30F: no reset/shutdown because control current request KL30_f invalid/timeout
+8021D5	Coprocessor, incorrect SW version
+8021D6	Coprocessor, no SW present
+8021E0	Deactivation of the wake-up inputs JBBF due to loose contact
 C90468	Body-CAN Control Module Bus OFF
 C90BFF	DM_Test_COM
-C90C7E	K-LIN_3 Wischer: Carcode ungultig
-C90C7F	K-LIN_3 Wischer: Carcode nicht definiert
-C90C80	K-LIN_3 Wischer: HW-Fehler erkannt
-C90C81	K-LIN_3 Wischer: Blockierung erkannt
-C90C82	K-LIN_3 Wischer: Uberlast erkannt
+C90C7E	K-LIN_3 wiper: car code invalid
+C90C7F	K-LIN_3 wiper: car code not defined
+C90C80	K-LIN_3 wiper: HW fault detected
+C90C81	K-LIN_3 wiper: blockage detected
+C90C82	K-LIN_3 wiper: overload detected
 C90C85	K-LIN_3 RLS: rain sensor hardware fault
-C90C86	K-LIN_3 RLS: keine opt. Initialisierung moglich
+C90C86	K-LIN_3 RLS: no opt. initialisation possible
 C90C87	K-LIN_3 RLS: overtemperature
 C90C89	K-LIN_3 RLS: light sensor hardware fault
-C90C8A	K-LIN_3 RLS: Kalibrierungsfehler Lichtsensor
-C90C8B	K-LIN_3 RLS: Plausibilitat Lichtsensor
-C90C8C	K-LIN_3 RLS: Plausibilitat Solarsensor
+C90C8A	K-LIN_3 RLS: calibration fault light sensor
+C90C8B	K-LIN_3 RLS: plausibility light sensor
+C90C8C	K-LIN_3 RLS: plausibility solar sensor
 C90C8D	K-LIN_3 RLS: mist sensor fault
-C90C93	K-LIN_3 Innenspiegel: Interner Fehler (nur bis I-450)
-C90C94	K-LIN_3 Innenspiegel: Elektrochrom Kurzschluss nach Plus
-C90C95	K-LIN_3 Innenspiegel: Elektrochrom Kurzschluss nach Masse
-C90C96	K-LIN_3 Innenspiegel: Elektrochrom Fehler
-C90C97	K-LIN_3 Innenspiegel: Fehler in Licht Sensor Elektrochrom 1
-C90C98	K-LIN_3 Innenspiegel: Fehler in Licht Sensor Elektrochrom 2
+C90C93	K-LIN_3 interior mirror: internal fault (only until I-450)
+C90C94	K-LIN_3 interior mirror: electrochromic short circuit to positive
+C90C95	K-LIN_3 interior mirror: electrochromic short circuit to ground
+C90C96	K-LIN_3 interior mirror: electrochromic fault
+C90C97	K-LIN_3 interior mirror: fault in light sensor electrochromic 1
+C90C98	K-LIN_3 interior mirror: fault in light sensor electrochromic 2
 C90C99	K-LIN_3 interior mirror: fault in magnetic field sensor
-C90C9A	K-LIN_3 Innenspiegel: Fehler in Kompass Anzeige
-C90C9B	K-LIN_3 Innenspiegel: ETC Kurzschluss nach Plus
-C90C9C	K-LIN_3 Innenspiegel: ETC Kurzschluss nach Masse
-C90C9D	K-LIN_3 RLS: Kodierdaten-Fehler, inkonsistenter Kodierindex
-C90C9E	K-LIN_3 RLS: Kodierdaten fehlen
-C90C9F	K-LIN_3 RLS: Falsche Variante verbaut, Beschlagsensor defekt oder Frontlichtsensor defekt
-C90CA0	K-LIN_3 UGDO: Kodierdaten fehlen
+C90C9A	K-LIN_3 interior mirror: fault in compass display
+C90C9B	K-LIN_3 interior mirror: ETC short circuit to positive
+C90C9C	K-LIN_3 interior mirror: ETC short circuit to ground
+C90C9D	K-LIN_3 RLS: coding data fault, inconsistent coding index
+C90C9E	K-LIN_3 RLS: coding data missing
+C90C9F	K-LIN_3 RLS: incorrect variant installed, misting sensor defective or front light sensor defective
+C90CA0	K-LIN_3 UGDO: coding data missing
 C90CA1	K-LIN_3 UGDO: coding data faulty, JBBFE Checksum
 C90CA2	K-LIN_3 UGDO: coding data faulty, UGDO Checksum
 C90CA3	K-LIN_3 UGDO: coding, timeout
-C90CA4	K-LIN_3 UGDO: coding, ungueltige Adresse
-C90CA5	K-LIN_3 UGDO: Kodierung, nicht durchfuhrbar
-C90CA7	K-LIN_3 Innenspiegel: Falsche Variante verbaut
-C90CA8	K-LIN_3 Innenspiegel: Fehlender LIN-Slave
-C90CA9	K-LIN_3 RLS: Fehlender LIN-Slave
-C90CAA	K-LIN_3 UGDO: Fehlender LIN-Slave
-C90CAB	K-LIN_3 Wischer: Fehlender LIN-Slave
-C90CAC	K-LIN_3 Innenspiegel: unexpected LIN slave
+C90CA4	K-LIN_3 UGDO: coding, invalid address
+C90CA5	K-LIN_3 UGDO: coding, not feasible
+C90CA7	K-LIN_3 interior mirror: incorrect variant installed
+C90CA8	K-LIN_3 interior mirror: missing LIN slave
+C90CA9	K-LIN_3 RLS: missing LIN slave
+C90CAA	K-LIN_3 UGDO: missing LIN slave
+C90CAB	K-LIN_3 wiper: missing LIN slave
+C90CAC	K-LIN_3 interior mirror: unexpected LIN slave
 C90CAD	K-LIN_3 RLS: unexpected LIN slave
 C90CAF	K-LIN_3 UGDO: unexpected LIN slave
-C90CB1	K-LIN_3 UGDO: Falsche Variante verbaut
-C90CB2	K-LIN_3 UGDO: coding, ungueltiger Kodierindex
+C90CB1	K-LIN_3 UGDO: incorrect variant installed
+C90CB2	K-LIN_3 UGDO: coding, invalid coding index
 C90CBE	K-LIN_5 switch block seat memory/massage rear passenger side: EEPROM fault
 C90CBF	K-LIN_5 switch block seat memory/massage rear passenger side: PWM overload fault
 C90CC3	K-LIN_5 sun blind rear passenger: short circuit
@@ -237,81 +237,81 @@ C90CC4	K-LIN_5 sun blind rear passenger: open circuit
 C90CC5	K-LIN_5 sun blind rear passenger: internal electronics fault
 C90CC7	K-LIN_5 switch block seat memory/massage rear passenger side: switch stuck
 C90CC8	K-LIN_5 sun blind rear passenger: switch stuck
-C90CC9	K-LIN_5 switch block seat memory/massage rear passenger side: Falsche Variante verbaut
-C90CCA	K-LIN_5 Laderaumabdeckung: Fehlender LIN-Slave
+C90CC9	K-LIN_5 switch block seat memory/massage rear passenger side: incorrect variant installed
+C90CCA	K-LIN_5 load compartment cover: missing LIN slave
 C90CCB	K-LIN_5 switch block seat memory/massage rear passenger side: missing LIN slave
-C90CCC	K-LIN_5 Sonnenrollo Beifahrer hinten: Fehlender LIN-Slave
-C90CCD	K-LIN_5 Laderaumabdeckung: nicht erwarteter LIN-Slave
+C90CCC	K-LIN_5 roller sunblind front passenger rear: missing LIN slave
+C90CCD	K-LIN_5 load compartment cover: not expected LIN-Slave
 C90CCE	K-LIN_5 switch block seat memory/massage rear passenger side: unexpected LIN slave
 C90CCF	K-LIN_5 sun blind rear passenger: unexpected LIN slave
-C90CD1	K-LIN_5,7 Sonnenrollo Fahrer/Beifahrer hinten: Aussentemperatur zu gering
-C90CD2	K-LIN_16 SZL: Fehlender LIN-Slave (nur bis F25 I250)
-C90CD3	K-LIN_16 SZL: nicht erwarteter LIN-Slave (nur bis F25 I250)
-C90CD4	K-LIN-5: F18 Sitzverstellschalter BF Fond: Fehlender LIN-Slave
-C90CD5	K-LIN-5: F18 Sitzverstellschalter BF Fond: nicht erwarteter LIN-Slave
-C90CD6	K-LIN-5: F18 Sitzverstellschalter BF Fond: Ein Taster hangt
-C90CD7	K-LIN-5 F18 Sitzverstellschalter BF Fond: EEPROM Fehler
-C90CD8	K-LIN-5 F18 Sitzverstellschalter BF Fond: Uberlastung der PWM Pins
+C90CD1	K-LIN_5,7 roller sunblind driver/passenger rear: outside temperature too low
+C90CD2	K-LIN_16 SZL: missing LIN slave (only until F25 I250)
+C90CD3	K-LIN_16 SZL: not expected LIN-Slave (only until F25 I250)
+C90CD4	K-LIN-5: F18 seat adjustment switch front passenger rear: missing LIN slave
+C90CD5	K-LIN-5: F18 seat adjustment switch front passenger rear: not expected LIN-Slave
+C90CD6	K-LIN-5: F18 seat adjustment switch front passenger rear: a button is stuck
+C90CD7	K-LIN-5 F18 seat adjustment switch front passenger rear: EEPROM fault
+C90CD8	K-LIN-5 F18 seat adjustment switch front passenger rear: overload of the PWM pins
 C90D3E	K-LIN_6 seat heating switch rear right: EEPROM fault
 C90D3F	K-LIN_6 seat heating switch rear right: PWM overload
 C90D41	K-LIN_6 seat heating rear passenger side: backrest temperature sensor, short circuit
-C90D42	K-LIN_6 seat heating rear passenger side: backrest temperature sensor, broken wire
-C90D43	K-LIN_6 seat heating rear passenger side: backrest temperature sensor, Unplausibles Signal
+C90D42	K-LIN_6 seat heating rear passenger side: backrest temperature sensor, open circuit
+C90D43	K-LIN_6 seat heating rear passenger side: backrest temperature sensor, implausible signal
 C90D44	K-LIN_6 seat heating rear passenger side: cushion temperature sensor, short circuit
-C90D45	K-LIN_6 seat heating rear passenger side: cushion temperature sensor, broken wire
-C90D46	K-LIN_6 seat heating rear passenger side: cushion temperature sensor, Unplausibles Signal
+C90D45	K-LIN_6 seat heating rear passenger side: cushion temperature sensor, open circuit
+C90D46	K-LIN_6 seat heating rear passenger side: cushion temperature sensor, implausible signal
 C90D47	K-LIN_6 seat heating rear passenger side: heating mat backrest, short circuit to ground
-C90D48	K-LIN_6 seat heating rear passenger side: heating mat backrest, broken wire or short circuit to positive
+C90D48	K-LIN_6 seat heating rear passenger side: heating mat backrest, open circuit or short circuit to positive
 C90D49	K-LIN_6 seat heating rear passenger side: heating mat cushion, short circuit to ground
-C90D4A	K-LIN_6 seat heating rear passenger side: heating mat cushion, broken wire or short circuit to positive
+C90D4A	K-LIN_6 seat heating rear passenger side: heating mat cushion, open circuit or short circuit to positive
 C90D4D	K-LIN_6 seat heating rear passenger side: circuit board temperature, too high
 C90D50	K-LIN_6 seat heating rear driver side: backrest temperature sensor, short circuit
-C90D51	K-LIN_6 seat heating rear driver side: backrest temperature sensor, broken wire
-C90D52	K-LIN_6 seat heating rear driver side: backrest temperature sensor, Unplausibles Signal
+C90D51	K-LIN_6 seat heating rear driver side: backrest temperature sensor, open circuit
+C90D52	K-LIN_6 seat heating rear driver side: backrest temperature sensor, implausible signal
 C90D53	K-LIN_6 seat heating rear driver side: cushion temperature sensor, short circuit
-C90D54	K-LIN_6 seat heating rear driver side: cushion temperature sensor, broken wire
-C90D55	K-LIN_6 seat heating rear driver side: cushion temperature sensor, Unplausibles Signal
+C90D54	K-LIN_6 seat heating rear driver side: cushion temperature sensor, open circuit
+C90D55	K-LIN_6 seat heating rear driver side: cushion temperature sensor, implausible signal
 C90D56	K-LIN_6 seat heating rear driver side: heating mat backrest, short circuit to ground
-C90D57	K-LIN_6 seat heating rear driver side: heating mat backrest, broken wire or short circuit to positive
+C90D57	K-LIN_6 seat heating rear driver side: heating mat backrest, open circuit or short circuit to positive
 C90D58	K-LIN_6 seat heating rear driver side: heating mat cushion, short circuit to ground
-C90D59	K-LIN_6 seat heating rear driver side: heating mat cushion, broken wire or short circuit to positive
+C90D59	K-LIN_6 seat heating rear driver side: heating mat cushion, open circuit or short circuit to positive
 C90D5C	K-LIN_6 seat heating rear driver side: circuit board temperature, too high
-C90D60	K-LIN_6 xAUC_Sensor: Interner Sensorfehler
+C90D60	K-LIN_6 xAUC_Sensor: internal sensor fault
 C90D71	K-LIN_6 seat heating rear passenger side: missing LIN slave
 C90D72	K-LIN_6 seat heating rear driver side: missing LIN slave
 C90D73	K-LIN_6 seat heating switch rear left: missing LIN slave
-C90D74	K-LIN_6 xAUC_Sensor: Fehlender LIN-Slave
+C90D74	K-LIN_6 xAUC_Sensor: missing LIN slave
 C90D76	K-LIN_6 seat heating rear passenger side: unexpected LIN slave
 C90D77	K-LIN_6 seat heating rear driver side: unexpected LIN slave
 C90D78	K-LIN_6 seat heating switch rear left: unexpected LIN slave
 C90D79	K-LIN_6 xAUC_Sensor: unexpected LIN slave
-C90D7B	K-LIN_6 Schalter Sitzheizung hinten: Taster linke Seite klemmt
-C90D7C	K-LIN_6 Schalter Sitzheizung hinten: Taster rechte Seite klemmt
+C90D7B	K-LIN_6 switch seat heating rear: button left side jammed
+C90D7C	K-LIN_6 switch seat heating rear: button right side jammed
 C90D7F	K-LIN_6 seat heating switch rear left: EEPROM fault
 C90D80	K-LIN_6 seat heating switch rear left: PWM overload
 C90D83	K-LIN_6 seat heating switch rear right: missing LIN slave
 C90D84	K-LIN_6 seat heating switch rear right: unexpected LIN slave
 C90D85	K-LIN_6 seat heating passenger: backrest temperature sensor, short circuit
-C90D86	K-LIN_6 seat heating passenger: backrest temperature sensor, broken wire
-C90D87	K-LIN_6 seat heating passenger: backrest temperature sensor, Unplausibles Signal
+C90D86	K-LIN_6 seat heating passenger: backrest temperature sensor, open circuit
+C90D87	K-LIN_6 seat heating passenger: backrest temperature sensor, implausible signal
 C90D88	K-LIN_6 seat heating passenger: cushion temperature sensor, short circuit
-C90D89	K-LIN_6 seat heating passenger: cushion temperature sensor, broken wire
-C90D8A	K-LIN_6 seat heating passenger: cushion temperature sensor, Unplausibles Signal
+C90D89	K-LIN_6 seat heating passenger: cushion temperature sensor, open circuit
+C90D8A	K-LIN_6 seat heating passenger: cushion temperature sensor, implausible signal
 C90D8B	K-LIN_6 seat heating passenger: heating mat backrest, short circuit to ground
-C90D8C	K-LIN_6 seat heating passenger: heating mat backrest, broken wire or short circuit to positive
+C90D8C	K-LIN_6 seat heating passenger: heating mat backrest, open circuit or short circuit to positive
 C90D8D	K-LIN_6 seat heating passenger: heating mat cushion, short circuit to ground
-C90D8E	K-LIN_6 seat heating passenger: heating mat cushion, broken wire or short circuit to positive
+C90D8E	K-LIN_6 seat heating passenger: heating mat cushion, open circuit or short circuit to positive
 C90D8F	K-LIN_6 seat heating passenger: circuit board temperature, too high
 C90D90	K-LIN_6 seat heating driver: backrest temperature sensor, short circuit
-C90D91	K-LIN_6 seat heating driver: backrest temperature sensor, broken wire
-C90D92	K-LIN_6 seat heating driver: backrest temperature sensor, Unplausibles Signal
+C90D91	K-LIN_6 seat heating driver: backrest temperature sensor, open circuit
+C90D92	K-LIN_6 seat heating driver: backrest temperature sensor, implausible signal
 C90D93	K-LIN_6 seat heating driver: cushion temperature sensor, short circuit
-C90D94	K-LIN_6 seat heating driver: cushion temperature sensor, broken wire
-C90D95	K-LIN_6 seat heating driver: cushion temperature sensor, Unplausibles Signal
+C90D94	K-LIN_6 seat heating driver: cushion temperature sensor, open circuit
+C90D95	K-LIN_6 seat heating driver: cushion temperature sensor, implausible signal
 C90D96	K-LIN_6 seat heating driver: heating mat backrest, short circuit to ground
-C90D97	K-LIN_6 seat heating driver: heating mat backrest, broken wire or short circuit to positive
+C90D97	K-LIN_6 seat heating driver: heating mat backrest, open circuit or short circuit to positive
 C90D98	K-LIN_6 seat heating driver: heating mat cushion, short circuit to ground
-C90D99	K-LIN_6 seat heating driver: heating mat cushion, broken wire or short circuit to positive
+C90D99	K-LIN_6 seat heating driver: heating mat cushion, open circuit or short circuit to positive
 C90D9A	K-LIN_6 seat heating driver: circuit board temperature, too high
 C90D9B	K-LIN_6 seat heating passenger: missing LIN slave
 C90D9C	K-LIN_6 seat heating driver: missing LIN slave
@@ -323,18 +323,18 @@ C90DA2	K-LIN_7 sun blind rear driver: open circuit
 C90DA3	K-LIN_7 sun blind rear driver: internal electronics fault
 C90DA5	K-LIN_7 switch block seat memory/massage rear driver side: switch stuck
 C90DA6	K-LIN_7 sun blind rear driver: switch stuck
-C90DA7	K-LIN_7 switch block seat memory/massage rear driver side: Falsche Variante
+C90DA7	K-LIN_7 switch block seat memory/massage rear driver side: incorrect variant
 C90DA8	K-LIN_7 switch block seat memory/massage rear driver side: missing LIN slave
-C90DA9	K-LIN_7 Sonnenrollo Fahrer hinten: Fehlender LIN-Slave
+C90DA9	K-LIN_7 roller sunblind driver rear: missing LIN slave
 C90DAA	K-LIN_7 switch block seat memory/massage rear driver side: unexpected LIN slave
 C90DAB	K-LIN_7 sun blind rear driver: unexpected LIN slave
 C90DAD	K-LIN_6 seat heating driver: unexpected LIN slave
-C90DAE	K-LIN_11 LRE: Fehlender LIN-Slave (nur bis F25 I250)
-C90DAF	K-LIN_11 LRE: nicht erwarteter LIN-Slave (nur bis F25 I250)
-C90DB0	K-LIN_11 MFL: Fehlender LIN-Slave (nur bis F25 I250)
-C90DB1	K-LIN_11 MFL: nicht erwarteter LIN-Slave (nur bis F25 I250)
-C90DB2	K-LIN_16 SZL: Falsche Variante (nur bis F25 I250)
-C90DB3	K-LIN_11 LRE: Falsche Variante (nur bis F25 I250)
+C90DAE	K-LIN_11 LRE: missing LIN slave (only until F25 I250)
+C90DAF	K-LIN_11 LRE: not expected LIN-Slave (only until F25 I250)
+C90DB0	K-LIN_11 MFL: missing LIN slave (only until F25 I250)
+C90DB1	K-LIN_11 MFL: not expected LIN-Slave (only until F25 I250)
+C90DB2	K-LIN_16 SZL: incorrect variant (only until F25 I250)
+C90DB3	K-LIN_11 LRE: incorrect variant (only until F25 I250)
 C90DB4	K-LIN_6 seat heating rear driver side: stuck relay or output short circuit
 C90DB5	K-LIN_6 seat heating rear driver side: internal control unit fault
 C90DB6	K-LIN_6 seat heating rear passenger side: stuck relay or output short circuit
@@ -343,25 +343,25 @@ C90DB8	K-LIN_6 seat heating driver: stuck relay or output short circuit
 C90DB9	K-LIN_6 seat heating driver: internal control unit fault
 C90DBA	K-LIN_6 seat heating passenger: stuck relay or output short circuit
 C90DBB	K-LIN_6 seat heating passenger: internal control unit fault
-C90DBC	K-LIN_7 EMB: Fehlender LIN-Slave
+C90DBC	K-LIN_7 EMB: missing LIN slave
 C90DBD	K-LIN_7 EMB: unexpected LIN slave
-C90DBE	K-LIN_7 Emblem: Schalter Endanschlag
-C90DBF	K-LIN_7 Emblem: Emblem blockiert
-C91402	ID2BF Wasserventil Timeout
-C91404	ID246 Statusklima Timeout
-C91405	ID246 Kompressorventil Ungueltig
-C91406	ID246 Heckscheizung Ungueltig
-C91407	ID246 Zusatzwasserpumpe Ungueltig
-C91408	ID2A6 Bedienung Wischer Timeout
-C9140B	ID1E7 Sitzheizung FA Ungueltig
-C9140C	ID1E8 Sitzheizung BF Ungueltig
-C9140D	ID12F Klemmen Timeout
-C9140E	ID246 Kompressor_Kupplung_Ungletig
-C91414	ID2BF Wasserventil Ungueltig
-C91416	ID26E Steuerung FHSHD Timeout
-C91417	ID2A0 Steuerung Zentralverriegelung Timeout
-C91418	ID24B Status Tursensoren Timeout
-C91420	Koprozessor: Flashen aktiv
-C91421	ID97 Status-Precrash-Master: Checksumme
+C90DBE	K-LIN_7 Emblem: switch end stop
+C90DBF	K-LIN_7 Emblem: emblem blocked
+C91402	ID2BF water valve timeout
+C91404	ID246 climate status timeout
+C91405	ID246 compressor valve invalid
+C91406	ID246 rear window heating invalid
+C91407	ID246 auxiliary water pump invalid
+C91408	ID2A6 operation wiper timeout
+C9140B	ID1E7 seat heating driver invalid
+C9140C	ID1E8 seat heating front passenger invalid
+C9140D	ID12F terminals timeout
+C9140E	ID246 compressor clutch signal invalid, Kompressor_Kupplung_Ungletig
+C91414	ID2BF water valve invalid
+C91416	ID26E control FHSHD timeout
+C91417	ID2A0 control central locking timeout
+C91418	ID24B status door sensors timeout
+C91420	Coprocessor: flashing active
+C91421	ID97 Status-Precrash-Master: checksum
 C91422	ID97 Status-Precrash-Master: Timeout
 FFFFFF	Unknown fault location

@@ -30,14 +30,14 @@
 003F02	Boost pressure sensor
 003F03	Boost pressure sensor
 003F05	MIL OFF
-003F10	Fahrpedalmodul Potentiometer 1
-003F11	Fahrpedalmodul Potentiometer 1
-003F12	Fahrpedalmodul Potentiometer 1
-003F13	Fahrpedalmodul Potentiometer 1
+003F10	Accelerator pedal module potentiometer 1
+003F11	Accelerator pedal module potentiometer 1
+003F12	Accelerator pedal module potentiometer 1
+003F13	Accelerator pedal module potentiometer 1
 003F15	MIL On
-003F20	Fahrpedalmodul Potentiometer 2
-003F21	Fahrpedalmodul Potentiometer 2
-003F23	Fahrpedalmodul Potentiometer 2
+003F20	Accelerator pedal module potentiometer 2
+003F21	Accelerator pedal module potentiometer 2
+003F23	Accelerator pedal module potentiometer 2
 003F25	Charge air hose monitoring
 003F30	Rail pressure sensor
 003F31	Rail pressure sensor
@@ -64,10 +64,10 @@
 003F90	Oil pressure sensor (nv)
 003F91	Oil pressure sensor (nv)
 003F97	Boost pressure actuator
-003FA0	Oeltemperatursensor
-003FA1	Oeltemperatursensor
-003FA2	Oeltemperatursensor
-003FA3	Oeltemperatursensor
+003FA0	Oil temperature sensor
+003FA1	Oil temperature sensor
+003FA2	Oil temperature sensor
+003FA3	Oil temperature sensor
 003FA7	Boost pressure actuator 2
 003FB5	Master/slave monitoring
 003FB6	Master/slave monitoring
@@ -108,9 +108,9 @@
 004082	Brake light/brake test switch
 004083	Brake light/brake test switch
 004085	Master/slave monitoring fault path for SysLamp activation
-004093	Sicherheitsfall
+004093	Safety case
 004095	Master/slave monitoring fault path for fuel quantity limitation (BIT7 is set in status byte)
-0040A5	Master/slave monitoring fault path for drive train coordination (BIT5 is set in status byte)
+0040A5	Master/slave monitoring fault path for powertrain coordination (BIT5 is set in status byte)
 0040B5	Master/slave monitoring fault path for vehicle coordination (BIT6 is set in status byte)
 0040C5	Master/slave monitoring fault path for external desired torque (BIT4 is set in status byte)
 0040D5	Master/slave monitoring fault path for torque limitation (BIT0 is set in status byte)
@@ -160,7 +160,7 @@
 0041A7	Message (CBS_RESET, 0x580)
 0041A8	Message (CBS_RESET, 0x580)
 0041B0	EGR actuator
-0041B5	Fault path for Gearbox Temperature
+0041B5	Fault path for Transmission Temperature
 0041C0	Exhaust air flap control
 0041C1	Exhaust air flap control
 0041C2	Exhaust air flap control
@@ -337,18 +337,18 @@
 0044A1	Injectors bank 1
 0044A2	Injectors bank 1
 0044A3	Injectors bank 1
-0044AA	Injektoren Bank 1_1
-0044AB	Injektoren Bank 1_1
-0044AC	Injektoren Bank 1_1
-0044AD	Injektoren Bank 1_1
+0044AA	Injectors bank 1_1
+0044AB	Injectors bank 1_1
+0044AC	Injectors bank 1_1
+0044AD	Injectors bank 1_1
 0044B0	Injectors bank 2
 0044B1	Injectors bank 2
 0044B2	Injectors bank 2
 0044B3	Injectors bank 2
-0044BA	Injektoren Bank 2_1
-0044BB	Injektoren Bank 2_1
-0044BC	Injektoren Bank 2_1
-0044BD	Injektoren Bank 2_1
+0044BA	Injectors bank 2_1
+0044BB	Injectors bank 2_1
+0044BC	Injectors bank 2_1
+0044BD	Injectors bank 2_1
 0044C0	Number of requested injections limited
 0044C1	Number of requested injections limited
 0044C2	Number of requested injections limited
@@ -360,11 +360,11 @@
 0044F0	Rail pressure plausibility, pressure controlled (nv)
 004501	EGR control
 004507	EGR control
-004512	Thermischer Oelniveausensor
-004513	Thermischer Oelniveausensor
+004512	Thermal oil level sensor
+004513	Thermal oil level sensor
 004521	Boost pressure control
 004530	Boost pressure control
-004541	Thermischer Oelniveausensor
+004541	Thermal oil level sensor
 004550	Boost pressure actuator 2
 004560	Rail pressure plausibility, volume controlled
 004570	Rail pressure plausibility, volume controlled
@@ -383,10 +383,10 @@
 0045E5	Master/slave monitoring fault path for stFrmMng_CoEng error (torque is limited)
 0045F2	Master/slave monitoring
 0045F3	Master/slave monitoring
-0045F5	Message (DREHMOMENT_ANF_ACC, 0xB7)
-0045F6	Message (DREHMOMENT_ANF_ACC, 0xB7)
-0045F7	Message (DREHMOMENT_ANF_ACC, 0xB7)
-0045F8	Message (DREHMOMENT_ANF_ACC, 0xB7)
+0045F5	Message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+0045F6	Message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+0045F7	Message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+0045F8	Message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
 004600	Rail pressure plausibility, pressure controlled
 004610	Rail pressure plausibility, pressure controlled
 004620	Rail pressure plausibility, pressure controlled
@@ -435,10 +435,10 @@
 004783	Control unit internal 15
 004792	Master/slave monitoring
 004793	Master/slave monitoring
-0047F7	Message (STAT_SITZBELEGUNG_GURT, 0x2FA)
-0047F8	Message (STAT_SITZBELEGUNG_GURT, 0x2FA)
+0047F7	Message (seat occupancy/belt status, STAT_SITZBELEGUNG_GURT, 0x2FA)
+0047F8	Message (seat occupancy/belt status, STAT_SITZBELEGUNG_GURT, 0x2FA)
 004803	ACC torque monitoring
-004810	Drehmomenteingriff ACC
+004810	Torque intervention ACC
 004830	Intake air temperature sensor
 004831	Intake air temperature sensor
 004832	Intake air temperature sensor
@@ -450,7 +450,7 @@
 004890	Misfire detection cylinder 2
 0048F2	CAN Bus A
 0048F3	CAN Bus A
-004900	Momenteneingriff DSC (nv)
+004900	Torque intervention DSC (nv)
 004912	CAN Bus B
 004913	CAN Bus B
 004920	Transmission torque intervention (nv)
@@ -460,15 +460,15 @@
 004960	Misfire detection cylinder 6
 004975	Misfire detection cylinder 7
 004985	Misfire detection cylinder 8
-004991	Message (STAT_KOMBI, 0x1B4)
-004992	Message (STAT_KOMBI, 0x1B4)
-004993	Message (STAT_KOMBI, 0x1B4)
-0049A2	Message (A_TEMP_RELATIVZEIT, 0x310)
-0049A3	Message (A_TEMP_RELATIVZEIT, 0x310)
+004991	Message (instrument cluster status, STAT_KOMBI, 0x1B4)
+004992	Message (instrument cluster status, STAT_KOMBI, 0x1B4)
+004993	Message (instrument cluster status, STAT_KOMBI, 0x1B4)
+0049A2	Message (outside temperature/relative time, A_TEMP_RELATIVZEIT, 0x310)
+0049A3	Message (outside temperature/relative time, A_TEMP_RELATIVZEIT, 0x310)
 0049F2	Message (WHEEL_SPEED, 0xCE)
 0049F3	Message (WHEEL_SPEED, 0xCE)
-004A02	Klemme 15
-004A03	Klemme 15
+004A02	Terminal 15
+004A03	Terminal 15
 004A10	Bit-serial data interface BSD
 004A13	Bit-serial data interface BSD
 004A22	Boost pressure actuator 2
@@ -487,7 +487,7 @@
 004A61	EWS Manipulation
 004A62	EWS Manipulation
 004A63	EWS Manipulation
-004A70	Kennfeld FMTC_trq2qBas_MAP falsch
+004A70	Characteristic map FMTC_trq2qBas_MAP incorrect
 004A80	Charge air hose monitoring
 004AB0	Electric auxiliary heater
 004AB2	Electric auxiliary heater
@@ -506,12 +506,12 @@
 004B11	Smooth running controller
 004B20	Electric fan
 004B22	Electric fan
-004B30	Elektroluefter 2 (nv)
-004B32	Elektroluefter 2 (nv)
-004B40	Elektroluefter 3 (nv)
-004B42	Elektroluefter 3 (nv)
-004B50	Mengenabgleich
-004B60	Mengendriftkompensation
+004B30	Electric fan 2 (nv)
+004B32	Electric fan 2 (nv)
+004B40	Electric fan 3 (nv)
+004B42	Electric fan 3 (nv)
+004B50	Quantity adjustment
+004B60	Quantity drift compensation
 004B71	ZMS Pulsation
 004B80	Rail pressure plausibility, volume controlled (nv)
 004B90	Rail pressure monitoring at engine start
@@ -567,8 +567,8 @@
 004C71	fault path for the additive tank component driver
 004C75	Mass air flow sensor 2 supply voltage
 004C76	Mass air flow sensor 2 supply voltage
-004CA2	Message (POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
-004CA3	Message (POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
+004CA2	Message (power management battery voltage, POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
+004CA3	Message (power management battery voltage, POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
 004CA5	Mass air flow sensor 2
 004CA6	Mass air flow sensor 2
 004CB2	Message (PWRMNG_LOADV, 0x334)

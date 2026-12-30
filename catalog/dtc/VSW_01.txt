@@ -1,12 +1,12 @@
-024800	Energiesparmode aktiv
+024800	Energy saving mode active
 02FF48	DEBUG_DMClient_TriggerDTCEntry - Application DTC
-800D01	FBAS-Eingang 1: no video or sync signal present
-800D02	FBAS-Eingang 2: no video or sync signal present
-800D03	FBAS-Eingang 3: no video or sync signal present
-800D04	FBAS-Eingang 4: no video or sync signal present
-800D05	FBAS-Eingang 5: no video or sync signal present
-800D06	FBAS-Eingang 6: no video or sync signal present
-800D07	FBAS-Eingang 7: no video or sync signal present
+800D01	FBAS input 1: no video or sync signal present
+800D02	FBAS input 2: no video or sync signal present
+800D03	FBAS input 3: no video or sync signal present
+800D04	FBAS input 4: no video or sync signal present
+800D05	FBAS input 5: no video or sync signal present
+800D06	FBAS input 6: no video or sync signal present
+800D07	FBAS input 7: no video or sync signal present
 800D21	FBAS input 1: signal out of tolerance
 800D22	FBAS input 2: signal out of tolerance
 800D23	FBAS input 3: signal out of tolerance
@@ -14,14 +14,14 @@
 800D25	FBAS input 5: signal out of tolerance
 800D26	FBAS input 6: signal out of tolerance
 800D27	FBAS input 7: signal out of tolerance
-800D40	Unzulassiger Videopfad empfangen
-800D41	FBAS-Ausgang 1: short circuit
-800D42	FBAS-Ausgang 2: short circuit
-800D43	FBAS-Ausgang 3: short circuit
-800D44	FBAS-Ausgang 4: short circuit
-800D45	FBAS-Ausgang 5: short circuit
-800D46	FBAS-Ausgang 6: short circuit
-800D47	FBAS-Ausgang 7: short circuit
+800D40	Impermissible video path received
+800D41	FBAS output 1: short circuit
+800D42	FBAS output 2: short circuit
+800D43	FBAS output 3: short circuit
+800D44	FBAS output 4: short circuit
+800D45	FBAS output 5: short circuit
+800D46	FBAS output 6: short circuit
+800D47	FBAS output 7: short circuit
 800D61	FBAS output 1: open circuit or faulty sink
 800D62	FBAS output 2: open circuit or faulty sink
 800D63	FBAS output 3: open circuit or faulty sink
@@ -31,9 +31,9 @@
 800D67	FBAS output 7: open circuit or faulty sink
 800DA1	Undervoltage detected
 800DA2	Overvoltage detected
-800DB0	Interner Steuergeraetefehler Hardware
+800DB0	Internal control unit fault hardware
 800DB8	Internal control unit fault, software
-DB040B	K-CAN Bus: Defekt erkannt
+DB040B	K-CAN Bus: defect detected
 DB0414	K-CAN: Control Module Bus OFF
 DB041E	IuK-CAN Control Module Bus OFF
 DB0BFF	DEBUG_DMClient_TriggerDTCEntry - Network DTC
@@ -41,14 +41,14 @@ DB1400	Message (0x2FB, CONFIG_VSW): alive counter fault
 DB1401	Message (0x12F, terminals): failure
 DB1402	Message (0x2CA, outside temperature): failure
 DB1403	Message (0x328, relative time): failure
-DB1404	Message (0x330, Kilometerstand/Reichweite): failure
+DB1404	Message (0x330, mileage/range, Kilometerstand/Reichweite): failure
 DB1405	Message (0x3A0, vehicle condition): failure
-DB1407	Botschaft (0x3BE, Nachlaufzeit Stromversorgung): Ausfall
-DB2C01	Signal ([2FB]) ungultig empfangen: [SU_VSW_OUT_1]
-DB2C02	Signal ([2FB]) ungultig empfangen: [SU_VSW_OUT_2]
-DB2C03	Signal ([2FB]) ungultig empfangen: [SU_VSW_OUT_3]
-DB2C04	Signal ([2FB]) ungultig empfangen: [SU_VSW_OUT_4]
-DB2C05	Signal ([2FB]) ungultig empfangen: [SU_VSW_OUT_5]
-DB2C06	Signal ([2FB]) ungultig empfangen: [SU_VSW_OUT_6]
-DB2C07	Signal ([2FB]) ungultig empfangen: [SU_VSW_OUT_7]
+DB1407	Message (0x3BE, power supply after-run time, Nachlaufzeit Stromversorgung): failure
+DB2C01	Signal ([2FB]) invalid received: [SU_VSW_OUT_1]
+DB2C02	Signal ([2FB]) invalid received: [SU_VSW_OUT_2]
+DB2C03	Signal ([2FB]) invalid received: [SU_VSW_OUT_3]
+DB2C04	Signal ([2FB]) invalid received: [SU_VSW_OUT_4]
+DB2C05	Signal ([2FB]) invalid received: [SU_VSW_OUT_5]
+DB2C06	Signal ([2FB]) invalid received: [SU_VSW_OUT_6]
+DB2C07	Signal ([2FB]) invalid received: [SU_VSW_OUT_7]
 FFFFFF	Unknown fault location

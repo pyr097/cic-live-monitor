@@ -1,15 +1,15 @@
-027300	Energiesparmode aktiv
+027300	Energy saving mode active
 02FF73	Application test DTC for diagnosis master
-800303	Hardware fault: LED-Kette Defect
+800303	Hardware fault: LED chain defective
 800304	Hardware fault: backlight power supply defective
-800305	Hardware Fehler: Spannungsversorgung von 3,3V defect
-800306	Hardwarefehler: Temperatursensor fur TFT Display defekt
+800305	Hardware fault: power supply of 3,3V defective
+800306	Hardware fault: temperature sensor for TFT display defective
 800307	Hardware fault: backlight temperature sensor defective
-800308	Hardwarefehler: Temperatursensor fur Haupt-PCB defekt
+800308	Hardware fault: temperature sensor for main-PCB defective
 80030A	Hardware fault: ambient brightness sensor is defective
-80030B	HW Failure: Battery voltage sensor is defect
-800331	Ubertemperatur an Haupt-PCB erkannt
-800332	Ubertemperatur an der TFT display erkannt
+80030B	HW Failure: Battery voltage sensor is defective
+800331	Overtemperature at main-PCB detected
+800332	Overtemperature at the TFT display detected
 800333	Overtemperature detected at backlight
 800334	PWM reduction due to overtemperature
 80034A	Coding: control unit not coded
@@ -17,8 +17,8 @@
 80034C	Coding: data signature invalid
 80034D	Coding: coding does not match the vehicle
 80034E	Coding: implausible data during transaction
-800351	Video connection: V-SYNC fehlt
-800352	Video connection: LVDS-Lock fehlt
+800351	Video connection: V-SYNC missing
+800352	Video connection: LVDS lock missing
 800355	Video connection: number of lines not OK
 800370	Undervoltage detected
 800371	Overvoltage detected
@@ -28,11 +28,11 @@ E5CBFF	Communication test DTC for diagnosis master
 E5D402	Message (0x328, relative time): failure
 E5D415	Message (0x2CE, CRT_Monitor): failure
 E5D416	Message (0x3A0, vehicle condition): failure
-E5D417	Botschaft (0x202,DIMMUNG): Ausfall
-E5D418	Message (0x12F, KLEMME): failure
+E5D417	Message (0x202,dimming, DIMMUNG): failure
+E5D418	Message (0x12F, terminal, KLEMME): failure
 E5D420	Message (0x393, LCD_BRIG_CLCTR): failure
-E5EC02	Signal (0x202) CTR_ILUM_SW: ungultig
-E5EC03	Signal (0x393) DSTN_LCD_LUM: ungultig
-E5EC04	Signal (0x393) DMPNG_LCD_LUM: ungultig
-E5EC05	Signal (0x12F) ST_KL: ungultig
+E5EC02	Signal (0x202) CTR_ILUM_SW: invalid
+E5EC03	Signal (0x393) DSTN_LCD_LUM: invalid
+E5EC04	Signal (0x393) DMPNG_LCD_LUM: invalid
+E5EC05	Signal (0x12F) ST_KL: invalid
 FFFFFF	Unknown fault location

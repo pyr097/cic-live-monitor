@@ -2,9 +2,9 @@
 0052D0	incremental encoder DIR - wire
 0052D1	incremental encoder supply
 0052D2	incremental encoder IMP - wire
-0052D4	incremental encoder not plausibel
+0052D4	incremental encoder implausible
 005398	checksum error programming code
-005399	checksum error EEPROM
+005399	Checksum ERROR EEPROM
 00539A	Watchdog failed function
 00539B	testing error RAM
 00539D	ECU internal error
@@ -21,10 +21,10 @@
 0054C4	Firstcalibration defective
 0054C5	engine current measurement Offset current measurement
 0054C6	Oil abrasion
-0054C7	INC_MODEL_UNPLAUSIBEL
+0054C7	INC model implausible, INC_MODEL_UNPLAUSIBEL
 0054C8	Class resistance at actuator
 0055C0	emergency regulator Cancel
-0055C1	ALLRADVERLUST
+0055C1	Loss of all-wheel drive
 0055C4	CAN_MESSAGE_DSC1
 0055C5	CAN_MESSAGE_DME1
 0055C6	CAN_MESSAGE_DME2

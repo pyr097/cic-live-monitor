@@ -1,76 +1,76 @@
-027B00	Energiesparmode aktiv
-02FF7B	Debug Funktion Applikation
-801880	Motor Luftverteiler links: Intitialisierungsfehler
-801881	Motor Luftverteiler links: interner Motorfehler
-801882	Motor Luftverteiler links: Blockierung
-801883	Motor Luftverteiler rechts: Intitialisierungsfehler
-801884	Motor Luftverteiler rechts: interner Motorfehler
-801885	Motor Luftverteiler rechts: Blockierung
-801886	Motor Mischluftklappe links: Intitialisierungsfehler
-801887	Motor Mischluftklappe links: interner Motorfehler
-801888	Motor Mischluftklappe links: Blockierung
-801889	Motor Mischluftklappe rechts: Intitialisierungsfehler
-80188A	Motor Mischluftklappe rechts mitte: interner Motorfehler
-80188B	Motor Mischluftklappe rechts mitte: Blockierung
+027B00	Energy saving mode active
+02FF7B	Debug function application
+801880	Motor air distributor left: initialisation fault
+801881	Motor air distributor left: internal motor fault
+801882	Motor air distributor left: blockage
+801883	Motor air distributor right: initialisation fault
+801884	Motor air distributor right: internal motor fault
+801885	Motor air distributor right: blockage
+801886	Motor mixed air flap left: initialisation fault
+801887	Motor mixed air flap left: internal motor fault
+801888	Motor mixed air flap left: blockage
+801889	Motor mixed air flap right: initialisation fault
+80188A	Motor mixed air flap right centre: internal motor fault
+80188B	Motor mixed air flap right centre: blockage
 80188C	Evaporator temperature sensor: short circuit to positive or open circuit
 80188D	Evaporator temperature sensor: short circuit to negative
-80188E	Ausblastemperaturfuhler links: Kurzschluss nach Plus oder Unterbrechung
-80188F	Ausblastemperaturfuhler links: Kurzschluss nach Minus
-801890	Ausblastemperaturfuhler rechts: Kurzschluss nach Plus oder Unterbrechung
-801891	Ausblastemperaturfuhler rechts: Kurzschluss nach Minus
-801892	Absperrventil hinten: Kurzschluss nach Plus oder Unterbrechung
-801893	Absperrventil hinten: Kurzschluss nach Masse
-801894	Geblaseendstufe: Defekte Freilaufdiode
-801895	Geblaseendstufe: Blockierter Motor
-801896	Geblaseendstufe: Kurzschluss im Lastkreis
+80188E	Outlet air temperature sensor left: short circuit to positive or open circuit
+80188F	Outlet air temperature sensor left: short circuit to ground
+801890	Outlet air temperature sensor right: short circuit to positive or open circuit
+801891	Outlet air temperature sensor right: short circuit to ground
+801892	Shutoff valve rear: short circuit to positive or open circuit
+801893	Shutoff valve rear: short circuit to ground
+801894	Blower output stage: defective freewheeling diode
+801895	Blower output stage: blocked motor
+801896	Blower output stage: short circuit in load circuit
 801897	Blower output stage: overtemperature on circuit board
 801898	Blower output stage: undervoltage/overvoltage
-801899	Geblaseendstufe: Unterbrechung im Lastkreis
-80189A	Geblaseendstufe: Uberlast am Geblasemotor
-80189B	LIN-Bus Versorgung: Kurzschluss gegen Masse
-80189C	Ubertemperatur im LIN Bedienteil
+801899	Blower output stage: interruption in load circuit
+80189A	Blower output stage: overload at the blower motor
+80189B	LIN bus supply: short circuit to ground
+80189C	Overtemperature in LIN operating unit
 80189D	Auto-addressing (LIN): auto-addressing failed
-80189E	keine Kommunikation uber ACF_LIN moglich
+80189E	no communication possible via ACF_LIN
 80189F	Internal control unit fault
 8018A0	Undervoltage detected
 8018A1	Overvoltage detected
-8018A2	Absperrventil vorne: Kurzschluss nach Plus oder Unterbrechung
-8018A3	Absperrventil vorne: Kurzschluss nach Masse
+8018A2	Shutoff valve front: short circuit to positive or open circuit
+8018A3	Shutoff valve front: short circuit to ground
 8018A4	Control unit was not coded after flashing
-8018A5	Codierung: Transaktionsfehler
-8018A6	Coding: falsches Fahrzeug
+8018A5	Coding: transaction fault
+8018A6	Coding: wrong vehicle
 8018A7	Coding: signature error
-8018A8	Coding: falsche / ungultige Daten
-8018A9	Heiz/Klimasystem: Leistung reduziert aufgrund Verbraucherreduzierung
-E7C40B	K-CAN Bus: Defekt erkannt
+8018A8	Coding: incorrect / invalid data
+8018A9	Heating/climate control system: power reduced due to consumer reduction
+E7C40B	K-CAN Bus: defect detected
 E7C414	K-CAN: Control Module Bus OFF
-E7CBFF	Debug Funktion Netzwerk
-E7CC1E	ACF-LIN: Motor Luftverteilung links antwortet nicht, Bus Error Slave 1
-E7CC1F	ACF-LIN: Motor Luftverteilung rechts antwortet nicht, Bus Error Slave 2
-E7CC20	ACF-LIN: Motor Mischluft Klappe links antwortet nicht, Bus Error Slave 3
-E7CC21	ACF-LIN: Motor Mischluft Klappe rechts antwortet nicht, Bus Error Slave 4
-E7CC22	ACF-LIN: Geblase antwortet nicht, Bus Error Slave 5
-E7CC23	ACF-LIN: LIN Bedienteil antwortet nicht
-E7D400	Signal (Status_AC_Fond in 0x23E): ungultig empfangen
+E7CBFF	Debug function network
+E7CC1E	ACF-LIN: motor air distribution left not responding, Bus Error Slave 1
+E7CC1F	ACF-LIN: motor air distribution right not responding, Bus Error Slave 2
+E7CC20	ACF-LIN: motor mixed air flap left not responding, Bus Error Slave 3
+E7CC21	ACF-LIN: motor mixed air flap right not responding, Bus Error Slave 4
+E7CC22	ACF-LIN: blower not responding, Bus Error Slave 5
+E7CC23	ACF-LIN: LIN operating unit not responding
+E7D400	Signal (rear A/C status, Status_AC_Fond in 0x23E): invalid received
 E7D401	Message (0x12F, terminals): failure
 E7D402	Message (0x3B3, power management consumer control): failure
-E7D403	Message (0x246, Status Klima Front Bedienteil): failure
-E7D404	Message (0x23E, Status Klima Fond): failure
-E7D405	Message (0x242, Status Klima Front): failure
-E7D406	Signal (Status_Klemme in 0x12F): ungultig empfangen
+E7D403	Message (0x246, front climate control operating unit status, Status Klima Front Bedienteil): failure
+E7D404	Message (0x23E, rear climate control status, Status Klima Fond): failure
+E7D405	Message (0x242, front climate control status, Status Klima Front): failure
+E7D406	Signal (terminal status, Status_Klemme in 0x12F): invalid received
 E7D407	Signal (consumer power control in 0x3B3): received invalid
-E7D408	Message (0x330, Kilometerstand/Reichweite): failure
+E7D408	Message (0x330, mileage/range, Kilometerstand/Reichweite): failure
 E7D409	Signal (drive motor temperature in 0x3F9): received invalid
 E7D40A	Message (0x3F9, powertrain data 2): failure
 E7D40B	Signal (outside temperature in 0x2CA): received invalid
 E7D40C	Message (0x2CA, outside temperature): failure
-E7D40D	Signal (Steuerung_Kalteabsperrventil_Front in Botschaft 0x246): ungultig empfangen
-E7D40E	Signal (Steuerung_Kalteabsperrventil_Fond in Botschaft 0x246): ungultig empfangen
+E7D40D	Signal (front refrigerant shutoff valve control, Steuerung_Kalteabsperrventil_Front in Message 0x246): invalid received
+E7D40E	Signal (rear refrigerant shutoff valve control, Steuerung_Kalteabsperrventil_Fond in Message 0x246): invalid received
 E7D40F	Message (0x393, LCD brightness control): failure
-E7D410	Signal (Ziel_LCD_Leuchtdichte in 0x393): ungultig empfangen
-E7D411	Signal (Dampfung_LCD_Leuchtdichte in 0x393): ungultig empfangen
+E7D410	Signal (target LCD luminance, Ziel_LCD_Leuchtdichte in 0x393): invalid received
+E7D411	Signal (LCD luminance damping, Dampfung_LCD_Leuchtdichte in 0x393): invalid received
 E7D412	Message (0x3A0, vehicle condition): failure
 E7D413	Signal (vehicle drive status in 0x3F9): received invalid
 E7D414	Message (0x1A1, vehicle speed): failure
-E7D415	Signal (Geschwindigkeit_Fahrzeug_Schwerpunkt in 0x1A1): ungultig empfangen
+E7D415	Signal (vehicle speed at centre of gravity, Geschwindigkeit_Fahrzeug_Schwerpunkt in 0x1A1): invalid received
 FFFFFF	Unknown fault location

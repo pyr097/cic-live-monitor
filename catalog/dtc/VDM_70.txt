@@ -1,44 +1,44 @@
 00630C	Control unit internal fault
 00630D	Control unit not coded
-00630E	Steuergerat nicht abgeglichen
+00630E	Control unit not adjusted
 00630F	HSensor Signal VL
 006310	HSensor Signal VR
 006311	HSensor Signal HL
 006312	HSensor Signal HR
-006313	HSensor Versorgung VL
-006314	HSensor Versorgung VR
-006315	HSensor Versorgung HL
-006316	HSensor Versorgung HR
-006317	Verschrankungsplausibilitat
-006318	Enable Links
-006319	Enable Rechts
-00631A	Fehler Satellit VL
-00631B	Fehler Satellit VR
-00631C	Fehler Satellit HL
-00631D	Fehler Satellit HR
+006313	H sensor supply front left
+006314	H sensor supply front right
+006315	H sensor supply rear left
+006316	H sensor supply rear right
+006317	Axle twist plausibility
+006318	Enable left
+006319	Enable right
+00631A	Fault satellite front left
+00631B	Fault satellite front right
+00631C	Fault satellite rear left
+00631D	Fault satellite rear right
 00631E	Power supply
-00631F	FlexRay Konfiguration Transceiver
+00631F	FlexRay configuration transceiver
 00D747	PT-CAN communication error
-00D74B	F-CAN Kommunikationsfehler
+00D74B	F-CAN communication fault
 00D74C	FlexRay Bus Error Transceiver
 00D74F	FlexRay Synchronisation (Controller)
 00D754	Message (mileage/range, 0x330)
 00D755	Message (outside temperature/relative time, 0x310)
-00D756	Message (Geschwindigkeit PT-CAN, 0x1A0)
+00D756	Message (vehicle speed PT-CAN, Geschwindigkeit PT-CAN, 0x1A0)
 00D757	Message (Status DSC PT-CAN, 0x19E)
-00D758	Botschaft (Bedienung Taster Vertikaldynamik, 0x28C)
-00D759	Message (Motordaten, 0x1D0)
+00D758	Message (vertical dynamics button operation, Bedienung Taster Vertikaldynamik, 0x28C)
+00D759	Message (engine data, Motordaten, 0x1D0)
 00D75A	Message (terminal status, 0x130)
-00D75B	Message (Drehmoment 3 PT-CAN, 0x0AA)
+00D75B	Message (torque 3, Drehmoment 3 PT-CAN, 0x0AA)
 00D75C	Message (transmission data, 0x0BA)
 00D75D	Message (ARS module status, 0x1AC)
-00D75E	Botschaft (Status Funkschlussel, 0x23A)
-00D75F	Message (Netzwerkmanagement PT-CAN, 0x4B9)
-00D760	Message (Lenkradwinkel oben 2 F-CAN, 0x0C9)
-00D761	Message (Querdynamik ARS VDM, 0x0F7)
-00D762	Message (Austausch AFS DSC, 0x118)
-00D763	Message (Lenkradwinkel oben F-CAN, 0x0C8)
-00D764	Message (Radgeschwindigkeit F-CAN, 0x0CE)
+00D75E	Message (radio key status, Status Funkschlussel, 0x23A)
+00D75F	Message (network management, Netzwerkmanagement PT-CAN, 0x4B9)
+00D760	Message (top steering wheel angle 2, Lenkradwinkel oben 2 F-CAN, 0x0C9)
+00D761	Message (lateral dynamics ARS VDM, Querdynamik ARS VDM, 0x0F7)
+00D762	Message (AFS/DSC data exchange, Austausch AFS DSC, 0x118)
+00D763	Message (top steering wheel angle, Lenkradwinkel oben F-CAN, 0x0C8)
+00D764	Message (wheel speed, Radgeschwindigkeit F-CAN, 0x0CE)
 00D765	Message (CLU Status VDA, 0x165)
 00D766	Message (CLU1 VDA, 0x0D8)
 00D767	Message (CLU2 VDA, 0x0E3)
@@ -46,9 +46,9 @@
 00D769	Message (Status EDCS VR)
 00D76A	Message (Status EDCS HL)
 00D76B	Message (Status EDCS HR)
-00D76C	Message (Netzwerkmanagement FlexRay)
-00D76D	Message (Sensor Daten ROSE, 0x12A)
-00D76E	Message (Lenkradwinkel Oben 2 F-CAN, 0x0C9)
-00D76F	Message (Geschwindigkeit PT-CAN, 0x1A0)
+00D76C	Message (network management FlexRay, Netzwerkmanagement FlexRay)
+00D76D	Message (ROSE sensor data, Sensor Daten ROSE, 0x12A)
+00D76E	Message (top steering wheel angle 2, Lenkradwinkel Oben 2 F-CAN, 0x0C9)
+00D76F	Message (vehicle speed PT-CAN, Geschwindigkeit PT-CAN, 0x1A0)
 00D770	Message (Status M-Drive, 0x399)
 00FFFF	Unknown fault location

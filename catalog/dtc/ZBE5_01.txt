@@ -1,9 +1,9 @@
-026700	Energiesparmode aktiv
+026700	Energy saving mode active
 02FF67	Dummy fault memory entry in component fault range, for test purposes only
-801400	Stellglied (Kippen/Rotieren): Unplausible Position erkannt
+801400	Actuator (tilting/rotating): implausible position detected
 801405	Undervoltage detected
 801406	Overvoltage detected
-801409	Interner Komponetenfehler Touchfeld
+801409	Internal component fault touch field
 801410	Coding: control unit is not coded
 801411	Coding: coding does not match the vehicle
 801412	Coding: error occurred during coding
@@ -17,30 +17,30 @@ E2C468	BODY-CAN Control Module Bus OFF
 E2CBFF	Dummy fault memory entry in network fault range, for test purposes only
 E2D400	Message (0x202, dimming): failure
 E2D401	Message (0x3A0, vehicle condition): failure
-E2D402	Message (0x330,KilometerstandReichweite): failure
-E2D403	Message (0x12F,Klemmen): failure
-E2D404	Botschaft (0x3C, CON_VEH): Ausfall (Sender ZGW sendet nicht)
-E2EC07	Signal (0x202) received invalid: lighting switch control
-E2EC08	Signal (0x330) ungultig empfangen: Wegstrecke_Kilometer
-E2EC09	Signal (0x12F) ungultig empfangen: Status_Fahrzeug_Zustand
-E2EC0A	Signal (0x12F) ungultig empfangen: Status_Klemme
-E2EC0B	Signal (0x273) ungultig empfangen: Sender_Konfiguration_Profil_Drehgeber_Front_Infotainment
-E2EC0C	Signal (0x273) ungultig empfangen: Option_Konfiguration_Profil_Drehgeber_Front_Infotainment
-E2EC0D	Signal (0x273) ungultig empfangen: Empfanger_Konfiguration_Profil_Drehgeber_Front_Infotainment
-E2EC0E	Signal (0x273) ungultig empfangen: Handle_Konfiguration_Profil_Drehgeber_Front_Infotainment
-E2EC0F	Signal (0x273) ungultig empfangen: Maximal_Anzahl_Raste_Profil_Drehgeber_Front_Infotainment
-E2EC11	Signal (0x273) ungultig empfangen: Start_Position_Profil_Drehgeber_Front_Infotainment
-E2EC13	Signal (0x273) ungultig empfangen: Sensorverbund_Konfiguration_Profil_Drehgeber_Front_Infotainment
-E2EC15	Signal (0x580,ID2 = 152) ungultig empfangen: Sender_Setzen_Teilnehmer_Bedienelement
-E2EC16	Signal (0x580,ID2 = 152) ungultig empfangen: Empfanger_Setzen_Teilnehmer_Bedienelement
-E2EC17	Signal (0x580,ID2 = 152) ungultig empfangen: Teilnehmer_Setzen_Teilnehmer_Bedienelement
-E2EC18	Signal (0x580,ID2 = 152) ungultig empfangen: Sensorverbund_Setzen_Teilnehmer_Bedienelement
-E2EC19	Signal (0x580,ID2 = 152) ungultig empfangen: Sensor_Setzen_Teilnehmer_Bedienelement
-E2EC1E	Signal (0x580,ID2 = 156) ungultig empfangen: Sender_Konfiguration_Profil_Drehgeber_Anwender
-E2EC1F	Signal (0x580,ID2 = 156) ungultig empfangen: Option_Konfiguration_Profil_Drehgeber_Anwender
-E2EC20	Signal (0x580,ID2 = 156) ungultig empfangen: Empfanger_Konfiguration_Profil_Drehgeber_Anwender
-E2EC21	Signal (0x580,ID2 = 156) ungultig empfangen: Sensorverbund_Konfiguration_Profil_Drehgeber_Anwender
-E2EC22	Signal (0x580,ID2 = 156) ungultig empfangen: Start_Position_Profil_Drehgeber_Anwender
-E2EC23	Signal (0x580,ID2 = 156) ungultig empfangen: Handle_Konfiguration_Profil_Drehgeber_Anwender
-E2EC24	Signal (0x580,ID2 = 152) ungultig empfangen: Handle_Setzen_Teilnehmer_Bedienelement
+E2D402	Message (0x330,mileage/range, KilometerstandReichweite): failure
+E2D403	Message (0x12F,terminals, Klemmen): failure
+E2D404	Message (0x3C, CON_VEH): failure (transmitter ZGW does not send)
+E2EC07	Invalid signal (0x202) received: lighting switch control
+E2EC08	Invalid signal (0x330) received: distance travelled in kilometres, Wegstrecke_Kilometer
+E2EC09	Invalid signal (0x12F) received: vehicle condition status, Status_Fahrzeug_Zustand
+E2EC0A	Invalid signal (0x12F) received: terminal status, Status_Klemme
+E2EC0B	Invalid signal (0x273) received: front infotainment rotary encoder profile configuration transmitter, Sender_Konfiguration_Profil_Drehgeber_Front_Infotainment
+E2EC0C	Invalid signal (0x273) received: front infotainment rotary encoder profile configuration option, Option_Konfiguration_Profil_Drehgeber_Front_Infotainment
+E2EC0D	Invalid signal (0x273) received: front infotainment rotary encoder profile configuration receiver, Empfanger_Konfiguration_Profil_Drehgeber_Front_Infotainment
+E2EC0E	Invalid signal (0x273) received: front infotainment rotary encoder profile configuration handle, Handle_Konfiguration_Profil_Drehgeber_Front_Infotainment
+E2EC0F	Invalid signal (0x273) received: maximum number of detents front infotainment rotary encoder profile, Maximal_Anzahl_Raste_Profil_Drehgeber_Front_Infotainment
+E2EC11	Invalid signal (0x273) received: front infotainment rotary encoder profile start position, Start_Position_Profil_Drehgeber_Front_Infotainment
+E2EC13	Invalid signal (0x273) received: front infotainment rotary encoder profile configuration sensor group, Sensorverbund_Konfiguration_Profil_Drehgeber_Front_Infotainment
+E2EC15	Signal (0x580,ID2 = 152) invalid received: control element participant setting transmitter, Sender_Setzen_Teilnehmer_Bedienelement
+E2EC16	Signal (0x580,ID2 = 152) invalid received: control element participant setting receiver, Empfanger_Setzen_Teilnehmer_Bedienelement
+E2EC17	Signal (0x580,ID2 = 152) invalid received: control element participant setting participant, Teilnehmer_Setzen_Teilnehmer_Bedienelement
+E2EC18	Signal (0x580,ID2 = 152) invalid received: control element participant setting sensor group, Sensorverbund_Setzen_Teilnehmer_Bedienelement
+E2EC19	Signal (0x580,ID2 = 152) invalid received: control element participant setting sensor, Sensor_Setzen_Teilnehmer_Bedienelement
+E2EC1E	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile configuration transmitter, Sender_Konfiguration_Profil_Drehgeber_Anwender
+E2EC1F	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile configuration option, Option_Konfiguration_Profil_Drehgeber_Anwender
+E2EC20	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile configuration receiver, Empfanger_Konfiguration_Profil_Drehgeber_Anwender
+E2EC21	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile configuration sensor group, Sensorverbund_Konfiguration_Profil_Drehgeber_Anwender
+E2EC22	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile start position, Start_Position_Profil_Drehgeber_Anwender
+E2EC23	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile configuration handle, Handle_Konfiguration_Profil_Drehgeber_Anwender
+E2EC24	Signal (0x580,ID2 = 152) invalid received: control element participant setting handle, Handle_Setzen_Teilnehmer_Bedienelement
 FFFFFF	Unknown fault location

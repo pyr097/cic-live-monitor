@@ -1,5 +1,5 @@
-023700	Energiesparmode aktiv
-02FF37	Fehlerspeichereintrag im Komponentenfehlerbereich nur fur Testzwecke
+023700	Energy saving mode active
+02FF37	Fault memory entry in component fault range, for test purposes only
 B7F481	Coding: control unit not coded
 B7F482	Coding: error occurred during coding
 B7F483	Coding: data signature invalid
@@ -7,14 +7,14 @@ B7F484	Coding: coding does not match the vehicle
 B7F485	Coding: implausible data during transaction
 B7F490	Internal control unit fault, software
 B7F491	Internal control unit fault, hardware
-B7F492	Ungultige Codierdaten
-B7F4A0	Gerate-Hardware: Temperatur ubersteigt kritische Schwelle
-B7F4E0	Logikteil: undervoltage detected
-B7F4E1	Lastteil: undervoltage detected
-B7F4E2	Logikteil: overvoltage detected
-B7F4E3	Lastteil: overvoltage detected
-D6C43F	Empfangerknoten: hat Nachricht nicht abgenommen; Puffer voll
+B7F492	Invalid coding data
+B7F4A0	Device hardware: temperature exceeds critical threshold
+B7F4E0	Logic section: undervoltage detected
+B7F4E1	Load section: undervoltage detected
+B7F4E2	Logic section: overvoltage detected
+B7F4E3	Load section: overvoltage detected
+D6C43F	Receiver node: has not accepted message; buffer full
 D6C440	Monitoring circuit triggered a reset
 D6C442	Transceiver module (FOT): temperature exceeds critical threshold
-D6CBFF	Fehlerspeichereintrag im Netzwerkfehlerbereich nur fur Testzwecke
+D6CBFF	Fault memory entry in network fault range, for test purposes only
 FFFFFF	Unknown fault location

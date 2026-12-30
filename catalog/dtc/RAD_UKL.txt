@@ -1,6 +1,6 @@
-026300	Energiesparmode aktiv
-026303	Externe SWT-Prufbedingung nicht erfullt
-026304	Interne SWT-Prufung fehlgeschlagen
+026300	Energy saving mode active
+026303	External SWT test condition not fulfilled
+026304	Internal SWT check failed
 02FF63	Dummy fault memory entry in component fault range, for test purposes only
 B7F805	Connection head unit to DAB L-band antenna base: open circuit
 B7F807	Connection head unit to DAB L-band antenna base: short circuit
@@ -23,7 +23,7 @@ B7F82D	Speaker output lines rear right: open circuit
 B7F82E	Speaker output lines rear right: short circuit to positive
 B7F82F	Speaker output lines rear right: short circuit to ground
 B7F830	Speaker output lines rear right: short circuit between the 2 lines
-B7F84A	RAD ON line: short circuit to ground
+B7F84A	Wheel ON line: short circuit to ground
 B7F84D	Connection head unit to microphone 1: open circuit
 B7F84F	Connection head unit to microphone 1: short circuit to ground
 B7F85A	Connection HU to antenna amplifier - FM1 antenna open circuit
@@ -41,9 +41,9 @@ B7F8AF	USB-VBUS connection head unit to USB user interface: short circuit to gro
 B7F8B4	Connection head unit to SDARS antenna base: open circuit
 B7F8B5	Connection head unit to SDARS antenna base: short circuit
 B7F8DC	SDARS module not active
-B7F8DE	Hardware-Fehler: ZIN Kommunikationsfehler
-B7F8DF	Hardware-Fehler: ZIN Interner Fehler
-B7F8E0	Hardware-Fehler: CRC Fehler ZIN
+B7F8DE	Hardware fault: ZIN communication fault
+B7F8DF	Hardware fault: ZIN internal fault
+B7F8E0	Hardware fault: CRC fault ZIN
 B7F8E1	Hardware fault: ZIN Dummy 1
 B7F8E2	Hardware fault: ZIN Dummy 2
 E1C415	IuK-CAN physical bus fault

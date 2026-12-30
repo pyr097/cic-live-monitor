@@ -1,7 +1,7 @@
-009311	OHC-Counter unplausibel
-009312	Energiesparmode aktiv
+009311	OHC counter implausible
+009312	Energy saving mode active
 009313	LCD temperature sensor
-009314	Kurzschluss Kombitaster
+009314	Short circuit combination button
 009315	GWSZ fault, CAS or instrument cluster
 009316	GWSZ EEPROM fault
 009317	EEPROM: BMW coding data fault
@@ -9,7 +9,7 @@
 00931A	Level sensor2
 00931B	Outside temperature sensor
 00931C	Display heater short circuit
-00931D	BORDNETZSPANNUNG, UEBERSPANNUNG ODER UNTERSPANNUNG
+00931D	Vehicle electrical system voltage, overvoltage or undervoltage
 00931E	EEPROM: supplier coding data fault
 00A3A8	CAN_NO ID
 00A3A9	CAN ID 1EE: LSS message failed
@@ -25,51 +25,51 @@
 00A3B3	CAN ID 0BE: ARS alive counter or SFY message failed
 00A3B4	CAN ID 21A: lamp status message failed
 00A3B6	CAN ID 5C0: CAS response message failed, RDA data missing
-00A3B8	ID_Ausfall 326h Daempferprogramm
+00A3B8	ID_failure 326h damper program
 00A3B9	CAN ID 19E: DSC status message failed
 00A3BB	CAN ID 2FC: central locking/flap status message failed
 00A3BC	NO_ANSWER_TO_REQUEST (580h+60h)
 00A3BD	CAN ID 0C0: central gateway alive message failed
-00A3BE	CAS_AUSFALL_NETZWERKMANAGMENT
-00A3C0	AHM_AUSFALL_NETZWERKMANAGMENT
-00A3C1	LM_AUSFALL_NETZWERKMANAGMENT
-00A3C3	RDC_AUSFALL_NETZWERKMANAGMENT
-00A3C4	ID_Ausfall oder Alive ACC
-00A3C5	ID_Ausfall oder Alive SFY
-00A3C6	Konsistenzfehler Getriebeposition
-00A3C7	Luftfeder_AUSFALL_NETZWERKMANAGMENT
-00A548	ID_Ausfall 1FCh AFS
-00A549	ID_Ausfall 315h Fahrzeugmodus
+00A3BE	CAS network management failure, CAS_AUSFALL_NETZWERKMANAGMENT
+00A3C0	AHM network management failure, AHM_AUSFALL_NETZWERKMANAGMENT
+00A3C1	LM network management failure, LM_AUSFALL_NETZWERKMANAGMENT
+00A3C3	RDC network management failure, RDC_AUSFALL_NETZWERKMANAGMENT
+00A3C4	ID_failure or alive ACC
+00A3C5	ID_failure or alive SFY
+00A3C6	Consistency fault transmission position
+00A3C7	air suspension network management failure, Luftfeder_AUSFALL_NETZWERKMANAGMENT
+00A548	ID failure, ID_Ausfall 1FCh AFS
+00A549	ID_failure 315h vehicle mode
 00A54A	Checksum error in CAS response to CAN request ID 394h
 00A54D	ID failure or alive, EKP
 00A54E	ID failure or alive, driver seat backrest lock
 00A54F	ID failure or alive, passenger seat backrest lock
-00A550	ID_Ausfall 1A0h Geschwindigkeit
+00A550	ID_failure 1A0h speed
 00A553	CBS EEPROM read fault
-00A554	Alive Telefon
+00A554	Alive telephone
 00A555	Seat occupancy belt contacts
-00A556	Ausfall HDC-Anzeige
-00A557	Debuginfo Kombi
-00A559	Klemme30g_f_Abschaltung
-00A55A	ID_Ausfall oder Alive TLC
-00A55B	ID_Ausfall oder Alive Airbag
-00A55C	WD Anzeige Abschaltung
-00A55D	Fehler Anzeige Getriebeposition
-00A55E	WD Fehler
-00A560	ID_Ausfall Anzeige shift indicator
-00A561	CAN-Init Debuginfo Kombi
-00A565	ID_Ausfall Anzeige Motordaten
-00A569	Konsistenzfehler Getriebeposition unentprellt
+00A556	Failure of HDC display
+00A557	Debug info instrument cluster
+00A559	terminal 30g_f switch-off, Klemme30g_f_Abschaltung
+00A55A	ID_failure or alive TLC
+00A55B	ID_failure or alive airbag
+00A55C	WD display shutdown
+00A55D	Fault display transmission position
+00A55E	WD fault
+00A560	ID_failure display shift indicator
+00A561	CAN init debug info instrument cluster
+00A565	ID_failure display engine data
+00A569	Consistency fault transmission position not debounced
 00E104	CAN LOW ERROR
 00E105	CAN HIGH ERROR
 00E106	GROUND SHIFT ERROR
 00E107	CAN BUS OFF
 00E13C	CAN error value received
-00E13D	CAN unplausibles_Signal
-00E13E	CAN Telegramm_Timeout
+00E13D	CAN implausible signal, unplausibles_Signal
+00E13E	CAN telegram timeout, Telegramm_Timeout
 00E13F	CAN error receiving NM message
 00E140	CAN error sent by instrument cluster
-00E141	CAN unplausibles_Signal_gesendet
-00E142	CAN Telegramm_Timeout_senden
+00E141	CAN implausible signal sent, unplausibles_Signal_gesendet
+00E142	CAN telegram timeout on sending, Telegramm_Timeout_senden
 00E143	CAN error sending NM message
 00FFFF	Unknown fault location

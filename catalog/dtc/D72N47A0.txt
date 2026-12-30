@@ -1,6 +1,6 @@
 021200	Energy saving mode active: Vehicle is set to production, transport or flash mode
 02FF12	Diagnosis master test, I14229_ROETst_Appl: application dummy fault memory entry created by diagnostic job
-240000	DCC torque monitoring: torque request not plausible
+240000	DCC torque monitoring: torque request implausible
 240100	DCC torque monitoring: impermissible torque request with brake applied
 240400	EGR control, control deviation: air mass too low/positive control deviation
 240500	EGR control, control deviation: air mass too high/negative control deviation
@@ -10,8 +10,8 @@
 240900	DDE control unit internal (CoVMErrL2): continuous torque monitoring, target drive torque too high
 240A00	DDE control unit internal (CY320): CY320 SPI communication faulty
 240F00	Engine off time: engine off time determination faulty
-241200	Injection quantity monitoring (FMO): quantity error correction above permitted range (lambda and air mass values not plausible against injection quantity)
-241300	Injection quantity monitoring (FMO): quantity error correction below permitted range (lambda and air mass values not plausible against injection quantity)
+241200	Injection quantity monitoring (FMO): quantity error correction above permitted range (lambda and air mass values implausible compared with injection quantity)
+241300	Injection quantity monitoring (FMO): quantity error correction below permitted range (lambda and air mass values implausible compared with injection quantity)
 241400	Electric fan, diagnostic feedback 1: fan slightly sluggish (target speed not reached)
 241500	Electric fan, diagnostic feedback 2: fan very sluggish (target speed not reached)
 241600	Electric fan, diagnostic feedback 3: fan fault with function restriction (fan not turning)
@@ -63,46 +63,46 @@
 244500	DDE control unit internal (MonUMaxSupply1): DDE internal voltage too high
 244600	DDE control unit internal (MonUMinSupply1): DDE internal voltage too low
 244700	Oil condition sensor: communication via BSD interface faulty (wrong register)
-244800	Info - Partikelfiltersystem: Begrenzte Restlaufstrecke des Partikelfilter verfuegbar
+244800	Info - particulate filter system: limited remaining distance of particulate filter available
 244900	Particulate filter system: maximum particulate filter mileage exceeded
 244A00	Boost pressure control, low-pressure stage, control deviation: boost pressure too low/positive control deviation
 244B00	Boost pressure control, low-pressure stage, control deviation: boost pressure too high/negative control deviation
 244C00	Boost pressure control, control deviation: boost pressure too low/positive control deviation
 244D00	Boost pressure control, control deviation: boost pressure too high/negative control deviation
-244E00	Ambient pressure sensor (built into control unit): ambient pressure too high (not plausible against pressure before particulate filter and boost pressure)
-244F00	Ambient pressure sensor (built into control unit): ambient pressure too low (not plausible against pressure before particulate filter and boost pressure)
+244E00	Ambient pressure sensor (built into control unit): ambient pressure too high (implausible compared with pressure before particulate filter and boost pressure)
+244F00	Ambient pressure sensor (built into control unit): ambient pressure too low (implausible compared with pressure before particulate filter and boost pressure)
 245000	Particulate filter system: ash volume in particulate filter above maximum
-245100	Boost pressure sensor: boost pressure too high (not plausible against pressure before particulate filter and ambient pressure)
-245200	Boost pressure sensor: boost pressure too low (not plausible against pressure before particulate filter and ambient pressure)
+245100	Boost pressure sensor: boost pressure too high (implausible compared with pressure before particulate filter and ambient pressure)
+245200	Boost pressure sensor: boost pressure too low (implausible compared with pressure before particulate filter and ambient pressure)
 245300	Particulate filter system: maximum differential pressure exceeded (filter blocked)
 245400	Particulate filter system: below minimum differential pressure
 245500	Particulate filter system: below minimum differential pressure after regeneration
-245600	Particulate filter system: Beladungsregeneration wurde aktiviert
+245600	Particulate filter system: loading regeneration was activated
 245700	Particulate filter system: particulate filter heavily loaded (exhaust back pressure high)
 245800	Particulate filter system: particulate filter heavily loaded (exhaust back pressure above maximum)
-245900	Exhaust back pressure sensor: pressure before particulate filter too high (not plausible against boost pressure and ambient pressure)
-245A00	Exhaust back pressure sensor: pressure before particulate filter too low (not plausible against boost pressure and ambient pressure)
+245900	Exhaust back pressure sensor: pressure before particulate filter too high (implausible compared with boost pressure and ambient pressure)
+245A00	Exhaust back pressure sensor: pressure before particulate filter too low (implausible compared with boost pressure and ambient pressure)
 245B00	Particulate filter system: maximum regeneration duration exceeded
 245C00	Particulate filter system: flow resistance too high (filter blocked)
 245D00	Particulate filter system: flow resistance too low (filter defective or not fitted)
 245E00	Particulate filter system, plausibility: difference between simulated and correlated soot mass too high
 245F00	Particulate filter system, plausibility: difference between simulated and correlated soot mass too low
 246000	Particulate filter system: calculated soot mass in particulate filter above maximum
-246100	Exhaust back pressure after turbine, plausibility: exhaust back pressure not plausible
-246200	Exhaust temperature before cat, plausibility: permitted temperature exceeded
-246300	Exhaust temperature before cat during regeneration, plausibility: permitted temperature exceeded
-246400	Exhaust temperature before cat, plausibility: Temperatur unplausibel hoch
+246100	Exhaust back pressure after turbine, plausibility: exhaust back pressure implausible
+246200	Exhaust temperature before catalytic converter, plausibility: permitted temperature exceeded
+246300	Exhaust temperature before catalytic converter during regeneration, plausibility: permitted temperature exceeded
+246400	Exhaust temperature before catalytic converter, plausibility: temperature implausible high
 246500	Exhaust temperature before particulate filter, plausibility: permitted temperature exceeded
 246600	Exhaust temperature before particulate filter during regeneration, plausibility: permitted temperature exceeded
-246700	Exhaust temperature before particulate filter, plausibility: Temperatur unplausibel hoch
+246700	Exhaust temperature before particulate filter, plausibility: temperature implausible high
 246800	Particulate filter system: filter can still be regenerated
 246900	Particulate filter system: filter can no longer be regenerated
 246A00	Particulate filter system: regenerations too frequent
 246B00	Boost pressure sensor, signal: plausibility with ambient pressure sensor at idle
-246C00	Pressure sensor plausibility: pressure before particulate filter, boost pressure and ambient pressure not plausible relative to each other
+246C00	Pressure sensor plausibility: pressure before particulate filter, boost pressure and ambient pressure implausible relative to each other
 246D00	DDE control unit internal (R2S2_MscComm1): R2S2 module 1 MSC communication faulty
 246E00	DDE control unit internal (R2S2_MscComm2): R2S2 module 2 MSC communication faulty
-246F00	Rail pressure plausibility CPC (coupled pressure/volume control): pressure control valve actuating value not plausible
+246F00	Rail pressure plausibility CPC (coupled pressure/volume control): pressure control valve actuating value implausible
 247000	Rail pressure plausibility CPC (coupled pressure/volume control): below minimum pressure
 247100	Rail pressure plausibility CPC (coupled pressure/volume control): maximum pressure exceeded
 247500	Rail pressure plausibility, volume controlled: rail pressure too low/positive control deviation
@@ -130,7 +130,7 @@
 249F00	Boost pressure actuator, control: short circuit to ground
 24A000	Boost pressure actuator, position sensor or status line: open circuit or short circuit to positive
 24A100	Boost pressure actuator, position sensor or status line: open circuit or short circuit to ground or signal faulty
-24A200	Reductant active tank level sensor, plausibility: continuously measured level not plausible against calculated value
+24A200	Reductant active tank level sensor, plausibility: continuously measured level implausible compared with calculated value
 24A300	Reductant heater, plausibility: heating enable failed
 24A400	Reductant active tank temperature, plausibility: reductant temperature too high
 24A500	Swirl flap actuator: mechanically defective (control deviation near closed position)
@@ -154,10 +154,10 @@
 24C400	Zero quantity adaptation injector cylinder 6: permitted filtered activation time correction too low
 24C500	Zero quantity adaptation injector cylinder 2: permitted filtered activation time correction too low
 24C600	Zero quantity adaptation injector cylinder 4: permitted filtered activation time correction too low
-24C700	Number of requested injections limited: durch Ladungsbilanz des Booster-Kondensators
+24C700	Number of requested injections limited: by charge balance of the booster capacitor
 24C800	Number of requested injections limited: by volume balance of high-pressure pump
 24C900	Number of requested injections limited: by control unit software
-24CA00	Number of requested injections limited: durch Laufzeit
+24CA00	Number of requested injections limited: by runtime
 24CE00	Mass air flow sensor: ratio of measured to calculated air mass too high
 24CF00	Mass air flow sensor: ratio of measured to calculated air mass too low
 24D400	A/C power output, control: open circuit
@@ -306,24 +306,24 @@
 258100	TD engine speed signal, control: short circuit to positive
 258200	TD engine speed signal, control: short circuit to ground
 258300	Exhaust back pressure sensor, signal: signal too high
-258400	Exhaust temperature sensor before cat, signal: signal too high
+258400	Exhaust temperature sensor before catalytic converter, signal: signal too high
 258500	Exhaust temperature sensor before particulate filter, signal: signal too high
 258600	xDFC_EnhSRCMaxT3ExhTMon: Diagnostic Fault Check for enhanced SRC-Max of third exhaust gas temperature
 258700	Exhaust back pressure sensor: signal too low
-258800	Exhaust temperature sensor before cat, signal: signal too low
+258800	Exhaust temperature sensor before catalytic converter, signal: signal too low
 258900	Exhaust temperature sensor before particulate filter, signal: signal too low
 258A00	xDFC_EnhSRCMinT3ExhTMon: Diagnostic Fault Check for enhanced SRC-Min of third exhaust gas temperature
 258B00	Ambient pressure sensor (built into control unit), range: upper physical limit exceeded
 258C00	Ambient pressure sensor (built into control unit), range: below lower physical limit
 258D00	Ambient pressure sensor (built into control unit), signal: short circuit to positive
 258E00	Ambient pressure sensor (built into control unit), signal: open circuit or short circuit to ground
-258F00	Outside temperature sensor, plausibility: outside temperature not plausible
-259100	Exhaust temperature sensor before cat, plausibility: difference between measured and calculated exhaust temperature before cat too high
+258F00	Outside temperature sensor, plausibility: outside temperature implausible
+259100	Exhaust temperature sensor before catalytic converter, plausibility: difference between measured and calculated exhaust temperature before catalytic converter too high
 259200	Exhaust temperature sensor before particulate filter, plausibility: difference between measured and calculated exhaust temperature before particulate filter too high
 259300	Exhaust temperature sensor before SCR cat, plausibility: difference between measured and calculated exhaust temperature before SCR cat too high
 259700	Pre-supply pressure sensor, signal: open circuit or short circuit to positive
 259800	Pre-supply pressure sensor, signal: short circuit to ground
-259900	Fuel filter: Filter verstopft
+259900	Fuel filter: filter blocked
 259A00	Pre-supply pressure sensor before fuel filter, signal: open circuit or short circuit to positive
 259B00	Pre-supply pressure sensor before fuel filter, signal: short circuit to ground
 259C00	Fuel temperature sensor, range: upper physical limit exceeded
@@ -336,28 +336,28 @@
 25A300	Neutral gear sensor, signal: duty cycle too low
 25A400	Rail pressure, plausibility: rail pressure too low during rail pressure control for injector activation
 25AD00	Volume control valve, control: short circuit to ground
-25AE00	NOx sensor before DeNOx cat, plausibility: lambda signal implausible compared with other sensors
-25AF00	NOx sensor before DeNOx cat, binary lambda range: upper physical limit exceeded
-25B000	NOx sensor before DeNOx cat, binary lambda range: below lower physical limit
-25B100	NOx sensor before DeNOx cat, linear lambda range: upper physical limit exceeded
-25B200	NOx sensor before DeNOx cat, linear lambda range: below lower physical limit
-25B300	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration too high during overrun
-25B400	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration too low during overrun
-25B500	NOx sensor before DeNOx cat, NOx range: upper physical limit exceeded
-25B600	NOx sensor before DeNOx cat, NOx range: below lower physical limit
-25B700	NOx sensor before DeNOx cat, NOx signal, binary lambda, linear lambda or heater: open circuit
-25B800	NOx sensor before DeNOx cat, NOx signal, binary lambda, linear lambda or heater: short circuit
-25B900	NOx sensor after DeNOx cat, plausibility: lambda signal implausible compared with other sensors
-25BE00	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration too high during overrun
-25BF00	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration too low during overrun
-25C000	NOx sensor after DeNOx cat, NOx range: upper physical limit exceeded
-25C100	NOx sensor after DeNOx cat, NOx range: below lower physical limit
-25C200	NOx sensor after DeNOx cat, NOx signal, binary lambda, linear lambda or heater: open circuit
-25C300	NOx sensor after DeNOx cat, NOx signal, binary lambda, linear lambda or heater: short circuit
-25C400	Exhaust back pressure sensor, signal: dynamisch unplausibel
-25C500	Ambient pressure sensor (built into control unit): ambient pressure not plausible against pressure before particulate filter
+25AE00	NOx sensor before DeNOx catalytic converter, plausibility: lambda signal implausible compared with other sensors
+25AF00	NOx sensor before DeNOx catalytic converter, binary lambda range: upper physical limit exceeded
+25B000	NOx sensor before DeNOx catalytic converter, binary lambda range: below lower physical limit
+25B100	NOx sensor before DeNOx catalytic converter, linear lambda range: upper physical limit exceeded
+25B200	NOx sensor before DeNOx catalytic converter, linear lambda range: below lower physical limit
+25B300	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration too high during overrun
+25B400	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration too low during overrun
+25B500	NOx sensor before DeNOx catalytic converter, NOx range: upper physical limit exceeded
+25B600	NOx sensor before DeNOx catalytic converter, NOx range: below lower physical limit
+25B700	NOx sensor before DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: open circuit
+25B800	NOx sensor before DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: short circuit
+25B900	NOx sensor after DeNOx catalytic converter, plausibility: lambda signal implausible compared with other sensors
+25BE00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration too high during overrun
+25BF00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration too low during overrun
+25C000	NOx sensor after DeNOx catalytic converter, NOx range: upper physical limit exceeded
+25C100	NOx sensor after DeNOx catalytic converter, NOx range: below lower physical limit
+25C200	NOx sensor after DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: open circuit
+25C300	NOx sensor after DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: short circuit
+25C400	Exhaust back pressure sensor, signal: dynamically implausible
+25C500	Ambient pressure sensor (built into control unit): ambient pressure implausible compared with pressure before particulate filter
 25C600	Particulate filter differential pressure sensor, plausibility: hose lines connected the wrong way round
-25C700	Particulate filter system: hose line to exhaust back pressure sensor before particulate filter come off
+25C700	Particulate filter system: hose line to exhaust back pressure sensor before particulate filter has come off
 25C800	Exhaust back pressure sensor: sensor drift out of tolerance
 25C900	Exhaust temperature sensor before particulate filter, plausibility: difference between measured and calculated exhaust temperature too high
 25CB00	Oil pressure sensor, signal: short circuit to positive
@@ -467,7 +467,7 @@
 264200	Vehicle speed signal: speed signal too high
 264300	Vehicle speed signal: plausibility with injection quantity and engine speed
 264400	Vehicle speed signal via CAN: signal faulty
-264500	Clutch switch, signal: not plausible with gear change
+264500	Clutch switch, signal: implausible with gear change
 264600	Low-pressure EGR cooler, plausibility: measured temperature after cooler too high
 264700	EGR cooler, plausibility: measured temperature after cooler too high
 267200	Injectors bank 1, control: short circuit
@@ -497,12 +497,12 @@
 26D200	Low-pressure fuel supply control (Layer_NDR1): fuel pump power consumption too high for current pre-supply pressure
 26D400	Low-pressure fuel supply control (Layer_NDR2): fuel filter heater activated too often/heating power too low
 26D500	Low-pressure fuel supply control (Layer_NDR2): fuel pressure too high for current fuel pump activation
-26EC00	NOx sensor before DeNOx cat, NOx plausibility: NOx signal offset too high during overrun
-26ED00	NOx sensor before DeNOx cat, NOx plausibility: NOx signal offset too low
-26EE00	NOx sensor before DeNOx cat, NOx plausibility: NOx status invalid too long during operating mode changeover from rich to lean
-26EF00	NOx sensor after DeNOx cat, NOx plausibility: NOx signal offset too high during overrun
-26F000	NOx sensor after DeNOx cat, NOx plausibility: NOx signal offset too low
-26F100	NOx sensor after DeNOx cat, NOx plausibility: NOx status invalid too long during operating mode changeover from rich to lean
+26EC00	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx signal offset too high during overrun
+26ED00	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx signal offset too low
+26EE00	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx status invalid too long during operating mode changeover from rich to lean
+26EF00	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx signal offset too high during overrun
+26F000	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx signal offset too low
+26F100	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx status invalid too long during operating mode changeover from rich to lean
 26F200	Rail pressure control valve, control: current increase on delayed start active
 26F300	Rail pressure sensor, plausibility: rail pressure signal gradient too high
 26F400	DeNOx system, efficiency: efficiency too low
@@ -515,10 +515,10 @@
 26FD00	Reductant dosing, long-term adaptation: adaptation value too high
 26FE00	Reductant dosing, long-term adaptation: adaptation value too low
 270500	Reset quantity drift compensation: quantity drift compensation not reset after injector replacement
-270700	Neutral gear sensor, plausibility: Nullgangsensor defekt
+270700	Neutral gear sensor, plausibility: zero gear sensor defective
 270A00	Diagnosis master test, I14229_ROE_BufFull: fault memory transfer to diagnosis master incomplete (send queue full)
-271600	DDE control unit internal (Mengenabgleich): Checksumme falsch
-271700	DDE control unit internal (Mengendriftkompensation): Checksumme falsch
+271600	DDE control unit internal (quantity adjustment): checksum incorrect
+271700	DDE control unit internal (quantity drift compensation): checksum incorrect
 271900	Dummy fault 1: not used
 271C00	Rail pressure control valve, adaptation: adaptation value too high
 271D00	Rail pressure control valve, adaptation: adaptation value too low
@@ -547,13 +547,13 @@
 273800	EGR valve, plausibility: EEPROM init values set
 273900	EGR actuator position, short-term drift: position deviation too high (current/last driving cycle)
 273A00	DDE control unit internal (EngICO): injector shutoff at high speed during torque limitation from level2
-273B00	Camshaft sensor, signal: falsches Signal
+273B00	Camshaft sensor, signal: incorrect signal
 273C00	Camshaft sensor, signal: no signal
 273D00	Speed monitoring: difference between crankshaft and camshaft position too high
-273E00	Crankshaft sensor, signal: falsches Signal
+273E00	Crankshaft sensor, signal: incorrect signal
 273F00	Crankshaft sensor, signal: no signal
 274000	Fuel temperature sensor, plausibility: fuel temperature deviates too far from reference temperature
-274300	Diagnosemodus Kompressionstest: Kompressionstest aktiviert
+274300	Diagnosis mode compression test: compression test activated
 274900	DDE main relay: relay switches off too early or undervoltage
 274A00	DDE main relay: relay switches off too late
 274C00	Misfire detection cylinder 1: too many misfires detected
@@ -578,11 +578,11 @@
 275F00	DDE control unit internal (MoFESpd): continuous torque monitoring, engine speed error
 276000	DDE control unit internal (MoFInjDatPhi): continuous torque monitoring, plausibility between start of activation and injection type
 276200	DDE control unit internal (MoFOvR): continuous torque monitoring, overrun monitoring
-276300	DDE control unit internal (MoFVehAccET): acceleration-based torque monitoring, activation duration not plausible
+276300	DDE control unit internal (MoFVehAccET): acceleration-based torque monitoring, activation duration implausible
 276400	DDE control unit internal (MoFVehAccErrDiff): acceleration-based torque monitoring, actual acceleration greater than target acceleration
-276900	Maps PhyMod_trq2qBasX_MAP incorrectly calibrated: map values not plausible
+276900	Maps PhyMod_trq2qBasX_MAP incorrectly calibrated: map values implausible
 276B00	Rail pressure sensor offset test: offset maximum exceeded
-276C00	Rail pressure sensor offset test: Offset Minimum unterschritten
+276C00	Rail pressure sensor offset test: offset minimum below limit
 276D00	EWS tamper protection: Check of maximum for DFP_SIA_E1
 276E00	EWS tamper protection: no secret key programmed yet
 276F00	EWS tamper protection: no authentic response received
@@ -590,7 +590,7 @@
 277100	EWS-DDE interface: CAS bus HW error
 277200	EWS-DDE interface: CAS interface reception error, frame error
 277300	EWS-DDE interface: CAS interface reception error, CRC error
-277400	EWS-DDE interface: Timeout EWS4 Telegramm
+277400	EWS-DDE interface: timeout EWS4 telegram
 277500	DDE control unit internal (EWS data): EWS data, no free secret key available
 277600	DDE control unit internal (EWS data): EWS data, FSC write error
 277700	DDE control unit internal (EWS data): EWS data, checksum error
@@ -599,9 +599,9 @@
 277A00	EWS-DDE message faulty: CAN bus reception error
 277B00	EWS-DDE message faulty: plausibility check for DFP_SIA_E4
 277C00	EWS-DDE message faulty: timeout EWS4 telegram
-277D00	DDE control unit internal (Recovery visible): Recovery aufgetreten
-277E00	DDE control unit internal (Recovery locked): Recovery aufgetreten
-277F00	DDE control unit internal (Recovery suppressed): Recovery aufgetreten
+277D00	DDE control unit internal (Recovery visible): recovery occurred
+277E00	DDE control unit internal (Recovery locked): recovery occurred
+277F00	DDE control unit internal (Recovery suppressed): recovery occurred
 278600	Intake air temperature sensor, plausibility: start value deviates too far from reference temperature
 278700	Charge air temperature sensor, plausibility: start value deviates too far from reference temperature
 278800	Exhaust temperature sensor after EGR cooler, plausibility: start value deviates too far from reference temperature
@@ -635,7 +635,7 @@
 27AA00	DDE control unit, variant coding: aborted while writing coding data or coding check stamp
 27AB00	DDE control unit internal (cyclic authentication): data record check not OK
 27AC00	DDE control unit internal (cyclic authentication): program version check not OK
-27AF00	DDE control unit internal (MoFBrk): acceleration-based torque monitoring, level 2 brake signal not plausible
+27AF00	DDE control unit internal (MoFBrk): acceleration-based torque monitoring, level 2 brake signal implausible
 27B200	Low-pressure EGR cooler, plausibility: cooler efficiency too low
 27B300	xDFC_ASModPIndVolDvtMax: Dfc for TwinTrbn observer
 27B400	xDFC_ASModPIndVolDvtMaxLP: Dfc for TwinTrbn observer
@@ -657,12 +657,12 @@
 27C400	Reductant transfer unit: diagnostic feedback window error 2
 27C500	Reductant transfer unit: diagnostic feedback window error 3
 27C600	Reductant transfer unit: diagnostic feedback window error 4
-27C700	Outside temperature sensor, plausibility: outside temperature not plausible against other temperature signals
-27C800	Charge air temperature sensor, plausibility: charge air temperature not plausible against other temperature signals
-27C900	Exhaust temperature sensor after EGR cooler, plausibility: temperature after EGR cooler not plausible against other temperature signals
-27CA00	Exhaust temperature sensor after low-pressure EGR cooler, plausibility: temperature after low-pressure EGR cooler not plausible against other temperature signals
-27CB00	Intake air temperature sensor, plausibility: intake air temperature not plausible against other temperature signals
-27CC00	Temperature sensors, plausibility: several temperature signals not plausible relative to each other
+27C700	Outside temperature sensor, plausibility: outside temperature implausible compared with other temperature signals
+27C800	Charge air temperature sensor, plausibility: charge air temperature implausible compared with other temperature signals
+27C900	Exhaust temperature sensor after EGR cooler, plausibility: temperature after EGR cooler implausible compared with other temperature signals
+27CA00	Exhaust temperature sensor after low-pressure EGR cooler, plausibility: temperature after low-pressure EGR cooler implausible compared with other temperature signals
+27CB00	Intake air temperature sensor, plausibility: intake air temperature implausible compared with other temperature signals
+27CC00	Temperature sensors, plausibility: several temperature signals implausible relative to each other
 27CD00	Reductant metering valve, control: positive side short circuit to positive
 27CE00	Reductant metering valve, control: positive side short circuit to ground
 27CF00	Reductant transfer unit, control: output stage overtemperature
@@ -681,7 +681,7 @@
 27E000	xDFC_ExhFlpLPSCG: Short circuit to ground error
 27E100	xDFC_ExhFlpLPSRCMax: DFC for signal range check high error
 27E200	xDFC_ExhFlpLPSRCMin: DFC for signal range check low error
-27E300	Pre-supply pressure sensor, Offset-Test: Offset ausserhalb des zulassigen Bereichs
+27E300	Pre-supply pressure sensor, Offset-Test: offset outside the permissible range
 27E600	Reductant passive tank level sensor, plausibility: plausibility error
 27E700	Reductant passive tank level sensor, signal: sensor error
 27E800	Reductant passive tank level sensor, signal: sensor monitoring error
@@ -690,9 +690,9 @@
 27EB00	Reductant active tank level sensor, signal: sensor monitoring error
 27ED00	Exhaust temperature controller, plausibility: inner control loop response time too long
 27EE00	Exhaust temperature controller, plausibility: outer control loop response time too long
-27EF00	Particulate filter system: erhohte Regenerationsdauer
-27F000	Charge air hose monitoring at idle: charge air hose come off
-27F100	Charge air hose monitoring: charge air hose come off
+27EF00	Particulate filter system: increased regeneration duration
+27F000	Charge air hose monitoring at idle: charge air hose has come off
+27F100	Charge air hose monitoring: charge air hose has come off
 27F200	Engine protection: engine shutdown at overspeed
 27F300	Fuel temperature sensor, plausibility: temperature signal gradient too high
 27F400	Injector cylinder 1, injector quantity calibration: IMA programming missing
@@ -710,24 +710,24 @@
 280000	DDE control unit internal (MoCSOPOSTimeOut): hardware error, operating system timeout for shutoff path test process exceeded
 280100	DDE control unit internal (MoCSOPPSIniTimeOut): hardware error, no injections possible
 280200	Particulate filter system, plausibility: particulate filter efficiency too low
-280300	Particulate filter system: Regeneration unvollstandig
+280300	Particulate filter system: regeneration incomplete
 280400	Exhaust temperature sensor after low-pressure EGR cooler, plausibility: start value deviates too far from reference temperature
 280500	EGR cooler, plausibility: cooler efficiency too low
 280700	Reductant pressure line heater: heater circuit short circuit
-280C00	NOx sensor before DeNOx cat, supply voltage: supply voltage at NOx sensor too low
-280D00	NOx sensor before DeNOx cat, NOx signal: NOx signal invalid for too long
-280E00	NOx sensor after DeNOx cat, supply voltage: supply voltage at NOx sensor too low
-280F00	NOx sensor after DeNOx cat, NOx signal: NOx signal invalid for too long
-281000	NOx sensor after DeNOx cat, NOx plausibility: difference between measured and calculated NOx signal too high
-281100	NOx sensor after DeNOx cat, NOx plausibility: difference between measured and calculated NOx signal too low
-281200	NOx sensor before DeNOx cat, NOx plausibility: difference between measured and calculated NOx signal too high
-281300	NOx sensor before DeNOx cat, NOx plausibility: difference between measured and calculated NOx signal too low
-281400	Reduktionsmittel, plausibility: Schlechte Reduktionsmittel Qualitat erkannt
+280C00	NOx sensor before DeNOx catalytic converter, supply voltage: supply voltage at NOx sensor too low
+280D00	NOx sensor before DeNOx catalytic converter, NOx signal: NOx signal invalid for too long
+280E00	NOx sensor after DeNOx catalytic converter, supply voltage: supply voltage at NOx sensor too low
+280F00	NOx sensor after DeNOx catalytic converter, NOx signal: NOx signal invalid for too long
+281000	NOx sensor after DeNOx catalytic converter, NOx plausibility: difference between measured and calculated NOx signal too high
+281100	NOx sensor after DeNOx catalytic converter, NOx plausibility: difference between measured and calculated NOx signal too low
+281200	NOx sensor before DeNOx catalytic converter, NOx plausibility: difference between measured and calculated NOx signal too high
+281300	NOx sensor before DeNOx catalytic converter, NOx plausibility: difference between measured and calculated NOx signal too low
+281400	Reductant, plausibility: poor reductant quality detected
 281600	EGR control, function: maximum time until EGR control active exceeded
-281700	Oil pressure switch, plausibility: oil pressure status not plausible against engine operating state
+281700	Oil pressure switch, plausibility: oil pressure status implausible compared with engine operating state
 281900	Particulate filter system: implausible exhaust back pressure jump (ResFlow jump) detected
 281A00	Oxygen sensor: implausible oxygen concentration (signal affected by heating)
-281B00	Oxygen sensor after cat: implausible oxygen concentration (signal affected by heating)
+281B00	Oxygen sensor after catalytic converter: implausible oxygen concentration (signal affected by heating)
 282600	xDFC_NSCNOxDyn: Fault check Path for the dynamic NOx signal
 282700	xDFC_NSCNOxSlipMax: Fault check Path for the NSC NOx slip
 282800	xDFC_NSCNOxStkRM: Fault check Path for the static NOx signal during rich-mixture operation
@@ -736,84 +736,84 @@
 282B00	EGR rate control, control deviation: EGR rate too low/positive control deviation
 282C00	EGR rate control, control deviation: EGR rate too high/negative control deviation
 282D00	Oxygen sensor, heater control: short circuit to positive
-282E00	Oxygen sensor after cat, heater control: short circuit to positive
+282E00	Oxygen sensor after catalytic converter, heater control: short circuit to positive
 282F00	Oxygen sensor, heater control: short circuit to ground
-283000	Oxygen sensor after cat, heater control: short circuit to ground
+283000	Oxygen sensor after catalytic converter, heater control: short circuit to ground
 283100	Oxygen sensor, heater control: output stage overtemperature
-283200	Oxygen sensor after cat, heater control: output stage overtemperature
+283200	Oxygen sensor after catalytic converter, heater control: output stage overtemperature
 283300	Oxygen sensor, heater control: open circuit
-283400	Oxygen sensor after cat, heater control: open circuit
+283400	Oxygen sensor after catalytic converter, heater control: open circuit
 283500	Oxygen sensor, heater: temperature too high
-283600	Oxygen sensor after cat, heater: temperature too high
+283600	Oxygen sensor after catalytic converter, heater: temperature too high
 283700	Oxygen sensor, heater: temperature too low
-283800	Oxygen sensor after cat, heater: temperature too low
+283800	Oxygen sensor after catalytic converter, heater: temperature too low
 283900	Volume control valve, control: output stage overtemperature
 283A00	Rail pressure control valve, control: output stage overtemperature
-283C00	Coolant temperature sensor, signal: CAN value not plausible
+283C00	Coolant temperature sensor, signal: CAN value implausible
 283D00	xDFC_EnhSRCMaxT4ExhTMon: Diagnostic Fault Check for enhanced SRC-Max of Fourth exhaust gas temperature
 283E00	xDFC_EnhSRCMaxT5ExhTMon: Diagnostic Fault Check for enhanced SRC-Max of fifth exhaust gas temperature
 283F00	xDFC_EnhSRCMaxT6ExhTMon: Diagnostic Fault Check for enhanced SRC-Max of sixth exhaust gas temperature
 284000	xDFC_EnhSRCMinT4ExhTMon: Diagnostic Fault Check for enhanced SRC-Min of Fourth exhaust gas temperature
 284100	xDFC_EnhSRCMinT5ExhTMon: Diagnostic Fault Check for enhanced SRC-Min of fifth exhaust gas temperature
 284200	xDFC_EnhSRCMinT6ExhTMon: Diagnostic Fault Check for enhanced SRC-Min of sixth exhaust gas temperature
-284300	Exhaust temperature sensor before cat, plausibility: exhaust temperature before cat not plausible against other exhaust temperature signals
-284400	Exhaust temperature sensor before particulate filter, plausibility: exhaust temperature before particulate filter not plausible against other exhaust temperature signals
-284500	Exhaust temperature sensor before SCR cat, plausibility: exhaust temperature before SCR cat not plausible against other exhaust temperature signals
-284600	Exhaust temperature sensor 4, plausibility: exhaust temperature 4 not plausible against other exhaust temperature signals
-284700	Exhaust temperature sensor 5, plausibility: exhaust temperature 5 not plausible against other exhaust temperature signals
-284800	Exhaust temperature sensor 6, plausibility: exhaust temperature 6 not plausible against other exhaust temperature signals
-284900	Exhaust temperature sensors, plausibility: several exhaust temperature signals not plausible relative to each other
+284300	Exhaust temperature sensor before catalytic converter, plausibility: exhaust temperature before catalytic converter implausible compared with other exhaust temperature signals
+284400	Exhaust temperature sensor before particulate filter, plausibility: exhaust temperature before particulate filter implausible compared with other exhaust temperature signals
+284500	Exhaust temperature sensor before SCR cat, plausibility: exhaust temperature before SCR cat implausible compared with other exhaust temperature signals
+284600	Exhaust temperature sensor 4, plausibility: exhaust temperature 4 implausible compared with other exhaust temperature signals
+284700	Exhaust temperature sensor 5, plausibility: exhaust temperature 5 implausible compared with other exhaust temperature signals
+284800	Exhaust temperature sensor 6, plausibility: exhaust temperature 6 implausible compared with other exhaust temperature signals
+284900	Exhaust temperature sensors, plausibility: several exhaust temperature signals implausible relative to each other
 284A00	Exhaust temperature sensor before SCR cat, plausibility: difference between measured and calculated exhaust temperature before SCR cat too high (sensorless model)
 284B00	Exhaust temperature sensor 5, plausibility: difference between measured and calculated exhaust temperature 5 too high
 284C00	Exhaust temperature sensor 6, plausibility: difference between measured and calculated exhaust temperature 6 too high
 284D00	Oxygen sensor, Nernst voltage signal: open circuit
-284E00	Oxygen sensor after cat, Nernst voltage signal: open circuit
+284E00	Oxygen sensor after catalytic converter, Nernst voltage signal: open circuit
 284F00	Oxygen sensor, pump current signal: open circuit
-285000	Oxygen sensor after cat, pump current signal: open circuit
+285000	Oxygen sensor after catalytic converter, pump current signal: open circuit
 285100	Oxygen sensor, virtual ground signal: open circuit
-285200	Oxygen sensor after cat, virtual ground signal: open circuit
+285200	Oxygen sensor after catalytic converter, virtual ground signal: open circuit
 285300	Oxygen sensor: signal voltage too high or calibration current signal open circuit
-285400	Oxygen sensor after cat: signal voltage too high or calibration current signal open circuit
+285400	Oxygen sensor after catalytic converter: signal voltage too high or calibration current signal open circuit
 285500	Oxygen sensor: signal voltage too low
-285600	Oxygen sensor after cat: signal voltage too low
+285600	Oxygen sensor after catalytic converter: signal voltage too low
 285700	DDE control unit internal (LSU SPI): supply voltage at SPI chip too low (lambda signal evaluation)
-285800	DDE control unit internal (LSU after cat SPI): supply voltage at SPI chip too low (lambda signal evaluation)
+285800	DDE control unit internal (LSU after catalytic converter SPI): supply voltage at SPI chip too low (lambda signal evaluation)
 285900	Oxygen sensor, pump current signal, Nernst voltage or virtual ground: short circuit to positive
-285A00	Oxygen sensor after cat, pump current signal, Nernst voltage or virtual ground: short circuit to positive
+285A00	Oxygen sensor after catalytic converter, pump current signal, Nernst voltage or virtual ground: short circuit to positive
 285B00	Oxygen sensor, pump current signal, Nernst voltage or virtual ground: short circuit to ground
-285C00	Oxygen sensor after cat, pump current signal, Nernst voltage or virtual ground: short circuit to ground
+285C00	Oxygen sensor after catalytic converter, pump current signal, Nernst voltage or virtual ground: short circuit to ground
 285D00	DDE control unit internal (MoFDCS): continuous torque monitoring, MSR limitation only active in level 2 and inactive in level 1
-285E00	DDE control unit internal (MoFVSS): acceleration-based torque monitoring, level 2 vehicle speed signal not plausible
-286400	Oxygen sensors, plausibility: difference in oxygen concentrations between oxygen sensor and oxygen sensor after cat too high
+285E00	DDE control unit internal (MoFVSS): acceleration-based torque monitoring, level 2 vehicle speed signal implausible
+286400	Oxygen sensors, plausibility: difference in oxygen concentrations between oxygen sensor and oxygen sensor after catalytic converter too high
 286500	Oxygen sensor: sensor signal dynamics implausible
-286600	Oxygen sensor after cat: sensor signal dynamics implausible
+286600	Oxygen sensor after catalytic converter: sensor signal dynamics implausible
 286900	DDE control unit internal (LSU calibration): lambda signal evaluation offset too high (zero point correction)
-286A00	DDE control unit internal (LSU after cat calibration): lambda signal evaluation offset too high (zero point correction)
+286A00	DDE control unit internal (LSU after catalytic converter calibration): lambda signal evaluation offset too high (zero point correction)
 286B00	DDE control unit internal (LSU calibration): lambda signal evaluation offset too low (zero point correction)
-286C00	DDE control unit internal (LSU after cat calibration): lambda signal evaluation offset too low (zero point correction)
+286C00	DDE control unit internal (LSU after catalytic converter calibration): lambda signal evaluation offset too low (zero point correction)
 286D00	Oxygen sensor: oxygen concentration implausibly high (at full load)
-286E00	Oxygen sensor after cat: oxygen concentration implausibly high (at full load)
+286E00	Oxygen sensor after catalytic converter: oxygen concentration implausibly high (at full load)
 286F00	Oxygen sensor: oxygen concentration implausibly high (during overrun)
-287000	Oxygen sensor after cat: oxygen concentration implausibly high (during overrun)
+287000	Oxygen sensor after catalytic converter: oxygen concentration implausibly high (during overrun)
 287100	Oxygen sensor: oxygen concentration implausibly high (at part load)
-287200	Oxygen sensor after cat: oxygen concentration implausibly high (at part load)
+287200	Oxygen sensor after catalytic converter: oxygen concentration implausibly high (at part load)
 287300	Oxygen sensor: oxygen concentration implausibly low (at full load)
-287400	Oxygen sensor after cat: oxygen concentration implausibly low (at full load)
+287400	Oxygen sensor after catalytic converter: oxygen concentration implausibly low (at full load)
 287500	Oxygen sensor: oxygen concentration implausibly low (during overrun)
-287600	Oxygen sensor after cat: oxygen concentration implausibly low (during overrun)
+287600	Oxygen sensor after catalytic converter: oxygen concentration implausibly low (during overrun)
 287700	Oxygen sensor: oxygen concentration implausibly low (at part load)
-287800	Oxygen sensor after cat: oxygen concentration implausibly low (at part load)
+287800	Oxygen sensor after catalytic converter: oxygen concentration implausibly low (at part load)
 287900	Oxygen sensor, pressure compensation: compensation factor too high
-287A00	Oxygen sensor after cat, pressure compensation: compensation factor too high
+287A00	Oxygen sensor after catalytic converter, pressure compensation: compensation factor too high
 287B00	Oxygen sensor, pressure compensation: compensation factor too low
-287C00	Oxygen sensor after cat, pressure compensation: compensation factor too low
+287C00	Oxygen sensor after catalytic converter, pressure compensation: compensation factor too low
 287D00	DDE control unit internal (LSU reference resistance): reference resistance too high (lambda temperature evaluation)
-287E00	DDE control unit internal (LSU after cat reference resistance): reference resistance too high (lambda temperature evaluation)
+287E00	DDE control unit internal (LSU after catalytic converter reference resistance): reference resistance too high (lambda temperature evaluation)
 287F00	DDE control unit internal (LSU reference resistance): reference resistance too low (lambda temperature evaluation)
-288000	DDE control unit internal (LSU after cat reference resistance): reference resistance too low (lambda temperature evaluation)
+288000	DDE control unit internal (LSU after catalytic converter reference resistance): reference resistance too low (lambda temperature evaluation)
 288500	Oxygen sensor, shunt detection: pump current too low with cold sensor
-288600	Oxygen sensor after cat, shunt detection: pump current too low with cold sensor
-288700	Clutch switch, plausibility: clutch signals drivetrain open and light actuation not plausible relative to each other
+288600	Oxygen sensor after catalytic converter, shunt detection: pump current too low with cold sensor
+288700	Clutch switch, plausibility: clutch signals drivetrain open and light actuation implausible relative to each other
 288800	Powermanagement (Layer_AEPBATTDEF): battery damaged during transport
 288900	Powermanagement (Layer_AEPBATTENTL): battery discharged during transport
 288A00	Powermanagement (Layer_AEPBNS): operation without battery
@@ -822,7 +822,7 @@
 288D00	Power management (Layer_AEPUESPG): overvoltage
 288E00	Power management (Layer_AEPUSPG): undervoltage
 288F00	Power management (Layer_AEPVERBRED): consumer load reduction
-289000	Intelligent battery sensor (Layer_IBSELIN): Kommunikation erweitertes IBS Protokoll gestort
+289000	Intelligent battery sensor (Layer_IBSELIN): communication extended IBS protocol faulty
 289100	Intelligent battery sensor (Layer_IBSI): internal current measurement defective
 289200	Intelligent battery sensor (Layer_IBSSYS): system error
 289300	Intelligent battery sensor (Layer_IBST): internal temperature measurement defective
@@ -832,7 +832,7 @@
 28A200	Speed limitation with vehicle stationary: idle speed too high for too long
 28A300	Diagnosis master test, I14229_ROE_TxFailed: detection of ResponseOnEvent transmission failed
 28A600	DDE control unit internal (LSU SPI): implausible values in SPI chip (lambda signal evaluation)
-28A700	DDE control unit internal (LSU after cat SPI): implausible values in SPI chip (lambda signal evaluation)
+28A700	DDE control unit internal (LSU after catalytic converter SPI): implausible values in SPI chip (lambda signal evaluation)
 28A900	Injector cylinder 1, control: activation time was extended externally
 28AA00	Injector cylinder 5, control: activation time was extended externally
 28AB00	Injector cylinder 3, control: activation time was extended externally
@@ -860,7 +860,7 @@
 28D000	LIN bus, communication: no messages received from belt starter-generator SGR
 28D100	Oxidation catalytic converter, plausibility: HC conversion during exothermic reaction too low
 28D400	Oxygen sensor: supply voltage too low
-28D500	Oxygen sensor after cat: supply voltage too low
+28D500	Oxygen sensor after catalytic converter: supply voltage too low
 28D600	Mass air flow sensor: signal open circuit or short circuit to positive/ground
 28D700	Crankcase breather heater, control: open circuit
 28D800	Crankcase breather heater, control: output stage overtemperature
@@ -869,49 +869,49 @@
 28DB00	Transmission speed sensor, signal: no signal
 28DC00	Transmission speed sensor, signal: signal faulty
 28DD00	Transmission speed sensor, plausibility: maximum speed exceeded
-28DE00	Exhaust pressure sensor before turbine, plausibility: exhaust pressure before turbine dynamically not plausible
+28DE00	Exhaust pressure sensor before turbine, plausibility: exhaust pressure before turbine dynamically implausible
 28DF00	Exhaust temperature sensor after low-pressure EGR cooler, range: upper physical limit exceeded
 28E000	Exhaust temperature sensor after low-pressure EGR cooler, range: below lower physical limit
-28E100	Exhaust temperature sensor before cat, plausibility: difference between measured and simulated exhaust temperature before cat too high
+28E100	Exhaust temperature sensor before catalytic converter, plausibility: difference between measured and simulated exhaust temperature before catalytic converter too high
 28E200	Exhaust temperature sensor before catalytic converter, signal: open circuit or short circuit to positive
 28E300	Exhaust temperature sensor before catalytic converter, signal: short circuit to ground
 28E400	Electric fan, plausibility: fan does not respond to test request
 28E500	Electric fan, plausibility: fan fault with function restriction (fan blocked or electrically defective)
 28E600	Electric fan, plausibility: fan defective (no fan operation possible)
-28E700	NOx sensor after DeNOx cat, binary lambda signal: short circuit to positive
-28E800	NOx sensor after DeNOx cat, binary lambda signal: short circuit to ground
-28E900	NOx sensor after DeNOx cat, linear lambda signal: short circuit to positive
-28EA00	NOx sensor after DeNOx cat, linear lambda signal: short circuit to ground
-28EB00	NOx sensor before DeNOx cat, plausibility: NOx signal dynamically too slow at load-to-overrun transition
-28EC00	Exhaust pressure sensor before turbine, plausibility: exhaust pressure before turbine not plausible against ambient pressure during after-run
-28ED00	Boost pressure sensor, plausibility: boost pressure not plausible against exhaust pressure before turbine during after-run
-28EE00	NOx sensor before DeNOx cat, NOx plausibility: NOx signal offset learned value too high
-28EF00	NOx sensor before DeNOx cat, NOx plausibility: NOx signal offset learned value too low
-28F000	NOx sensor after DeNOx cat, NOx plausibility: NOx signal offset learned value too high
-28F100	NOx sensor after DeNOx cat, NOx plausibility: NOx signal offset learned value too low
+28E700	NOx sensor after DeNOx catalytic converter, binary lambda signal: short circuit to positive
+28E800	NOx sensor after DeNOx catalytic converter, binary lambda signal: short circuit to ground
+28E900	NOx sensor after DeNOx catalytic converter, linear lambda signal: short circuit to positive
+28EA00	NOx sensor after DeNOx catalytic converter, linear lambda signal: short circuit to ground
+28EB00	NOx sensor before DeNOx catalytic converter, plausibility: NOx signal dynamically too slow at load-to-overrun transition
+28EC00	Exhaust pressure sensor before turbine, plausibility: exhaust pressure before turbine implausible compared with ambient pressure during after-run
+28ED00	Boost pressure sensor, plausibility: boost pressure implausible compared with exhaust pressure before turbine during after-run
+28EE00	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx signal offset learned value too high
+28EF00	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx signal offset learned value too low
+28F000	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx signal offset learned value too high
+28F100	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx signal offset learned value too low
 28F200	Clutch, plausibility (Layer_CLTPRTS1): transmittable torque too low, clutch slightly damaged
 28F300	Clutch, plausibility (Layer_CLTPRTS2): transmittable torque too low, clutch damaged
 28F400	Clutch, plausibility (Layer_CLTPRTS3): transmittable torque too low, clutch severely damaged
-28F500	DDE control unit internal (MoCSOPErrNoChk): hardware error, shutoff path test or injector activation not plausible
+28F500	DDE control unit internal (MoCSOPErrNoChk): hardware error, shutoff path test or injector activation implausible
 28F600	DDE control unit internal (MoFTraDXCCpl): acceleration-based torque monitoring, all-wheel drive detection in EEPROM faulty
 28F700	DDE control unit internal (MoFTraTypVehCpl): acceleration-based torque monitoring, vehicle type detection in EEPROM faulty
-28F800	DDE control unit internal (CAN-Bus): CAN-Controller defekt
-28F900	DDE control unit internal (FlexRay): FlexRay-Controller defekt
+28F800	DDE control unit internal (CAN-Bus): CAN controller defective
+28F900	DDE control unit internal (FlexRay): FlexRay controller defective
 28FA00	Oil level sensor, signal: electrically defective
 28FB00	Oil level sensor, plausibility: oil level
-28FC00	Oil level sensor, plausibility: Oltemperatur
-28FD00	Oltemperatursensor, signal: electrically defective
-28FE00	Oltemperatursensor, plausibility: Oltemperatur
-28FF00	Oil condition sensor, signal: Olniveau defekt
+28FC00	Oil level sensor, plausibility: oil temperature
+28FD00	Oil temperature sensor, signal: electrically defective
+28FE00	Oil temperature sensor, plausibility: oil temperature
+28FF00	Oil condition sensor, signal: oil level defective
 290000	Oil condition sensor, plausibility: oil level
-290100	Oil condition sensor, signal: Olqualitat defekt
-290200	Oil condition sensor, plausibility: Olqualitat
-290300	Oil condition sensor, signal: Oltemperatur defekt
-290400	Oil condition sensor, plausibility: Oltemperatur
+290100	Oil condition sensor, signal: oil quality defective
+290200	Oil condition sensor, plausibility: oil quality
+290300	Oil condition sensor, signal: oil temperature defective
+290400	Oil condition sensor, plausibility: oil temperature
 290500	Terminal 15.3, signal: short circuit to positive (terminal 15.3 status on while terminal 15 off)
 290600	Terminal 15.3, signal: open circuit or short circuit to ground (terminal 15.3 status off while terminal 15 on)
 290700	Transmission speed sensor, plausibility: difference to engine speed too high
-290800	Rail pressure control mode, plausibility: unwanted changeover from CPC (coupled pressure/volume control) to volume control detected
+290800	Rail pressure control mode, plausibility: unwanted CPC changeover (coupled pressure/volume control) to volume control detected
 290900	Air system, air to EGR mass flow plausibility: measured air mass too high compared with calculated air mass
 290A00	Air system, air to EGR mass flow plausibility: measured air mass too high compared with calculated air mass and high boost pressure deviation
 290B00	Air system, air to EGR mass flow plausibility: measured air mass too low compared with calculated air mass
@@ -939,7 +939,7 @@
 292500	Boost pressure actuator (VNT), position sensor or status line: open circuit or short circuit to positive
 292600	Boost pressure actuator (VNT), position sensor or status line: open circuit or short circuit to ground or signal faulty
 292700	Reductant active tank level: active tank is empty
-292800	Reductant passive tank level sensor, plausibility: continuously measured level not plausible against calculated value
+292800	Reductant passive tank level sensor, plausibility: continuously measured level implausible compared with calculated value
 292900	Reductant active tank delivery cup heater: heater circuit short circuit
 292A00	Reductant active tank heater: heater circuit short circuit
 292B00	Reductant active tank temperature sensor, signal: tank temperature signal offset outside permitted range
@@ -966,17 +966,17 @@
 294400	Reductant active tank delivery cup heater, control: short circuit to ground
 294500	Reductant active tank delivery cup heater diagnosis, signal: short circuit to positive
 294600	Reductant active tank delivery cup heater diagnosis, signal: open circuit or short circuit to ground
-294A00	NOx sensor before DeNOx cat, plausibility: NOx signal dynamically too slow at load-to-overrun transition (OBD-DIUMPR update)
-294B00	NOx sensor before DeNOx cat, heater plausibility: sensor temperature too low after heat-up phase
-294C00	NOx sensor after DeNOx cat, NOx plausibility: corrected NOx signal offset too high
-294D00	NOx sensor after DeNOx cat, NOx plausibility: corrected NOx signal offset too low
-294E00	NOx sensor after DeNOx cat, heater plausibility: sensor temperature too low after heat-up phase
-294F00	NOx sensor after DeNOx cat, NOx plausibility: mean NOx concentration not plausible against NOx signal before DeNOx cat at load change
-295000	NOx sensor after DeNOx cat, NOx plausibility: required NOx signal change not plausible against NOx signal before DeNOx cat at load change
+294A00	NOx sensor before DeNOx catalytic converter, plausibility: NOx signal dynamically too slow at load-to-overrun transition (OBD-DIUMPR update)
+294B00	NOx sensor before DeNOx catalytic converter, heater plausibility: sensor temperature too low after heat-up phase
+294C00	NOx sensor after DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too high
+294D00	NOx sensor after DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too low
+294E00	NOx sensor after DeNOx catalytic converter, heater plausibility: sensor temperature too low after heat-up phase
+294F00	NOx sensor after DeNOx catalytic converter, NOx plausibility: mean NOx concentration implausible compared with NOx signal before DeNOx catalytic converter at load change
+295000	NOx sensor after DeNOx catalytic converter, NOx plausibility: required NOx signal change implausible compared with NOx signal before DeNOx catalytic converter at load change
 295100	DDE control unit internal (TECUSPIErr): control unit temperature sensor (LM71) defective
 295200	Reductant supply pump: warm-up phase not completed successfully
 295300	Reductant pressure control, plausibility: reductant pressure too high
-295400	Reductant dosing, enable: exhaust temperature sensor before SCR cat and after cat failed
+295400	Reductant dosing, enable: exhaust temperature sensor before SCR cat and after catalytic converter failed
 295500	Reductant supply pump: pump motor speed implausible
 295700	Reductant transfer unit: transfer pump speed too low
 295800	Reductant tank level: maximum permitted remaining range during shutdown scenario reached (fuel level too low)
@@ -984,7 +984,7 @@
 295E00	Fuel level sensor 1, signal: open circuit or short circuit to ground
 295F00	Fuel level sensor 2, signal: short circuit to positive
 296000	Fuel level sensor 2, signal: open circuit or short circuit to ground
-296100	Exhaust temperature sensor before DeNOx cat, plausibility: difference between measured and calculated exhaust temperature too high
+296100	Exhaust temperature sensor before DeNOx catalytic converter, plausibility: difference between measured and calculated exhaust temperature too high
 296200	SWT tamper protection: speed limitation stage 1
 296300	SWT tamper protection: speed limitation stage 2
 296400	SWT tamper protection: speed limitation
@@ -1040,18 +1040,18 @@
 29A500	Boost pressure actuator (VNT), position control: boost pressure actuator (VNT) closed too far/negative control deviation
 29A600	Boost pressure actuator (VNT) position, short-term drift: position deviation too high (current/last driving cycle)
 29A700	EGR cooler, plausibility: reduced cooler efficiency
-29A800	Rail pressure plausibility, volume controlled: volume control valve actuating value during overrun not plausible
+29A800	Rail pressure plausibility, volume controlled: volume control valve actuating value during overrun implausible
 29A900	Swirl flap actuator: mechanically defective (end stop position implausible)
-29AA00	Oxygen sensor after cat, plausibility: sensor signal dynamics at lean-to-rich transition implausible
+29AA00	Oxygen sensor after catalytic converter, plausibility: sensor signal dynamics at lean-to-rich transition implausible
 29AB00	Oxygen sensor, plausibility: sensor signal dynamics at lean-to-rich transition implausible
 29AC00	Pre-supply pump relay, control: open circuit
 29AD00	Pre-supply pump relay, control: output stage overtemperature
 29AE00	Pre-supply pump relay, control: short circuit to positive
 29AF00	Pre-supply pump relay, control: short circuit to ground
 29B500	Battery condition detection (Layer_BZEBTDFK): battery defective
-29E700	Neutral gear sensor, Plausibilitat (Layer_NGPLAUS): Nullgangsensor defekt
-29E800	NOx sensor before DeNOx cat, NOx plausibility: corrected NOx signal offset too high
-29E900	NOx sensor before DeNOx cat, NOx plausibility: corrected NOx signal offset too low
+29E700	Neutral gear sensor, plausibility (Layer_NGPLAUS): zero gear sensor defective
+29E800	NOx sensor before DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too high
+29E900	NOx sensor before DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too low
 29EA00	Charge air cooler, plausibility: cooler efficiency too low
 29EB00	EGR cooling, plausibility: EGR cooler bypass flap defective or cooler efficiency too low
 29EC00	Rail pressure plausibility, volume controlled: rail pressure overshoot (hysteresis behaviour)
@@ -1072,10 +1072,10 @@
 29FC00	Reductant tank level, warning scenario: warning stage 2 (remaining range displayed)
 29FD00	Reductant tank level, warning scenario: warning stage 3 (maximum remaining range reached)
 2A0500	Reductant passive tank level: passive tank is empty
-2A0600	Reductant transfer unit: Fordermenge unplausibel niedrig
+2A0600	Reductant transfer unit: delivery quantity implausibly low
 2A0700	Battery condition detection (Layer_BZETE): deep discharge
 2A0800	Dummy fault 2: not used
-2A0900	Intelligent battery sensor (Layer_IBSNPL): IBS not plausible
+2A0900	Intelligent battery sensor (Layer_IBSNPL): IBS implausible
 2A0A00	Intelligent battery sensor (Layer_IBSWUOP): terminal 15 wake-up line open circuit
 2A0B00	Intelligent battery sensor (Layer_IBSWUSC): terminal 15 wake-up line short circuit
 2A0C00	Intelligent starter-generator cluster: coding missing
@@ -1137,8 +1137,8 @@
 2A6000	Mass air flow sensor supply voltage: voltage outside permitted range
 2A6400	Mass air flow sensor, drift compensation: signal deviation too high at idle
 2A6500	Mass air flow sensor, drift compensation: signal deviation too high at full load
-2A6600	Glow plug control unit, Fertigungsmodus aktiv: Gluhen deaktiviert
-2A6700	Reductant transfer unit: Fordermenge unplausibel hoch
+2A6600	Glow plug control unit, production mode active: glow function deactivated
+2A6700	Reductant transfer unit: delivery quantity implausibly high
 2A6800	Smooth running controller cylinder 1: correction quantity outside permitted range
 2A6900	Smooth running controller cylinder 5: correction quantity outside permitted range
 2A6A00	Smooth running controller cylinder 3: correction quantity outside permitted range
@@ -1149,22 +1149,22 @@
 2A6F00	Reductant pressure line heater, control: heater circuit short circuit
 2A7000	Reductant delivery module heater, control: heater circuit open
 2A7100	Reductant delivery module heater, control: heater circuit short circuit
-2A7200	NOx sensor before DeNOx cat, lambda plausibility: sensor signal dynamics implausible
-2A7300	NOx sensor after DeNOx cat, lambda plausibility: sensor signal dynamics implausible
-2A7400	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly high (at full load)
-2A7500	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly high (at full load)
-2A7600	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly high (during overrun)
-2A7700	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly high (during overrun)
-2A7800	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly high (at part load)
-2A7900	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly high (at part load)
-2A7A00	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly low (at full load)
-2A7B00	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly low (at full load)
-2A7C00	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly low (during overrun)
-2A7D00	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly low (during overrun)
-2A7E00	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly low (at part load)
-2A7F00	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly low (at part load)
-2A8000	NOx sensor before DeNOx cat, plausibility: sensor self-diagnosis drift detection (during overrun)
-2A8100	NOx sensor after DeNOx cat, plausibility: sensor self-diagnosis drift detection (during overrun)
+2A7200	NOx sensor before DeNOx catalytic converter, lambda plausibility: sensor signal dynamics implausible
+2A7300	NOx sensor after DeNOx catalytic converter, lambda plausibility: sensor signal dynamics implausible
+2A7400	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at full load)
+2A7500	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at full load)
+2A7600	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (during overrun)
+2A7700	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (during overrun)
+2A7800	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at part load)
+2A7900	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at part load)
+2A7A00	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at full load)
+2A7B00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at full load)
+2A7C00	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (during overrun)
+2A7D00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (during overrun)
+2A7E00	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at part load)
+2A7F00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at part load)
+2A8000	NOx sensor before DeNOx catalytic converter, plausibility: sensor self-diagnosis drift detection (during overrun)
+2A8100	NOx sensor after DeNOx catalytic converter, plausibility: sensor self-diagnosis drift detection (during overrun)
 2A8200	Post-injection, plausibility: post-injection 2 does not burn completely (exhaust temperature change during cat heating too low)
 2A8300	EGR control, dynamics: slow response of air mass decrease on negative air mass gradient
 2A8400	EGR control, dynamics: slow response of air mass increase on positive air mass gradient
@@ -1172,14 +1172,14 @@
 2A8600	EGR rate control, dynamics: slow response of EGR rate increase on positive EGR rate gradient
 2A8700	Smooth running controller, function: maximum time exceeded until control active
 2A8800	Engine auto start/stop MSA (Layer_MSASTARTVERZ): speed build-up too slow on MSA start or driver absence detected during starting
-2A8900	Engine auto start/stop MSA (Layer_STARTTIMEOUT): starting system not activated or impermissibly long MSA start time
+2A8900	Engine auto start/stop MSA (Layer_STARTTIMEOUT): starting system not activated or excessively long MSA start time
 2A8A00	Shift point: adjustment
-2A8B00	DDE control unit internal (AccMonAccPedErr): Fahrerwunschmoment Ebene 1 grosser als in Ebene 2
+2A8B00	DDE control unit internal (AccMonAccPedErr): driver request torque level 1 greater than in level 2
 2A8C00	Vehicle configuration self-detection status, plausibility: BCU and PCU learned at the same time
 2A8D00	Injectors, zero quantity: injector opens too early
 2A8E00	Message (ST_GEN_LIN, 0x15, LIN): message from alternator failed
 2A9100	LIN bus, communication: no messages received from alternator
-2A9200	Rail pressure plausibility, volume controlled: volume control valve actuating value at idle not plausible
+2A9200	Rail pressure plausibility, volume controlled: volume control valve actuating value at idle implausible
 2A9300	Supply voltage 4: short circuit to positive
 2A9400	Supply voltage 4: short circuit to ground
 2A9500	Supply voltage 5: short circuit to positive
@@ -1193,9 +1193,9 @@
 2A9E00	Switchable piston cooling, control: short circuit to ground
 2A9F00	Thermal oil level sensor, plausibility: oil level
 2AA000	Thermal oil level sensor, signal: no signal
-2AA100	Thermal oil level sensor, signal: unplausibles Signal
-2AA200	Thermal oil level sensor, plausibility: Oltemperatur
-2AA300	Rear axle ratio, plausibility: transmission ratio not plausible against engine control unit configuration
+2AA100	Thermal oil level sensor, signal: implausible signal
+2AA200	Thermal oil level sensor, plausibility: oil temperature
+2AA300	Rear axle ratio, plausibility: transmission ratio implausible compared with engine control unit configuration
 2AA400	Engine auto start/stop MSA (Layer_MSA_KUPP_PLAUS): clutch signals implausible
 2AA500	Alternator, diagnostic feedback: communication error (DDE to LIN node)
 2AA600	Message (IDENT_GEN_LIN, 0x12, LIN): signal(s) in message invalid
@@ -1209,14 +1209,14 @@
 2AAE00	Message (MB_LIN_STATE, 0x2D, LIN): signal(s) in message invalid
 2AAF00	Message (ST_AKKS_LIN, 0x33, LIN): signal(s) in message invalid
 2AB000	Message (MB_LIN_ID_STATE, 0x2E, LIN): message from belt starter-generator SGR failed
-2AB100	Transmission torque intervention, plausibility: momentenerhohender Eingriff unplausibel
-2AB200	Ambient pressure sensor (built into control unit), plausibility: ambient pressure too high (not plausible against pressure before turbine and boost pressure)
-2AB300	Ambient pressure sensor (built into control unit), plausibility: ambient pressure too low (not plausible against pressure before turbine and boost pressure)
-2AB400	Boost pressure sensor, plausibility: boost pressure too high (not plausible against pressure before turbine and ambient pressure)
-2AB500	Boost pressure sensor, plausibility: boost pressure too low (not plausible against pressure before turbine and ambient pressure)
-2AB600	Exhaust pressure sensor before turbine, plausibility: pressure before turbine too high (not plausible against boost pressure and ambient pressure)
-2AB700	Exhaust pressure sensor before turbine, plausibility: pressure before turbine too low (not plausible against boost pressure and ambient pressure)
-2AB800	Pressure sensors, plausibility: pressure before turbine, boost pressure and ambient pressure not plausible relative to each other
+2AB100	Transmission torque intervention, plausibility: torque increasing intervention implausible
+2AB200	Ambient pressure sensor (built into control unit), plausibility: ambient pressure too high (implausible compared with pressure before turbine and boost pressure)
+2AB300	Ambient pressure sensor (built into control unit), plausibility: ambient pressure too low (implausible compared with pressure before turbine and boost pressure)
+2AB400	Boost pressure sensor, plausibility: boost pressure too high (implausible compared with pressure before turbine and ambient pressure)
+2AB500	Boost pressure sensor, plausibility: boost pressure too low (implausible compared with pressure before turbine and ambient pressure)
+2AB600	Exhaust pressure sensor before turbine, plausibility: pressure before turbine too high (implausible compared with boost pressure and ambient pressure)
+2AB700	Exhaust pressure sensor before turbine, plausibility: pressure before turbine too low (implausible compared with boost pressure and ambient pressure)
+2AB800	Pressure sensors, plausibility: pressure before turbine, boost pressure and ambient pressure implausible relative to each other
 2AB900	Glow plug control unit, diagnostic feedback: mixed installation of different glow plug types detected
 2ABA00	Glow plug control unit, diagnostic feedback: requested engine configuration not present in GSG
 2ABB00	VSU voltage stabiliser for vehicle electrical system support, control: open circuit
@@ -1250,8 +1250,8 @@
 2AD900	Automatic transmission oil cooler lines (Layer_GRBX_RP_OT_DMG): overheating and prior damage
 2ADA00	Intelligent starter-generator cluster (Layer_ISGCOMP): calibrated or coded machine type not compatible with program version
 2ADB00	Engine protection, safety concept: engine speed reduction due to implausible acceleration
-2ADC00	Motor-Start-Stop-Automatik MSA (Layer_MSASTARTERREFLEX), Starter: zulassige Maximalzahl aller Reflexstarts (MSA-Starts unter Risiko des Einspurens in den laufenden Motor) erreicht
-2ADD00	Motor-Start-Stop-Automatik MSA (Layer_MSASTARTERTOTAL), Starter: permitted maximum number of all engine starts reached
+2ADC00	Motor start stop-automatic MSA (Layer_MSASTARTERREFLEX), Starter: permissible maximum number of all reflex starts (MSA starts below, risk of engagement while engine is running) reached
+2ADD00	Motor start stop-automatic MSA (Layer_MSASTARTERTOTAL), Starter: permitted maximum number of all engine starts reached
 2ADE00	Rail pressure plausibility: rail pressure too low/positive control deviation during cat heating
 2ADF00	Rail pressure plausibility: rail pressure too high/negative control deviation during cat heating
 2AE000	Rail pressure plausibility, collective entry: rail pressure too high/negative control deviation during cat heating
@@ -1271,7 +1271,7 @@
 2AEE00	EGR control, control deviation: air mass too high/negative control deviation during cat heating
 2AEF00	Throttle actuator, control: short circuit to ground during cat heating
 2AF000	Swirl flap actuator, control: short circuit to ground during cat heating
-2AF100	Montagemodus aktiv: actuator controls disabled
+2AF100	Assembly mode active: actuator controls disabled
 2AF200	EGR valve, plausibility: mechanically defective near closed position during cat heating
 2AF300	EGR valve, plausibility: mechanically defective near open position during cat heating
 2AF400	Low-pressure EGR valve, plausibility: mechanically defective near closed position during cat heating
@@ -1294,7 +1294,7 @@
 2B0500	Combustion position control cylinder 6, control deviation: main combustion too late/negative control deviation
 2B0600	Combustion position control cylinder 2, control deviation: main combustion too late/negative control deviation
 2B0700	Combustion position control cylinder 4, control deviation: main combustion too late/negative control deviation
-2B0800	Temperature sensor 6, plausibility: temperature 6 not plausible against other temperature signals
+2B0800	Temperature sensor 6, plausibility: temperature 6 implausible compared with other temperature signals
 2B0900	Coolant expansion tank shut-off valve, control: open circuit
 2B0A00	Coolant expansion tank shut-off valve, control: output stage overtemperature
 2B0B00	Coolant expansion tank shut-off valve, control: short circuit to positive
@@ -1383,8 +1383,8 @@
 2B5F00	Additional EGR cooler, plausibility: cooler efficiency too low
 2B6000	Additional EGR cooler, plausibility: reduced cooler efficiency
 2B6100	Low-pressure EGR cooler, plausibility: reduced cooler efficiency
-2B6200	NOx sensor before DeNOx cat, plausibility: sensor sensitivity self-diagnosis
-2B6300	NOx sensor after DeNOx cat, plausibility: sensor sensitivity self-diagnosis
+2B6200	NOx sensor before DeNOx catalytic converter, plausibility: sensor sensitivity self-diagnosis
+2B6300	NOx sensor after DeNOx catalytic converter, plausibility: sensor sensitivity self-diagnosis
 2B6400	Boost pressure after low-pressure compressor, control deviation: boost pressure too low/positive control deviation
 2B6500	Boost pressure after low-pressure compressor, control deviation: boost pressure too high/negative control deviation
 2B6600	Boost pressure sensor after low-pressure compressor, range: upper physical limit exceeded
@@ -1410,13 +1410,13 @@
 2B7A00	Oil pressure control valve, plausibility: mechanically defective (oil pressure implausible)
 2B7B00	Oil pressure control, static control deviation: oil pressure too high
 2B7C00	Oil pressure control, static control deviation: oil pressure too low
-2B7D00	Oil pressure sensor, plausibility: oil pressure too high (not plausible against ambient pressure before start)
-2B7E00	Oil pressure sensor, plausibility: oil pressure too low (not plausible against ambient pressure before start)
+2B7D00	Oil pressure sensor, plausibility: oil pressure too high (implausible compared with ambient pressure before start)
+2B7E00	Oil pressure sensor, plausibility: oil pressure too low (implausible compared with ambient pressure before start)
 2B7F00	Oil pressure sensor, plausibility: signal value change too low
 2B8000	Oil pressure system: oil pressure control unstable
-2B8100	NOx sensor before DeNOx cat, NOx plausibility: filtered difference between measured and calculated NOx signal too high
-2B8200	NOx sensor before DeNOx cat, NOx plausibility: filtered difference between measured and calculated NOx signal too low
-2B8300	Reductant dosing, long-term adaptation: adaptation value too high because NOx sensor signal before DeNOx cat too low
+2B8100	NOx sensor before DeNOx catalytic converter, NOx plausibility: filtered difference between measured and calculated NOx signal too high
+2B8200	NOx sensor before DeNOx catalytic converter, NOx plausibility: filtered difference between measured and calculated NOx signal too low
+2B8300	Reductant dosing, long-term adaptation: adaptation value too high because NOx sensor signal before DeNOx catalytic converter too low
 2B8400	Reductant dosing, long-term adaptation: adaptation value too high because of poor reductant quality
 2B8500	EGR control, control deviation: air mass control deviation during cat heating (setpoint differs greatly from normal operation)
 2B8600	EGR rate control, control deviation: EGR rate control deviation during cat heating (setpoint differs greatly from normal operation)
@@ -1446,8 +1446,8 @@
 2B9E00	DFC_PPDsHeatrOnElecErr, particulate sensor: Monitoring of Electric Heater of the Particulate sensor when the heater is on
 2B9F00	DFC_PPDsIDENegUOff, particulate sensor: Monitoring of IDE current for negative deviation
 2BA000	DFC_PPDsSnsrSig, particulate sensor: Fault check to monitor if sensor is not connected
-2BA100	DFC_PPDsTempMeaErr, particulate sensor: Monitoring of maeander temperature
-2BA200	DFC_PPDsTempMeaNPL, particulate sensor: Monitoring of maeander temperature not possible
+2BA100	DFC_PPDsTempMeaErr, particulate sensor: Monitoring of meander temperature
+2BA200	DFC_PPDsTempMeaNPL, particulate sensor: Monitoring of meander temperature not possible
 2BA300	Boost pressure actuator, position control: boost pressure actuator open too far/positive control deviation
 2BA400	Boost pressure actuator, position control: boost pressure actuator closed too far/negative control deviation
 2BA500	Boost pressure actuator (VNT), position control: boost pressure actuator (VNT) open too far/positive control deviation
@@ -1471,7 +1471,7 @@
 2BB700	DFC_PPDsProtnTube, particulate sensor: Fault check to detect protection tube error at particulate sensor control unit
 2BB800	DFC_PPDsSnsrSWIdNPL, particulate sensor: Monitoring of Particulate sensor Software Id
 2BB900	DFC_PPDsSnvtyFac, particulate sensor: Monitoring the sensitivity factor for IDE current
-2BBA00	DFC_PPDsTempMeaStrtNPL, particulate sensor: Monitoring of maeander temperature start not possible
+2BBA00	DFC_PPDsTempMeaStrtNPL, particulate sensor: Monitoring of meander temperature start not possible
 2BBB00	Boost pressure actuator, plausibility: mechanically defective near closed position
 2BBC00	Boost pressure actuator, plausibility: mechanically defective near open position
 2BBD00	Boost pressure actuator (VNT), plausibility: mechanically defective near closed position
@@ -1479,29 +1479,29 @@
 2BBF00	Message (EGSPM_DIAG, 0x249, sensor CAN): message from particulate sensor failed
 2BC000	Message (EGSPM_SIG, 0x250, sensor CAN): message from particulate sensor failed
 2BC100	Sensor CAN bus: control unit disconnected itself from the bus (bus off)
-2BC300	Message (NOx sensor before DeNOx cat, 0x135, sensor CAN): message from NOx sensor before DeNOx cat failed
-2BC500	Message (NOx sensor after DeNOx cat, 0x130, sensor CAN): message from NOx sensor after DeNOx cat failed
-2BC600	Message (CALId-CVN from NOx sensor before DeNOx cat, 0x362, sensor CAN): message from NOx sensor before DeNOx cat failed
-2BC700	Message (CALId-CVN from NOx sensor after DeNOx cat, 0x35B, sensor CAN): message from NOx sensor after DeNOx cat failed
+2BC300	Message (NOx sensor before DeNOx catalytic converter, 0x135, sensor CAN): message from NOx sensor before DeNOx catalytic converter failed
+2BC500	Message (NOx sensor after DeNOx catalytic converter, 0x130, sensor CAN): message from NOx sensor after DeNOx catalytic converter failed
+2BC600	Message (CALId-CVN from NOx sensor before DeNOx catalytic converter, 0x362, sensor CAN): message from NOx sensor before DeNOx catalytic converter failed
+2BC700	Message (CALId-CVN from NOx sensor after DeNOx catalytic converter, 0x35B, sensor CAN): message from NOx sensor after DeNOx catalytic converter failed
 2BC800	NOx sensors, request mode: request numbers implausible
-2BC900	NOx sensor after DeNOx cat, plausibility: wrong sensor fitted
-2BCA00	NOx sensor before DeNOx cat, plausibility: wrong sensor fitted
-2BCB00	NOx sensor after DeNOx cat, plausibility: characteristic correction factor in sensor (slope or offset) outside valid range
-2BCC00	NOx sensor before DeNOx cat, plausibility: characteristic correction factor in sensor (slope or offset) outside valid range
-2BCD00	DFC_GbxPosRngErrtSnsr, reverse and neutral gear sensor: gearbox temperature range check for the temperature signal over slow channel
+2BC900	NOx sensor after DeNOx catalytic converter, plausibility: wrong sensor fitted
+2BCA00	NOx sensor before DeNOx catalytic converter, plausibility: wrong sensor fitted
+2BCB00	NOx sensor after DeNOx catalytic converter, plausibility: characteristic correction factor in sensor (slope or offset) outside valid range
+2BCC00	NOx sensor before DeNOx catalytic converter, plausibility: characteristic correction factor in sensor (slope or offset) outside valid range
+2BCD00	DFC_GbxPosRngErrtSnsr, reverse and neutral gear sensor: transmission temperature range check for the temperature signal over slow channel
 2BCE00	DFC_GbxPosSysErrChkSlowChn, reverse and neutral gear sensor: CRC check error for signals received over slow channel from the SENT driver
-2BCF00	Reductant transfer unit, plausibility: calculated reductant mass implausible against maximum tank level
+2BCF00	Reductant transfer unit, plausibility: calculated reductant mass implausible compared with maximum tank level
 2BD000	Oxygen sensor, plausibility: oxygen storage capacity too low
-2BD100	Oxygen sensor after cat, plausibility: oxygen storage capacity too low
+2BD100	Oxygen sensor after catalytic converter, plausibility: oxygen storage capacity too low
 2BD200	DFC_GbxPosSnsrConnErr, reverse and neutral gear sensor: loose contact check for the temperature sensor
 2BD300	DFC_GbxPosElecErrSCBOLChk, reverse and neutral gear sensor: electrical (SCB/OL) error check for signals received from the SENT driver
 2BD400	DFC_GbxPosElecErrSCGChk, reverse and neutral gear sensor: electrical (SCG) error check for signals received from the SENT driver
 2BD500	DFC_GbxPosFastChnSigDef, reverse and neutral gear sensor: check for signals received over fast channel of the SENT driver
 2BD600	DFC_GbxPosSysErrChkFastChn, reverse and neutral gear sensor: CRC check error for signals received over fast channel from the SENT driver
-2BD700	Segelbetrieb, function: Segeln deaktiviert wegen unplausibler Freigabebedingungen
+2BD700	Coasting operation, function: coasting deactivated due to implausible enable conditions
 2BD800	Coolant circuit changeover valve for low-temperature EGR, plausibility: coolant temperature change (before EGR cooler) after changeover too low
-2BDD00	NOx sensor before DeNOx cat, supply voltage: supply voltage at NOx sensor too low
-2BDE00	NOx sensor after DeNOx cat, supply voltage: supply voltage at NOx sensor too low
+2BDD00	NOx sensor before DeNOx catalytic converter, supply voltage: supply voltage at NOx sensor too low
+2BDE00	NOx sensor after DeNOx catalytic converter, supply voltage: supply voltage at NOx sensor too low
 2BDF00	DFC_Layer_FPCDEfpIntFlt: FPC internal error
 2BE000	DFC_Layer_FPCDEfpOvrTLvl2: overtemperature level 2
 2BE100	DFC_Layer_FPCDEfpOvrTLvl3: overtemperature level 3
@@ -1512,50 +1512,50 @@
 2BE600	DFC_Layer_FPCDiEfpLo: EKP current too low
 2BE700	DFC_Layer_FPCDuEfpHi: EKP voltage too high
 2BE800	Oil pressure system: torque reduction because oil pressure too low
-2BE900	NOx sensor before DeNOx cat, NOx range: upper physical limit exceeded
-2BEA00	NOx sensor after DeNOx cat, NOx range: upper physical limit exceeded
-2BEB00	NOx sensor before DeNOx cat, NOx range: below lower physical limit
-2BEC00	NOx sensor after DeNOx cat, NOx range: below lower physical limit
-2BED00	NOx sensor before DeNOx cat, NOx signal, binary lambda, linear lambda or heater: open circuit
-2BEE00	NOx sensor after DeNOx cat, NOx signal, binary lambda, linear lambda or heater: open circuit
-2BEF00	NOx sensor before DeNOx cat, binary lambda range: upper physical limit exceeded
-2BF000	NOx sensor after DeNOx cat, binary lambda range: upper physical limit exceeded
-2BF100	NOx sensor before DeNOx cat, binary lambda range: below lower physical limit
-2BF200	NOx sensor after DeNOx cat, binary lambda range: below lower physical limit
-2BF300	NOx sensor before DeNOx cat, linear lambda range: upper physical limit exceeded
-2BF400	NOx sensor after DeNOx cat, linear lambda range: upper physical limit exceeded
-2BF500	NOx sensor before DeNOx cat, linear lambda range: below lower physical limit
-2BF600	NOx sensor after DeNOx cat, linear lambda range: below lower physical limit
-2BF700	NOx sensor before DeNOx cat, NOx signal, binary lambda, linear lambda or heater: short circuit
-2BF800	NOx sensor after DeNOx cat, NOx signal, binary lambda, linear lambda or heater: short circuit
+2BE900	NOx sensor before DeNOx catalytic converter, NOx range: upper physical limit exceeded
+2BEA00	NOx sensor after DeNOx catalytic converter, NOx range: upper physical limit exceeded
+2BEB00	NOx sensor before DeNOx catalytic converter, NOx range: below lower physical limit
+2BEC00	NOx sensor after DeNOx catalytic converter, NOx range: below lower physical limit
+2BED00	NOx sensor before DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: open circuit
+2BEE00	NOx sensor after DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: open circuit
+2BEF00	NOx sensor before DeNOx catalytic converter, binary lambda range: upper physical limit exceeded
+2BF000	NOx sensor after DeNOx catalytic converter, binary lambda range: upper physical limit exceeded
+2BF100	NOx sensor before DeNOx catalytic converter, binary lambda range: below lower physical limit
+2BF200	NOx sensor after DeNOx catalytic converter, binary lambda range: below lower physical limit
+2BF300	NOx sensor before DeNOx catalytic converter, linear lambda range: upper physical limit exceeded
+2BF400	NOx sensor after DeNOx catalytic converter, linear lambda range: upper physical limit exceeded
+2BF500	NOx sensor before DeNOx catalytic converter, linear lambda range: below lower physical limit
+2BF600	NOx sensor after DeNOx catalytic converter, linear lambda range: below lower physical limit
+2BF700	NOx sensor before DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: short circuit
+2BF800	NOx sensor after DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: short circuit
 2BF900	DFC_HegnHtrAvlB1S1: Heater diagnosis based on the timer value after diagnosis release for sensor 1
 2BFA00	DFC_HegnHtrAvlB1S2: Heater diagnosis based on the timer value after diagnosis release for sensor 2
 2BFB00	DFC_HegnHtrRdnB1S1: Heater diagnosis based on the timer value after diagnosis release for sensor 1
 2BFC00	DFC_HegnHtrRdnB1S2: Heater diagnosis based on the timer value after diagnosis release for sensor 2
-2BFD00	NOx sensor before DeNOx cat, NOx signal: NOx signal invalid for too long
-2BFE00	NOx sensor after DeNOx cat, NOx signal: NOx signal invalid for too long
+2BFD00	NOx sensor before DeNOx catalytic converter, NOx signal: NOx signal invalid for too long
+2BFE00	NOx sensor after DeNOx catalytic converter, NOx signal: NOx signal invalid for too long
 2BFF00	DFC_HegnNoxDynChkHighB1S1: dynamic response of the sensor signal to slow if error is reported
 2C0000	DFC_HegnNoxDynChkLowB1S1: dynamic response of the sensor signal to slow if error is reported
-2C0100	NOx sensor before DeNOx cat, NOx plausibility: corrected NOx signal offset too high
-2C0200	NOx sensor after DeNOx cat, NOx plausibility: corrected NOx signal offset too high
-2C0300	NOx sensor before DeNOx cat, NOx plausibility: corrected NOx signal offset too low
-2C0400	NOx sensor after DeNOx cat, NOx plausibility: corrected NOx signal offset too low
-2C0500	NOx sensor before DeNOx cat, NOx plausibility: NOx signal offset too high during overrun
-2C0600	NOx sensor after DeNOx cat, NOx plausibility: NOx signal offset too high during overrun
-2C0700	NOx sensor before DeNOx cat, NOx plausibility: NOx signal offset too low
-2C0800	NOx sensor after DeNOx cat, NOx plausibility: NOx signal offset too low
-2C0900	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly high (at full load)
-2C0A00	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly high (at full load)
-2C0B00	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly high (during overrun)
-2C0C00	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly high (during overrun)
-2C0D00	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly high (at part load)
-2C0E00	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly high (at part load)
-2C0F00	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly low (at full load)
-2C1000	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly low (at full load)
-2C1100	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly low (during overrun)
-2C1200	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly low (during overrun)
-2C1300	NOx sensor before DeNOx cat, lambda plausibility: oxygen concentration implausibly low (at part load)
-2C1400	NOx sensor after DeNOx cat, lambda plausibility: oxygen concentration implausibly low (at part load)
+2C0100	NOx sensor before DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too high
+2C0200	NOx sensor after DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too high
+2C0300	NOx sensor before DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too low
+2C0400	NOx sensor after DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too low
+2C0500	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx signal offset too high during overrun
+2C0600	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx signal offset too high during overrun
+2C0700	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx signal offset too low
+2C0800	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx signal offset too low
+2C0900	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at full load)
+2C0A00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at full load)
+2C0B00	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (during overrun)
+2C0C00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (during overrun)
+2C0D00	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at part load)
+2C0E00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at part load)
+2C0F00	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at full load)
+2C1000	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at full load)
+2C1100	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (during overrun)
+2C1200	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (during overrun)
+2C1300	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at part load)
+2C1400	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at part load)
 2C1500	DFC_HegnSnsrSigRdnB1S1: Heater diagnosis based on the timer value after diagnosis release for sensor 1
 2C1600	DFC_HegnSnsrSigRdnB1S2: Heater diagnosis based on the timer value after diagnosis release for sensor 2
 2C1700	DFC_HegnUshtB1S1: Undershoot error detection in NOx sensor 1
@@ -1563,13 +1563,13 @@
 2C1900	DDE control unit internal (AccPedSailMOErr): coasting deactivated due to faulty overrun torque calculation
 2C1A00	DDE control unit internal (rMaxStackCons): User/CSA stack consumption too high
 2C1B00	DDE control unit internal (rMaxStackConsAppl): User/CSA stack consumption too high in application control unit
-2C1C00	Cat heating, plausibility: temperature rise before cat too low during cat heating
-2C1D00	Cat heating, plausibility: temperature rise after cat too low during cat heating
-2C1E00	Injection quantity monitoring (FMO), discrete: quantity error correction above permitted range (lambda and air mass values not plausible against injection quantity)
-2C1F00	Injection quantity monitoring (FMO), discrete: quantity error correction below permitted range (lambda and air mass values not plausible against injection quantity)
-2C2000	NOx sensor before DeNOx cat, plausibility: sensor without self-diagnosis fitted
-2C2100	NOx sensor after DeNOx cat, plausibility: sensor without self-diagnosis fitted
-2C2200	Coolant temperature sensor before EGR cooler, plausibility: coolant temperature before EGR cooler not plausible against coolant temperature
+2C1C00	Cat heating, plausibility: temperature rise before catalytic converter too low during cat heating
+2C1D00	Cat heating, plausibility: temperature rise after catalytic converter too low during cat heating
+2C1E00	Injection quantity monitoring (FMO), discrete: quantity error correction above permitted range (lambda and air mass values implausible compared with injection quantity)
+2C1F00	Injection quantity monitoring (FMO), discrete: quantity error correction below permitted range (lambda and air mass values implausible compared with injection quantity)
+2C2000	NOx sensor before DeNOx catalytic converter, plausibility: sensor without self-diagnosis fitted
+2C2100	NOx sensor after DeNOx catalytic converter, plausibility: sensor without self-diagnosis fitted
+2C2200	Coolant temperature sensor before EGR cooler, plausibility: coolant temperature before EGR cooler implausible compared with coolant temperature
 2C2300	Smooth running controller cylinder 1: injector quantity calibration correction by adaptation outside permitted range
 2C2400	Smooth running controller cylinder 5: injector quantity calibration correction by adaptation outside permitted range
 2C2500	Smooth running controller cylinder 3: injector quantity calibration correction by adaptation outside permitted range
@@ -1580,8 +1580,8 @@
 2C2A00	Coolant temperature sensor before EGR cooler, range: below lower physical limit
 2C2B00	Exhaust temperature sensor after additional EGR cooler, range: upper physical limit exceeded
 2C2C00	Exhaust temperature sensor after additional EGR cooler, range: below lower physical limit
-2C2D00	NOx sensor before DeNOx cat, plausibility: sensor self-diagnosis aborted
-2C2E00	NOx sensor after DeNOx cat, plausibility: sensor self-diagnosis aborted
+2C2D00	NOx sensor before DeNOx catalytic converter, plausibility: sensor self-diagnosis aborted
+2C2E00	NOx sensor after DeNOx catalytic converter, plausibility: sensor self-diagnosis aborted
 2C2F00	DFC_GbxPosLrnEepRdWrErr: Check for EEP read and write errors for Gbx Lever angle Offset
 2C3000	SCR control unit, diagnostic feedback: OBD system fault status
 2C3100	DFC_EGRCPmpDiagGrdKeyErr: Fault code for Diagnostic ground keying Error
@@ -1617,25 +1617,25 @@ CD840A	FA-CAN-Bus: control unit disconnected itself from the bus (bus off)
 CD841F	FlexRay: physical bus error
 CD8420	FlexRay: control unit disconnected itself from the bus (bus off)
 CD8486	A-CAN-Bus: control unit disconnected itself from the bus (bus off)
-CD8487	DDE control unit internal (FlexRay): Aufstarten des FlexRay fehlgeschlagen
+CD8487	DDE control unit internal (FlexRay): start-up of FlexRay failed
 CD8BFF	Diagnosis master test, I14229_ROETst_Netw: network dummy fault memory entry created by diagnostic job
 CD8D01	CCP-CAN-Bus: control unit disconnected itself from the bus (bus off)
 CD8E01	Sensor CAN bus: control unit disconnected itself from the bus (bus off)
 CD9400	Message (RQ_AIC, 0x2F9, FA): signal(s) in message invalid
 CD9401	Message (RQ_AIC, 0x2F9, FA): message from IHKA failed
-CD9402	Message (A_TEMP, 0x2CA, FA): signal(s) in message invalid
-CD9403	Message (A_TEMP, 0x2CA, FA): message from instrument cluster failed
+CD9402	Message (outside temperature, A_TEMP, 0x2CA, FA): signal(s) in message invalid
+CD9403	Message (outside temperature, A_TEMP, 0x2CA, FA): message from instrument cluster failed
 CD9406	Message (AVL_BRTORQ_SUM_ST_PRMSN_IBRK, 43.3.4, FX): error in message (checksum error)
 CD9407	Message (AVL_BRTORQ_SUM_ST_PRMSN_IBRK, 43.3.4, FX): message from transmitting control unit not current (alive counter)
 CD9408	Message (AVL_BRTORQ_SUM_ST_PRMSN_IBRK, 43.3.4, FX): signal(s) in message invalid
 CD9409	Message (AVL_BRTORQ_SUM_ST_PRMSN_IBRK, 43.3.4, FX): message from DSC failed
-CD9410	Message (CODIERUNG_PM, 0x395, FA): signal(s) in message invalid
+CD9410	Message (power management coding, CODIERUNG_PM, 0x395, FA): signal(s) in message invalid
 CD9416	Message (CTR_CRASH_SWO_EKP, 0x135, FA): signal(s) in message invalid
 CD9417	Message (CTR_CRASH_SWO_EKP, 0x135, FA): message from ACSM failed
-CD9418	Control unit system time: message (RELATIVZEIT, 0x328, FA) not received from instrument cluster while bus active
+CD9418	Control unit system time: message (relative time, RELATIVZEIT, 0x328, FA) not received from instrument cluster while bus active
 CD941D	Message (DIAG_OBD_GRB, 0x396, A): signal(s) in message invalid
 CD941E	Message (DIAG_OBD_GRB, 0x396, A): message from transmission control unit failed
-CD9422	Message (FAHRZEUGTYP, 0x388, FA): signal(s) in message invalid
+CD9422	Message (vehicle type, FAHRZEUGTYP, 0x388, FA): signal(s) in message invalid
 CD9423	Message (FLLUPT_GPWSUP, 0x3BE, FA): signal(s) in message invalid
 CD9424	Message (FLLUPT_GPWSUP, 0x3BE, FA): message from CAS failed
 CD9425	Message (DT_GRDT, 0x1AF, A): error in message (checksum error)
@@ -1646,21 +1646,21 @@ CD9429	Message (DT_GRDT, 0x1AF, A): signal(s) in message invalid
 CD942A	Message (DT_GRDT, 0x1AF, FA): signal(s) in message invalid
 CD942B	Message (DT_GRDT, 0x1AF, A): message from transmission control unit failed
 CD942C	Message (DT_GRDT, 0x1AF, FA): message from transmission control unit failed
-CD942D	Message (KLEMMEN, 0x12F, FA): error in message (checksum error)
-CD942E	Message (KLEMMEN, 0x12F, FA): message from transmitting control unit not current (alive counter)
-CD942F	Message (KLEMMEN, 0x12F, FA): signal(s) in message invalid
-CD9430	Message (KLEMMEN, 0x12F, FA): message from CAS failed
-CD9433	Message (KILOMETERSTAND, 0x330, FA): signal(s) in message invalid
-CD9434	Message (KILOMETERSTAND, 0x330, FA): message from instrument cluster failed
-CD9437	Message (RELATIVZEIT, 0x328, FA): signal(s) in message invalid
-CD9438	Message (RELATIVZEIT, 0x328, FA): message from instrument cluster failed
+CD942D	Message (terminals, KLEMMEN, 0x12F, FA): error in message (checksum error)
+CD942E	Message (terminals, KLEMMEN, 0x12F, FA): message from transmitting control unit not current (alive counter)
+CD942F	Message (terminals, KLEMMEN, 0x12F, FA): signal(s) in message invalid
+CD9430	Message (terminals, KLEMMEN, 0x12F, FA): message from CAS failed
+CD9433	Message (mileage, KILOMETERSTAND, 0x330, FA): signal(s) in message invalid
+CD9434	Message (mileage, KILOMETERSTAND, 0x330, FA): message from instrument cluster failed
+CD9437	Message (relative time, RELATIVZEIT, 0x328, FA): signal(s) in message invalid
+CD9438	Message (relative time, RELATIVZEIT, 0x328, FA): message from instrument cluster failed
 CD943D	Message (AVL_RPM_WHL, 46.1.2, FX): error in message (checksum error)
 CD943E	Message (AVL_RPM_WHL, 46.1.2, FX): message from transmitting control unit not current (alive counter)
 CD943F	Message (AVL_RPM_WHL, 46.1.2, FX): message from DSC failed
-CD9445	Message (NOx sensor before DeNOx cat, 0x135, sensor CAN): message from NOx sensor before DeNOx cat failed
+CD9445	Message (NOx sensor before DeNOx catalytic converter, 0x135, sensor CAN): message from NOx sensor before DeNOx catalytic converter failed
 CD9446	NOx sensors, request mode: request numbers implausible
-CD9448	Message (NOx sensor after DeNOx cat, 0x130, sensor CAN): message from NOx sensor after DeNOx cat failed
-CD944D	Message (SLRDI_GLB_FZM, 0x3A5, FA): message from ZGW failed
+CD9448	Message (NOx sensor after DeNOx catalytic converter, 0x130, sensor CAN): message from NOx sensor after DeNOx catalytic converter failed
+CD944D	Message (global sleep readiness FZM, SLRDI_GLB_FZM, 0x3A5, FA): message from ZGW failed
 CD944F	Message (V_VEH, 55.3.4, FX): error in message (checksum error)
 CD9450	Message (V_VEH, 55.3.4, FX): message from transmitting control unit not current (alive counter)
 CD9451	Message (V_VEH, 55.3.4, FX): signal(s) in message invalid
@@ -1671,20 +1671,20 @@ CD9455	Message (ST_STAB_DSC, 47.1.2, FX): signal(s) in message invalid
 CD9456	Message (ST_STAB_DSC, 47.1.2, FX): message from DSC failed
 CD9459	Message (STAT_EKP, 0x335, A): signal(s) in message invalid
 CD945A	Message (STAT_EKP, 0x335, A): message from EKP failed
-CD945B	Message (STAT_GANG_RUECKWAERTS, 0x3B0, FA): signal(s) in message invalid
-CD945C	Message (STAT_GANG_RUECKWAERTS, 0x3B0, FA): message from FRMFA failed
-CD945D	Message (STAT_ZV_KLAPPEN, 0x2FC, FA): signal(s) in message invalid
-CD945E	Message (STAT_ZV_KLAPPEN, 0x2FC, FA): message from CAS failed
+CD945B	Message (reverse gear status, STAT_GANG_RUECKWAERTS, 0x3B0, FA): signal(s) in message invalid
+CD945C	Message (reverse gear status, STAT_GANG_RUECKWAERTS, 0x3B0, FA): message from FRMFA failed
+CD945D	Message (central locking and door/flap status, STAT_ZV_KLAPPEN, 0x2FC, FA): signal(s) in message invalid
+CD945E	Message (central locking and door/flap status, STAT_ZV_KLAPPEN, 0x2FC, FA): message from CAS failed
 CD9465	Message (ST_BLT_CT_SOCCU, 0x297, FA): signal(s) in message invalid
 CD9467	Message (ST_BLT_CT_SOCCU, 0x297, FA): message from ACSM failed
 CD9468	Message (ST_GRB_ECU, 0x39A, A): signal(s) in message invalid
 CD9469	Message (ST_GRB_ECU, 0x39A, FA): signal(s) in message invalid
 CD946A	Message (ST_GRB_ECU, 0x39A, A): message from transmission control unit failed
 CD946B	Message (ST_GRB_ECU, 0x39A, FA): message from transmission control unit failed
-CD947A	Message (UHRZEIT_DATUM, 0x2F8, FA): signal(s) in message invalid
-CD947B	Message (UHRZEIT_DATUM, 0x2F8, FA): message from instrument cluster failed
-CD947D	Message (STAT_ANHAENGER, 0x2E4, FA): signal(s) in message invalid
-CD947F	Message (STAT_ANHAENGER, 0x2E4, FA): message from AHM failed
+CD947A	Message (time/date, UHRZEIT_DATUM, 0x2F8, FA): signal(s) in message invalid
+CD947B	Message (time/date, UHRZEIT_DATUM, 0x2F8, FA): message from instrument cluster failed
+CD947D	Message (trailer status, STAT_ANHAENGER, 0x2E4, FA): signal(s) in message invalid
+CD947F	Message (trailer status, STAT_ANHAENGER, 0x2E4, FA): message from AHM failed
 CD9480	Message (RQ_TORQ_CRSH_DRDY, 58.1.4, FX): error in message (checksum error)
 CD9481	Message (RQ_TORQ_CRSH_DRDY, 58.1.4, FX): message from transmitting control unit not current (alive counter)
 CD9482	Message (RQ_TORQ_CRSH_DRDY, 58.1.4, FX): signal(s) in message invalid
@@ -1721,8 +1721,8 @@ CD94B9	Message (DISP_RPM_ENG_DYNS, 0xF8, A): signal(s) in message invalid
 CD94BA	Message (DISP_RPM_ENG_DYNS, 0xF8, A): message from transmission control unit failed
 CD94BB	Message (AVL_RPM_WHL, 46.1.2, FX): signal(s) in message invalid
 CD94BD	Message (SU_SW_DRDY, 272.4.8, FX): error in message (checksum error)
-CD94BE	Message (FZZSTD, 0x3A0, FA): signal(s) in message invalid
-CD94BF	Message (FZZSTD, 0x3A0, FA): message from JBBF failed
+CD94BE	Message (vehicle condition, FZZSTD, 0x3A0, FA): signal(s) in message invalid
+CD94BF	Message (vehicle condition, FZZSTD, 0x3A0, FA): message from JBBF failed
 CD94C1	Message (V_VEH, 55.3.4, FX): V_VEH_COG signal quality insufficient
 CD94C2	Message (DIAG_OBD_GRB, 0x396, FA): signal(s) in message invalid
 CD94C3	Message (DIAG_OBD_GRB, 0x396, FA): message from transmission control unit failed
@@ -1744,7 +1744,7 @@ CD94D4	Message (ST_VEHSS_PBRK, 0x2DC, FA): signal(s) in message invalid
 CD94D5	Message (ST_VEHSS_PBRK, 0x2DC, FA): message from EMF failed
 CD94D9	Message (SERVICES-ID2=68 electrical consumer request, 0x580-0x5FF, FA): signal(s) in message invalid
 CD94DA	Message (SERVICES-ID2=68 electrical consumer request, 0x580-0x5FF, FA): message from various transmitting control units (DSC, ICM, ...) failed
-CD94DB	Message (FAHRGESTELLNUMMER, 0x380, FA): signal(s) in message invalid
+CD94DB	Message (vehicle identification number, FAHRGESTELLNUMMER, 0x380, FA): signal(s) in message invalid
 CD94DC	Transmission control unit, communication: transmission communication via A-CAN and FA-CAN faulty
 CD94DD	Message (SERVICES-ID2=140 OBD sensor diagnosis status, 0x580-0x5FF, FA): signal(s) in message invalid
 CD94DE	Message (SERVICES-ID2=140 OBD sensor diagnosis status, 0x580-0x5FF, FA): message from various transmitting control units (instrument cluster, ...) failed
@@ -1760,19 +1760,19 @@ CD94E7	Message (AVL_STEA_FTAX, 57.1.2, FX): error in message (checksum error)
 CD94E8	Message (AVL_STEA_FTAX, 57.1.2, FX): message from transmitting control unit not current (alive counter)
 CD94E9	Message (AVL_STEA_FTAX, 57.1.2, FX): signal(s) in message invalid
 CD94EA	Message (AVL_STEA_FTAX, 57.1.2, FX): message from ICM_QL failed
-CD94EB	Message (SLRDI_GLB_FZM, 0x3A5, FA): signal(s) in message invalid
+CD94EB	Message (global sleep readiness FZM, SLRDI_GLB_FZM, 0x3A5, FA): signal(s) in message invalid
 CD94EC	Message (DT_DISP_GRDT, 0x3FD, FA): signal(s) in message invalid
 CD94ED	Message (DT_DISP_GRDT, 0x3FD, FA): message from transmission control unit failed
-CD94EE	Message (AVL_RPM_WHL, 46.1.2, FX): Ist_Drehzahl_Rad_VL signal quality insufficient
-CD94EF	Message (AVL_RPM_WHL, 46.1.2, FX): Ist_Drehzahl_Rad_VR signal quality insufficient
-CD94F0	Message (AVL_RPM_WHL, 46.1.2, FX): Ist_Drehzahl_Rad_HL signal quality insufficient
-CD94F1	Message (AVL_RPM_WHL, 46.1.2, FX): Ist_Drehzahl_Rad_HR signal quality insufficient
-CD94F7	NOx sensor after DeNOx cat, plausibility: wrong sensor fitted
-CD94F8	NOx sensor before DeNOx cat, plausibility: wrong sensor fitted
+CD94EE	Message (AVL_RPM_WHL, 46.1.2, FX): actual wheel speed front left, Ist_Drehzahl_Rad_VL signal quality insufficient
+CD94EF	Message (AVL_RPM_WHL, 46.1.2, FX): actual wheel speed front right, Ist_Drehzahl_Rad_VR signal quality insufficient
+CD94F0	Message (AVL_RPM_WHL, 46.1.2, FX): actual wheel speed rear left, Ist_Drehzahl_Rad_HL signal quality insufficient
+CD94F1	Message (AVL_RPM_WHL, 46.1.2, FX): actual wheel speed rear right, Ist_Drehzahl_Rad_HR signal quality insufficient
+CD94F7	NOx sensor after DeNOx catalytic converter, plausibility: wrong sensor fitted
+CD94F8	NOx sensor before DeNOx catalytic converter, plausibility: wrong sensor fitted
 CD94FC	Message (ST_BLT_CT_SOCCU, 0x297, FA): error in message (checksum error)
 CD94FD	Message (ST_BLT_CT_SOCCU, 0x297, FA): message from transmitting control unit not current (alive counter)
-CD94FF	NOx sensor after DeNOx cat, plausibility: characteristic correction factor in sensor (slope or offset) outside valid range
-CD9500	NOx sensor before DeNOx cat, plausibility: characteristic correction factor in sensor (slope or offset) outside valid range
+CD94FF	NOx sensor after DeNOx catalytic converter, plausibility: characteristic correction factor in sensor (slope or offset) outside valid range
+CD9500	NOx sensor before DeNOx catalytic converter, plausibility: characteristic correction factor in sensor (slope or offset) outside valid range
 CD9501	Message (DIAG_OBD_SCR, 0x3EE, A): signal(s) in message invalid
 CD9502	Message (DIAG_OBD_SCR, 0x3EE, A): message from SCR control unit failed
 CD9503	Message (RQ_PWR_EL_SCR, 0x188, A): signal(s) in message invalid
@@ -1801,8 +1801,8 @@ CD9519	Message (TLT_RW_STEA_FTAX_EFFV, 56.1.2, FX): message from ICM_QL failed
 CD951A	Message (ST_GRB_ECU, 0x39A, A, FA): message or signal error from transmission control unit during undervoltage
 CD951B	Message (AVL_STMOM_DV_ACT_AVL_FORC_GRD, 49.0.2, FX): signal(s) in message invalid
 CD951C	Message (AVL_STMOM_DV_ACT_AVL_FORC_GRD, 49.0.2, FX): message from EPS failed
-CD951D	Message (CALId-CVN from NOx sensor before DeNOx cat, 0x362, sensor CAN): message from NOx sensor before DeNOx cat failed
-CD951E	Message (CALId-CVN from NOx sensor after DeNOx cat, 0x35B, sensor CAN): message from NOx sensor after DeNOx cat failed
+CD951D	Message (CALId-CVN from NOx sensor before DeNOx catalytic converter, 0x362, sensor CAN): message from NOx sensor before DeNOx catalytic converter failed
+CD951E	Message (CALId-CVN from NOx sensor after DeNOx catalytic converter, 0x35B, sensor CAN): message from NOx sensor after DeNOx catalytic converter failed
 CD951F	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX): signal(s) in message invalid during undervoltage
 CD9520	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX): message from DSC failed during undervoltage
 CD9522	Message (SU_SW_DRDY_SU_SW_DRDY_2, 272.4.8, FX): message from ICM_QL failed
@@ -1814,12 +1814,12 @@ CD9527	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX): error in message (checksum 
 CD9528	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX): message from transmitting control unit not current (alive counter)
 CD9529	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX): signal(s) in message invalid
 CD952A	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX): message from LMV (longitudinal torque distribution) failed
-CD952B	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX): Ist_Verteilung_Langsmoment_Vorderachse_Hinterachse signal quality insufficient
+CD952B	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX): actual front/rear axle torque distribution, Ist_Verteilung_Langsmoment_Vorderachse_Hinterachse signal quality insufficient
 CD952C	Message (RQ_WMOM_PT_SUM_STAB_TAR_REPAT_XTRQ_FTAX_BAX, 43.1.4, FX): Soll_Verteilung_Langsmoment_Vorderachse_Hinterachse_Stellglied signal quality insufficient
 CD952D	Message (SU_SW_DRDY_SU_SW_DRDY_2, 272.4.8, FX): signal(s) in message invalid
 CD952E	Message (AVL_STMOM_DV_ACT_AVL_FORC_GRD, 49.0.2, FX): signal(s) in message invalid
 CD952F	Message (AVL_STMOM_DV_ACT_AVL_FORC_GRD, 49.0.2, FX): message from EPS failed
-CD9530	Message (BEDIENUNG_SONDERFUNKTION, 257.4.8, FX): signal(s) in message invalid
+CD9530	Message (special function operation, BEDIENUNG_SONDERFUNKTION, 257.4.8, FX): signal(s) in message invalid
 CD9531	Message (QU_SER_ECBA_BRTORQ_SUM_COOTD, 63.1.4, FX): error in message (checksum error)
 CD9532	Message (QU_SER_ECBA_BRTORQ_SUM_COOTD, 63.1.4, FX): message from transmitting control unit not current (alive counter)
 CD9533	Message (QU_SER_ECBA_BRTORQ_SUM_COOTD, 63.1.4, FX): signal(s) in message invalid
@@ -1834,15 +1834,15 @@ CD953B	Message (ST_RESO_SCRA, 0x8A, FA): signal(s) in message invalid
 CD953C	Message (ST_RESO_SCRA, 0x8A, FA): message from SCR control unit failed
 CD953E	Message (STAT_EKP, 0x335, FA): signal(s) in message invalid
 CD953F	Message (STAT_EKP, 0x335, FA): message from EKP failed
-CD9540	Message (EINHEITEN_BN2020, 252.0.4, FX): signal(s) in message invalid
-CD9541	Message (EINHEITEN_BN2020, 252.0.4, FX): message from instrument cluster failed
+CD9540	Message (units BN2020, EINHEITEN_BN2020, 252.0.4, FX): signal(s) in message invalid
+CD9541	Message (units BN2020, EINHEITEN_BN2020, 252.0.4, FX): message from instrument cluster failed
 CD9542	Message (SERVICES-ID2=246 coasting function frictional connection request, 0x580-0x5FF, FA): signal(s) in message invalid
 CD9543	Message (SERVICES-ID2=246 coasting function frictional connection request, 0x580-0x5FF, FA): message from various transmitting control units (DSC, ICM, IHKA, ...) failed
 CD9544	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX): error in message (checksum error)
 CD9545	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX): message from transmitting control unit not current (alive counter)
 CD9546	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX): signal(s) in message invalid
 CD9547	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX): message from DSC failed
-CD9548	Message (SLRDI_GLB_FZM, 0x3A5, FA): signal (CTR_SLRDI_GLB) in message invalid
+CD9548	Message (global sleep readiness FZM, SLRDI_GLB_FZM, 0x3A5, FA): signal (CTR_SLRDI_GLB) in message invalid
 CD9549	Message (SERVICES-ID2=19 MSA function request, 0x598, FA): message from transmitting control unit (EGS_EL) failed
 CD954A	Message (SERVICES-ID2=19 MSA function request, 0x5F8, FA): message from transmitting control unit (IHKA) failed
 CD954B	Message (ST_MUE_DRDY, 53.1.4, FX): error in message (checksum error)

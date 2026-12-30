@@ -1,4 +1,4 @@
-024200	Energiesparmode aktiv
+024200	Energy saving mode active
 024208	Coding: control unit is not coded
 024209	Coding: error occurred during coding data transaction
 02420A	Coding: coding data signature invalid
@@ -13,12 +13,12 @@
 805E06	Accent light: binning open circuit
 805E07	Accent light: temperature sensor open circuit
 805E08	Accent light: string voltage below setpoint
-805E0A	Akzentleuchte: Strangstrom grosser als Sollwert
+805E0A	Accent light: phase current greater than setpoint
 805E0B	Accent light: string open circuit
 805E0C	Accent light: overtemperature 2 (shutdown)
 805E0D	Accent light: string voltage above setpoint
-805E0E	Schrittmotortreiber Leuchtweitenregulierung: Low-Voltage-Warning (Warnung)
-805E0F	Schrittmotortreiber Leuchtweitenregulierung: High-Voltage-Warning (Warnung)
+805E0E	Stepper motor driver headlight range control: Low-Voltage-Warning (warning)
+805E0F	Stepper motor driver headlight range control: High-Voltage-Warning (warning)
 805E10	Turn indicator: binning error
 805E11	Turn indicator: teach-in error
 805E12	Turn indicator: binning short circuit
@@ -26,12 +26,12 @@
 805E16	Turn indicator: binning open circuit
 805E17	Turn indicator: temperature sensor open circuit
 805E18	Turn indicator: string voltage below setpoint
-805E1A	Fahrtrichtungsanzeiger: Strangstrom grosser als Sollwert
+805E1A	Turn indicator: phase current greater than setpoint
 805E1B	Turn indicator: string open circuit
 805E1C	Turn indicator: overtemperature 2 (shutdown)
 805E1D	Turn indicator: string voltage above setpoint
-805E1E	Schrittmotortreiber Kurvenlicht: low-voltage warning
-805E1F	Schrittmotortreiber Kurvenlicht: high-voltage warning
+805E1E	Stepper motor driver cornering light: low-voltage warning
+805E1F	Stepper motor driver cornering light: high-voltage warning
 805E20	Side marker light: binning error
 805E21	Side marker light: teach-in error
 805E22	Side marker light: binning short circuit
@@ -39,27 +39,27 @@
 805E26	Side marker light: binning open circuit
 805E27	Side marker light: temperature sensor open circuit
 805E28	Side marker light: string voltage below setpoint
-805E2A	Seitenmarkierungsleuchte: Strangstrom grosser als Sollwert
+805E2A	Side marker lamp: phase current greater than setpoint
 805E2B	Side marker light: string open circuit
 805E2C	Side marker light: overtemperature 2 (shutdown)
 805E2D	Side marker light: string voltage above setpoint
-805E2E	Schrittmotortreiber BlendfreiesFernlicht: low-voltage warning
-805E2F	Schrittmotortreiber BlendfreiesFernlicht: high-voltage warning
+805E2E	Stepper motor driver glare free high beam: low-voltage warning
+805E2F	Stepper motor driver glare free high beam: high-voltage warning
 805E30	Daytime running light: binning error
 805E31	Daytime running light: teach-in error
-805E32	Tagfahrlicht: Funktion defekt
+805E32	Daytime running light: function defective
 805E33	Daytime running light: binning short circuit
 805E36	Daytime running light: temperature sensor short circuit
 805E37	Daytime running light: binning open circuit
 805E38	Daytime running light: temperature sensor open circuit
 805E39	Daytime running light: string voltage below setpoint
-805E3A	Tagfahrlicht: Strangstrom kleiner als Sollwert
-805E3B	Tagfahrlicht: Strangstrom grosser als Sollwert
+805E3A	Daytime running light: phase current less than setpoint
+805E3B	Daytime running light: phase current greater than setpoint
 805E3C	Daytime running light: string open circuit
 805E3D	Daytime running light: overtemperature 2 (shutdown)
 805E3E	Daytime running light: string voltage above setpoint
-805E3F	FUSI Fehler Blinken
-805E40	Plausibilisierungsfehler Blinken
+805E3F	FUSI fault turn signal
+805E40	Plausibility check fault turn signal
 805E41	Actuator motor, glare-free high beam: short circuit at winding 1
 805E42	Actuator motor, glare-free high beam: short circuit at winding 1 to ground
 805E43	Actuator motor, glare-free high beam: short circuit at winding 1 to positive
@@ -87,61 +87,61 @@
 805E59	Actuator motor, headlight levelling: open circuit at winding 1
 805E5A	Actuator motor, headlight levelling: open circuit at winding 2
 805E5B	Actuator motor, headlight levelling: overtemperature (shutdown)
-805E61	DWA Blinken: Funktion defekt
-805E63	Fernlicht/Lichthupe: Funktion defekt
-805E64	Fernlichtblinken: Funktion defekt
-805E65	Follow Me Home: Funktion defekt
-805E66	Panik Blinken: Funktion defekt
-805E67	Parklicht: Funktion defekt
-805E69	Remote Light: Funktion defekt
-805E6B	Standlicht: Funktion defekt
-805E6C	Uberfallalarm: Funktion defekt
-805E6E	Welcome Light: Funktion defekt
+805E61	DWA turn signal: function defective
+805E63	High beam/headlight flasher: function defective
+805E64	High beam flashing: function defective
+805E65	Follow Me Home: function defective
+805E66	Panic turn signal: function defective
+805E67	Parking light: function defective
+805E69	Remote Light: function defective
+805E6B	Side light: function defective
+805E6C	Hold-up alarm: function defective
+805E6E	Welcome Light: function defective
 805E70	Overvoltage detected
 805E71	Undervoltage detected
-805E72	Steuergerat: Temperatursensor defekt
-805E73	Steuergerat: Ubertemperatur 2
-805E75	Verbauorterkennung unplausibel
-805E77	Kurvenlicht: Schrittverlustgrenze uberschritten
-805E78	LEDs nicht eingelernt
-805E79	BFL: Notprogramm
-805E7A	BFL: Sensorflanke fehlt
-805E7B	BFL-Antrieb: Schrittverlustgrenze uberschritten
-805E7C	Funktion Tagfahrlicht: Fremdfehler
-805E7D	Kurvenlicht: Notprogramm
-805E7E	Kurvenlicht: Sensorflanke fehlt
+805E72	Control unit: temperature sensor defective
+805E73	Control unit: overtemperature 2
+805E75	Installation location detection implausible
+805E77	Cornering light: step loss limit exceeded
+805E78	LEDs not taught in
+805E79	BFL: emergency program
+805E7A	BFL: sensor edge missing
+805E7B	BFL drive: step loss limit exceeded
+805E7C	Function daytime running light: external fault
+805E7D	Cornering light: emergency program
+805E7E	Cornering light: sensor edge missing
 805E7F	Sensors: overvoltage detected
 805E80	Sensors: undervoltage detected
-805E81	Sensorversorgung: Storimpulse
-805E82	Schrittmotortreiber: undervoltage detected
-805E83	Schrittmotortreiber: overvoltage detected
-805E84	LIN defekt
-805E8B	LED Einlernvorgang: FRAZ_SYNC inaktiv
-805E8C	LED Einlernvorgang: Maximale Zeit ereicht
-805E8D	LED Einlernvorgang: Codierte Ausgangsspannung am LED-DC/DC Converter nicht einstellbar
-805E8E	LED Einlernvorgang: Codierte Ausgangsspannung am TFL-DC/DC Converter nicht einstellbar
-805E8F	LED Einlernvorgang: Codierter Ausgangsstrom am TFL-DC/DC Converter nicht einstellbar
-805E90	LED Einlernvorgang: Berechnete PWM unplausibel
-805E91	Spannungsversorgung LED-DC/DC-Wandler gestort
-805E92	Spannungsversorgung TFL-DC/DC-Wandler gestort
+805E81	Sensor supply: interference pulses
+805E82	Stepper motor driver: undervoltage detected
+805E83	Stepper motor driver: overvoltage detected
+805E84	LIN defective
+805E8B	LED teach-in process: FRAZ_SYNC inactive
+805E8C	LED teach-in process: maximum time reached
+805E8D	LED teach-in process: coded output voltage at LED DC/DC converter not adjustable
+805E8E	LED teach-in process: coded output voltage at TFL DC/DC converter not adjustable
+805E8F	LED teach-in process: coded output current at TFL DC/DC converter not adjustable
+805E90	LED teach-in process: calculated PWM implausible
+805E91	Power supply LED-DC/DC converter faulty
+805E92	Power supply TFL-DC/DC converter faulty
 D98514	B2-CAN Control Module Bus OFF
 D98BFF	Dummy fault memory entry in network fault range, for test purposes only
-D99400	Message (Blinken): timeout
-D99401	Botschaft (Steuerung_Licht_aussen 2): Timeout
-D99402	Botschaft (Steuerung_Licht_aussen): Timeout
-D9AC00	Signal (Status_Blinken): ungultig
-D9AC01	Signal (Alive_Steuerung_Licht_Aussen_2): ungultig
-D9AC02	Signal (CRC_Steuerung_Licht_Aussen_2): ungultig
-D9AC05	Signal (Steuerung_Lichtverteilung_Fahrlicht_rechts): ungultig
-D9AC06	Signal (Steuerung_Modus_Funktion_Sonderblinken): ungultig
-D9AC07	Signal (Steuerung_Phase_Funktion_Sonderblinken): ungultig
-D9AC08	Signal (Steuerung_Funktion_Begrussungslicht): ungultig
-D9AC09	Signal (Steuerung_Funktion_Heimleuchten): ungultig
-D9AC0A	Signal (Steuerung_Funktion_Parklicht): ungultig
-D9AC0B	Signal (Steuerung_Funktion_Remote-Light): ungultig
-D9AC0C	Signal (Steuerung_Funktion_Standlicht): ungultig
-D9AC0D	Signal (Steuerung_Funktion_Tagfahrlicht): ungultig
-D9AC0E	Signal (Steuerung_Helligkeitswert_Licht_Aussen): ungultig
-D9AC0F	Signal (Status_Blinken_STOP): ungultig
-D9AC10	Signal (Takt_Blinken): ungultig
+D99400	Message (turn signal flashing, Blinken): timeout
+D99401	Message (exterior light control 2, Steuerung_Licht_aussen 2): Timeout
+D99402	Message (exterior light control, Steuerung_Licht_aussen): Timeout
+D9AC00	Signal (turn signal flashing status, Status_Blinken): invalid
+D9AC01	Signal (exterior light control alive counter 2, Alive_Steuerung_Licht_Aussen_2): invalid
+D9AC02	Signal (exterior light control CRC 2, CRC_Steuerung_Licht_Aussen_2): invalid
+D9AC05	Signal (right driving light distribution control, Steuerung_Lichtverteilung_Fahrlicht_rechts): invalid
+D9AC06	Signal (special flashing function mode control, Steuerung_Modus_Funktion_Sonderblinken): invalid
+D9AC07	Signal (special flashing function phase control, Steuerung_Phase_Funktion_Sonderblinken): invalid
+D9AC08	Signal (welcome light function control, Steuerung_Funktion_Begrussungslicht): invalid
+D9AC09	Signal (follow-me-home light function control, Steuerung_Funktion_Heimleuchten): invalid
+D9AC0A	Signal (parking light function control, Steuerung_Funktion_Parklicht): invalid
+D9AC0B	Signal (remote light function control, Steuerung_Funktion_Remote-Light): invalid
+D9AC0C	Signal (side light function control, Steuerung_Funktion_Standlicht): invalid
+D9AC0D	Signal (daytime running light function control, Steuerung_Funktion_Tagfahrlicht): invalid
+D9AC0E	Signal (exterior light brightness value control, Steuerung_Helligkeitswert_Licht_Aussen): invalid
+D9AC0F	Signal (turn signal flashing STOP status, Status_Blinken_STOP): invalid
+D9AC10	Signal (turn signal flashing cycle, Takt_Blinken): invalid
 FFFFFF	Unknown fault location

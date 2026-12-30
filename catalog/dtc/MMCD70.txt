@@ -1,10 +1,10 @@
-009D48	Fehler Mechanik laden
-009D49	Fehler Mechanik entladen
-009D4A	Fehler Mechanik Elevator
-009D4B	Fehler Eject
-00D54E	Fehler Light_Not_Off
-00D550	Fehler Ring Diagnose
-00D551	Fehler Unlock_Long
-00D552	Fehler Temp_Shut_Down
-00D553	Fehler MOST Channel
+009D48	Fault mechanism loading
+009D49	Fault in unloading mechanism
+009D4A	Fault mechanism elevator
+009D4B	Fault eject
+00D54E	Fault Light_Not_Off
+00D550	Fault ring diagnosis
+00D551	Fault Unlock_Long
+00D552	Fault Temp_Shut_Down
+00D553	Fault MOST channel
 00FFFF	Unknown fault location

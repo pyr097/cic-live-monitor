@@ -1,4 +1,4 @@
-000000	not bedatet 0000 fault
+000000	not parameterised 0000 fault
 0029CC	misfire, several cylinders
 0029CD	misfire, Cylinder 1
 0029CE	misfire, barrel 2
@@ -34,12 +34,12 @@
 002A2E	mixture control
 002A2F	mixture control 2
 002A30	Valvetronic, eccentric shaft sensor: Power supply
-002A31	Valvetronic, eccentric shaft sensor: Leadership
-002A32	Valvetronic, Exzenterwellensensor reference
-002A33	Valvetronic, eccentric shaft sensor: Leadership
-002A34	Valvetronic, Exzenterwellensensor reference
-002A35	Valvetronic, eccentric shaft sensor: Leadership
-002A36	Valvetronic, Exzenterwellensensor reference
+002A31	Valvetronic, eccentric shaft sensor: guide
+002A32	Valvetronic, eccentric shaft sensor reference
+002A33	Valvetronic, eccentric shaft sensor: guide
+002A34	Valvetronic, eccentric shaft sensor reference
+002A35	Valvetronic, eccentric shaft sensor: guide
+002A36	Valvetronic, eccentric shaft sensor reference
 002A37	Valvetronic, eccentric shaft sensor: Plausibility
 002A38	Valvetronic servomotor: binding or open circuit
 002A39	Valvetronic, adjustment
@@ -62,15 +62,15 @@
 002A85	outlet VANOS, control
 002A87	outlet VANOS, mechanics
 002A94	crankshaft sensor signal
-002A95	crankshaft sensor, synchronization
+002A95	crankshaft sensor, synchronisation
 002A96	crankshaft sensor tooth error
 002A97	crankshaft sensor gap error
 002A98	crankshaft - intake camshaft, correlation
 002A99	Crankshaft - exhaust, correlation
 002A9A	inlet camshaft sensor, signal
 002A9B	camshaft sensor outlet signal
-002A9E	intake camshaft sensor, synchonisation
-002A9F	camshaft sensor outlet synchronization
+002A9E	intake camshaft sensor, synchronisation
+002A9F	camshaft sensor outlet synchronisation
 002AA0	inlet camshaft sensor, signal
 002AA1	camshaft sensor outlet signal
 002AA2	intake camshaft sensor, gap loss
@@ -96,54 +96,54 @@
 002AE0	idling control at cold start, plausibility
 002AE1	power consumption at idle too high
 002AE4	engine ventilation heating relay control
-002C24	lambda probe upstream of the catalyst, swapped
-002C27	lambda probe upstream of the catalyst, System Check
-002C28	lambda probe upstream of the catalyst 2, System Check
-002C2B	lambda probe upstream of the catalyst, System Check
-002C2C	lambda probe upstream of the catalyst 2, System Check
-002C2D	lambda probe upstream of the catalyst, shear test
-002C2E	lambda probe upstream of the catalyst 2, shear test
-002C31	lambda probe upstream of the catalyst, trimming control
-002C32	lambda probe upstream of the catalyst 2, trimming control
-002C37	lambda probe upstream of the catalyst, heater input
-002C38	lambda probe upstream of the catalyst 2, heater input
-002C39	lambda probe upstream of the catalyst, dynamics
-002C3A	lambda probe upstream of the catalyst 2, dynamics
-002C3B	lambda probe before catalytic converter, not infected
-002C3C	lambda probe upstream of the catalyst 2 is not infected
-002C3D	lambda probe upstream of the catalyst, line fault
-002C3E	lambda probe upstream of the catalyst 2, line fault
-002C3F	DME, internal error: lambda probe, evaluation module
-002C40	DME, internal error: Lambda probe 2, evaluation module
-002C41	DME, internal error: lambda probe
-002C42	DME, internal error: Lambda probe 2
-002C6A	lambda probe on the catalyst, swapped
-002C6B	lambda probe on the catalyst, System Check
-002C6C	lambda probe downstream of the catalyst 2, System Check
-002C6D	lambda probe after catalyst aging
-002C6E	lambda probe downstream of the catalyst 2, Aging
-002C6F	lambda probe downstream of the catalyst, at full load signal
-002C70	lambda probe downstream of the catalyst 2, signal at full load
-002C73	lambda probe on the catalyst, signal
-002C74	Lambda probe downstream of the catalyst 2, signal
-002C75	lambda probe on the catalyst, signal
-002C76	Lambda probe downstream of the catalyst 2, signal
-002C77	lambda probe on the catalyst, signal
-002C78	Lambda probe downstream of the catalyst 2, signal
-002C79	lambda probe on the catalyst, signal
-002C7A	Lambda probe downstream of the catalyst 2, signal
-002C7B	lambda probe on the catalyst, signal
-002C7C	Lambda probe downstream of the catalyst 2, signal
-002C7E	lambda probe on the catalyst, trimming control
-002C7F	lambda probe downstream of the catalyst 2, trimming control
-002C9C	lambda probe heating before catalyst activation
-002C9D	heating lambda probe upstream of the catalyst 2, control
-002C9E	heating lambda probe on the catalyst, driving
-002C9F	heating lambda probe downstream of the catalyst 2, control
-002CA6	heating lambda probe upstream of the catalyst, function
-002CA7	heating lambda probe upstream of the catalyst 2, function
-002CA8	heating lambda probe on the catalyst, function
-002CA9	heating lambda probe downstream of the catalyst 2, function
+002C24	oxygen sensor upstream of the catalyst, swapped
+002C27	oxygen sensor upstream of the catalyst, System Check
+002C28	oxygen sensor upstream of the catalyst 2, System Check
+002C2B	oxygen sensor upstream of the catalyst, System Check
+002C2C	oxygen sensor upstream of the catalyst 2, System Check
+002C2D	oxygen sensor upstream of the catalyst, shear test
+002C2E	oxygen sensor upstream of the catalyst 2, shear test
+002C31	oxygen sensor upstream of the catalyst, trimming control
+002C32	oxygen sensor upstream of the catalyst 2, trimming control
+002C37	oxygen sensor upstream of the catalyst, heater input
+002C38	oxygen sensor upstream of the catalyst 2, heater input
+002C39	oxygen sensor upstream of the catalyst, dynamics
+002C3A	oxygen sensor upstream of the catalyst 2, dynamics
+002C3B	oxygen sensor before catalytic converter, not connected
+002C3C	oxygen sensor upstream of the catalyst 2 is not connected
+002C3D	oxygen sensor upstream of the catalyst, line fault
+002C3E	oxygen sensor upstream of the catalyst 2, line fault
+002C3F	DME, internal error: oxygen sensor, evaluation module
+002C40	DME, internal error: Oxygen sensor 2, evaluation module
+002C41	DME, internal error: oxygen sensor
+002C42	DME, internal error: Oxygen sensor 2
+002C6A	oxygen sensor on the catalyst, swapped
+002C6B	oxygen sensor on the catalyst, System Check
+002C6C	oxygen sensor downstream of the catalyst 2, System Check
+002C6D	oxygen sensor after catalyst ageing
+002C6E	oxygen sensor downstream of the catalyst 2, Ageing
+002C6F	oxygen sensor downstream of the catalyst, at full load signal
+002C70	oxygen sensor downstream of the catalyst 2, signal at full load
+002C73	oxygen sensor on the catalyst, signal
+002C74	Oxygen sensor downstream of the catalyst 2, signal
+002C75	oxygen sensor on the catalyst, signal
+002C76	Oxygen sensor downstream of the catalyst 2, signal
+002C77	oxygen sensor on the catalyst, signal
+002C78	Oxygen sensor downstream of the catalyst 2, signal
+002C79	oxygen sensor on the catalyst, signal
+002C7A	Oxygen sensor downstream of the catalyst 2, signal
+002C7B	oxygen sensor on the catalyst, signal
+002C7C	Oxygen sensor downstream of the catalyst 2, signal
+002C7E	oxygen sensor on the catalyst, trimming control
+002C7F	oxygen sensor downstream of the catalyst 2, trimming control
+002C9C	oxygen sensor heating before catalyst activation
+002C9D	heating oxygen sensor upstream of the catalyst 2, control
+002C9E	heating oxygen sensor on the catalyst, driving
+002C9F	heating oxygen sensor downstream of the catalyst 2, control
+002CA6	heating oxygen sensor upstream of the catalyst, function
+002CA7	heating oxygen sensor upstream of the catalyst 2, function
+002CA8	heating oxygen sensor on the catalyst, function
+002CA9	heating oxygen sensor downstream of the catalyst 2, function
 002CEC	Throttle, caught briefly
 002CED	Throttle, stuck permanently
 002CEE	Throttle, stiff
@@ -203,8 +203,8 @@
 002DD4	message (TxU) is missing
 002DD5	message of the EKP is missing
 002DE0	message of the electric fuel pump is missing, EKP
-002DE1	Krafstoff-level sensor, left: signal
-002DE2	Krafstoff-level sensor, right: signal
+002DE1	Fuel level sensor, left: signal
+002DE2	Fuel level sensor, right: signal
 002DE3	ing 2DE3 message of the instrument cluster, I-combi 7
 002DEB	power management, network monitoring board
 002DEC	power management, battery monitoring
@@ -263,7 +263,7 @@
 002F12	air compressor control
 002F44	EWS manipulation protection
 002F45	interface EWS-DME
-002F46	EWS rolling code Abspeicherng
+002F46	EWS rolling code storage
 002F47	EWS irreversible control device error
 002F4E	vehicle speed signal
 002F4F	vehicle speed, plausibility

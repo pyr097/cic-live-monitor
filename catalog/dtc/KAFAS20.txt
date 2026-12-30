@@ -1,9 +1,9 @@
-025D00	Energiesparmode aktiv
+025D00	Energy saving mode active
 02FF5D	Dummy fault memory entry in component fault range, for test purposes only
-800A07	Aktuator Lenkrad defekt
-800A20	Sensitivitat verstellt
+800A07	Steering wheel actuator defective
+800A20	Sensitivity misadjusted
 800A22	Internal control unit fault
-800A23	Interner Steuergeratefehler: Fahrgestellnummer passt nicht zum Fahrzeug
+800A23	Internal control unit fault: vehicle identification number does not match the vehicle
 800AB1	Coding: control unit is not coded
 800AB2	Coding: error occurred during coding
 800AB3	Coding: data signature invalid
@@ -11,83 +11,83 @@
 800AB5	Coding: implausible data during transaction
 800AB8	Overvoltage detected
 800AB9	Undervoltage detected
-800ABA	KAFAS-Kamera: Interner Kamerafehler
-800ABB	LVDS Kommunikationsfehler Kamera - Steuergerat
-800ABC	KAFAS-Kamera: Kamera passt nicht zum Fahrzeugtyp
-800ABD	Bildverarbeitungsfehler
-800ABE	KAFAS-Kamera: Blindheit
-800ABF	KAFAS-Kamera: Online-Kalibrierfehler
-800AC0	KAFAS-Kamera: shutdown due to overtemperature
-800AC1	iBrake Anzeige im Kombi defekt
-800AC2	iBrake akustische Warnung nicht moglich
-800AC3	iBrake Warnung im Kombi nicht codiert
-800AC4	Kamerakalibrierung fehlgeschlagen
-800AC5	Scheibenheizung KAFAS: Kurzschluss nach Plus oder Unterbrechung
-800AC7	Scheibenheizung KAFAS: Kurzschluss nach Minus
+800ABA	KAFAS camera: internal camera fault
+800ABB	LVDS communication fault camera - control unit
+800ABC	KAFAS camera: camera does not match the vehicle type
+800ABD	Image processing fault
+800ABE	KAFAS camera: blindness
+800ABF	KAFAS camera: online calibration fault
+800AC0	KAFAS camera: shutdown due to overtemperature
+800AC1	iBrake display in instrument cluster defective
+800AC2	iBrake acoustic warning not possible
+800AC3	iBrake warning in instrument cluster not coded
+800AC4	Camera calibration failed
+800AC5	Window heating KAFAS: short circuit to positive or open circuit
+800AC7	Window heating KAFAS: short circuit to ground
 E0440A	FA-CAN Control Module Bus OFF
 E04BFF	Dummy fault memory entry in network fault range, for test purposes only
 E04C00	SF-CAN Control Module Bus OFF
-E04C01	Message (70Ah, Systemzeit SF-CAN): failure
-E04C02	Signal (70Ah): ungultig empfangen SF-CAN: Systemzeit SF-CAN
-E06C00	Signal (173h): ungultig empfangen: Alive_Status_Stabilisierung, Status_Bremsung_Fahrer
-E06C01	Signal (19Fh): ungultig empfangen: Giergeschwindigkeit_Fahrzeug
-E06C02	Signal (1A1h): ungulltig empfangen oder Qualifier meldet Fehler: Geschwindigkeit_Farhzeug_Schwerpunkt, Fahrzustand_Fahrzeug
-E06C03	Signal (1EEh): unultig empfangen: Bedienung_Lenkstocktaster
-E06C04	Signal (2A6h): unultig empfangen: Bedienung_Wischertaster, Bedienung_Wischerpotentiometer
+E04C01	Message (70Ah, system time SF-CAN, Systemzeit SF-CAN): failure
+E04C02	Signal (70Ah): invalid received SF-CAN: system time SF-CAN
+E06C00	Signal (173h): invalid received: stabilisation status alive counter, Alive_Status_Stabilisierung, driver braking status, Status_Bremsung_Fahrer
+E06C01	Signal (19Fh): invalid received: vehicle yaw rate, Giergeschwindigkeit_Fahrzeug
+E06C02	Signal (1A1h): invalid received or qualifier reports fault: vehicle speed at centre of gravity, Geschwindigkeit_Farhzeug_Schwerpunkt, vehicle driving condition, Fahrzustand_Fahrzeug
+E06C03	Signal (1EEh): invalid received: steering column stalk button operation, Bedienung_Lenkstocktaster
+E06C04	Signal (2A6h): invalid received: wiper button operation, Bedienung_Wischertaster, wiper potentiometer operation, Bedienung_Wischerpotentiometer
 E06C05	Signal (2CAh): received invalid: outside temperature
-E06C07	Signal (301h): ungultig empfangen: Ist_Lenkwinkel_Fahrer, Ist_Lenkwinkelgeschwindigkeit_Fahrer
-E06C08	Signal (330h): ungultig empfangen: Wegstrecke_Kilometer
-E06C0B	Signal (34Eh): ungultig empfangen: Status_Betriebszeit_Navigation, Status_Version_Protokoll_Navigation, Status_Version_HW_Navigation, Status_Version_HW_Navigation_Hersteller, Status_Version_Karte_Navigation, Status_Version_Karte_Navigation_Hersteller, Status_Landercodierung_Navigation
-E06C0C	Schnittstelle DSC (Ist Bremsmoment Summe, 0xEF) Signal ungultig
-E06C0E	Signal (2F8h): ungultig empfangen: Anzeige_Stunde, Anzeige_Minute, Anzeige_Sekunde, Anzeige_Datum_Tag, Anzeige_Datum_Wochentag, Anzeige_Datum_Monat, Anzeige_Datum_Jahr, Status_Anzeige_Uhrzeit_Datum
-E06C0F	Signal (36Ah): ungultig empfangen: Anzeige_Fernlicht_Assisten, Anforderung_Bedienung_Fernlicht_Assistent
-E06C12	Signal (27Ah): ungultig empfangen: Status_Anzahl_Pakete, Zahler_Nav-Graph_Sync, CRC16_Nav-Graph_Sync, Modus_Ubertragung_Nav-Graph_Sync, Index_Segment_Loschen_Nav-Graph, Steuerung_Loschen_Nav-Graph, Zusatzinformation_Nav-Graph_Sync
-E06C14	Signal (1F6h): ungultig empfangen: Status_Blinken
-E06C15	Signal (380h): ungultig empfangen: Nummer_Fahrgestell_1-7
-E06C16	Signal (252h): ungultig empfangen: Position_Wischerblatt, Status_Wischer
-E06C17	Signal (2C5h): ungultig empfangen: Ist_Geschwindigkeit_Tacho, Qualifier_Ist_Geschwindigkeit_Tacho,
-E06C18	Signal (328h): ungultig empfangen: Zeit_Sekunde_Zahler_Relativ
-E06C1A	Signal (343h): ungultig empfangen: Status_Taster_Warnung_Fahrspurverlassen, Status_Funktionsbeleuchtung_Warnung_Fahrspurverlassen
-E06C1B	Signal (347h) oder Signal (346h): ungultig empfangen: Alive_Status_Koordination_Vibration_Lenkrad, Qualifier_Service_Koordination_Vibration_Lenkrad
-E06C32	Signal: (281h) ungultig empfangen: Measured-Quantity_Voltage_14V
-E06C35	Signal (12Fh): ungultig empfangen: Status_Fahrzeug_Zustand, Status_Klemme, Status_Klemme_15n
-E06C37	Signal (199h): ungultig empfangen: Langsbeschleunigung_Schwerpunkt
-E06C3B	Signal (96h): ungultig empfangen: Position_Hell-Dunke-Grenze_Abblendlicht, Leuchtweite_Abblendlicht_FLA, Position_Hell-Dunkel-Grenze_Links_Fernlicht_FLA, Position_Hell_Dunkel-Grenze_Rechts_Fernlicht_FLA, Status_Position_Hell-Dunkel-Grenze_Fernlicht_FLA, Status_Leuchtweite_Abblendlicht_FLA
-E06C3C	Signal (31Eh): ungultig empfangen: Status_Taster_Bremsassistent, Status_Funttionsbeleuchtung_Bremsassistent
-E06C3D	Signal (D9h): ungultig empfangen: Ist_Winkel_Fahrpedal: Qualifier_Ist_Winkel_Fahrpedal, Ist_Winkel_Fahrpedal_Virtuell, Gradient_Ist_Winkel_Fahrpedal, Status_Schnittstelle_Fahrerassistenzsystem
-E06C3E	Signal (420h): ungultig empfangen: Qualifier_Soll_FAS_Bremsassistent_Warnschwelle
-E06C3F	Signal (302h): ungultig empfangen: Lenkwinkel_Vorderachse_effektiv, Qualifier_Lenkwinkel_Vorderachse_effektiv
-E06C40	Signal (19Ah): ungultig empfangen: Querbeschleunigung_Schwerpunkt, Qualifier_Querbeschleunigung_Schwerpunkt,
-E06C41	Signal (2F7h): ungultig empfangen: Einheit_Wegstrecke
-E06C43	Signal Status_Verfugbarkeit_Kette_Bremsung ungultig empfangen oder Bremskette nicht verfugbar
-E06C44	Signal Status_Verfugbarkeit_Kette_Warnung ungultig empfangen oder Warnkette nicht verfugbar
-E07C00	Message (19Fh, Giergeschwindigkeit Fahrzeug): failure
+E06C07	Signal (301h): invalid received: actual driver steering angle, Ist_Lenkwinkel_Fahrer, actual driver steering angle speed, Ist_Lenkwinkelgeschwindigkeit_Fahrer
+E06C08	Signal (330h): invalid received: distance travelled in kilometres, Wegstrecke_Kilometer
+E06C0B	Signal (34Eh): invalid received: Status_Betriebszeit_Navigation, Status_Version_Protokoll_Navigation, Status_Version_HW_Navigation, Status_Version_HW_Navigation_Hersteller ...
+E06C0C	Interface DSC (actual total brake torque, Ist Bremsmoment Summe, 0xEF) signal invalid
+E06C0E	Signal (2F8h): invalid received: hour display, Anzeige_Stunde, Anzeige_Minute, Anzeige_Sekunde, Anzeige_Datum_Tag, Anzeige_Datum_Wochentag, Anzeige_Datum_Monat, Anzeige_Datum_Jahr ...
+E06C0F	Signal (36Ah): invalid received: high beam assistant display, Anzeige_Fernlicht_Assisten, high beam assistant operation request, Anforderung_Bedienung_Fernlicht_Assistent
+E06C12	Signal (27Ah): invalid received: Status_Anzahl_Pakete, Zahler_Nav-Graph_Sync, CRC16_Nav-Graph_Sync, Modus_Ubertragung_Nav-Graph_Sync, Index_Segment_Loschen_Nav-Graph ...
+E06C14	Signal (1F6h): invalid received: turn signal flashing status, Status_Blinken
+E06C15	Signal (380h): invalid received: vehicle identification number 1-7, Nummer_Fahrgestell_1-7
+E06C16	Signal (252h): invalid received: wiper blade position, Position_Wischerblatt, wiper status, Status_Wischer
+E06C17	Signal (2C5h): invalid received: actual speedometer speed, Ist_Geschwindigkeit_Tacho, actual speedometer speed qualifier, Qualifier_Ist_Geschwindigkeit_Tacho,
+E06C18	Signal (328h): invalid received: relative seconds counter, Zeit_Sekunde_Zahler_Relativ
+E06C1A	Signal (343h): invalid received: lane departure warning button status, Status_Taster_Warnung_Fahrspurverlassen, Status_Funktionsbeleuchtung_Warnung_Fahrspurverlassen
+E06C1B	Signal (347h) or signal (346h): invalid received: Alive_Status_Koordination_Vibration_Lenkrad, Qualifier_Service_Koordination_Vibration_Lenkrad
+E06C32	Signal: (281h) received invalid: Measured-Quantity_Voltage_14V
+E06C35	Signal (12Fh): invalid received: vehicle condition status, Status_Fahrzeug_Zustand, terminal status, Status_Klemme, terminal 15n status, Status_Klemme_15n
+E06C37	Signal (199h): invalid received: longitudinal acceleration at centre of gravity, Langsbeschleunigung_Schwerpunkt
+E06C3B	Signal (96h): invalid received: Position_Hell-Dunke-Grenze_Abblendlicht, low beam range FLA, Leuchtweite_Abblendlicht_FLA, Position_Hell-Dunkel-Grenze_Links_Fernlicht_FLA ...
+E06C3C	Signal (31Eh): invalid received: brake assistant button status, Status_Taster_Bremsassistent, brake assistant function lighting status, Status_Funttionsbeleuchtung_Bremsassistent
+E06C3D	Signal (D9h): invalid received: actual accelerator pedal angle, Ist_Winkel_Fahrpedal: Qualifier_Ist_Winkel_Fahrpedal, Ist_Winkel_Fahrpedal_Virtuell, Gradient_Ist_Winkel_Fahrpedal ...
+E06C3E	Signal (420h): invalid received: target FAS brake assistant warning threshold qualifier, Qualifier_Soll_FAS_Bremsassistent_Warnschwelle
+E06C3F	Signal (302h): invalid received: effective front axle steering angle, Lenkwinkel_Vorderachse_effektiv, Qualifier_Lenkwinkel_Vorderachse_effektiv
+E06C40	Signal (19Ah): invalid received: lateral acceleration at centre of gravity, Querbeschleunigung_Schwerpunkt, Qualifier_Querbeschleunigung_Schwerpunkt,
+E06C41	Signal (2F7h): invalid received: distance unit, Einheit_Wegstrecke
+E06C43	Signal braking chain availability status, Status_Verfugbarkeit_Kette_Bremsung invalid received or brake chain not available
+E06C44	Signal warning chain availability status, Status_Verfugbarkeit_Kette_Warnung invalid received or warning chain not available
+E07C00	Message (19Fh, vehicle yaw rate, Giergeschwindigkeit Fahrzeug): failure
 E07C01	Message (1A1h, vehicle speed): failure
-E07C02	Message (2C5h, Status Anzeige Fahrdynamik): failure
-E07C03	Botschaft (1EEh, Bedienung Lenkstocktaster): Ausfall
-E07C04	Botschaft (2A6h, Bedienung Wischertaster): Ausfall
+E07C02	Message (2C5h, driving dynamics display status, Status Anzeige Fahrdynamik): failure
+E07C03	Message (1EEh, steering column stalk button operation, Bedienung Lenkstocktaster): failure
+E07C04	Message (2A6h, wiper button operation, Bedienung Wischertaster): failure
 E07C05	Message (2CAh, outside temperature): failure
-E07C06	Message (2F8h, UhrzeitDatum): failure
-E07C07	Botschaft (301h, Ist Lenkwinkel Fahrer): Ausfall
-E07C08	Message (330h, KilometerstandReichweite): failure
+E07C06	Message (2F8h, time/date, UhrzeitDatum): failure
+E07C07	Message (301h, actual driver steering angle, Ist Lenkwinkel Fahrer): failure
+E07C08	Message (330h, mileage/range, KilometerstandReichweite): failure
 E07C0A	Message (34Eh, Navigation System Information): failure
 E07C0B	Message (EFh, actual total brake torque): failure
-E07C0C	Message (1F6h, Blinken): failure
+E07C0C	Message (1F6h, turn signal flashing, Blinken): failure
 E07C0E	Message (173h, DSC stabilisation status): failure
-E07C0F	Message (21Ah, Lampenzustand): failure
-E07C10	Message (36Ah, Status Fernlicht Assistent): failure
+E07C0F	Message (21Ah, lamp state, Lampenzustand): failure
+E07C10	Message (36Ah, high beam assistant status, Status Fernlicht Assistent): failure
 E07C11	Message (328h, relative time): failure
-E07C13	Botschaft (348h, Ubereinstimmung Navigationsgraph): Ausfall
-E07C15	Botschaft (347h, Status Koordination Vibration Lenkrad oder 346h Status Vibration Lenkrad): Ausfall
-E07C19	Botschaft (343h, Status Bedienelement Warnung Fahrspurverlassen): Ausfall
+E07C13	Message (348h, navigation graph match, Ubereinstimmung Navigationsgraph): failure
+E07C15	Message (347h, steering wheel vibration coordination status, Status Koordination Vibration Lenkrad or 346h steering wheel vibration status, Status Vibration Lenkrad): failure
+E07C19	Message (343h, lane departure warning control element status, Status Bedienelement Warnung Fahrspurverlassen): failure
 E07C21	Message (12Fh, terminals): failure
 E07C22	Message (199h, longitudinal acceleration at centre of gravity): failure
-E07C25	Botschaft (281h, VEH_SUPPLY_VOLTAGE (BN_UVL)):Ausfall
-E07C28	Message (96h Status stufenloser Fernlicht Assisten): failure
-E07C29	Message (31Eh, Status Bedienelement Bremsassistent): failure
-E07C2A	Message (D9h, Winkel Fahrpedal): failure
-E07C2B	Message (302h, Lenkwinkel Vorderachse Effektiv): failure
+E07C25	Message (281h, VEH_SUPPLY_VOLTAGE (BN_UVL)):failure
+E07C28	Message (96h infinitely variable high beam assistant status, Status stufenloser Fernlicht Assisten): failure
+E07C29	Message (31Eh, brake assistant control element status, Status Bedienelement Bremsassistent): failure
+E07C2A	Message (D9h, accelerator pedal angle, Winkel Fahrpedal): failure
+E07C2B	Message (302h, effective front axle steering angle, Lenkwinkel Vorderachse Effektiv): failure
 E07C2C	Message (19Ah, lateral acceleration at centre of gravity): failure
-E07C2D	Message (2F7h, Einheiten): failure
-E07C2E	Botschaft (21Fh, Status Objekt Koordination: Ausfall)
+E07C2D	Message (2F7h, units, Einheiten): failure
+E07C2E	Message (21Fh, object coordination status, Status Objekt Koordination: failure)
 FFFFFF	Unknown fault location

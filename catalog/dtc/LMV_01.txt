@@ -1,4 +1,4 @@
-021900	Energiesparmode_aktiv
+021900	energy saving mode active, Energiesparmode_aktiv
 021908	Coding: control unit is not coded
 021909	Coding: error occurred during coding data transaction
 02190A	Coding: coding data signature invalid
@@ -6,56 +6,56 @@
 02190C	Coding: implausible data during coding data transaction
 02190D	Coding: coding data not qualified
 02FF19	DM_TEST_APPL
-44003C	Klemme 30: undervoltage
-44003D	Klemme 30: overvoltage
-44003E	Klemme 30: open circuit
-44003F	Klemme 30b: undervoltage
-440040	Klemme 30b: open circuit
-44007C	Motorlagesensor
-44007D	Stellmotor: Fehler Lastkreis
-44007E	Elektrischer Lastkreis: faulty
-44007F	Steuergerat: interner Fehler (Watchdog)
+44003C	Terminal 30: undervoltage
+44003D	Terminal 30: overvoltage
+44003E	Terminal 30: open circuit
+44003F	Terminal 30b: undervoltage
+440040	Terminal 30b: open circuit
+44007C	Motor position sensor
+44007D	Actuator motor: fault load circuit
+44007E	Electrical load circuit: faulty
+44007F	Control unit: internal fault (Watchdog)
 440080	Control unit: overtemperature
-440083	Steuergerat: EEPROM Schreib-Lese-Fehler
+440083	Control unit: EEPROM write/read error
 440084	Control unit: EEPROM End of Life
-4400FA	Steuergerat: nicht kodiert
-4400FB	Kodierdaten: unplausibel
-4400FC	Control unit: unerlaubter Kreuztausch
-4400FD	Gestelltes Moment ausserhalb Momentenlinie
-4400FE	Anschlagsuche: unplausibel
-4400FF	Ankerkreiswiderstand: unplausibel
-440100	Steuergerat: Fehler Gesamtsystem
-440101	Ende Lebensdauer Getriebe erreicht
-440102	Olverschleiss
-440103	Klassierung: fehlt
-440104	Erstkalibrierung: fehlt
+4400FA	Control unit: not coded
+4400FB	Coding data: implausible
+4400FC	Control unit: impermissible cross exchange
+4400FD	Applied torque outside torque line
+4400FE	End stop search: implausible
+4400FF	Armature circuit resistance: implausible
+440100	Control unit: fault overall system
+440101	End of transmission service life reached
+440102	Oil wear
+440103	Classification: missing
+440104	Initial calibration: missing
 440105	Calibration: faulty
-440108	Steuergerat: interner Fehler (Watchdog, unerwarteter Reset)
-440109	Steuergerat: interner Fehler (Watchdog, deaktiviert)
+440108	Control unit: internal fault (Watchdog, unexpected reset)
+440109	Control unit: internal fault (Watchdog, deactivated)
 44010F	Control unit: internal error
-440110	Offset-Kompensation fehlerhaft
-440113	Falschverbau - Allradverteilergetriebe passt nicht zur Fahrzeugvariante
-440114	Falschverbau - Allradverteilergetriebe ATCx5L passt nicht zur Fahrzeugvariante
-440115	VTG: Kalibrierwinkelabweichung ausserhalb Toleranz
-440116	VTG: Klassierungsplausibilisierung fehlgeschlagen oder nicht durchfuhrbar
-440117	Allradverteilergetriebe temporar stillgelegt
-440118	Allradverteilergetriebe temporar stillgelegt - Aktuatuorschutz
-440119	Unerwartete Deaktivierung PWM
-44011A	Motorlagesensor: faulty
-44011B	Gestelltes Moment ausserhalb Momentenkennlinie
-44011C	Schutzfunktion Antriebsstrang deaktiviert
+440110	Offset compensation faulty
+440113	Incorrect installation - all-wheel drive transfer case does not match vehicle variant
+440114	Incorrect installation - all-wheel drive transfer case ATCx5L does not match vehicle variant
+440115	VTG: calibration angle deviation outside tolerance
+440116	VTG: classification plausibility check failed or not feasible
+440117	All-wheel drive transfer case temporarily shut down
+440118	All-wheel drive transfer case temporarily shut down - actuator protection
+440119	Unexpected deactivation PWM
+44011A	Motor position sensor: faulty
+44011B	Applied torque outside torque characteristic curve
+44011C	Protection function powertrain deactivated
 CF441F	LMV, FlexRay: line fault
-CF4420	LMV, FlexRay: Logischer Busfehler
+CF4420	LMV, FlexRay: logical bus fault
 CF4BFF	DM_TEST_COM
-CF5401	Message (Sollmoment, 43.1.4) fehlt, Empfanger LMV (A-FlexRay), Sender DSC (A-FlexRay)
-CF5408	Message (Kilometerstand, 276.4.8) fehlt, Empfanger LMV (A-FlexRay), Sender Kombi (FA-CAN)
-CF5409	Message (terminals, 116.0.2) fehlt, Empfanger LMV (A-FlexRay), Sender CAS (Body-CAN)
-CF5412	Message (Geschwindigkeit_Fahrgzeug, 55.3.4) fehlt, Empfanger LMV (A-FlexRay), Sender ICM_QL (A-FlexRay)
-CF5440	Botschaft (Sollmoment, 43.1.4) fehlerhaft, Empfanger LMV (A-FlexRay), Sender DSC (A-FlexRay)
-CF5449	Botschaft (Klemmen, 116.0.2) fehlerhaft, Empfanger LMV (A-FlexRay), Sender CAS (Body-CAN)
-CF5453	Botschaft (Geschwindigkeit_Fahrzeug, 55.3.4) fehlerhaft, Empfanger LMV (A-FlexRay), Sender ICM_QL (A-FlexRay)
-CF5480	Schnittstelle DSC (Sollwertvorgabe Drehmoment, 43.1.4): Signal ungultig
-CF5488	Schnittstelle Kombi (Kilometerstand, 276.4.8): Signal ungultig
-CF5489	Schnittstelle CAS (Klemmen, 116.0.2): Signal ungultig
-CF5493	Schnittstelle ICM_QL(Geschwindigkeit_Fahrzeug, 55.3.4) Signal ungultig
+CF5401	Message (target torque, Sollmoment, 43.1.4) missing, receiver LMV (A-FlexRay), transmitter DSC (A-FlexRay)
+CF5408	Message (mileage, Kilometerstand, 276.4.8) missing, receiver LMV (A-FlexRay), transmitter instrument cluster (FA-CAN)
+CF5409	Message (terminals, 116.0.2) missing, receiver LMV (A-FlexRay), transmitter CAS (Body-CAN)
+CF5412	Message (vehicle speed, Geschwindigkeit_Fahrgzeug, 55.3.4) missing, receiver LMV (A-FlexRay), transmitter ICM_QL (A-FlexRay)
+CF5440	Message (target torque, Sollmoment, 43.1.4) faulty, receiver LMV (A-FlexRay), transmitter DSC (A-FlexRay)
+CF5449	Message (terminals, Klemmen, 116.0.2) faulty, receiver LMV (A-FlexRay), transmitter CAS (Body-CAN)
+CF5453	Message (vehicle speed, Geschwindigkeit_Fahrzeug, 55.3.4) faulty, receiver LMV (A-FlexRay), transmitter ICM_QL (A-FlexRay)
+CF5480	Interface DSC (torque setpoint specification, Sollwertvorgabe Drehmoment, 43.1.4): signal invalid
+CF5488	Interface instrument cluster (mileage, Kilometerstand, 276.4.8): signal invalid
+CF5489	Interface CAS (terminals, Klemmen, 116.0.2): signal invalid
+CF5493	Interface ICM_QL(vehicle speed, Geschwindigkeit_Fahrzeug, 55.3.4) signal invalid
 FFFFFF	Unknown fault location

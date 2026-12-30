@@ -1,10 +1,10 @@
-020700	Energiesparmode aktiv
+020700	Energy saving mode active
 020708	Coding: control unit is not coded
 020709	Coding: error occurred during coding data transaction
 02070A	Coding: coding data signature invalid
 02070B	Coding: coding data do not match the vehicle
 02070C	Coding: implausible data during coding data transaction
-02FF07	Dummy-Fehlerspeichereintrag im Komponentenbereich nur fur Testzwecke
+02FF07	Dummy fault memory entry in component fault range, for test purposes only
 21F000	HVS: main switch (K2): short circuit to ground
 21F001	HVS: main switch (K2): short circuit to battery voltage
 21F002	HVS: main switch (K2): open line
@@ -17,9 +17,9 @@
 21F009	HVS: main switch (K2): driver fault
 21F00A	HVS: main switch (K1): driver fault
 21F00B	HVS: main switch (K3): driver fault
-21F00F	HVS: Hauptschalter (Lowside): Kurzschluss nach Masse
-21F011	SME: EEPROM NV-Daten stehen auf Initialwerten
-21F015	SME: Spannungsversorgung intern- - 5V Spannung zu niedrig
+21F00F	HVS: main switch (Lowside): short circuit to ground
+21F011	SME: EEPROM NV data are at initial values
+21F015	SME: power supply internal- - 5V voltage too low
 21F016	HVS: power supply CSC- - short circuit to ground
 21F017	HVS: power supply CSC- - short circuit to battery voltage
 21F018	HVS: power supply CSC- - open line
@@ -37,12 +37,12 @@
 21F026	HVS: cooling temperature sensor: out of range (low)
 21F027	HVS: cooling temperature sensor: short circuit to ground
 21F028	HVS: cooling temperature sensor: short circuit to battery voltage or open line
-21F029	SME: EEPROM, NV-Daten- - Lesefehler
-21F02A	SME: EEPROM, NV-Daten- - write error
-21F02B	SME: unerwarteter Reset festgestellt
-21F02D	SME: RAM Defekt in Initialisierungsphase
-21F02E	SME: RAM Defekt in Laufzeitphase
-21F030	SME: ROM Defekt in Laufzeitphase
+21F029	SME: EEPROM, NV data- - read error
+21F02A	SME: EEPROM, NV data- - write error
+21F02B	SME: unexpected reset detected
+21F02D	SME: RAM defect in initialisation phase
+21F02E	SME: RAM defect in runtime phase
+21F030	SME: ROM defect in runtime phase
 21F035	HVS: U/I sensor - CRC error on reception at sensor
 21F037	HVS: U/I sensor - CRC error program memory
 21F038	HVS: U/I sensor - CRC error calibration data on main controller
@@ -64,98 +64,98 @@
 21F04C	U/I sensor: Uq measuring range exceeded (high)
 21F04D	U/I sensor: Uq measuring range exceeded (low)
 21F04E	HVS: U/I sensor - control module BUS OFF
-21F04F	HVS: U/i-Sensor-Layer - CRC-Fehler erkannt auf SME
+21F04F	HVS: U/i-Sensor-Layer - CRC fault detected on SME
 21F050	HVS: U/I sensor - operating mode error
 21F052	HVS: U/i-Sensor - driver fault
-21F054	Crashsensor (Kl. 30C): Wert ausserhalb Bereich oben
-21F055	Klemme30F: Wert ausserhalb Bereich oben
-21F056	Klemme 15: Wert ausserhalb Bereich oben
-21F057	HVS: Ruhestromabschaltung HW-Peripherie - nicht funktionsfahig
-21F058	HVS: Ruhestromabschaltung SME - Timeout fur Nachlaufdiagnosen
-21F059	HVS: Ruhestromabschaltung SME - Timeout im Nachlauf
-21F05E	HVS: U/i-Sensor - interner U/i-Sensorfehler
-21F06E	HVS: CSC CAN: CSC fehlt
-21F080	HVS: CSC Funktion: at least one cell voltage in module 1 out of range (high)
-21F081	HVS: CSC Funktion: at least one cell voltage in module 1 out of range (low)
-21F082	HVS: CSC Funktion: at least one cell voltage in module 2 out of range (high)
-21F083	HVS: CSC Funktion: at least one cell voltage in module 2 out of range (low)
-21F084	HVS: CSC Funktion: at least one cell voltage in module 3 out of range (high)
-21F085	HVS: CSC Funktion: at least one cell voltage in module 3 out of range (low)
-21F086	HVS: CSC Funktion: at least one cell voltage in module 4 out of range (high)
-21F087	HVS: CSC Funktion: at least one cell voltage in module 4 out of range (low)
-21F088	HVS: CSC Funktion: at least one cell voltage in module 5 out of range (high)
-21F089	HVS: CSC Funktion: at least one cell voltage in module 5 out of range (low)
-21F08A	HVS: CSC Funktion: at least one cell voltage in module 6 out of range (high)
-21F08B	HVS: CSC Funktion: at least one cell voltage in module 6 out of range (low)
-21F08C	HVS: CSC Funktion: at least one cell voltage in module 7 out of range (high)
-21F08D	HVS: CSC Funktion: at least one cell voltage in module 7 out of range (low)
-21F08E	HVS: CSC Funktion: at least one cell voltage in module 8 out of range (high)
-21F08F	HVS: CSC Funktion: at least one cell voltage in module 8 out of range (low)
-21F090	HVS: CSC Funktion: mind. ein T-Sensor im Modul 1 ausserhalb Bereich (oben)
-21F091	HVS: CSC Funktion: mind. ein T-Sensor im Modul 1 ausserhalb Bereich (unten)
-21F092	HVS: CSC Funktion: mind. ein T-Sensor im Modul 2 ausserhalb Bereich (oben)
-21F093	HVS: CSC Funktion: mind. ein T-Sensor im Modul 2 ausserhalb Bereich (unten)
-21F094	HVS: CSC Funktion: mind. ein T-Sensor im Modul 3 ausserhalb Bereich (oben)
-21F095	HVS: CSC Funktion: mind. ein T-Sensor im Modul 3 ausserhalb Bereich (unten)
-21F096	HVS: CSC Funktion: mind. ein T-Sensor im Modul 4 ausserhalb Bereich (oben)
-21F097	HVS: CSC Funktion: mind. ein T-Sensor im Modul 4 ausserhalb Bereich (unten)
-21F098	HVS: CSC Funktion: mind. ein T-Sensor im Modul 5 ausserhalb Bereich (oben)
-21F099	HVS: CSC Funktion: mind. ein T-Sensor im Modul 5 ausserhalb Bereich (unten)
-21F09A	HVS: CSC Funktion: mind. ein T-Sensor im Modul 6 ausserhalb Bereich (oben)
-21F09B	HVS: CSC Funktion: mind. ein T-Sensor im Modul 6 ausserhalb Bereich (unten)
-21F09C	HVS: CSC Funktion: mind. ein T-Sensor im Modul 7 ausserhalb Bereich (oben)
-21F09D	HVS: CSC Funktion: mind. ein T-Sensor im Modul 7 ausserhalb Bereich (unten)
-21F09E	HVS: CSC Funktion: mind. ein T-Sensor im Modul 8 ausserhalb Bereich (oben)
-21F09F	HVS: CSC Funktion: mind. ein T-Sensor im Modul 8 ausserhalb Bereich (unten)
-21F0A0	HVS: CSC Funktion: module voltage 1 out of range (high)
-21F0A1	HVS: CSC Funktion: module voltage 1 out of range (low)
-21F0A2	HVS: CSC Funktion: module voltage 2 out of range (high)
-21F0A3	HVS: CSC Funktion: module voltage 2 out of range (low)
-21F0A4	HVS: CSC Funktion: module voltage 3 out of range (high)
-21F0A5	HVS: CSC Funktion: module voltage 3 out of range (low)
-21F0A6	HVS: CSC Funktion: module voltage 4 out of range (high)
-21F0A7	HVS: CSC Funktion: module voltage 4 out of range (low)
-21F0A8	HVS: CSC Funktion: module voltage 5 out of range (high)
-21F0A9	HVS: CSC Funktion: module voltage 5 out of range (low)
-21F0AA	HVS: CSC Funktion: module voltage 6 out of range (high)
-21F0AB	HVS: CSC Funktion: module voltage 6 out of range (low)
-21F0AC	HVS: CSC Funktion: module voltage 7 out of range (high)
-21F0AD	HVS: CSC Funktion: module voltage 7 out of range (low)
-21F0AE	HVS: CSC Funktion: module voltage 8 out of range (high)
-21F0AF	HVS: CSC Funktion: module voltage 8 out of range (low)
-21F0B0	HVS: CSC Funktion: offene Leitung einer Zellspannungsmessung aufgetreten
-21F0B1	HVS: CSC Funktion: Symmetriereinheit defekt
-21F0B3	HVS: CSC Funktion: thermisches Abschalten aufgetreten
-21F0B4	HVS: CSC Funktion: Ungultige Anfrage empfangen
-21F0B5	HVS: CSC Funktion: Symmetrierung nicht moglich, niedrigste Symmetrierspannung erreicht
-21F0B6	HVS: CSC Funktion: CSC Wake-Up defekt
-21F0B7	HVS: CSC Funktion: Kommunikation Frontend/CSC fehlgeschlagen
-21F0B8	HVS: CSC Funktion: ungultige CAN DB
-21F0B9	HVS: CSC Funktion: CAN Kommunikationsausfall detektiert
+21F054	Crash sensor (Kl. 30C): value outside range top
+21F055	Terminal 30F: value outside range top
+21F056	Terminal 15: value outside range top
+21F057	HVS: closed-circuit current shutdown HW peripherals - not functional
+21F058	HVS: closed-circuit current shutdown SME - timeout for after-run diagnoses
+21F059	HVS: closed-circuit current shutdown SME - timeout in after-run
+21F05E	HVS: U/i-Sensor - internal U/i sensor fault
+21F06E	HVS: CSC CAN: CSC missing
+21F080	HVS: CSC function: at least one cell voltage in module 1 out of range (high)
+21F081	HVS: CSC function: at least one cell voltage in module 1 out of range (low)
+21F082	HVS: CSC function: at least one cell voltage in module 2 out of range (high)
+21F083	HVS: CSC function: at least one cell voltage in module 2 out of range (low)
+21F084	HVS: CSC function: at least one cell voltage in module 3 out of range (high)
+21F085	HVS: CSC function: at least one cell voltage in module 3 out of range (low)
+21F086	HVS: CSC function: at least one cell voltage in module 4 out of range (high)
+21F087	HVS: CSC function: at least one cell voltage in module 4 out of range (low)
+21F088	HVS: CSC function: at least one cell voltage in module 5 out of range (high)
+21F089	HVS: CSC function: at least one cell voltage in module 5 out of range (low)
+21F08A	HVS: CSC function: at least one cell voltage in module 6 out of range (high)
+21F08B	HVS: CSC function: at least one cell voltage in module 6 out of range (low)
+21F08C	HVS: CSC function: at least one cell voltage in module 7 out of range (high)
+21F08D	HVS: CSC function: at least one cell voltage in module 7 out of range (low)
+21F08E	HVS: CSC function: at least one cell voltage in module 8 out of range (high)
+21F08F	HVS: CSC function: at least one cell voltage in module 8 out of range (low)
+21F090	HVS: CSC function: at least a T sensor in module 1 outside range (top)
+21F091	HVS: CSC function: at least a T sensor in module 1 outside range (bottom)
+21F092	HVS: CSC function: at least a T sensor in module 2 outside range (top)
+21F093	HVS: CSC function: at least a T sensor in module 2 outside range (bottom)
+21F094	HVS: CSC function: at least a T sensor in module 3 outside range (top)
+21F095	HVS: CSC function: at least a T sensor in module 3 outside range (bottom)
+21F096	HVS: CSC function: at least a T sensor in module 4 outside range (top)
+21F097	HVS: CSC function: at least a T sensor in module 4 outside range (bottom)
+21F098	HVS: CSC function: at least a T sensor in module 5 outside range (top)
+21F099	HVS: CSC function: at least a T sensor in module 5 outside range (bottom)
+21F09A	HVS: CSC function: at least a T sensor in module 6 outside range (top)
+21F09B	HVS: CSC function: at least a T sensor in module 6 outside range (bottom)
+21F09C	HVS: CSC function: at least a T sensor in module 7 outside range (top)
+21F09D	HVS: CSC function: at least a T sensor in module 7 outside range (bottom)
+21F09E	HVS: CSC function: at least a T sensor in module 8 outside range (top)
+21F09F	HVS: CSC function: at least a T sensor in module 8 outside range (bottom)
+21F0A0	HVS: CSC function: module voltage 1 out of range (high)
+21F0A1	HVS: CSC function: module voltage 1 out of range (low)
+21F0A2	HVS: CSC function: module voltage 2 out of range (high)
+21F0A3	HVS: CSC function: module voltage 2 out of range (low)
+21F0A4	HVS: CSC function: module voltage 3 out of range (high)
+21F0A5	HVS: CSC function: module voltage 3 out of range (low)
+21F0A6	HVS: CSC function: module voltage 4 out of range (high)
+21F0A7	HVS: CSC function: module voltage 4 out of range (low)
+21F0A8	HVS: CSC function: module voltage 5 out of range (high)
+21F0A9	HVS: CSC function: module voltage 5 out of range (low)
+21F0AA	HVS: CSC function: module voltage 6 out of range (high)
+21F0AB	HVS: CSC function: module voltage 6 out of range (low)
+21F0AC	HVS: CSC function: module voltage 7 out of range (high)
+21F0AD	HVS: CSC function: module voltage 7 out of range (low)
+21F0AE	HVS: CSC function: module voltage 8 out of range (high)
+21F0AF	HVS: CSC function: module voltage 8 out of range (low)
+21F0B0	HVS: CSC function: open line of a cell voltage measurement occurred
+21F0B1	HVS: CSC function: balancing unit defective
+21F0B3	HVS: CSC function: thermal switch off occurred
+21F0B4	HVS: CSC function: invalid request received
+21F0B5	HVS: CSC function: balancing not possible, lowest balancing voltage reached
+21F0B6	HVS: CSC function: CSC wake-up defective
+21F0B7	HVS: CSC function: communication front end/CSC failed
+21F0B8	HVS: CSC function: invalid CAN DB
+21F0B9	HVS: CSC function: CAN communication failure detected
 21F0BA	HVS: CSC function: ADC test 1 LTC6802 failed
 21F0BB	HVS: CSC function: ADC test 2 LTC6802 failed
 21F0BC	HVS: CSC function: LTC6801 self-test failed
 21F0BD	HVS: CSC function: RAM self-test failed
 21F0BE	HVS: CSC function: ROM self-test failed
-21F0BF	HVS: CSC Funktion: offene Leitung einer T-Messung aufgetreten
-21F0C0	HVS: CSC Funktion: Plausibilitatsfehler Zellspannung
-21F0C1	HVS: CSC Funktion: Plausibilitatsfehler Zelltemperatur
-21F0C2	HVS: CSC Funktion: kritischer Hardwaredefekt
+21F0BF	HVS: CSC function: open line a T measurement occurred
+21F0C0	HVS: CSC function: plausibility fault cell voltage
+21F0C1	HVS: CSC function: plausibility fault cell temperature
+21F0C2	HVS: CSC function: critical hardware defective
 21F100	Service disconnect: is not plugged in
-21F101	Service Disconnect: Auswertung unplausibel
-21F102	Crash: Crash I (ACAN, reversibel) festgestellt
-21F103	Crash: Crash II (ACAN und KL30C, irreversibel) festgestellt
+21F101	Service Disconnect: evaluation implausible
+21F102	Crash: Crash I (ACAN, reversible) detected
+21F103	Crash: Crash II (A-CAN and KL30C, irreversible) detected
 21F104	12 V supply (KL 30 F): undervoltage
 21F105	12 V supply (KL 30 F): overvoltage
 21F106	Crash monitoring (KL 30 C): undervoltage
 21F107	Cooling valve: valve cannot be closed
 21F108	Cooling valve: valve cannot be opened
-21F10A	HVS: main switch: Lebensdauerende erreicht
-21F10B	HVS: main switch: neg. Schutze kleben
-21F10C	HVS: Hauptschalter: neg. Schutze lassen sich nicht schliessen
+21F10A	HVS: main switch: end of service life reached
+21F10B	HVS: main switch: neg. contactors stick
+21F10C	HVS: main switch: neg. contactors cannot be closed
 21F10D	Current monitoring: overcurrent detected
-21F10E	HVS: main switch: pos. Schutze kleben
-21F10F	HVS: Hauptschalter: pos. Schutze lassen sich nicht schliessen
+21F10E	HVS: main switch: pos. contactors stick
+21F10F	HVS: main switch: pos. contactors cannot be closed
 21F110	Main switch: shutdown under load detected
 21F113	Current monitoring: lower current limit tolerance exceeded
 21F114	Current monitoring: upper current limit tolerance exceeded
@@ -168,22 +168,22 @@
 21F12B	HV interlock: short circuit in loop
 21F12C	HV-Interlock: short circuit to battery voltage
 21F12D	HV-Interlock: short circuit to ground
-21F130	Isolationsuberwachung - Isolationsfehler im Gesamtsystem (geschlossene Schutze)
-21F133	Isolationsuberwachung - Isolationswarnung im Gesamtsystem (geschlossene Schutze)
-21F138	HVS: Isolationsuberwachung - interner Isolationsfehler (offene Schutze)
+21F130	Insulation monitoring - insulation fault in overall system (closed contactors)
+21F133	Insulation monitoring - insulation warning in overall system (closed contactors)
+21F138	HVS: insulation monitoring - internal insulation fault (open contactors)
 21F13A	HVS: isolation monitoring - isolation monitoring deactivated
-21F13B	HVS: Isolationsuberwachung - interne Isolationwarnung (offene Schutze)
+21F13B	HVS: insulation monitoring - internal insulation warning (open contactors)
 21F13E	Pre-charging - current too high
 21F140	Pre-charging - time too long
 21F141	Pre-charging - time too short
 21F142	Pre-charging - short circuit detected in DC link
 21F144	Current value plausibility - current implausible. No substitute value available
-21F146	HVS: Plausibilitat Zwischenkreisspannung - Spannung fehlerhaft, kein Ersatzwert vorhanden
+21F146	HVS: plausibility DC link voltage - voltage faulty, no substitute value present
 21F147	HVS: cell voltage measurement - one or more cell voltages invalid
-21F148	HVS: Plausibilitat Batteriespannung - HV-Spannungsmessung unplausibel, Ersatzwert im Einsatz
-21F149	HVS: Plausibilitat Batteriespannung - HV-Spannungsmessung unplausibel, kein Ersatzwert vorhanden
-21F150	HVS: Plausibilitat Batteriespannung - Modulsummenspannung unplausibel
-21F151	HVS: Plausibilitat Batteriespannung - Zellsummenspannung unplausibel
+21F148	HVS: plausibility battery voltage - HV voltage measurement implausible, substitute value in use
+21F149	HVS: plausibility battery voltage - HV voltage measurement implausible, no substitute value present
+21F150	HVS: plausibility battery voltage - module total voltage implausible
+21F151	HVS: plausibility battery voltage - cell total voltage implausible
 21F152	HVS: implausibility, voltage sensors module 1 - voltage implausible
 21F153	HVS: implausibility, voltage sensors module 2 - voltage implausible
 21F154	HVS: implausibility, voltage sensors module 3 - voltage implausible
@@ -192,24 +192,24 @@
 21F157	HVS: implausibility, voltage sensors module 6 - voltage implausible
 21F158	HVS: implausibility, voltage sensors module 7 - voltage implausible
 21F159	HVS: implausibility, voltage sensors module 8 - voltage implausible
-21F15B	HVS: Zelltemperaturen - module temperature 1/8 implausible
-21F15C	HVS: Zelltemperaturen - module temperature 2/8 implausible
-21F15D	HVS: Zelltemperaturen - module temperature 3/8 implausible
-21F15E	HVS: Zelltemperaturen - module temperature 4/8 implausible
-21F15F	HVS: Zelltemperaturen - module temperature 5/8 implausible
-21F160	HVS: Zelltemperaturen - module temperature 6/8 implausible
-21F161	HVS: Zelltemperaturen - module temperature 7/8 implausible
-21F162	HVS: Zelltemperaturen - module temperature 8/8 implausible
-21F163	HVS: Zelltemperaturen: Zu viele Sensoren unplausibel
-21F167	HVS: Zelltemperaturen - Modultemperaturen 1/8 ausgefallen
-21F168	HVS: Zelltemperaturen - Modultemperaturen 2/8 ausgefallen
-21F169	HVS: Zelltemperaturen - Modultemperaturen 3/8 ausgefallen
-21F16A	HVS: Zelltemperaturen - Modultemperaturen 4/8 ausgefallen
-21F16B	HVS: Zelltemperaturen - Modultemperaturen 5/8 ausgefallen
-21F16C	HVS: Zelltemperaturen - Modultemperaturen 6/8 ausgefallen
-21F16D	HVS: Zelltemperaturen - Modultemperaturen 7/8 ausgefallen
-21F16E	HVS: Zelltemperaturen - Modultemperaturen 8/8 ausgefallen
-21F16F	HVS: Zelltemperaturen: Hohe Temperatur, Leistungsbegrenzung aktiv
+21F15B	HVS: cell temperatures - module temperature 1/8 implausible
+21F15C	HVS: cell temperatures - module temperature 2/8 implausible
+21F15D	HVS: cell temperatures - module temperature 3/8 implausible
+21F15E	HVS: cell temperatures - module temperature 4/8 implausible
+21F15F	HVS: cell temperatures - module temperature 5/8 implausible
+21F160	HVS: cell temperatures - module temperature 6/8 implausible
+21F161	HVS: cell temperatures - module temperature 7/8 implausible
+21F162	HVS: cell temperatures - module temperature 8/8 implausible
+21F163	HVS: cell temperatures: too many sensors implausible
+21F167	HVS: cell temperatures - module temperatures 1/8 failed
+21F168	HVS: cell temperatures - module temperatures 2/8 failed
+21F169	HVS: cell temperatures - module temperatures 3/8 failed
+21F16A	HVS: cell temperatures - module temperatures 4/8 failed
+21F16B	HVS: cell temperatures - module temperatures 5/8 failed
+21F16C	HVS: cell temperatures - module temperatures 6/8 failed
+21F16D	HVS: cell temperatures - module temperatures 7/8 failed
+21F16E	HVS: cell temperatures - module temperatures 8/8 failed
+21F16F	HVS: cell temperatures: high temperature, power limitation active
 21F170	HVS: cell temperatures: 1/8 overtemperature
 21F171	HVS: cell temperatures: 2/8 overtemperature
 21F172	HVS: cell temperatures: 3/8 overtemperature
@@ -219,65 +219,65 @@
 21F176	HVS: cell temperatures: 7/8 overtemperature
 21F177	HVS: cell temperatures: 8/8 overtemperature
 21F17B	HVS: battery ageing: SOH low (fault threshold)
-21F180	Ladungszustand: kritische obere SoC-Grenze erreicht
-21F181	Ladungszustand: kritische untere SoC-Grenze erreicht
-21F183	HVS: cell monitoring: Zellen sind stark unsymmetriert
-21F186	HVS: cell monitoring: Zelldefekt festgestellt
-21F187	HVS: Zelluberwachung: Tiefentladung festgestellt
+21F180	State of charge: critical upper SoC limit reached
+21F181	State of charge: critical lower SoC limit reached
+21F183	HVS: cell monitoring: cells are strongly unbalanced
+21F186	HVS: cell monitoring: cell defect detected
+21F187	HVS: cell monitoring: deep discharge detected
 21F18A	Main switch deactivated after fault
-21F18C	Engagement prevented - Uberhitzungsschutz
-21F18D	Engagement prevented - Maximale Anzahl Fehlversuche uberschritten.
+21F18C	Engagement prevented - overheating protection
+21F18D	Engagement prevented - maximum number failed attempts exceeded.
 21F18E	Engagement prevented - DC link voltage outside permitted range
 21F18F	Engagement prevented - security features not met
-21F190	HVS: engagement prevented - Transport-Bit gesetzt
-21F191	HVS: engagement prevented - Entladeschutz aktiv, CSC im Standby
-21F192	HVS: Zuschaltung verhindert - NM nicht aktiv
-21F193	HVS: Abschaltung der Hauptschutze - Flashmode aktiv
-21F195	HVS: Zuschaltung nicht moglich, Verdacht auf Kontaktunterbrechung durch Schmelzsicherung. Uberstrom erkannt.
-21F1A0	Sicherheitskonzept, Ebene 2: Hochvolt-Batterie, Temperatur zu hoch oder unbekannt
-21F1A1	Sicherheitskonzept, Ebene 2: Hochvolt-Batterie, Spannung zu niedrig/hoch oder unbekannt
-21F1A2	SME: Sicherheitskonzept - Ebene 3 Schutzoffner nach Timeout fur Flashvorgang
-21F1A3	Sicherheitskonzept, Ebene 2: Hochvolt-Batterie, Strom zu niedrig/hoch oder unbekannt
-21F1A4	SME: Sicherheitskonzept - Vorhalt 11
-21F1A5	SME: Sicherheitskonzept - Vorhalt 12
-21F1A6	SME: Sicherheitskonzept - Vorhalt 13
-21F1A7	Sicherheitskonzept, Ebene 2: SME, Abschaltpfadtest fehlgeschlagen
-21F1A8	Sicherheitskonzept, Ebene 2: SME, Abschaltpfadtest Lowside fehlgeschlagen
-21F1A9	HVS: Ebene1 - Abschaltpfadtest K1 fehlgeschlagen
-21F1B0	HVS: Ebene1 - Abschaltpfadtest K2 fehlgeschlagen
-21F1B1	HVS: Ebene1 - Abschaltpfadtest K3 fehlgeschlagen
-21F1B2	HVS: Ebene2 - Abschalten detektiert
-21F1B3	HVS: Ebene2 - Timeout Abschaltpfadtest Sicherheitsrechner
-21F1B4	SME: Sicherheitskonzept - Fehler in Laufzeituberwachung
-21F1B5	SME: Sicherheitskonzept - Prozessor-Test fehlgeschlagen
-21F1B6	Sicherheitskonzept, Ebene 3: SME, Reset des Sicherheitsrechners
-21F1B7	SME: Sicherheitskonzept - Reset Hauptrechner durch Watchdog
-21F1B8	SME: Sicherheitskonzept - inkonsistentes RAM erkannt
-21F1B9	Sicherheitskonzept, Ebene 3: SME, Maximale Anzahl an Resetzyklen erreicht
-21F1BA	SME: Sicherheitskonzept - Abschaltung durch Ebene2
-21F1BB	SME: Sicherheitskonzept - Speicher-ECC-Fehler
-21F1BC	SME: Sicherheitskonzept - nicht implementierter Interrupt
-21F1BD	SME: Sicherheitskonzept - Reset Hauptrechner durch Sicherheitsrechner
-21F1BE	SME: Sicherheitskonzept - Core-Test kann nicht durchgefuhrt werden
-21F1F4	HVS: CSC Version ungultig
+21F190	HVS: engagement prevented - transport bit set
+21F191	HVS: engagement prevented - discharge protection active, CSC in standby
+21F192	HVS: connection prevented - NM not active
+21F193	HVS: shutdown of the main contactors - flash mode active
+21F195	HVS: connection not possible, suspected contact interruption by fuse. overcurrent detected.
+21F1A0	Safety concept, level 2: high-voltage battery, temperature too high or unknown
+21F1A1	Safety concept, level 2: high-voltage battery, voltage too low/high or unknown
+21F1A2	SME: safety concept - level 3 normally closed contactor after timeout for flash procedure
+21F1A3	Safety concept, level 2: high-voltage battery, current too low/high or unknown
+21F1A4	SME: safety concept - lead 11
+21F1A5	SME: safety concept - lead 12
+21F1A6	SME: safety concept - lead 13
+21F1A7	Safety concept, level 2: SME, shutdown path test failed
+21F1A8	Safety concept, level 2: SME, shutdown path test low side failed
+21F1A9	HVS: level1 - shutdown path test K1 failed
+21F1B0	HVS: level1 - shutdown path test K2 failed
+21F1B1	HVS: level1 - shutdown path test K3 failed
+21F1B2	HVS: level2 - shutdown detected
+21F1B3	HVS: level2 - timeout shutdown path test safety computer
+21F1B4	SME: safety concept - fault in runtime monitoring
+21F1B5	SME: safety concept - processor test failed
+21F1B6	Safety concept, level 3: SME, reset of the safety computer
+21F1B7	SME: safety concept - reset main computer by watchdog
+21F1B8	SME: safety concept - inconsistent RAM detected
+21F1B9	Safety concept, level 3: SME, maximum number of reset cycles reached
+21F1BA	SME: safety concept - shutdown by level2
+21F1BB	SME: safety concept - memory-ECC-fault
+21F1BC	SME: safety concept - not implemented interrupt
+21F1BD	SME: safety concept - reset main computer by safety computer
+21F1BE	SME: safety concept - core test cannot be carried out
+21F1F4	HVS: CSC version invalid
 CAC486	A-CAN: control module BUS OFF
-CACBFF	Dummy-Fehlerspeichereintrag im Netzwerkfehler nur fur Testzwecke
+CACBFF	Dummy fault memory entry in network fault range, for test purposes only
 CACC09	HVS: CSC CAN: control module BUS OFF
-CAD400	CAN-Botschaft ungultig ST_MOT_1
-CAD401	CAN message invalid A_TEMP
-CAD405	CAN-Botschaft ungultig DIAG_OBD_ENGMG_EL
-CAD406	CAN-Botschaft ungultig TORQ_CRSH_1
-CAD407	CAN message invalid FAHRGESTELLNUMMER
-CAD408	CAN message invalid FZZSTD
+CAD400	CAN message invalid ST_MOT_1
+CAD401	CAN message invalid outside temperature, A_TEMP
+CAD405	CAN message invalid DIAG_OBD_ENGMG_EL
+CAD406	CAN message invalid TORQ_CRSH_1
+CAD407	CAN message invalid vehicle identification number, FAHRGESTELLNUMMER
+CAD408	CAN message invalid vehicle condition, FZZSTD
 CAD409	CAN message invalid RLS_COOL_HVSTO
 CAD40A	CAN message invalid V_VEH
-CAD40B	CAN message invalid KILOMETERSTAND
-CAD40C	CAN message invalid KLEMMEN
+CAD40B	CAN message invalid mileage, KILOMETERSTAND
+CAD40C	CAN message invalid terminals, KLEMMEN
 CAD40F	CAN message invalid ST_DCDC
 CAD410	CAN message invalid ST_HYB_2
 CAD411	CAN message invalid CTR_CRASH_SWO_EKP
 CAD413	CAN message invalid SPEC_HVSTO
-CAD414	CAN message invalid STAT_ZV_KLAPPEN
-CAD416	CAN-Signal ungultig RQ_CLO_DCSW_HVSTO
-CAF400	Botschaft Relativzeit (0x328): Ausfall
+CAD414	CAN message invalid central locking and door/flap status, STAT_ZV_KLAPPEN
+CAD416	CAN signal invalid RQ_CLO_DCSW_HVSTO
+CAF400	Message relative time, Relativzeit (0x328): failure
 FFFFFF	Unknown fault location

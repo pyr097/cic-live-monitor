@@ -1,189 +1,189 @@
-023000	Energiesparmode - aktiv
-02FF30	Diagnosemaster - Dummy Application DTC
-482395	Lenkgetriebe - Reibung zu hoch
-4823C8	Coding - Transaktion gescheitert
+023000	Energy saving mode - active
+02FF30	Diagnosis master - Dummy Application DTC
+482395	Steering gear - friction too high
+4823C8	Coding - transaction failed
 4823C9	Coding - signature faulty
-4823CA	Coding - ungueltige Daten
+4823CA	Coding - invalid data
 4823CB	Coding - control unit not coded
-4823CC	Coding - Falsches Fahrzeug
-4823D2	Spannungsversorgung - Globale Unterspannung lokal detektiert
-4823D3	Spannungsversorgung - Globale Uberspannung lokal detektiert
+4823CC	Coding - wrong vehicle
+4823D2	Power supply - global undervoltage detected locally
+4823D3	Power supply - global overvoltage detected locally
 4823D4	Power supply - global undervoltage
 4823D5	Power supply - global overvoltage
-4823DF	Spannungsversorgung - Globaler Spannungsfehler
+4823DF	Power supply - global voltage fault
 4823E1	Control unit internal - ZFLS - Hardware - defective
 4823E2	Control unit internal - ZFLS - software - fault
-4823E3	Steuergerat intern - Interne Stromversorgung Defekt
-4823E4	EPS Steuergerat: nicht benutzter Fehlerort
-4823E5	Sensor - Rotorlage - Lenkwinkel - Differenz zwischen Rotorwinkel und Lenkwinkel zu hoch
-4823E6	Steuergerat intern - Powerpack Defekt
-4823E7	Funktion - LLP - EPS Steuergerat Software: LLP- Fehler
-4823E8	EPS Steuergerat: nicht benutzter Fehlerort
+4823E3	Control unit internal - internal power supply defective
+4823E4	EPS control unit: not user fault location
+4823E5	Sensor - rotor position - steering angle - difference between rotor angle and steering angle too high
+4823E6	Control unit internal - Powerpack defective
+4823E7	Function - LLP - EPS control unit software: LLP- fault
+4823E8	EPS control unit: not user fault location
 4823E9	Sensor - temperature sensors - defective
-4823EA	Sensor - Rotorlage - Lenkwinkel - Endanschlage nicht gelernt
-4823EB	EPS Steuergerat: nicht benutzter Fehlerort
-4823EC	Sensor - Drehmoment - Lenkmoment - Defekt
-4823ED	Control unit internal - ZFLS - software - Applikationsdaten manipuliert
+4823EA	Sensor - rotor position - steering angle - end stops not learned
+4823EB	EPS control unit: not user fault location
+4823EC	Sensor - torque - steering torque - defective
+4823ED	Control unit internal - ZFLS - software - application data manipulated
 4823EE	Control unit internal - ZFLS - Hardware - EEPROM defective
-4823EF	Nachrichten F10 - Zusatzeintrag fur PDU Status Parkassistent
-4823F0	Energiebordnetz - Bordnetzhochohmigkeit
-4823F1	Energiebordnetz - Ausfall Bordnetzerweiterung - Betrieb auf 12V Ebene
-4823F2	Energiebordnetz - Zusatzbatterie tiefentladen
-4823F3	Nachrichten F10 - Zusatzeintrag fur PDU Status HCA
-4823F4	Spannungsversorgung - Lokale Uberspannung Abschaltung Lenkunterstutzung
-4823F5	Nachrichten F10 - Zusatzeintrag fur PDU Ist-Lenkwinkel - AVL_STEA_FTAX
-4823F6	Nachrichten F10 - Zusatzeintrag fur PDU Fahrzeuggeschwindigkeit - V_VEH
-4823F7	Nachrichten F10 - Zusatzeintrag fur PDU Daten Antriebsstrang 2 - DT_PT_2
-4823F8	Lenkgetriebe - Rattern erkannt
-4823F9	Steuergerat intern - Ubertemperatur Reduzierung Lenkunterstutzung
-4823FA	Steuergerat intern - Uberlast Reduzierung Lenkradunterstutzung
-4823FB	Sensor - Rotorlage - Lenkwinkel - Nicht eingelernt
-4823FC	Spannungsversorgung - Lokale Unterspannung Reduzierung Lenkunterstutzung
-4823FD	Spannungsversorgung - Lokale Unterspannung Abschaltung Lenkunterstutzung
-4823FE	Control unit internal - ZFLS - Hardware - EEPROM Kopie verwendet
-4823FF	Power supply - Reset aufgrund ausserer Einflusse
+4823EF	Messages F10 - additional entry for PDU status parking assistant
+4823F0	High-power vehicle electrical system - high resistance in vehicle electrical system
+4823F1	High-power vehicle electrical system - failure of vehicle electrical system extension - operation at 12V level
+4823F2	High-power vehicle electrical system - auxiliary battery deeply discharged
+4823F3	Messages F10 - additional entry for PDU status HCA
+4823F4	Power supply - local overvoltage shutdown steering assistance
+4823F5	Messages F10 - additional entry for PDU is steering angle - AVL_STEA_FTAX
+4823F6	Messages F10 - additional entry for PDU vehicle speed - V_VEH
+4823F7	Messages F10 - additional entry for PDU powertrain data 2 - DT_PT_2
+4823F8	Steering gear - chatter detected
+4823F9	Control unit internal - overtemperature reduction steering assistance
+4823FA	Control unit internal - overload reduction steering wheel assistance
+4823FB	Sensor - rotor position - steering angle - not taught in
+4823FC	Power supply - local undervoltage reduction steering assistance
+4823FD	Power supply - local undervoltage shutdown steering assistance
+4823FE	Control unit internal - ZFLS - Hardware - EEPROM copy used
+4823FF	Power supply - reset due to external influences
 D5041F	Bus fault (FlexRay) - physical bus fault
 D50420	Bus fault (FlexRay) - controller fault
-D50BFF	Diagnosemaster - Dummy Network DTC
+D50BFF	Diagnosis master - Dummy Network DTC
 D51414	Message fault (vehicle electrical system voltage, ID: U_BN) transmitter: DME1 - timeout
 D51415	Message fault (vehicle electrical system voltage, ID: U_BN) transmitter: DME1 - alive
-D51428	Message fault (outside temperature, ID: A_TEMP) Sender: Kombi, Kombi_Basis - timeout
-D5142C	Signal fault (outside temperature, ID: A_TEMP) Sender: Kombi, Kombi_Basis - Ungultig
-D5144E	Signal fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) Sender: CAS, FEM - Ungultig
-D5144F	Botschaftsfehler (Abstandsmeldung PDC Hinten, ID: GAP_PDC_RS) Sender: PDC - Timeout
-D51450	Signal fault (Blinken, ID: BLINKEN) Sender: FEM, FRMFA - Ungultig
-D51451	Message fault (Blinken, ID: BLINKEN) Sender: FEM, FRMFA - timeout
-D51476	Signal fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - Ungultig
-D51482	Message fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) Sender: CAS, FEM - timeout
-D51496	Message fault (Status Parkassistent, ID: ST_PMA) Sender: PMA - Alive
-D5149B	Signal fault (Soll Radlenkwinkel Vorderachse Parkassistent, ID: TAR_WSTA_FTAX_PMA) Sender: PMA - Qualifier
-D514AC	Message fault (vehicle condition, ID: FZZSTD) Sender: FEM, JBBF - timeout
-D514B2	Signal fault (vehicle condition, ID: FZZSTD) Sender: FEM, JBBF - Ungultig
-D514B3	Signal fault (vehicle condition, ID: FZZSTD) Sender: FEM, JBBF - Undefiniert
-D514B8	Message fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - timeout
-D514B9	Message fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - checksum
-D514BA	Message fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - Alive
-D514BE	Signal fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - Ungultig
-D514BF	Signal fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - Undefiniert
-D514C2	Message fault (vehicle yaw rate, ID: VYAW_VEH) Sender: ICM_QL - timeout
-D514C4	Message fault (vehicle yaw rate, ID: VYAW_VEH) Sender: ICM_QL - Alive
-D514C8	Signal fault (vehicle yaw rate, ID: VYAW_VEH) Sender: ICM_QL - Ungultig
-D514D6	Message fault (actual driver steering angle, ID: AVL_STEA_DV) Sender: ICM_QL, SZL_LWS - timeout
-D514D7	Message fault (actual driver steering angle, ID: AVL_STEA_DV) Sender: ICM_QL, SZL_LWS - checksum
-D514D8	Message fault (actual driver steering angle, ID: AVL_STEA_DV) Sender: ICM_QL, SZL_LWS - Alive
-D514DC	Signal fault (actual driver steering angle, ID: AVL_STEA_DV) Sender: ICM_QL, SZL_LWS - Ungultig
-D514DD	Signal fault (actual driver steering angle, ID: AVL_STEA_DV) Sender: ICM_QL, SZL_LWS - Undefiniert
-D514E8	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - timeout
-D514EA	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - Alive
-D514EE	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - Ungultig
-D514EF	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - Undefiniert
-D514F2	Message fault (mileage/range, ID: KILOMETERSTAND) Sender: Kombi, Kombi_Basis - timeout
-D514F6	Signal fault (mileage/range, ID: KILOMETERSTAND) Sender: Kombi, Kombi_Basis - Ungultig
-D514F8	Message fault (terminals, ID: KLEMMEN) Sender: CAS, FEM - timeout
-D514FA	Message fault (terminals, ID: KLEMMEN) Sender: CAS, FEM - Alive
-D514FC	Signal fault (terminals, ID: KLEMMEN) Sender: CAS, FEM - Ungultig
-D51508	Signal fault (Status Funktion PDC, ID: ST_FN_PDC) Sender: PDC - Ungultig
-D51509	Signal fault (Status Funktion PDC, ID: ST_FN_PDC) Sender: PDC - Undefiniert
-D5150A	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) Sender: ICM_QL - timeout
-D51510	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) Sender: ICM_QL - Ungultig
-D51511	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) Sender: ICM_QL - Undefiniert
-D51513	Message fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - Alive
-D5151C	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - Ungultig
-D5151D	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - Undefiniert
-D51528	Message fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - timeout
-D5152A	Message fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - Alive
-D5152E	Signal fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - Ungultig
-D5152F	Signal fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - Undefiniert
-D51538	Message fault (road inclination, ID: TLT_RW) Sender: ICM_QL - timeout
-D5153A	Message fault (road inclination, ID: TLT_RW) Sender: ICM_QL - Alive
-D5153E	Signal fault (road inclination, ID: TLT_RW) Sender: ICM_QL - Ungultig
-D5153F	Signal fault (road inclination, ID: TLT_RW) Sender: ICM_QL - Undefiniert
-D51542	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - timeout
-D51544	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - Alive
-D51548	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - Ungultig
-D51549	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - Undefiniert
-D51570	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - timeout
-D51572	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - Alive
-D51577	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - Qualifier
-D5157A	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - Ungultig
-D5157B	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) Sender: DME1 - Undefiniert
-D51586	Message fault (Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) Sender: FEM, JBBF - timeout
-D5158A	Signal fault (Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) Sender: FEM, JBBF - Ungultig
-D5158C	Message fault (relative time, ID: RELATIVZEIT) Sender: Kombi, Kombi_Basis - timeout
-D5158E	Signal fault (PDC rear distance message, ID: GAP_PDC_RS) Sender: PDC - invalid
-D51590	Signal fault (relative time, ID: RELATIVZEIT) Sender: Kombi, Kombi_Basis - Ungultig
-D51591	Signal fault (relative time, ID: RELATIVZEIT) Sender: Kombi, Kombi_Basis - Undefiniert
-D515BC	Message fault (DSC stabilisation status, ID: ST_STAB_DSC) Sender: DSC_Modul - timeout
-D515BE	Message fault (DSC stabilisation status, ID: ST_STAB_DSC) Sender: DSC_Modul - Alive
-D515C2	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) Sender: DSC_Modul - Ungultig
-D515C3	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) Sender: DSC_Modul - Undefiniert
-D51646	Message fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - timeout
-D51648	Message fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - Alive
-D5164C	Signal fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - Ungultig
-D5164D	Signal fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - Undefiniert
-D51672	Signal fault (Masse/Gewicht Fahrzeug, ID: MASS_VEH) Sender: ICM_QL - Qualifier
-D516A7	Botschaftsfehler (Abstandsmeldung PDC Vorne, ID: GAP_PDC_FS) Sender: PDC - Timeout
-D516AB	Signal fault (PDC front distance message, ID: GAP_PDC_FS) Sender: PDC - invalid
+D51428	Message fault (outside temperature, ID: A_TEMP) transmitter: instrument cluster, Kombi_Basis - timeout
+D5142C	Signal fault (outside temperature, ID: A_TEMP) transmitter: instrument cluster, Kombi_Basis - invalid
+D5144E	Signal fault (vehicle identification number, Fahrgestellnummer, ID: FAHRGESTELLNUMMER) transmitter: CAS, FEM - invalid
+D5144F	Message fault (rear PDC distance message, Abstandsmeldung PDC Hinten, ID: GAP_PDC_RS) transmitter: PDC - Timeout
+D51450	Signal fault (turn signal flashing, Blinken, ID: BLINKEN) transmitter: FEM, FRMFA - invalid
+D51451	Message fault (turn signal flashing, Blinken, ID: BLINKEN) transmitter: FEM, FRMFA - timeout
+D51476	Signal fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - invalid
+D51482	Message fault (vehicle identification number, Fahrgestellnummer, ID: FAHRGESTELLNUMMER) transmitter: CAS, FEM - timeout
+D51496	Message fault (parking assistant status, Status Parkassistent, ID: ST_PMA) transmitter: PMA - Alive
+D5149B	Signal fault (target parking assistant front axle wheel steering angle, Soll Radlenkwinkel Vorderachse Parkassistent, ID: TAR_WSTA_FTAX_PMA) transmitter: PMA - Qualifier
+D514AC	Message fault (vehicle condition, ID: FZZSTD) transmitter: FEM, JBBF - timeout
+D514B2	Signal fault (vehicle condition, ID: FZZSTD) transmitter: FEM, JBBF - invalid
+D514B3	Signal fault (vehicle condition, ID: FZZSTD) transmitter: FEM, JBBF - undefined
+D514B8	Message fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - timeout
+D514B9	Message fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - checksum
+D514BA	Message fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - Alive
+D514BE	Signal fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - invalid
+D514BF	Signal fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - undefined
+D514C2	Message fault (vehicle yaw rate, ID: VYAW_VEH) transmitter: ICM_QL - timeout
+D514C4	Message fault (vehicle yaw rate, ID: VYAW_VEH) transmitter: ICM_QL - Alive
+D514C8	Signal fault (vehicle yaw rate, ID: VYAW_VEH) transmitter: ICM_QL - invalid
+D514D6	Message fault (actual driver steering angle, ID: AVL_STEA_DV) transmitter: ICM_QL, SZL_LWS - timeout
+D514D7	Message fault (actual driver steering angle, ID: AVL_STEA_DV) transmitter: ICM_QL, SZL_LWS - checksum
+D514D8	Message fault (actual driver steering angle, ID: AVL_STEA_DV) transmitter: ICM_QL, SZL_LWS - Alive
+D514DC	Signal fault (actual driver steering angle, ID: AVL_STEA_DV) transmitter: ICM_QL, SZL_LWS - invalid
+D514DD	Signal fault (actual driver steering angle, ID: AVL_STEA_DV) transmitter: ICM_QL, SZL_LWS - undefined
+D514E8	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - timeout
+D514EA	Message fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - Alive
+D514EE	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - invalid
+D514EF	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - undefined
+D514F2	Message fault (mileage/range, ID: KILOMETERSTAND) transmitter: instrument cluster, Kombi_Basis - timeout
+D514F6	Signal fault (mileage/range, ID: KILOMETERSTAND) transmitter: instrument cluster, Kombi_Basis - invalid
+D514F8	Message fault (terminals, ID: KLEMMEN) transmitter: CAS, FEM - timeout
+D514FA	Message fault (terminals, ID: KLEMMEN) transmitter: CAS, FEM - Alive
+D514FC	Signal fault (terminals, ID: KLEMMEN) transmitter: CAS, FEM - invalid
+D51508	Signal fault (PDC function status, Status Funktion PDC, ID: ST_FN_PDC) transmitter: PDC - invalid
+D51509	Signal fault (PDC function status, Status Funktion PDC, ID: ST_FN_PDC) transmitter: PDC - undefined
+D5150A	Message fault (driving dynamics switch configuration, ID: SU_SW_DRDY) transmitter: ICM_QL - timeout
+D51510	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) transmitter: ICM_QL - invalid
+D51511	Signal fault (driving dynamics switch configuration, ID: SU_SW_DRDY) transmitter: ICM_QL - undefined
+D51513	Message fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - Alive
+D5151C	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - invalid
+D5151D	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - undefined
+D51528	Message fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - timeout
+D5152A	Message fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - Alive
+D5152E	Signal fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - invalid
+D5152F	Signal fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - undefined
+D51538	Message fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - timeout
+D5153A	Message fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - Alive
+D5153E	Signal fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - invalid
+D5153F	Signal fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - undefined
+D51542	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - timeout
+D51544	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - Alive
+D51548	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - invalid
+D51549	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - undefined
+D51570	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - timeout
+D51572	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - Alive
+D51577	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - Qualifier
+D5157A	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - invalid
+D5157B	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) transmitter: DME1 - undefined
+D51586	Message fault (rain sensor/wiper speed, Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) transmitter: FEM, JBBF - timeout
+D5158A	Signal fault (rain sensor/wiper speed, Regensensor-Wischergeschwindigkeit, ID: WISCHERGESCHWINDIGKEIT) transmitter: FEM, JBBF - invalid
+D5158C	Message fault (relative time, ID: RELATIVZEIT) transmitter: instrument cluster, Kombi_Basis - timeout
+D5158E	Signal fault (PDC rear distance message, ID: GAP_PDC_RS) transmitter: PDC - invalid
+D51590	Signal fault (relative time, ID: RELATIVZEIT) transmitter: instrument cluster, Kombi_Basis - invalid
+D51591	Signal fault (relative time, ID: RELATIVZEIT) transmitter: instrument cluster, Kombi_Basis - undefined
+D515BC	Message fault (DSC stabilisation status, ID: ST_STAB_DSC) transmitter: DSC_Modul - timeout
+D515BE	Message fault (DSC stabilisation status, ID: ST_STAB_DSC) transmitter: DSC_Modul - Alive
+D515C2	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) transmitter: DSC_Modul - invalid
+D515C3	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) transmitter: DSC_Modul - undefined
+D51646	Message fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - timeout
+D51648	Message fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - Alive
+D5164C	Signal fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - invalid
+D5164D	Signal fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - undefined
+D51672	Signal fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH) transmitter: ICM_QL - Qualifier
+D516A7	Message fault (front PDC distance message, Abstandsmeldung PDC Vorne, ID: GAP_PDC_FS) transmitter: PDC - Timeout
+D516AB	Signal fault (PDC front distance message, ID: GAP_PDC_FS) transmitter: PDC - invalid
 D51744	Message fault (powertrain data 2, ID: DT_PT_2) transmitter: DME1 - timeout
 D51746	Message fault (powertrain data 2, ID: DT_PT_2) transmitter: DME1 - alive
-D517AB	Botschaftsfehler (Ist Bremsmoment Rad, ID: AVL_BRTORQ_WHL) Sender: DSC_Modul - Timeout
-D517AD	Botschaftsfehler (Ist Bremsmoment Rad, ID: AVL_BRTORQ_WHL) Sender: DSC_Modul - Alive
-D517AF	Signalfehler (Ist Bremsmoment Rad, ID: AVL_BRTORQ_WHL) Sender: DSC_Modul - Ungultig
-D517B0	Signalfehler (Ist Bremsmoment Rad, ID: AVL_BRTORQ_WHL) Sender: DSC_Modul - Undefiniert
-D518DC	Message fault (Status Funktion PDC, ID: ST_FN_PDC) Sender: PDC - timeout
-D518DE	Message fault (Status Funktion PDC, ID: ST_FN_PDC) Sender: PDC - Alive
-D518E1	Message fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - timeout
-D518E6	Message fault (Status Parkassistent, ID: ST_PMA) Sender: PMA - timeout
-D51996	Signal fault (Status Parkassistent, ID: ST_PMA) Sender: PMA - Ungultig
+D517AB	Message fault (actual wheel brake torque, Ist Bremsmoment Rad, ID: AVL_BRTORQ_WHL) transmitter: DSC_Modul - Timeout
+D517AD	Message fault (actual wheel brake torque, Ist Bremsmoment Rad, ID: AVL_BRTORQ_WHL) transmitter: DSC_Modul - Alive
+D517AF	Signal fault (actual wheel brake torque, Ist Bremsmoment Rad, ID: AVL_BRTORQ_WHL) transmitter: DSC_Modul - invalid
+D517B0	Signal fault (actual wheel brake torque, Ist Bremsmoment Rad, ID: AVL_BRTORQ_WHL) transmitter: DSC_Modul - undefined
+D518DC	Message fault (PDC function status, Status Funktion PDC, ID: ST_FN_PDC) transmitter: PDC - timeout
+D518DE	Message fault (PDC function status, Status Funktion PDC, ID: ST_FN_PDC) transmitter: PDC - Alive
+D518E1	Message fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - timeout
+D518E6	Message fault (parking assistant status, Status Parkassistent, ID: ST_PMA) transmitter: PMA - timeout
+D51996	Signal fault (parking assistant status, Status Parkassistent, ID: ST_PMA) transmitter: PMA - invalid
 D519AB	Signal fault (powertrain data 2, ID: DT_PT_2) transmitter: DME1 - invalid
-D51A3B	Message fault (Fahrzeug Adaption, ID: VEH_ADPT) Sender: ICM_QL - timeout
-D51A3D	Signal fault (Fahrzeug Adaption, ID: VEH_ADPT) Sender: ICM_QL - Ungultig
-D51A3E	Signal fault (vehicle speed, ID: V_VEH) Sender: ICM_QL - Qualifier
-D51A3F	Signal fault (vehicle yaw rate, ID: VYAW_VEH) Sender: ICM_QL - Qualifier
-D51A53	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) Sender: ICM_QL - Qualifier
-D51A57	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - Qualifier
-D51A61	Signal fault (road inclination, ID: TLT_RW) Sender: ICM_QL - Qualifier
-D51A62	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) Sender: ICM_QL - Qualifier
-D51B2C	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - timeout
-D51B2F	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) Sender: ICM_QL - Alive
-D51C12	Message fault (Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) Sender: ICM_QL - timeout
-D51C13	Message fault (Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) Sender: ICM_QL - checksum
-D51C14	Message fault (Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) Sender: ICM_QL - Alive
-D51C18	Message fault (Soll Radlenkwinkel Vorderachse Parkassistent, ID: TAR_WSTA_FTAX_PMA) Sender: PMA - timeout
-D51C1A	Message fault (Soll Radlenkwinkel Vorderachse Parkassistent, ID: TAR_WSTA_FTAX_PMA) Sender: PMA - Alive
+D51A3B	Message fault (vehicle adaptation, Fahrzeug Adaption, ID: VEH_ADPT) transmitter: ICM_QL - timeout
+D51A3D	Signal fault (vehicle adaptation, Fahrzeug Adaption, ID: VEH_ADPT) transmitter: ICM_QL - invalid
+D51A3E	Signal fault (vehicle speed, ID: V_VEH) transmitter: ICM_QL - Qualifier
+D51A3F	Signal fault (vehicle yaw rate, ID: VYAW_VEH) transmitter: ICM_QL - Qualifier
+D51A53	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) transmitter: ICM_QL - Qualifier
+D51A57	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - Qualifier
+D51A61	Signal fault (road inclination, ID: TLT_RW) transmitter: ICM_QL - Qualifier
+D51A62	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) transmitter: ICM_QL - Qualifier
+D51B2C	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - timeout
+D51B2F	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) transmitter: ICM_QL - Alive
+D51C12	Message fault (target driver steering torque share, Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) transmitter: ICM_QL - timeout
+D51C13	Message fault (target driver steering torque share, Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) transmitter: ICM_QL - checksum
+D51C14	Message fault (target driver steering torque share, Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) transmitter: ICM_QL - Alive
+D51C18	Message fault (target parking assistant front axle wheel steering angle, Soll Radlenkwinkel Vorderachse Parkassistent, ID: TAR_WSTA_FTAX_PMA) transmitter: PMA - timeout
+D51C1A	Message fault (target parking assistant front axle wheel steering angle, Soll Radlenkwinkel Vorderachse Parkassistent, ID: TAR_WSTA_FTAX_PMA) transmitter: PMA - Alive
 D51C1B	Message fault (energy generation status, ID: ST_ENERG_GEN) transmitter: DME1 - timeout
-D51C1C	Message fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) Sender: FEM, FRMFA - timeout
+D51C1C	Message fault (reverse gear status, Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) transmitter: FEM, FRMFA - timeout
 D51C1F	Message fault (electrical power specification, ID: SPEC_PWR_EL) transmitter: DME1 - timeout
-D51C20	Message fault (Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) Sender: ICM_QL - timeout
-D51C21	Message fault (Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) Sender: ICM_QL - checksum
-D51C22	Message fault (Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) Sender: ICM_QL - Alive
-D52C05	Signal fault (outside temperature, ID: A_TEMP) Sender: Kombi, Kombi_Basis - Undefiniert
-D52C0A	Signal fault (Blinken, ID: BLINKEN) Sender: FEM, FRMFA - Undefiniert
+D51C20	Message fault (target driver steering torque actuator, Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) transmitter: ICM_QL - timeout
+D51C21	Message fault (target driver steering torque actuator, Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) transmitter: ICM_QL - checksum
+D51C22	Message fault (target driver steering torque actuator, Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) transmitter: ICM_QL - Alive
+D52C05	Signal fault (outside temperature, ID: A_TEMP) transmitter: instrument cluster, Kombi_Basis - undefined
+D52C0A	Signal fault (turn signal flashing, Blinken, ID: BLINKEN) transmitter: FEM, FRMFA - undefined
 D52C0D	Signal fault (powertrain data 2, ID: DT_PT_2) transmitter: DME1 - undefined
-D52C19	Signal fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - Undefiniert
-D52C1B	Signal fault (Fahrzeug Adaption, ID: VEH_ADPT) Sender: ICM_QL - Undefiniert
-D52C2A	Signal fault (mileage/range, ID: KILOMETERSTAND) Sender: Kombi, Kombi_Basis - Undefiniert
-D52C3D	Signal fault (Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) Sender: ICM_QL - Ungultig
-D52C3E	Signal fault (Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) Sender: ICM_QL - Undefiniert
-D52C3F	Signal fault (Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) Sender: ICM_QL - Ungultig
-D52C40	Signal fault (Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) Sender: ICM_QL - Undefiniert
-D52C41	Signal fault (Soll Radlenkwinkel Vorderachse Parkassistent, ID: TAR_WSTA_FTAX_PMA) Sender: PMA - Ungultig
-D52C42	Signal fault (Soll Radlenkwinkel Vorderachse Parkassistent, ID: TAR_WSTA_FTAX_PMA) Sender: PMA - Undefiniert
+D52C19	Signal fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - undefined
+D52C1B	Signal fault (vehicle adaptation, Fahrzeug Adaption, ID: VEH_ADPT) transmitter: ICM_QL - undefined
+D52C2A	Signal fault (mileage/range, ID: KILOMETERSTAND) transmitter: instrument cluster, Kombi_Basis - undefined
+D52C3D	Signal fault (target driver steering torque share, Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) transmitter: ICM_QL - invalid
+D52C3E	Signal fault (target driver steering torque share, Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) transmitter: ICM_QL - undefined
+D52C3F	Signal fault (target driver steering torque actuator, Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) transmitter: ICM_QL - invalid
+D52C40	Signal fault (target driver steering torque actuator, Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) transmitter: ICM_QL - undefined
+D52C41	Signal fault (target parking assistant front axle wheel steering angle, Soll Radlenkwinkel Vorderachse Parkassistent, ID: TAR_WSTA_FTAX_PMA) transmitter: PMA - invalid
+D52C42	Signal fault (target parking assistant front axle wheel steering angle, Soll Radlenkwinkel Vorderachse Parkassistent, ID: TAR_WSTA_FTAX_PMA) transmitter: PMA - undefined
 D52C44	Signal fault (energy generation status, ID: ST_ENERG_GEN) transmitter: DME1 - invalid
 D52C45	Signal fault (energy generation status, ID: ST_ENERG_GEN) transmitter: DME1 - undefined
-D52C49	Signal fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) Sender: FEM, FRMFA - Ungultig
-D52C4A	Signal fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) Sender: FEM, FRMFA - Undefiniert
-D52C53	Signal fault (Status Parkassistent, ID: ST_PMA) Sender: PMA - Undefiniert
+D52C49	Signal fault (reverse gear status, Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) transmitter: FEM, FRMFA - invalid
+D52C4A	Signal fault (reverse gear status, Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) transmitter: FEM, FRMFA - undefined
+D52C53	Signal fault (parking assistant status, Status Parkassistent, ID: ST_PMA) transmitter: PMA - undefined
 D52C5C	Signal fault (electrical power specification, ID: SPEC_PWR_EL) transmitter: DME1 - invalid
 D52C5D	Signal fault (electrical power specification, ID: SPEC_PWR_EL) transmitter: DME1 - undefined
-D52C63	Signal fault (Fahrzeug Adaption, ID: VEH_ADPT) Sender: ICM_QL - Qualifier
-D52C67	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) Sender: DSC_Modul - Qualifier
-D52C78	Signal fault (Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) Sender: ICM_QL - Qualifier
+D52C63	Signal fault (vehicle adaptation, Fahrzeug Adaption, ID: VEH_ADPT) transmitter: ICM_QL - Qualifier
+D52C67	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) transmitter: DSC_Modul - Qualifier
+D52C78	Signal fault (target driver steering torque share, Soll Anteil Lenkmoment Fahrer, ID: TAR_QTA_STRMOM_DV) transmitter: ICM_QL - Qualifier
 D52C79	Signal fault (vehicle electrical system voltage, ID: U_BN) transmitter: DME1 - invalid
 D52C7A	Signal fault (vehicle electrical system voltage, ID: U_BN) transmitter: DME1 - undefined
-D52C83	Signal fault (Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) Sender: ICM_QL - Qualifier
-D52D01	Signal fault (Winkel Fahrpedal, ID: ANG_ACPD) Sender: DME1 - Qualifier
-D52D03	Signalfehler (Ist Bremsmoment Rad, ID: AVL_BRTORQ_WHL) Sender: DSC_Modul - Qualifier
-D52D06	Signal fault (actual driver steering angle, ID: AVL_STEA_DV) Sender: ICM_QL, SZL_LWS - Qualifier
-D52D54	Signal fault (Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) Sender: DME1 - Qualifier
+D52C83	Signal fault (target driver steering torque actuator, Soll Lenkmoment Fahrer Stellglied, ID: TAR_STMOM_DV_ACT) transmitter: ICM_QL - Qualifier
+D52D01	Signal fault (accelerator pedal angle, Winkel Fahrpedal, ID: ANG_ACPD) transmitter: DME1 - Qualifier
+D52D03	Signal fault (actual wheel brake torque, Ist Bremsmoment Rad, ID: AVL_BRTORQ_WHL) transmitter: DSC_Modul - Qualifier
+D52D06	Signal fault (actual driver steering angle, ID: AVL_STEA_DV) transmitter: ICM_QL, SZL_LWS - Qualifier
+D52D54	Signal fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) transmitter: DME1 - Qualifier
 FFFFFF	Unknown fault location

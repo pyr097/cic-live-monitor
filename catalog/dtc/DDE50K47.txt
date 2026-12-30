@@ -26,10 +26,10 @@
 003F31	(402) rail pressure sensor
 003F40	(0) rail pressure sensor Offsmaxmin (nv)
 003F41	(0) rail pressure sensor Offsmaxmin (nv)
-003F50	(0) Fahrgeschwindigkeitssignal
-003F51	(0) Fahrgeschwindigkeitssignal
-003F52	(0) Fahrgeschwindigkeitssignal
-003F53	(0) Fahrgeschwindigkeitssignal
+003F50	(0) vehicle speed signal
+003F51	(0) vehicle speed signal
+003F52	(0) vehicle speed signal
+003F53	(0) vehicle speed signal
 003F62	(1280) vehicle speed signal via CAN
 003F70	(275) intake air temperature sensor
 003F71	(274) intake air temperature sensor
@@ -67,8 +67,8 @@
 004073	(0) clutch switch
 004083	(0) brake light/brake test switch
 004093	(0) Error path for AccPed and Brake Plausibility (nv)
-0040A0	(0) Generatorlastsignal
-0040A1	(0) Generatorlastsignal
+0040A0	(0) generator load signal
+0040A1	(0) generator load signal
 0040B0	(0) Fault path 1 for air condition pressure (nv)
 0040B1	(0) Fault path 1 for air condition pressure (nv)
 0040B2	(0) Fault path 1 for air condition pressure (nv)
@@ -78,11 +78,11 @@
 0040D0	(0) Fault path for analog air condition pressure (nv)
 0040D1	(0) Fault path for analog air condition pressure (nv)
 0040E0	(0) Generator
-0040F0	(0) Partikelfiltersystem (nv)
-004100	(0) Klimaleistungsausgang
-004101	(0) Klimaleistungsausgang
-004102	(0) Klimaleistungsausgang
-004103	(0) Klimaleistungsausgang
+0040F0	(0) particulate filter system (nv)
+004100	(0) climate power output
+004101	(0) climate power output
+004102	(0) climate power output
+004103	(0) climate power output
 004112	(0) Fault path of air condition power stage (nv)
 004113	(0) Fault path of air condition power stage (nv)
 004120	(5782) DDE main relay
@@ -109,12 +109,12 @@
 0041C2	(0) exhaust air flap control
 0041C3	(0) exhaust air flap control
 0041D1	(8513) EGR actuator KS B-
-0041E2	(1159) EGR actuator Unt Ueb
-0041E3	(0) EGR actuator Unt Ueb
-0041F0	(0) Elektroluefter
-0041F1	(0) Elektroluefter
-0041F2	(0) Elektroluefter
-0041F3	(0) Elektroluefter
+0041E2	(1159) EGR actuator undervoltage/overvoltage
+0041E3	(0) EGR actuator undervoltage/overvoltage
+0041F0	(0) electric fan
+0041F1	(0) electric fan
+0041F2	(0) electric fan
+0041F3	(0) electric fan
 004203	(1648) glow plug control unit
 004211	(1649) glow plug on cylinder 1
 004212	(1649) glow plug on cylinder 1
@@ -182,12 +182,12 @@
 0043B3	(0) Power Stage fault status for System lamp (nv)
 0043C0	(0) fault path for short circuit to battery for TVA power stage (nv)
 0043D1	(0) fault path for short circuit to ground for TVA power stage (nv)
-0043E2	(0) fault path for no load and excess temparature for TVA power stage (nv)
-0043E3	(0) fault path for no load and excess temparature for TVA power stage (nv)
-0043F0	(0) Elektrischer Zuheizer
-0043F1	(0) Elektrischer Zuheizer
-0043F2	(0) Elektrischer Zuheizer
-0043F3	(0) Elektrischer Zuheizer
+0043E2	(0) fault path for no load and excess temperature for TVA power stage (nv)
+0043E3	(0) fault path for no load and excess temperature for TVA power stage (nv)
+0043F0	(0) electric auxiliary heater
+0043F1	(0) electric auxiliary heater
+0043F2	(0) electric auxiliary heater
+0043F3	(0) electric auxiliary heater
 004410	(513) injector cylinder 1
 004411	(513) injector cylinder 1
 004412	(513) injector cylinder 1
@@ -236,22 +236,22 @@
 00446B	(0) injector cylinder 6_1 (nv)
 00446C	(0) injector cylinder 6_1 (nv)
 00446D	(0) injector cylinder 6_1 (nv)
-0044A0	(512) Injektoren Bank 1
-0044A1	(512) Injektoren Bank 1
-0044A2	(0) Injektoren Bank 1
-0044A3	(512) Injektoren Bank 1
-0044AA	(0) Injektoren Bank 1_1
-0044AB	(0) Injektoren Bank 1_1
-0044AC	(512) Injektoren Bank 1_1
-0044AD	(0) Injektoren Bank 1_1
-0044B0	(0) Injektoren Bank 2 (nv)
-0044B1	(0) Injektoren Bank 2 (nv)
-0044B2	(0) Injektoren Bank 2 (nv)
-0044B3	(0) Injektoren Bank 2 (nv)
-0044BA	(0) Injektoren Bank 2_1 (nv)
-0044BB	(0) Injektoren Bank 2_1 (nv)
-0044BC	(0) Injektoren Bank 2_1 (nv)
-0044BD	(0) Injektoren Bank 2_1 (nv)
+0044A0	(512) injectors bank 1
+0044A1	(512) injectors bank 1
+0044A2	(0) injectors bank 1
+0044A3	(512) injectors bank 1
+0044AA	(0) injectors bank 1_1
+0044AB	(0) injectors bank 1_1
+0044AC	(512) injectors bank 1_1
+0044AD	(0) injectors bank 1_1
+0044B0	(0) injectors bank 2 (nv)
+0044B1	(0) injectors bank 2 (nv)
+0044B2	(0) injectors bank 2 (nv)
+0044B3	(0) injectors bank 2 (nv)
+0044BA	(0) injectors bank 2_1 (nv)
+0044BB	(0) injectors bank 2_1 (nv)
+0044BC	(0) injectors bank 2_1 (nv)
+0044BD	(0) injectors bank 2_1 (nv)
 004501	(1025) EGR control
 004507	(1026) EGR control
 004521	(4629) boost pressure control neg
@@ -323,15 +323,15 @@
 0048E2	(0) CAN message monitoring INSTR3
 0048F2	(0) CAN Bus
 0048F3	(0) CAN Bus
-004900	(0) Momenteneingriff (nv)
-004910	(0) faultpath CAN B (nv)
-004912	(0) faultpath CAN B (nv)
-004913	(0) faultpath CAN B (nv)
+004900	(0) torque intervention (nv)
+004910	(0) fault path CAN B (nv)
+004912	(0) fault path CAN B (nv)
+004913	(0) fault path CAN B (nv)
 004920	(0) transmission torque intervention (nv)
-004A02	(0) Klemme 15
-004A03	(0) Klemme 15
-004A10	(0) Bitserielle Datenschnittstelle BSD
-004A13	(0) Bitserielle Datenschnittstelle BSD
+004A02	(0) terminal 15
+004A03	(0) terminal 15
+004A10	(0) bitserial data interface BSD
+004A13	(0) bitserial data interface BSD
 004A30	(0) multifunction switch
 004A31	(0) multifunction switch
 004A32	(0) multifunction switch
@@ -341,31 +341,31 @@
 004A43	(0) EWS interface error
 004A50	(0) EWS EEPROM rolling code storage faulty
 004A51	(0) EWS EEPROM rolling code storage faulty
-004A60	(0) EWS Manupulation
-004A61	(0) EWS Manupulation
-004A62	(0) EWS Manupulation
-004A63	(0) EWS Manupulation
-004A70	(0) Kennfeld FMTC_trq2qBas_MAP falsch
+004A60	(0) EWS Manipulation
+004A61	(0) EWS Manipulation
+004A62	(0) EWS Manipulation
+004A63	(0) EWS Manipulation
+004A70	(0) characteristic map FMTC_trq2qBas_MAP incorrect
 004A80	(0) fault path for a detected detached charge air tube
 004A92	(0) CAN message monitoring ASC3
 004AA2	(0) CAN message monitoring EGS2
-004AB0	(0) Elektrischer Zuheizer
-004AC0	(0) Elektrischer Zuheizer 2 (nv)
-004AD0	(0) Elektrischer Zuheizer 3 (nv)
-004AE0	(0) E-Boxluefter
-004AE1	(0) E-Boxluefter
-004AE2	(0) E-Boxluefter
-004AE3	(0) E-Boxluefter
+004AB0	(0) electric auxiliary heater
+004AC0	(0) electric auxiliary heater 2 (nv)
+004AD0	(0) electric auxiliary heater 3 (nv)
+004AE0	(0) E-box fan
+004AE1	(0) E-box fan
+004AE2	(0) E-box fan
+004AE3	(0) E-box fan
 004AF0	(0) control unit temperature sensor
 004AF1	(0) control unit temperature sensor
 004B00	(0) control unit temperature
 004B10	(4630) smooth running controller
 004B11	(4631) smooth running controller
-004B20	(0) Elektroluefter
-004B30	(0) Elektroluefter 2 (nv)
-004B40	(0) Elektroluefter 3 (nv)
-004B50	(0) Mengenabgleich
-004B60	(0) Mengendriftkompensation
+004B20	(0) electric fan
+004B30	(0) electric fan 2 (nv)
+004B40	(0) electric fan 3 (nv)
+004B50	(0) quantity adjustment
+004B60	(0) quantity drift compensation
 004B71	(0) ZMS Pulsation
 004B80	(0) rail pressure plausibility, volume controlled panicpress (nv)
 004B90	(0) rail pressure monitoring at start

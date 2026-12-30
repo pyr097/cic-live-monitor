@@ -1,12 +1,12 @@
-005D8F	- Sensorcluster Error internal.
+005D8F	- sensor cluster fault internal.
 005D90	- wheel speed sensor front left electrical faulty.
 005D91	- wheel speed sensor front left extrapolation.
-005D92	- wheel speed sensor exicter ring front left periodic fault.
+005D92	- wheel speed sensor exciter ring front left periodic fault.
 005D93	- wheel speed sensor front left start recognition v_comparison.
-005D94	- wheel speed sensor front left long term supervision.
+005D94	- wheel speed sensor front left long-term monitoring.
 005D95	- wheel speed sensor front left check double frequency.
 005D96	- wheel direction.
-005D97	- Sensorcluster Supply voltage out of range.
+005D97	- sensor cluster supply voltage out of range.
 005D99	- Sensor-Cluster CAN Error
 005D9A	- pressure sensor front left electrical faulty.
 005D9B	- pressure sensor front left plausibility.
@@ -15,9 +15,9 @@
 005D9F	- pressure sensor front left plausibility minimum tolerance fault.
 005DA0	- wheel speed sensor front right electrical faulty.
 005DA1	- wheel speed sensor front right extrapolation.
-005DA2	- wheel speed sensor exicter ring front right periodic fault.
+005DA2	- wheel speed sensor exciter ring front right periodic fault.
 005DA3	- wheel speed sensor front right start recognition v_comparison.
-005DA4	- wheel speed sensor front right long term supervision.
+005DA4	- wheel speed sensor front right long-term monitoring.
 005DA5	- wheel speed sensor front right check double frequency.
 005DA6	- wheel direction.
 005DAA	- pressure sensor front right electrical faulty.
@@ -27,9 +27,9 @@
 005DAF	- pressure sensor front right plausibility minimum tolerance fault.
 005DB0	- wheel speed sensor rear left electrical faulty.
 005DB1	- wheel speed sensor rear left extrapolation.
-005DB2	- wheel speed sensor exicter ring rear left periodic fault.
+005DB2	- wheel speed sensor exciter ring rear left periodic fault.
 005DB3	- wheel speed sensor rear left start recognition v_comparison.
-005DB4	- wheel speed sensor rear left long term supervision.
+005DB4	- wheel speed sensor rear left long-term monitoring.
 005DB5	- wheel speed sensor rear left check double frequency.
 005DB6	- wheel direction.
 005DBA	- pressure sensor rear left electrical faulty.
@@ -39,9 +39,9 @@
 005DBF	- pressure sensor rear left plausibility minimum tolerance fault.
 005DC0	- wheel speed sensor rear right electrical faulty.
 005DC1	- wheel speed sensor rear right extrapolation.
-005DC2	- wheel speed sensor exicter ring rear right periodic fault.
+005DC2	- wheel speed sensor exciter ring rear right periodic fault.
 005DC3	- wheel speed sensor rear right start recognition v_comparison.
-005DC4	- wheel speed sensor rear right long term supervision.
+005DC4	- wheel speed sensor rear right long-term monitoring.
 005DC5	- wheel speed sensor rear right check double frequency.
 005DC6	- wheel direction.
 005DCA	- pressure sensor rear right electrical faulty.
@@ -74,7 +74,7 @@
 005E14	- CAN Timeout DME/DDE
 005E15	- CAN Timeout EGS
 005E16	- CAN Timeout instrument cluster
-005E18	- CAN DME/DDE data not plausible.
+005E18	- CAN DME/DDE data implausible.
 005E19	- CAN DME/DDE, engine torque not adjustable.
 005E1A	- CAN DME/DDE Signal Error.
 005E1B	- CAN DME/DDE engine torque Signal Error.
@@ -82,23 +82,23 @@
 005E1D	- PT-CAN chassis number invalid.
 005E1F	- PT-CAN chassis number wrong / ECU not initialized.
 005E20	- pressure sensor 1 electrical faulty.
-005E24	- pressure sensor 1 not plausible.
-005E25	- pressure sensor 1 not plausible minimum tolerance fault.
+005E24	- pressure sensor 1 implausible.
+005E25	- pressure sensor 1 implausible minimum tolerance fault.
 005E26	- power supply sensors.
 005E2D	- ACC_pressure difference monitoring FA/RA.
 005E2E	- Switch reverse gear plausibility.
 005E2F	- temperature Sensor.
 005E30	- lateral acceleration sensor electrical faulty.
-005E32	- lateral acceleration sensor not plausible.
+005E32	- lateral acceleration sensor implausible.
 005E34	- longitudinal acceleration sensor Signal out of range or electrical faulty.
-005E35	- longitudinal acceleration sensor not plausible.
+005E35	- longitudinal acceleration sensor implausible.
 005E38	- yaw rate sensor electrical faulty.
-005E3C	- yaw rate sensor not plausible.
+005E3C	- yaw rate sensor implausible.
 005E3F	- F-CAN SZL coding error.
-005E40	- steering angle sensor Signal not plausible,Offset.
+005E40	- steering angle sensor Signal implausible,Offset.
 005E43	- steering angle sensor internal.
 005E4E	- DSC Sensor Offset Check.
-005E4F	- DSC continual valve operation.
+005E4F	- DSC continuous valve operation.
 005E50	- F-CAN SZL serial number wrong.
 005E51	- F-CAN SZL serial number invalid.
 005E58	- ASC ECU in the wrong vehicle.

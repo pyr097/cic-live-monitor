@@ -1,4 +1,4 @@
-026400	Energiesparmode aktiv
+026400	Energy saving mode active
 026408	Coding: control unit is not coded
 026409	Coding: error occurred during coding data transaction
 02640A	Coding: coding data signature invalid
@@ -9,91 +9,91 @@
 803202	Power supply, rear ultrasonic sensors: short circuit between positive and negative
 803209	Ultrasonic sensor rear outer left, signal line: short circuit to positive
 80320A	Ultrasonic sensor rear outer left, signal line: short circuit to ground or open circuit
-80320B	Ultraschallsensor hinten Aussen links: Sensor defekt (Ausschwingzeit)
-80320C	Ultraschallsensor hinten Aussen links: Sensor defekt (Receivezweig)
+80320B	Ultrasonic sensor rear outside left: sensor defective (decay time)
+80320C	Ultrasonic sensor rear outside left: sensor defective (Receive path)
 80320D	Ultrasonic sensor rear outer left: sensor does not respond
 80320E	Ultrasonic sensor rear outer left: sensor defective (verify error)
 80320F	Ultrasonic sensor rear middle left, signal line: short circuit to positive
 803210	Ultrasonic sensor rear middle left, signal line: short circuit to ground or open circuit
-803211	Ultraschallsensor hinten Mitte links: Sensor defekt (Ausschwingzeit)
-803212	Ultraschallsensor hinten Mitte links: Sensor defekt (Receivezweig)
+803211	Ultrasonic sensor rear centre left: sensor defective (decay time)
+803212	Ultrasonic sensor rear centre left: sensor defective (Receive path)
 803213	Ultrasonic sensor rear middle left: sensor does not respond
 803214	Ultrasonic sensor rear middle left: sensor defective (verify error)
 803215	Ultrasonic sensor rear middle right, signal line: short circuit to positive
 803216	Ultrasonic sensor rear middle right, signal line: short circuit to ground or open circuit
-803217	Ultraschallsensor hinten Mitte rechts: Sensor defekt (Ausschwingzeit)
-803218	Ultraschallsensor hinten Mitte rechts: Sensor defekt (Receivezweig)
+803217	Ultrasonic sensor rear centre right: sensor defective (decay time)
+803218	Ultrasonic sensor rear centre right: sensor defective (Receive path)
 803219	Ultrasonic sensor rear middle right: sensor does not respond
 80321A	Ultrasonic sensor rear middle right: sensor defective (verify error)
 80321B	Ultrasonic sensor rear outer right, signal line: short circuit to positive
 80321C	Ultrasonic sensor rear outer right, signal line: short circuit to ground or open circuit
-80321D	Ultraschallsensor hinten Aussen rechts: Sensor defekt (Ausschwingzeit)
-80321E	Ultraschallsensor hinten Aussen rechts: Sensor defekt (Receivezweig)
+80321D	Ultrasonic sensor rear outside right: sensor defective (decay time)
+80321E	Ultrasonic sensor rear outside right: sensor defective (Receive path)
 80321F	Ultrasonic sensor rear outer right: sensor does not respond
 803220	Ultrasonic sensor rear outer right: sensor defective (verify error)
 803227	Ultrasonic sensor front side left, signal line: short circuit to positive
 803228	Ultrasonic sensor front side left, signal line: short circuit to ground or open circuit
-803229	Ultraschallsensor vorn Seite links: Sensor defekt (Ausschwingzeit)
-80322A	Ultraschallsensor vorn Seite links: Sensor defekt (Receivezweig)
+803229	Ultrasonic sensor front side left: sensor defective (decay time)
+80322A	Ultrasonic sensor front side left: sensor defective (Receive path)
 80322B	Ultrasonic sensor front side left: sensor does not respond
 80322C	Ultrasonic sensor front side left: sensor defective (verify error)
 80322D	Ultrasonic sensor front outer left, signal line: short circuit to positive
 80322E	Ultrasonic sensor front outer left, signal line: short circuit to ground or open circuit
-80322F	Ultraschallsensor vorn Aussen links: Sensor defekt (Ausschwingzeit)
-803230	Ultraschallsensor vorn Aussen links: Sensor defekt (Receivezweig)
+80322F	Ultrasonic sensor front outside left: sensor defective (decay time)
+803230	Ultrasonic sensor front outside left: sensor defective (Receive path)
 803231	Ultrasonic sensor front outer left: sensor does not respond
 803232	Ultrasonic sensor front outer left: sensor defective (verify error)
 803233	Ultrasonic sensor front middle left, signal line: short circuit to positive
 803234	Ultrasonic sensor front middle left, signal line: short circuit to ground or open circuit
-803235	Ultraschallsensor vorn Mitte links: Sensor defekt (Ausschwingzeit)
-803236	Ultraschallsensor vorn Mitte links: Sensor defekt (Receivezweig)
+803235	Ultrasonic sensor front centre left: sensor defective (decay time)
+803236	Ultrasonic sensor front centre left: sensor defective (Receive path)
 803237	Ultrasonic sensor front middle left: sensor does not respond
 803238	Ultrasonic sensor front middle left: sensor defective (verify error)
 803239	Ultrasonic sensor front middle right, signal line: short circuit to positive
 80323A	Ultrasonic sensor front middle right, signal line: short circuit to ground or open circuit
-80323B	Ultraschallsensor vorn Mitte rechts: Sensor defekt (Ausschwingzeit)
-80323C	Ultraschallsensor vorn Mitte rechts: Sensor defekt (Receivezweig)
+80323B	Ultrasonic sensor front centre right: sensor defective (decay time)
+80323C	Ultrasonic sensor front centre right: sensor defective (Receive path)
 80323D	Ultrasonic sensor front middle right: sensor does not respond
 80323E	Ultrasonic sensor front middle right: sensor defective (verify error)
 80323F	Ultrasonic sensor front outer right, signal line: short circuit to positive
 803240	Ultrasonic sensor front outer right, signal line: short circuit to ground or open circuit
-803241	Ultraschallsensor vorn Aussen rechts: Sensor defekt (Ausschwingzeit)
-803242	Ultraschallsensor vorn Aussen rechts: Sensor defekt (Receivezweig)
+803241	Ultrasonic sensor front outside right: sensor defective (decay time)
+803242	Ultrasonic sensor front outside right: sensor defective (Receive path)
 803243	Ultrasonic sensor front outer right: sensor does not respond
 803244	Ultrasonic sensor front outer right: sensor defective (verify error)
 803245	Ultrasonic sensor front side right, signal line: short circuit to positive
 803246	Ultrasonic sensor front side right, signal line: short circuit to ground or open circuit
-803247	Ultraschallsensor vorn Seite rechts: Sensor defekt (Ausschwingzeit)
-803248	Ultraschallsensor vorn Seite rechts: Sensor defekt (Receivezweig)
+803247	Ultrasonic sensor front side right: sensor defective (decay time)
+803248	Ultrasonic sensor front side right: sensor defective (Receive path)
 803249	Ultrasonic sensor front side right: sensor does not respond
 80324A	Ultrasonic sensor front side right: sensor defective (verify error)
-80325B	Ultraschallsensor vorn Zentral, signal line: short circuit to positive
-80325C	Ultraschallsensor vorn Zentral, signal line: short circuit to ground or open circuit
-80325D	Ultraschallsensor vorn Zentral: Sensor defekt (Ausschwingzeit)
-80325E	Ultraschallsensor vorn Zentral: Sensor defekt (Receivezweig)
-80325F	Ultraschallsensor vorn Zentral: sensor does not respond
-803260	Ultraschallsensor vorn Zentral: sensor defective (verify error)
+80325B	Ultrasonic sensor front central, signal line: short circuit to positive
+80325C	Ultrasonic sensor front central, signal line: short circuit to ground or open circuit
+80325D	Ultrasonic sensor front central: sensor defective (decay time)
+80325E	Ultrasonic sensor front central: sensor defective (Receive path)
+80325F	Ultrasonic sensor front central: sensor does not respond
+803260	Ultrasonic sensor front central: sensor defective (verify error)
 803271	Acoustic distance warning not possible
 803281	TVC cannot be activated
 803282	RVC cannot be activated
-803329	Ultraschallsensoren vorne alle: Fremdschall detektiert
-80332A	Ultraschallsensoren hinten alle: Fremdschall detektiert
-803337	Ultraschallsensor hinten Aussen links: Sensor blind
-803338	Ultraschallsensor hinten Mitte links: Sensor blind
-803339	Ultraschallsensor hinten Mitte rechts: Sensor blind
-80333A	Ultraschallsensor hinten Aussen rechts: Sensor blind
-80333C	Ultraschallsensor vorn Seite links: Sensor blind
-80333D	Ultraschallsensor vorn Aussen links: Sensor blind
-80333E	Ultraschallsensor vorn Mitte links: Sensor blind
-80333F	Ultraschallsensor vorn Mitte rechts: Sensor blind
-803340	Ultraschallsensor vorn Aussen rechts: Sensor blind
-803341	Ultraschallsensor vorn Seite rechts: Sensor blind
-803344	Ultraschallsensor vorn Zentral: Sensor blind
+803329	Ultrasonic sensors front all: external sound detected
+80332A	Ultrasonic sensors rear all: external sound detected
+803337	Ultrasonic sensor rear outside left: Sensor blind
+803338	Ultrasonic sensor rear centre left: Sensor blind
+803339	Ultrasonic sensor rear centre right: Sensor blind
+80333A	Ultrasonic sensor rear outside right: Sensor blind
+80333C	Ultrasonic sensor front side left: Sensor blind
+80333D	Ultrasonic sensor front outside left: Sensor blind
+80333E	Ultrasonic sensor front centre left: Sensor blind
+80333F	Ultrasonic sensor front centre right: Sensor blind
+803340	Ultrasonic sensor front outside right: Sensor blind
+803341	Ultrasonic sensor front side right: Sensor blind
+803344	Ultrasonic sensor front central: Sensor blind
 803370	Control unit internal - ADC
 803371	Control unit internal - ROM
 803372	Control unit internal - RAM
-80337A	Spannungsversorgung Globale Unterspannung intern
-80337B	Spannungsversorgung Globale Uberspannung intern
+80337A	Power supply global undervoltage internal
+80337B	Power supply global overvoltage internal
 80337C	Power supply, global undervoltage, external
 80337D	Power supply, global overvoltage, external
 80337E	Power supply, local undervoltage
@@ -101,63 +101,63 @@
 E20468	BODY-CAN Control Module Bus OFF
 E20BFF	Dummy fault memory entry in network fault range, for test purposes only
 E21428	Message fault (outside temperature, ID: A_TEMP) - timeout
-E2142C	Signal fault (outside temperature, ID: A_TEMP) - Ungultig
-E2144E	Signal fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Ungultig
+E2142C	Signal fault (outside temperature, ID: A_TEMP) - invalid
+E2144E	Signal fault (vehicle identification number, Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - invalid
 E21473	Message fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) - timeout
 E21475	Message fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) - alive
 E21477	Signal fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) - invalid
 E2147B	Signal fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) - undefined
 E2147C	Signal fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) - qualifier
-E21482	Message fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - timeout
-E21495	Message fault (Status Parkassistent, ID: ST_PMA) - checksum
-E21496	Message fault (Status Parkassistent, ID: ST_PMA) - Alive
+E21482	Message fault (vehicle identification number, Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - timeout
+E21495	Message fault (parking assistant status, Status Parkassistent, ID: ST_PMA) - checksum
+E21496	Message fault (parking assistant status, Status Parkassistent, ID: ST_PMA) - Alive
 E2149C	Signal fault (terminals, ID: KLEMMEN) - Qualifier
 E214A4	Signal fault (parking function activation request, ID: RQ_ACTVN_FN_PKG) - invalid
 E214A5	Signal fault (parking function activation request, ID: RQ_ACTVN_FN_PKG) - undefined
 E214A6	Message fault (parking button operation, ID: OP_PUBU_PKG) - timeout
 E214A7	Signal fault (parking button operation, ID: OP_PUBU_PKG) - invalid
 E214AC	Message fault (vehicle condition, ID: FZZSTD) - timeout
-E214AD	Signal fault (Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - Ungultig
-E214AE	Signal fault (Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - Undefiniert
-E214B0	Signal fault (vehicle condition, ID: FZZSTD) - Ungultig
-E214B1	Signal fault (vehicle condition, ID: FZZSTD) - Undefiniert
+E214AD	Signal fault (MMI function PDC status, Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - invalid
+E214AE	Signal fault (MMI function PDC status, Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - undefined
+E214B0	Signal fault (vehicle condition, ID: FZZSTD) - invalid
+E214B1	Signal fault (vehicle condition, ID: FZZSTD) - undefined
 E214B4	Message fault (Status Qualifier Rear-View, ID: ST_QU_RV) - timeout
 E214B5	Message fault (Status Qualifier Rear-View, ID: ST_QU_RV) - checksum
 E214B8	Message fault (vehicle speed, ID: V_VEH) - timeout
 E214BC	Message fault (Status Qualifier Rear-View, ID: ST_QU_RV) - Alive
-E214BD	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - Ungultig
-E214BE	Signal fault (vehicle speed, ID: V_VEH) - Ungultig
-E214C0	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - Undefiniert
+E214BD	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - invalid
+E214BE	Signal fault (vehicle speed, ID: V_VEH) - invalid
+E214C0	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - undefined
 E214C5	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - Qualifier
 E214C6	Message fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - timeout
 E214C7	Message fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - checksum
 E214CA	Message fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Alive
-E214CB	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Ungultig
-E214CF	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Undefiniert
+E214CB	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - invalid
+E214CF	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - undefined
 E214D2	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Qualifier
-E214D3	Message fault (Wegstrecke Fahrzeug, ID: MILE_VEH) - timeout
-E214D4	Signal fault (Wegstrecke Fahrzeug, ID: MILE_VEH) - Ungultig
+E214D3	Message fault (vehicle distance travelled, Wegstrecke Fahrzeug, ID: MILE_VEH) - timeout
+E214D4	Signal fault (vehicle distance travelled, Wegstrecke Fahrzeug, ID: MILE_VEH) - invalid
 E214F2	Message fault (mileage/range, ID: KILOMETERSTAND) - timeout
-E214F6	Signal fault (mileage/range, ID: KILOMETERSTAND) - Ungultig
+E214F6	Signal fault (mileage/range, ID: KILOMETERSTAND) - invalid
 E214F8	Message fault (terminals, ID: KLEMMEN) - timeout
-E214FC	Signal fault (terminals, ID: KLEMMEN) - Ungultig
-E214FD	Signal fault (terminals, ID: KLEMMEN) - Undefiniert
-E21526	Signal fault (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - Ungultig
+E214FC	Signal fault (terminals, ID: KLEMMEN) - invalid
+E214FD	Signal fault (terminals, ID: KLEMMEN) - undefined
+E21526	Signal fault (effective front axle steering angle, Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - invalid
 E21532	Message fault (radio key status, ID: STAT_FUNKSCHLUESSEL) - timeout
 E21536	Signal fault (radio key status, ID: STAT_FUNKSCHLUESSEL) - invalid
 E21537	Signal fault (radio key status, ID: STAT_FUNKSCHLUESSEL) - undefined
-E2158C	Message fault (Relativzeit BN2020, ID: RELATIVZEIT) - timeout
-E21590	Signal fault (Relativzeit BN2020, ID: RELATIVZEIT) - Ungultig
+E2158C	Message fault (relative time BN2020, Relativzeit BN2020, ID: RELATIVZEIT) - timeout
+E21590	Signal fault (relative time BN2020, Relativzeit BN2020, ID: RELATIVZEIT) - invalid
 E215A0	Message fault (trailer status, ID: STAT_ANHAENGER) - timeout
-E215A4	Signal fault (trailer status, ID: STAT_ANHAENGER) - Ungultig
-E215A5	Signal fault (trailer status, ID: STAT_ANHAENGER) - Undefiniert
-E2160E	Botschaftsfehler (Anfrage Aktivierung Funktion Parken, ID: RQ_ACTVN_FN_PKG) - Timeout
+E215A4	Signal fault (trailer status, ID: STAT_ANHAENGER) - invalid
+E215A5	Signal fault (trailer status, ID: STAT_ANHAENGER) - undefined
+E2160E	Message fault (parking function activation request, Anfrage Aktivierung Funktion Parken, ID: RQ_ACTVN_FN_PKG) - Timeout
 E2167B	Message fault (parking function activation request 2, ID: RQ_ACTVN_FN_PKG_2) - timeout
 E2167C	Message fault (parking button operation, duration, ID: OP_PUBU_PKG_DUR) - timeout
 E21686	Message fault (parking longitudinal guidance, ID: PKG_LNG) - timeout
 E216B8	Message fault (parking button operation, duration, ID: OP_PUBU_PKG_DUR) - checksum
 E216C2	Message fault (parking longitudinal guidance, ID: PKG_LNG) - checksum
-E216F8	Message fault (parking button operation, ID: OP_PUBU_PKG) Checksumme
+E216F8	Message fault (parking button operation, ID: OP_PUBU_PKG) checksum
 E2170C	Message fault (parking button operation, duration, ID: OP_PUBU_PKG_DUR) - alive
 E2170F	Message fault (parking function activation request 2, ID: RQ_ACTVN_FN_PKG_2) - alive
 E21711	Signal fault (parking function activation request 2, ID: RQ_ACTVN_FN_PKG_2) - invalid
@@ -165,24 +165,24 @@ E21712	Signal fault (parking button operation, duration, ID: OP_PUBU_PKG_DUR) - 
 E2171C	Signal fault (parking longitudinal guidance, ID: PKG_LNG) - invalid
 E21744	Message fault (powertrain data 2, ID: DT_PT_2) - timeout
 E21754	Message fault (parking button operation, ID: OP_PUBU_PKG) Alive
-E21756	Message fault (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) Alive
-E2175A	Message fault (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) Alive
+E21756	Message fault (rear axle wheel distance travelled, Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) Alive
+E2175A	Message fault (front axle wheel distance travelled, Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) Alive
 E2176A	Message fault (parking longitudinal guidance, ID: PKG_LNG) - alive
 E217BF	Signal fault (parking longitudinal guidance, ID: PKG_LNG) - qualifier
 E217E7	Signal fault (powertrain data 2, ID: DT_PT_2) - qualifier
 E2180D	Signal fault (parking function activation request 2, ID: RQ_ACTVN_FN_PKG_2) - undefined
 E2180E	Signal fault (parking button operation, duration, ID: OP_PUBU_PKG_DUR) - undefined
 E2181C	Signal fault (parking longitudinal guidance, ID: PKG_LNG) - undefined
-E218AA	Signal fault (Blinken, ID: BLINKEN) Qualifier
-E218E6	Message fault (Status Parkassistent, ID: ST_PMA) - timeout
-E21996	Signal fault (Status Parkassistent, ID: ST_PMA) - Ungultig
+E218AA	Signal fault (turn signal flashing, Blinken, ID: BLINKEN) Qualifier
+E218E6	Message fault (parking assistant status, Status Parkassistent, ID: ST_PMA) - timeout
+E21996	Signal fault (parking assistant status, Status Parkassistent, ID: ST_PMA) - invalid
 E219AB	Signal fault (powertrain data 2, ID: DT_PT_2) - invalid
-E21B36	Message fault (Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - timeout
-E21C1C	Message fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - timeout
-E22508	Signal fault (Status Parkassistent, ID: ST_PMA) - Qualifier
+E21B36	Message fault (effective front axle steering angle, Lenkwinkel Vorderachse Effektiv, ID: STEA_FTAX_EFFV) - timeout
+E21C1C	Message fault (reverse gear status, Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - timeout
+E22508	Signal fault (parking assistant status, Status Parkassistent, ID: ST_PMA) - Qualifier
 E22C0D	Signal fault (powertrain data 2, ID: DT_PT_2) - undefined
-E22C2A	Signal fault (mileage/range, ID: KILOMETERSTAND) - Undefiniert
-E22C49	Signal fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - Ungultig
-E22C4A	Signal fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - Undefiniert
-E22C53	Signal fault (Status Parkassistent, ID: ST_PMA) - Undefiniert
+E22C2A	Signal fault (mileage/range, ID: KILOMETERSTAND) - undefined
+E22C49	Signal fault (reverse gear status, Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - invalid
+E22C4A	Signal fault (reverse gear status, Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - undefined
+E22C53	Signal fault (parking assistant status, Status Parkassistent, ID: ST_PMA) - undefined
 FFFFFF	Unknown fault location

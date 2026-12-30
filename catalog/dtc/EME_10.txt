@@ -1,103 +1,103 @@
-023A00	Energiesparmode: aktiv
-02FF3A	Fault memory entry: nur zum Test
+023A00	Energy saving mode: active
+02FF3A	Fault memory entry: only to test
 220000	Electric machine, Resolver, electrical: short circuit
-220001	Elektromaschine, Resolver, Arbeitsbereich: Amplitude zu hoch
-220002	Elektromaschine, Resolver, Arbeitsbereich: Amplitude zu niedrig
-220003	Elektromaschine, Resolver, Plausibilitat: Abweichung Signalpegel zu gross
-220004	Elektromaschine, Resolver, Plausibilitat: Abweichung Phasenwinkel zu gross
-220005	Elektromaschine, Resolver, Plausibilitat: Soll zu Ist-Position unplausibel
-220006	Elektromaschine, Resolver: Uberdrehzahl erkannt
+220001	Electric machine, Resolver, working range: amplitude too high
+220002	Electric machine, Resolver, working range: amplitude too low
+220003	Electric machine, Resolver, plausibility: deviation of signal level too large
+220004	Electric machine, Resolver, plausibility: deviation of phase angle too large
+220005	Electric machine, Resolver, plausibility: target and actual position implausible
+220006	Electric machine, Resolver: overspeed detected
 220020	Electric machine, temperature sensor, electrical: short circuit to positive
 220021	Electric machine, temperature sensor, electrical: short circuit to ground
 220022	Electric machine, temperature sensor, operating range: temperature too high
 220023	Electric machine, temperature sensor, operating range: temperature too low
-220024	EME, interner Fehler: Temperatursensor in der E-Maschine nicht plausibel
-220040	Elektromaschine: Uberdrehzahl erkannt
-220060	Electric machine, Bauteilschutz: shutdown due to overtemperature
+220024	EME, internal fault: temperature sensor in the electric machine implausible
+220040	Electric machine: overspeed detected
+220060	Electric machine, component protection: shutdown due to overtemperature
 220080	Electric machine, control phase U: open circuit
-220081	Elektromaschine Ansteuerung Phase V: Leitungsunterbrechung
-220082	Elektromaschine Ansteuerung Phase W: Leitungsunterbrechung
-220083	Hochvolt-Spannung, Plausibilitat: Spannung unplausibel
+220081	Electric machine activation phase V: open circuit
+220082	Electric machine activation phase W: open circuit
+220083	High voltage, plausibility: voltage implausible
 2200E0	DC/DC converter, high-voltage voltage sensor, electrical: short circuit to positive
 2200E1	DC/DC converter, high-voltage voltage sensor, electrical: short circuit to ground
 2200E2	DC/DC converter, high-voltage voltage sensor, operating range: voltage too high
 2200E3	DC/DC converter, high-voltage voltage sensor, operating range: voltage too low
 2200E4	DC/DC converter, high-voltage voltage sensor, plausibility: voltage implausible
-220100	DC/DC-Wandler, Hochvolt-Stromsensor, electrical: short circuit to positive
-220101	DC/DC-Wandler, Hochvolt-Stromsensor, electrical: short circuit to ground
-220102	DC/DC-Wandler, Hochvolt-Stromsensor Plausibilitat: Strom unplausibel
-220103	DC/DC-Wandler, Hochvolt-Strom, plausibility: current too high
+220100	DC/DC converter, high-voltage current sensor, electrical: short circuit to positive
+220101	DC/DC converter, high-voltage current sensor, electrical: short circuit to ground
+220102	DC/DC converter, high-voltage current sensor plausibility: current implausible
+220103	DC/DC converter, high-voltage current, plausibility: current too high
 220120	DC/DC converter, low-voltage voltage sensor, electrical: short circuit to positive
 220121	DC/DC converter, low-voltage voltage sensor, electrical: short circuit to ground
 220122	DC/DC converter, low-voltage voltage sensor, plausibility: voltage implausible
 220123	DC/DC converter, low-voltage voltage sensor, operating range: voltage too high
 220124	DC/DC converter, low-voltage voltage sensor, operating range: voltage too low
-220140	DC/DC-Wandler, Niedervolt-Stromsensor, electrical: short circuit to positive
-220141	DC/DC-Wandler, Niedervolt-Stromsensor, electrical: short circuit to ground
-220142	DC/DC-Wandler, Niedervolt-Stromsensor, Plausibilitat: Strom unplausibel
-220143	DC/DC-Wandler, Niedervolt-Strom, plausibility: current too high
+220140	DC/DC converter, low-voltage-current sensor, electrical: short circuit to positive
+220141	DC/DC converter, low-voltage-current sensor, electrical: short circuit to ground
+220142	DC/DC converter, low-voltage-current sensor, plausibility: current implausible
+220143	DC/DC converter, low-voltage-current, plausibility: current too high
 220160	DC/DC converter, DC link voltage sensor, electrical: short circuit to positive
 220161	DC/DC converter, DC link voltage sensor, electrical: short circuit to ground
 220162	DC/DC converter, DC link voltage sensor, operating range: voltage too high
 220163	DC/DC converter, DC link voltage sensor, operating range: voltage too low
 220165	DC/DC converter, DC link voltage sensor, plausibility: voltage implausible
-220170	Hochvolt-Spannung, Nachlauf: Notentladung fehlerhaft
-220180	DC/DC-Wandler, Zwischenkreis-Stromsensor, electrical: short circuit to positive
-220181	DC/DC-Wandler, Zwischenkreis-Stromsensor, electrical: short circuit to ground
-220182	DC/DC-Wandler, Zwischenkreis-Stromsensor, Plausibilitat: Strom unplausibel
+220170	High voltage, after-run: emergency discharge faulty
+220180	DC/DC converter, DC link current sensor, electrical: short circuit to positive
+220181	DC/DC converter, DC link current sensor, electrical: short circuit to ground
+220182	DC/DC converter, DC link current sensor, plausibility: current implausible
 2201A0	DC/DC converter, control section, temperature sensor, electrical: short circuit to positive
 2201A1	DC/DC converter, control section, temperature sensor, electrical: short circuit to ground
 2201A2	DC/DC converter, control section: overtemperature detected
 2201A3	DC/DC converter, control section, plausibility, cold start: temperature implausible
-2201C0	DC/DC-Wandler, Leistungsteil, temperature sensor, electrical: short circuit to positive
-2201C1	DC/DC-Wandler, Leistungsteil, temperature sensor, electrical: short circuit to ground
-2201C2	DC/DC-Wandler, Leistungsteil, plausibility, cold start: temperature implausible
-2201C3	DC/DC-Wandler, Leistungsteil: overtemperature detected
+2201C0	DC/DC converter, power section, temperature sensor, electrical: short circuit to positive
+2201C1	DC/DC converter, power section, temperature sensor, electrical: short circuit to ground
+2201C2	DC/DC converter, power section, plausibility, cold start: temperature implausible
+2201C3	DC/DC converter, power section: overtemperature detected
 2201E0	DC/DC converter, internal diagnostic line 1, electrical: short circuit to ground
 2201E1	DC/DC converter, internal diagnostic line 1, electrical: short circuit to positive
 2201E2	DC/DC converter, internal diagnostic line 2, electrical: short circuit to ground
 2201E3	DC/DC converter, internal diagnostic line 2, electrical: short circuit to positive
-2201E4	DC/DC-Wandler: Wirkungsgrad unplausibel
-2201E5	DC/DC-Wandler, Zwischenkreis-Spannung, Plausibilitat: Sollwert ausserhalb gultigem Bereich
-2201E6	DC/DC-Wandler, Bauteilschutz: Abschaltung wegen zu schnellem Stromanstieg
-2201E7	DC/DC-Wandler, Hochvolt-Strom: Sollwert ausserhalb gultigem Bereich
-2201E8	DC/DC-Wandler, Niedervolt-Strom: Sollwert ausserhalb gultigem Bereich
-2201E9	DC/DC-Wandler: falsche Verpolung auf Niedervolt-Seite erkannt
-2201EA	DC/DC-Wandler, Abschaltpfadtest: Fehlfunktion
-2201EB	DC/DC-Wandler, Sollwert-Vorgaben: Fehlfunktion
-2201EC	DC/DC-Wandler, Zwischenkreisentladung: Entladezeit 1 uberschritten
-2201ED	DC/DC-Wandler, Arbeits-Modus: Fehlfunktion
-2201EE	DC/DC-Wandler, Zwischenkreisentladung: Entladezeit 2 uberschritten
-2201EF	DC/DC-Wandler, Standby-Modus: Fehlfunktion
-2201F0	DC/DC-Wandler, Eigendiagnose: Niedervolt-Spannung mehrfach zu hoch
-2201F1	DC/DC-Wandler, Hochvolt-Spannung, Plausibilitat: Sollwert unterhalb gultigem Bereich
-2201F2	DC/DC-Wandler, Niedervolt-Spannung: Sollwert ausserhalb gultigem Bereich
-2201F3	DC/DC-Wandler, supply voltage: malfunction
-2201F4	DC/DC-Wandler: maximale Resetversuche erreicht
-2201F5	DC/DC-Wandler: Leistungsuberwachung fehlgeschlagen
-220240	Inverter, Elektromaschine, Stromsensoren, Plausibilitat: Stromsumme unplausibel
-220241	Inverter, electric machine, Stromsensor Phase U, operating range: current too high
-220242	Inverter, electric machine, Stromsensor Phase V, operating range: current too high
-220243	Inverter, electric machine, Stromsensor Phase W, operating range: current too high
-220244	Inverter, Elektromaschine, Stromsensoren: Uberstrom oder Sensordefekt
-220245	Inverter, electric machine, Stromsensor Phase U, electrical: short circuit to positive
-220246	Inverter, electric machine, Stromsensor Phase U, electrical: short circuit to ground
-220247	Inverter, electric machine, Stromsensor Phase V, electrical: short circuit to positive
-220248	Inverter, electric machine, Stromsensor Phase V, electrical: short circuit to ground
-220249	Inverter, electric machine, Stromsensor Phase W, electrical: short circuit to positive
-22024A	Inverter, electric machine, Stromsensor Phase W, electrical: short circuit to ground
-220260	EME, Niedervolt-Spannungsversorgung, elektrisch: Kurzschluss nach Plus
-220261	Inverter, Elektromaschine, IGBT (Highside): Fehlfunktion
-220262	Inverter, Elektromaschine, IGBT (Lowside): Fehlfunktion
-220263	EME, Niedervolt-Spannungsversorgung, Plausibilitat: Spannung zu hoch
-220265	Inverter, electric machine, Hochvolt-Bordnetz, plausibility: voltage too low
-220266	Inverter, Elektromaschine, Uberspannungsschutz
+2201E4	DC/DC converter: efficiency implausible
+2201E5	DC/DC converter, DC link voltage, plausibility: setpoint outside valid range
+2201E6	DC/DC converter, component protection: shutdown due to excessively fast current rise
+2201E7	DC/DC converter, high-voltage current: setpoint outside valid range
+2201E8	DC/DC converter, low-voltage-current: setpoint outside valid range
+2201E9	DC/DC converter: incorrect polarity detected on low-voltage side
+2201EA	DC/DC converter, shutdown path test: malfunction
+2201EB	DC/DC converter, setpoint specifications: malfunction
+2201EC	DC/DC converter, DC link discharge: discharge time 1 exceeded
+2201ED	DC/DC converter, working mode: malfunction
+2201EE	DC/DC converter, DC link discharge: discharge time 2 exceeded
+2201EF	DC/DC converter, standby mode: malfunction
+2201F0	DC/DC converter, self-diagnosis: low-voltage-voltage multiple too high
+2201F1	DC/DC converter, high voltage, plausibility: setpoint below valid range
+2201F2	DC/DC converter, low-voltage-voltage: setpoint outside valid range
+2201F3	DC/DC converter, supply voltage: malfunction
+2201F4	DC/DC converter: maximum reset attempts reached
+2201F5	DC/DC converter: power monitoring failed
+220240	Inverter, electric machine, current sensors, plausibility: current sum implausible
+220241	Inverter, electric machine, current sensor phase U, operating range: current too high
+220242	Inverter, electric machine, current sensor phase V, operating range: current too high
+220243	Inverter, electric machine, current sensor phase W, operating range: current too high
+220244	Inverter, electric machine, current sensors: overcurrent or sensor defective
+220245	Inverter, electric machine, current sensor phase U, electrical: short circuit to positive
+220246	Inverter, electric machine, current sensor phase U, electrical: short circuit to ground
+220247	Inverter, electric machine, current sensor phase V, electrical: short circuit to positive
+220248	Inverter, electric machine, current sensor phase V, electrical: short circuit to ground
+220249	Inverter, electric machine, current sensor phase W, electrical: short circuit to positive
+22024A	Inverter, electric machine, current sensor phase W, electrical: short circuit to ground
+220260	EME, low-voltage power supply, electrical: short circuit to positive
+220261	Inverter, electric machine, IGBT (Highside): malfunction
+220262	Inverter, electric machine, IGBT (Lowside): malfunction
+220263	EME, low-voltage power supply, plausibility: voltage too high
+220265	Inverter, electric machine, high-voltage vehicle electrical system, plausibility: voltage too low
+220266	Inverter, electric machine, overvoltage protection
 220267	Inverter, electric machine, high-voltage voltage sensor, electrical: short circuit to positive
 220268	Inverter, electric machine, IGBT: supply voltage malfunction
-220269	Inverter, electric machine, Hochvolt-Bordnetz, plausibility: voltage too high
-22026A	Inverter, Elektromaschine, IGBT-Kurzschlussdiagnose aktiviert und resetiert
-220270	Inverter, Elektromaschine, IGBT, Vorlauf oder Nachlauf: Versorgungsspannung Fehlfunktion
-220280	Inverter, Elektromaschine, Phasen V,W, und U, Plausibilitat: Temperaturen unplausibel zueinander
+220269	Inverter, electric machine, high-voltage vehicle electrical system, plausibility: voltage too high
+22026A	Inverter, electric machine, IGBT short circuit diagnosis activated and reset
+220270	Inverter, electric machine, IGBT, advance or after-run: supply voltage malfunction
+220280	Inverter, electric machine, phases V,W, and U, plausibility: temperatures implausible compared with each other
 220281	Inverter, electric machine, Phase U, temperature sensor, plausibility: temperature implausible
 220282	Inverter, electric machine, Phase V, temperature sensor, plausibility: temperature implausible
 220283	Inverter, electric machine, Phase W, temperature sensor, plausibility: temperature implausible
@@ -110,177 +110,177 @@
 2202E0	Brake vacuum pump, control: short circuit to positive
 2202E1	Brake vacuum pump, control: short circuit to ground
 2202E2	Brake vacuum pump, control: open circuit
-2202E3	Bremskraftverstarkung: Unterdruck ungenugend
-2202E4	Bremskraftverstarkung: Bremsunterdrucksignal ungultig
-2202E5	Bremskraftverstarkung: Leckage erkannt
-2202E6	Bremskraftverstarkung, Bauteilschutz: Abschaltung Bremsunterdruckpumpe wegen Dauerlauf
-2202E8	Bremsunterdruckpumpe, Sicherung: defekt
-2202E9	Bremskraftverstarkung: Bremsunterdruckpumpe blockiert, Zeit-Schwelle 3 uberschritten. Uberstrom erkannt
-2202EA	Bremskraftverstarkung: Ritzelstart erkannt
-2202EB	Bremskraftverstarkung, Bauteilschutz: Abschaltung Bremsunterdruckpumpe wegen zu hoher Spannung
-2202EC	Bremskraftverstarkung: Bremsunterdruckpumpe blockiert, Zeit-Schwelle 1 uberschritten
-2202ED	Bremskraftverstarkung: Bremsunterdruckpumpe blockiert, Zeit-Schwelle 2 uberschritten
-2202EF	Elektrische Unterdruckpumpe, Ansteurung: Ruckschlagventil schliesst nicht mehr
+2202E3	Brake boosting: vacuum insufficient
+2202E4	Brake boosting: brake vacuum signal invalid
+2202E5	Brake boosting: leakage detected
+2202E6	Brake boosting, component protection: shutdown brake vacuum pump due to continuous operation
+2202E8	Brake vacuum pump, fuse: defective
+2202E9	Brake boosting: brake vacuum pump blocked, time threshold 3 exceeded. overcurrent detected
+2202EA	Brake boosting: pinion start detected
+2202EB	Brake boosting, component protection: shutdown brake vacuum pump due to excessive voltage
+2202EC	Brake boosting: brake vacuum pump blocked, time threshold 1 exceeded
+2202ED	Brake boosting: brake vacuum pump blocked, time threshold 2 exceeded
+2202EF	Electric vacuum pump, activation: non-return valve no longer closes
 220341	EME cooling system, reduced power operation: coolant pump temperature threshold 1 exceeded
 220342	EME cooling system, reduced power operation: coolant pump temperature threshold 2 exceeded
 220343	EME cooling system: coolant pump speed out of tolerance
 220344	EME cooling system, reduced power operation: coolant loss through coolant pump detected
 220345	EME cooling system: coolant pump shutdown due to overvoltage
-220346	EME-Kuhlsystem: Abschaltung Kuhlmittelpumpe wegen Uberstrom
+220346	EME cooling system: shutdown coolant pump due to overcurrent
 220347	EME cooling system: coolant pump shutdown due to overtemperature
 220348	EME cooling system, reduced power operation: coolant pump supply voltage too low
-2203A0	Kaltemittelabsperrventil, electrical: short circuit to positive
-2203A1	Kaltemittelabsperrventil, electrical: short circuit to ground
-2203A2	Kaltemittelabsperrventil, electrical: open circuit
-220420	Intelligent battery sensor, 2. Batterie, operating range: current too high
-220421	Intelligent battery sensor, 2. Batterie, operating range: current too low
-220422	Intelligent battery sensor, 2. Batterie, operating range: temperature too high
-220423	Intelligent battery sensor, 2. Batterie, operating range: temperature too low
-220424	Intelligent battery sensor, 2. Batterie, operating range: voltage too high
-220425	Intelligent battery sensor, 2. Batterie, operating range: voltage too low
-220426	Intelligenter Batteriesensor, 2. Batterie, Plausibilitat: Strom unplausibel
-220427	Intelligent battery sensor, 2. Batterie, compatibility: version not plausible
-220428	Intelligent battery sensor, 2. Batterie, self-diagnosis: system error
-220429	Intelligent battery sensor, 2. Batterie, plausibility: temperature implausible
-22042A	Intelligent battery sensor, 2. Batterie, plausibility: voltage implausible
-220440	Auxiliary start device, battery: gealtert
+2203A0	Refrigerant shutoff valve, electrical: short circuit to positive
+2203A1	Refrigerant shutoff valve, electrical: short circuit to ground
+2203A2	Refrigerant shutoff valve, electrical: open circuit
+220420	Intelligent battery sensor, battery 2, operating range: current too high
+220421	Intelligent battery sensor, battery 2, operating range: current too low
+220422	Intelligent battery sensor, battery 2, operating range: temperature too high
+220423	Intelligent battery sensor, battery 2, operating range: temperature too low
+220424	Intelligent battery sensor, battery 2, operating range: voltage too high
+220425	Intelligent battery sensor, battery 2, operating range: voltage too low
+220426	Intelligent battery sensor, battery 2, plausibility: current implausible
+220427	Intelligent battery sensor, battery 2, compatibility: version implausible
+220428	Intelligent battery sensor, battery 2, self-diagnosis: system error
+220429	Intelligent battery sensor, battery 2, plausibility: temperature implausible
+22042A	Intelligent battery sensor, battery 2, plausibility: voltage implausible
+220440	Auxiliary start device, battery: aged
 220441	Auxiliary start device, battery: defective
 220460	Auxiliary start device, relay, control: short circuit to positive
 220461	Auxiliary start device, relay, control: short circuit to ground
 220462	Auxiliary start device, relay, control: open circuit
 220463	Auxiliary start device, relay: stuck closed
 220464	Auxiliary start device, relay: stuck open
-220470	Klemme 15, Datenempfang: Fehlfunktion
-2204B0	EME, interner Fehler, Taktgeber: Signalfrequenz 1 ausserhalb gultigen Bereich
-2204B1	EME, interner Fehler, Taktgeber: Signalfrequenz 2 ausserhalb gultigen Bereich
+220470	Terminal 15, data reception: malfunction
+2204B0	EME, internal fault, clock generator: signal frequency 1 outside valid range
+2204B1	EME, internal fault, clock generator: signal frequency 2 outside valid range
 2204B2	EME, internal error: SPI communication monitoring
-2204B6	Fault memory entry: Sendepuffer voll
-2204B7	Fault memory entry: Senden fehlgeschlagen
-2204B8	Hybridsystem: Anforderung Abschaltung Elektromaschine unplausibel
-2204BD	EME, Niedervolt-Spannungsversorgung, Plausibilitat: Spannung zu niedrig
-2204BE	EME, interner Fehler, Watchdog: Anforderung Abschaltung Elektromaschine
-2204BF	EME, internal error, Auswertebaustein Resolver: initialisation error
-2204C0	EME, internal error, Auswertebaustein Resolver: Speichertest fehlgeschlagen
-2204C1	EME, interner Fehler, Auswertebaustein Resolver: Konfigurationsfehler
-2204C2	EME, internal error, brake vacuum pump, Endstufe: Stromfluss im ausgeschalteten Zustand
-2204C3	EME, internal error, brake vacuum pump, Endstufe: defective
-2204C4	EME, internal error, brake vacuum pump, Endstufe: overtemperature detected
+2204B6	Fault memory entry: transmit buffer full
+2204B7	Fault memory entry: transmission failed
+2204B8	Hybrid system: request for shutdown of electric machine implausible
+2204BD	EME, low-voltage power supply, plausibility: voltage too low
+2204BE	EME, internal fault, Watchdog: request for shutdown of electric machine
+2204BF	EME, internal error, evaluation module resolver: initialisation error
+2204C0	EME, internal error, evaluation module resolver: memory test failed
+2204C1	EME, internal fault, evaluation module resolver: configuration fault
+2204C2	EME, internal error, brake vacuum pump, output stage: current flow in switched off state
+2204C3	EME, internal error, brake vacuum pump, output stage: defective
+2204C4	EME, internal error, brake vacuum pump, output stage: overtemperature detected
 2204C6	EME, internal error, monitoring 5V sensor supply: overvoltage detected
 2204C7	EME, internal error, monitoring 5V sensor supply: undervoltage detected
-2204CE	EME, interner Fehler, Programmablauf: Deratingvorgaben der Leistungselektronik seitens Regelung verletzt
-2204D0	EME, interner Fehler, Uberwachung 5V Sensor-Versorgung 4: Uberspannung im Baustein CY320 erkannt
-2204D1	EME, interner Fehler, Uberwachung 5V Sensor-Versorgung 4: Unterspannung im Baustein CY320 erkannt
-2204D2	EME, interner Fehler, Uberwachung 5V Spannungsregler: Uberspannung erkannt
-2204D3	EME, interner Fehler, Uberwachung 5V Spannungsregler: Unterspannung erkannt
-220500	Hochvolt-Powermanagement, Signaluberwachung: Signale Hochvolt-Komponenten ungultig oder nicht empfangen
-220501	Hochvolt-Powermanagement, Signaluberwachung: Signale Hochvolt-Bordnetz ungultig oder nicht empfangen
-220502	Hochvolt-Powermanagement, Signaluberwachung: Signale Hochvolt-Batterie ungultig oder nicht empfangen
-220503	Hochvolt-Powermangement, elektrischer Kaltemittelverdichter: Leistungsreduzierung
-220505	Hochvolt-Powermanagement, Niedervolt-Bordnetz: Enlastung wegen Launch Control
-220506	Hochvolt-Powermanagement, Hochvolt-Batterie, Bauteilschutz: Abschaltung wegen niedrigem Ladezustand
-220507	Hochvolt-Powermanagement, Niedervolt-Bordnetz: Enlastung wegen Anforderung Notlaufmanager
-220508	Hochvolt-Powermanagement, Standfunktionen: Deaktivierung wegen niedrigem Ladezustand Hochvolt-Batterie
-220509	Hochvolt-Powermanagement, Abschaltung: schwerer Aufprall vom Aufprallsensor erkannt
-220510	Hochvolt-Powermanagement, DC/DC-Wandler: Leistungsreduzierung
-220511	Hochvolt-Powermanagement, Kuhlung Hochvolt-Batterie: Ausfall
-220512	Hochvolt-Powermanagement, isolation monitoring: malfunction
-220513	Hochvolt-Powermanagement, Isolationsuberwachung: Warnung
-220514	Hochvolt-Powermanagement: keine Hochvolt-Abschaltung trotz Anforderung
-220515	Hochvolt-Powermanagement: keine Hochvolt-Freigabe trotz Anforderung
-220516	Hochvolt-Powermanagement, Abschaltung: leichter Aufprall vom Aufprallsensor erkannt
+2204CE	EME, internal fault, program sequence: derating specifications of the power electronics violated by the control
+2204D0	EME, internal fault, monitoring 5V sensor supply 4: overvoltage in component CY320 detected
+2204D1	EME, internal fault, monitoring 5V sensor supply 4: undervoltage in component CY320 detected
+2204D2	EME, internal fault, monitoring 5V voltage regulator: overvoltage detected
+2204D3	EME, internal fault, monitoring 5V voltage regulator: undervoltage detected
+220500	High-voltage power management, signal monitoring: signals high-voltage-components invalid or not received
+220501	High-voltage power management, signal monitoring: signals high-voltage vehicle electrical system invalid or not received
+220502	High-voltage power management, signal monitoring: signals high-voltage battery invalid or not received
+220503	High-voltage power management, electric refrigerant compressor: power reduction
+220505	High-voltage power management, low-voltage-vehicle electrical system: load relief due to launch control
+220506	High-voltage power management, high-voltage battery, component protection: shutdown due to low state of charge
+220507	High-voltage power management, low-voltage-vehicle electrical system: load relief due to request by limp home manager
+220508	High-voltage power management, stationary functions: deactivation due to low state of charge of high-voltage battery
+220509	High-voltage power management, shutdown: serious impact from impact sensor detected
+220510	High-voltage power management, DC/DC converter: power reduction
+220511	High-voltage power management, cooling high-voltage battery: failure
+220512	High-voltage power management, isolation monitoring: malfunction
+220513	High-voltage power management, insulation monitoring: warning
+220514	High-voltage power management: no high-voltage shutdown despite request
+220515	High-voltage power management: no high-voltage enable despite request
+220516	High-voltage power management, shutdown: slight impact from impact sensor detected
 220517	High-voltage power management, high-voltage interlock loop: malfunction
-220518	Hochvolt-Powermanagement, Niedervolt-Bordnetz: Unterversorgung
-220519	Hochvolt-Powermanagement, Hochvoltbatterie, Schutze: ein Kontakt verklebt/festgebrannt
-220520	Hochvolt-Powermanagement, Hochvoltbatterie, Schutze: zwei Kontakte verklebt/festgebrannt
-220521	Hochvolt-Powermanagement, batterieloser Betrieb: verhindert da Schutzkontakt verklebt/festgebrannt
-220560	Notlaufmanager: Anforderung Abschaltung Elektromaschine aufgrund Fehler in DME, der als Ersatzreaktion einen AKS auf der EME anfordert.
-220561	Notlaufmanager: Anforderung Generatorbetrieb Elektromaschine aufgrund Fehler in DME, der als Ersatzreaktion die Nullstromregelung (UCTL) auf der EME anfordert.
-220562	Kommunikation: Signal (BA_MCTL_IST) ausgefallen oder ungultig; Betriebsart Elektromaschine unplausibel
-220563	Check-Control-Meldung: Antrieb gestort. Achtung, ab SOP 7/12 Anderung auf: Check-Control-Meldung: Antrieb Gemassigt fahren.
-220564	Notlaufmanager: Anforderung EGS-Zwangshochschaltung (hoch) aufgrund Fehler in DME
-220565	Notlaufmanager: Anforderung EGS-Zwangshochschaltung (niedrig) aufgrund Fehler in DME
-220567	Notlaufmanager: Anforderung Leistungsreduzierung elektrischer Kaltemittelverdichter aufgrund Fehler in DME
-220568	Notlaufmanager, Hochvolt-Batterie: Serviceanforderung. Es liegt der Kategorie 3 Fehler (Batterie Service Request) auf der SME vor.
-220569	Notlaufmanager, Hochvolt-Batterie: sofortige Schutzoffung. Es liegt der Kategorie 7 Fehler (Batterie Switsch Open Immediately) auf der SME vor.
-22056A	Notlaufmanager, Hochvolt-Batterie: angeforderte Schutzoffnung. Es liegt der Kategorie 6 Fehler (kommandierte Schutzoffnung) auf der SME vor.
-22056B	Notlaufmanager, Hochvolt-Batterie: Batteriefehler. Es liegt der Kategorie 5 Fehler (Batterie Fehler) auf der SME vor.
-22056C	Communication: Signal (I_BATT_SME) in A-CAN, message (Status Hochvoltspeicher 2, 0x112) failed or invalid
-22056D	Kommunikation: Signal (MD_BREMS_REIB_FW) in FA-CAN, Botschaft (Ist Bremsmoment Summe, 0xEF) ausgefallen oder ungultig
-22056E	Kommunikation: Signal (MD_EM1_IST) ausgefallen oder ungultig; Rotorlagesensorfehler oder Stromsensorfehler
-22056F	Kommunikation: Signal (MD_EM1_MAX_DYN) ausgefallen oder ungultig; Rotorlagesensorfehler oder Stromsensorfehler
-220570	Kommunikation: Signal (MD_EM1_MIN_DYN) ausgefallen oder ungultig; Rotorlagesensorfehler oder Stromsensorfehler
-220571	Communication: Signal (MD_EM1_MXMN_XCTL_DME) in FlexRay, message (Kurbelwelle Drehmoment Daten Hybrid, 74.0.2) failed or invalid
-220572	Communication: Signal (MD_EM1_SOLL_DME) in A-CAN, message (Hybrid Vorgabe, 0x113) failed or invalid
-220573	Kommunikation: Signal (MD_EM1_WUNSCH_SOCR) ausgefallen oder ungultig; Rotorlagesensorfehler oder Stromsensorfehler
-220574	Kommunikation: Signal (MD_RAD_RSOLL) in FlexRay, Botschaft (Radmoment Antrieb 4, 40.3.4) oder (Radmoment Antrieb 5, 40.3.4) ausgefallen oder ungultig
-220575	Kommunikation: Signal (MD_RADI_KSOLL) in A-CAN, Botschaft (Drehmoment Kurbelwelle 3, 0xA7) ausgefallen oder ungultig
-220576	Communication: Signal (MDK_IST_VM) in A-CAN, message (Hybrid Vorgabe, 0x113) failed or invalid
-220578	Communication: Signal (MDK_SOLL) in FlexRay, message (Kurbelwelle Drehmoment Daten Hybrid, 74.0.2) failed or invalid
-220579	Kommunikation: Signal (MDK_WUNSCH_LADMX) in A-CAN, Botschaft (OBD Anfrage Begrenzung Drehmoment, 0x41D) ausgefallen oder ungultig
-22057A	Kommunikation: Signal (N_ABTRIEB) in A-CAN, Botschaft (Status Hochvoltspeicher 1, 0x1FA) oder A-CAN, Botschaft (Daten Getriebestrang, 0x1AF) ausgefallen oder ungultig
-22057B	Kommunikation: Signal (N_EM1_IST) ausgefallen oder ungultig; Rotorlagesensorfehler oder Stromsensorfehler
-22057C	Communication: Signal (N_EM1_SOLL_DME) in A-CAN, message (Hybrid Vorgabe, 0x113) failed or invalid
+220518	High-voltage power management, low-voltage-vehicle electrical system: undersupply
+220519	High-voltage power management, high-voltage battery, contactors: a contact is stuck/burnt
+220520	High-voltage power management, high-voltage battery, contactors: two contacts stuck/welded
+220521	High-voltage power management, operation without battery: prevented because contactor stuck/welded
+220560	Limp home manager: request for shutdown of electric machine due to fault in DME, which as substitute reaction requests an AKS on the EME.
+220561	Limp home manager: request for generator operation of electric machine due to fault in DME, which as substitute reaction the zero current control (UCTL) requested on the EME.
+220562	Communication: signal (BA_MCTL_IST) failed or invalid; operating mode of electric machine implausible
+220563	Check Control message: drive faulty. caution, from SOP 7/12 change to: Check Control message: drive, drive moderately.
+220564	Limp home manager: request for EGS forced upshift (high) due to fault in DME
+220565	Limp home manager: request for EGS forced upshift (low) due to fault in DME
+220567	Limp home manager: request for power reduction of electric refrigerant compressor due to fault in DME
+220568	Limp home manager, high-voltage battery: service request. there is a category 3 fault (battery service request) present on the SME.
+220569	Limp home manager, high-voltage battery: immediate contactor opening. there is a category 7 fault (battery switch open immediately) present on the SME.
+22056A	Limp home manager, high-voltage battery: requested contactor opening. there is a category 6 fault (commanded contactor opening) present on the SME.
+22056B	Limp home manager, high-voltage battery: battery fault. there is a category 5 fault (battery fault) present on the SME.
+22056C	Communication: Signal (I_BATT_SME) in A-CAN, message (high-voltage battery status 2, Status Hochvoltspeicher 2, 0x112) failed or invalid
+22056D	Communication: Signal (friction brake torque, MD_BREMS_REIB_FW) in FA-CAN, message (actual total brake torque, Ist Bremsmoment Summe, 0xEF) failed or invalid
+22056E	Communication: signal (actual torque electric machine 1, MD_EM1_IST) failed or invalid; rotor position sensor fault or current sensor fault
+22056F	Communication: signal (MD_EM1_MAX_DYN) failed or invalid; rotor position sensor fault or current sensor fault
+220570	Communication: signal (MD_EM1_MIN_DYN) failed or invalid; rotor position sensor fault or current sensor fault
+220571	Communication: Signal (MD_EM1_MXMN_XCTL_DME) in FlexRay, message (hybrid crankshaft torque data, Kurbelwelle Drehmoment Daten Hybrid, 74.0.2) failed or invalid
+220572	Communication: Signal (target torque electric machine 1 from DME, MD_EM1_SOLL_DME) in A-CAN, message (hybrid specification, Hybrid Vorgabe, 0x113) failed or invalid
+220573	Communication: signal (MD_EM1_WUNSCH_SOCR) failed or invalid; rotor position sensor fault or current sensor fault
+220574	Communication: Signal (MD_RAD_RSOLL) in FlexRay, message (drive wheel torque 4, Radmoment Antrieb 4, 40.3.4) or (drive wheel torque 5, Radmoment Antrieb 5, 40.3.4) failed or invalid
+220575	Communication: Signal (MD_RADI_KSOLL) in A-CAN, message (crankshaft torque 3, Drehmoment Kurbelwelle 3, 0xA7) failed or invalid
+220576	Communication: Signal (MDK_IST_VM) in A-CAN, message (hybrid specification, Hybrid Vorgabe, 0x113) failed or invalid
+220578	Communication: Signal (target crankshaft torque, MDK_SOLL) in FlexRay, message (hybrid crankshaft torque data, Kurbelwelle Drehmoment Daten Hybrid, 74.0.2) failed or invalid
+220579	Communication: Signal (MDK_WUNSCH_LADMX) in A-CAN, message (OBD torque limitation request, OBD Anfrage Begrenzung Drehmoment, 0x41D) failed or invalid
+22057A	Communication: Signal (output speed, N_ABTRIEB) in A-CAN, message (Status Hochvoltspeicher 1, 0x1FA) or A-CAN, message (drivetrain data, Daten Getriebestrang, 0x1AF) failed or invalid
+22057B	Communication: signal (actual speed electric machine 1, N_EM1_IST) failed or invalid; rotor position sensor fault or current sensor fault
+22057C	Communication: Signal (target speed electric machine 1 from DME, N_EM1_SOLL_DME) in A-CAN, message (hybrid specification, Hybrid Vorgabe, 0x113) failed or invalid
 22057D	Communication: Signal (N_RAD_H) in FlexRay, message (actual wheel speed, 46.0.1) failed or invalid
-22057E	Kommunikation: Signal (NKW) in A-CAN, Botschaft (Drehmoment Kurbelwelle 1, 0xA5) ausgefallen oder ungultig
-220580	Communication: Signal (PWG_IST) in FlexRay, message (Winkel Fahrpedal, 40.1.4) failed or invalid
-220581	Notlaufmanager: Anforderung Offnung Relais Zustarteinrichtung aufgrund Fehler in DME
-220582	Hochvolt-Powermanagement: Anforderung Startergenerator-Notlauf von Notlaufmanager
-220583	Communication: Signal (SOC_HVB_IST) in A-CAN, message (Status Hochvoltspeicher 2, 0x112) failed or invalid
-220584	Kommunikation: Signal (SOC_HVB_MXMN) in FA-CAN, Botschaft (Ist Bremsmoment Summe, 0xEF) ausgefallen oder ungultig
-220586	Communication: Signal (ST_ABLAUF_EGS) in A-CAN, message (hybrid transmission status, 0x409) failed or invalid
-220587	Communication: Signal (ST_ANF_NL_DME) in A-CAN, message (Hybrid Vorgabe, 0x113) failed or invalid
-220588	Kommunikation: Signal (ST_ANTRIEB_FAHRZEUG) in FlexRay, Botschaft (Daten Antriebsstrang 2, 230.0.2) ausgefallen oder ungultig
-220589	Communication: Signal (ST_BREMS) in FlexRay, message (DSC stabilisation status / DSC stabilisation status 2, 47.1.2) failed or invalid
+22057E	Communication: Signal (NKW) in A-CAN, message (crankshaft torque 1, Drehmoment Kurbelwelle 1, 0xA5) failed or invalid
+220580	Communication: Signal (actual accelerator pedal value, PWG_IST) in FlexRay, message (accelerator pedal angle, Winkel Fahrpedal, 40.1.4) failed or invalid
+220581	Limp home manager: request to open relay of additional starting device due to fault in DME
+220582	High-voltage power management: request for starter generator limp home mode by limp home manager
+220583	Communication: Signal (actual state of charge HV battery, SOC_HVB_IST) in A-CAN, message (high-voltage battery status 2, Status Hochvoltspeicher 2, 0x112) failed or invalid
+220584	Communication: Signal (SOC_HVB_MXMN) in FA-CAN, message (actual total brake torque, Ist Bremsmoment Summe, 0xEF) failed or invalid
+220586	Communication: Signal (EGS sequence status, ST_ABLAUF_EGS) in A-CAN, message (hybrid transmission status, 0x409) failed or invalid
+220587	Communication: Signal (after-run request status DME, ST_ANF_NL_DME) in A-CAN, message (hybrid specification, Hybrid Vorgabe, 0x113) failed or invalid
+220588	Communication: Signal (vehicle drive status, ST_ANTRIEB_FAHRZEUG) in FlexRay, message (powertrain data 2, Daten Antriebsstrang 2, 230.0.2) failed or invalid
+220589	Communication: Signal (brake status, ST_BREMS) in FlexRay, message (DSC stabilisation status / DSC stabilisation status 2, 47.1.2) failed or invalid
 22058A	Communication: Signal (ST_ERR_EGS) in A-CAN, message (hybrid transmission status, 0x409) failed or invalid
 22058B	Communication: Signal (ST_K0) in A-CAN, message (hybrid transmission status, 0x409) failed or invalid
-22058C	Kommunikation: Signal (ST_Q_PBREMSU) in FlexRay, Botschaft (Daten Bremssystem Motorsteuerung, 102.0.2) ausgefallen oder ungultig
+22058C	Communication: Signal (ST_Q_PBREMSU) in FlexRay, message (engine control brake system data, Daten Bremssystem Motorsteuerung, 102.0.2) failed or invalid
 22058D	Communication: Signal (ST_Q_V_FZG) in FlexRay, message (vehicle speed, 55.3.4) failed or invalid
-22058E	Communication: Signal (U_BATT_SME) in A-CAN, message (Status Hochvoltspeicher 2, 0x112) failed or invalid
+22058E	Communication: Signal (U_BATT_SME) in A-CAN, message (high-voltage battery status 2, Status Hochvoltspeicher 2, 0x112) failed or invalid
 22058F	Communication: Signal (V_FZG) in FlexRay, message (vehicle speed, 55.3.4) failed or invalid
-220590	Kommunikation: Signal (N_RAD_H) in FlexRay, Botschaft (Ist Drehzahl Rad, 46.0.1) ausgefallen oder ungultig ODER Raddrehzahlsensor hinten links defekt
-220591	Kommunikation: Signal (N_RAD_H) in FlexRay, Botschaft (Ist Drehzahl Rad, 46.0.1) ausgefallen oder ungultig ODER Raddrehzahlsensor hinten rechts defekt
-220592	Notlaufmanager: Anforderung aktiver Startergenerator-Notlauf aufgrund Ausfall Generatorbetrieb Elektromaschine
-220601	Hybridsystem, Sicherheitsabschaltung: Anforderung Abschaltung Elektromaschine
-220602	Hybridsystem, Sicherheitsabschaltung: Anforderung schnelle Abschaltung Elektromaschine
-220604	EME, internal error, safety function: Momentengrenzen Elektromaschine uberschritten
-220606	EME, interner Fehler, Sicherheitsfunktion: Prozessorfehler
-220607	EME, internal error, safety function: Stromsumme Stromsensoren unplausibel
-220608	EME, interner Fehler, Sicherheitsfunktion: Tastgrad Elektromaschinenansteuerung unplausibel
+220590	Communication: Signal (N_RAD_H) in FlexRay, message (actual wheel speed, Ist Drehzahl Rad, 46.0.1) failed or invalid OR wheel speed sensor rear left defective
+220591	Communication: Signal (N_RAD_H) in FlexRay, message (actual wheel speed, Ist Drehzahl Rad, 46.0.1) failed or invalid OR wheel speed sensor rear right defective
+220592	Limp home manager: request for active starter generator limp home mode due to failure of generator operation of electric machine
+220601	Hybrid system, safety shutdown: request for shutdown of electric machine
+220602	Hybrid system, safety shutdown: request for fast shutdown of electric machine
+220604	EME, internal error, safety function: torque limits electric machine exceeded
+220606	EME, internal fault, safety function: processor fault
+220607	EME, internal error, safety function: current sum current sensors implausible
+220608	EME, internal fault, safety function: duty cycle electric machine activation implausible
 220609	EME, internal error, safety function: memory error
-22060A	EME, interner Fehler, Sicherheitsfunktion: Drehzahl Elektromaschine unplausibel
-22060B	EME, interner Fehler, Sicherheitsfunktion: berechnetes Ist-Moment Elektromaschine unplausibel
-22060C	EME, interner Fehler, Sicherheitsfunktion: Ist-Moment Elektromaschine unplausibel
-22060D	EME, interner Fehler, Sicherheitsfunktion: Eingangsspannung unplausibel
-22060E	EME, interner Fehler, Watchdog: Fehlerzahler Watchdog unplausibel gegenuber Fehlerzahler Controller
-22060F	EME, internal error, Abschaltpfadtest: malfunction
-220610	EME, internal error, Abschaltpfadtest: Klemme 15 aus wahrend Abschaltpfadtest
+22060A	EME, internal fault, safety function: speed of electric machine implausible
+22060B	EME, internal fault, safety function: calculated actual torque of electric machine implausible
+22060C	EME, internal fault, safety function: actual torque of electric machine implausible
+22060D	EME, internal fault, safety function: input voltage implausible
+22060E	EME, internal fault, Watchdog: fault counter watchdog implausible compared to fault counter controller
+22060F	EME, internal error, shutdown path test: malfunction
+220610	EME, internal error, shutdown path test: terminal 15 off during shutdown path test
 220611	EME, internal error, monitoring 5V supply: overvoltage detected
 220612	EME, internal error, monitoring 5V supply: undervoltage detected
 220620	EME, tamper protection: program or data tampering detected
-220660	CCM606 wird angezeit, Antrieb demnachst prufen
-220700	Montagemode: aktiv
-22070A	Berechung des RBM-Zyklus: nicht moglich (Meldung von DME)
+220660	CCM606 is displayed, have drive checked soon
+220700	Assembly mode: active
+22070A	Calculation of the RBM cycle: not possible (message from DME)
 220710	High-voltage interlock loop, electrical: malfunction
-220720	Keine EWS4 Client- Freigabe trotz Drehmomentanforderung.
-220730	Hybridsystem, safety shutdown: Aufprallsignal detektiert
-220740	Resethistorie: Anforderung Reset von BMW
-220741	Resethistorie: Anforderung Reset von Reset-Gruppe
-220742	Resethistorie: Anforderung Reset von Reset-ID
-220743	Resethistorie: Anforderung Reset von Reset-ID-Bereich
-220744	Resethistorie: Anforderung Reset von BMW aufgrund Komplement Ausfall
-220745	Resethistorie: Anforderung Reset von ZFS aufgrund Komplement Ausfall
-220746	Resethistorie: Anforderung Reset von Uberwachung MOCADC
-220747	Resethistorie: Anforderung Reset von Uberwachung MOCMEM
-220748	Resethistorie: Anforderung Reset von Traps
-220749	Resethistorie: Anforderung Reset von ZFS
-221000	Hochvolt-Batterie, Schutzaktivierung: Signal ungultig (gemeldet vom SME)
-221001	High-voltage battery, Minuspol-Schutz, control: short circuit to ground (reported by SME)
-221002	High-voltage battery, Minuspol-Schutz, control: short circuit to positive (reported by SME)
-221003	High-voltage battery, Minuspol-Schutz, control: open circuit (reported by SME)
-221004	Hochvolt-Batterie, Spannungs- und Stromsensor, Spannungsmesspfad 1: Messwert zu hoch (gemeldet vom SME)
-221005	Hochvolt-Batterie, Spannungs- und Stromsensor, Spannungsmesspfad 1: Messwert zu niedrig (gemeldet vom SME)
-221006	High-voltage battery, voltage and current sensor, Treiber: malfunction (reported by SME)
-221007	Hochvolt-Batterie, Spannungs- und Stromsensor: interner Sensorfehler (gemeldet vom SME)
+220720	No EWS4 client enable despite torque request.
+220730	Hybrid system, safety shutdown: impact signal detected
+220740	Reset history: reset request by BMW
+220741	Reset history: reset request by reset group
+220742	Reset history: reset request by reset ID
+220743	Reset history: reset request by reset ID range
+220744	Reset history: reset request by BMW due to complement failure
+220745	Reset history: reset request by ZFS due to complement failure
+220746	Reset history: reset request by monitoring MOCADC
+220747	Reset history: reset request by monitoring MOCMEM
+220748	Reset history: reset request by traps
+220749	Reset history: reset request by ZFS
+221000	High-voltage battery, protection activation: signal invalid (reported by SME)
+221001	High-voltage battery, negative terminal protection, control: short circuit to ground (reported by SME)
+221002	High-voltage battery, negative terminal protection, control: short circuit to positive (reported by SME)
+221003	High-voltage battery, negative terminal protection, control: open circuit (reported by SME)
+221004	High-voltage battery, voltage- and current sensor, voltage measuring path 1: measured value too high (reported by SME)
+221005	High-voltage battery, voltage- and current sensor, voltage measuring path 1: measured value too low (reported by SME)
+221006	High-voltage battery, voltage and current sensor, driver: malfunction (reported by SME)
+221007	High-voltage battery, voltage- and current sensor: internal sensor fault (reported by SME)
 221008	High-voltage battery, voltage monitoring circuit 1: voltage too high (reported by SME)
 22100A	High-voltage battery, voltage monitoring circuit 1: voltage too low (reported by SME)
 22100B	High-voltage battery, voltage monitoring circuit 2: voltage too high (reported by SME)
@@ -313,41 +313,41 @@
 221026	High-voltage battery, cell block 7, voltage monitoring circuit: voltage too low (reported by SME)
 221027	High-voltage battery, cell block 8, voltage monitoring circuit: voltage too high (reported by SME)
 221028	High-voltage battery, cell block 8, voltage monitoring circuit: voltage too low (reported by SME)
-221029	Hochvolt-Batterie, Spannungsuberwachungskreise, Nachlaufdiagnose: Leitungsunterbrechung (gemeldet vom SME)
-22102A	Hochvoltsicherheitsschalter Service Disconnect - Auswertung unplausibel (gemeldet vom SME)
-22102B	Aufprallsensor: leichter Aufprall erkannt (gemeldet von SME) (gemeldet vom SME)
-22102C	Aufprallsensor: schwerer Aufprall erkannt (gemeldet vom SME)
-22102D	High-voltage battery, Pluspol-Schutz, control: short circuit to ground (reported by SME)
-22102E	High-voltage battery, Pluspol-Schutz, control: short circuit to positive (reported by SME)
-22102F	High-voltage battery, Pluspol-Schutz, control: open circuit (reported by SME)
-221030	High-voltage battery, Vorbelastungs-Schutz, control: short circuit to ground (reported by SME)
-221031	Bordnetz 14V: Unterspannung (gemeldet vom SME)
-221032	Aufprallsensor: Unterspannung (gemeldet vom SME)
-221033	Hochvolt-Batterie, Kuhlkreislauf Kuhlmittel-Absperrventil: klemmt offen (gemeldet vom SME)
-221034	Hochvolt-Batterie, Kuhlkreislauf Kuhlmittel-Absperrventil: klemmt geschlossen (gemeldet vom SME)
-221035	Hochvolt-Batterie, Spannungs- und Stromsensor, Messwerterfassung: fehlerhaft (gemeldet vom SME)
-221036	Hochvolt-Batterie, Minuspol-Schutz: Kontakt verklebt/festgebrannt im geschlossenen Zustand (gemeldet vom SME)
-221037	Hochvolt-Batterie, Minuspol-Schutz: Kontakt verklebt/festgebrannt im offenen Zustand (gemeldet vom SME)
-221038	Hochvolt-Batterie, Pluspol-Schutz: Kontakt verklebt/festgebrannt im geschlossenen Zustand (gemeldet vom SME)
-221039	Hochvolt-Batterie, Pluspol-Schutz: Kontakt verklebt/festgebrannt im offenen Zustand (gemeldet vom SME)
-22103A	Hochvolt-Batterie, Entladestrom: zu hoch (gemeldet vom SME)
-22103B	Hochvolt-Batterie, Ladestrom: zu hoch (gemeldet vom SME)
-22103C	Hochvolt-Batteriezelle, Ladespannung: zu hoch (gemeldet vom SME)
-22103D	Hochvolt-Batteriezelle, Entladespannung: zu niedrig (gemeldet vom SME)
-22103E	Hochvolt-Batterie, Ladespannung: zu hoch (gemeldet vom SME)
-22103F	Hochvolt-Batterie, Entladespannung: zu niedrig (gemeldet vom SME)
-221040	SME, interner Fehler: Hochvolt-Kontaktuberwachung (High Voltage Interlock Loop) Signal wird nicht generiert (gemeldet vom SME)
+221029	High-voltage battery, voltage monitoring circuits, after-run diagnosis: open circuit (reported by SME)
+22102A	High-voltage safety switch service disconnect - evaluation implausible (reported by SME)
+22102B	Impact sensor: slight impact detected (reported by SME) (reported by SME)
+22102C	Impact sensor: serious impact detected (reported by SME)
+22102D	High-voltage battery, positive terminal protection, control: short circuit to ground (reported by SME)
+22102E	High-voltage battery, positive terminal protection, control: short circuit to positive (reported by SME)
+22102F	High-voltage battery, positive terminal protection, control: open circuit (reported by SME)
+221030	High-voltage battery, precharge protection, control: short circuit to ground (reported by SME)
+221031	Vehicle electrical system 14V: undervoltage (reported by SME)
+221032	Impact sensor: undervoltage (reported by SME)
+221033	High-voltage battery, cooling circuit coolant shutoff valve: jammed open (reported by SME)
+221034	High-voltage battery, cooling circuit coolant shutoff valve: jammed closed (reported by SME)
+221035	High-voltage battery, voltage- and current sensor, measured value acquisition: faulty (reported by SME)
+221036	High-voltage battery, negative terminal protection: contact stuck/welded closed state (reported by SME)
+221037	High-voltage battery, negative terminal protection: contact stuck/welded open state (reported by SME)
+221038	High-voltage battery, positive terminal protection: contact stuck/welded closed state (reported by SME)
+221039	High-voltage battery, positive terminal protection: contact stuck/welded open state (reported by SME)
+22103A	High-voltage battery, discharge current: too high (reported by SME)
+22103B	High-voltage battery, charging current: too high (reported by SME)
+22103C	High-voltage battery cell, charging voltage: too high (reported by SME)
+22103D	High-voltage battery cell, discharge voltage: too low (reported by SME)
+22103E	High-voltage battery, charging voltage: too high (reported by SME)
+22103F	High-voltage battery, discharge voltage: too low (reported by SME)
+221040	SME, internal fault: high-voltage contact monitoring (High Voltage Interlock Loop) signal is not generated (reported by SME)
 221041	High-voltage interlock loop, electrical: open circuit (reported by SME)
-221042	Hochvolt-Kontaktuberwachung (High Voltage Interlock Loop), elektrisch: Kurzschluss der Leitungen zueinander (gemeldet vom SME)
+221042	High-voltage contact monitoring (High Voltage Interlock Loop), electrical: short circuit of the lines to each other (reported by SME)
 221043	High-voltage interlock loop, electrical: short circuit to positive (reported by SME)
 221044	High-voltage interlock loop, electrical: short circuit to ground (reported by SME)
-221045	Hochvolt-Batterie, Vorladestrom: zu hoch (gemeldet vom SME)
-221046	Hochvolt-Batterie, Vorladungszeit: zu lang (gemeldet vom SME)
-221048	Hochvolt-Bordnetz, Vorladung, elektrisch: Kurzschluss der Leitungen zueinander (gemeldet vom SME)
-221049	Hochvolt-Batterie. Strom: unplausibel (gemeldet vom SME)
-22104A	Hochvolt-Bordnetz: Spannung unplausibel, kein Ersatzwert (gemeldet vom SME)
-22104B	Hochvolt-Batterie, Auswerteelektronik fur Zellblock: Ausfall Einzelzellspannung (gemeldet vom SME)
-22104C	Hochvolt-Batterie, Spannung: unplausibel, kein Ersatzwert (gemeldet vom SME)
+221045	High-voltage battery, precharge current: too high (reported by SME)
+221046	High-voltage battery, precharge time: too long (reported by SME)
+221048	High-voltage vehicle electrical system, precharging, electrical: short circuit of the lines to each other (reported by SME)
+221049	High-voltage battery. current: implausible (reported by SME)
+22104A	High-voltage vehicle electrical system: voltage implausible, no substitute value (reported by SME)
+22104B	High-voltage battery, evaluation electronics for cell block: failure of single cell voltage (reported by SME)
+22104C	High-voltage battery, voltage: implausible, no substitute value (reported by SME)
 22104D	High-voltage battery, temperature sensor 1: temperature implausible (reported by SME)
 22104E	High-voltage battery, temperature sensor 2: temperature implausible (reported by SME)
 22104F	High-voltage battery, temperature sensor 3: temperature implausible (reported by SME)
@@ -356,14 +356,14 @@
 221052	High-voltage battery, temperature sensor 6: temperature implausible (reported by SME)
 221053	High-voltage battery, temperature sensor 7: temperature implausible (reported by SME)
 221054	High-voltage battery, temperature sensor 8: temperature implausible (reported by SME)
-221055	Hochvolt-Batterie, Temperatursensoren: Mehrfachausfall (gemeldet vom SME)
+221055	High-voltage battery, temperature sensors: multiple failure (reported by SME)
 221056	High-voltage battery, temperature sensor 1: malfunction (reported by SME)
 221057	High-voltage battery, temperature sensor 2: malfunction (reported by SME)
 221058	High-voltage battery, temperature sensor 3: malfunction (reported by SME)
-221059	High-voltage battery, Vorbelastungs-Schutz, control: short circuit to positive (reported by SME)
-22105A	High-voltage battery, Vorbelastungs-Schutz, control: open circuit (reported by SME)
-22105B	High-voltage battery, Minuspol-Schutz, Treiber: malfunction (reported by SME)
-22105C	High-voltage battery, Pluspol-Schutz, Treiber: malfunction (reported by SME)
+221059	High-voltage battery, precharge protection, control: short circuit to positive (reported by SME)
+22105A	High-voltage battery, precharge protection, control: open circuit (reported by SME)
+22105B	High-voltage battery, negative terminal protection, driver: malfunction (reported by SME)
+22105C	High-voltage battery, positive terminal protection, driver: malfunction (reported by SME)
 22105D	High-voltage battery, temperature sensor 4: malfunction (reported by SME)
 22105E	High-voltage battery, temperature sensor 5: malfunction (reported by SME)
 22105F	High-voltage battery, temperature sensor 6: malfunction (reported by SME)
@@ -377,65 +377,65 @@
 221067	High-voltage battery: overtemperature detected by temperature sensor 6 (reported by SME)
 221068	High-voltage battery: overtemperature detected by temperature sensor 7 (reported by SME)
 221069	High-voltage battery: overtemperature detected by temperature sensor 8 (reported by SME)
-22106A	Hochvolt-Batterie, Alterung: Austausch erforderlich (gemeldet vom SME)
-22106B	Hochvolt-Batterie, Ladezustand: hoch (gemeldet vom SME)
-22106C	Hochvolt-Batterie, Ladezustand: niedrig (gemeldet vom SME)
-22106D	Hochvolt-Batterie, Zelluberwachung: mindestens eine Einzelzelle defekt (gemeldet vom SME)
-22106E	Hochvolt-Batterie, Zelluberwachung: Tiefentladung (gemeldet vom SME)
-22106F	Hochvolt-Batterie: Ubertemperatur erkannt, Leistungsbegrenzung (gemeldet vom SME)
-221070	Hochvolt-Batterie, Auswerteelektronik fur Zellblock: Hardware defekt (gemeldet vom SME)
-221071	High-voltage battery, Schutze Lowside, control: short circuit to ground (reported by SME)
-221072	Sicherheitskonzept: Mehrfachfehler Ebene 2 (gemeldet vom SME)
-221074	SME, A-Can: Kommunikationsfehler (gemeldet vom SME)
-221075	Botschaft (Status Elektromotor) fehlt: Empfanger SME, Sender EME (gemeldet vom SME)
-221076	Botschaft (Aussentemperatur): fehlt (gemeldet vom SME)
-221077	Botschaft (Freigabe Kuhlung Hochvoltspeicher) fehlt: Empfanger SME, Sender IHKA (gemeldet vom SME)
-221078	Botschaft (Fahrzeuggeschwindigkeit): fehlt (gemeldet vom SME)
-221079	Botschaft (Klemmen): fehlt (gemeldet vom SME)
-22107A	SME, interner S-CAN: Kommunikationsfehler (gemeldet vom SME)
-22107B	Botschaft (Hochvolt-Batterie, Spannungs- und Stromsensor): interner Prufsummenfehler (gemeldet vom SME)
-22107C	SME, interner Fehler: interner CSC-CAN, Kommunikation mit Auswerteelektronik fur Zellblock fehlt (gemeldet vom SME)
-22107D	High-voltage battery, Vorbelastungs-Schutz, Treiber: malfunction (reported by SME)
-22107E	SME, interner Fehler: 5 Volt Versorgungsspannung Unterspannung (gemeldet vom SME)
+22106A	High-voltage battery, ageing: replacement required (reported by SME)
+22106B	High-voltage battery, state of charge: high (reported by SME)
+22106C	High-voltage battery, state of charge: low (reported by SME)
+22106D	High-voltage battery, cell monitoring: at least a individual cell defective (reported by SME)
+22106E	High-voltage battery, cell monitoring: deep discharge (reported by SME)
+22106F	High-voltage battery: overtemperature detected, power limitation (reported by SME)
+221070	High-voltage battery, evaluation electronics for cell block: hardware defective (reported by SME)
+221071	High-voltage battery, contactors Lowside, control: short circuit to ground (reported by SME)
+221072	Safety concept: multiple fault level 2 (reported by SME)
+221074	SME, A-Can: communication fault (reported by SME)
+221075	Message (electric motor status, Status Elektromotor) missing: receiver SME, transmitter EME (reported by SME)
+221076	Message (outside temperature, Aussentemperatur): missing (reported by SME)
+221077	Message (high-voltage battery cooling enable, Freigabe Kuhlung Hochvoltspeicher) missing: receiver SME, transmitter IHKA (reported by SME)
+221078	Message (vehicle speed, Fahrzeuggeschwindigkeit): missing (reported by SME)
+221079	Message (terminals, Klemmen): missing (reported by SME)
+22107A	SME, internal S-CAN: communication fault (reported by SME)
+22107B	Message (high-voltage battery, Hochvolt-Batterie, voltage and current sensor, Spannungs- und Stromsensor): internal checksum error (reported by SME)
+22107C	SME, internal fault: internal CSC-CAN, communication with evaluation electronics for cell block missing (reported by SME)
+22107D	High-voltage battery, precharge protection, driver: malfunction (reported by SME)
+22107E	SME, internal fault: 5 volt supply voltage undervoltage (reported by SME)
 22107F	High-voltage battery, evaluation electronics for cell block, electrical: short circuit to ground (reported by SME)
 221080	High-voltage battery, evaluation electronics for cell block, electrical: short circuit to positive (reported by SME)
 221081	High-voltage battery, evaluation electronics for cell block, electrical: open circuit (reported by SME)
-221082	High-voltage battery, evaluation electronics for cell block, Treiber: malfunction (reported by SME)
+221082	High-voltage battery, evaluation electronics for cell block, driver: malfunction (reported by SME)
 221083	High-voltage battery, voltage and current sensor, electrical: short circuit to ground (reported by SME)
 221084	High-voltage battery, voltage and current sensor, electrical: short circuit to positive (reported by SME)
 221085	High-voltage battery, voltage and current sensor, electrical: open circuit (reported by SME)
 221086	High-voltage battery, cooling circuit coolant shut-off valve, control: short circuit to ground (reported by SME)
-221087	Hochvolt-Batterie, Kuhlkreislauf Kuhlmittel-Absperrventil: Ansteuerung nach Plus (gemeldet vom SME)
+221087	High-voltage battery, cooling circuit coolant shutoff valve: activation to positive (reported by SME)
 221088	High-voltage battery, cooling circuit coolant shut-off valve, control: open circuit (reported by SME)
-221089	High-voltage battery, cooling circuit coolant shut-off valve, Treiber: malfunction (reported by SME)
-22108A	Hochvolt-Batterie, Kuhlkreislauf Temperaturfuhler: Temperatur zu hoch (gemeldet vom SME)
-22108B	Hochvolt-Batterie, Kuhlkreislauf Temperaturfuhler: Temperatur zu niedrig (gemeldet vom SME)
-22108C	Hochvolt-Batterie, Kuhlkreislauf Temperaturfuhler, elektrisch: Kurzschluss nach Masse (gemeldet vom SME)
-22108D	Hochvolt-Batterie, Kuhlkreislauf Temperaturfuhler, elektrisch: Kurzschluss nach Plus (gemeldet vom SME)
-22108E	SME, interner Fehler: unerwarteter Reset festgestellt (gemeldet vom SME)
-22108F	SME, interner Fehler: RAM-Fehler im Betrieb aufgetreten (gemeldet vom SME)
-221090	SME, interner Fehler: ROM-Fehler im Betrieb aufgetreten (gemeldet vom SME)
-221091	Hochvolt-Batterie, Spannungs- und Stromsensor, Strommesspfad: Messwerte ungultig (gemeldet vom SME)
-221092	Hochvolt-Batterie, Spannungs- und Stromsensor, Spannungsmesspfad 1: Messwerte ungultig (gemeldet vom SME)
-221093	Hochvolt-Batterie, Spannungs- und Stromsensor, Strommesspfad: Messwert zu hoch (gemeldet vom SME)
-221094	Hochvolt-Batterie, Spannungs- und Stromsensor, Strommesspfad: Messwert zu niedrig (gemeldet vom SME)
-221200	DSC, interner Fehler: Hardware-Fehler (gemeldet vom DSC)
-221201	Bremspedalwegsensor, elektrisch: Leitungsunterbrechung (gemeldet vom DSC)
-221202	Bremspedalwegsensor: Unterspannung (gemeldet vom DSC)
-221203	Bremspedalwegsensor - elektrischer Fehler oder Sensor defekt (gemeldet vom DSC)
-221204	Bremspedalwegsensor: Uberspannung (gemeldet vom DSC)
-221205	Bremspedalwegsensor, elektrisch: Kurzschluss nach Masse (gemeldet vom DSC)
-221206	Bremspedalwegsensor, elektrisch: Kurzschluss nach Plus (gemeldet vom DSC)
-221209	Bremskraftverstarker Drucksensor: Unterspannung (gemeldet vom DSC)
-22120A	Bremskraftverstarker Drucksensor: Uberspannung (gemeldet vom DSC)
-22120B	Bremssystem: Uberwachung DSC (gemeldet vom DSC)
-22120C	DSC: Kommunikation mit Motorsteuergerat fehlt (gemeldet vom DSC)
-22120D	Bremspedalwegsensor, Plausibilitat: Signal ausserhalb Gultigkeitsbereich (gemeldet vom DSC)
-22120E	DSC Steuergerat ist nicht codiert
-221210	Bremskraftverstarker Drucksensor, Plausibilitat: Signal ausserhalb Gultigkeitsbereich (gemeldet vom DSC)
-221211	Bremskraftverstarker Drucksensor, Testpuls: zu hoch (gemeldet vom DSC)
-221212	Bremskraftverstarker Drucksensor, Testpuls: zu niedrig (gemeldet vom DSC)
-221213	Bremspedalwegsensor ist nicht kalibriert
+221089	High-voltage battery, cooling circuit coolant shut-off valve, driver: malfunction (reported by SME)
+22108A	High-voltage battery, cooling circuit temperature sensor: temperature too high (reported by SME)
+22108B	High-voltage battery, cooling circuit temperature sensor: temperature too low (reported by SME)
+22108C	High-voltage battery, cooling circuit temperature sensor, electrical: short circuit to ground (reported by SME)
+22108D	High-voltage battery, cooling circuit temperature sensor, electrical: short circuit to positive (reported by SME)
+22108E	SME, internal fault: unexpected reset detected (reported by SME)
+22108F	SME, internal fault: RAM fault in operation occurred (reported by SME)
+221090	SME, internal fault: ROM fault in operation occurred (reported by SME)
+221091	High-voltage battery, voltage- and current sensor, current measuring path: measured values invalid (reported by SME)
+221092	High-voltage battery, voltage- and current sensor, voltage measuring path 1: measured values invalid (reported by SME)
+221093	High-voltage battery, voltage- and current sensor, current measuring path: measured value too high (reported by SME)
+221094	High-voltage battery, voltage- and current sensor, current measuring path: measured value too low (reported by SME)
+221200	DSC, internal fault: hardware fault (reported by DSC)
+221201	Brake pedal travel sensor, electrical: open circuit (reported by DSC)
+221202	Brake pedal travel sensor: undervoltage (reported by DSC)
+221203	Brake pedal travel sensor - electrical fault or sensor defective (reported by DSC)
+221204	Brake pedal travel sensor: overvoltage (reported by DSC)
+221205	Brake pedal travel sensor, electrical: short circuit to ground (reported by DSC)
+221206	Brake pedal travel sensor, electrical: short circuit to positive (reported by DSC)
+221209	Brake booster pressure sensor: undervoltage (reported by DSC)
+22120A	Brake booster pressure sensor: overvoltage (reported by DSC)
+22120B	Brake system: monitoring DSC (reported by DSC)
+22120C	DSC: communication with engine control unit missing (reported by DSC)
+22120D	Brake pedal travel sensor, plausibility: signal outside validity range (reported by DSC)
+22120E	DSC control unit is not coded
+221210	Brake booster pressure sensor, plausibility: signal outside validity range (reported by DSC)
+221211	Brake booster pressure sensor, test pulse: too high (reported by DSC)
+221212	Brake booster pressure sensor, test pulse: too low (reported by DSC)
+221213	Brake pedal travel sensor is not calibrated
 221214	Wheel speed sensor - front right - drive-off detection faulty
 221215	Wheel speed sensor - front right - plausibility fault
 221216	Wheel speed sensor - rear left - drive-off detection faulty
@@ -447,12 +447,12 @@
 221222	Wheel speed sensor - rear left - noise monitoring
 221223	Wheel speed sensor - rear right - noise monitoring
 221224	Pressure sensor - noise monitoring
-221225	Pressure sensor - master cylinder - Impulstest fehlgeschlagen
-221226	Drucksensor - Plausibilisierung Temperatur intern
-221227	Drucksensor - Interne Plausibilisierung fehlgeschlagen
+221225	Pressure sensor - master cylinder - pulse test failed
+221226	Pressure sensor - plausibility check temperature internal
+221227	Pressure sensor - internal plausibility check failed
 221228	Pressure sensor - master cylinder - line fault
 221229	Pressure sensor - master cylinder - line fault
-22122A	Drucksensor - Hauptzylinder - Fehler in Spannungsversorgung
+22122A	Pressure sensor - master cylinder - fault in power supply
 22122B	Pressure sensor - not calibrated
 22122C	Wheel speed sensor - front left - wrong sensor type
 22122D	Wheel speed sensor - front right - wrong sensor type
@@ -464,8 +464,8 @@
 221233	Physical bus fault (short circuit on bus lines)
 221234	Physical bus fault (short circuit on bus lines)
 221235	Physical bus fault (short circuit on bus lines)
-221236	DSC intern, Fehler im Flexray Controller
-221237	Mischverbau, Allrad-Botschaften im 2WD-codierten Fahrzeug
+221236	DSC internal, fault in FlexRay controller
+221237	Mixed installation, all-wheel drive messages in vehicle coded as 2WD
 221238	DSC internal fault
 221239	DSC internal fault
 22123A	DSC internal fault
@@ -482,21 +482,21 @@
 221245	DSC internal fault, valve fault
 221246	DSC internal fault, valve fault
 221247	DSC internal fault, valve fault
-221248	DSC interner Fehler, Pumpenfehler
-221249	DSC interner Fehler, Pumpenfehler
+221248	DSC internal fault, pump fault
+221249	DSC internal fault, pump fault
 22125A	Wheel speed sensor - front left - drive-off detection faulty
 22125B	Wheel speed sensor - front left - plausibility fault
-22125C	Nach einer applizierbaren Anzahl von Anfragen (Challenges) stimmt die Antwort (Response) nicht mit der Kontrollrechnung uberein.
-D78402	CAN Hardware: defekt
-D78405	FlexRay Hardware: defekt
+22125C	After a configurable number of requests (Challenges) matches the response (Response) does not match the check calculation.
+D78402	CAN Hardware: defective
+D78405	FlexRay Hardware: defective
 D7840A	FA-CAN: communication error
 D78420	FlexRay: communication error
 D78486	A-CAN: communication error
-D78BFF	Network error: nur zum Test
+D78BFF	Network error: only to test
 D78C01	H-LIN 1: communication error
 D78C02	H-LIN 2: communication error
-D78C03	LIN: Konfigurationsfehler
-D79400	FlexRay, Botschaft (Daten Bremssystem Motorsteuerung, 102.0.2): fehlt
+D78C03	LIN: configuration fault
+D79400	FlexRay, message (engine control brake system data, Daten Bremssystem Motorsteuerung, 102.0.2): missing
 D79401	FlexRay, message (central locking and door/flap status, 116.1.2): missing
 D79402	FlexRay, message (powertrain data 2, 230.0.2): alive check
 D79403	FlexRay, message (powertrain data 2, 230.0.2): checksum incorrect
@@ -504,22 +504,22 @@ D79404	FlexRay, message (powertrain data 2, 230.0.2): missing
 D79405	FlexRay, message (Status Motor Start Auto, 230.1.2): alive check
 D79406	FlexRay, message (Status Motor Start Auto, 230.1.2): checksum incorrect
 D79407	FlexRay, message (Status Motor Start Auto, 230.1.2): missing
-D79408	FlexRay, Botschaft (Status Energieerzeugung, 232.1.2): fehlt
+D79408	FlexRay, message (energy generation status, Status Energieerzeugung, 232.1.2): missing
 D79409	FlexRay, message (powertrain data 3, 251.1.4): missing
-D7940A	FlexRay, Botschaft (Spannung Bordnetz, 251.2.4): fehlt
+D7940A	FlexRay, message (vehicle electrical system voltage, Spannung Bordnetz, 251.2.4): missing
 D7940B	FlexRay, message (hybrid OBD diagnosis 1, 263.3.4): alive check
 D7940C	FlexRay, message (hybrid OBD diagnosis 1, 263.3.4): missing
-D7940D	FlexRay, Botschaft (Konfiguration Schalter Fahrdynamik/Konfiguration Schalter Fahrdynamik 2, 272.4.8): fehlt
-D7940E	FlexRay, message (Relativzeit BN2020, 276.2.8): missing
-D7940F	FlexRay, message (Winkel Fahrpedal, 40.1.4): alive check
-D79410	FlexRay, message (Winkel Fahrpedal, 40.1.4): checksum incorrect
-D79411	FlexRay, message (Winkel Fahrpedal, 40.1.4): missing
-D79412	FlexRay, message (wheel torque drive 5, 40.3.4): alive check
-D79413	FlexRay, message (wheel torque drive 5, 40.3.4): checksum incorrect
-D79414	FlexRay, message (wheel torque drive 5, 40.3.4): missing
-D79415	FlexRay, message (wheel torque drive 4, 40.3.4): alive check
-D79416	FlexRay, message (wheel torque drive 4, 40.3.4): checksum incorrect
-D79417	FlexRay, message (wheel torque drive 4, 40.3.4): missing
+D7940D	FlexRay, message (driving dynamics switch configuration/configuration 2, Konfiguration Schalter Fahrdynamik/Konfiguration Schalter Fahrdynamik 2, 272.4.8): missing
+D7940E	FlexRay, message (relative time BN2020, Relativzeit BN2020, 276.2.8): missing
+D7940F	FlexRay, message (accelerator pedal angle, Winkel Fahrpedal, 40.1.4): alive check
+D79410	FlexRay, message (accelerator pedal angle, Winkel Fahrpedal, 40.1.4): checksum incorrect
+D79411	FlexRay, message (accelerator pedal angle, Winkel Fahrpedal, 40.1.4): missing
+D79412	FlexRay, message (drive wheel torque 5, 40.3.4): alive check
+D79413	FlexRay, message (drive wheel torque 5, 40.3.4): checksum incorrect
+D79414	FlexRay, message (drive wheel torque 5, 40.3.4): missing
+D79415	FlexRay, message (drive wheel torque 4, 40.3.4): alive check
+D79416	FlexRay, message (drive wheel torque 4, 40.3.4): checksum incorrect
+D79417	FlexRay, message (drive wheel torque 4, 40.3.4): missing
 D79418	FlexRay, message (actual wheel speed, 46.0.1): alive check
 D79419	FlexRay, message (actual wheel speed, 46.0.1): checksum incorrect
 D7941A	FlexRay, message (actual wheel speed, 46.0.1): missing
@@ -536,24 +536,24 @@ D79424	FlexRay, message (vehicle speed, 55.3.4): missing
 D79425	FlexRay, message (road inclination, 56.1.2): alive check
 D79426	FlexRay, message (road inclination, 56.1.2): checksum incorrect
 D79427	FlexRay, message (road inclination, 56.1.2): missing
-D79428	FlexRay, message (Lenkwinkel Vorderachse Effektiv, 56.1.2): missing
-D79429	FlexRay, message (Kurbelwelle Drehmoment Daten Hybrid, 74.0.2): alive check
-D7942A	FlexRay, message (Kurbelwelle Drehmoment Daten Hybrid, 74.0.2): checksum incorrect
-D7942B	FlexRay, message (Kurbelwelle Drehmoment Daten Hybrid, 74.0.2): missing
-D7942C	FlexRay, message (Nav-Graph 2 Aktuelle Segment, 252.2.4): missing
+D79428	FlexRay, message (effective front axle steering angle, Lenkwinkel Vorderachse Effektiv, 56.1.2): missing
+D79429	FlexRay, message (hybrid crankshaft torque data, Kurbelwelle Drehmoment Daten Hybrid, 74.0.2): alive check
+D7942A	FlexRay, message (hybrid crankshaft torque data, Kurbelwelle Drehmoment Daten Hybrid, 74.0.2): checksum incorrect
+D7942B	FlexRay, message (hybrid crankshaft torque data, Kurbelwelle Drehmoment Daten Hybrid, 74.0.2): missing
+D7942C	FlexRay, message (navigation graph 2 current segment, Nav-Graph 2 Aktuelle Segment, 252.2.4): missing
 D7942E	FlexRay, message (Nav-Graph 2 route offset, 261.2.4): missing
 D7942F	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): missing
 D79800	FA-CAN, message (terminals, 0x12F): missing
 D79801	FA-CAN, message (EKP crash shutoff control, 0x135): missing
-D79802	FA-CAN, Botschaft (Bordnetz Spannungswert, 0x281): fehlt
+D79802	FA-CAN, message (vehicle electrical system voltage value, Bordnetz Spannungswert, 0x281): missing
 D79803	FA-CAN, message (seat belt contact and seat occupancy status, 0x297): missing
-D79804	FA-CAN, Botschaft (Anforderung Klima Hybrid, 0x299): fehlt
+D79804	FA-CAN, message (hybrid climate control request, Anforderung Klima Hybrid, 0x299): missing
 D79805	FA-CAN, message (outside temperature, 0x2CA): missing
 D79806	FA-CAN, message (time/date, 0x2F8): missing
 D79807	FA-CAN, message (A/C request, 0x2F9): missing
 D79808	FA-CAN, message (mileage/range, 0x330): missing
 D79809	FA-CAN, message (Navigation System Information, 0x34E): missing
-D7980A	FA-CAN, message (Diagnose OBD Motor, 0x397): missing
+D7980A	FA-CAN, message (engine OBD diagnosis, Diagnose OBD Motor, 0x397): missing
 D7980B	FA-CAN, message (vehicle condition, 0x3A0): missing
 D7980C	FA-CAN, message (powertrain data 1, 0x3FB): missing
 D7980D	FA-CAN, message (services, 0x5F8): missing, transmitter IHKA
@@ -564,44 +564,44 @@ D79811	FA-CAN, message (target data, transmission electric motor 1, 0x91): alive
 D79812	FA-CAN, message (target data, transmission electric motor 1, 0x91): checksum incorrect
 D79813	FA-CAN, message (target data, transmission electric motor 1, 0x91): missing
 D79814	FA-CAN, message (actual total brake torque, 0xEF): missing
-D79C00	A-CAN, Kommunikation (DME): fehlt
-D79C01	A-CAN, message (Status Hochvoltspeicher 2, 0x112): missing
-D79C02	A-CAN, message (Hybrid Vorgabe, 0x113): alive check
-D79C03	A-CAN, message (Hybrid Vorgabe, 0x113): checksum incorrect
-D79C04	A-CAN, message (Hybrid Vorgabe, 0x113): missing
+D79C00	A-CAN, communication (DME): missing
+D79C01	A-CAN, message (high-voltage battery status 2, Status Hochvoltspeicher 2, 0x112): missing
+D79C02	A-CAN, message (hybrid specification, Hybrid Vorgabe, 0x113): alive check
+D79C03	A-CAN, message (hybrid specification, Hybrid Vorgabe, 0x113): checksum incorrect
+D79C04	A-CAN, message (hybrid specification, Hybrid Vorgabe, 0x113): missing
 D79C05	A-CAN, message (powertrain data, 0x1AF): alive check
 D79C06	A-CAN, message (powertrain data, 0x1AF): checksum incorrect
 D79C07	A-CAN, message (powertrain data, 0x1AF): missing
-D79C08	A-CAN, message (Status Hochvoltspeicher 1, 0x1FA): missing
-D79C09	A-CAN, Botschaft (Begrenzung Ladung Entladung Hochvoltspeicher, 0x2F5): fehlt
-D79C0A	A-CAN, Botschaft (Steuerung Kuhlung Antrieb Elektrisch, 0x340): fehlt
-D79C0B	A-CAN, message (Identifikation Hochvoltspeicher, 0x363): missing
+D79C08	A-CAN, message (high-voltage battery status 1, Status Hochvoltspeicher 1, 0x1FA): missing
+D79C09	A-CAN, message (high-voltage battery charging/discharging limitation, Begrenzung Ladung Entladung Hochvoltspeicher, 0x2F5): missing
+D79C0A	A-CAN, message (electric drive cooling control, Steuerung Kuhlung Antrieb Elektrisch, 0x340): missing
+D79C0B	A-CAN, message (high-voltage battery identification, Identifikation Hochvoltspeicher, 0x363): missing
 D79C0C	A-CAN, message (high-voltage battery cooling enable, 0x37B): missing
-D79C0D	A-CAN, message (Diagnose OBD Motor, 0x397): missing
+D79C0D	A-CAN, message (engine OBD diagnosis, Diagnose OBD Motor, 0x397): missing
 D79C0E	A-CAN, message (transmission control unit status, 0x39A): missing
-D79C0F	A-CAN, Botschaft (Powermanagement Niederspannung, 0x3C9): fehlt
+D79C0F	A-CAN, message (low-voltage power management, Powermanagement Niederspannung, 0x3C9): missing
 D79C10	A-CAN, message (powertrain display data, 0x3FD): missing
 D79C11	A-CAN, message (hybrid transmission status, 0x409): alive check
 D79C12	A-CAN, message (hybrid transmission status, 0x409): checksum incorrect
 D79C13	A-CAN, message (hybrid transmission status, 0x409): missing
-D79C14	A-CAN, Botschaft (Status Ladung Hochvoltspeicher 1, 0x40D): fehlt
+D79C14	A-CAN, message (high-voltage battery charge status 1, Status Ladung Hochvoltspeicher 1, 0x40D): missing
 D79C15	A-CAN, message (hybrid OBD diagnosis 2, 0x417): alive check
 D79C16	A-CAN, message (hybrid OBD diagnosis 2, 0x417): missing
 D79C17	A-CAN, message (Status Hybrid 2, 0x418): missing
-D79C18	A-CAN, message (Status Betriebsart Hybrid 2, 0x41C): missing
-D79C19	A-CAN, Botschaft (OBD Anfrage Begrenzung Drehmoment, 0x41D): fehlt
-D79C1A	A-CAN, Botschaft (Status Ladung Hochvoltspeicher 2, 0x430): fehlt
-D79C1B	A-CAN, message (Daten Hochvoltspeicher, 0x431): missing
-D79C1C	A-CAN, Botschaft (Modus Spannungsgesteuert, 0x432): fehlt
-D79C1D	A-CAN, message (wheel torque drive 1, 0x8F): alive check
-D79C1E	A-CAN, message (wheel torque drive 1, 0x8F): checksum incorrect
-D79C1F	A-CAN, message (wheel torque drive 1, 0x8F): missing
+D79C18	A-CAN, message (hybrid operating mode status 2, Status Betriebsart Hybrid 2, 0x41C): missing
+D79C19	A-CAN, message (OBD torque limitation request, OBD Anfrage Begrenzung Drehmoment, 0x41D): missing
+D79C1A	A-CAN, message (high-voltage battery charge status 2, Status Ladung Hochvoltspeicher 2, 0x430): missing
+D79C1B	A-CAN, message (high-voltage battery data, Daten Hochvoltspeicher, 0x431): missing
+D79C1C	A-CAN, message (voltage-controlled mode, Modus Spannungsgesteuert, 0x432): missing
+D79C1D	A-CAN, message (drive wheel torque 1, 0x8F): alive check
+D79C1E	A-CAN, message (drive wheel torque 1, 0x8F): checksum incorrect
+D79C1F	A-CAN, message (drive wheel torque 1, 0x8F): missing
 D79C20	A-CAN, message (transmission crankshaft torque request 2, 0xA0): missing
-D79C21	A-CAN, message (Drehmoment Kurbelwelle 1, 0xA5): alive check
-D79C22	A-CAN, message (Drehmoment Kurbelwelle 1, 0xA5): checksum incorrect
-D79C23	A-CAN, message (Drehmoment Kurbelwelle 1, 0xA5): missing
-D79C24	A-CAN, message (Drehmoment Kurbelwelle 3, 0xA7): missing
-D7A402	LIN, Kommunikation (EME-Kuhlmittelpumpe): fehlt
-D7A800	LIN, Kommunikation (intelligenter Batteriesensor, 2. Batterie): fehlt
-D7A801	LIN, erweiterte Kommunikation, intelligenter Batteriesensor, 2. Batterie: Fehlfunktion
+D79C21	A-CAN, message (crankshaft torque 1, Drehmoment Kurbelwelle 1, 0xA5): alive check
+D79C22	A-CAN, message (crankshaft torque 1, Drehmoment Kurbelwelle 1, 0xA5): checksum incorrect
+D79C23	A-CAN, message (crankshaft torque 1, Drehmoment Kurbelwelle 1, 0xA5): missing
+D79C24	A-CAN, message (crankshaft torque 3, Drehmoment Kurbelwelle 3, 0xA7): missing
+D7A402	LIN, communication (EME coolant pump): missing
+D7A800	LIN, communication (intelligent battery sensor, battery 2): missing
+D7A801	LIN, extended communication, intelligent battery sensor, battery 2: malfunction
 FFFFFF	Unknown fault location

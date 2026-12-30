@@ -1,23 +1,23 @@
-025E00	Energiesparmode aktiv
+025E00	Energy saving mode active
 02FF5E	Dummy fault memory entry in component fault range, for test purposes only
 802680	Function indicator faulty
-802688	Sperrsystem: Sperre Manuelle Gasse defekt
-802689	Sperrsystem: Sperre Manuelle Gasse deaktiviert (thermische Uberlast)
-80268A	Ruckstellsystem: Hebel konnte nicht zuruckgestellt werden
-80268B	Ruckstellsystem: Motor defekt
+802688	Locking system: lock manual gate defective
+802689	Locking system: lock manual gate deactivated (thermal overload)
+80268A	Return system: lever could not be reset
+80268B	Return system: motor defective
 80268C	Search lighting faulty
-80268E	Parktaster klemmt
-802690	Entriegelungstaster klemmt
-802692	Hall-Sensoren Einfachfehler
-802694	Hall-Sensoren Zweifachfehler
-802695	Hall-Sensoren unplausibel
+80268E	Parking button jammed
+802690	Release button jammed
+802692	Hall sensors single fault
+802694	Hall sensors double fault
+802695	Hall sensors implausible
 802696	Undervoltage detected
 802698	Overvoltage detected
-80269A	ROM Check CRC32 fehlt
-80269C	Watchdog defekt
-80269D	Drivelogic Wippe: short circuit to ground
-80269E	Drivelogic Wippe: short circuit to positive
-80269F	Drivelogic Wippe: Drahtbruch
+80269A	ROM check CRC32 missing
+80269C	Watchdog defective
+80269D	Drivelogic rocker switch: short circuit to ground
+80269E	Drivelogic rocker switch: short circuit to positive
+80269F	Drivelogic rocker switch: open circuit
 8026F8	Reserve DTC
 8026F9	Reserve DTC
 8026FA	Reserve DTC
@@ -28,25 +28,25 @@
 E0840A	FA-CAN Control Module Bus OFF
 E08486	A-CAN Control Module Bus OFF
 E08BFF	Dummy fault memory entry in network fault range, for test purposes only
-E09400	Message (powertrain display data, 0x3FD) fehlt, Empfanger GWS (PT-CAN), Sender EGS (PT-CAN)
-E09402	Botschaft (Daten Anzeige Getriebestrang, 0x3FD) nicht aktuell, Empfanger GWS (PT-CAN), Sender EGS (PT-CAN)
-E09404	Message (powertrain display data, 0x3FD) Prufsumme falsch, Empfanger GWS (PT-CAN), Sender EGS (PT-CAN)
-E09408	Message (terminals, 0x12F) fehlt, Empfanger GWS (PT-CAN), Sender CAS (PT-CAN)
-E0940A	Botschaft (Dimmung, 0x202) fehlt, Empfanger GWS (PT-CAN), Sender FRM (PT-CAN)
-E0940C	Botschaft (LCD Helligkeit Regelung, 0x393) fehlt, Empfanger GWS (PT-CAN), Sender KOMBI (PT-CAN)
-E0940E	Message (vehicle speed, 0x1A1) fehlt, Empfanger GWS (PT-CAN), Sender ICM (PT-CAN)
-E09410	Message (powertrain display data, 0x3FD) fehlt, Empfanger GWS (PT-CAN2), Sender EGS (PT-CAN2)
-E09412	Botschaft (Daten Anzeige Getriebestrang, 0x3FD) nicht aktuell, Empfanger GWS (PT-CAN2), Sender EGS (PT-CAN2)
-E09414	Message (powertrain display data, 0x3FD) Prufsumme falsch, Empfanger GWS (PT-CAN2), Sender EGS (PT-CAN2)
-E09418	Message (terminals, 0x12F) fehlt, Empfanger GWS (PT-CAN2), Sender CAS (PT-CAN2)
-E09420	Message (relative time, 0x328) fehlt, Empfanger GWS (PT-CAN), Sender Kombi (PT-CAN)
-E09422	Message (vehicle condition, 0x3A0) fehlt, Empfanger GWS (PT-CAN), Sender JBE (PT-CAN)
-E09424	Message (powertrain data 2, 0x3F9) fehlt, Empfanger GWS (PT-CAN), Sender (DME)
-E0AC00	Schnittstelle EGS (Daten Anzeige Getriebestrang): Signal ungultig
-E0AC04	Schnittstelle CAS (Klemmen): Signal ungultig
-E0AC06	Schnittstelle FRM (Dimmung): Signal ungultig
-E0AC08	Schnittstelle KOMBI (LCD Helligkeit Regelung): Signal ungultig
-E0AC0A	Schnittstelle ICM (Geschwindigkeit Fahrzeug): Signal ungultig
-E0AC20	Schnittstelle EGS (Daten Anzeige Getriebestrang): Signal ungultig
-E0AC24	Schnittstelle CAS (Klemmen): Signal ungultig
+E09400	Message (powertrain display data, 0x3FD) missing, receiver GWS (PT-CAN), transmitter EGS (PT-CAN)
+E09402	Message (drivetrain display data, Daten Anzeige Getriebestrang, 0x3FD) not current, receiver GWS (PT-CAN), transmitter EGS (PT-CAN)
+E09404	Message (powertrain display data, 0x3FD) checksum incorrect, receiver GWS (PT-CAN), transmitter EGS (PT-CAN)
+E09408	Message (terminals, 0x12F) missing, receiver GWS (PT-CAN), transmitter CAS (PT-CAN)
+E0940A	Message (dimming, Dimmung, 0x202) missing, receiver GWS (PT-CAN), transmitter FRM (PT-CAN)
+E0940C	Message (LCD brightness control, LCD Helligkeit Regelung, 0x393) missing, receiver GWS (PT-CAN), transmitter instrument cluster (PT-CAN)
+E0940E	Message (vehicle speed, 0x1A1) missing, receiver GWS (PT-CAN), transmitter ICM (PT-CAN)
+E09410	Message (powertrain display data, 0x3FD) missing, receiver GWS (PT-CAN2), transmitter EGS (PT-CAN2)
+E09412	Message (drivetrain display data, Daten Anzeige Getriebestrang, 0x3FD) not current, receiver GWS (PT-CAN2), transmitter EGS (PT-CAN2)
+E09414	Message (powertrain display data, 0x3FD) checksum incorrect, receiver GWS (PT-CAN2), transmitter EGS (PT-CAN2)
+E09418	Message (terminals, 0x12F) missing, receiver GWS (PT-CAN2), transmitter CAS (PT-CAN2)
+E09420	Message (relative time, 0x328) missing, receiver GWS (PT-CAN), transmitter instrument cluster (PT-CAN)
+E09422	Message (vehicle condition, 0x3A0) missing, receiver GWS (PT-CAN), transmitter JBE (PT-CAN)
+E09424	Message (powertrain data 2, 0x3F9) missing, receiver GWS (PT-CAN), transmitter (DME)
+E0AC00	Interface EGS (drivetrain display data, Daten Anzeige Getriebestrang): signal invalid
+E0AC04	Interface CAS (terminals, Klemmen): signal invalid
+E0AC06	Interface FRM (dimming, Dimmung): signal invalid
+E0AC08	Interface instrument cluster (LCD brightness control, LCD Helligkeit Regelung): signal invalid
+E0AC0A	Interface ICM (vehicle speed, Geschwindigkeit Fahrzeug): signal invalid
+E0AC20	Interface EGS (drivetrain display data, Daten Anzeige Getriebestrang): signal invalid
+E0AC24	Interface CAS (terminals, Klemmen): signal invalid
 FFFFFF	Unknown fault location

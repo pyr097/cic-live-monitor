@@ -1,4 +1,4 @@
-00610C	Error Code 34: Comparision Rotor-angle<->Steering-angle
+00610C	Error Code 34: Comparison Rotor-angle<->Steering-angle
 00610D	Error Code 1: CAN
 00610E	Error Code 2: Temperature
 00610F	Error Code 3: EEPROM, no risk
@@ -32,6 +32,6 @@
 00612B	Error Code 31: Sport-switch signal
 00612C	Error Code 32: Day-/Night-switch signal
 00612D	Error Code 33: Steering-angle-correction
-00612E	Error Code 34: Comparision Rotor-angle<->Steering-angle
+00612E	Error Code 34: Comparison Rotor-angle<->Steering-angle
 00D6FE	Error Code 32: Day-/Night-switch signal
 00FFFF	Unknown error location

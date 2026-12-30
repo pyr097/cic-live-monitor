@@ -1,39 +1,39 @@
-00A0A8	BSW_RAM_CRC_FEHLER
-00A0A9	BSW_SYSTEM_FEHLER
-00A0AA	BSW_REGISTER_FEHLER
-00A0AB	BSW_ProgFlash_CRC_FEHLER
-00A0AC	BSW_SG_FEHLER_COP_CM_TRAP
-00A0AD	EEPROM_Schreibe_Fehler
+00A0A8	basic software RAM CRC fault, BSW_RAM_CRC_FEHLER
+00A0A9	basic software system fault, BSW_SYSTEM_FEHLER
+00A0AA	basic software register fault, BSW_REGISTER_FEHLER
+00A0AB	basic software program flash CRC fault, BSW_ProgFlash_CRC_FEHLER
+00A0AC	basic software control unit fault COP CM trap, BSW_SG_FEHLER_COP_CM_TRAP
+00A0AD	EEPROM write fault, EEPROM_Schreibe_Fehler
 00A0AE	Energy-saving mode active
-00A0AF	FEHLER_EXTERNAL_WATCHDOG
-00A0B0	SG_Eingang_Bremslicht
-00A0B1	SG_Eingang_P_N
-00A0B2	Fehler_CAS_Versorgung
-00A0B3	Fehler_Ansteurung_Anlasser_KL50
-00A0B4	Fehler_Motorstart_Anlasserbetrieb
-00A0B5	Signalerkennung_Geschwindigkeit_Fehler
-00A0B6	Interlock_PLOCK_Fehler
-00A0B8	Hallsensor_RAST_KS
-00A0B9	Hallsensor_EJECT_KS
-00A0BA	Hallsensor_SSTA_KS
-00A0BB	Hallsensor_SSTB_KS
-00A0BC	Hubmagnet_AZSP
-00A0BD	Treiber_KL15_WUP_KS
-00A0BE	Treiber_KL15_1_FZG_KS
-00A0BF	Treiber_KL15_2_FZG_KS
-00A0C0	Treiber_KL15_3_FZG_KS
-00A0C1	Treiber_KL50L_KS
-00A0C2	Treiber_KL50RS_KS
-00A0C3	Treiber_KL15_WUP_RS_KS
-00A0C4	Treiber_KL15_4_FZG_KS
-00A0C5	MFS_Signal_fehlt
-00A0C6	Treiber_KLR_KS
-00A0C7	Treiber_KLR_MRS_KS
-00A0C8	Komfort_Schliesszylinder_FAT
-00A0CC	Komfort_FBD
-00A0CF	Komfort_Tueraussengriff
-00A0E0	Centerlock_Taster_Verriegeln
-00A0E1	Centerlock_Taster_Entriegeln
+00A0AF	external watchdog fault, FEHLER_EXTERNAL_WATCHDOG
+00A0B0	control unit input brake light, SG_Eingang_Bremslicht
+00A0B1	control unit input P/N, SG_Eingang_P_N
+00A0B2	CAS supply fault, Fehler_CAS_Versorgung
+00A0B3	starter control fault terminal 50, Fehler_Ansteurung_Anlasser_KL50
+00A0B4	engine start/starter operation fault, Fehler_Motorstart_Anlasserbetrieb
+00A0B5	speed signal detection fault, Signalerkennung_Geschwindigkeit_Fehler
+00A0B6	interlock fault PLOCK, Interlock_PLOCK_Fehler
+00A0B8	Hall sensor RAST short circuit, Hallsensor_RAST_KS
+00A0B9	Hall sensor EJECT short circuit, Hallsensor_EJECT_KS
+00A0BA	Hall sensor SSTA short circuit, Hallsensor_SSTA_KS
+00A0BB	Hall sensor SSTB short circuit, Hallsensor_SSTB_KS
+00A0BC	lifting solenoid AZSP, Hubmagnet_AZSP
+00A0BD	driver terminal 15 wake-up short circuit, Treiber_KL15_WUP_KS
+00A0BE	driver 1 terminal 15 vehicle short circuit, Treiber_KL15_1_FZG_KS
+00A0BF	driver 2 terminal 15 vehicle short circuit, Treiber_KL15_2_FZG_KS
+00A0C0	driver 3 terminal 15 vehicle short circuit, Treiber_KL15_3_FZG_KS
+00A0C1	driver terminal 50L short circuit, Treiber_KL50L_KS
+00A0C2	driver terminal 50RS short circuit, Treiber_KL50RS_KS
+00A0C3	driver terminal 15 wake-up RS short circuit, Treiber_KL15_WUP_RS_KS
+00A0C4	driver 4 terminal 15 vehicle short circuit, Treiber_KL15_4_FZG_KS
+00A0C5	MFS signal missing, MFS_Signal_fehlt
+00A0C6	driver terminal R short circuit, Treiber_KLR_KS
+00A0C7	driver terminal R MRS short circuit, Treiber_KLR_MRS_KS
+00A0C8	comfort function lock cylinder driver's door, Komfort_Schliesszylinder_FAT
+00A0CC	comfort function FBD, Komfort_FBD
+00A0CF	comfort function outside door handle, Komfort_Tueraussengriff
+00A0E0	central locking lock button, Centerlock_Taster_Verriegeln
+00A0E1	central locking unlock button, Centerlock_Taster_Entriegeln
 00A0E2	DUMMY_1
 00A0E3	DUMMY_2
 00A0E4	DUMMY_3
@@ -48,11 +48,11 @@
 00A0ED	DUMMY_C
 00A0EE	DUMMY_D
 00A0EF	DUMMY_E
-00A0F0	Fehler_Basestation_Antenne
-00A0F1	Fehler_TRSP_Page3
-00A0F2	Fehler_Typ_Nachschluessel
-00A0F3	Fehler_TRSP_Cryptodaten
-00A0F4	Fehler_TRSP_Authentisierung
+00A0F0	base station antenna fault, Fehler_Basestation_Antenne
+00A0F1	transponder page 3 fault, Fehler_TRSP_Page3
+00A0F2	replacement key type fault, Fehler_Typ_Nachschluessel
+00A0F3	transponder crypto data fault, Fehler_TRSP_Cryptodaten
+00A0F4	transponder authentication fault, Fehler_TRSP_Authentisierung
 00A0F5	DUMMY_G
 00A0F6	DUMMY_H
 00A0F7	DUMMY_I
@@ -65,65 +65,65 @@
 00A0FE	DUMMY_P
 00A0FF	DUMMY_Q
 00A100	DME_Lost
-00A101	EWS4_EEPROM_CRC_FEHLER
-00A102	EWS4_Manipulationsschutz
-00A103	EWS4_CAS_Bus_Fehler
-00A104	EWS4_FSC_SecretKey_Speicher_Fehler
-00A105	EWS4_FSC_FEHLER
-00A106	EWS4_Random_FEHLER
-00A107	EWS4_CAN_Frame_Fehler
-00A108	EWS4_CAN_Telegrammsyntax_Fehler
-00A109	EWS4_Telegrammtyp_Fehler
-00A10A	EWS4_Timing_Chall_Resp_Fehler
-00A10B	EWS4_CalcTo_FEHLER
-00A10C	EWS4_ZUSTAND_FEHLER
-00A110	ELV_SW_CAS_Fehler_1
-00A111	ELV_HW_CAS_Fehler_1
-00A112	ELV_SG_HW_Lenkschloss_Fehler
-00A113	ELV_SG_Sensor_Fehler
-00A114	ELV_SG_Kommunikations_Fehler
-00A115	ELV_SG_Ablauf_Fehler_1
-00A116	ELV_SG_Abbruch_Fehler
-00A117	ASW_SW_CAS_Fehler_2
-00A118	ASW_Signalerkennung_Geschwindigkeit_Fehler
-00A119	ELV_HW_CAS_Fehler_3
-00A11A	ELV_Hsd_Fehler
-00A11B	ELV_Lsd_Fehler
+00A101	EWS4 EEPROM CRC fault, EWS4_EEPROM_CRC_FEHLER
+00A102	EWS4 tamper protection, EWS4_Manipulationsschutz
+00A103	EWS4 CAS bus fault, EWS4_CAS_Bus_Fehler
+00A104	EWS4 FSC secret key memory fault, EWS4_FSC_SecretKey_Speicher_Fehler
+00A105	EWS4 FSC fault, EWS4_FSC_FEHLER
+00A106	EWS4 random number fault, EWS4_Random_FEHLER
+00A107	EWS4 CAN frame fault, EWS4_CAN_Frame_Fehler
+00A108	EWS4 CAN telegram syntax fault, EWS4_CAN_Telegrammsyntax_Fehler
+00A109	EWS4 telegram type fault, EWS4_Telegrammtyp_Fehler
+00A10A	EWS4 challenge/response timing fault, EWS4_Timing_Chall_Resp_Fehler
+00A10B	EWS4 CalcTo fault, EWS4_CalcTo_FEHLER
+00A10C	EWS4 state fault, EWS4_ZUSTAND_FEHLER
+00A110	ELV software fault CAS 1, ELV_SW_CAS_Fehler_1
+00A111	ELV hardware fault CAS 1, ELV_HW_CAS_Fehler_1
+00A112	ELV control unit hardware fault steering lock, ELV_SG_HW_Lenkschloss_Fehler
+00A113	ELV control unit sensor fault, ELV_SG_Sensor_Fehler
+00A114	ELV control unit communication fault, ELV_SG_Kommunikations_Fehler
+00A115	ELV control unit sequence fault 1, ELV_SG_Ablauf_Fehler_1
+00A116	ELV control unit abort fault, ELV_SG_Abbruch_Fehler
+00A117	CAS software fault 2, ASW_SW_CAS_Fehler_2
+00A118	speed signal detection fault, ASW_Signalerkennung_Geschwindigkeit_Fehler
+00A119	ELV hardware fault CAS 3, ELV_HW_CAS_Fehler_3
+00A11A	ELV high-side driver fault, ELV_Hsd_Fehler
+00A11B	ELV low-side driver fault, ELV_Lsd_Fehler
 00A11C	FLAG_NOT_ALLOWED
-00A11D	ASW_KL30_Fehler
-00A11E	ELV_P_Sternpunkt_Fehler
-00A11F	ELV_M_Sternpunkt_Fehler
-00A120	KL30g_Kurzschluss
-00A121	Treiber_LED_KS
-00A122	Treiber_VCC12_KS
-00A123	Treiber_VCC34_KS
-00A124	Fehler_Klemmenstate
-00A125	Fehler_MSA_Request
-00A126	Unplausibilitaet_ACK_KL15_Off
-00A127	Fehler_ACK_KL15_Off_vor_Request
-00A128	KL15_Automatisches_Abschaltung_wegen_OSFG
-00D904	K_CAN_Leitungsfehler
+00A11D	terminal 30 fault, ASW_KL30_Fehler
+00A11E	ELV star point fault P, ELV_P_Sternpunkt_Fehler
+00A11F	ELV star point fault M, ELV_M_Sternpunkt_Fehler
+00A120	terminal 30g short circuit, KL30g_Kurzschluss
+00A121	LED driver short circuit, Treiber_LED_KS
+00A122	driver VCC12 short circuit, Treiber_VCC12_KS
+00A123	driver VCC34 short circuit, Treiber_VCC34_KS
+00A124	terminal status fault, Fehler_Klemmenstate
+00A125	MSA request fault, Fehler_MSA_Request
+00A126	implausible acknowledgement of terminal 15 off, Unplausibilitaet_ACK_KL15_Off
+00A127	fault: terminal 15 off acknowledged before request, Fehler_ACK_KL15_Off_vor_Request
+00A128	automatic terminal 15 switch-off due to OSFG, KL15_Automatisches_Abschaltung_wegen_OSFG
+00D904	K-CAN line fault, K_CAN_Leitungsfehler
 00D905	K_CAN_HIGH
 00D906	Ground Shift
 00D907	BUS_OFF
-00D90C	CAN_ENG_FEHLER
-00D90D	CAN_FEHLER_2LEITUNGEN
-00D93C	Fehlerwert_erhalten
-00D93D	Unplausibles_Signal
-00D93E	Telegramm_Timeout_beim_Emfang
-00D93F	Fehler_beim_Emfang_NM_Botschaft
-00D940	Fehlerwert_gesendet
-00D941	Unplausibles_Signal1
-00D942	Telegramm_Timeout_beim_Senden
+00D90C	CAN ENG fault, CAN_ENG_FEHLER
+00D90D	CAN fault, two lines, CAN_FEHLER_2LEITUNGEN
+00D93C	error value received, Fehlerwert_erhalten
+00D93D	implausible signal, Unplausibles_Signal
+00D93E	telegram timeout on receiving, Telegramm_Timeout_beim_Emfang
+00D93F	fault receiving network management message, Fehler_beim_Emfang_NM_Botschaft
+00D940	error value sent, Fehlerwert_gesendet
+00D941	implausible signal 1, Unplausibles_Signal1
+00D942	telegram timeout on sending, Telegramm_Timeout_beim_Senden
 00E904	K_CAN_LOW_PER
 00E905	K_CAN_HIGH_PER
 00E906	GroundShift_PER
-00E93C	Fehlerwert_erhalten_PER
-00E93D	Unplausibles_Signal_PER
-00E93E	Telegramm_Timeout_beim_Emfang_PER
-00E93F	Fehler_beim_Emfang_NM_Botschaft_PER
-00E940	Fehlerwert_gesendet_PER
-00E941	Unplausibles_Signal1_PER
-00E942	Telegramm_Timeout_beim_Senden_PER
-00E943	Fehler_beim_Senden_NM_Botschaft_PER
+00E93C	error value received (PER), Fehlerwert_erhalten_PER
+00E93D	implausible signal (PER), Unplausibles_Signal_PER
+00E93E	telegram timeout on receiving (PER), Telegramm_Timeout_beim_Emfang_PER
+00E93F	fault receiving network management message (PER), Fehler_beim_Emfang_NM_Botschaft_PER
+00E940	error value sent (PER), Fehlerwert_gesendet_PER
+00E941	implausible signal 1 (PER), Unplausibles_Signal1_PER
+00E942	telegram timeout on sending (PER), Telegramm_Timeout_beim_Senden_PER
+00E943	fault sending network management message (PER), Fehler_beim_Senden_NM_Botschaft_PER
 00FFFF	unknown fault

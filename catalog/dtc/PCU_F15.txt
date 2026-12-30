@@ -1,51 +1,51 @@
-022E00	Energiesparmode aktiv
+022E00	Energy saving mode active
 02FF2E	Dummy fault memory entry in component fault range, for test purposes only
 803D00	Coding: control unit is not coded
 803D01	Coding: implausible data during transaction
 803D02	Coding: coding does not match the vehicle
 803D03	Coding: data signature invalid
 803D04	Coding: error occurred during coding
-803D05	PCU: Netz N1, overvoltage
+803D05	PCU: mains N1, overvoltage
 803D06	PCU: wake-up line, open circuit or short circuit to ground
 803D09	PCU: wake-up line, short circuit to positive
-803D0A	PCU: Netz N1, undervoltage
+803D0A	PCU: mains N1, undervoltage
 803D0B	PCU: mains connection N1, short circuit to ground
 803D0D	PCU: wake-up line, short circuit to ground
 803D0E	PCU: mains connection N2, short circuit to positive
-803D0F	Zusatzbatterie (ES2): Kapazitat nicht ausreichend
-803D10	Zusatzbatterie (ES2): Zellschluss erkannt
-803D11	PCU: Netz N2, Uberstrom
-803D12	Zusatzbatterie (ES2): Zusatzbatterie an PCU nicht angeschlossen
+803D0F	Auxiliary battery (ES2): capacity not sufficient
+803D10	Auxiliary battery (ES2): cell short circuit detected
+803D11	PCU: mains N2, overcurrent
+803D12	Auxiliary battery (ES2): auxiliary battery at PCU not connected
 803D13	PCU: mains connection N2, short circuit to ground
-803D14	PCU: Netz N2, overvoltage
+803D14	PCU: mains N2, overvoltage
 803D15	PCU: mains connection N1, open circuit
 803D16	PCU: mains connection N2, open circuit
-803D17	PCU: Netz N1, Uberstrom
+803D17	PCU: mains N1, overcurrent
 803D19	PCU: overtemperature
-803D1A	Zusatzbatterie (ES2): Zusatzbatterie tiefentladen
-803D1B	PCU: Netz N2, undervoltage
+803D1A	Auxiliary battery (ES2): auxiliary battery deeply discharged
+803D1B	PCU: mains N2, undervoltage
 803D1C	Undervoltage detected
 803D1D	Overvoltage detected
-803D1E	PCU hat einen internen Systemfehler
-803D1F	Interne Spannung nicht stabil
-803D20	Stromfluss in das Gerat auf N1 Seite fur Stromrichtung N2 nach N1
-803D21	Stromfluss in das Gerat auf N2 Seite fur Stromrichtung N1 nach N2
-803D22	Zusatzbatterie: mains connection N2, short circuit to ground
-803D49	PCU: ROM-Fehler (Prufsumme)
-803D4A	PCU: ROM-Fehler (ausgelost durch EccH)
-803D4B	PCU: Fehler bei RAM-Test
-803D4C	PCU: Fehler bei der Prufung des Stacks
-803D4D	Unterspannung N1 erkannt (Langzeit)
-803D4E	Unterspannung N2 erkannt (Langzeit)
-803D4F	Unterspannung Kl. 30F erkannt (Langzeit)
-803D50	Signal zur Crash-Abschaltung empfangen
+803D1E	PCU has an internal system fault
+803D1F	Internal voltage not stable
+803D20	Current flow in the device on N1 side for current direction N2 to N1
+803D21	Current flow in the device on N2 side for current direction N1 to N2
+803D22	Auxiliary battery: mains connection N2, short circuit to ground
+803D49	PCU: ROM fault (checksum)
+803D4A	PCU: ROM fault (triggered by EccH)
+803D4B	PCU: fault during RAM test
+803D4C	PCU: fault during check of the stack
+803D4D	Undervoltage N1 detected (long-term)
+803D4E	Undervoltage N2 detected (long-term)
+803D4F	Undervoltage Kl. 30F detected (long-term)
+803D50	Signal to crash shutdown received
 D4840A	FA-CAN Control Module Bus OFF
 D48BFF	Dummy fault memory entry in network fault range, for test purposes only
-D49400	Zeituberschreitung von ST_ENERG_GEN Frame
-D49401	Zeituberschreitung von DT_PT_2 Frame
-D49402	Zeituberschreitung von FLLUPT_GPWSUP Frame
-D49403	Zeituberschreitung von POWERMGMT_CTR_COS Frame
-D49404	Zeituberschreitung von KLEMMEN Frame
-D49405	Zeituberschreitung von CTR_CR Frame
-D49406	Timeout: Keine CAN-Kommunikation trotz Klemme 15 ein
+D49400	Timeout of ST_ENERG_GEN frame
+D49401	Timeout of DT_PT_2 frame
+D49402	Timeout of FLLUPT_GPWSUP frame
+D49403	Timeout of POWERMGMT_CTR_COS frame
+D49404	Timeout of terminals, KLEMMEN frame
+D49405	Timeout of CTR_CR frame
+D49406	Timeout: no CAN communication despite terminal 15 on
 FFFFFF	Unknown fault location

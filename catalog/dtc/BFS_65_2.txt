@@ -14,23 +14,23 @@
 009E55	Fault Motor KHV
 009E56	Fault Motor AFR
 009E57	Fault Motor STV
-009E58	Error Schnellheizfeld NTC pillow
-009E59	Error Schnellheizfeld NTC rest
-009E5A	Error Restheizfeld NTC pillow
-009E5B	Error Restheizfeld NTC rest
-009E5C	Error Schnellheizfeld pillow
-009E5D	Error Schnellheizfeld back
-009E5E	Error Restheizfeld pillow
-009E5F	Error Restheizfeld back
+009E58	Error rapid heating area NTC cushion
+009E59	Error rapid heating area NTC backrest
+009E5A	Error residual heating area NTC cushion
+009E5B	Error residual heating area NTC backrest
+009E5C	Error rapid heating area cushion
+009E5D	Error rapid heating area backrest
+009E5E	Error residual heating area cushion
+009E5F	Error residual heating area backrest
 009E60	shorted errors heater driver or NTC defective
 009E61	Error air supply cushion and backrest
-009E62	Error climate control pillow
+009E62	Error climate control cushion
 009E63	Error climate control seat
 009E64	Error Active seat motor
 009E65	Error Active seat Magnet
 009E66	Error Active seat pressure switch
-009E67	Error lordosis valves
-009E68	Error lordosis pump
+009E67	Error lumbar support valves
+009E68	Error lumbar support pump
 009E69	Internal error supply voltage U12s
 009E6A	Internal error supply voltage Kl30s
 009E6B	Internal error EEPROM
@@ -51,23 +51,23 @@
 009EB5	Fault Motor KHV
 009EB6	Fault Motor AFR
 009EB7	Fault Motor STV
-009EB8	Error Schnellheizfeld NTC pillow
-009EB9	Error Schnellheizfeld NTC rest
-009EBA	Error Restheizfeld NTC pillow
-009EBB	Error Restheizfeld NTC rest
-009EBC	Error Schnellheizfeld pillow
-009EBD	Error Schnellheizfeld back
-009EBE	Error Restheizfeld pillow
-009EBF	Error Restheizfeld back
+009EB8	Error rapid heating area NTC cushion
+009EB9	Error rapid heating area NTC backrest
+009EBA	Error residual heating area NTC cushion
+009EBB	Error residual heating area NTC backrest
+009EBC	Error rapid heating area cushion
+009EBD	Error rapid heating area backrest
+009EBE	Error residual heating area cushion
+009EBF	Error residual heating area backrest
 009EC0	shorted errors heater driver or NTC defective
 009EC1	Error air supply cushion and backrest
-009EC2	Error climate control pillow
+009EC2	Error climate control cushion
 009EC3	Error climate control seat
 009EC4	Error Active seat motor
 009EC5	Error Active seat Magnet
 009EC6	Error Active seat pressure switch
-009EC7	Error lordosis valves
-009EC8	Error lordosis pump
+009EC7	Error lumbar support valves
+009EC8	Error lumbar support pump
 009EC9	Internal error supply voltage U12s
 009ECA	Internal error supply voltage Kl30s
 009ECB	Internal error EEPROM
@@ -88,23 +88,23 @@
 009F15	Fault Motor KHV
 009F16	Fault Motor AFR
 009F17	Fault Motor STV
-009F18	Error Schnellheizfeld NTC pillow
-009F19	Error Schnellheizfeld NTC rest
-009F1A	Error Restheizfeld NTC pillow
-009F1B	Error Restheizfeld NTC rest
-009F1C	Error Schnellheizfeld pillow
-009F1D	Error Schnellheizfeld back
-009F1E	Error Restheizfeld pillow
-009F1F	Error Restheizfeld back
+009F18	Error rapid heating area NTC cushion
+009F19	Error rapid heating area NTC backrest
+009F1A	Error residual heating area NTC cushion
+009F1B	Error residual heating area NTC backrest
+009F1C	Error rapid heating area cushion
+009F1D	Error rapid heating area backrest
+009F1E	Error residual heating area cushion
+009F1F	Error residual heating area backrest
 009F20	shorted errors heater driver or NTC defective
 009F21	Error air supply cushion and backrest
-009F22	Error climate control pillow
+009F22	Error climate control cushion
 009F23	Error climate control seat
 009F24	Error Active seat motor
 009F25	Error Active seat Magnet
 009F26	Error Active seat pressure switch
-009F27	Error lordosis valves
-009F28	Error lordosis pump
+009F27	Error lumbar support valves
+009F28	Error lumbar support pump
 009F29	Internal error supply voltage U12s
 009F2A	Internal error supply voltage Kl30s
 009F2B	Internal error EEPROM
@@ -125,23 +125,23 @@
 009F75	Fault Motor KHV
 009F76	Fault Motor AFR
 009F77	Fault Motor STV
-009F78	Error Schnellheizfeld NTC pillow
-009F79	Error Schnellheizfeld NTC rest
-009F7A	Error Restheizfeld NTC pillow
-009F7B	Error Restheizfeld NTC rest
-009F7C	Error Schnellheizfeld pillow
-009F7D	Error Schnellheizfeld back
-009F7E	Error Restheizfeld pillow
-009F7F	Error Restheizfeld back
+009F78	Error rapid heating area NTC cushion
+009F79	Error rapid heating area NTC backrest
+009F7A	Error residual heating area NTC cushion
+009F7B	Error residual heating area NTC backrest
+009F7C	Error rapid heating area cushion
+009F7D	Error rapid heating area backrest
+009F7E	Error residual heating area cushion
+009F7F	Error residual heating area backrest
 009F80	shorted errors heater driver or NTC defective
 009F81	Error air supply cushion and backrest
-009F82	Error climate control pillow
+009F82	Error climate control cushion
 009F83	Error climate control seat
 009F84	Error Active seat motor
 009F85	Error Active seat Magnet
 009F86	Error Active seat pressure switch
-009F87	Error lordosis valves
-009F88	Error lordosis pump
+009F87	Error lumbar support valves
+009F88	Error lumbar support pump
 009F89	Internal error supply voltage U12s
 009F8A	Internal error supply voltage Kl30s
 009F8B	Internal error EEPROM

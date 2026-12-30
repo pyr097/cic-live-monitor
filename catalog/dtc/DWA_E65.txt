@@ -3,7 +3,7 @@
 009CEA	EEPROM ERROR
 009CEB	ADC error
 009CEC	Ultrasonic sensor defective
-009CF9	DWA-led defect
+009CF9	DWA-led defective
 009D00	Communication error with the siren
 009D0C	DWA-Bus Fault
 009D20	Energy Saving Mode Active

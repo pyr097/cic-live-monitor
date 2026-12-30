@@ -1,127 +1,127 @@
-022400	Energiesparmode aktiv
+022400	Energy saving mode active
 022408	Coding: control unit is not coded
 022409	Coding: error occurred during coding data transaction
 02240A	Coding: coding data signature invalid
 02240B	Coding: coding data do not match the vehicle
 02240C	Coding: implausible data during coding data transaction
 02FF24	Dummy fault memory entry in component fault range, for test purposes only
-805000	Verdeck, Position Dachpaket/Verdeck aufgestellt, VSW 1.1 : open circuit or short circuit
-805001	Verdeck, Position Dachpaket/Verdeck aufgestellt, VSW 1.1 : Signal ungultig
-805002	Verdeck, Position Dachpaket/Verdeck abgelegt, VSW 1.2 : open circuit or short circuit
-805003	Verdeck, Position Dachpaket/Verdeck abgelegt, VSW 1.2 : Signal ungultig
-805004	Verdeck, Dampfung Dachteil schliessen, VSW 2.3 : Unterbrechung oder Kurzschluss
-805005	Verdeck, Dampfung Dachteil schliessen, VSW 2.3 : Signal ungultig
-805006	Verdeck, Dampfung Dachteil offnen, VSW 2.4 : Unterbrechung oder Kurzschluss
-805007	Verdeck, Dampfung Dachteil offnen, VSW 2.4 : Signal ungultig
+805000	Convertible top, position roof package/convertible top raised, VSW 1.1 : open circuit or short circuit
+805001	Convertible top, position roof package/convertible top raised, VSW 1.1 : signal invalid
+805002	Convertible top, position roof package/convertible top stored, VSW 1.2 : open circuit or short circuit
+805003	Convertible top, position roof package/convertible top stored, VSW 1.2 : signal invalid
+805004	Convertible top, damping of roof section closing, VSW 2.3 : open circuit or short circuit
+805005	Convertible top, damping of roof section closing, VSW 2.3 : signal invalid
+805006	Convertible top, damping of roof section opening, VSW 2.4 : open circuit or short circuit
+805007	Convertible top, damping of roof section opening, VSW 2.4 : signal invalid
 805008	Convertible top, cowl panel lock locked, VSW 4.1 : open circuit or short circuit
 805009	Convertible top, cowl panel lock locked, VSW 4.1 : signal invalid
-80500A	Verdeck, Verriegelung Windlauf entriegelt, VSW 4.2 : Unterbrechung oder Kurzschluss
-80500B	Verdeck, Verriegelung Windlauf entriegelt, VSW 4.2 : Signal ungultig
+80500A	Convertible top, lock cowl panel unlocked, VSW 4.2 : open circuit or short circuit
+80500B	Convertible top, lock cowl panel unlocked, VSW 4.2 : signal invalid
 80500C	Convertible top, convertible top lid closed, VSW 5.1 : open circuit or short circuit
 80500D	Convertible top, convertible top lid closed, VSW 5.1 : signal invalid
 80500E	Convertible top, convertible top lid/loading aid open, VSW 5.2 : open circuit or short circuit
 80500F	Convertible top, convertible top lid/loading aid open, VSW 5.2 : signal invalid
-805010	Verdeck, gedampftes Heckmodul, VSW 5.3 : open circuit or short circuit
-805011	Verdeck, gedampftes Heckmodul, VSW 5.3 : Signal ungultig
-805012	Verdeck, Koppelverschluss rechts geschlossen, VSW 6.1 : Unterbrechung oder Kurzschluss
-805013	Verdeck, Koppelverschluss rechts geschlossen, VSW 6.1 : Signal ungultig
-805014	Verdeck, Koppelverschluss rechts geoffnet, VSW 6.2 : Unterbrechung oder Kurzschluss
-805015	Verdeck, Koppelverschluss rechts geoffnet, VSW 6.2 : Signal ungultig
-805016	Verdeck, Koppelverschluss links geschlossen, VSW 6.3 : Unterbrechung oder Kurzschluss
-805017	Verdeck, Koppelverschluss links geschlossen, VSW 6.3 : Signal ungultig
-805018	Verdeck, Windlauf erreicht / Windlaufgrundplatte links, VSW 8 : Unterbrechung oder Kurzschluss
-805019	Verdeck, Windlauf erreicht / Windlaufgrundplatte links, VSW 8 : Signal ungultig
-80501A	Verdeck, Gepackraumabtrennung / Verdeckkastenboden unten, VSW 9 : Unterbrechung oder Kurzschluss
-80501B	Verdeck, Gepackraumabtrennung / Verdeckkastenboden unten, VSW 9 : Signal ungultig
-80501C	Verdeck, Verschluss Beladehilfe links offen, BSW 10.1 : Unterbrechung oder Kurzschluss
-80501D	Verdeck, Verschluss Beladehilfe links offen, BSW 10.1 : Signal ungultig
-80501E	Verdeck, Verschluss Beladehilfe links geschlossen, BSW 10.2 : Unterbrechung oder Kurzschluss
-80501F	Verdeck, Verschluss Beladehilfe links geschlossen, BSW 10.2 : Signal ungultig
-805020	Verdeck, Verschluss Beladehilfe rechts offen, BSW 10.3 : Unterbrechung oder Kurzschluss
-805021	Verdeck, Verschluss Beladehilfe rechts offen, BSW 10.3 : Signal ungultig
-805022	Verdeck, Verschluss Beladehilfe rechts geschlossen, BSW 10.4 : Unterbrechung oder Kurzschluss
-805023	Verdeck, Verschluss Beladehilfe rechts geschlossen, BSW 10.4 : Signal ungultig
-805024	Verdeck, Dach in Beladestellung, BSW 11 : Unterbrechung oder Kurzschluss
-805025	Verdeck, Dach in Beladestellung, BSW 11 : Signal ungultig
-805026	Verdeck, Position Dachpaket abgelegt links, VSW 1.4 : Unterbrechung oder Kurzschluss
-805027	Verdeck, Position Dachpaket abgelegt links, VSW 1.4 : Signal ungultig
-80503C	Temperatursensor Hydraulikpumpe: Unterbrechung oder Kurzschluss
+805010	Convertible top, damped rear module, VSW 5.3 : open circuit or short circuit
+805011	Convertible top, damped rear module, VSW 5.3 : signal invalid
+805012	Convertible top, coupling lock right closed, VSW 6.1 : open circuit or short circuit
+805013	Convertible top, coupling lock right closed, VSW 6.1 : signal invalid
+805014	Convertible top, coupling lock right open, VSW 6.2 : open circuit or short circuit
+805015	Convertible top, coupling lock right open, VSW 6.2 : signal invalid
+805016	Convertible top, coupling lock left closed, VSW 6.3 : open circuit or short circuit
+805017	Convertible top, coupling lock left closed, VSW 6.3 : signal invalid
+805018	Convertible top, cowl panel reached / cowl base plate left, VSW 8 : open circuit or short circuit
+805019	Convertible top, cowl panel reached / cowl base plate left, VSW 8 : signal invalid
+80501A	Convertible top, luggage compartment partition / convertible top box floor bottom, VSW 9 : open circuit or short circuit
+80501B	Convertible top, luggage compartment partition / convertible top box floor bottom, VSW 9 : signal invalid
+80501C	Convertible top, lock loading aid left open, BSW 10.1 : open circuit or short circuit
+80501D	Convertible top, lock loading aid left open, BSW 10.1 : signal invalid
+80501E	Convertible top, lock loading aid left closed, BSW 10.2 : open circuit or short circuit
+80501F	Convertible top, lock loading aid left closed, BSW 10.2 : signal invalid
+805020	Convertible top, lock loading aid right open, BSW 10.3 : open circuit or short circuit
+805021	Convertible top, lock loading aid right open, BSW 10.3 : signal invalid
+805022	Convertible top, lock loading aid right closed, BSW 10.4 : open circuit or short circuit
+805023	Convertible top, lock loading aid right closed, BSW 10.4 : signal invalid
+805024	Convertible top, roof in loading position, BSW 11 : open circuit or short circuit
+805025	Convertible top, roof in loading position, BSW 11 : signal invalid
+805026	Convertible top, position roof package stored left, VSW 1.4 : open circuit or short circuit
+805027	Convertible top, position roof package stored left, VSW 1.4 : signal invalid
+80503C	Temperature sensor hydraulic pump: open circuit or short circuit
 80503F	Convertible top connector not plugged in
-805040	Versorgungsspannung der Positionssensoren Verdeckstecker: Kurzschluss
-805041	Versorgungsspannung der Positionssensoren Karosseriestecker: Kurzschluss
-805042	Versorgungsspannung der Endlagensensoren Verdeckstecker: Kurzschluss
-805043	Versorgungsspannung der Endlagensensoren Karosseriestecker: Kurzschluss
+805040	Supply voltage of the position sensors convertible top connector: short circuit
+805041	Supply voltage of the position sensors body connector: short circuit
+805042	Supply voltage of the end position sensors convertible top connector: short circuit
+805043	Supply voltage of the end position sensors body connector: short circuit
 805045	Terminal 30 voltage faulty
-805046	Fusspunkt Endlagensensoren wegen KS +Ub eines Sensors zum Schutz der Messwiderstande abgeschaltet
-805047	Fusspunkt Positionssensoren wegen KS +Ub eines Sensors zum Schutz der Messwiderstande abgeschaltet
+805046	Ground side of end position sensors switched off due to short circuit to +Ub of a sensor to protect the measuring resistors
+805047	Ground side of position sensors switched off due to short circuit to +Ub of a sensor to protect the measuring resistors
 805048	Convertible top switch close: open circuit or short circuit to negative
 805049	Convertible top switch close: short circuit to positive
 80504A	Convertible top switch open: open circuit or short circuit to negative
 80504B	Convertible top switch open: short circuit to positive
-80504F	Masse-Schalter (Bedientaster, SCA-Kontakte, Verdeckkastenboden): Kurzschluss nach Plus
-805050	Kontakte Softcloseautomatik links unplausibel
-805051	Kontakte Softcloseautomatik rechts unplausibel
-805052	Mikroschalter Umschaltung Beladehilfe links unplausibel
-805053	Mikroschalter Umschaltung Beladehilfe rechts unplausibel
-805054	Beladehilfstaster Zu: Unterbrechung oder Kurzschluss nach Minus
-805055	Beladehilfstaster Zu: Kurzschluss nach Plus
-805056	Beladehilfstaster Zu: Signal ungultig
-805057	Beladehilfstaster Auf: open circuit or short circuit to negative
-805058	Beladehilfstaster Auf: short circuit to positive
-805059	Beladehilfstaster Auf: Signal ungultig
-805060	Ventil V1: open circuit or short circuit
-805061	Ventil V2: open circuit or short circuit
-805062	Ventil V3: open circuit or short circuit
-805063	Ventil V4: open circuit or short circuit
-805064	Ventil V5: open circuit or short circuit
-805065	Ventil V6: open circuit or short circuit
-805067	Relais PM1: open circuit or short circuit
-805068	Relais PM2: open circuit or short circuit
-80506F	Verriegelungsmotor Windlauf: open circuit or short circuit
-805073	Softcloseautomatik Heckklappe: Kurzschluss
-805075	Softcloseautomatik Heckklappe links: Unterbrechung
-805076	Softcloseautomatik Heckklappe rechts: Unterbrechung
-805077	Umschaltung Beladehilfe links: Unterbrechung
-805078	Umschaltung Beladehilfe rechts: Unterbrechung
+80504F	Ground switch (control button, SCA contacts, convertible top box floor): short circuit to positive
+805050	Contacts soft-close automatic left implausible
+805051	Contacts soft-close automatic right implausible
+805052	Microswitch changeover loading aid left implausible
+805053	Microswitch changeover loading aid right implausible
+805054	Loading aid button close: open circuit or short circuit to ground
+805055	Loading aid button close: short circuit to positive
+805056	Loading aid button close: signal invalid
+805057	Loading aid button open: open circuit or short circuit to negative
+805058	Loading aid button open: short circuit to positive
+805059	Loading aid button open: signal invalid
+805060	Valve V1: open circuit or short circuit
+805061	Valve V2: open circuit or short circuit
+805062	Valve V3: open circuit or short circuit
+805063	Valve V4: open circuit or short circuit
+805064	Valve V5: open circuit or short circuit
+805065	Valve V6: open circuit or short circuit
+805067	Relay PM1: open circuit or short circuit
+805068	Relay PM2: open circuit or short circuit
+80506F	Locking motor cowl panel: open circuit or short circuit
+805073	Soft-close automatic tailgate: short circuit
+805075	Soft-close automatic tailgate left: interruption
+805076	Soft-close automatic tailgate right: interruption
+805077	Changeover loading aid left: interruption
+805078	Changeover loading aid right: interruption
 805080	RAM memory error
 805081	ROM memory error
-805082	Functional restriction: Motorstartautomatik aktiv
+805082	Functional restriction: automatic engine start active
 805083	Functional restriction: stationary consumer cut-off active
-805084	Geschwindigkeit in Zwischenposition zu hoch
+805084	Speed in intermediate position too high
 805085	Functional restriction: outside temperature too low
-805086	Functional restriction: Fensterheberposition unbekannt
+805086	Functional restriction: power window position unknown
 805087	Functional restriction: speed too high
 805088	Functional restriction: tailgate open
-805089	Functional restriction: Unbekannte Dachposition
+805089	Functional restriction: unknown roof position
 80508A	Functional restriction: ID transmitter has left the close range
 80508B	Functional restriction: convertible top compartment floor not lowered
 80508C	Functional restriction: hydraulic pump repeat lockout
-80508D	Functional restriction: Wiederholsperre Verriegelungsmotor
-80508E	Functional restriction: Uberlastschutz Ventile
-80508F	Funktionseinschrankung: Zeituberschreitung Freigabe SHD/CVM/CTM
+80508D	Functional restriction: repeat lock locking motor
+80508E	Functional restriction: overload protection valves
+80508F	Function restriction: timeout enable SHD/CVM/CTM
 805090	Functional restriction: timeout while stowing/raising the convertible top
 805091	Functional restriction: timeout while unlocking/locking
 805092	Timeout while opening/closing the convertible top lid
-805093	Zeituberschreitung beim Packen-Entpacken der Dachschalen
-805094	Zeituberschreitung beim Offnen-Schliessen des Koppelverschlusses
-805095	Funktionseinschrankung wegen Unterspannung
-805096	Funktionseinschrankung wegen Uberspannung
-805097	Zeituberschreitung beim Dampfen des Heckmoduls
+805093	Timeout when packing/unpacking the roof shells
+805094	Timeout when opening/closing the coupling lock
+805095	Function restriction due to undervoltage
+805096	Function restriction due to overvoltage
+805097	Timeout when damping the rear module
 805098	Overvoltage detected
 805099	Undervoltage detected
-80509A	Funktionseinschrankung: Fehlbeladung Kofferraum
-80509B	Funktionseinschrankung: Querbeschleunigung zu hoch in Zwischenstellung
-80509D	Zeituberschreitung beim Umschalten des Gelenks Beladehilfe
-80509E	Haltezeit Heckmodul abgelaufen
+80509A	Function restriction: incorrect loading of luggage compartment
+80509B	Function restriction: lateral acceleration too high in intermediate position
+80509D	Timeout when changing over the loading aid joint
+80509E	Hold time of rear module expired
 D20468	BODY-CAN Control Module Bus OFF
 D20BFF	Dummy fault memory entry in network fault range, for test purposes only
-D21400	GESCHWINDIGKEIT message failed
-D21401	KLEMMEN message failed
+D21400	vehicle speed, GESCHWINDIGKEIT message failed
+D21401	terminals, KLEMMEN message failed
 D21402	POWERMGMT_CTR_COS message failed
-D21403	Botschaft (Steuerung Fensterheber FAT, 0xFA) fehlt, Empfanger CTM, Sender FEM
-D21404	CTR_FH_SHD_ZENTRALE message failed
-D21405	STAT_ZV_KLAPPEN message failed
-D21406	A_TEMP message failed
+D21403	Message (driver's door power window control, Steuerung Fensterheber FAT, 0xFA) missing, receiver CTM, transmitter FEM
+D21404	power window/sunroof central control, CTR_FH_SHD_ZENTRALE message failed
+D21405	central locking and door/flap status, STAT_ZV_KLAPPEN message failed
+D21406	outside temperature, A_TEMP message failed
 D21407	DT_PT_2 message failed
-D21408	Ausfall Botschaft Fahrzeugzustand
+D21408	Failure of message vehicle condition, Fahrzeugzustand
 FFFFFF	Unknown fault location

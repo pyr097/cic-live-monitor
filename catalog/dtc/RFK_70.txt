@@ -1,22 +1,22 @@
-00A808	SG Fehler
-00A809	EOL Checksummenfehler
-00A80A	Ausgang Optikheizung fehlerhaft
-00A80B	Videoleitung RGB fehlerhaft
-00A80C	Videoleitung FBAS fehlerhaft
-00A80D	Betriebsspannung fehlerhaft
-00A80E	Umgebungstemperatur zu hoch
-00A811	Energiesparmode aktiv
-00A812	Timeout-Fehler ZVKlappen
-00A813	Timeout-Fehler Neigung
-00A814	Timeout-Fehler Lenkradwinkel
-00A815	Timeout-Fehler Status PDC
-00A816	Timeout-Fehler Abstand PDC
-00A817	Lenkradwinkel ungueltig
-00A818	PDC-Daten ungueltig
-00A819	Timeout-Fehler GangR
-00A81A	Timeout-Fehler Geschwindigkeit
-00A81B	Timeout-Fehler Wegstrecke
-00A81C	Timeout-Fehler Klemmenstatus
-00E6C4	CAN-Bus Leitungsfehler
-00E6C7	CAN-Bus Kommunikationsfehler
+00A808	SG fault
+00A809	EOL checksum error
+00A80A	Output lens heater faulty
+00A80B	Video line RGB faulty
+00A80C	Video line FBAS faulty
+00A80D	Operating voltage faulty
+00A80E	Ambient temperature too high
+00A811	Energy saving mode active
+00A812	Timeout fault central locking and door/flap status, ZVKlappen
+00A813	Timeout fault inclination
+00A814	Timeout fault steering wheel angle
+00A815	Timeout fault status PDC
+00A816	Timeout fault distance PDC
+00A817	Steering wheel angle invalid
+00A818	PDC data invalid
+00A819	Timeout fault gear
+00A81A	Timeout fault speed
+00A81B	Timeout fault distance
+00A81C	Timeout fault terminal status
+00E6C4	CAN bus line fault
+00E6C7	CAN bus communication fault
 00FFFF	Unknown fault location

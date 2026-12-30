@@ -1,4 +1,4 @@
-024B00	Energiesparmode aktiv
+024B00	Energy saving mode active
 02FF4B	Dummy fault memory entry in component fault range, for test purposes only
 B7FA80	Coding: control unit is not coded
 B7FA81	Coding: error occurred during coding
@@ -9,15 +9,15 @@ B7FA85	Undervoltage detected
 B7FA86	Overvoltage detected
 B7FA87	Internal control unit fault, hardware
 B7FA88	Internal control unit fault, software
-B7FA90	FBAS-Ausgang 1: short circuit
+B7FA90	FBAS output 1: short circuit
 B7FA91	FBAS output 1: open circuit or faulty sink
-B7FA92	Antenne 1: short circuit
-B7FA93	Antenne 1: nicht verbunden, hohe Impedanz
-B7FA94	Antenne 2: short circuit
-B7FA95	Antenne 2: nicht verbunden, hohe Impedanz
-B7FA96	Antenne 3: short circuit
-B7FA97	Antenne 3: nicht verbunden, hohe Impedanz
-B7FAA0	FBAS-Ausgang 2: short circuit
+B7FA92	Antenna 1: short circuit
+B7FA93	Antenna 1: not connected, high impedance
+B7FA94	Antenna 2: short circuit
+B7FA95	Antenna 2: not connected, high impedance
+B7FA96	Antenna 3: short circuit
+B7FA97	Antenna 3: not connected, high impedance
+B7FAA0	FBAS output 2: short circuit
 B7FAA1	FBAS output 2: open circuit or faulty sink
 DBC43F	MOST: receiver did not accept message
 DBC440	Reset

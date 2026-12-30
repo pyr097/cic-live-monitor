@@ -1,6 +1,6 @@
-026800	Energiesparmode aktiv
+026800	Energy saving mode active
 02FF68	Dummy fault memory entry in component fault range, for test purposes only
-801580	Stellglied (Kippen/Rotieren): Unplausible Position erkannt
+801580	Actuator (tilting/rotating): implausible position detected
 801585	Undervoltage detected
 801586	Overvoltage detected
 801590	Coding: control unit is not coded
@@ -8,10 +8,10 @@
 801592	Coding: error occurred during coding
 801593	Coding: data signature invalid
 801594	Coding: implausible data during transaction
-801595	Interner Komponetenfehler Touchfeld
+801595	Internal component fault touch field
 801599	Internal control unit fault
-80159A	Bedieneinheit Fond-Controller: internal control unit fault
-80159B	Fondmodul: Suchbeleuchtung defekt
+80159A	Operating unit rear controller: internal control unit fault
+80159B	Rear module: search light defective
 E30415	IuK-CAN physical bus fault
 E3041E	IuK-CAN Control Module Bus OFF
 E3045F	BODY-CAN physical bus fault
@@ -19,41 +19,41 @@ E30468	BODY-CAN Control Module Bus OFF
 E30BFF	Dummy fault memory entry in network fault range, for test purposes only
 E31400	Message (0x202, dimming): failure
 E31401	Message (0x3A0, vehicle condition): failure
-E31402	Message (0x330,KilometerstandReichweite): failure
-E31403	Message (0x12F,Klemmen): failure
-E31404	Botschaft (0x3C, CON_VEH): Ausfall (Sender ZGW sendet nicht)
-E31405	Botschaft (0x393,LCD_Helligkeit_Regelung): Ausfall
-E32407	Signal (0x202) received invalid: lighting switch control
-E32408	Signal (0x330) ungultig empfangen: Wegstrecke_Kilometer
-E32409	Signal (0x12F) ungultig empfangen: Status_Fahrzeug_Zustand
-E3240A	Signal (0x12F) ungultig empfangen: Status_Klemme
-E3240B	Signal (0x271) ungultig empfangen: Sender_Konfiguration_Profil_Drehgeber_Fond_Infotainment
-E3240C	Signal (0x271) ungultig empfangen: Option_Konfiguration_Profil_Drehgeber_Fond_Infotainment
-E3240D	Signal (0x271) ungultig empfangen: Empfanger_Konfiguration_Profil_Drehgeber_Fond_Infotainment
-E3240E	Signal (0x271) ungultig empfangen: Handle_Konfiguration_Profil_Drehgeber_Fond_Infotainment
-E3240F	Signal (0x271) ungultig empfangen: Maximal_Anzahl_Raste_Profil_Drehgeber_Fond_Infotainment
-E32411	Signal (0x271) ungultig empfangen: Start_Position_Profil_Drehgeber_Fond_Infotainment
-E32413	Signal (0x271) ungultig empfangen: Sensorverbund_Konfiguration_Profil_Drehgeber_Fond_Infotainment
-E32414	Signal (0x580,ID2 = 152) ungultig empfangen: Sender_Setzen_Teilnehmer_Bedienelement
-E32415	Signal (0x580,ID2 = 152) ungultig empfangen: Empfanger_Setzen_Teilnehmer_Bedienelement
-E32416	Signal (0x580,ID2 = 152) ungultig empfangen: Teilnehmer_Setzen_Teilnehmer_Bedienelement
-E32417	Signal (0x580,ID2 = 152) ungultig empfangen: Sensorverbund_Setzen_Teilnehmer_Bedienelement
-E32418	Signal (0x580,ID2 = 152) ungultig empfangen: Sensor_Setzen_Teilnehmer_Bedienelement
-E32419	Signal (0x393) ungultig empfangen: Ziel_LCD_Leuchtdichte
-E3241A	Signal (0x393) ungultig empfangen: Dampfung_LCD_Leuchtdichte
-E3241B	Signal(0x268) ungultig empfangen: Sender_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
-E3241C	Signal(0x268) ungultig empfangen: Empfanger_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
-E3241D	Signal(0x268) ungultig empfangen: Sensorverbund_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
-E3241E	Signal(0x268) ungultig empfangen: Anzeige_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
-E3241F	Signal(0x268) ungultig empfangen: Typ_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
-E32420	Signal(0x268) ungultig empfangen: Zeit_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
-E32421	Signal(0x268) ungultig empfangen: Einschaltzeit_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
-E32422	Signal(0x268) ungultig empfangen: Ausschaltzeit_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
-E32423	Signal (0x580,ID2 = 156) ungultig empfangen: Sender_Konfiguration_Profil_Drehgeber_Anwender
-E32424	Signal (0x580,ID2 = 156) ungultig empfangen: Option_Konfiguration_Profil_Drehgeber_Anwender
-E32425	Signal (0x580,ID2 = 156) ungultig empfangen: Empfanger_Konfiguration_Profil_Drehgeber_Anwender
-E32426	Signal (0x580,ID2 = 156) ungultig empfangen: Sensorverbund_Konfiguration_Profil_Drehgeber_Anwender
-E32427	Signal (0x580,ID2 = 156) ungultig empfangen: Start_Position_Profil_Drehgeber_Anwender
-E32428	Signal (0x580,ID2 = 156) ungultig empfangen: Handle_Konfiguration_Profil_Drehgeber_Anwender
-E32429	Signal (0x580,ID2 = 152) ungultig empfangen: Handle_Setzen_Teilnehmer_Bedienelement
+E31402	Message (0x330,mileage/range, KilometerstandReichweite): failure
+E31403	Message (0x12F,terminals, Klemmen): failure
+E31404	Message (0x3C, CON_VEH): failure (transmitter ZGW does not send)
+E31405	Message (0x393,LCD brightness control, LCD_Helligkeit_Regelung): failure
+E32407	Invalid signal (0x202) received: lighting switch control
+E32408	Invalid signal (0x330) received: distance travelled in kilometres, Wegstrecke_Kilometer
+E32409	Invalid signal (0x12F) received: vehicle condition status, Status_Fahrzeug_Zustand
+E3240A	Invalid signal (0x12F) received: terminal status, Status_Klemme
+E3240B	Invalid signal (0x271) received: rear infotainment rotary encoder profile configuration transmitter, Sender_Konfiguration_Profil_Drehgeber_Fond_Infotainment
+E3240C	Invalid signal (0x271) received: rear infotainment rotary encoder profile configuration option, Option_Konfiguration_Profil_Drehgeber_Fond_Infotainment
+E3240D	Invalid signal (0x271) received: rear infotainment rotary encoder profile configuration receiver, Empfanger_Konfiguration_Profil_Drehgeber_Fond_Infotainment
+E3240E	Invalid signal (0x271) received: rear infotainment rotary encoder profile configuration handle, Handle_Konfiguration_Profil_Drehgeber_Fond_Infotainment
+E3240F	Invalid signal (0x271) received: maximum number of detents rear infotainment rotary encoder profile, Maximal_Anzahl_Raste_Profil_Drehgeber_Fond_Infotainment
+E32411	Invalid signal (0x271) received: rear infotainment rotary encoder profile start position, Start_Position_Profil_Drehgeber_Fond_Infotainment
+E32413	Invalid signal (0x271) received: rear infotainment rotary encoder profile configuration sensor group, Sensorverbund_Konfiguration_Profil_Drehgeber_Fond_Infotainment
+E32414	Signal (0x580,ID2 = 152) invalid received: control element participant setting transmitter, Sender_Setzen_Teilnehmer_Bedienelement
+E32415	Signal (0x580,ID2 = 152) invalid received: control element participant setting receiver, Empfanger_Setzen_Teilnehmer_Bedienelement
+E32416	Signal (0x580,ID2 = 152) invalid received: control element participant setting participant, Teilnehmer_Setzen_Teilnehmer_Bedienelement
+E32417	Signal (0x580,ID2 = 152) invalid received: control element participant setting sensor group, Sensorverbund_Setzen_Teilnehmer_Bedienelement
+E32418	Signal (0x580,ID2 = 152) invalid received: control element participant setting sensor, Sensor_Setzen_Teilnehmer_Bedienelement
+E32419	Invalid signal (0x393) received: target LCD luminance, Ziel_LCD_Leuchtdichte
+E3241A	Invalid signal (0x393) received: LCD luminance damping, Dampfung_LCD_Leuchtdichte
+E3241B	Signal(0x268) invalid received: rear infotainment control element display configuration transmitter, Sender_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
+E3241C	Signal(0x268) invalid received: rear infotainment control element display configuration receiver, Empfanger_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
+E3241D	Signal(0x268) invalid received: rear infotainment control element display configuration sensor group, Sensorverbund_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
+E3241E	Signal(0x268) invalid received: rear infotainment control element display configuration display, Anzeige_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
+E3241F	Signal(0x268) invalid received: rear infotainment control element display configuration type, Typ_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
+E32420	Signal(0x268) invalid received: rear infotainment control element display configuration time, Zeit_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
+E32421	Signal(0x268) invalid received: rear infotainment control element display configuration switch-on time, Einschaltzeit_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
+E32422	Signal(0x268) invalid received: rear infotainment control element display configuration switch-off time, Ausschaltzeit_Konfiguration_Anzeige_Bedienelement_Fond_Infotainment
+E32423	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile configuration transmitter, Sender_Konfiguration_Profil_Drehgeber_Anwender
+E32424	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile configuration option, Option_Konfiguration_Profil_Drehgeber_Anwender
+E32425	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile configuration receiver, Empfanger_Konfiguration_Profil_Drehgeber_Anwender
+E32426	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile configuration sensor group, Sensorverbund_Konfiguration_Profil_Drehgeber_Anwender
+E32427	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile start position, Start_Position_Profil_Drehgeber_Anwender
+E32428	Signal (0x580,ID2 = 156) invalid received: user rotary encoder profile configuration handle, Handle_Konfiguration_Profil_Drehgeber_Anwender
+E32429	Signal (0x580,ID2 = 152) invalid received: control element participant setting handle, Handle_Setzen_Teilnehmer_Bedienelement
 FFFFFF	Unknown fault location

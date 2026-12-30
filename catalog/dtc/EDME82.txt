@@ -1,11 +1,11 @@
 002710	Brake Light Switch
 002711	Charge Enable Control
 002712	charging light
-002713	Elektroluefter relay
+002713	Electric fan relay
 002714	Coolant pump limp-home input
 002715	input MSA
 002716	terminal 50
-002717	control Elektroluefter
+002717	control electric fan
 002718	Plausibility monitoring for cruise control function (WMOM_PT_ENB / ST_DRASY_PT)
 00271A	CEC Proximity
 00271B	12V relay control
@@ -15,9 +15,9 @@
 00272E	Control unit internal error, voltage regulator 1 voltage outside valid range
 00272F	Control unit internal error, voltage regulator 2 controller error
 002731	Control unit internal error, voltage regulator 2 AUX controller error
-002742	LIN BUS -Globaler coil sensor failure or water pump
-002743	disturbed LIN BUS -Communication the battery sensor
-002744	LIN BUS -Communication disturbed the water pump
+002742	LIN BUS -global coil sensor failure or water pump
+002743	LIN bus communication fault the battery sensor
+002744	LIN BUS -Communication fault the water pump
 002745	LIN BUS -Communication to the water pump implausible
 00274C	Intelligent Battery Sensor -Communication
 00274D	Intelligent Battery Sensor current have implausible
@@ -25,60 +25,60 @@
 00274F	Intelligent Battery Sensor -system
 002750	Intelligent battery sensor - temperature measurement implausible
 002751	Intelligent battery sensor - voltage measurement implausible
-002752	Intelligent battery sensor -Wake Up pipe line break
+002752	Intelligent battery sensor -Wake Up pipe open circuit
 002753	Intelligent battery sensor -Wake Up line above or below threshold
 00275B	Coolant pump -Communication
-00275C	Coolant pump -Temperaturschwelle 1 exceeded
-00275D	Coolant pump -Temperaturschwelle 2 exceeded
+00275C	Coolant pump - temperature threshold 1 exceeded
+00275D	Coolant pump - temperature threshold 2 exceeded
 00275E	Coolant pump communication - limp-home input plausibility error
 00275F	Coolant pump pot reference outside validity range
-002760	Coolant pump -Trockenlauf
+002760	Coolant pump - dry running
 002761	Coolant pump - overvoltage
 002762	Coolant pump - overcurrent
 002763	Coolant pump - overtemperature
 002764	Coolant pump over- and under
-002774	Notlaufmanager -disconnection DCDC converter for overcurrent
-002775	Notlaufmanager -disconnection DCDC converter for HW error
-002776	Notlaufmanager -DCDC converter shutdown due to overtemperature
-002777	Notlaufmanager -DCDC converter shutdown due to stress criterion
-002779	Notlaufmanager pot reference of the electric motor has exceeded limit
-002780	Notlaufmanager -Hochvolt battery Service Request (error category 3)
-002781	Notlaufmanager -Hochvolt battery request fast Schuetze open (error category 6)
-002782	Notlaufmanager -Hochvolt ovens battery request immediate contactors (error category 7)
-002783	Notlaufmanager -Hochvolt battery zero current request (Error Category 5)
+002774	Limp home manager - disconnection DCDC converter due to overcurrent
+002775	Limp home manager - disconnection DCDC converter due to HW error
+002776	Limp home manager -DCDC converter shutdown due to overtemperature
+002777	Limp home manager -DCDC converter shutdown due to stress criterion
+002779	Limp home manager potentiometer reference of the electric motor has exceeded limit
+002780	Limp home manager -high-voltage battery service request (error category 3)
+002781	Limp home manager - high-voltage battery request fast opening of contactors (error category 6)
+002782	Limp home manager - high-voltage battery request immediate opening of contactors (error category 7)
+002783	Limp home manager -high-voltage battery zero current request (Error Category 5)
 002784	Check Control overtemperature drive China
 002785	Dropout torque and operating mode setting E machine
-002786	Notlaufmanager - shutdown due to an error related zero torque control
-002787	Notlaufmanager - shutdown due to error-related AKS
-002788	Notlaufmanager - shutdown due to error-related freewheel
-0027A6	Restriction stipulated operating strategy of the drive power stage 1
-0027A7	Restriction stipulated operating strategy of the drive power stage 2
-0027A8	Operating strategy restriction stipulated the Recuperation
+002786	Limp home manager - shutdown due to an error related zero torque control
+002787	Limp home manager - shutdown due to error-related AKS
+002788	Limp home manager - shutdown due to error-related freewheel
+0027A6	Operating strategy specified a limitation of drive power stage 1
+0027A7	Operating strategy specified a limitation of drive power stage 2
+0027A8	Operating strategy specified a limitation of recuperation
 0027A9	Brake pedal - plausibility error
-0027AA	Operating strategy -Herstellen the car service is not possible because of the charging cable plugged
+0027AA	Operating strategy - ready to drive not possible because the charging cable is plugged in
 0027AB	Accelerator and brake pedal position - plausibility error
-0027AC	Operating strategy -Herstellen the car service because of the implausible charging cable condition only after a delay possible
+0027AC	Operating strategy - ready to drive only possible after a delay due to the implausible charging cable condition
 0027AD	BEV13
 0027AE	BEV13
 0027AF	BEV13
 0027B0	BEV13
-0027B1	Check Control 174 - gearbox position P only at a standstill
-0027B2	Check Control 175 - gearbox position P disturbed
-0027B3	Check Control 203 transmissions in N Waschstrasse function
-0027B4	Check Control 220 -increased battery discharge
-0027B5	Check Control appear 244 -To gear engagement brake
-0027B6	Check Control 250 -speed without brake einlegebar
-0027B7	Check Control 251 - gearbox position P is engaged
-0027B8	Check Control 252 -Gong with insufficient P Actuation
-0027B9	Check Control disturbed 394 -Waehlhebel
+0027B1	Check Control 174 - transmission position P only at a standstill
+0027B2	Check Control 175 - transmission position P disturbed
+0027B3	Check Control 203 - transmission in N, car wash function
+0027B4	Check Control 220 - increased battery discharge
+0027B5	Check Control 244 - apply brake to engage gear
+0027B6	Check Control 250 - speed cannot be engaged without brake
+0027B7	Check Control 251 - transmission position P is engaged
+0027B8	Check Control 252 - gong with insufficient P actuation
+0027B9	Check Control 394 - selector lever faulty
 0027BA	Secure Check Control 557 -car against rolling
-0027BB	Check Control 565 - gearbox position P only at a standstill
-0027BC	Check Control off 636 -Hochvoltsystem
-0027BD	Check control examine 802 charging cable
+0027BB	Check Control 565 - transmission position P only at a standstill
+0027BC	Check Control 636 - high-voltage system off
+0027BD	Check Control 802 - check charging cable
 0027BE	Check Control 803 - system power too low
-0027BF	Check Control 804 -Laden not possible
+0027BF	Check Control 804 - charging not possible
 0027C0	Insert Check Control 809 -To store P
-0027C1	Check Control - overcurrent Parkaktuator. P may no longer be interpreted.
+0027C1	Check Control - overcurrent parking actuator. P may no longer be interpreted.
 0027D8	Accelerator pedal module -ESM plausibility error
 0027D9	Accelerator pedal module - pedal position sensor correlation error
 0027DB	Accelerator and brake pedal position - compatibility error, emergency
@@ -87,12 +87,12 @@
 0027DE	Accelerator pedal module 1 - pedal position sensor analog-digital converter error
 0027E1	Accelerator pedal module - pedal position sensor two analog-digital converter test failure
 0027E2	Accelerator pedal module - pedal position sensor 2 analog to digital converter error
-0027E3	Electric vacuum pump -Blockiert
+0027E3	Electric vacuum pump blocked
 0027E4	Electric vacuum pump - pressure sensor error
 0027E5	recognized electric vacuum pump Leakage
-0027E6	Electric vacuum pump -Laufzeit error
+0027E6	Electric vacuum pump runtime error
 0027E7	Electric vacuum pump - Control by AE not possible electrical fault or assembly mode active
-0027F1	Internal transmission monitoring - park position currently undetectable
+0027F1	Internal transmission monitoring - current parking position cannot be detected
 0027F2	Internal transmission monitoring - park position currently loaded, currently no driver's request, parking available
 0027F3	Internal transmission monitoring - park position not currently loaded, current driver's request, parking available
 0027F4	Internal error ShiftbyWire monitoring -Speed ??implausible
@@ -104,24 +104,24 @@
 00280C	Power management - low-voltage battery vehicle electrical system instability
 00280D	Power management - closed-circuit current violation
 00280E	Power management, deep discharge - low-voltage battery
-00280F	Power Management -Niedervolt board power supply overvoltage
-002810	Power Management -Niedervolt board power supply undervoltage
-002811	Power Management -electric consumers limited
+00280F	Power management -low-voltage board power supply overvoltage
+002810	Power management -low-voltage board power supply undervoltage
+002811	Power management - electric consumers limited
 002812	Voltage supply value implausible
 002815	Low-voltage battery is defective
-002816	Low-voltage battery tiefentlanden
+002816	Low-voltage battery deeply discharged
 002817	Power Management - Low-voltage battery is not charged
 002820	Manufacturing motor pool not possible because of temperature HV battery too high
 002821	High-voltage battery - Temperature is leaving normal range
 002822	High-voltage battery - temperature returns to normal
-002823	Charging management -AC voltage missing after charging begins
-002824	Charging management -AC voltage permanently unstable
+002823	Charging management - AC voltage missing after charging begins
+002824	Charging management - AC voltage permanently unstable
 002825	Charging management -SLE / KLE in Failsafe
 002826	Charging management - charging error
-002827	Charging management -Ladeziel unreachable (SLE power too low)
-002828	Charging management -Ladeziel unreachable (discharging NV BN)
+002827	Charging management - charging target unreachable (SLE power too low)
+002828	Charging management - charging target unreachable (discharging NV BN)
 002829	Charging management - charging fault
-00282A	Charging management -Pilotsignal invalid
+00282A	Charging management - pilot signal invalid
 00282B	Charging management - preconditioning not possible
 00282C	HV Power Management -HV power down due to low battery charge level HV
 00282D	HV battery - isolation fault
@@ -129,12 +129,12 @@
 00282F	HV DC discharge -HV intermediate circuit not energized although requested
 002830	HV Power Management -not HV released despite request
 002831	HV Power Management -Interlock interrupted
-002832	HV battery -easy Schuetzkleber
+002832	HV battery - single contactor sticking
 002833	Dropout -HV Power Management
-002834	Dropout -Antriebselektronik
+002834	Dropout drive electronics
 002835	Dropout battery -HV
 002836	Charging management state charging plug unknown
-002837	Charging management -Pilotsignal invalid outside charge standby
+002837	Charging management - pilot signal invalid outside charge standby
 002838	AEP -12V battery is not charged
 002839	AEP -12V battery is not charged
 00283A	AEP highly discharged battery -12 V
@@ -144,17 +144,17 @@
 002841	Level 2 monitoring data checksums error
 002842	Level 2 monitoring RAM checksums error
 002843	Level 2 monitoring -No clock by the watchdog
-002844	Level 2 supervision program execution error
+002844	Level 2 monitoring program execution error
 002845	Control unit internal error - reference voltage too high
 002847	Level 2 monitoring -request error
-002848	Level 2 supervision error safety concept
-002849	Level 2 supervision -Unplausibilitaet brake pressure
+002848	Level 2 monitoring error safety concept
+002849	Level 2 monitoring -implausibility brake pressure
 00284A	Level 2 monitoring - Double Storage Error
-00284B	Level 2 supervision error, setpoint torque monitoring
-00284C	Level 2 supervision error standstill monitoring
-00284D	Level 2 supervision error, operating mode monitoring
-00284E	Level 2 supervision error, acceleration monitoring
-00284F	Level 2 supervision error, driving direction monitoring
+00284B	Level 2 monitoring error, setpoint torque monitoring
+00284C	Level 2 monitoring error standstill monitoring
+00284D	Level 2 monitoring error, operating mode monitoring
+00284E	Level 2 monitoring error, acceleration monitoring
+00284F	Level 2 monitoring error, driving direction monitoring
 002850	Level 2 monitoring operator presence - Error Set direction of rotation
 002851	Level 2 monitoring operator presence - Fault manufacturing motor pool
 002852	Layer2-monitoring: Error actual torque of AE
@@ -172,12 +172,12 @@
 002860	Control unit internal error - ESM power off reset fault
 002861	Control unit internal error - ESM L3 shutoff path test error
 002862	Control unit internal error - ESM memory integrity error (RAM parity error)
-00286E	Internal error EWS data: Checksum
-00286F	Embassy EWS-DME incorrect: Time exceeded
-002870	Embassy EWS-DME an error: Frame error
+00286E	Internal error EWS data: checksum
+00286F	Message EWS-DME incorrect: Time exceeded
+002870	Message EWS-DME an error: Frame error
 002871	EWS manipulation protection: no programmed start value
 002872	EWS manipulation protection: expected response implausible
-002873	Embassy EWS-DME an error: Frame error
+002873	Message EWS-DME an error: Frame error
 002874	Internal error EWS data: Typo Secret Key
 002904	Assembly mode active
 002905	Energy-saving mode active

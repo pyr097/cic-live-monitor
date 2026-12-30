@@ -1,29 +1,29 @@
-00AA28	Energiesparmode aktiv
-00AA29	Wakeup Leitung: GM_Hybrid_Accessory_Wakeup defekt
-00AA2A	Wakeup Leitung: GM_HighSpeed_Comm_Enable defekt
-00AA2B	Wakeup Leitung: RUN / CRANK defekt
-00AA2C	Wakeup Leitung: APM_Wakeup defekt
-00AA2D	Schaltbares Motorlager defekt
-00AA2E	HV-Speicherkuhlung: Vent_Kaltemittelventil (Sperrveentil Klimaanlage) defekt
-00AA2F	HV-Speicherkuhlung: Vent_HV-Kuhlung (Sperrventil Chiller) defekt
-00AA30	HV-Speicherkuhlung: Vent_Bypass warm (Warmetauscher) defekt
-00AA31	HV-Speicherkuhlung: Vent_Bypass kalt (Chiller) defekt
-00AA32	Interner Fehler Hardware
-00AA33	externer Temperatursensor defekt
-00AA34	Paddles defekt
-00AA35	fehlerhafte Dauerbetaetigung
-00AA36	Fehler 2.Batterie
-00AA37	Fehler 2.Batterie: U[Batt2] < U[Batt2-Diag]
-00AA38	Fehler 2.Batterie: Defekte Sicherung
-00CB47	Bus Kommunikationsfehler (PT-CAN)
-00CB4B	Bus Kommunikationsfehler (HL-CAN)
-00CB4F	Bus Kommunikationsfehler (HS-CAN)
-00CB53	Bus Kommunikationsfehler (D-CAN)
-00CB54	Botschaft (Anforderung Klima Hybrid, 299h)
+00AA28	Energy saving mode active
+00AA29	Wakeup line: GM_Hybrid_Accessory_Wakeup defective
+00AA2A	Wakeup line: GM_HighSpeed_Comm_Enable defective
+00AA2B	Wakeup line: RUN / CRANK defective
+00AA2C	Wakeup line: APM_Wakeup defective
+00AA2D	Switchable engine mount defective
+00AA2E	HV battery cooling: refrigerant valve, Vent_Kaltemittelventil (shutoff valve climate control system) defective
+00AA2F	HV battery cooling: valve_HV cooling (shutoff valve Chiller) defective
+00AA30	HV battery cooling: Vent_Bypass warm (heat exchanger) defective
+00AA31	HV battery cooling: Vent_Bypass cold (Chiller) defective
+00AA32	Internal fault hardware
+00AA33	external temperature sensor defective
+00AA34	Paddles defective
+00AA35	faulty continuous actuation
+00AA36	Fault battery 2
+00AA37	Fault battery 2: U[Batt2] < U[Batt2-Diag]
+00AA38	Fault battery 2: defective fuse
+00CB47	Bus communication fault (PT-CAN)
+00CB4B	Bus communication fault (HL-CAN)
+00CB4F	Bus communication fault (HS-CAN)
+00CB53	Bus communication fault (D-CAN)
+00CB54	Message (hybrid climate control request, Anforderung Klima Hybrid, 299h)
 00CB55	CTR_CSOV_HVBTC Timeout (HV-Chiller)
-00CB56	CTR_CSOV_AIC (Klima)
+00CB56	CTR_CSOV_AIC (climate control)
 00CB57	CTR_VA_BYPA_WARM (Bypass warm)
-00CB58	CTR_VA_BYPA_COLD (Bypass kalt)
-00CB59	Botschaft HCP25 (2A5h) Timeout
-00CB5A	Netzwerkaktivitaet bei ausgeschalteten Weckleitungen
+00CB58	CTR_VA_BYPA_COLD (bypass cold)
+00CB59	Message HCP25 (2A5h) Timeout
+00CB5A	Network activity at switched off wake-up lines
 00FFFF	Unknown fault location

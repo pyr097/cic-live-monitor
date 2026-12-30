@@ -13,12 +13,12 @@
 004EE8	Turbine speed sensor
 004EE9	Output speed sensor
 004EEB	Output speed - Gradient too high
-004EF2	Getriebeoeltemperatursensor
+004EF2	Transmission oil temperature sensor
 004EF3	Temperature sensor control unit
 004EFB	Overtemperature gear
 004F53	Converter lockup clutch is opened in error
-004F6C	Gearbox mount moment
-004F6D	Error transmission absorption torque
+004F6C	Transmission mount moment
+004F6D	Transmission fault: absorption torque
 004F6F	high torsional vibrations
 004F70	Engine overspeed
 004F72	Start-monitoring
@@ -27,7 +27,7 @@
 004F81	A clutch ratio monitoring
 004F82	Ratio monitoring clutch B
 004F83	Ratio monitoring clutch C
-004F84	Translation secover monitoring clutch D
+004F84	Transmission ratio monitoring clutch D
 004F85	Ratio monitoring clutch E
 004F87	Transmission ratio monitoring circuit 1-2
 004F88	Transmission ratio monitoring circuit 2-3
@@ -46,12 +46,12 @@
 004F95	Ratio monitoring clutch B-E
 004F96	Ratio monitoring clutch C-E
 004F97	Ratio monitoring clutch B-D
-004F98	Translation monitoring circuit 6-4
-004F99	Translation monitoring circuit 5-3
-004F9A	Translation monitoring circuit 4-2
-004F9B	Translation monitoring circuit 3-1
+004F98	Transmission ratio monitoring shift 6-4
+004F99	Transmission ratio monitoring shift 5-3
+004F9A	Transmission ratio monitoring shift 4-2
+004F9B	Transmission ratio monitoring shift 3-1
 004F9D	Engine idle speed
-004F9E	WLC function canceled
+004F9E	WLC function cancelled
 004F9F	WLC entry not possible
 004FB0	Transmission control: internal error (EPROM / FLASH)
 004FB1	Transmission control: internal error (EEPROM)
@@ -67,7 +67,7 @@
 005015	EDS / MV power supply
 005016	Sensor power supply
 00507B	Parking lock sensors implausible
-00507D	designed parking lock faulty
+00507D	parking lock engaged incorrectly
 005087	Hardware inputs jog function
 005088	Sensors gear selector
 005089	P / N line does not fit gear position
@@ -76,25 +76,25 @@
 00511B	error coding
 005123	EWS blocks in the transmission control
 0051A6	Error motor signal
-0051A8	Signal from the motor control faulty: throttle / accelerator pedal
+0051A8	Signal from the engine control faulty: throttle / accelerator pedal
 0051A9	Signal status cycle PFC invalid or missing
-0051AA	Signal from GWS flawed: Position Information
+0051AA	Signal from GWS faulty: Position Information
 0051AB	Signal from GWS incorrect: P button
-0051AE	Signal from the motor control implausible: Brake Light Switch
+0051AE	Signal from the engine control implausible: Brake Light Switch
 0051B0	Signal from the DSC implausible: brake pressure signal
 00CF07	Communication error: PT-CAN
-00CF25	Message of SSFA: seat occupancy Gurtkontakte
+00CF25	Message of SSFA: seat occupancy belt contacts
 00CF27	Message of SSL: use gear selector
-00CF29	Message of AHM: Status followers
-00CF2A	Message of tractors: vehicle mode
-00CF2B	News of the LDM: Request wheel torque drive train
+00CF29	Message of AHM: Trailer status
+00CF2A	Message from the powertrain: vehicle mode
+00CF2B	Message from the LDM: Wheel torque request powertrain
 00CF2E	Position information about LIN from the control unit GWS
-00CF2F	Embassy (LIN) from GWS: electrical gear selector
-00CF30	Embassy (CAN) from GWS: electrical gear selector
-00CF33	Embassy of the motor control is missing
-00CF34	News of the DSC is missing
+00CF2F	Message (LIN) from GWS: electrical gear selector
+00CF30	Message (CAN) from GWS: electrical gear selector
+00CF33	Message from the engine control is missing
+00CF34	Message from the DSC is missing
 00CF35	Messages from CAS missing
-00CF37	Embassy of CAS to K-Bus error
-00CF38	Embassy of VDM: Status damper program
-00CF39	News of the IHKA missing
+00CF37	Message of CAS to K-Bus error
+00CF38	Message of VDM: Status damper program
+00CF39	Message from the IHKA missing
 00FFFF	unknown fault

@@ -1,20 +1,20 @@
-00604C	Bandmode aktiv
-00604D	Fehler Steuergeraet
-00604E	Fehler RDC-System
-006053	Fehler Uebertragungskanal Ant
-006054	Fehler Radsensor VL
-006055	Fehler Radsensor VR
-006056	Fehler Radsensor HL
-006057	Fehler Radsensor HR
-006059	Fehler Radsensor undefiniert
-00D104	Fehler CAN Eindrahtbetrieb
-00D107	Fehler CAN Bus Off
-00D110	Fehler CAN Telegramm Timeout KLEMMENSTATUS
-00D111	Fehler CAN Telegramm Timeout A_TEMP
-00D112	Fehler CAN Telegramm Timeout KILOMETERSTAND
-00D113	Fehler CAN Telegramm Timeout ENGINE_1
-00D114	Fehler CAN Telegramm Timeout GESCHWINDIGKEIT
-00D115	Fehler CAN Telegramm Timeout STAT_GANG_RUECKWAERTS
-00D116	Fehler CAN Telegramm Timeout STAT_GANG
-00D13E	Fehler CAN Telegramm Timeout beim Empfang
+00604C	End-of-line mode active
+00604D	Fault control unit
+00604E	Fault RDC system
+006053	Fault transmission channel Ant
+006054	Fault wheel sensor front left
+006055	Fault wheel sensor front right
+006056	Fault wheel sensor rear left
+006057	Fault wheel sensor rear right
+006059	Fault wheel sensor undefined
+00D104	Fault CAN single-wire operation
+00D107	Fault CAN bus off
+00D110	Fault CAN telegram timeout terminal status, KLEMMENSTATUS
+00D111	Fault CAN telegram timeout outside temperature, A_TEMP
+00D112	Fault CAN telegram timeout mileage, KILOMETERSTAND
+00D113	Fault CAN telegram timeout ENGINE_1
+00D114	Fault CAN telegram timeout vehicle speed, GESCHWINDIGKEIT
+00D115	Fault CAN telegram timeout reverse gear status, STAT_GANG_RUECKWAERTS
+00D116	Fault CAN telegram timeout gear status, STAT_GANG
+00D13E	Fault CAN telegram timeout during reception
 00FFFF	Unknown fault location

@@ -1,4 +1,4 @@
-021400	Energiesparmode aktiv
+021400	Energy saving mode active
 021408	Coding: control unit is not coded
 021409	Coding: error occurred during coding data transaction
 02140A	Coding: coding data signature invalid
@@ -6,52 +6,52 @@
 02140C	Coding: implausible data during coding data transaction
 02140D	Coding: coding data not qualified
 02FF14	Dummy fault memory entry in component fault range, for test purposes only
-21E600	Ladeanschluss: Gewaltrennung des Ladesteckers erkannt
-21E601	Charging interruption - Kommunikationausfall
-21E602	Lade-Elektronik: Selbstschutz Notaus
-21E605	Montagemodus aktiv
-21E606	Lade-Elektronik: Hardwarefehler erkannt
-21E60B	Lade-Elektronik: software error
-21E615	Lade-Elektronik: Uberspannung am DC-Anschluss
-21E616	Lade-Elektronik: Uberspannung am AC-Anschluss
-21E617	Lade-Elektronik: Unterspannung am DC-Anschluss
-21E618	Lade-Elektronik: Unterspannung am AC-Anschluss
-21E619	Ladeunterbrechung - Temperaturuberschreitung
-21E61A	Ladeunterbrechung - Temperaturunterschreitung
-21E61D	Lade-Elektronik: Unterspannung an 12V Spannungsversorgung
-21E61E	Lade-Elektronik: Uberspannung an 12V Spannungsversorgung
-21E629	Weckleitung 15_WUP unplausibel
-21E680	DC-Laden, Relaisbox: Notoffnung der Schaltschutze
-21E681	AC-Laden: Ladesteckererkennung unplausibel
-21E682	Ladeanschluss: Verriegelung des Ladesteckers, Kurzschluss nach Masse
-21E683	Ladeanschluss: Verriegelung des Ladesteckers, Kurzschluss nach Plus
-21E684	Ladeanschluss: Verriegelung des Ladesteckers, Leitungsunterbrechung
+21E600	Charging connection: forced disconnection of the charging connector detected
+21E601	Charging interruption - communication failure
+21E602	Charging electronics: self protection emergency stop
+21E605	Assembly mode active
+21E606	Charging electronics: hardware fault detected
+21E60B	Charging electronics: software error
+21E615	Charging electronics: overvoltage at the DC connection
+21E616	Charging electronics: overvoltage at the AC connection
+21E617	Charging electronics: undervoltage at the DC connection
+21E618	Charging electronics: undervoltage at the AC connection
+21E619	Charging interruption - temperature exceeded
+21E61A	Charging interruption - below temperature
+21E61D	Charging electronics: undervoltage at 12V power supply
+21E61E	Charging electronics: overvoltage at 12V power supply
+21E629	Wake-up line 15_WUP implausible
+21E680	DC charging, relay box: emergency opening of the switching contactors
+21E681	AC charging: charging connector detection implausible
+21E682	Charging connection: lock of the charging connector, short circuit to ground
+21E683	Charging connection: lock of the charging connector, short circuit to positive
+21E684	Charging connection: lock of the charging connector, open circuit
 21E685	Charging socket flap: locking, short circuit to ground
 21E686	Charging socket flap: locking, short circuit to positive
 21E687	Charging socket flap: locking, open circuit
-21E688	Entriegelung des Ladesteckers (Typ 1): Dauerbetatigung
-21E689	Ladeanschluss: Verriegelung des Ladesteckers, Zustand unplausibel
-21E68C	Statusanzeige Laden: control, short circuit to ground
-21E68D	Statusanzeige Laden: control, short circuit to positive
-21E68E	Statusanzeige Laden: control, open circuit
-21E68F	Suchbeleuchtung Ladeanschluss: Ansteuerung, Kurzschluss nach Masse
-21E690	Suchbeleuchtung Ladeanschluss: Ansteuerung, Kurzschluss nach Plus
-21E691	Ladeanschlussklappe und Ladeanschluss: Status unplausibel
-21E692	PLC Datenleitung, Kommunikationsfehler
-21E693	AC-Laden: PWM-Signal, Frequenz ausserhalb Sollbereich
-21E694	AC-Laden: PWM-Signal, Pegel ausserhalb Sollbereich
-21E695	AC-Laden: PWM-Signal, Pegel kleiner als 1 Volt, Ladestrom unterbrochen
-21E696	AC-Laden: PWM-Signal, Tastverhaltnis ausserhalb Sollbereich
-21E697	Charging socket flap, Hallsensor: short circuit to positive
-21E698	Ladeanschluss: Sensor der Ladesteckerverriegelung, Kurzschluss nach Plus
-21E699	Suchbeleuchtung Ladeanschluss: Ansteuerung, Leitungsunterbrechung
-21E69A	Ladeanschluss: Sensor der Ladesteckerverriegelung, Kurzschluss nach Masse
-21E69B	Charging socket flap, Hallsensor: short circuit to ground
-21E69C	AC-Laden: PWM signal, short circuit to positive
-21E69D	AC-Laden: kein Ladestecker erkannt obwohl Ladesterckerverriegelung aktiv
-21E69E	AC-Laden, Ladeanschluss an Steuergerat nicht angeschlossen
-21E69F	AC-Laden: unerwartete Spannung an der Ladevorrichtung detektiert
-80557F	AC-Laden, Notbetrieb detektiert
+21E688	Release of the charging connector (type 1): continuous actuation
+21E689	Charging connection: lock of the charging connector, state implausible
+21E68C	Status display charging: control, short circuit to ground
+21E68D	Status display charging: control, short circuit to positive
+21E68E	Status display charging: control, open circuit
+21E68F	Search light charging connection: activation, short circuit to ground
+21E690	Search light charging connection: activation, short circuit to positive
+21E691	Charging connection flap and charging connection: status implausible
+21E692	PLC data line, communication fault
+21E693	AC charging: PWM-Signal, frequency outside target range
+21E694	AC charging: PWM-Signal, level outside target range
+21E695	AC charging: PWM-Signal, level less than 1 volt, charging current interrupted
+21E696	AC charging: PWM-Signal, duty cycle outside target range
+21E697	Charging socket flap, Hall sensor: short circuit to positive
+21E698	Charging connection: sensor of the charging connector lock, short circuit to positive
+21E699	Search light charging connection: activation, open circuit
+21E69A	Charging connection: sensor of the charging connector lock, short circuit to ground
+21E69B	Charging socket flap, Hall sensor: short circuit to ground
+21E69C	AC charging: PWM signal, short circuit to positive
+21E69D	AC charging: no charging connector detected although charging connector lock active
+21E69E	AC charging, charging connection at control unit not connected
+21E69F	AC charging: unexpected voltage at the charging device detected
+80557F	AC charging, emergency operation detected
 CE0401	FA-CAN physical bus fault
 CE0402	FA-CAN Bus Performance
 CE0403	FA-CAN Bus (+) Open
@@ -62,7 +62,7 @@ CE0407	FA-CAN Bus (-) Low
 CE0408	FA-CAN Bus (-) High
 CE0409	FA-CAN Bus (-) shorted to Bus (+)
 CE040A	FA-CAN Control Module Bus OFF
-CE047D	A-CAN Physikalischer Busfehler
+CE047D	A-CAN physical bus fault
 CE047E	A-CAN Bus Performance
 CE047F	A-CAN Bus (+) Open
 CE0480	A-CAN Bus(+) Low

@@ -37,9 +37,9 @@
 004F60	Circuit monitoring 6-5
 004F6A	Thermal shutdown EGS
 004F6B	Oil-age threshold
-004F6F	Rmigkeit high Drehungleichf
+004F6F	High rotational irregularity
 004F70	Engine overspeed
-004F71	Combined operated emergency release timed out
+004F71	Combined emergency release timed out
 004FB0	Internal error 1 (EPROM/FLASH)
 004FB1	Internal error 2 (EEPROM)
 004FB2	Internal error 3 (watchdog)
@@ -50,13 +50,13 @@
 005079	Serial line timeout
 00507A	Serial line position information
 00507B	Parking lock sensors implausible
-00507C	Incorrectly inserted the Park lock
-00507D	Incorrectly interpreted the Park lock
+00507C	Parking lock engaged incorrectly
+00507D	Parking lock released incorrectly
 0050DC	Double-fault location info CAN / serial line
 0050DD	Combination replacement functions
 005140	CAN Timeout DME
 005141	CAN Timeout DSC
-005142	CAN Timeout Kombi
+005142	CAN timeout instrument cluster
 005143	CAN Timeout ACC
 005144	CAN Timeout CAS
 005145	CAN Timeout EMF
@@ -64,7 +64,7 @@
 005147	CAN Timeout SZL
 005149	CAN Timeout PM
 005150	CAN Timeout AHM
-0051A5	CAN Moment interface
+0051A5	CAN torque interface
 0051A7	CAN Engine speed
 0051A8	CAN Throttle/accelerator pedal
 0051AA	CAN Position Info

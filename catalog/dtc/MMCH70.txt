@@ -1,11 +1,11 @@
-009D48	Fehler Mechanik laden
-009D4A	Fehler Mechanik Elevator
-009D4B	Fehler Eject
-009D4C	Fehler ATC Diagnosis
-009D4D	Fehler Doppelte Einfuhrung
-009D4E	Fehler Safety Mode
-00D54E	Fehler_Light_Not_Off
-00D550	Fehler Ring Diagnose
-00D552	Fehler Temp_Shut_Down
-00D553	Fehler MOST Channel
+009D48	Fault mechanism loading
+009D4A	Fault mechanism elevator
+009D4B	Fault eject
+009D4C	Fault ATC diagnosis
+009D4D	Fault: double insertion
+009D4E	Fault safety mode
+00D54E	fault: light not off, Fehler_Light_Not_Off
+00D550	Fault ring diagnosis
+00D552	Fault Temp_Shut_Down
+00D553	Fault MOST channel
 00FFFF	Unknown fault location

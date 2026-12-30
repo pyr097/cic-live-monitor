@@ -1,6 +1,6 @@
-026700	Energiesparmode aktiv
+026700	Energy saving mode active
 02FF67	Dummy fault memory entry in component fault range, for test purposes only
-801400	Stellglied (Kippen/Rotieren): Unplausible Position erkannt
+801400	Actuator (tilting/rotating): implausible position detected
 801401	Coding: error occurred during coding
 801402	Coding: data signature invalid
 801403	Coding: coding does not match the vehicle
@@ -9,11 +9,11 @@
 801406	Overvoltage detected
 801407	Internal control unit fault
 801408	Coding: control unit is not coded
-801409	Flash loschen fehlgeschlagen
-80140A	Flash schreiben fehlgeschlagen
-80140B	Flash lesen fehlgeschlagen
-80140C	Flash verify fehlgeschlagen
-801411	DM_EVENT_ZEITBOTSCHAFTTIMEOUT_ZGW
+801409	Flash erasing failed
+80140A	Flash writing failed
+80140B	Flash reading failed
+80140C	Flash verify failed
+801411	time message timeout ZGW, DM_EVENT_ZEITBOTSCHAFTTIMEOUT_ZGW
 E2C40B	K-CAN
 E2C414	K-CAN Control Module Bus OFF
 E2C41E	IuK-CAN Control Module Bus OFF

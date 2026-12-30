@@ -7,13 +7,13 @@
 009B90	Central locking motor ER defective
 009B91	Central locking motor COM defective
 009B92	Central locking motor VR/ZS defective
-009B93	Electic opening: motor defective
+009B93	Electric opening: motor defective
 009B94	SCA motor defective
 009B95	Child safety lock sensor defective
 009B96	Central locking ER sensor defective
 009B97	SCA sensor defective
-009B98	Electic opening: sensor defective
-009B99	Electic opening: unlock without TAG
+009B98	Electric opening: sensor defective
+009B99	Electric opening: unlock without TAG
 009B9A	Footwell light defective
 009B9B	Warning lamp door defective
 009B9C	Ambient light defective
@@ -23,18 +23,18 @@
 009BA2	Power window mechanics tight
 009BA3	Hall sensor defective
 009BA4	Transistor bridge defective
-009BA5	Motor-clamp-voltage not plausible
+009BA5	Motor-clamp-voltage implausible
 009BA6	Window position not valid
 009BA7	Characteristic line not valid
-009BA8	Temperature value not plausible
+009BA8	Temperature value implausible
 009BA9	Magnetic wheel pole width invalid
 009BAF	crush protection defective
 009BB0	Horizontal mirror motor defective
 009BB1	Vertical mirror motor defective
 009BB2	Flap motor defective
 009BB3	Mirror heating defective
-009BB4	Mirror heating Shortcut
-009BB5	Vertical mirror position poti defective
-009BB6	Horizontal mirror position poti defective
+009BB4	Mirror heating Short circuit
+009BB5	Vertical mirror position potentiometer defective
+009BB6	Horizontal mirror position potentiometer defective
 00DC44	CAN_Low, physical failure
 00DC47	Controller, Bus Off

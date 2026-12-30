@@ -1,4 +1,4 @@
-026400	Energiesparmode aktiv
+026400	Energy saving mode active
 02FF64	DM_TEST_APPL
 803180	CODING_EVENT_NOT_CODED
 803181	CODING_EVENT_TRANSACTION_FAILED
@@ -8,140 +8,140 @@
 803190	Internal control unit fault
 8031D2	Undervoltage detected
 8031D3	Overvoltage detected
-803200	Spannungsversorgung Ultraschallsensoren: Kurzschluss zwischen Plus und Minus
+803200	Power supply ultrasonic sensors: short circuit between positive and ground
 803201	Power supply, front ultrasonic sensors: short circuit between positive and negative
 803202	Power supply, rear ultrasonic sensors: short circuit between positive and negative
 803203	Ultrasonic sensor rear side left, signal line: short circuit to positive
 803204	Ultrasonic sensor rear side left, signal line: short circuit to ground or signal line open circuit or ground open circuit
-803205	Ultraschallsensor hinten Seite links: Sensor defekt (Ausschwingzeit)
-803206	Ultraschallsensor hinten Seite links: Sensor defekt (Receivezweig)
+803205	Ultrasonic sensor rear side left: sensor defective (decay time)
+803206	Ultrasonic sensor rear side left: sensor defective (Receive path)
 803207	Ultrasonic sensor rear side left: sensor does not respond
 803208	Ultrasonic sensor rear side left: sensor defective (verify error)
 803209	Ultrasonic sensor rear outer left, signal line: short circuit to positive
 80320A	Ultrasonic sensor rear outer left, signal line: short circuit to ground or signal line open circuit or ground open circuit
-80320B	Ultraschallsensor hinten Aussen links: Sensor defekt (Ausschwingzeit)
-80320C	Ultraschallsensor hinten Aussen links: Sensor defekt (Receivezweig)
+80320B	Ultrasonic sensor rear outside left: sensor defective (decay time)
+80320C	Ultrasonic sensor rear outside left: sensor defective (Receive path)
 80320D	Ultrasonic sensor rear outer left: sensor does not respond
 80320E	Ultrasonic sensor rear outer left: sensor defective (verify error)
 80320F	Ultrasonic sensor rear middle left, signal line: short circuit to positive
 803210	Ultrasonic sensor rear middle left, signal line: short circuit to ground or signal line open circuit or ground open circuit
-803211	Ultraschallsensor hinten Mitte links: Sensor defekt (Ausschwingzeit)
-803212	Ultraschallsensor hinten Mitte links: Sensor defekt (Receivezweig)
+803211	Ultrasonic sensor rear centre left: sensor defective (decay time)
+803212	Ultrasonic sensor rear centre left: sensor defective (Receive path)
 803213	Ultrasonic sensor rear middle left: sensor does not respond
 803214	Ultrasonic sensor rear middle left: sensor defective (verify error)
 803215	Ultrasonic sensor rear middle right, signal line: short circuit to positive
 803216	Ultrasonic sensor rear middle right, signal line: short circuit to ground or signal line open circuit or ground open circuit
-803217	Ultraschallsensor hinten Mitte rechts: Sensor defekt (Ausschwingzeit)
-803218	Ultraschallsensor hinten Mitte rechts: Sensor defekt (Receivezweig)
+803217	Ultrasonic sensor rear centre right: sensor defective (decay time)
+803218	Ultrasonic sensor rear centre right: sensor defective (Receive path)
 803219	Ultrasonic sensor rear middle right: sensor does not respond
 80321A	Ultrasonic sensor rear middle right: sensor defective (verify error)
 80321B	Ultrasonic sensor rear outer right, signal line: short circuit to positive
 80321C	Ultrasonic sensor rear outer right, signal line: short circuit to ground or signal line open circuit or ground open circuit
-80321D	Ultraschallsensor hinten Aussen rechts: Sensor defekt (Ausschwingzeit)
-80321E	Ultraschallsensor hinten Aussen rechts: Sensor defekt (Receivezweig)
+80321D	Ultrasonic sensor rear outside right: sensor defective (decay time)
+80321E	Ultrasonic sensor rear outside right: sensor defective (Receive path)
 80321F	Ultrasonic sensor rear outer right: sensor does not respond
 803220	Ultrasonic sensor rear outer right: sensor defective (verify error)
 803221	Ultrasonic sensor rear side right, signal line: short circuit to positive
 803222	Ultrasonic sensor rear side right, signal line: short circuit to ground or signal line open circuit or ground open circuit
-803223	Ultraschallsensor hinten Seite rechts: Sensor defekt (Ausschwingzeit)
-803224	Ultraschallsensor hinten Seite rechts: Sensor defekt (Receivezweig)
+803223	Ultrasonic sensor rear side right: sensor defective (decay time)
+803224	Ultrasonic sensor rear side right: sensor defective (Receive path)
 803225	Ultrasonic sensor rear side right: sensor does not respond
 803226	Ultrasonic sensor rear side right: sensor defective (verify error)
 803227	Ultrasonic sensor front side left, signal line: short circuit to positive
 803228	Ultrasonic sensor front side left, signal line: short circuit to ground or signal line open circuit or ground open circuit
-803229	Ultraschallsensor vorn Seite links: Sensor defekt (Ausschwingzeit)
-80322A	Ultraschallsensor vorn Seite links: Sensor defekt (Receivezweig)
+803229	Ultrasonic sensor front side left: sensor defective (decay time)
+80322A	Ultrasonic sensor front side left: sensor defective (Receive path)
 80322B	Ultrasonic sensor front side left: sensor does not respond
 80322C	Ultrasonic sensor front side left: sensor defective (verify error)
 80322D	Ultrasonic sensor front outer left, signal line: short circuit to positive
 80322E	Ultrasonic sensor front outer left, signal line: short circuit to ground or signal line open circuit or ground open circuit
-80322F	Ultraschallsensor vorn Aussen links: Sensor defekt (Ausschwingzeit)
-803230	Ultraschallsensor vorn Aussen links: Sensor defekt (Receivezweig)
+80322F	Ultrasonic sensor front outside left: sensor defective (decay time)
+803230	Ultrasonic sensor front outside left: sensor defective (Receive path)
 803231	Ultrasonic sensor front outer left: sensor does not respond
 803232	Ultrasonic sensor front outer left: sensor defective (verify error)
 803233	Ultrasonic sensor front middle left, signal line: short circuit to positive
 803234	Ultrasonic sensor front middle left, signal line: short circuit to ground or signal line open circuit or ground open circuit
-803235	Ultraschallsensor vorn Mitte links: Sensor defekt (Ausschwingzeit)
-803236	Ultraschallsensor vorn Mitte links: Sensor defekt (Receivezweig)
+803235	Ultrasonic sensor front centre left: sensor defective (decay time)
+803236	Ultrasonic sensor front centre left: sensor defective (Receive path)
 803237	Ultrasonic sensor front middle left: sensor does not respond
 803238	Ultrasonic sensor front middle left: sensor defective (verify error)
 803239	Ultrasonic sensor front middle right, signal line: short circuit to positive
 80323A	Ultrasonic sensor front middle right, signal line: short circuit to ground or signal line open circuit or ground open circuit
-80323B	Ultraschallsensor vorn Mitte rechts: Sensor defekt (Ausschwingzeit)
-80323C	Ultraschallsensor vorn Mitte rechts: Sensor defekt (Receivezweig)
+80323B	Ultrasonic sensor front centre right: sensor defective (decay time)
+80323C	Ultrasonic sensor front centre right: sensor defective (Receive path)
 80323D	Ultrasonic sensor front middle right: sensor does not respond
 80323E	Ultrasonic sensor front middle right: sensor defective (verify error)
 80323F	Ultrasonic sensor front outer right, signal line: short circuit to positive
 803240	Ultrasonic sensor front outer right, signal line: short circuit to ground or signal line open circuit or ground open circuit
-803241	Ultraschallsensor vorn Aussen rechts: Sensor defekt (Ausschwingzeit)
-803242	Ultraschallsensor vorn Aussen rechts: Sensor defekt (Receivezweig)
+803241	Ultrasonic sensor front outside right: sensor defective (decay time)
+803242	Ultrasonic sensor front outside right: sensor defective (Receive path)
 803243	Ultrasonic sensor front outer right: sensor does not respond
 803244	Ultrasonic sensor front outer right: sensor defective (verify error)
 803245	Ultrasonic sensor front side right, signal line: short circuit to positive
 803246	Ultrasonic sensor front side right, signal line: short circuit to ground or signal line open circuit or ground open circuit
-803247	Ultraschallsensor vorn Seite rechts: Sensor defekt (Ausschwingzeit)
-803248	Ultraschallsensor vorn Seite rechts: Sensor defekt (Receivezweig)
+803247	Ultrasonic sensor front side right: sensor defective (decay time)
+803248	Ultrasonic sensor front side right: sensor defective (Receive path)
 803249	Ultrasonic sensor front side right: sensor does not respond
 80324A	Ultrasonic sensor front side right: sensor defective (verify error)
-80325B	Ultraschallsensor vorn Zentral, signal line: short circuit to positive
-80325C	Ultraschallsensor vorn Zentral, signal line: short circuit to ground or signal line open circuit or ground open circuit
-80325D	Ultraschallsensor vorn Zentral: Sensor defekt (Ausschwingzeit)
-80325E	Ultraschallsensor vorn Zentral: Sensor defekt (Receivezweig)
-80325F	Ultraschallsensor vorn Zentral: sensor does not respond
-803260	Ultraschallsensor vorn Zentral: sensor defective (verify error)
+80325B	Ultrasonic sensor front central, signal line: short circuit to positive
+80325C	Ultrasonic sensor front central, signal line: short circuit to ground or signal line open circuit or ground open circuit
+80325D	Ultrasonic sensor front central: sensor defective (decay time)
+80325E	Ultrasonic sensor front central: sensor defective (Receive path)
+80325F	Ultrasonic sensor front central: sensor does not respond
+803260	Ultrasonic sensor front central: sensor defective (verify error)
 803261	Ultrasonic sensor rear centre, signal line: short circuit to positive
 803262	Ultrasonic sensor rear centre, signal line: short circuit to ground or signal line open circuit or ground open circuit
-803263	Ultraschallsensor hinten Zentral: Sensor defekt (Ausschwingzeit)
-803264	Ultraschallsensor hinten Zentral: Sensor defekt (Receivezweig)
+803263	Ultrasonic sensor rear central: sensor defective (decay time)
+803264	Ultrasonic sensor rear central: sensor defective (Receive path)
 803265	Ultrasonic sensor rear centre: sensor does not respond
 803266	Ultrasonic sensor rear centre: sensor defective (verify error)
-803271	Akustische Abstandwarnung nicht moglich
-803281	TOP VIEW nicht verfugbar
-803282	REAR VIEW nicht verfugbar
-803283	Parkassistent nicht verfugbar
+803271	Acoustic distance warning not possible
+803281	TOP VIEW not available
+803282	REAR VIEW not available
+803283	Parking assistant not available
 803294	PDC active without activation
-803295	TOP VIEW aktiv ohne Aktivierung
-803296	REAR VIEW aktiv ohne Aktivierung
-803297	Parkassistent aktiv ohne Aktivierung
+803295	TOP VIEW active without activation
+803296	REAR VIEW active without activation
+803297	Parking assistant active without activation
 E20468	Body-CAN Control Module Bus OFF
 E20BFF	DM_TEST_COM
 E21400	Message (12Fh, terminals): failure
-E21401	Botschaft (30Ah, Bedienung Taster Parken): Ausfall
-E21402	Message (330h, Kilometerstand/Reichweite): failure
+E21401	Message (30Ah, parking button operation, Bedienung Taster Parken): failure
+E21402	Message (330h, mileage/range, Kilometerstand/Reichweite): failure
 E21403	Message (2CAh, outside temperature): failure
 E21404	Message (379h, Status Qualifier Top-View): failure
 E21405	Message (37Ah, Status Qualifier Rear-View): failure
-E21406	Message (378h, Status Parkassistent): failure
+E21406	Message (378h, parking assistant status, Status Parkassistent): failure
 E21407	Message (3F9h, powertrain data 2): failure
-E21408	Message (3B0h, Status Gang Ruckwarts): failure
-E21409	Message (2BBh, Wegstrecke Fahrzeug): failure
-E2140A	Message (2E4h, Status Anhanger): failure
+E21408	Message (3B0h, reverse gear status, Status Gang Ruckwarts): failure
+E21409	Message (2BBh, vehicle distance travelled, Wegstrecke Fahrzeug): failure
+E2140A	Message (2E4h, trailer status, Status Anhanger): failure
 E2140B	Message (1A1h, vehicle speed): failure
-E21500	Message (378h, Status Parkassistent): alive counter fault
+E21500	Message (378h, parking assistant status, Status Parkassistent): alive counter fault
 E21501	Message (379h, Status Qualifier Top-View): alive counter fault
 E21502	Message (37Ah, Status Qualifier Rear-View): alive counter fault
-E21600	Message (378h, Status Parkassistent): checksum fault
+E21600	Message (378h, parking assistant status, Status Parkassistent): checksum fault
 E21601	Message (379h, Status Qualifier Top-View): checksum fault
 E21602	Message (37Ah, Status Qualifier Rear-View): checksum fault
-E21700	Signal (1A1h) ungultig empfangen: Fahrzustand_Fahrzeug
-E21701	Signal (3AEh) ungultig empfangen: Anfrage_Aktivierung_Funktion_Parken
-E21702	Signal (330h) ungultig empfangen: Wegstrecke_Kilometer
-E21703	Signal (2BBh) ungultig empfangen: Wegstrecke_Fahrzeug
-E21704	Signal (30Ah) ungultig empfangen: Bedienung_Taster_Parken
-E21705	Signal (378h) ungultig empfangen: Qualifier_Funktion_Parkassistent
-E21706	Signal (37Ah) ungultig empfangen: Qualifier_Funktion_Rear-View
-E21707	Signal (379h) ungultig empfangen: Qualifier_Funktion_Top-View
-E21708	Signal (3B0h) ungultig empfangen: Status_Gang_Ruckwarts
-E21709	Signal (3F9h) ungultig empfangen: Status_Gangwahl_Antrieb
-E2170A	Signal (12Fh) ungultig empfangen: Status_Klemme
-E2170B	Signal (2E4h) ungultig empfangen: Status_Anhanger
-E2170C	Signal (2CAh) ungultig empfangen: outside temperature
-E2170D	Signal (1A1h) ungultig empfangen: Geschwindigkeit_Fahrzeug_Schwerpunkt
-E2170F	Signal (3A0h) ungultig empfangen: Status_Sperre_Fehlerspeicher_FZM
-E21710	Signal (378h) ungultig empfangen: Alive_Status_Parkassistent
-E21711	Signal (379h) ungultig empfangen: Alive_Status_Top-View
-E21712	Signal (37Ah) ungultig empfangen: Alive_Status_Rear-View
-E21716	Signal (3AEh) ungultig empfangen: Anzeige_Menu
-E21717	Signal (38Ah) ungultig empfangen: Status_MMI-Funktion_PDC
-E21718	Signal (2E4h) ungultig empfangen: Status_Position_AHV
+E21700	Signal (1A1h) invalid received: vehicle driving condition, Fahrzustand_Fahrzeug
+E21701	Signal (3AEh) invalid received: parking function activation request, Anfrage_Aktivierung_Funktion_Parken
+E21702	Signal (330h) invalid received: distance travelled in kilometres, Wegstrecke_Kilometer
+E21703	Signal (2BBh) invalid received: vehicle distance travelled, Wegstrecke_Fahrzeug
+E21704	Signal (30Ah) invalid received: parking button operation, Bedienung_Taster_Parken
+E21705	Signal (378h) invalid received: parking assistant function qualifier, Qualifier_Funktion_Parkassistent
+E21706	Signal (37Ah) invalid received: Rear View function qualifier, Qualifier_Funktion_Rear-View
+E21707	Signal (379h) invalid received: Top View function qualifier, Qualifier_Funktion_Top-View
+E21708	Signal (3B0h) invalid received: reverse gear status, Status_Gang_Ruckwarts
+E21709	Signal (3F9h) invalid received: drive gear selection status, Status_Gangwahl_Antrieb
+E2170A	Signal (12Fh) invalid received: terminal status, Status_Klemme
+E2170B	Signal (2E4h) invalid received: trailer status, Status_Anhanger
+E2170C	Signal (2CAh) invalid received: outside temperature
+E2170D	Signal (1A1h) invalid received: vehicle speed at centre of gravity, Geschwindigkeit_Fahrzeug_Schwerpunkt
+E2170F	Signal (3A0h) invalid received: fault memory lock FZM status, Status_Sperre_Fehlerspeicher_FZM
+E21710	Signal (378h) invalid received: parking assistant status alive counter, Alive_Status_Parkassistent
+E21711	Signal (379h) invalid received: Alive_Status_Top-View
+E21712	Signal (37Ah) invalid received: Alive_Status_Rear-View
+E21716	Signal (3AEh) invalid received: menu display, Anzeige_Menu
+E21717	Signal (38Ah) invalid received: MMI function PDC status, Status_MMI-Funktion_PDC
+E21718	Signal (2E4h) invalid received: Status_Position_AHV
 FFFFFF	Unknown fault location

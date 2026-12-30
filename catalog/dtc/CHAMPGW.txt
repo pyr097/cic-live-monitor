@@ -5,13 +5,13 @@
 00A16C	IPC_Com_Fault
 00A16E	Tuner_Com_Fault
 00A16F	VIP_Fan_Fault
-00A170	Energiesparmode aktiv
+00A170	Energy saving mode active
 00E184	K-CAN line fault
 00E187	CAN Controller
-00E18C	Device hat die Monitoringnachricht nicht abgenommen oder bestaetigt. (Error_Monitoring).
+00E18C	Device has not accepted or confirmed the monitoring message (Error_Monitoring).
 00E18D	Waking device tried 3 times without success to wake the network. (Error_WakeUp_Failed).
 00E18E	Light did not go out although Shutdown(Execute) was sent. (Error_Light_Not_Off).
-00E18F	Zentrale Registry stimmt nicht mit der Sollkonfiguration ueberein (Error_Registry_New).
-00E190	Ringbruchdiagnose wurde durchgefuehrt (Error_Ring_Diagnose).
+00E18F	Central registry does not match the target configuration (Error_Registry_New).
+00E190	Ring break diagnosis was carried out (ring diagnosis error, Error_Ring_Diagnose).
 00E192	A device has shut down due to overtemperature (Error_Temp_Shutdown).
 00FFFF	Unknown fault location

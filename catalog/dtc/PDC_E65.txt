@@ -18,7 +18,7 @@
 009E39	error code: sensor line FML
 009E3A	error code: sensor line FMR
 009E3B	error code: sensor supply
-00E204	error code: CAN-Low, physically bus error
-00E205	error code: CAN-High, physically bus error
-00E206	error code: CAN-Groundshift, physically bus error
+00E204	error code: CAN-Low, physical bus fault
+00E205	error code: CAN-High, physical bus fault
+00E206	error code: CAN-Groundshift, physical bus fault
 00E207	error code: CAN-Controller, Bus off

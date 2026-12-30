@@ -1,8 +1,8 @@
-00A168	Energiesparmode aktiv
+00A168	Energy saving mode active
 00C508	Connection head unit to diversity: open circuit
 00C509	Connection head unit to diversity: short circuit to positive
 00C50A	Connection head unit to diversity: short circuit to ground
-00C50B	Verbindung Head-Unit zum Diversity: falsche Antenne oder Diversity angeschlossen
+00C50B	Connection head unit to diversity: incorrect antenna or diversity connected
 00C50C	Connection diversity to the antennas: open circuit
 00C540	Speaker output lines front left: open circuit
 00C541	Speaker output lines front left: short circuit to positive
@@ -20,12 +20,12 @@
 00C54D	Speaker output lines rear right: short circuit to positive
 00C54E	Speaker output lines rear right: short circuit to ground
 00C54F	Speaker output lines rear right: short circuit between the 2 lines
-00C568	RAD ON line: short circuit to positive
-00C569	RAD ON line: short circuit to ground
+00C568	Wheel ON line: short circuit to positive
+00C569	Wheel ON line: short circuit to ground
 00C589	External overvoltage
 00C5B6	CD drive hardware fault
 00C5B7	Medium error in CD drive
-00C5B8	ATC Test negativ: CD Laufwerk defekt
+00C5B8	ATC test negative: CD drive defective
 00E1C4	K-CAN line fault
 00E1C7	K-CAN communication fault
 00FFFF	Unknown fault location

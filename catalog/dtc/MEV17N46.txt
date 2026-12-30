@@ -1,4 +1,4 @@
-000000	not bedatet 0000 fault
+000000	not parameterised 0000 fault
 002715	0x2715 misfire at low tank level
 002718	0x2718 DMTL heating, control
 002719	0x2719 DMTL heating, control
@@ -63,7 +63,7 @@
 002796	0x2796 secondary air pump relay control
 00279C	0x279C secondary air system 2
 0027A0	0x27A0 secondary air system
-0027AC	0x27AC DMTL, gross leak
+0027AC	0x27AC DMTL, large leak
 0027B0	0x27B0 tank ventilation system function
 0027B1	0x27B1 tank ventilation valve actuation
 0027B2	0x27B2 tank ventilation valve actuation
@@ -82,14 +82,14 @@
 002850	0x2850 Valvetronic servomotor control
 002851	0x2851 Valvetronic servomotor control
 002852	0x2852 Valvetronic servomotor control
-002853	0x2853 Valvetronic, eccentric shaft sensor: Leadership
-002854	0x2854 Valvetronic, eccentric shaft sensor: Leadership
-002855	0x2855 Valvetronic, eccentric shaft sensor: Leadership
-002856	0x2856 Valvetronic, eccentric shaft sensor: Leadership
-002857	0x2857 Valvetronic, Exzenterwellensensor reference
-002858	0x2858 Valvetronic, Exzenterwellensensor reference
-002859	0x2859 Valvetronic, Exzenterwellensensor reference
-00285A	0x285A Valvetronic, Exzenterwellensensor reference
+002853	0x2853 Valvetronic, eccentric shaft sensor: guide
+002854	0x2854 Valvetronic, eccentric shaft sensor: guide
+002855	0x2855 Valvetronic, eccentric shaft sensor: guide
+002856	0x2856 Valvetronic, eccentric shaft sensor: guide
+002857	0x2857 Valvetronic, eccentric shaft sensor reference
+002858	0x2858 Valvetronic, eccentric shaft sensor reference
+002859	0x2859 Valvetronic, eccentric shaft sensor reference
+00285A	0x285A Valvetronic, eccentric shaft sensor reference
 00285D	0x285D Valvetronic, adjustment
 00285E	0x285E Valvetronic, adjustment
 00285F	0x285F Valvetronic, thermal overload protection
@@ -134,30 +134,30 @@
 002983	0x2983 intake camshaft sensor
 002986	0x2986 exhaust camshaft
 002987	0x2987 exhaust camshaft
-002A31	0x2A31 lambda probe upstream of the catalyst 2, dynamics
-002A35	0x2A35 lambda probe upstream of the catalyst, dynamics
-002A43	0x2A43 lambda probe upstream of the catalyst 2, heater input
-002A47	0x2A47 lambda probe upstream of the catalyst, heater input
-002A4A	0x2A4A heating lambda probe downstream of the catalyst 2, function
-002A4C	0x2A4C heating lambda probe downstream of the catalyst 2, control
-002A4D	0x2A4D heating lambda probe downstream of the catalyst 2, control
-002A4F	0x2A4F heating lambda probe downstream of the catalyst 2, control
-002A50	0x2A50 heating lambda probe on the catalyst, driving
-002A51	0x2A51 heating lambda probe on the catalyst, driving
-002A53	0x2A53 heating lambda probe on the catalyst, driving
-002A56	0x2A56 heating lambda probe on the catalyst, function
-002A58	0x2A58 heating lambda probe upstream of the catalyst 2, function
-002A5A	0x2A5A heating lambda probe upstream of the catalyst 2, function
-002A5B	0x2A5B heating lambda probe upstream of the catalyst 2, function
-002A5C	0x2A5C heating lambda probe upstream of the catalyst 2, control
-002A5D	0x2A5D heating lambda probe upstream of the catalyst 2, control
-002A5F	0x2A5F heating lambda probe upstream of the catalyst 2, control
-002A60	0x2A60 lambda probe heating before catalyst activation
-002A61	0x2A61 lambda probe heating before catalyst activation
-002A63	0x2A63 lambda probe heating before catalyst activation
-002A64	0x2A64 heating lambda probe upstream of the catalyst, function
-002A66	0x2A66 heating lambda probe upstream of the catalyst, function
-002A67	0x2A67 heating lambda probe upstream of the catalyst, function
+002A31	0x2A31 oxygen sensor upstream of the catalyst 2, dynamics
+002A35	0x2A35 oxygen sensor upstream of the catalyst, dynamics
+002A43	0x2A43 oxygen sensor upstream of the catalyst 2, heater input
+002A47	0x2A47 oxygen sensor upstream of the catalyst, heater input
+002A4A	0x2A4A heating oxygen sensor downstream of the catalyst 2, function
+002A4C	0x2A4C heating oxygen sensor downstream of the catalyst 2, control
+002A4D	0x2A4D heating oxygen sensor downstream of the catalyst 2, control
+002A4F	0x2A4F heating oxygen sensor downstream of the catalyst 2, control
+002A50	0x2A50 heating oxygen sensor on the catalyst, driving
+002A51	0x2A51 heating oxygen sensor on the catalyst, driving
+002A53	0x2A53 heating oxygen sensor on the catalyst, driving
+002A56	0x2A56 heating oxygen sensor on the catalyst, function
+002A58	0x2A58 heating oxygen sensor upstream of the catalyst 2, function
+002A5A	0x2A5A heating oxygen sensor upstream of the catalyst 2, function
+002A5B	0x2A5B heating oxygen sensor upstream of the catalyst 2, function
+002A5C	0x2A5C heating oxygen sensor upstream of the catalyst 2, control
+002A5D	0x2A5D heating oxygen sensor upstream of the catalyst 2, control
+002A5F	0x2A5F heating oxygen sensor upstream of the catalyst 2, control
+002A60	0x2A60 oxygen sensor heating before catalyst activation
+002A61	0x2A61 oxygen sensor heating before catalyst activation
+002A63	0x2A63 oxygen sensor heating before catalyst activation
+002A64	0x2A64 heating oxygen sensor upstream of the catalyst, function
+002A66	0x2A66 heating oxygen sensor upstream of the catalyst, function
+002A67	0x2A67 heating oxygen sensor upstream of the catalyst, function
 002A68	0x2A68 DME, internal error
 002A69	0x2A69 DME, internal error
 002A6A	0x2A6A DME, internal error
@@ -166,54 +166,54 @@
 002A6D	0x2A6D DME, internal error
 002A6E	0x2A6E DME, internal error
 002A6F	0x2A6F DME, internal error
-002A70	0x2A70 lambda probe downstream of the catalyst 2, Aging
-002A71	0x2A71 lambda probe downstream of the catalyst 2, Aging
-002A73	0x2A73 lambda probe downstream of the catalyst 2, Aging
-002A74	0x2A74 lambda probe after catalyst aging
-002A75	0x2A75 lambda probe after catalyst aging
-002A77	0x2A77 lambda probe after catalyst aging
-002A78	0x2A78 lambda probe downstream of the catalyst 2, electrically
-002A79	0x2A79 lambda probe downstream of the catalyst 2, electrically
-002A7A	0x2A7A lambda probe downstream of the catalyst 2, electrically
-002A7B	0x2A7B lambda probe downstream of the catalyst 2, electrically
-002A7C	0x2A7C lambda probe on the catalyst, electrically
-002A7D	0x2A7D lambda probe on the catalyst, electrically
-002A7E	0x2A7E lambda probe on the catalyst, electrically
-002A7F	0x2A7F lambda probe on the catalyst, electrically
-002A82	0x2A82 lambda probe on the catalyst, swapped
-002A87	0x2A87 lambda probe upstream of the catalyst 2, match line
-002A8B	0x2A8B lambda probe upstream of the catalyst, match line
-002A8C	0x2A8C lambda probe upstream of the catalyst 2, pump current line
-002A8E	0x2A8E lambda probe upstream of the catalyst 2, pump current line
-002A8F	0x2A8F lambda probe upstream of the catalyst 2, pump current line
-002A90	0x2A90 lambda probe upstream of the catalyst, pump current line
-002A92	0x2A92 lambda probe upstream of the catalyst, pump current line
-002A93	0x2A93 lambda probe upstream of the catalyst, pump current line
-002A94	0x2A94 lambda probe upstream of the catalyst 2, probe lines
-002A95	0x2A95 lambda probe upstream of the catalyst 2, probe lines
-002A98	0x2A98 lambda probe upstream of the catalyst, probe lines
-002A99	0x2A99 lambda probe upstream of the catalyst, probe lines
+002A70	0x2A70 oxygen sensor downstream of the catalyst 2, Ageing
+002A71	0x2A71 oxygen sensor downstream of the catalyst 2, Ageing
+002A73	0x2A73 oxygen sensor downstream of the catalyst 2, Ageing
+002A74	0x2A74 oxygen sensor after catalyst ageing
+002A75	0x2A75 oxygen sensor after catalyst ageing
+002A77	0x2A77 oxygen sensor after catalyst ageing
+002A78	0x2A78 oxygen sensor downstream of the catalyst 2, electrically
+002A79	0x2A79 oxygen sensor downstream of the catalyst 2, electrically
+002A7A	0x2A7A oxygen sensor downstream of the catalyst 2, electrically
+002A7B	0x2A7B oxygen sensor downstream of the catalyst 2, electrically
+002A7C	0x2A7C oxygen sensor on the catalyst, electrically
+002A7D	0x2A7D oxygen sensor on the catalyst, electrically
+002A7E	0x2A7E oxygen sensor on the catalyst, electrically
+002A7F	0x2A7F oxygen sensor on the catalyst, electrically
+002A82	0x2A82 oxygen sensor on the catalyst, swapped
+002A87	0x2A87 oxygen sensor upstream of the catalyst 2, match line
+002A8B	0x2A8B oxygen sensor upstream of the catalyst, match line
+002A8C	0x2A8C oxygen sensor upstream of the catalyst 2, pump current line
+002A8E	0x2A8E oxygen sensor upstream of the catalyst 2, pump current line
+002A8F	0x2A8F oxygen sensor upstream of the catalyst 2, pump current line
+002A90	0x2A90 oxygen sensor upstream of the catalyst, pump current line
+002A92	0x2A92 oxygen sensor upstream of the catalyst, pump current line
+002A93	0x2A93 oxygen sensor upstream of the catalyst, pump current line
+002A94	0x2A94 oxygen sensor upstream of the catalyst 2, probe lines
+002A95	0x2A95 oxygen sensor upstream of the catalyst 2, probe lines
+002A98	0x2A98 oxygen sensor upstream of the catalyst, probe lines
+002A99	0x2A99 oxygen sensor upstream of the catalyst, probe lines
 002A9F	0x2A9F oxygen sensor before catalytic converter2, Nernst line
 002AA3	0x2AA3 oxygen sensor before catalytic converter, Nernst line
-002AA7	0x2AA7 lambda probe upstream of the catalyst 2, virtual ground
-002AAB	0x2AAB lambda probe upstream of the catalyst, virtual ground
-002AB0	0x2AB0 lambda probe upstream of the catalyst 2, electrically
-002AB4	0x2AB4 lambda probe upstream of the catalyst, electrically
-002ABC	0x2ABC lambda probe upstream of the catalyst, swapped
-002ABD	0x2ABD lambda probe upstream of the catalyst 2, plausibility
-002ABE	0x2ABE lambda probe upstream of the catalyst 2, plausibility
-002ABF	0x2ABF lambda probe upstream of the catalyst 2, plausibility
-002AC0	0x2AC0 lambda probe upstream of the catalyst 2, plausibility
-002AC1	0x2AC1 lambda probe upstream of the catalyst, plausibility
-002AC2	0x2AC2 lambda probe upstream of the catalyst, plausibility
-002AC3	0x2AC3 lambda probe upstream of the catalyst, plausibility
-002AC4	0x2AC4 lambda probe upstream of the catalyst, plausibility
-002AC7	0x2AC7 lambda probe upstream of the catalyst 2, connection
-002ACB	0x2ACB lambda probe upstream of the catalyst, connection
-002ACD	0x2ACD lambda probe on the catalyst, dynamics in overrun operation
-002AD2	0x2AD2 lambda probe on the catalyst, dynamics in overrun operation
-002AD3	0x2AD3 lambda probe downstream of the catalyst 2, dynamics in overrun operation
-002AD4	0x2AD4 lambda probe downstream of the catalyst 2, dynamics in overrun operation
+002AA7	0x2AA7 oxygen sensor upstream of the catalyst 2, virtual ground
+002AAB	0x2AAB oxygen sensor upstream of the catalyst, virtual ground
+002AB0	0x2AB0 oxygen sensor upstream of the catalyst 2, electrically
+002AB4	0x2AB4 oxygen sensor upstream of the catalyst, electrically
+002ABC	0x2ABC oxygen sensor upstream of the catalyst, swapped
+002ABD	0x2ABD oxygen sensor upstream of the catalyst 2, plausibility
+002ABE	0x2ABE oxygen sensor upstream of the catalyst 2, plausibility
+002ABF	0x2ABF oxygen sensor upstream of the catalyst 2, plausibility
+002AC0	0x2AC0 oxygen sensor upstream of the catalyst 2, plausibility
+002AC1	0x2AC1 oxygen sensor upstream of the catalyst, plausibility
+002AC2	0x2AC2 oxygen sensor upstream of the catalyst, plausibility
+002AC3	0x2AC3 oxygen sensor upstream of the catalyst, plausibility
+002AC4	0x2AC4 oxygen sensor upstream of the catalyst, plausibility
+002AC7	0x2AC7 oxygen sensor upstream of the catalyst 2, connection
+002ACB	0x2ACB oxygen sensor upstream of the catalyst, connection
+002ACD	0x2ACD oxygen sensor on the catalyst, dynamics in overrun operation
+002AD2	0x2AD2 oxygen sensor on the catalyst, dynamics in overrun operation
+002AD3	0x2AD3 oxygen sensor downstream of the catalyst 2, dynamics in overrun operation
+002AD4	0x2AD4 oxygen sensor downstream of the catalyst 2, dynamics in overrun operation
 002AF8	0x2AF8 accelerator pedal module, plausibility
 002AF9	0x2AF9 differential pressure sensor draft tube signal
 002AFA	0x2AFA differential pressure sensor draft tube signal
@@ -239,11 +239,11 @@
 002B31	0x2B31 throttle actuator, control range
 002B32	0x2B32 throttle actuator, control range
 002B37	0x2B37 Throttle
-002B39	0x2B39 Throttle, demolition adaptation due to environmental conditions
-002B3A	0x2B3A Throttle, demolition adaptation due to environmental conditions
+002B39	0x2B39 Throttle, adaptation aborted due to environmental conditions
+002B3A	0x2B3A Throttle, adaptation aborted due to environmental conditions
 002B3F	0x2B3F Throttle, testing lower stop
-002B43	0x2B43 Throttle, lower mechanical stop: Demolition on re-learning
-002B47	0x2B47 Throttle, amplifier equalization
+002B43	0x2B43 Throttle, lower mechanical stop: abort on re-learning
+002B47	0x2B47 Throttle, amplifier equalisation
 002B49	Accelerator pedal module 0x2B49, accelerator sensor signal 1
 002B4A	0x2B4A accelerator pedal module, accelerator sensor signal 1
 002B4B	0x2B4B accelerator pedal module, accelerator sensor signal 1
@@ -364,7 +364,7 @@
 002EE2	0x2EE2 map-controlled thermostat, control
 002EE3	0x2EE3 map-controlled thermostat, control
 002EE5	0x2EE5 map-controlled thermostat, control
-002EE9	0x2EE9 engine oil temperature, EGS-compulsive upshift
+002EE9	0x2EE9 engine oil temperature, EGS-forced upshift
 002EEE	0x2EEE intake air temperature at cold start
 002EF1	0x2EF1 intake air temperature sensor signal
 002EF2	0x2EF2 intake air temperature sensor signal
@@ -411,8 +411,8 @@
 002FDE	0x2FDE DME internal error
 002FDF	0x2FDF DME internal error
 002FE0	0x2FE0 DME internal error
-002FE2	0x2FE2 message EWS-DME flawed
-002FE4	0x2FE4 message EWS-DME flawed
+002FE2	0x2FE2 message EWS-DME faulty
+002FE4	0x2FE4 message EWS-DME faulty
 002FEA	0x2FEA rough road detection
 002FED	0x2FED rough road detection
 002FEF	0x2FEF Thermal oil level sensor

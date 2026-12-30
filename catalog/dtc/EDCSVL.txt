@@ -1,7 +1,7 @@
 00633C	Internal control unit fault
 00633D	Damper fault
 00633E	Control unit not coded or implausible data
-00633F	Daempfer auf falscher Seite verbaut
+00633F	Damper installed on wrong side
 00F244	FlexRay Bus Error (Transceiver)
 00F247	FlexRay Synchronisation (Controller)
 00F254	FlexRay message (VDM damper current specification)

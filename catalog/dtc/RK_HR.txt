@@ -1,35 +1,35 @@
-02A800	Energiesparmodus aktiv
+02A800	Energy saving mode active
 02FFA8	Dummy application fault for DM test
-481520	SG intern: undervoltage detected
-481521	SG intern: overvoltage detected
-481522	SG intern: Radbeschleunigungssensor - Fehler bei Diagnosetest
-481523	SG intern: Radbeschleunigungsensor - Wert unterhalb Schwelle
-481524	SG intern: Radbeschleunigungsensor - Wert oberhalb Schwelle
-481525	SG intern: Radbeschleunigungsensor - Statusfehler
+481520	SG internal: undervoltage detected
+481521	SG internal: overvoltage detected
+481522	SG internal: wheel acceleration sensor - fault during diagnosis test
+481523	SG internal: wheel acceleration sensor - value below threshold
+481524	SG internal: wheel acceleration sensor - value above threshold
+481525	SG internal: wheel acceleration sensor - status fault
 481526	Control unit internal: load circuit coil, compression stage - coil current too high
-481527	Control unit internal: load circuit coil, compression stage - Spulenabriss
+481527	Control unit internal: load circuit coil, compression stage - coil break
 481528	Control unit internal: load circuit coil, compression stage - coil winding short
 48152A	Control unit internal: load circuit coil, compression stage - short circuit to ground
 48152B	Control unit internal: basic software - online current controller plausibility check, compression stage
 48152C	Control unit internal: basic software - ROM/SWE current controller parameters outside valid range
 48152D	Control unit internal: basic software - EEEPROM current controller parameters outside valid range
-48152E	SG intern: Basissoftware - Stromabgleich Checksumme ungueltig
+48152E	SG internal: basic software - current adjustment checksum invalid
 48152F	Control unit internal: basic software - voltage/current calibration values faulty
 481531	Control unit internal: basic software - compression stage current controller not active
-481532	Control unit internal: basic software - rebound stage current controller not active
+481532	Control unit internal: basic software - freewheeling stage current controller not active
 48153D	Control unit internal: CAF version is incompatible with control unit SW
 48153E	Control unit internal: variant from vehicle order not present in control unit SW
 48153F	Control unit internal: OSEK time not synchronous
-481541	Control unit internal: Lastkreis Spule Zugstufe - coil current too high
-481542	SG intern: Lastkreis Spule Zugstufe - Spulenabriss
-481543	Control unit internal: Lastkreis Spule Zugstufe - coil winding short
-481545	SG intern: Lastkreis Spule Zugstufe - short circuit to ground
-481546	Control unit internal: basic software - online current controller plausibility check, rebound stage
+481541	Control unit internal: load circuit coil freewheeling stage - coil current too high
+481542	SG internal: load circuit coil freewheeling stage - coil break
+481543	Control unit internal: load circuit coil freewheeling stage - coil winding short
+481545	SG internal: load circuit coil freewheeling stage - short circuit to ground
+481546	Control unit internal: basic software - online current controller plausibility check, freewheeling stage
 481547	Control unit internal: coding - not coded
 481548	Control unit internal: coding - transmission failed
 481549	Control unit internal: coding - signature error
-48154A	SG intern: coding - falsche Fahrgestellnummer
-48154B	SG intern: coding - ungultige Codierdaten
+48154A	SG internal: coding - incorrect vehicle identification number
+48154B	SG internal: coding - invalid coding data
 48154C	Control unit internal: map error
 48154D	Control unit internal: online memory error
 48154E	Control unit internal: CPU fault
@@ -37,28 +37,28 @@ F3041F	FlexRay physical bus error on BUS
 F30420	FlexRay controller error on BUS
 F30BFF	Dummy network fault for DM test
 F31400	FlexRay message fault - strut tower acceleration
-F31401	FlexRay message fault - Kilometerstand
-F31403	FlexRay message fault - Hohenstand Fahrzeug
-F31404	FlexRay message fault - Klemmen
-F31406	FlexRay message fault - Geschwindigkeit Fahrzeug
-F31407	FlexRay message fault - Vorgabe Dampfer Anteil passiv
-F31408	FlexRay message fault - Vorgabe Dampfer Skyhookkraft
+F31401	FlexRay message fault - mileage
+F31403	FlexRay message fault - ride height vehicle
+F31404	FlexRay message fault - terminals
+F31406	FlexRay message fault - vehicle speed
+F31407	FlexRay message fault - specification damper proportion passive
+F31408	FlexRay message fault - specification damper skyhook force
 F31409	FlexRay message fault - compression stage specification, passive damper share
 F3140A	FlexRay message fault - powertrain data 2
 F3140B	FlexRay message fault - outside temperature
 F32C00	FlexRay signal fault - outside temperature
-F32C06	FlexRay signal fault - Zustand Strasse
-F32C0B	FlexRay signal fault - Geschwindigkeit Fahrzeug
-F32C11	FlexRay signal fault - Hohenstand Fahrzeug
+F32C06	FlexRay signal fault - state road
+F32C0B	FlexRay signal fault - vehicle speed
+F32C11	FlexRay signal fault - ride height vehicle
 F32C12	FlexRay signal fault - vehicle drive status
-F32C13	FlexRay signal fault - Status Fahrzeug Zustand
-F32C14	FlexRay signal fault - Status Klemme
-F32C15	FlexRay signal fault - Status Klemme 15N
+F32C13	FlexRay signal fault - status vehicle state
+F32C14	FlexRay signal fault - status terminal
+F32C15	FlexRay signal fault - status terminal 15N
 F32C21	FlexRay signal fault - damper compression stage, passive share slow
-F32C22	FlexRay signal fault - Dampfer Anteil passiv langsam
+F32C22	FlexRay signal fault - damper component passive slow
 F32C23	FlexRay signal fault - wheel node control
-F32C24	FlexRay signal fault - Qualifier Funktion VDC
-F32C25	FlexRay signal fault - Status Stillstand Fahrzeug VDC
-F32C26	FlexRay signal fault - Soll Skyhookkraft Dampfer
-F32C27	FlexRay signal fault - Kilometerstand
+F32C24	FlexRay signal fault - qualifier function VDC
+F32C25	FlexRay signal fault - status standstill vehicle VDC
+F32C26	FlexRay signal fault - target skyhook force damper
+F32C27	FlexRay signal fault - mileage
 FFFFFF	Unknown fault location

@@ -1,8 +1,8 @@
-00A1C8	DSP defekt (Error_DSP_Funktion)
-00A1C9	Endstufen IC defekt (Error_Audio_Amplifier_IC)
+00A1C8	DSP defective (DSP function error, Error_DSP_Funktion)
+00A1C9	Output stage IC defective (Error_Audio_Amplifier_IC)
 00D78D	Waking device tried 3 times without success to wake the network. (Error_WakeUp_Failed).
 00D78E	Light did not go out although Shutdown(Execute) was sent. (Error_Light_Not_Off).
-00D790	Ringbruchdiagnose wurde durchgefuehrt (Error_Ring_Diagnose).
+00D790	Ring break diagnosis was carried out (ring diagnosis error, Error_Ring_Diagnose).
 00D791	Long and/or frequent unlocks (Error_Unlock_Long).
 00D792	A device has shut down due to overtemperature (Error_Temp_Shutdown).
 00FFFF	Unknown fault location

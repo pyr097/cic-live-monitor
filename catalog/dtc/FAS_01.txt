@@ -1,4 +1,4 @@
-026D00	Energiesparmode aktiv
+026D00	Energy saving mode active
 02FF6D	DM_TEST_APPL, DTC for safeguarding diagnosis master function (set by telegram, never by function software)
 802980	Hall sensor SLV: short circuit to negative
 802981	Hall sensor SLV: short circuit to positive or open circuit
@@ -40,10 +40,10 @@
 8029A7	Temperature sensor, backrest heating pad: short circuit to positive
 8029A8	Temperature sensor, backrest heating pad: open circuit or short circuit to negative
 8029A9	Temperature sensor, backrest heating pad: sensor defective
-8029AA	Heizfeld Kissen: short circuit to positive or overload
-8029AB	Heizfeld Kissen: short circuit to negative or open circuit
-8029AC	Heizfeld Lehne: short circuit to positive or overload
-8029AD	Heizfeld Lehne: short circuit to negative or open circuit
+8029AA	Heating area cushion: short circuit to positive or overload
+8029AB	Heating area cushion: short circuit to negative or open circuit
+8029AC	Heating area backrest: short circuit to positive or overload
+8029AD	Heating area backrest: short circuit to negative or open circuit
 8029AF	Seat climate supply: short circuit to negative or overload
 8029B0	Seat climate supply: short circuit to positive or open circuit
 8029B1	Seat climate control, cushion: short circuit to negative or open circuit
@@ -52,25 +52,25 @@
 8029B4	Seat climate control, backrest: short circuit to negative or open circuit
 8029B5	Seat climate control, backrest: short circuit to positive
 8029B6	Seat climate control, backrest: at least one fan in alarm state
-8029B7	Motor Aktivsitz: Nockenmotor Kurzschluss oder Unterbrechung, Nockenschalter Kurzschluss oder Unterbrechung
-8029B8	Magnet Aktivsitz: short circuit to negative or overload
-8029B9	Magnet Aktivsitz: short circuit to positive or open circuit
-8029BA	Ventilblock Lordosenstutze: short circuit to negative or overload
+8029B7	Motor active seat: cam motor short circuit or open circuit, cam switch short circuit or open circuit
+8029B8	Solenoid active seat: short circuit to negative or overload
+8029B9	Solenoid active seat: short circuit to positive or open circuit
+8029BA	Valve block lumbar support: short circuit to negative or overload
 8029BB	Lumbar support valve block: short circuit to positive or valve not plugged in
 8029BC	Lumbar support pump: short circuit to negative or overload
 8029BD	Lumbar support pump: short circuit to positive or open circuit
 8029BE	Switch SVS: short circuit to negative
 8029BF	Switch SVS: short circuit to positive or open circuit
 8029C0	Switch SVS: switch stuck
-8029C1	Switch FEH: short circuit to negative on both sides
+8029C1	Switch FEH: short circuit to ground on both sides
 8029C2	Switch FEH: switch stuck
 8029C3	Switch LVK: short circuit to negative
 8029C4	Switch LVK: short circuit to positive or open circuit
 8029C5	Switch LVK: switch defective
 8029C6	Switch LIN: switch stuck
-8029C7	UKB: adaptation range exceeded on forward adjustment
-8029C8	UKB: adaptation range exceeded on backward adjustment
-8029CA	Sitzpositionsubergabe Frau/Mann: seat position not sent due to missing or invalid calibration (SLV front)
+8029C7	UKB: adaptation range exceeded in forward adjustment
+8029C8	UKB: adaptation range exceeded in backward adjustment
+8029CA	Seat position transfer woman/man: seat position not sent due to missing or invalid calibration (SLV front)
 8029CE	Relay supply voltage (30s): short circuit to negative or driver defective
 8029CF	Relay supply voltage (30s): short circuit to positive
 8029D3	Overvoltage detected
@@ -113,10 +113,10 @@
 802A28	Motor LKV: shutdown due to motor adjustment time limit
 802A29	Backrest folding map: restricted adjustment due to missing calibration (SLV rear and/or SHV lower and/or KHV lower)
 802A2A	KHV map: restricted adjustment due to missing calibration (SHV lower and/or LNV front and/or KHV lower)
-E4440B	K-CAN Bus: Defekt erkannt
+E4440B	K-CAN Bus: defect detected
 E44414	K-CAN: Control Module Bus OFF
 E44BFF	DM_TEST_COM, DTC for safeguarding diagnosis master function (set by telegram, never by function software)
 E44C1E	LIN-Bus: seat adjustment switch does not respond
 E44C1F	LIN-Bus: luggage compartment switch does not respond
-E46C00	Signal (0x23A) received invalid: Nummer_Schlussel_Personalisierung_Aktuell
+E46C00	Invalid signal (0x23A) received: current personalisation key number, Nummer_Schlussel_Personalisierung_Aktuell
 FFFFFF	Unknown fault location

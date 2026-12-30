@@ -1,4 +1,4 @@
-022C00	Energiesparmode aktiv
+022C00	Energy saving mode active
 022C08	Coding: control unit is not coded
 022C09	Coding: error occurred during coding data transaction
 022C0A	Coding: coding data signature invalid
@@ -9,94 +9,94 @@
 803202	Power supply, rear ultrasonic sensors: short circuit between positive and negative
 803209	Ultrasonic sensor rear outer left, signal line: short circuit to positive
 80320A	Ultrasonic sensor rear outer left, signal line: short circuit to ground or open circuit
-80320B	Ultraschallsensor hinten Aussen links: Sensor defekt (Ausschwingzeit)
-80320C	Ultraschallsensor hinten Aussen links: Sensor defekt (Receivezweig)
+80320B	Ultrasonic sensor rear outside left: sensor defective (decay time)
+80320C	Ultrasonic sensor rear outside left: sensor defective (Receive path)
 80320D	Ultrasonic sensor rear outer left: sensor does not respond
 80320E	Ultrasonic sensor rear outer left: sensor defective (verify error)
 80320F	Ultrasonic sensor rear middle left, signal line: short circuit to positive
 803210	Ultrasonic sensor rear middle left, signal line: short circuit to ground or open circuit
-803211	Ultraschallsensor hinten Mitte links: Sensor defekt (Ausschwingzeit)
-803212	Ultraschallsensor hinten Mitte links: Sensor defekt (Receivezweig)
+803211	Ultrasonic sensor rear centre left: sensor defective (decay time)
+803212	Ultrasonic sensor rear centre left: sensor defective (Receive path)
 803213	Ultrasonic sensor rear middle left: sensor does not respond
 803214	Ultrasonic sensor rear middle left: sensor defective (verify error)
 803215	Ultrasonic sensor rear middle right, signal line: short circuit to positive
 803216	Ultrasonic sensor rear middle right, signal line: short circuit to ground or open circuit
-803217	Ultraschallsensor hinten Mitte rechts: Sensor defekt (Ausschwingzeit)
-803218	Ultraschallsensor hinten Mitte rechts: Sensor defekt (Receivezweig)
+803217	Ultrasonic sensor rear centre right: sensor defective (decay time)
+803218	Ultrasonic sensor rear centre right: sensor defective (Receive path)
 803219	Ultrasonic sensor rear middle right: sensor does not respond
 80321A	Ultrasonic sensor rear middle right: sensor defective (verify error)
 80321B	Ultrasonic sensor rear outer right, signal line: short circuit to positive
 80321C	Ultrasonic sensor rear outer right, signal line: short circuit to ground or open circuit
-80321D	Ultraschallsensor hinten Aussen rechts: Sensor defekt (Ausschwingzeit)
-80321E	Ultraschallsensor hinten Aussen rechts: Sensor defekt (Receivezweig)
+80321D	Ultrasonic sensor rear outside right: sensor defective (decay time)
+80321E	Ultrasonic sensor rear outside right: sensor defective (Receive path)
 80321F	Ultrasonic sensor rear outer right: sensor does not respond
 803220	Ultrasonic sensor rear outer right: sensor defective (verify error)
 80322D	Ultrasonic sensor front outer left, signal line: short circuit to positive
 80322E	Ultrasonic sensor front outer left, signal line: short circuit to ground or open circuit
-80322F	Ultraschallsensor vorn Aussen links: Sensor defekt (Ausschwingzeit)
-803230	Ultraschallsensor vorn Aussen links: Sensor defekt (Receivezweig)
+80322F	Ultrasonic sensor front outside left: sensor defective (decay time)
+803230	Ultrasonic sensor front outside left: sensor defective (Receive path)
 803231	Ultrasonic sensor front outer left: sensor does not respond
 803232	Ultrasonic sensor front outer left: sensor defective (verify error)
 803233	Ultrasonic sensor front middle left, signal line: short circuit to positive
 803234	Ultrasonic sensor front middle left, signal line: short circuit to ground or open circuit
-803235	Ultraschallsensor vorn Mitte links: Sensor defekt (Ausschwingzeit)
-803236	Ultraschallsensor vorn Mitte links: Sensor defekt (Receivezweig)
+803235	Ultrasonic sensor front centre left: sensor defective (decay time)
+803236	Ultrasonic sensor front centre left: sensor defective (Receive path)
 803237	Ultrasonic sensor front middle left: sensor does not respond
 803238	Ultrasonic sensor front middle left: sensor defective (verify error)
 803239	Ultrasonic sensor front middle right, signal line: short circuit to positive
 80323A	Ultrasonic sensor front middle right, signal line: short circuit to ground or open circuit
-80323B	Ultraschallsensor vorn Mitte rechts: Sensor defekt (Ausschwingzeit)
-80323C	Ultraschallsensor vorn Mitte rechts: Sensor defekt (Receivezweig)
+80323B	Ultrasonic sensor front centre right: sensor defective (decay time)
+80323C	Ultrasonic sensor front centre right: sensor defective (Receive path)
 80323D	Ultrasonic sensor front middle right: sensor does not respond
 80323E	Ultrasonic sensor front middle right: sensor defective (verify error)
 80323F	Ultrasonic sensor front outer right, signal line: short circuit to positive
 803240	Ultrasonic sensor front outer right, signal line: short circuit to ground or open circuit
-803241	Ultraschallsensor vorn Aussen rechts: Sensor defekt (Ausschwingzeit)
-803242	Ultraschallsensor vorn Aussen rechts: Sensor defekt (Receivezweig)
+803241	Ultrasonic sensor front outside right: sensor defective (decay time)
+803242	Ultrasonic sensor front outside right: sensor defective (Receive path)
 803243	Ultrasonic sensor front outer right: sensor does not respond
 803244	Ultrasonic sensor front outer right: sensor defective (verify error)
 80324B	Ultrasonic sensor front PMA left, signal line: short circuit to positive
 80324C	Ultrasonic sensor front PMA left, signal line: short circuit to ground or open circuit
-80324D	Ultraschallsensor vorn PMA links: Sensor defekt (Ausschwingzeit)
-80324E	Ultraschallsensor vorn PMA links: Sensor defekt (Receivezweig)
+80324D	Ultrasonic sensor front PMA left: sensor defective (decay time)
+80324E	Ultrasonic sensor front PMA left: sensor defective (Receive path)
 80324F	Ultrasonic sensor front PMA left: sensor does not respond
 803250	Ultrasonic sensor front PMA left: sensor defective (verify error)
 803251	Ultrasonic sensor front PMA right, signal line: short circuit to positive
 803252	Ultrasonic sensor front PMA right, signal line: short circuit to ground or open circuit
-803253	Ultraschallsensor vorn PMA rechts: Sensor defekt (Ausschwingzeit)
-803254	Ultraschallsensor vorn PMA rechts: Sensor defekt (Receivezweig)
+803253	Ultrasonic sensor front PMA right: sensor defective (decay time)
+803254	Ultrasonic sensor front PMA right: sensor defective (Receive path)
 803255	Ultrasonic sensor front PMA right: sensor does not respond
 803256	Ultrasonic sensor front PMA right: sensor defective (verify error)
 803271	Acoustic distance warning not possible
 803281	TVC cannot be activated
 803282	RVC cannot be activated
-80328A	Ultraschallsensoren vorn alle: Sporadischer Storschall
-80328B	Ultraschallsensoren hinten alle: Sporadischer Storschall
-803329	Ultraschallsensoren vorn alle: Andauernder Storschall
-80332A	Ultraschallsensoren hinten alle: Andauernder Storschall
-80332B	aPDC - Funktionsfehler - Nicht getretenes Bremspedal
-80332C	aPDC - Funktionsfehler - Fehlbedienung
-80332D	APDC - function fault - Systemgrenze erreicht
-80332E	aPDC - Funktionsfehler - Fehler in der Umfeldinterpretation
-80332F	aPDC - Funktionsfehler - Fehler in der Langsfuhrung
-803337	Ultraschallsensor hinten Aussen links: Sensor blind
-803338	Ultraschallsensor hinten Mitte links: Sensor blind
-803339	Ultraschallsensor hinten Mitte rechts: Sensor blind
-80333A	Ultraschallsensor hinten Aussen rechts: Sensor blind
-80333D	Ultraschallsensor vorn Aussen links: Sensor blind
-80333E	Ultraschallsensor vorn Mitte links: Sensor blind
-80333F	Ultraschallsensor vorn Mitte rechts: Sensor blind
-803340	Ultraschallsensor vorn Aussen rechts: Sensor blind
-803342	Ultraschallsensor vorn PMA links: Sensor blind
-803343	Ultraschallsensor vorn PMA rechts: Sensor blind
-803348	PMA Funktion Abbruch durch Fehlbedienung
-803349	PMA Funktion Systemgrenze uberschritten
+80328A	Ultrasonic sensors front all: sporadic interference noise
+80328B	Ultrasonic sensors rear all: sporadic interference noise
+803329	Ultrasonic sensors front all: persistent external sound
+80332A	Ultrasonic sensors rear all: persistent external sound
+80332B	aPDC - function fault - not pressed brake pedal
+80332C	aPDC - function fault - operating error
+80332D	APDC - function fault - system limit reached
+80332E	aPDC - function fault - fault in the environment interpretation
+80332F	aPDC - function fault - fault in the longitudinal guidance
+803337	Ultrasonic sensor rear outside left: Sensor blind
+803338	Ultrasonic sensor rear centre left: Sensor blind
+803339	Ultrasonic sensor rear centre right: Sensor blind
+80333A	Ultrasonic sensor rear outside right: Sensor blind
+80333D	Ultrasonic sensor front outside left: Sensor blind
+80333E	Ultrasonic sensor front centre left: Sensor blind
+80333F	Ultrasonic sensor front centre right: Sensor blind
+803340	Ultrasonic sensor front outside right: Sensor blind
+803342	Ultrasonic sensor front PMA left: Sensor blind
+803343	Ultrasonic sensor front PMA right: Sensor blind
+803348	PMA function aborted due to operating error
+803349	PMA function system limit exceeded
 803370	Control unit internal - ADC
 803371	Control unit internal - ROM
 803372	Control unit internal - RAM
 803373	Control unit internal - RAM-APP
-80337A	Spannungsversorgung Globale Unterspannung intern
-80337B	Spannungsversorgung Globale Uberspannung intern
+80337A	Power supply global undervoltage internal
+80337B	Power supply global overvoltage internal
 80337C	Power supply, global undervoltage, external
 80337D	Power supply, global overvoltage, external
 80337E	Power supply, local undervoltage
@@ -104,10 +104,10 @@
 D40468	BODY-CAN Control Module Bus OFF
 D40BFF	Dummy fault memory entry in network fault range, for test purposes only
 D41428	Message fault (outside temperature, ID: A_TEMP) - timeout
-D4142C	Signal fault (outside temperature, ID: A_TEMP) - Ungultig
-D4144E	Signal fault (Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - Ungultig
-D41450	Signal fault (Blinken, ID: BLINKEN) - Ungultig
-D41451	Message fault (Blinken, ID: BLINKEN) - timeout
+D4142C	Signal fault (outside temperature, ID: A_TEMP) - invalid
+D4144E	Signal fault (vehicle identification number, Fahrgestellnummer, ID: FAHRGESTELLNUMMER) - invalid
+D41450	Signal fault (turn signal flashing, Blinken, ID: BLINKEN) - invalid
+D41451	Message fault (turn signal flashing, Blinken, ID: BLINKEN) - timeout
 D41473	Message fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) - timeout
 D41475	Message fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) - alive
 D41477	Signal fault (actual front axle steering angle reduced, ID: AVL_STEA_FTAX_RED) - invalid
@@ -120,119 +120,119 @@ D414A7	Signal fault (parking button operation, ID: OP_PUBU_PKG) - invalid
 D414A8	Signal fault (parking button operation, ID: OP_PUBU_PKG) - undefined
 D414A9	Message fault (fault memory, vehicle system voltage, ID: CTR_ERRM_BN_U) - timeout
 D414AC	Message fault (vehicle condition, ID: FZZSTD) - timeout
-D414AD	Signal fault (Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - Ungultig
-D414AE	Signal fault (Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - Undefiniert
-D414B0	Signal fault (vehicle condition, ID: FZZSTD) - Ungultig
-D414B3	Signal fault (vehicle condition, ID: FZZSTD) - Undefiniert
+D414AD	Signal fault (MMI function PDC status, Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - invalid
+D414AE	Signal fault (MMI function PDC status, Status MMI Funktion PDC, ID: ST_MMI_FN_PDC ) - undefined
+D414B0	Signal fault (vehicle condition, ID: FZZSTD) - invalid
+D414B3	Signal fault (vehicle condition, ID: FZZSTD) - undefined
 D414B4	Message fault (Status Qualifier Rear-View, ID: ST_QU_RV) - timeout
 D414B8	Message fault (vehicle speed, ID: V_VEH) - timeout
 D414B9	Message fault (vehicle speed, ID: V_VEH) - checksum
 D414BA	Message fault (vehicle speed, ID: V_VEH) - Alive
-D414BD	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - Ungultig
-D414BE	Signal fault (vehicle speed, ID: V_VEH) - Ungultig
-D414BF	Signal fault (vehicle speed, ID: V_VEH) - Undefiniert
-D414C0	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - Undefiniert
+D414BD	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - invalid
+D414BE	Signal fault (vehicle speed, ID: V_VEH) - invalid
+D414BF	Signal fault (vehicle speed, ID: V_VEH) - undefined
+D414C0	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - undefined
 D414C2	Message fault (vehicle yaw rate, ID: VYAW_VEH) - timeout
 D414C4	Message fault (vehicle yaw rate, ID: VYAW_VEH) - Alive
 D414C5	Signal fault (Status Qualifier Rear-View, ID: ST_QU_RV) - Qualifier
 D414C6	Message fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - timeout
-D414C8	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - Ungultig
-D414C9	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - Undefiniert
-D414CB	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Ungultig
-D414CF	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Undefiniert
+D414C8	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - invalid
+D414C9	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - undefined
+D414CB	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - invalid
+D414CF	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - undefined
 D414D2	Signal fault (Status Qualifier Top-View, ID: ST_QU_TVIEW) - Qualifier
-D414D3	Message fault (Wegstrecke Fahrzeug, ID: MILE_VEH) - timeout
-D414D4	Signal fault (Wegstrecke Fahrzeug, ID: MILE_VEH) - Ungultig
-D414D9	Message fault (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - timeout
-D414DA	Signal fault (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Ungultig
-D414DB	Signal fault (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Undefiniert
-D414E1	Signal fault (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Qualifier
-D414E2	Message fault (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - timeout
-D414E3	Signal fault (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Ungultig
-D414E4	Signal fault (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Undefiniert
-D414E6	Signal fault (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Qualifier
+D414D3	Message fault (vehicle distance travelled, Wegstrecke Fahrzeug, ID: MILE_VEH) - timeout
+D414D4	Signal fault (vehicle distance travelled, Wegstrecke Fahrzeug, ID: MILE_VEH) - invalid
+D414D9	Message fault (rear axle wheel distance travelled, Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - timeout
+D414DA	Signal fault (rear axle wheel distance travelled, Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - invalid
+D414DB	Signal fault (rear axle wheel distance travelled, Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - undefined
+D414E1	Signal fault (rear axle wheel distance travelled, Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) - Qualifier
+D414E2	Message fault (front axle wheel distance travelled, Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - timeout
+D414E3	Signal fault (front axle wheel distance travelled, Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - invalid
+D414E4	Signal fault (front axle wheel distance travelled, Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - undefined
+D414E6	Signal fault (front axle wheel distance travelled, Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) - Qualifier
 D414F2	Message fault (mileage/range, ID: KILOMETERSTAND) - timeout
-D414F6	Signal fault (mileage/range, ID: KILOMETERSTAND) - Ungultig
+D414F6	Signal fault (mileage/range, ID: KILOMETERSTAND) - invalid
 D414F8	Message fault (terminals, ID: KLEMMEN) - timeout
 D414FA	Message fault (terminals, ID: KLEMMEN) - Alive
-D414FC	Signal fault (terminals, ID: KLEMMEN) - Ungultig
-D414FD	Signal fault (terminals, ID: KLEMMEN) - Undefiniert
-D41501	Botschaftsfehler (Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) Checksumme
-D4151C	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Ungultig
-D4151D	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Undefiniert
+D414FC	Signal fault (terminals, ID: KLEMMEN) - invalid
+D414FD	Signal fault (terminals, ID: KLEMMEN) - undefined
+D41501	Message fault (actual wheel speed qualifier, Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) checksum
+D4151C	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - invalid
+D4151D	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - undefined
 D41542	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - timeout
 D41544	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Alive
-D41548	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Ungultig
-D41549	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Undefiniert
-D41566	Botschaftsfehler (Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) Alive
+D41548	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - invalid
+D41549	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - undefined
+D41566	Message fault (actual wheel speed qualifier, Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) alive
 D41570	Message fault (drive wheel torque 4, ID: WMOM_DRV_4) - timeout
-D4157A	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) - Ungultig
-D4157B	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) - Undefiniert
-D4158C	Message fault (Relativzeit BN2020, ID: RELATIVZEIT) - timeout
-D41590	Signal fault (Relativzeit BN2020, ID: RELATIVZEIT) - Ungultig
+D4157A	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) - invalid
+D4157B	Signal fault (drive wheel torque 4, ID: WMOM_DRV_4) - undefined
+D4158C	Message fault (relative time BN2020, Relativzeit BN2020, ID: RELATIVZEIT) - timeout
+D41590	Signal fault (relative time BN2020, Relativzeit BN2020, ID: RELATIVZEIT) - invalid
 D415A0	Message fault (trailer status, ID: STAT_ANHAENGER) - timeout
-D415A4	Signal fault (trailer status, ID: STAT_ANHAENGER) - Ungultig
-D415A5	Signal fault (trailer status, ID: STAT_ANHAENGER) - Undefiniert
+D415A4	Signal fault (trailer status, ID: STAT_ANHAENGER) - invalid
+D415A5	Signal fault (trailer status, ID: STAT_ANHAENGER) - undefined
 D415BC	Message fault (DSC stabilisation status, ID: ST_STAB_DSC) - timeout
-D415C2	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - Ungultig
-D415C3	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - Undefiniert
+D415C2	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - invalid
+D415C3	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - undefined
 D415C4	Message fault (front axle electric steering status, ID: ST_EST) - timeout
 D415C6	Message fault (front axle electric steering status, ID: ST_EST) - alive
 D415C8	Signal fault (front axle electric steering status, ID: ST_EST) - invalid
 D415C9	Signal fault (front axle electric steering status, ID: ST_EST) - undefined
-D4160D	Botschaftsfehler (Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) Timeout
-D4160F	Botschaftsfehler (Ist Drehzahl Rad ungesichert, ID: AVL_RPMWHL_UPRT) Timeout
-D4161C	Message fault (Toleranzabgleich Rad, ID: TOMA_WHL) - timeout
-D41620	Signal fault (Toleranzabgleich Rad, ID: TOMA_WHL) - Ungultig
-D41621	Signal fault (Toleranzabgleich Rad, ID: TOMA_WHL) - Undefiniert
+D4160D	Message fault (actual wheel speed qualifier, Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) timeout
+D4160F	Message fault (actual unsecured wheel speed, Ist Drehzahl Rad ungesichert, ID: AVL_RPMWHL_UPRT) timeout
+D4161C	Message fault (wheel tolerance adjustment, Toleranzabgleich Rad, ID: TOMA_WHL) - timeout
+D41620	Signal fault (wheel tolerance adjustment, Toleranzabgleich Rad, ID: TOMA_WHL) - invalid
+D41621	Signal fault (wheel tolerance adjustment, Toleranzabgleich Rad, ID: TOMA_WHL) - undefined
 D41652	Message fault (central locking and door/flap status, ID: STAT_ZV_KLAPPEN) - timeout
 D41656	Signal fault (central locking and door/flap status, ID: STAT_ZV_KLAPPEN) - invalid
 D41657	Signal fault (central locking and door/flap status, ID: STAT_ZV_KLAPPEN) - undefined
-D4165F	Signalfehler (Ist Drehzahl Rad ungesichert, ID: AVL_RPMWHL_UPRT) Ungultig
-D41670	Signalfehler (Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) Ungultig
+D4165F	Signal fault (actual unsecured wheel speed, Ist Drehzahl Rad ungesichert, ID: AVL_RPMWHL_UPRT) invalid
+D41670	Signal fault (actual wheel speed qualifier, Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) invalid
 D4167B	Message fault (parking function activation request 2, ID: RQ_ACTVN_FN_PKG_2) - timeout
 D4167C	Message fault (parking button operation, duration, ID: OP_PUBU_PKG_DUR) - timeout
-D4167D	Message fault (Einheiten BN2020, ID: EINHEITEN_BN2020) Timeout
+D4167D	Message fault (units BN2020, Einheiten BN2020, ID: EINHEITEN_BN2020) Timeout
 D41686	Message fault (parking longitudinal guidance, ID: PKG_LNG) - timeout
-D41696	Message fault (Status Parkassistent 2, ID:ST_PMA_2) - timeout
+D41696	Message fault (parking assistant status 2, Status Parkassistent 2, ID:ST_PMA_2) - timeout
 D416B8	Message fault (parking button operation, duration, ID: OP_PUBU_PKG_DUR) - checksum
 D416C2	Message fault (parking longitudinal guidance, ID: PKG_LNG) - checksum
-D416CE	Message fault (Status Parkassistent 2, ID:ST_PMA_2) - checksum
+D416CE	Message fault (parking assistant status 2, Status Parkassistent 2, ID:ST_PMA_2) - checksum
 D4170C	Message fault (parking button operation, duration, ID: OP_PUBU_PKG_DUR) - alive
 D4170F	Message fault (parking function activation request 2, ID: RQ_ACTVN_FN_PKG_2) - alive
 D41711	Signal fault (parking function activation request 2, ID: RQ_ACTVN_FN_PKG_2) - invalid
 D41712	Signal fault (parking button operation, duration, ID: OP_PUBU_PKG_DUR) - invalid
-D41713	Signal fault (Einheiten BN2020, ID: EINHEITEN_BN2020) Ungultig
+D41713	Signal fault (units BN2020, Einheiten BN2020, ID: EINHEITEN_BN2020) invalid
 D4171C	Signal fault (parking longitudinal guidance, ID: PKG_LNG) - invalid
-D41727	Message fault (Status Parkassistent 2, ID:ST_PMA_2) - Alive
+D41727	Message fault (parking assistant status 2, Status Parkassistent 2, ID:ST_PMA_2) - Alive
 D41744	Message fault (powertrain data 2, ID: DT_PT_2) - timeout
-D41756	Message fault (Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) Alive
-D4175A	Message fault (Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) Alive
+D41756	Message fault (rear axle wheel distance travelled, Wegstrecke Rad Hinterachse, ID: MILE_WHL_BAX) Alive
+D4175A	Message fault (front axle wheel distance travelled, Wegstrecke Rad Vorderachse, ID: MILE_WHL_FTAX) Alive
 D4176A	Message fault (parking longitudinal guidance, ID: PKG_LNG) - alive
-D41779	Signal fault (Status Parkassistent 2, ID:ST_PMA_2) - Ungultig
+D41779	Signal fault (parking assistant status 2, Status Parkassistent 2, ID:ST_PMA_2) - invalid
 D417BF	Signal fault (parking longitudinal guidance, ID: PKG_LNG) - qualifier
-D417D6	Signal fault (Status Parkassistent 2, ID:ST_PMA_2) - Qualifier
+D417D6	Signal fault (parking assistant status 2, Status Parkassistent 2, ID:ST_PMA_2) - Qualifier
 D4180D	Signal fault (parking function activation request 2, ID: RQ_ACTVN_FN_PKG_2) - undefined
 D4180E	Signal fault (parking button operation, duration, ID: OP_PUBU_PKG_DUR) - undefined
 D4181C	Signal fault (parking longitudinal guidance, ID: PKG_LNG) - undefined
-D41825	Signal fault (Status Parkassistent 2, ID:ST_PMA_2) - Undefiniert
-D41888	Signalfehler (Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) Undefiniert
-D418C4	Signalfehler (Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) Qualifier
+D41825	Signal fault (parking assistant status 2, Status Parkassistent 2, ID:ST_PMA_2) - undefined
+D41888	Signal fault (actual wheel speed qualifier, Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) undefined
+D418C4	Signal fault (actual wheel speed qualifier, Ist Drehzahl Rad Qualifier, ID: AVL_RPM_WHL_QU) qualifier
 D41932	Message fault (time/date, ID: UHRZEIT_DATUM) - timeout
-D41936	Signal fault (time/date, ID: UHRZEIT_DATUM) - Ungultig
-D41937	Signal fault (time/date, ID: UHRZEIT_DATUM) - Undefiniert
+D41936	Signal fault (time/date, ID: UHRZEIT_DATUM) - invalid
+D41937	Signal fault (time/date, ID: UHRZEIT_DATUM) - undefined
 D419AB	Signal fault (powertrain data 2, ID: DT_PT_2) - invalid
 D41A3E	Signal fault (vehicle speed, ID: V_VEH) - Qualifier
 D41A3F	Signal fault (vehicle yaw rate, ID: VYAW_VEH) - Qualifier
 D41A57	Signal fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Qualifier
 D41A62	Signal fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Qualifier
-D41A84	Signal fault (Toleranzabgleich Rad, ID: TOMA_WHL) - Qualifier
+D41A84	Signal fault (wheel tolerance adjustment, Toleranzabgleich Rad, ID: TOMA_WHL) - Qualifier
 D41B2C	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - timeout
 D41B2F	Message fault (longitudinal acceleration at centre of gravity, ID: ACLNX_MASSCNTR) - Alive
-D41C1C	Message fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - timeout
-D42C0A	Signal fault (Blinken, ID: BLINKEN) - Undefiniert
+D41C1C	Message fault (reverse gear status, Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - timeout
+D42C0A	Signal fault (turn signal flashing, Blinken, ID: BLINKEN) - undefined
 D42C0D	Signal fault (powertrain data 2, ID: DT_PT_2) - undefined
-D42C49	Signal fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - Ungultig
-D42C4A	Signal fault (Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - Undefiniert
+D42C49	Signal fault (reverse gear status, Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - invalid
+D42C4A	Signal fault (reverse gear status, Status Gang Ruckwarts, ID: STAT_GANG_RUECKWAERTS) - undefined
 D42C67	Signal fault (DSC stabilisation status, ID: ST_STAB_DSC) - Qualifier
 FFFFFF	Unknown fault location

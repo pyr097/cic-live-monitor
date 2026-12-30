@@ -1,140 +1,140 @@
-024000	Energiesparmode aktiv
-02FF40	Diagnose Master: Test DTC APPL
-930700	Unterspannung KL30L/KL30E
-930701	Uberspannung KL30L/KL30E
-930704	CAS4-Versorgung KL30L: Unterspannung
-930706	CAS4-Versorgung KL30E: Unterspannung
-93070A	Interner HW-Fehler: SG-Tausch
-93070B	Interner SW-Fehler: Neue SW flashen
-93070C	SPI-Bus: Kommunikationsfehler zwischen Haupt- und Cocontroller
-93070D	Interner HW-Fehler: RAM-,ROM-,Watchdog-,Opcode-,Registerprufungen im Haupt- oder Cocontroller fehlgeschlagen oder ELV-HW-Erkennung unplausibel
-930710	Bremslichtschalter BLSL/BLSH: Kurzschluss BLSL nach Batteriespannung oder Kurzschluss BLSH nach Masse oder Leitungsunterbrechung BLSL/BLSH oder Bremslichtschalter nicht gesteckt
-930711	Bremslichtschalter BLSL/BLSH: Kurzschluss BLSL nach Masse und/oder Kurzschluss BLSH nach Batteriespannung
-930712	Bremslichtschalter BLSL/BLSH: Schalter hangt oder interner HW-Fehler
-930713	Bremslichtschalter BLSL/BLSH: Plausibilisierungsfehler gegenuber CAN-Signal
-930714	HW-Eingange: Wecken durch toggelndes Signal
-930719	Kupplungssignal PN_KUPPL: plausibility error against CAN signal
-93071A	Kupplungssignal PN_KUPPL: short circuit to battery voltage
+024000	Energy saving mode active
+02FF40	Diagnosis master: Test DTC APPL
+930700	Undervoltage KL30L/KL30E
+930701	Overvoltage KL30L/KL30E
+930704	CAS4 supply KL30L: undervoltage
+930706	CAS4 supply KL30E: undervoltage
+93070A	Internal HW fault: SG replacement
+93070B	Internal SW fault: new SW flashing
+93070C	SPI-Bus: communication fault between main controller and co-controller
+93070D	Internal HW fault: RAM-,ROM-,watchdog-,opcode-,register checks in main- or Co-controller failed or ELV-HW-detection implausible
+930710	Brake light switch BLSL/BLSH: short circuit BLSL to battery voltage or short circuit BLSH to ground or open circuit BLSL/BLSH or brake light switch not plugged in
+930711	Brake light switch BLSL/BLSH: short circuit BLSL to ground and/or short circuit BLSH to battery voltage
+930712	Brake light switch BLSL/BLSH: switch stuck or internal HW fault
+930713	Brake light switch BLSL/BLSH: plausibility check fault compared with CAN signal
+930714	HW inputs: wake-up by toggling signal
+930719	Clutch signal PN_KUPPL: plausibility fault compared with CAN signal
+93071A	Clutch signal PN_KUPPL: short circuit to battery voltage
 930725	Comfort start line A_S_START: short circuit to ground
-930726	Comfort start line A_S_START: plausibility error against CAN signal
-930729	Geschwindigkeitssignal DFA_EMF: short circuit to ground
-93072A	Geschwindigkeitssignal DFA_EMF: Kurzschluss Batteriespannung oder Leitungsunterbrechung
-93072B	Geschwindigkeitssignal DFA_EMF: Ungultiger Frequenzwert
-93072C	Geschwindigkeitssignal DFA_EMF: Unplausibel
-930730	Treiber KL50L: Stromuberlast
-930732	Engine start fault during starter operation: Relaiskleber
-930733	Engine start fault during starter operation: no speed when driven
+930726	Comfort start line A_S_START: plausibility fault compared with CAN signal
+930729	Speed signal DFA_EMF: short circuit to ground
+93072A	Speed signal DFA_EMF: short circuit battery voltage or open circuit
+93072B	Speed signal DFA_EMF: invalid frequency value
+93072C	Speed signal DFA_EMF: implausible
+930730	Driver KL50L: current overload
+930732	Engine start fault during starter operation: sticking relay
+930733	Engine start fault during starter operation: no speed when activated
 930734	Engine start fault during starter operation: starter relay defective
-930740	Treiber KL15WUP: short circuit to ground
-930741	Treiber KL15WUP: short circuit to battery voltage
-930742	Treiber KL15WUP_RS: short circuit to ground
-930743	Treiber KL15WUP_RS: short circuit to battery voltage
-930745	Treiber KL30B1: short circuit to ground
-930746	Treiber KL30B1: short circuit to battery voltage
-930749	Treiber KL30B2: short circuit to ground
-93074A	Treiber KL30B2: short circuit to battery voltage
-93074E	Treiber KL30B3: short circuit to ground
-93074F	Treiber KL30B3: short circuit to battery voltage
-930750	Treiber KL15: short circuit to ground
-930751	Treiber KL15: short circuit to battery voltage
-930753	Treiber KL15-1: short circuit to ground
-930754	Treiber KL15-1: short circuit to battery voltage
-930757	Treiber KL15-2: short circuit to ground
-930758	Treiber KL15-2: short circuit to battery voltage
-93075B	Treiber KL15-3: short circuit to ground
-93075C	Treiber KL15-3: short circuit to battery voltage
-93075F	Treiber KL15N: short circuit to ground
-930760	Treiber KL15N: short circuit to battery voltage
-930769	Deaktivierung Klemme 15: OSFG erreicht
-93076A	Deaktivierung Klemme 15: OSFG erreicht, jedoch Abschaltverhinderer aktiv
-93076B	Deaktivierung Klemme 30B: OSFG erreicht
-93076C	Deaktivierung Klemme 30B: OSFG erreicht, jedoch Abschaltverhinderer oder gesetzlicher Verbraucher aktiv
-930770	Taster Center Lock (CLT): permanent actuation
-930772	Taster Entriegeln Hecklappe Innen(TOEHKI): Dauerbetatigung
-930773	Taster Zentralsichern Heckklappe(TZSHK): Dauerbetatigung
-930776	Schliesszylinder: Dauersignal schliessen
-930777	Schliesszylinder: Dauersignal offnen
+930740	Driver KL15WUP: short circuit to ground
+930741	Driver KL15WUP: short circuit to battery voltage
+930742	Driver KL15WUP_RS: short circuit to ground
+930743	Driver KL15WUP_RS: short circuit to battery voltage
+930745	Driver KL30B1: short circuit to ground
+930746	Driver KL30B1: short circuit to battery voltage
+930749	Driver KL30B2: short circuit to ground
+93074A	Driver KL30B2: short circuit to battery voltage
+93074E	Driver KL30B3: short circuit to ground
+93074F	Driver KL30B3: short circuit to battery voltage
+930750	Driver KL15: short circuit to ground
+930751	Driver KL15: short circuit to battery voltage
+930753	Driver KL15-1: short circuit to ground
+930754	Driver KL15-1: short circuit to battery voltage
+930757	Driver KL15-2: short circuit to ground
+930758	Driver KL15-2: short circuit to battery voltage
+93075B	Driver KL15-3: short circuit to ground
+93075C	Driver KL15-3: short circuit to battery voltage
+93075F	Driver KL15N: short circuit to ground
+930760	Driver KL15N: short circuit to battery voltage
+930769	Deactivation terminal 15: OSFG reached
+93076A	Deactivation terminal 15: OSFG reached, but shutdown inhibitor active
+93076B	Deactivation terminal 30B: OSFG reached
+93076C	Deactivation terminal 30B: OSFG reached, but shutdown inhibitor or legally required consumer active
+930770	Button Centre lock (CLT): permanent actuation
+930772	Button release tailgate inside(TOEHKI): continuous actuation
+930773	Button central locking tailgate(TZSHK): continuous actuation
+930776	Lock cylinder: permanent signal close
+930777	Lock cylinder: permanent signal open
 930778	FBD: permanent actuation
-93077A	ZV-Befehl wurde von ausfuhrendem SG nicht erfolgreich durchgefuhrt
-930780	Antenne Stossfanger (SF): short circuit, open line or defective
-930784	Antenne Innenraum vorn (IRV): short circuit, open line or defective
-930788	Antenne Fahrertur/-seite (FT): short circuit, open line or defective
-93078C	Antenne Beifahrertur/-seite (BFT): short circuit, open line or defective
+93077A	Central locking command was not carried out successfully by the executing control unit
+930780	Antenna bumper (SF): short circuit, open line or defective
+930784	Antenna passenger compartment front (IRV): short circuit, open line or defective
+930788	Antenna driver's door/side (FT): short circuit, open line or defective
+93078C	Antenna front passenger door/side (BFT): short circuit, open line or defective
 930790	Antenna interior rear (IRH): short circuit, open line or defective
-930794	Antenne Hut-Ablage (HA): short circuit, open line or defective
+930794	Antenna rear shelf (HA): short circuit, open line or defective
 930798	Antenna boot left (KRLI): short circuit, open line or defective
 93079C	Antenna boot right (KRRE): short circuit, open line or defective
-9307A0	TAGE Fahrertur/-seite (FT): DATA line short circuit to ground
-9307A1	TAGE Fahrertur/-seite (FT): impermissible current on unlock line
-9307A2	TAGE Fahrertur/-seite (FT): plausibility check of unlock line against DATA line
-9307A3	TAGE Fahrertur/-seite (FT): permanent actuation
-9307A7	TAGE driver door/side rear (FTH): DATA line short circuit to ground
-9307A8	TAGE Beifahrertur/-seite (BFT): impermissible current on unlock line
-9307A9	TAGE Beifahrertur/-seite (BFT): plausibility check of unlock line against DATA line
-9307AA	TAGE Beifahrertur/-seite (BFT): permanent actuation
-9307AE	TAGE Beifahrertur/-seite (BFT): DATA line short circuit to ground
-9307AF	TAGE driver door/side rear (FTH): impermissible current on unlock line
-9307B0	TAGE driver door/side rear (FTH): plausibility check of unlock line against DATA line
-9307B1	TAGE driver door/side rear (FTH): permanent actuation
-9307B5	TAGE passenger door/side rear (BFTH): DATA line short circuit to ground
-9307B6	TAGE passenger door/side rear (BFTH): impermissible current on unlock line
-9307B7	TAGE passenger door/side rear (BFTH): plausibility check of unlock line against DATA line
-9307B8	TAGE passenger door/side rear (BFTH): permanent actuation
-9307BA	Eine oder mehrere TAGE gesperrt wegen Spielschutz
-9307C0	Hallsensor SSPA: short circuit to ground
-9307C1	Hallsensor SSPA: short circuit to battery voltage
-9307C2	Start-Stopp-Taster SST: Fehlbetatigung (Schragdruck)
-9307C4	Hallsensor SSPB: short circuit to ground
-9307C5	Hallsensor SSPB: Kurzchluss Batteriespannung
-9307CB	Treiber VCC_HALL1: short circuit to ground
-9307CC	Treiber VCC_HALL1: short circuit to battery voltage
-9307CD	Treiber VCC_HALL2: short circuit to ground
-9307CE	Treiber VCC_HALL2: short circuit to battery voltage
-9307E0	Transponderspule: Basestation oder Antenne
+9307A0	Days driver's door/ side (FT): DATA line short circuit to ground
+9307A1	Days driver's door/ side (FT): impermissible current on unlock line
+9307A2	Days driver's door/ side (FT): plausibility check of unlock line against DATA line
+9307A3	Days driver's door/ side (FT): permanent actuation
+9307A7	Days driver door/side rear (FTH): DATA line short circuit to ground
+9307A8	Days front passenger door/ side (BFT): impermissible current on unlock line
+9307A9	Days front passenger door/ side (BFT): plausibility check of unlock line against DATA line
+9307AA	Days front passenger door/ side (BFT): permanent actuation
+9307AE	Days front passenger door/ side (BFT): DATA line short circuit to ground
+9307AF	Days driver door/side rear (FTH): impermissible current on unlock line
+9307B0	Days driver door/side rear (FTH): plausibility check of unlock line against DATA line
+9307B1	Days driver door/side rear (FTH): permanent actuation
+9307B5	Days passenger door/side rear (BFTH): DATA line short circuit to ground
+9307B6	Days passenger door/side rear (BFTH): impermissible current on unlock line
+9307B7	Days passenger door/side rear (BFTH): plausibility check of unlock line against DATA line
+9307B8	Days passenger door/side rear (BFTH): permanent actuation
+9307BA	One or more TAGE locked due to anti-play protection
+9307C0	Hall sensor SSPA: short circuit to ground
+9307C1	Hall sensor SSPA: short circuit to battery voltage
+9307C2	Start stop button SST: incorrect actuation (oblique pressure)
+9307C4	Hall sensor SSPB: short circuit to ground
+9307C5	Hall sensor SSPB: short circuit battery voltage
+9307CB	Driver VCC_HALL1: short circuit to ground
+9307CC	Driver VCC_HALL1: short circuit to battery voltage
+9307CD	Driver VCC_HALL2: short circuit to ground
+9307CE	Driver VCC_HALL2: short circuit to battery voltage
+9307E0	Transponder coil: base station or antenna
 9307E1	Crypto data in a key
 9307E3	Transponder coil: replacement key teach-in error
 9307E5	Transponder coil: blocked key found
 9307E6	Transponder coil: foreign key does not belong to the vehicle
-930800	Elektrische Lenksaulenverriegelung (ELV): ELV-SG - Schwerer HW-Fehler ?C
+930800	Electric steering column lock (ELV): ELV-SG - serious HW fault ?C
 930801	Electric steering column lock (ELV): ELV-SG - short circuit KL31_ELV_VR to ground
 930802	Electric steering column lock (ELV): ELV-SG - sensor status not trustworthy
 930804	Electric steering column lock (ELV): ELV-SG - H-bridge fault
 930805	Electric steering column lock (ELV): ELV-SG - sensor HW fault
-930806	Electric steering column lock (ELV): ELV-SG - Uberlast Motorbrucke
-930807	Elektrische Lenksaulenverriegelung (ELV): ELV-SG - ELV Spannungversorgung
+930806	Electric steering column lock (ELV): ELV-SG - overload motor bridge
+930807	Electric steering column lock (ELV): ELV-SG - ELV power supply
 930808	Electric steering column lock (ELV): ELV-SG - EEPROM fault
 930809	Electric steering column lock (ELV): ELV-SG - authentication error
 93080A	Electric steering column lock (ELV): ELV-SG - no motor activation
-93080B	Electric steering column lock (ELV): ELV-SG - ELV-Master-Request abgelehnt (Timeout / doppelte Anfrage)
+93080B	Electric steering column lock (ELV): ELV-SG - ELV master request rejected (timeout / double request)
 93080C	Electric steering column lock (ELV): ELV-SG - timeout on motor unlocking (steering column under tension)
 93080D	Electric steering column lock (ELV): ELV-SG - timeout on motor locking
-93080E	Elektrische Lenksaulenverriegelung (ELV): ELV-SG - Fehlerhafte Requestbotschaft vom ELV-Master
+93080E	Electric steering column lock (ELV): ELV-SG - faulty request message from ELV master
 930810	Electric steering column lock (ELV): ELV master - short circuit KL31_ELV_VR to battery voltage
 930811	Electric steering column lock (ELV): ELV master - short circuit KL31_ELV_VR to ground
 930812	Electric steering column lock (ELV): ELV master - short circuit KL30_ELV to battery voltage
 930813	Electric steering column lock (ELV): ELV master - short circuit KL30_ELV to ground
 930814	Electric steering column lock (ELV): ELV master - timeout waiting for ELV status message after PowerOn of the ELV control unit
-930816	Elektrische Lenksaulenverriegelung (ELV): ELV-Master - Timeout bei Warten auf den ELV-Statusbotschaft nach Request (Entriegeln) vom ELV -Master
+930816	Electric steering column lock (ELV): ELV-Master - timeout waiting for the ELV status message after request (release) from ELV -master
 930817	Electric steering column lock (ELV): ELV master - timeout waiting for ELV status message after request (lock) from ELV master
-930818	Elektrische Lenksaulenverriegelung (ELV): ELV-Master - Timeout bei Warten auf ELV-Statusbotschaft nach Anfrage-Abschaltung vom ELV -Master
-930819	Elektrische Lenksaulenverriegelung (ELV): ELV-Master - Fehlerhafter Roll-Counter in der Status-Botschaft vom ELV-SG
-93081A	Elektrische Lenksaulenverriegelung (ELV): ELV-Master - Fehlerhafter ELV-Status in der Status-Botschaft vom ELV-SG
-93081B	Elektrische Lenksaulenverriegelung (ELV): ELV-Master - Permanente Ansteuerung Lowside-ELV-Treiber (KL31_ELV_VR)
-93081C	Elektrische Lenksaulenverriegelung (ELV): ELV-Master - Permanente Ansteuerung Highside-ELV-Treiber (KL30_ELV)
-93081D	Elektrische Lenksaulenverriegelung (ELV): ELV-Master - Ausfall der Ansteuerung Lowside-ELV-Treiber (KL31_ELV_VR)
-93081E	Elektrische Lenksaulenverriegelung (ELV): ELV-Master - Ausfall der Ansteuerung Highside-ELV-Treiber (KL30_ELV)
-93081F	Elektrische Lenksaulenverriegelung (ELV): ELV-Master - Ansteuerungslogik Lowside-ELV-Treiber
+930818	Electric steering column lock (ELV): ELV-Master - timeout waiting for ELV status message after shutdown request from ELV master
+930819	Electric steering column lock (ELV): ELV-Master - faulty roll counter in the status message from ELV control unit
+93081A	Electric steering column lock (ELV): ELV-Master - faulty ELV status in the status message from ELV control unit
+93081B	Electric steering column lock (ELV): ELV-Master - permanent activation Lowside-ELV-driver (KL31_ELV_VR)
+93081C	Electric steering column lock (ELV): ELV-Master - permanent activation Highside-ELV-driver (KL30_ELV)
+93081D	Electric steering column lock (ELV): ELV-Master - failure of activation low-side ELV driver (KL31_ELV_VR)
+93081E	Electric steering column lock (ELV): ELV-Master - failure of activation high-side ELV driver (KL30_ELV)
+93081F	Electric steering column lock (ELV): ELV-Master - activation logic low-side ELV driver
 930830	K-BUS: physical bus fault
-930831	DME K-Bus-Botschaft EWS4 fehlt
-930832	K-BUS: message fault (falsche Checksumme)
-930836	Elektrische Lenksaulenverriegelung (ELV): ELV-Master - Ansteuerungslogik Highside-ELV-Treiber
-930840	FBD-Empfanger 1: RAM/ROM/EEPROM-Speicher
-930841	FBD-Empfanger 1: Falscher Typ verbaut: Frequenz oder LIN-Katalog nicht kompatibel
-930848	FBD-Empfanger 2: RAM/ROM/EEPROM-Speicher
-930849	FBD-Empfanger 2: Falscher Typ verbaut: Frequenz oder LIN-Katalog nicht kompatibel
-930890	EWS: DME/DDE Sekret Key nicht geschrieben bzw. nicht verriegelt
-9308A0	Telestarthandsender(THS): battery undervoltage
-9308A7	Fond-Fernbedienung (FFB): Unterspannung Batterie
+930831	DME K-bus message EWS4 missing
+930832	K-BUS: message fault (incorrect checksum)
+930836	Electric steering column lock (ELV): ELV-Master - activation logic high-side ELV driver
+930840	FBD receiver 1: RAM/ROM/EEPROM memory
+930841	FBD receiver 1: incorrect type installed: frequency or LIN catalogue not compatible
+930848	FBD receiver 2: RAM/ROM/EEPROM memory
+930849	FBD receiver 2: incorrect type installed: frequency or LIN catalogue not compatible
+930890	EWS: DME/DDE secret key not written or not locked
+9308A0	Remote start hand transmitter(THS): battery undervoltage
+9308A7	Rear remote control (FFB): undervoltage battery
 9308B0	ID transmitter (IDG): battery undervoltage
 9308E0	Coding: control unit is not coded
 9308E1	Coding: error occurred during the coding data transaction
@@ -143,16 +143,16 @@
 9308E4	Coding: data sent during a coding data transaction are implausible
 D9045F	Body-CAN Bus
 D90468	Body-CAN Control Module Bus OFF
-D90BFF	Diagnose Master: Test DTC COM
-D90D1E	LIN Bus Error FBD-Empfanger 1
-D90D1F	LIN Bus Error FBD-Empfanger 2
+D90BFF	Diagnosis master: Test DTC COM
+D90D1E	LIN bus fault FBD receiver 1
+D90D1F	LIN bus fault FBD receiver 2
 D90D20	LIN_X Bus Error Slave 3
 D90D21	LIN_X Bus Error Slave 4
-D91400	DME CAN-Botschaft EWS4: Fehlt oder ungultiger Inhalt
-D91410	DME CAN-Botschaft Datenantriebsstrang: Fehlt oder CRC-Fehler
-D91411	DME CAN-Botschaft Datenantriebsstrang: Alive
-D91420	ICM CAN-Botschaft Geschwindigkeit Fahrzeug: Ausfall oder ungultige Signalinhalte (V_VEH_COG,ST_V_VEH_NSS, Alive, Qualifier, CRC)
-D91421	ICM CAN-Botschaft Geschwindigkeit Fahrzeug: Qualifierwert
-D91422	ICM CAN-Botschaft Geschwindigkeit Fahrzeug: Alive
-D91430	Coach Door Modul (CDM): Funktionsstorung
+D91400	DME CAN message EWS4: missing or invalid content
+D91410	DME CAN message powertrain data, Datenantriebsstrang: missing or CRC fault
+D91411	DME CAN message powertrain data, Datenantriebsstrang: Alive
+D91420	ICM CAN message vehicle speed, Geschwindigkeit Fahrzeug: signal contents missing or invalid (V_VEH_COG,ST_V_VEH_NSS, Alive, Qualifier, CRC)
+D91421	ICM CAN message vehicle speed, Geschwindigkeit Fahrzeug: qualifier value
+D91422	ICM CAN message vehicle speed, Geschwindigkeit Fahrzeug: Alive
+D91430	Coach door module (CDM): malfunction
 FFFFFF	Unknown fault location

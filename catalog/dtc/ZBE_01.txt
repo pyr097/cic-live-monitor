@@ -1,57 +1,57 @@
-026700	Energiesparmode aktiv
-02FF67	Diag Master Applikation
-801400	Stellglied (Kippen/Rotieren): unplausible Aktion erkannt
-801401	Taster PDC: Kurzschluss nach Plus oder dauerhafte Betatigung
-801402	Taster SVC: Kurzschluss nach Plus oder dauerhafte Betatigung
-801403	Taster HDC: Kurzschluss nach Plus oder dauerhafte Betatigung
-801404	Spielschutz aktiv
+026700	Energy saving mode active
+02FF67	Diag Master application
+801400	Actuator (tilting/rotating): implausible action detected
+801401	Button PDC: short circuit to positive or permanent actuation
+801402	Button SVC: short circuit to positive or permanent actuation
+801403	Button HDC: short circuit to positive or permanent actuation
+801404	Anti-play protection active
 801405	Undervoltage detected
 801406	Overvoltage detected
-801407	Interner Steuergeraetefehler Hardware
+801407	Internal control unit fault hardware
 801408	Internal control unit fault, software
 801410	Coding: control unit not coded
 801411	Coding: coding does not match the vehicle
 801412	Coding: error occurred during coding
 801413	Coding: data signature invalid
 801414	Coding: implausible data during transaction
-801419	BE-Miko: Plusschluss
-80141A	BE-Miko: Masseschluss
-80141B	BE-Miko: ungultiges Signal
+801419	BE-Miko: short circuit to positive
+80141A	BE-Miko: short circuit to ground
+80141B	BE-Miko: invalid signal
 801422	Internal control unit fault
-E2C40B	K-CAN Bus: Defekt erkannt
+E2C40B	K-CAN Bus: defect detected
 E2C414	K-CAN: Control Module Bus OFF
 E2CBFF	Diag Master COM
 E2D400	Message (0x202, dimming): failure
 E2D401	Message (0x3A0, vehicle condition): failure
-E2D402	Message (0x330,Kilometerstand/Reichweite): failure
-E2D403	Message (0x12F,Klemmen): failure
-E2D405	Message (0x289,Anzeige_LDM_1): failure
-E2D406	Botschaft (0x393,LCD_Helligkeit_Regelung): Ausfall
-E2EC07	Signal (0x202) ungultig empfangen: [Steuerung_Beleuchtung_Schalter]
-E2EC08	Signal (0x330) ungultig empfangen: [Wegstrecke_Kilometer]
-E2EC09	Signal (0x12F) ungultig empfangen: [Status_Fahrzeug_Zustand ]
-E2EC0A	Signal (0x12F) ungultig empfangen: [Status_Klemme]
-E2EC0B	Signal (0x273) ungultig empfangen: [Sender_Konfiguration_Profil_Drehgeber_Front_Infotainment ]
-E2EC0C	Signal (0x273) ungultig empfangen: [Option_Konfiguration_Profil_Drehgeber_Front_Infotainment ]
-E2EC0D	Signal (0x273) ungultig empfangen: [Empfanger_Konfiguration_Profil_Drehgeber_Front_Infotainment ]
-E2EC0E	Signal (0x273) ungultig empfangen: [Sequenznummer_Konfiguration_Profil_Drehgeber_Front_Infotainment ]
-E2EC0F	Signal (0x273) ungultig empfangen: [Maximal_Anzahl_Raste_Profil_Drehgeber_Front_Infotainment ]
-E2EC11	Signal (0x273) ungultig empfangen: [Start_Position_Profil_Drehgeber_Front_Infotainment ]
-E2EC13	Signal (0x273) ungultig empfangen: [Sensorverbund_Konfiguration_Profil_Drehgeber_Front_Infotainment ]
-E2EC15	Signal (0x580,ID2 = 152) ungultig empfangen: [Sender_Setzen_Teilnehmer_Bedienelement]
-E2EC16	Signal (0x580,ID2 = 152) ungultig empfangen: [Empfanger_Setzen_Teilnehmer_Bedienelement]
-E2EC17	Signal (0x580,ID2 = 152) ungultig empfangen: [Teilnehmer_Setzen_Teilnehmer_Bedienelement]
-E2EC18	Signal (0x580,ID2 = 152) ungultig empfangen: [Sensorverbund_Setzen_Teilnehmer_Bedienelement]
-E2EC19	Signal (0x580,ID2 = 152) ungultig empfangen: [Sensor_Setzen_Teilnehmer_Bedienelement]
-E2EC1A	Signal (0x39F) ungultig empfangen: Steuerung_LED_Funktion_Parken
-E2EC1B	Signal (0x393) ungultig empfangen: Ziel_LCD_Leuchtdichte
-E2EC1C	Signal (0x393) ungultig empfangen: Dampfung_LCD_Leuchtdichte
-E2EC1D	Signal (0x289) ungultig empfangen: Anzeige_LDM_1
-E2EC1E	Signal (0x580,ID2 = 156) ungultig empfangen: [Sender_Konfiguration_Profil_Drehgeber_Anwender]
-E2EC1F	Signal (0x580,ID2 = 156) ungultig empfangen: [Option_Konfiguration_Profil_Drehgeber_Anwender ]
-E2EC20	Signal (0x580,ID2 = 156) ungultig empfangen: [Empfanger_Konfiguration_Profil_Drehgeber_Anwender]
-E2EC21	Signal (0x580,ID2 = 156) ungultig empfangen: [Sensorverbund_Konfiguration_Profil_Drehgeber_Anwender ]
-E2EC22	Signal (0x580,ID2 = 156) ungultig empfangen: [Start_Position_Profil_Drehgeber_Anwender]
-E2EC23	Signal (0x580,ID2 = 156) ungultig empfangen: [Handle_Konfiguration_Profil_Drehgeber_Anwender]
-E2EC24	Signal (0x580,ID2 = 152) ungultig empfangen: [Handle_Setzen_Teilnehmer_Bedienelement]
+E2D402	Message (0x330,mileage/range, Kilometerstand/Reichweite): failure
+E2D403	Message (0x12F,terminals, Klemmen): failure
+E2D405	Message (0x289,LDM display 1, Anzeige_LDM_1): failure
+E2D406	Message (0x393,LCD brightness control, LCD_Helligkeit_Regelung): failure
+E2EC07	Invalid signal (0x202) received: [switch lighting control, Steuerung_Beleuchtung_Schalter]
+E2EC08	Invalid signal (0x330) received: [distance travelled in kilometres, Wegstrecke_Kilometer]
+E2EC09	Invalid signal (0x12F) received: [vehicle condition status, Status_Fahrzeug_Zustand ]
+E2EC0A	Invalid signal (0x12F) received: [terminal status, Status_Klemme]
+E2EC0B	Invalid signal (0x273) received: [front infotainment rotary encoder profile configuration transmitter, Sender_Konfiguration_Profil_Drehgeber_Front_Infotainment ]
+E2EC0C	Invalid signal (0x273) received: [front infotainment rotary encoder profile configuration option, Option_Konfiguration_Profil_Drehgeber_Front_Infotainment ]
+E2EC0D	Invalid signal (0x273) received: [front infotainment rotary encoder profile configuration receiver, Empfanger_Konfiguration_Profil_Drehgeber_Front_Infotainment ]
+E2EC0E	Invalid signal (0x273) received: [front infotainment rotary encoder profile configuration sequence number, Sequenznummer_Konfiguration_Profil_Drehgeber_Front_Infotainment ]
+E2EC0F	Invalid signal (0x273) received: [maximum number of detents front infotainment rotary encoder profile, Maximal_Anzahl_Raste_Profil_Drehgeber_Front_Infotainment ]
+E2EC11	Invalid signal (0x273) received: [front infotainment rotary encoder profile start position, Start_Position_Profil_Drehgeber_Front_Infotainment ]
+E2EC13	Invalid signal (0x273) received: [front infotainment rotary encoder profile configuration sensor group, Sensorverbund_Konfiguration_Profil_Drehgeber_Front_Infotainment ]
+E2EC15	Signal (0x580,ID2 = 152) invalid received: [control element participant setting transmitter, Sender_Setzen_Teilnehmer_Bedienelement]
+E2EC16	Signal (0x580,ID2 = 152) invalid received: [control element participant setting receiver, Empfanger_Setzen_Teilnehmer_Bedienelement]
+E2EC17	Signal (0x580,ID2 = 152) invalid received: [control element participant setting participant, Teilnehmer_Setzen_Teilnehmer_Bedienelement]
+E2EC18	Signal (0x580,ID2 = 152) invalid received: [control element participant setting sensor group, Sensorverbund_Setzen_Teilnehmer_Bedienelement]
+E2EC19	Signal (0x580,ID2 = 152) invalid received: [control element participant setting sensor, Sensor_Setzen_Teilnehmer_Bedienelement]
+E2EC1A	Invalid signal (0x39F) received: parking function LED control, Steuerung_LED_Funktion_Parken
+E2EC1B	Invalid signal (0x393) received: target LCD luminance, Ziel_LCD_Leuchtdichte
+E2EC1C	Invalid signal (0x393) received: LCD luminance damping, Dampfung_LCD_Leuchtdichte
+E2EC1D	Invalid signal (0x289) received: LDM display 1, Anzeige_LDM_1
+E2EC1E	Signal (0x580,ID2 = 156) invalid received: [user rotary encoder profile configuration transmitter, Sender_Konfiguration_Profil_Drehgeber_Anwender]
+E2EC1F	Signal (0x580,ID2 = 156) invalid received: [user rotary encoder profile configuration option, Option_Konfiguration_Profil_Drehgeber_Anwender ]
+E2EC20	Signal (0x580,ID2 = 156) invalid received: [user rotary encoder profile configuration receiver, Empfanger_Konfiguration_Profil_Drehgeber_Anwender]
+E2EC21	Signal (0x580,ID2 = 156) invalid received: [user rotary encoder profile configuration sensor group, Sensorverbund_Konfiguration_Profil_Drehgeber_Anwender ]
+E2EC22	Signal (0x580,ID2 = 156) invalid received: [user rotary encoder profile start position, Start_Position_Profil_Drehgeber_Anwender]
+E2EC23	Signal (0x580,ID2 = 156) invalid received: [user rotary encoder profile configuration handle, Handle_Konfiguration_Profil_Drehgeber_Anwender]
+E2EC24	Signal (0x580,ID2 = 152) invalid received: [control element participant setting handle, Handle_Setzen_Teilnehmer_Bedienelement]
 FFFFFF	Unknown fault location

@@ -28,12 +28,12 @@
 00AB89	TV_R not calibrated
 00AB8A	TV_L not calibrated
 00AB8B	RV not calibrated
-00AB8C	ECU: DSP SDRAM defect
+00AB8C	ECU: DSP SDRAM defective
 00AB8D	ECU: DSP programming error
 00AB8E	ECU: Flash module DSP do not match
 00AB8F	ECU temperature
 00AB90	ECU of internal voltage error
-00AB91	ECU host RAM defect
+00AB91	ECU host RAM defective
 00AB92	camera error, TV_R
 00AB93	camera error, TV_L
 00AB94	camera error, SV_R

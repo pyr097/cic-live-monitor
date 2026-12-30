@@ -22,77 +22,77 @@
 00953D	Timeout ID 21H (SSBF)
 00953E	Timeout ID 22H (SSH)
 00953F	Timeout ID 71H (SIM)
-009540	Coding data Checksum error
+009540	Coding data checksum error
 009541	Stack overflow
-009542	Pre-Drive-Check_3 : to few telegrams
+009542	Pre-Drive-Check_3 : too few telegrams
 009543	Pre-Drive-Check_3 : Data error in telegrams
 009544	Pre-Drive-Check_3 : Transfer error
-009545	unplausible crash severity
-009546	Short circuit or Interruption H/L-Side-Switch detonation circuit1
-009547	Short circuit detonation circuit1 to Ground
-009548	Short circuit detonation circuit1 to Plus
-009549	Resistor detonation pill detonation circuit1 to few
-00954A	Resistor detonation pill detonation circuit1 to big
-00954B	Resistor detonation pill detonation circuit1 not measured
-00954C	Interruption detonation circuit1
-00954D	Voltage detonation circuit1 n.i.O.
-00954E	Detonation capacity detonation circuit1 n.i.O.
-00954F	Coding/Configuration detonation circuit1 dissonant
-009550	Interruption Discharge circuit detonation circuit1
-009551	Short circuit or Interruption H/L-Side-Switch detonation circuit2
-009552	Short circuit detonation circuit2 to Ground
-009553	Short circuit detonation circuit2 to Plus
-009554	Resistor detonation pill detonation circuit2 to few
-009555	Resistor detonation pill detonation circuit2 to big
-009556	Resistor detonation pill detonation circuit2 not measured
-009557	Interruption detonation circuit2
-009558	Voltage detonation circuit2 n.i.O.
-009559	Detonation capacity detonation circuit2 n.i.O.
-00955A	Coding/Configuration detonation circuit2 dissonant
-00955B	Interruption Discharge circuit detonation circuit2
-00955C	Short circuit or Interruption H/L-Side-Switch detonation circuit3
-00955D	Short circuit detonation circuit3 to Ground
-00955E	Short circuit detonation circuit3 to Plus
-00955F	Resistor detonation pill detonation circuit3 to few
-009560	Resistor detonation pill detonation circuit3 to big
-009561	Resistor detonation pill detonation circuit3 not measured
-009562	Interruption detonation circuit3
-009563	Voltage detonation circuit3 n.i.O.
-009564	Detonation capacity detonation circuit3 n.i.O.
-009565	Coding/Configuration detonation circuit3 dissonant
-009566	Interruption Discharge circuit detonation circuit3
-009567	Short circuit or Interruption H/L-Side-Switch detonation circuit4
-009568	Short circuit detonation circuit4 to Ground
-009569	Short circuit detonation circuit4 to Plus
-00956A	Resistor detonation pill detonation circuit4 to few
-00956B	Resistor detonation pill detonation circuit4 to big
-00956C	Resistor detonation pill detonation circuit4 not measured
-00956D	Interruption detonation circuit4
-00956E	Voltage detonation circuit4 n.i.O.
-00956F	Detonation capacity detonation circuit4 n.i.O.
-009570	Coding/Configuration detonation circuit4 dissonant
-009571	Interruption Discharge circuit detonation circuit4
+009545	implausible crash severity
+009546	Short circuit or open circuit H/L-Side-Switch ignition circuit1
+009547	Short circuit ignition circuit1 to Ground
+009548	Short circuit ignition circuit1 to Plus
+009549	Resistor igniter, ignition circuit1 too low
+00954A	Resistor igniter, ignition circuit1 too high
+00954B	Resistor igniter, ignition circuit1 not measured
+00954C	Interruption ignition circuit1
+00954D	Voltage ignition circuit1 n.i.O.
+00954E	Ignition capacity ignition circuit1 n.i.O.
+00954F	Coding/Configuration ignition circuit1 inconsistent
+009550	Interruption Discharge circuit ignition circuit1
+009551	Short circuit or open circuit H/L-Side-Switch ignition circuit2
+009552	Short circuit ignition circuit2 to Ground
+009553	Short circuit ignition circuit2 to Plus
+009554	Resistor igniter, ignition circuit2 too low
+009555	Resistor igniter, ignition circuit2 too high
+009556	Resistor igniter, ignition circuit2 not measured
+009557	Interruption ignition circuit2
+009558	Voltage ignition circuit2 n.i.O.
+009559	Ignition capacity ignition circuit2 n.i.O.
+00955A	Coding/Configuration ignition circuit2 inconsistent
+00955B	Interruption Discharge circuit ignition circuit2
+00955C	Short circuit or open circuit H/L-Side-Switch ignition circuit3
+00955D	Short circuit ignition circuit3 to Ground
+00955E	Short circuit ignition circuit3 to Plus
+00955F	Resistor igniter, ignition circuit3 too low
+009560	Resistor igniter, ignition circuit3 too high
+009561	Resistor igniter, ignition circuit3 not measured
+009562	Interruption ignition circuit3
+009563	Voltage ignition circuit3 n.i.O.
+009564	Ignition capacity ignition circuit3 n.i.O.
+009565	Coding/Configuration ignition circuit3 inconsistent
+009566	Interruption Discharge circuit ignition circuit3
+009567	Short circuit or open circuit H/L-Side-Switch ignition circuit4
+009568	Short circuit ignition circuit4 to Ground
+009569	Short circuit ignition circuit4 to Plus
+00956A	Resistor igniter, ignition circuit4 too low
+00956B	Resistor igniter, ignition circuit4 too high
+00956C	Resistor igniter, ignition circuit4 not measured
+00956D	Interruption ignition circuit4
+00956E	Voltage ignition circuit4 n.i.O.
+00956F	Ignition capacity ignition circuit4 n.i.O.
+009570	Coding/Configuration ignition circuit4 inconsistent
+009571	Interruption Discharge circuit ignition circuit4
 009572	Error in alarm path
-009573	Error Acceleration sensor:Offset to big (x-direction)
-009574	Error Acceleration sensor:Self check value to big (x-direction)
-009575	Error Acceleration sensor:Self check value to few (x-direction)
-009576	Error Acceleration sensor:Offset to big (y-direction)
-009577	Error Acceleration sensor:Self check value to big (y-direction)
-009578	Error Acceleration sensor:Self check value to few (y-direction)
+009573	Error Acceleration sensor:Offset too high (x-direction)
+009574	Error Acceleration sensor:Self check value too high (x-direction)
+009575	Error Acceleration sensor:Self check value too low (x-direction)
+009576	Error Acceleration sensor:Offset too high (y-direction)
+009577	Error Acceleration sensor:Self check value too high (y-direction)
+009578	Error Acceleration sensor:Self check value too low (y-direction)
 009579	Status error Acceleration sensor (y-direction)
 00957A	Algorithm-parameter inconsistent
 00957B	EAM-parameter inconsistent
-00957C	Detonation activated
+00957C	Ignition activated
 00957D	COP-Watchdog faulty
-009589	Short circuit or Interruption Low side switch detonation circuit1
-00958A	Short circuit or Interruption High side switch detonation circuit1
-00958B	Short circuit or Interruption Low side switch detonation circuit2
-00958C	Short circuit or Interruption High side switch detonation circuit2
-00958D	Short circuit or Interruption Low side switch detonation circuit3
-00958E	Short circuit or Interruption High side switch detonation circuit3
-00958F	Short circuit or Interruption Low side switch detonation circuit4
-009590	Short circuit or Interruption High side switch detonation circuit4
-009591	Communication with detonation-IC disturbed
+009589	Short circuit or open circuit Low side switch ignition circuit1
+00958A	Short circuit or open circuit High side switch ignition circuit1
+00958B	Short circuit or open circuit Low side switch ignition circuit2
+00958C	Short circuit or open circuit High side switch ignition circuit2
+00958D	Short circuit or open circuit Low side switch ignition circuit3
+00958E	Short circuit or open circuit High side switch ignition circuit3
+00958F	Short circuit or open circuit Low side switch ignition circuit4
+009590	Short circuit or open circuit High side switch ignition circuit4
+009591	Communication with ignition-IC disturbed
 009592	Voltage control ASE lower limiting value below target
 009593	Voltage control ASE upper limiting value exceeded
 009594	Energy saving mode active

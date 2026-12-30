@@ -1,5 +1,5 @@
-021800	SC-Fehler Verlassen des Operation Mode Normal Energiesparmode aktiv
-02FF18	SC-Fehler Auslosen Aktive Fehlermeldung Test Applikations-Fehlercodes durchgefuhrt
+021800	SC fault leaving of the operation mode Normal energy saving mode active
+02FF18	SC fault trigger active fault message test application fault codes carried out
 400001	Electronic pressure control valve 1 short circuit to ground
 400002	Electronic pressure control valve 1 short circuit to positive
 400003	Electronic pressure control valve 1 open circuit
@@ -7,7 +7,7 @@
 400005	Electronic pressure control valve 1 current too low
 400006	Electronic pressure control valve 1 short circuit to ground or open circuit
 400009	Electronic pressure control valve 1 faulty freewheeling diode
-40000A	Endstufenansteuerung Strom zu Gross von Atic80 zu Prozessor
+40000A	Output stage activation current too high from Atic80 to processor
 400011	Electronic pressure control valve 2 short circuit to ground
 400012	Electronic pressure control valve 2 short circuit to positive
 400013	Electronic pressure control valve 2 open circuit
@@ -50,12 +50,12 @@
 400065	Electronic pressure control valve 7 current too low
 400066	Electronic pressure control valve 7 short circuit to ground or open circuit
 400069	Electronic pressure control valve 7 faulty freewheeling diode
-400112	Magnetventil 2 defekt Kurzschluss nach Plus
-400116	Magnetventil 2 defekt Kurzschluss nach Masse oder Unterbrechung
-400122	Parksperrenhaltemagnet defekt Kurzschluss nach Plus
-400126	Parksperrenhaltemagnet defekt Kurzschluss nach Masse oder Unterbrechung
-400201	Wandleruberbruckungskupplung: Schlupf zu gross
-400301	Ubersetzungsuberwachung Symptom Ganguberwachung unplausibel
+400112	Solenoid valve 2 defective short circuit to positive
+400116	Solenoid valve 2 defective short circuit to ground or open circuit
+400122	Parking lock holding solenoid defective short circuit to positive
+400126	Parking lock holding solenoid defective short circuit to ground or open circuit
+400201	Torque converter lockup clutch: slip too large
+400301	Gear ratio monitoring Symptom gear monitoring implausible
 400311	Transmission ratio monitoring shift 1-2 implausible
 400321	Transmission ratio monitoring shift 2-3 implausible
 400331	Transmission ratio monitoring shift 3-4 implausible
@@ -70,198 +70,198 @@
 4003C1	Transmission ratio monitoring shift 5-3 implausible
 4003D1	Transmission ratio monitoring shift 4-2 implausible
 4003E1	Transmission ratio monitoring shift 3-1 implausible
-4003F1	Ubersetzungsuberwachung Symptom Schaltungsuberwachung unplausibel
-400401	Ubersetzungsuberwachung Kupplung A unplausibel
-400411	Ubersetzungsuberwachung Kupplung B unplausibel
-400421	Ubersetzungsuberwachung Kupplung C unplausibel
-400431	Ubersetzungsuberwachung Kupplung D unplausibel
-400441	Ubersetzungsuberwachung Kupplung E unplausibel
-400451	Ubersetzungsuberwachung Kupplungen A-B unplausibel
-400461	Ubersetzungsuberwachung Kupplungen A-C unplausibel
-400471	Ubersetzungsuberwachung Kupplungen A-D unplausibel
-400481	Ubersetzungsuberwachung Kupplungen A-E unplausibel
-400491	Ubersetzungsuberwachung Kupplungen B-D unplausibel
-4004A1	Ubersetzungsuberwachung Kupplungen B-E unplausibel
-4004B1	Ubersetzungsuberwachung Kupplungen C-E unplausibel
-400501	Mindestspannung EGS unterschritten (<7V) unplausibel
-400511	EGS-Versorgungsspannung zu klein (7...9V) unplausibel
-400521	EGS-Versorgungsspannung zu gross (>16V) unplausibel
-400531	Aktuator-Versorgungsspannung fehlerhaft Kurzschluss nach Masse
-400532	Aktuator-Versorgungsspannung fehlerhaft Kurzschluss nach Plus
-400533	Aktuator-Versorgungsspannung fehlerhaft Leitungsunterbrechung
-400544	Sensor-Versorgungsspannung: zu gross
-400545	Sensor-Versorgungsspannung: zu klein
+4003F1	Gear ratio monitoring Symptom shift monitoring implausible
+400401	Gear ratio monitoring clutch A implausible
+400411	Gear ratio monitoring clutch B implausible
+400421	Gear ratio monitoring clutch C implausible
+400431	Gear ratio monitoring clutch D implausible
+400441	Gear ratio monitoring clutch E implausible
+400451	Gear ratio monitoring clutches A-B implausible
+400461	Gear ratio monitoring clutches A-C implausible
+400471	Gear ratio monitoring clutches A-D implausible
+400481	Gear ratio monitoring clutches A-E implausible
+400491	Gear ratio monitoring clutches B-D implausible
+4004A1	Gear ratio monitoring clutches B-E implausible
+4004B1	Gear ratio monitoring clutches C-E implausible
+400501	Minimum voltage EGS below limit (<7V) implausible
+400511	EGS supply voltage too low (7...9V) implausible
+400521	EGS supply voltage too high (>16V) implausible
+400531	Actuator supply voltage faulty short circuit to ground
+400532	Actuator supply voltage faulty short circuit to positive
+400533	Actuator supply voltage faulty open circuit
+400544	Sensor supply voltage: too large
+400545	Sensor supply voltage: too small
 400602	Output speed sensor: short circuit to positive
-400604	Abtriebsdrehzahlsensor: Wert zu gross
+400604	Output speed sensor: value too large
 400606	Output speed sensor: short circuit to ground or open circuit
-400607	Abtriebsdrehzahlsensor: Zustand nicht moglich
-400611	Abtriebsdrehzahlsensor: negativer Signalgradient zu gross
+400607	Output speed sensor: state not possible
+400611	Output speed sensor: negative signal gradient too large
 400622	Turbine speed sensor: short circuit to positive
-400624	Turbinendrehzahlsensor: Wert zu gross
-400625	Turbinendrehzahlsensor: Wert zu klein
+400624	Turbine speed sensor: value too large
+400625	Turbine speed sensor: value too small
 400626	Turbine speed sensor: short circuit to ground or open circuit
-400627	Turbinendrehzahlsensor: Zustand nicht moglich
-400633	Positionssensor: unplausibel
-400634	Positionssensor: Zwischenposition
-400635	Positionssensor: Leitung L3 defekt
-400636	Positionssensor: Leitung L4 defekt
+400627	Turbine speed sensor: state not possible
+400633	Position sensor: implausible
+400634	Position sensor: intermediate position
+400635	Position sensor: line L3 defective
+400636	Position sensor: line L4 defective
 400641	Parking lock: inserted incorrectly
 400651	Parking lock: deployed incorrectly
 400652	Parking lock: deployed incorrectly after timer expired
-400671	Positionsventil: offen verklemmt
-400701	Defekter Getriebeoltemperatursensor Kurzschluss nach Masse
-400704	Defekter Getriebeoltemperatursensor Unzulassiger Temperatursprung
-400705	Defekter Getriebeoltemperatursensor Plausibilitat - zwischen Tempsensoren
-400706	Defekter Getriebeoltemperatursensor Abweichung zu Temperatursensor Steuergerat
-400707	Defekter Getriebeoltemperatursensor Kurzschluss nach Plus/Unterbrechung
-400717	Substrattemperatursensor: unzulassiger Temperatursprung
+400671	Position valve: open jammed
+400701	Defective transmission oil temperature sensor short circuit to ground
+400704	Defective transmission oil temperature sensor impermissible temperature jump
+400705	Defective transmission oil temperature sensor plausibility - between temperature sensors
+400706	Defective transmission oil temperature sensor deviation from temperature sensor control unit
+400707	Defective transmission oil temperature sensor short circuit to positive/open circuit
+400717	Substrate temperature sensor: impermissible temperature jump
 400718	Substrate temperature sensor: limit value exceeded
 400719	Substrate temperature sensor: implausible
 400721	Substrate temperature sensor: overtemperature
-400801	SBW Infozahler: Auto-P bei Fahrzeugverlassen
-400811	SBW Infozahler: Hilferuf von DSC oder EMF in Getriebeposition N
-400812	SBW Infozahler: Hilferuf von DSC oder EMF in Getriebeposition R/D
-400906	Getriebesteuerung: interner Fehler (Watchdog) Endstufenkontroller gestort
-400907	Getriebesteuerung: interner Fehler (Watchdog) Timing fehlerhaft
-400908	Getriebesteuerung: interner Fehler (Watchdog) Fehler im Abschaltpfad
-400909	Getriebesteuerung: interner Fehler (Watchdog) SG-interne Uberwachungseinheit gestort
-40090A	Getriebesteuerung: interner Fehler (Watchdog) RAM-Fehler im Microcontroller
-40090B	Getriebesteuerung: interner Fehler (Watchdog) ROM-Fehler im Microcontroller
-400911	Getriebesteuerung: interner Fehler (EPROM/FLASH) Prufsumme falsch
-400921	Getriebesteuerung: interner Fehler (EEPROM) unplausibel
-400941	Reset im Modul des SW-Zulieferers aufgrund von Unterspannung
-400951	Reset im Modul des SW-Zulieferers aufgrund einer inneren Ausnahmebedingung
-400953	Reset im Modul des SW-Zulieferers durch die Programmablaufkontrolle
-400954	Reset im Modul des SW-Zulieferers durch die Komplementuberwachung
-400955	Reset im Modul des SW-Zulieferers durch Unterspannung in Initialisierung
-400956	Reset im Modul des SW-Zulieferers durch Unterspannung im Betrieb bzw. Notlauf
-400957	Reset im Modul des SW-Zulieferers durch Unterspannung im Standby
-400958	Reset im Modul des SW-Zulieferers durch Watchdog Zahler
-400959	Reset im Modul des SW-Zulieferer, aufgrund fehlender Quelle von HALT_SYSTEM
-40095A	Reset im Modul des SW-Zulieferer, verursacht durch Monitoring Unit
-40095B	Reset im Modul des SW-Zulieferer, da Timeout nicht getoggelt werden kann
-40095C	Reset im Modul des SW-Zulieferer, durch Fehler wahrend I/O Treiber Initialisierung
-40095D	Reset im Modul des SW-Zulieferer, durch Unterbrechungsroutine des LIN
-40095E	Reset im Modul des SW-Zulieferer, Fehler des CBSW falscher Modus Sprung vom ASW
-400961	Reset im ZF SW-Teil Abweichung von Signal und Komplement
-400962	Reset im ZF SW-Teil SAB
-400963	Reset im ZF SW-Teil Watchdog Zahler
-400964	Reset im ZF SW-Teil Unterspannung in Init
-400965	Reset im ZF SW-Teil Unterspannung in Betrieb bzw. Notlauf
-400966	Reset im ZF SW-Teil Unterspannung in Standby
-400971	Getriebesteuerung: interner Fehler (E-Schaltung, Uberwachungsebene 2) Plausibilitat
-400973	Getriebesteuerung: interner Fehler (E-Schaltung, Uberwachungsebene 2) Gangeinlegen ohne Fahrerwunsch
-400974	Getriebesteuerung: interner Fehler (E-Schaltung, Uberwachungsebene 2) Fahrerwunsch nicht umgesetzt
-400975	Getriebesteuerung: interner Fehler (E-Schaltung, Uberwachungsebene 2) Positionsanzeige in Kombi entspricht nicht realer Position
-400976	Getriebesteuerung: interner Fehler (E-Schaltung, Uberwachungsebene 2) Parametrierung Ebene1 und 2 unterschiedlich
-400981	Getriebesteuerung: interner Fehler (Positiver Motoreingriff, Uberwachungsebene 2) Komplementuberwachung der Fahrsoftware fehlgeschlagen
-400982	Getriebesteuerung: interner Fehler (Positiver Motoreingriff, Uberwachungsebene 2) Komplementuberwachung der Signaluberwachung fehlgeschlagen
-400991	Aktuatoransteuerung entspricht nicht Fahrerwunsch, Geschwindigkeit grosser Schwellwert Storungszahler 14 grosser Schwellwert
-400992	Aktuatoransteuerung entspricht nicht Fahrerwunsch, Geschwindigkeit grosser Schwellwert Storungszahler 6 grosser Schwellwert
-400993	Aktuatoransteuerung entspricht nicht Fahrerwunsch, Geschwindigkeit grosser Schwellwert Storungszahler 1 grosser Schwellwert
-400994	Aktuatoransteuerung entspricht nicht Fahrerwunsch, Geschwindigkeit grosser Schwellwert Storungszahler 2/3 grosser Schwellwert
-400995	Aktuatoransteuerung entspricht nicht Fahrerwunsch, Geschwindigkeit grosser Schwellwert Storungszahler 3/4 grosser Schwellwert
-400996	Aktuatoransteuerung entspricht nicht Fahrerwunsch, Geschwindigkeit grosser Schwellwert Storungszahler 4/5 grosser Schwellwert
-4009A1	Funktionalitat von Hotmode Stufe 1 ausgelost Auslosung Hotmode
-4009A2	Anzeige fur Hotmode Stufe 1 ausgelost Auslosung Hotmode Anzeige
-4009A3	Funktionalitat von Hotmode Stufe 2 ausgelost Auslosung Hotmode
-4009A4	Funktionalitat von Hotmode Stufe 3 ausgelost Auslosung Hotmode
-4009A5	Anzeige fur Hotmode Stufe 2 ausgelost Auslosung Hotmode Anzeige
-4009C2	Fehler in der LEVEL2 Berechnung der Anzeige in SW-Modul2
-4009C3	Ruckgelesenes Signal auf PT-CAN: Positionsanzeige fehlerhaft
-4009C4	Ruckgelesenes Signal auf PT-CAN2: Positionsanzeige fehlerhaft
-4009D1	Ruckgelesenes CAN-Signal fehlerhaft A-CAN
-4009D2	Ruckgelesenes CAN-Signal fehlerhaft FA-CAN
-4009E1	Schnittstelle DDE/DME (Momentenanforderung, FA-CAN): Signal ungultig
-4009E2	Schnittstelle DDE/DME (Momentenanforderung, A-CAN): Signal ungultig
-4009F1	Fehler in Berechnung des Pumpenmomentes Fehlerflag von HPSYS
-4009F2	Fehler in Berechnung des Pumpenmomentes Fehlerflag der Level2-Uberwachung
-401001	Getriebesteuerung: interner Fehler (Watchdog) SPI-Kommunikation fehlerhaft
-401011	Kollision Ersatzmassnahmen gleicher Prioritat Prioritatsklasse 3
-401012	Kollision Ersatzmassnahmen gleicher Prioritat Prioritatsklasse 2
-401014	Unerlaubte Stromvorgabe in Notlauf
-401021	Durch RAM verursachter interner Fehler in der Getriebesteuerung
-401031	Bedingung fur Flashen nicht erfullt, da Getriebe nicht in P oder N
-401032	Bedingung fur Flashen nicht erfullt, da KL15 aus
-401033	Bedingung fur Flashen nicht erfullt, da Fahrzeuggeschwindigkeit oder Abtrieb > Schwelle
-401034	Bedingung fur Flashen nicht erfullt, aufgrund Flashverriegelung durch EWS
-401035	Bedingung fur Flashen nicht erfullt, da Verbrennungsmotor AN
-401061	EWS: Uberlistungsversuch
-401071	Positionsanforderung von Fahrer wg. aktiver EWS zuruckgewiesen Zuruckweisung Allgemein
+400801	SBW info counter: Auto-P when leaving vehicle
+400811	SBW info counter: call for help from DSC or EMF in transmission position N
+400812	SBW info counter: call for help from DSC or EMF in transmission position R/D
+400906	Transmission control: internal fault (Watchdog) output stage controller faulty
+400907	Transmission control: internal fault (Watchdog) Timing faulty
+400908	Transmission control: internal fault (Watchdog) fault in shutdown path
+400909	Transmission control: internal fault (Watchdog) SG-internal monitoring unit faulty
+40090A	Transmission control: internal fault (Watchdog) RAM fault in microcontroller
+40090B	Transmission control: internal fault (Watchdog) ROM fault in microcontroller
+400911	Transmission control: internal fault (EPROM/FLASH) checksum incorrect
+400921	Transmission control: internal fault (EEPROM) implausible
+400941	Reset in module of the supplier's SW due to undervoltage
+400951	Reset in module of the supplier's SW due to an internal exception condition
+400953	Reset in module of the supplier's SW by the program sequence check
+400954	Reset in module of the supplier's SW by the complement monitoring
+400955	Reset in module of the supplier's SW due to undervoltage in initialisation
+400956	Reset in module of the supplier's SW due to undervoltage in operation or limp home mode
+400957	Reset in module of the supplier's SW due to undervoltage in standby
+400958	Reset in module of the supplier's SW by watchdog counter
+400959	Reset in module of the supplier's SW, due to missing source of HALT_SYSTEM
+40095A	Reset in module of the supplier's SW, caused by monitoring unit
+40095B	Reset in module of the supplier's SW, because timeout cannot be toggled
+40095C	Reset in module of the supplier's SW, by fault during I/O driver initialisation
+40095D	Reset in module of the supplier's SW, by interrupt routine of the LIN
+40095E	Reset in module of the supplier's SW, fault of the CBSW incorrect mode jump from ASW
+400961	Reset in ZF SW part deviation of signal and complement
+400962	Reset in ZF SW part SAB
+400963	Reset in ZF SW part watchdog counter
+400964	Reset in ZF SW part undervoltage in init
+400965	Reset in ZF SW part undervoltage in operation or limp home mode
+400966	Reset in ZF SW part undervoltage in standby
+400971	Transmission control: internal fault (electric circuit, monitoring level 2) plausibility
+400973	Transmission control: internal fault (electric circuit, monitoring level 2) gear engagement without driver request
+400974	Transmission control: internal fault (electric circuit, monitoring level 2) driver request not implemented
+400975	Transmission control: internal fault (electric circuit, monitoring level 2) position indicator in instrument cluster does not correspond to real position
+400976	Transmission control: internal fault (electric circuit, monitoring level 2) parameterisation level1 and 2 different
+400981	Transmission control: internal fault (positive engine intervention, monitoring level 2) complement monitoring of the driving software failed
+400982	Transmission control: internal fault (positive engine intervention, monitoring level 2) complement monitoring of the signal monitoring failed
+400991	Actuator activation does not match driver request, speed greater than threshold, fault counter 14 greater than threshold
+400992	Actuator activation does not match driver request, speed greater than threshold, fault counter 6 greater than threshold
+400993	Actuator activation does not match driver request, speed greater than threshold, fault counter 1 greater than threshold
+400994	Actuator activation does not match driver request, speed greater than threshold, fault counter 2/3 greater than threshold
+400995	Actuator activation does not match driver request, speed greater than threshold, fault counter 3/4 greater than threshold
+400996	Actuator activation does not match driver request, speed greater than threshold, fault counter 4/5 greater than threshold
+4009A1	Functionality of hot mode stage 1 triggered, hot mode triggering
+4009A2	Display for hot mode stage 1 triggered, hot mode display triggering
+4009A3	Functionality of hot mode stage 2 triggered, hot mode triggering
+4009A4	Functionality of hot mode stage 3 triggered, hot mode triggering
+4009A5	Display for hot mode stage 2 triggered, hot mode display triggering
+4009C2	Fault in the LEVEL2 calculation of the display in SW module2
+4009C3	Read back signal on PT-CAN: position indicator faulty
+4009C4	Read back signal on PT-CAN2: position indicator faulty
+4009D1	Read back CAN signal faulty A-CAN
+4009D2	Read back CAN signal faulty FA-CAN
+4009E1	Interface DDE/DME (torque request, Momentenanforderung, FA-CAN): signal invalid
+4009E2	Interface DDE/DME (torque request, Momentenanforderung, A-CAN): signal invalid
+4009F1	Fault in calculation of pump torque, fault flag of HPSYS
+4009F2	Fault in calculation of pump torque, fault flag of level2 monitoring
+401001	Transmission control: internal fault (Watchdog) SPI communication faulty
+401011	Collision of substitute measures of same priority, priority class 3
+401012	Collision of substitute measures of same priority, priority class 2
+401014	Impermissible current specification in limp home mode
+401021	Internal fault in the transmission control caused by RAM
+401031	Condition for flashing not fulfilled, because transmission not in P or N
+401032	Condition for flashing not fulfilled, because KL15 off
+401033	Condition for flashing not fulfilled, because vehicle speed or output > threshold
+401034	Condition for flashing not fulfilled, due to flash locking by EWS
+401035	Condition for flashing not fulfilled, because combustion engine ON
+401061	EWS: deception attempt
+401071	Position request by driver rejected due to active EWS, general rejection
 401072	Driver position request rejected due to active EWS, rejected by function 1
 401073	Driver position request rejected due to active EWS, rejected by function 2
 401074	Driver position request rejected due to active EWS, rejected by function 3
 401075	Driver position request rejected due to active EWS, rejected by function 4
-401081	PS-Missbrauch Missbrauch erfolgt
-401091	SC-Fehler Timeout Botschaft fur Systemzeit Ausfall Botschaft Relativzeit fur Netzwerkmanagement
-401121	SC-Fehler NVRAM Schreibfehler im nichtfluchtigen Speicher
-401122	SC-Fehler NVRAM Lesefehler im nichtfluchtigen Speicher
-401126	SC-Fehler NVRAM Falsche Konfigurations-ID des nichtfluchtigen Speicher
-401127	SC-Fehler NVRAM Lesefehler alle Daten im nichtfluchtigen Speicher
-401161	Standard Core interner Fehler Codierung Codierung fehlerhaft
-401162	Standard Core interner Fehler Codierung Durchfuhrung Codierung fehlerhaft
-401163	Standard Core interner Fehler Codierung Signatur Codierung fehlerhaft
-401164	Standard Core interner Fehler Codierung Codierung falsches Fahrzeug
-401261	Aktuatoransteuerung und Wahlhebelposition unplausibel, Geschwindigkeit kleiner Schwellwert Storungszahler 14 grosser Schwellwert
-401262	Aktuatoransteuerung und Wahlhebelposition unplausibel, Geschwindigkeit kleiner Schwellwert Storungszahler 6 grosser Schwellwert
-401263	Aktuatoransteuerung und Wahlhebelposition unplausibel, Geschwindigkeit kleiner Schwellwert Storungszahler 1 grosser Schwellwert
-401264	Aktuatoransteuerung und Wahlhebelposition unplausibel, Geschwindigkeit kleiner Schwellwert Storungszahler 2/3 grosser Schwellwert
-401265	Aktuatoransteuerung und Wahlhebelposition unplausibel, Geschwindigkeit kleiner Schwellwert Storungszahler 3/4 grosser Schwellwert
-401266	Aktuatoransteuerung und Wahlhebelposition unplausibel, Geschwindigkeit kleiner Schwellwert Storungszahler 4/5 grosser Schwellwert
-401278	Abtriebsdrehzahlsensor: Wert unplausibel zu Vergleichgrossen Turbine und Rader
-401293	Reset im Modul des SW-Zulieferer
-CF0400	Totalausfall der CAN-Kommunikation durch Leitungsunterbrechung
+401081	PS misuse misuse carried out
+401091	SC fault timeout message for system time failure message relative time, Relativzeit for network management
+401121	SC fault NVRAM write error in non volatile memory
+401122	SC fault NVRAM read error in non volatile memory
+401126	SC fault NVRAM incorrect configuration-ID of the non volatile memory
+401127	SC fault NVRAM read error all data in non volatile memory
+401161	Standard core internal fault coding coding faulty
+401162	Standard core internal fault coding execution coding faulty
+401163	Standard core internal fault coding signature coding faulty
+401164	Standard core internal fault coding coding wrong vehicle
+401261	Actuator activation and selector lever position implausible, speed less than threshold, fault counter 14 greater than threshold
+401262	Actuator activation and selector lever position implausible, speed less than threshold, fault counter 6 greater than threshold
+401263	Actuator activation and selector lever position implausible, speed less than threshold, fault counter 1 greater than threshold
+401264	Actuator activation and selector lever position implausible, speed less than threshold, fault counter 2/3 greater than threshold
+401265	Actuator activation and selector lever position implausible, speed less than threshold, fault counter 3/4 greater than threshold
+401266	Actuator activation and selector lever position implausible, speed less than threshold, fault counter 4/5 greater than threshold
+401278	Output speed sensor: value implausible compared with comparison variables turbine and wheels
+401293	Reset in module of the supplier's SW
+CF0400	Total failure of the CAN communication by open circuit
 CF0403	EGS_EL, FA-CAN: line fault
 CF040A	EGS_EL, FA-CAN: communication error
 CF047F	EGS_EL, A-CAN: line fault
 CF0486	EGS_EL, A-CAN: communication error
-CF0BFF	SC-Fehler Fehlerspeichersperre fur Debug Test Netzwerk-Fehlercodes durchgefuhrt
-CF1401	Message (Drehmoment Kurbelwelle 1, A5) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
-CF1402	Message (Drehmoment Kurbelwelle 1, A5) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) not current
-CF1403	Message (Drehmoment Kurbelwelle 1, A5) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) checksum incorrect
-CF1411	Message (Drehmoment Kurbelwelle 2, A6) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
-CF1412	Message (Drehmoment Kurbelwelle 2, A6) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) not current
-CF1413	Message (Drehmoment Kurbelwelle 2, A6) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) checksum incorrect
-CF1421	Message (Drehmoment Kurbelwelle 3, A7) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
-CF1422	Message (Drehmoment Kurbelwelle 3, A7) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) not current
-CF1423	Message (Drehmoment Kurbelwelle 3, A7) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) checksum incorrect
-CF1431	Botschaft (Daten Antriebsstrang 1, 3FB) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
-CF1441	Botschaft (Daten Antriebsstrang 2, 3F9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
-CF1442	Botschaft (Daten Antriebsstrang 2, 3F9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) nicht aktuell
-CF1443	Botschaft (Daten Antriebsstrang 2, 3F9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) Prufsumme falsch
-CF1451	Botschaft (Winkel Fahrpedal, D9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) fehlt
-CF1452	Botschaft (Winkel Fahrpedal, D9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) nicht aktuell
-CF1453	Botschaft (Winkel Fahrpedal, D9) fur (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) Prufsumme falsch
-CF1461	Message (Diagnose OBD Motor, 397) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
-CF1471	Message (EWS Dienst DME1, 592) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
-CF14B1	Message (wheel torque drive 1, 8F) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) missing
-CF14B2	Message (wheel torque drive 1, 8F) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) not current
-CF14B3	Message (wheel torque drive 1, 8F) for (EGS_EL, A-CAN/FA-CAN) von (DME1, A-CAN/FA-CAN) checksum incorrect
-CF1501	Botschaft-Fehler A-CAN fur (EGS_EL, A-CAN) von (DMEx, A-CAN) fehlt
-CF1502	Botschaft-Fehler A-CAN fur (EGS_EL, A-CAN) von (DMEx, A-CAN) nicht aktuell
-CF1503	Botschaft-Fehler A-CAN fur (EGS_EL, A-CAN) von (DMEx, A-CAN) Prufsumme falsch
-CF1511	Botschaft-Fehler FA-CAN fur (EGS_EL, FA-CAN) von (DMEx, FA-CAN) fehlt
-CF1512	Botschaft-Fehler FA-CAN fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) nicht aktuell
-CF1513	Botschaft-Fehler FA-CAN fur (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) Prufsumme falsch
-CF1521	Message group fault 1 (major consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) missing
-CF1522	Message group fault 1 (major consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) not current
-CF1523	Message group fault 1 (major consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) checksum incorrect
-CF1531	Message group fault 2 (medium consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) missing
-CF1532	Message group fault 2 (medium consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) not current
-CF1533	Message group fault 2 (medium consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) checksum incorrect
-CF1541	Message group fault 3 (minor consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) missing
-CF1542	Message group fault 3 (minor consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) not current
-CF1543	Message group fault 3 (minor consequences) for (EGS_EL, A-CAN/FA-CAN) von (DMEx, A-CAN/FA-CAN) checksum incorrect
-CF1601	Botschaft (Ist Drehzahl Rad ungesichert, 254) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) fehlt
+CF0BFF	SC fault fault memory lock for debug test network fault codes carried out
+CF1401	Message (crankshaft torque 1, Drehmoment Kurbelwelle 1, A5) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) missing
+CF1402	Message (crankshaft torque 1, Drehmoment Kurbelwelle 1, A5) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) not current
+CF1403	Message (crankshaft torque 1, Drehmoment Kurbelwelle 1, A5) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) checksum incorrect
+CF1411	Message (crankshaft torque 2, Drehmoment Kurbelwelle 2, A6) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) missing
+CF1412	Message (crankshaft torque 2, Drehmoment Kurbelwelle 2, A6) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) not current
+CF1413	Message (crankshaft torque 2, Drehmoment Kurbelwelle 2, A6) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) checksum incorrect
+CF1421	Message (crankshaft torque 3, Drehmoment Kurbelwelle 3, A7) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) missing
+CF1422	Message (crankshaft torque 3, Drehmoment Kurbelwelle 3, A7) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) not current
+CF1423	Message (crankshaft torque 3, Drehmoment Kurbelwelle 3, A7) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) checksum incorrect
+CF1431	Message (powertrain data 1, Daten Antriebsstrang 1, 3FB) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) missing
+CF1441	Message (powertrain data 2, Daten Antriebsstrang 2, 3F9) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) missing
+CF1442	Message (powertrain data 2, Daten Antriebsstrang 2, 3F9) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) not current
+CF1443	Message (powertrain data 2, Daten Antriebsstrang 2, 3F9) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) checksum incorrect
+CF1451	Message (accelerator pedal angle, Winkel Fahrpedal, D9) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) missing
+CF1452	Message (accelerator pedal angle, Winkel Fahrpedal, D9) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) not current
+CF1453	Message (accelerator pedal angle, Winkel Fahrpedal, D9) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) checksum incorrect
+CF1461	Message (engine OBD diagnosis, Diagnose OBD Motor, 397) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) missing
+CF1471	Message (EWS service DME1, EWS Dienst DME1, 592) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) missing
+CF14B1	Message (drive wheel torque 1, 8F) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) missing
+CF14B2	Message (drive wheel torque 1, 8F) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) not current
+CF14B3	Message (drive wheel torque 1, 8F) for (EGS_EL, A-CAN/FA-CAN) from (DME1, A-CAN/FA-CAN) checksum incorrect
+CF1501	Message fault A-CAN for (EGS_EL, A-CAN) from (DMEx, A-CAN) missing
+CF1502	Message fault A-CAN for (EGS_EL, A-CAN) from (DMEx, A-CAN) not current
+CF1503	Message fault A-CAN for (EGS_EL, A-CAN) from (DMEx, A-CAN) checksum incorrect
+CF1511	Message fault FA-CAN for (EGS_EL, FA-CAN) from (DMEx, FA-CAN) missing
+CF1512	Message fault FA-CAN for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) not current
+CF1513	Message fault FA-CAN for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) checksum incorrect
+CF1521	Message group fault 1 (major consequences) for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) missing
+CF1522	Message group fault 1 (major consequences) for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) not current
+CF1523	Message group fault 1 (major consequences) for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) checksum incorrect
+CF1531	Message group fault 2 (medium consequences) for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) missing
+CF1532	Message group fault 2 (medium consequences) for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) not current
+CF1533	Message group fault 2 (medium consequences) for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) checksum incorrect
+CF1541	Message group fault 3 (minor consequences) for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) missing
+CF1542	Message group fault 3 (minor consequences) for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) not current
+CF1543	Message group fault 3 (minor consequences) for (EGS_EL, A-CAN/FA-CAN) from (DMEx, A-CAN/FA-CAN) checksum incorrect
+CF1601	Message (actual unsecured wheel speed, Ist Drehzahl Rad ungesichert, 254) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) missing
 CF1611	Message (DSC stabilisation status, 173) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) missing
 CF1612	Message (DSC stabilisation status, 173) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) not current
 CF1613	Message (DSC stabilisation status, 173) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) checksum incorrect
-CF1621	Botschaft (Ist Bremsmoment Summe, EF) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) fehlt
-CF1622	Botschaft (Ist Bremsmoment Summe, EF) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) nicht aktuell
-CF1623	Botschaft (Ist Bremsmoment Summe, EF) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) Prufsumme falsch
-CF1641	Botschaft (Status Fahrzeugstillstand, 2ED) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) fehlt
-CF1642	Botschaft (Status Fahrzeugstillstand, 2ED) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) nicht aktuell
-CF1643	Botschaft (Status Fahrzeugstillstand, 2ED) fur (EGS_EL, FA-CAN) von (DSC_Modul, FA-CAN) Prufsumme falsch
+CF1621	Message (actual total brake torque, Ist Bremsmoment Summe, EF) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) missing
+CF1622	Message (actual total brake torque, Ist Bremsmoment Summe, EF) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) not current
+CF1623	Message (actual total brake torque, Ist Bremsmoment Summe, EF) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) checksum incorrect
+CF1641	Message (vehicle standstill status, Status Fahrzeugstillstand, 2ED) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) missing
+CF1642	Message (vehicle standstill status, Status Fahrzeugstillstand, 2ED) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) not current
+CF1643	Message (vehicle standstill status, Status Fahrzeugstillstand, 2ED) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) checksum incorrect
 CF16B1	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) missing
 CF16B2	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) not current
 CF16B3	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) checksum incorrect
@@ -271,47 +271,47 @@ CF16C3	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (DS
 CF16D1	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) missing
 CF16D2	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) not current
 CF16D3	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (DSC_Modul, FA-CAN) checksum incorrect
-CF1701	Botschaft (alle) fur (EGS_EL, A-CAN/FA-CAN) von (GWS, A-CAN/FA-CAN) fehlt
-CF17A1	Message (gear selector status, 197) for (EGS_EL, A-CAN) von (GWS, A-CAN) fehlt
-CF17A2	Botschaft (Status Gangwahlschalter, 197) fur (EGS_EL, A-CAN) von (GWS, A-CAN) nicht aktuell
-CF17A3	Message (gear selector status, 197) for (EGS_EL, A-CAN) von (GWS, A-CAN) Prufsumme falsch
-CF17B1	Message (gear selector status, 197) for (EGS_EL, FA-CAN) von (GWS, FA-CAN) missing
-CF17B2	Message (gear selector status, 197) for (EGS_EL, FA-CAN) von (GWS, FA-CAN) not current
-CF17B3	Message (gear selector status, 197) for (EGS_EL, FA-CAN) von (GWS, FA-CAN) checksum incorrect
-CF1801	Message (Toleranzabgleich Rad, 375) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
-CF1811	Message (road inclination, 163) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
-CF1812	Message (road inclination, 163) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
-CF1813	Message (road inclination, 163) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
-CF1821	Message (longitudinal acceleration at centre of gravity, 199) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
-CF1822	Message (longitudinal acceleration at centre of gravity, 199) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
-CF1823	Message (longitudinal acceleration at centre of gravity, 199) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
-CF1831	Botschaft (Querbeschleunigung Schwerpunkt, 19A) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) fehlt
-CF1832	Botschaft (Querbeschleunigung Schwerpunkt, 19A) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) nicht aktuell
-CF1833	Botschaft (Querbeschleunigung Schwerpunkt, 19A) fur (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) Prufsumme falsch
-CF1841	Message (driving dynamics switch configuration, 3A7) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
-CF1842	Message (driving dynamics switch configuration, 3A7) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
-CF1843	Message (driving dynamics switch configuration, 3A7) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
-CF1851	Message (vehicle speed, 1A1) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
-CF1852	Message (vehicle speed, 1A1) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
-CF1853	Message (vehicle speed, 1A1) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
-CF1861	Message (vehicle yaw rate, 19F) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
-CF1862	Message (vehicle yaw rate, 19F) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
-CF1863	Message (vehicle yaw rate, 19F) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
-CF1871	Message (vehicle mass/weight, 2E0) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
-CF1872	Message (vehicle mass/weight, 2E0) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
-CF1873	Message (vehicle mass/weight, 2E0) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
-CF18C1	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
-CF18C2	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
-CF18C3	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
-CF18D1	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
-CF18D2	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
-CF18D3	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
-CF18E1	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) missing
-CF18E2	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) not current
-CF18E3	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (ICM_QL, FA-CAN) checksum incorrect
-CF1901	Message (relative time, 328) for (EGS_EL, A-CAN/FA-CAN) von (Kombi, FA-CAN) missing
-CF1911	Botschaft (Aussentemperatur, 2CA) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) fehlt
-CF1921	Botschaft (Status Anzeige Fahrdynamik, 2C5) fur (EGS_EL, FA-CAN) von (Kombi, FA-CAN) fehlt
+CF1701	Message (all) for (EGS_EL, A-CAN/FA-CAN) from (GWS, A-CAN/FA-CAN) missing
+CF17A1	Message (gear selector status, 197) for (EGS_EL, A-CAN) from (GWS, A-CAN) missing
+CF17A2	Message (gear selector switch status, Status Gangwahlschalter, 197) for (EGS_EL, A-CAN) from (GWS, A-CAN) not current
+CF17A3	Message (gear selector status, 197) for (EGS_EL, A-CAN) from (GWS, A-CAN) checksum incorrect
+CF17B1	Message (gear selector status, 197) for (EGS_EL, FA-CAN) from (GWS, FA-CAN) missing
+CF17B2	Message (gear selector status, 197) for (EGS_EL, FA-CAN) from (GWS, FA-CAN) not current
+CF17B3	Message (gear selector status, 197) for (EGS_EL, FA-CAN) from (GWS, FA-CAN) checksum incorrect
+CF1801	Message (wheel tolerance adjustment, Toleranzabgleich Rad, 375) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF1811	Message (road inclination, 163) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF1812	Message (road inclination, 163) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) not current
+CF1813	Message (road inclination, 163) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) checksum incorrect
+CF1821	Message (longitudinal acceleration at centre of gravity, 199) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF1822	Message (longitudinal acceleration at centre of gravity, 199) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) not current
+CF1823	Message (longitudinal acceleration at centre of gravity, 199) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) checksum incorrect
+CF1831	Message (lateral acceleration at centre of gravity, Querbeschleunigung Schwerpunkt, 19A) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF1832	Message (lateral acceleration at centre of gravity, Querbeschleunigung Schwerpunkt, 19A) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) not current
+CF1833	Message (lateral acceleration at centre of gravity, Querbeschleunigung Schwerpunkt, 19A) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) checksum incorrect
+CF1841	Message (driving dynamics switch configuration, 3A7) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF1842	Message (driving dynamics switch configuration, 3A7) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) not current
+CF1843	Message (driving dynamics switch configuration, 3A7) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) checksum incorrect
+CF1851	Message (vehicle speed, 1A1) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF1852	Message (vehicle speed, 1A1) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) not current
+CF1853	Message (vehicle speed, 1A1) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) checksum incorrect
+CF1861	Message (vehicle yaw rate, 19F) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF1862	Message (vehicle yaw rate, 19F) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) not current
+CF1863	Message (vehicle yaw rate, 19F) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) checksum incorrect
+CF1871	Message (vehicle mass/weight, 2E0) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF1872	Message (vehicle mass/weight, 2E0) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) not current
+CF1873	Message (vehicle mass/weight, 2E0) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) checksum incorrect
+CF18C1	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF18C2	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) not current
+CF18C3	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) checksum incorrect
+CF18D1	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF18D2	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) not current
+CF18D3	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) checksum incorrect
+CF18E1	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) missing
+CF18E2	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) not current
+CF18E3	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (ICM_QL, FA-CAN) checksum incorrect
+CF1901	Message (relative time, 328) for (EGS_EL, A-CAN/FA-CAN) from (instrument cluster, FA-CAN) missing
+CF1911	Message (outside temperature, Aussentemperatur, 2CA) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) missing
+CF1921	Message (driving dynamics display status, Status Anzeige Fahrdynamik, 2C5) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) missing
 CF1931	Message (mileage/range, 330) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) missing
 CF19A1	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) missing
 CF19A2	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) not current
@@ -322,40 +322,40 @@ CF19B3	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (in
 CF19C1	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) missing
 CF19C2	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) not current
 CF19C3	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (instrument cluster, FA-CAN) checksum incorrect
-CF2001	Message (terminals, 12F) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) missing
-CF2002	Message (terminals, 12F) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) not current
-CF2003	Message (terminals, 12F) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) checksum incorrect
-CF2011	Botschaft (ZV und Klappenzustand, 2FC) fur (EGS_EL, FA-CAN) von (CAS, FA-CAN) fehlt
-CF2021	Message (vehicle condition, 3A0) for (EGS_EL, FA-CAN) von (JBBF, FA-CAN) missing
-CF2031	Botschaft (EWS Dienst CAS, 5C0) fur (EGS_EL, A-CAN/FA-CAN) von (CAS, A-CAN/FA-CAN) fehlt
-CF20A1	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) missing
-CF20A2	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) not current
-CF20A3	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) checksum incorrect
-CF20B1	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) missing
-CF20B2	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) not current
-CF20B3	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) checksum incorrect
-CF20C1	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) missing
-CF20C2	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) not current
-CF20C3	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) von (CAS, FA-CAN) checksum incorrect
-CF2101	Botschaft (Bedienung Schaltpaddel, 207) fur (EGS_EL, FA-CAN) von (SZL_LWS, FA-CAN) fehlt
-CF2102	Botschaft (Bedienung Schaltpaddel, 207) fur (EGS_EL, FA-CAN) von (SZL_LWS, FA-CAN) nicht aktuell
-CF2103	Botschaft (Bedienung Schaltpaddel, 207) fur (EGS_EL, FA-CAN) von (SZL_LWS, FA-CAN) Prufsumme falsch
-CF2301	Message (seat belt contact and seat occupancy status, 297) for (EGS_EL, FA-CAN) von (ACSM, FA-CAN) missing
-CF2302	Message (seat belt contact and seat occupancy status, 297) for (EGS_EL, FA-CAN) von (ACSM, FA-CAN) not current
-CF2303	Message (seat belt contact and seat occupancy status, 297) for (EGS_EL, FA-CAN) von (ACSM, FA-CAN) checksum incorrect
-CF2501	Message (trailer status, 2E4) for (EGS_EL, FA-CAN) von (AHM, FA-CAN) missing
-CF2C11	Schnittstelle DME (AVL_TORQ_CRSH, 0xA5): Signal ungultig
-CF2C21	Schnittstelle DME (AVL_RPM_ENG_CRSH, 0xA5): Signal ungultig
-CF2CE1	Schnittstelle DME (AVL_ANG_ACPD, 0xD9): Signal ungultig
-CF2E01	Schnittstelle DSC (AVL_BRTORQ_SUM/ST_BRG_DV, 0xEF/0x173): Signal ungultig
-CF2F01	Schnittstelle DSC (AVL_RPM_WHL_FRH/AVL_RPM_WHL_FLH/AVL_RPM_WHL_RRH/AVL_RPM_WHL_RLH, 0x254): Abweichung zu Abtrieb
-CF2F02	Schnittstelle DSC (AVL_RPM_WHL_FRH/AVL_RPM_WHL_FLH/AVL_RPM_WHL_RRH/AVL_RPM_WHL_RLH, 0x254): Signal ungultig
-CF2FA1	Schnittstelle CAS (Turkontakt) (ST_DSW_DRD, 0x2FC): Signal ungultig
-CF3101	Schnittstelle GWS (A-CAN) (OP_GWS_REL/OP_GWS, 0x197): Signal ungultig
-CF3102	Schnittstelle GWS (FA-CAN) (OP_GWS_REL/OP_GWS, 0x197): Signal ungultig
-CF3141	Schnittstelle GWS (OP_GRSS_PK_1_2/OP_GRSS_PK_2_2, 0x197): Signal ungultig
-CF3191	Schnittstelle ACSM (ST_SEAT_OCCU_DR, 0x297): Signal ungultig
-CF31A1	Schnittstelle ACSM (ST_BLTB_SW_DR, 0x297): Signal ungultig
-CF31C1	Zu hohe Motordrehzahl erkannt
-CF3501	Schnittstelle DSC (AVL_BRTORQ_SUM/ST_BRG_DV, 0xEF/0x173): Signal ungultig
+CF2001	Message (terminals, 12F) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) missing
+CF2002	Message (terminals, 12F) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) not current
+CF2003	Message (terminals, 12F) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) checksum incorrect
+CF2011	Message (central locking and door/flap status, ZV und Klappenzustand, 2FC) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) missing
+CF2021	Message (vehicle condition, 3A0) for (EGS_EL, FA-CAN) from (JBBF, FA-CAN) missing
+CF2031	Message (EWS service CAS, EWS Dienst CAS, 5C0) for (EGS_EL, A-CAN/FA-CAN) from (CAS, A-CAN/FA-CAN) missing
+CF20A1	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) missing
+CF20A2	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) not current
+CF20A3	Message group fault 1 (major consequences) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) checksum incorrect
+CF20B1	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) missing
+CF20B2	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) not current
+CF20B3	Message group fault 2 (medium consequences) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) checksum incorrect
+CF20C1	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) missing
+CF20C2	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) not current
+CF20C3	Message group fault 3 (minor consequences) for (EGS_EL, FA-CAN) from (CAS, FA-CAN) checksum incorrect
+CF2101	Message (shift paddle operation, Bedienung Schaltpaddel, 207) for (EGS_EL, FA-CAN) from (SZL_LWS, FA-CAN) missing
+CF2102	Message (shift paddle operation, Bedienung Schaltpaddel, 207) for (EGS_EL, FA-CAN) from (SZL_LWS, FA-CAN) not current
+CF2103	Message (shift paddle operation, Bedienung Schaltpaddel, 207) for (EGS_EL, FA-CAN) from (SZL_LWS, FA-CAN) checksum incorrect
+CF2301	Message (seat belt contact and seat occupancy status, 297) for (EGS_EL, FA-CAN) from (ACSM, FA-CAN) missing
+CF2302	Message (seat belt contact and seat occupancy status, 297) for (EGS_EL, FA-CAN) from (ACSM, FA-CAN) not current
+CF2303	Message (seat belt contact and seat occupancy status, 297) for (EGS_EL, FA-CAN) from (ACSM, FA-CAN) checksum incorrect
+CF2501	Message (trailer status, 2E4) for (EGS_EL, FA-CAN) from (AHM, FA-CAN) missing
+CF2C11	Interface DME (AVL_TORQ_CRSH, 0xA5): signal invalid
+CF2C21	Interface DME (AVL_RPM_ENG_CRSH, 0xA5): signal invalid
+CF2CE1	Interface DME (AVL_ANG_ACPD, 0xD9): signal invalid
+CF2E01	Interface DSC (AVL_BRTORQ_SUM/ST_BRG_DV, 0xEF/0x173): signal invalid
+CF2F01	Interface DSC (AVL_RPM_WHL_FRH/AVL_RPM_WHL_FLH/AVL_RPM_WHL_RRH/AVL_RPM_WHL_RLH, 0x254): deviation from output
+CF2F02	Interface DSC (AVL_RPM_WHL_FRH/AVL_RPM_WHL_FLH/AVL_RPM_WHL_RRH/AVL_RPM_WHL_RLH, 0x254): signal invalid
+CF2FA1	Interface CAS (door contact) (ST_DSW_DRD, 0x2FC): signal invalid
+CF3101	Interface GWS (A-CAN) (OP_GWS_REL/OP_GWS, 0x197): signal invalid
+CF3102	Interface GWS (FA-CAN) (OP_GWS_REL/OP_GWS, 0x197): signal invalid
+CF3141	Interface GWS (OP_GRSS_PK_1_2/OP_GRSS_PK_2_2, 0x197): signal invalid
+CF3191	Interface ACSM (ST_SEAT_OCCU_DR, 0x297): signal invalid
+CF31A1	Interface ACSM (ST_BLTB_SW_DR, 0x297): signal invalid
+CF31C1	Too high engine speed detected
+CF3501	Interface DSC (AVL_BRTORQ_SUM/ST_BRG_DV, 0xEF/0x173): signal invalid
 FFFFFF	Unknown fault location

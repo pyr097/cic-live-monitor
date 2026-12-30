@@ -3,11 +3,11 @@
 00A68A	Error on Hall sensor for soft-top cover lower right
 00A68B	Error on Hall sensor for soft-top cover locked left
 00A68C	Error on Hall sensor for soft-top cover locked right
-00A68D	Error on Hall sensor for windshield panel locked
-00A68E	Error on Hall sensor for windshield panel unlocked
+00A68D	Error on Hall sensor for windscreen panel locked
+00A68E	Error on Hall sensor for windscreen panel unlocked
 00A68F	Error on Hall sensor for rear screen down
 00A690	rotation angle sensor main pillar
-00A691	rotation angle sensor Finnen
+00A691	rotation angle sensor fins
 00A692	Supply Hall sensor plug A
 00A693	Supply Hall sensor plug C
 00A694	Supply rotation angle sensor
@@ -24,13 +24,13 @@
 00A69F	Relay RPK Pump piston
 00A6A0	Relay 5. window open
 00A6A1	Relay 5. window close
-00A6A2	internal Processorerror
-00A6A3	Codier data error
+00A6A2	internal processor fault
+00A6A3	Coding data error
 00A6A4	allowed velocity exceeded
-00A6A7	Energy savingmode active
+00A6A7	Energy saving mode active
 00D204	K-CAN bus-wire error
 00D205	K-CAN BusOff
 00D206	Timeout Message ATEMP
-00D207	Timeout Message GESCHWINDIGKEIT
-00D208	Timeout Message KLEMMENSTATUS
-00D209	Timeout Message KILOMETERSTAND
+00D207	Timeout message vehicle speed, GESCHWINDIGKEIT
+00D208	Timeout message terminal status, KLEMMENSTATUS
+00D209	Timeout message mileage, KILOMETERSTAND

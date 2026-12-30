@@ -1,17 +1,17 @@
-00A168	Hardware-Defekt Gateway-Rechner
-00A169	Hardware-Defekt LCD
-00A16A	Prufsummenfehler Gateway-Tabelle
-00A16B	Energiesparmode aktiv
+00A168	Hardware defect gateway computer
+00A169	Hardware defect LCD
+00A16A	Checksum error gateway table
+00A16B	Energy saving mode active
 00A16C	FB_Communication_Error
 00A16D	FB_Defect_Error
 00E184	CAN Low
 00E187	CAN Controller
-00E188	Keinen Klemmenstatus empfangen
-00E18C	Device hat die Monitoringnachricht nicht abgenommen oder bestaetigt. (Error_Monitoring).
+00E188	No terminal status received
+00E18C	Device has not accepted or confirmed the monitoring message (Error_Monitoring).
 00E18D	Waking device tried 3 times without success to wake the network. (Error_WakeUp_Failed).
 00E18E	Light did not go out although Shutdown(Execute) was sent. (Error_Light_Not_Off).
-00E18F	Zentrale Registry stimmt nicht mit der Sollkonfiguration ueberein (Error_Registry_New).
-00E190	Ringbruchdiagnose wurde durchgefuehrt (Error_Ring_Diagnose).
+00E18F	Central registry does not match the target configuration (Error_Registry_New).
+00E190	Ring break diagnosis was carried out (ring diagnosis error, Error_Ring_Diagnose).
 00E191	Long and/or frequent unlocks (Error_Unlock_Long).
 00E192	A device has shut down due to overtemperature (Error_Temp_Shutdown).
 00FFFF	Unknown fault location

@@ -1,4 +1,4 @@
-023700	Energiesparmode aktiv
+023700	Energy saving mode active
 02FF37	DM_TEST_APPL
 B7F481	Coding: control unit not coded
 B7F482	Coding: error occurred during coding
@@ -9,8 +9,8 @@ B7F490	Internal control unit fault, software
 B7F491	Internal control unit fault, hardware
 B7F492	Invalid coding data for equalising
 B7F4A0	Control unit: overtemperature detected
-B7F4E0	Logikteil: undervoltage detected
-B7F4E2	Logikteil: overvoltage detected
+B7F4E0	Logic section: undervoltage detected
+B7F4E2	Logic section: overvoltage detected
 D6C40B	K-CAN Bus
 D6C414	K-CAN Control Module Bus OFF
 D6CBFF	DM_TEST_COM

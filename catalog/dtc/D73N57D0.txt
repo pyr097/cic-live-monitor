@@ -76,8 +76,8 @@
 0040E9	EGR actuator, position control
 004120	DDE main relay
 004121	DDE main relay
-00412E	Message (STAT_ZV_KLAPPEN, 0x2FC)
-00412F	Message (STAT_ZV_KLAPPEN, 0x2FC)
+00412E	Message (central locking and door/flap status, STAT_ZV_KLAPPEN, 0x2FC)
+00412F	Message (central locking and door/flap status, STAT_ZV_KLAPPEN, 0x2FC)
 004130	Swirl flap actuator, control
 004134	Neutral gear sensor, signal
 004139	Neutral gear sensor, signal
@@ -95,8 +95,8 @@
 004175	Exhaust temperature sensor before particulate filter, signal
 004176	Exhaust temperature sensor before particulate filter, signal
 004180	Boost pressure actuator, control
-004185	Exhaust temperature sensor before cat, signal
-004186	Exhaust temperature sensor before cat, signal
+004185	Exhaust temperature sensor before catalytic converter, signal
+004186	Exhaust temperature sensor before catalytic converter, signal
 004191	Boost pressure actuator, control
 0041A2	Boost pressure actuator, control
 0041A3	Boost pressure actuator, control
@@ -134,61 +134,61 @@
 004217	Oxygen sensor
 004218	DFC_HegnSnsrSigRdnB1S2
 00421A	DFC_HegnSnsrSigRdnB1S1
-00421C	NOx sensor after DeNOx cat, lambda plausibility
-00421D	NOx sensor before DeNOx cat, lambda plausibility
-004220	NOx sensor after DeNOx cat, lambda plausibility
+00421C	NOx sensor after DeNOx catalytic converter, lambda plausibility
+00421D	NOx sensor before DeNOx catalytic converter, lambda plausibility
+004220	NOx sensor after DeNOx catalytic converter, lambda plausibility
 004225	Oxygen sensor
 004226	Oxygen sensor
-004227	NOx sensor before DeNOx cat, lambda plausibility
-004228	NOx sensor after DeNOx cat, lambda plausibility
-00422B	NOx sensor before DeNOx cat, lambda plausibility
-00422C	NOx sensor after DeNOx cat, lambda plausibility
-00422D	NOx sensor before DeNOx cat, lambda plausibility
-00422E	NOx sensor after DeNOx cat, lambda plausibility
-00422F	NOx sensor before DeNOx cat, lambda plausibility
-004230	NOx sensor after DeNOx cat, lambda plausibility
+004227	NOx sensor before DeNOx catalytic converter, lambda plausibility
+004228	NOx sensor after DeNOx catalytic converter, lambda plausibility
+00422B	NOx sensor before DeNOx catalytic converter, lambda plausibility
+00422C	NOx sensor after DeNOx catalytic converter, lambda plausibility
+00422D	NOx sensor before DeNOx catalytic converter, lambda plausibility
+00422E	NOx sensor after DeNOx catalytic converter, lambda plausibility
+00422F	NOx sensor before DeNOx catalytic converter, lambda plausibility
+004230	NOx sensor after DeNOx catalytic converter, lambda plausibility
 004235	DDE control unit internal (LSU calibration)
 004236	DDE control unit internal (LSU calibration)
-004237	NOx sensor before DeNOx cat, lambda plausibility
-004238	NOx sensor after DeNOx cat, NOx plausibility
-00423B	NOx sensor before DeNOx cat, NOx plausibility
-00423C	NOx sensor after DeNOx cat, NOx plausibility
-00423D	NOx sensor before DeNOx cat, NOx plausibility
-004240	NOx sensor after DeNOx cat, NOx plausibility
+004237	NOx sensor before DeNOx catalytic converter, lambda plausibility
+004238	NOx sensor after DeNOx catalytic converter, NOx plausibility
+00423B	NOx sensor before DeNOx catalytic converter, NOx plausibility
+00423C	NOx sensor after DeNOx catalytic converter, NOx plausibility
+00423D	NOx sensor before DeNOx catalytic converter, NOx plausibility
+004240	NOx sensor after DeNOx catalytic converter, NOx plausibility
 004245	DDE control unit internal (LSU reference resistance)
 004246	DDE control unit internal (LSU reference resistance)
-004247	NOx sensor before DeNOx cat, NOx plausibility
-004248	NOx sensor after DeNOx cat, NOx plausibility
-00424B	NOx sensor before DeNOx cat, NOx plausibility
+004247	NOx sensor before DeNOx catalytic converter, NOx plausibility
+004248	NOx sensor after DeNOx catalytic converter, NOx plausibility
+00424B	NOx sensor before DeNOx catalytic converter, NOx plausibility
 00424C	DFC_HegnNoxDynChkLowB1S1
 004250	DFC_HegnNoxDynChkHighB1S1
-004255	NOx sensor after DeNOx cat, NOx signal
-004256	NOx sensor before DeNOx cat, NOx signal
+004255	NOx sensor after DeNOx catalytic converter, NOx signal
+004256	NOx sensor before DeNOx catalytic converter, NOx signal
 004257	DFC_HegnHtrRdnB1S2
 004258	DDE control unit internal (LSU SPI)
 00425A	DFC_HegnHtrRdnB1S1
 00425B	DFC_HegnHtrAvlB1S2
 00425C	DFC_HegnHtrAvlB1S1
 00425D	Accelerator pedal module, plausibility
-00425E	NOx sensor after DeNOx cat, NOx signal, binary lambda, linear lambda or heater
-00425F	NOx sensor before DeNOx cat, NOx signal, binary lambda, linear lambda or heater
-004260	NOx sensor after DeNOx cat, linear lambda range
-004264	NOx sensor before DeNOx cat, linear lambda range
-004265	NOx sensor after DeNOx cat, linear lambda range
-004266	NOx sensor before DeNOx cat, linear lambda range
+00425E	NOx sensor after DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater
+00425F	NOx sensor before DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater
+004260	NOx sensor after DeNOx catalytic converter, linear lambda range
+004264	NOx sensor before DeNOx catalytic converter, linear lambda range
+004265	NOx sensor after DeNOx catalytic converter, linear lambda range
+004266	NOx sensor before DeNOx catalytic converter, linear lambda range
 004267	Oxygen sensor, shunt detection
-004268	NOx sensor after DeNOx cat, binary lambda range
-004269	NOx sensor before DeNOx cat, binary lambda range
-00426B	NOx sensor after DeNOx cat, binary lambda range
-00426C	NOx sensor before DeNOx cat, binary lambda range
-00426D	NOx sensor after DeNOx cat, NOx signal, binary lambda, linear lambda or heater
-00426F	NOx sensor before DeNOx cat, NOx signal, binary lambda, linear lambda or heater
-004270	NOx sensor after DeNOx cat, NOx range
-004274	NOx sensor before DeNOx cat, NOx range
+004268	NOx sensor after DeNOx catalytic converter, binary lambda range
+004269	NOx sensor before DeNOx catalytic converter, binary lambda range
+00426B	NOx sensor after DeNOx catalytic converter, binary lambda range
+00426C	NOx sensor before DeNOx catalytic converter, binary lambda range
+00426D	NOx sensor after DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater
+00426F	NOx sensor before DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater
+004270	NOx sensor after DeNOx catalytic converter, NOx range
+004274	NOx sensor before DeNOx catalytic converter, NOx range
 004275	Oxygen sensor, heater
 004276	Oxygen sensor, heater
-004277	NOx sensor after DeNOx cat, NOx range
-004278	NOx sensor before DeNOx cat, NOx range
+004277	NOx sensor after DeNOx catalytic converter, NOx range
+004278	NOx sensor before DeNOx catalytic converter, NOx range
 004279	Oil pressure system
 00427B	DFC_Layer_FPCDuEfpHi
 00427C	DFC_Layer_FPCDiEfpLo
@@ -199,13 +199,13 @@
 004285	DFC_Layer_FPCDEfpOvrTLvl3
 004286	DFC_Layer_FPCDEfpOvrTLvl2
 004289	DFC_Layer_FPCDEfpIntFlt
-00428A	NOx sensor after DeNOx cat, supply voltage
+00428A	NOx sensor after DeNOx catalytic converter, supply voltage
 00428B	Boost pressure control, low-pressure stage, control deviation
-00428C	NOx sensor before DeNOx cat, supply voltage
+00428C	NOx sensor before DeNOx catalytic converter, supply voltage
 00428D	Cat heating, plausibility
 00428F	Cat heating, plausibility
-004290	NOx sensor after DeNOx cat, plausibility
-004291	NOx sensor before DeNOx cat, plausibility
+004290	NOx sensor after DeNOx catalytic converter, plausibility
+004291	NOx sensor before DeNOx catalytic converter, plausibility
 004292	Emergency operation relay auxiliary coolant pump, control
 004293	DDE control unit internal (Recovery locked)
 004294	Emergency operation relay auxiliary coolant pump, control
@@ -213,8 +213,8 @@
 004297	Emergency operation relay auxiliary coolant pump, control
 004299	Coolant circuit changeover valve for low-temperature EGR, plausibility
 00429A	Boost pressure control, low-pressure stage, control deviation
-00429B	Segelbetrieb, function
-00429C	Oxygen sensor after cat, plausibility
+00429B	Coasting operation, function
+00429C	Oxygen sensor after catalytic converter, plausibility
 00429D	Oxygen sensor, plausibility
 00429F	Reductant transfer unit, plausibility
 0042A4	Exhaust temperature sensor before SCR cat, signal
@@ -264,7 +264,7 @@
 004301	EGR control, function
 004304	DDE control unit internal (rMaxUsrStackCons)
 004309	DDE control unit internal (rMaxCSACons)
-00430E	Message (FAHRZEUGTYP, 0x388)
+00430E	Message (vehicle type, FAHRZEUGTYP, 0x388)
 004310	Volume control valve, control
 004311	Fuel injection quantity, plausibility
 004312	Fuel injection quantity, plausibility
@@ -273,8 +273,8 @@
 004319	Reductant dosing, long-term adaptation
 00431D	Reductant dosing, long-term adaptation
 004320	Volume control valve, control
-004322	NOx sensor before DeNOx cat, NOx plausibility
-004323	NOx sensor before DeNOx cat, NOx plausibility
+004322	NOx sensor before DeNOx catalytic converter, NOx plausibility
+004323	NOx sensor before DeNOx catalytic converter, NOx plausibility
 004324	Cooling air flap system
 004329	Cooling air flap system
 00432A	Ambient pressure sensor (built into control unit), range
@@ -329,8 +329,8 @@
 004367	Boost pressure after low-pressure compressor, control deviation
 00436A	Charge air temperature sensor, range
 00436B	Charge air temperature sensor, range
-004371	NOx sensor after DeNOx cat, plausibility
-004372	NOx sensor before DeNOx cat, plausibility
+004371	NOx sensor after DeNOx catalytic converter, plausibility
+004372	NOx sensor before DeNOx catalytic converter, plausibility
 004375	Low-pressure EGR cooler, plausibility
 004376	Additional EGR cooler, plausibility
 004377	Additional EGR cooler, plausibility
@@ -452,10 +452,10 @@
 004436	Combustion position control cylinder 1, control deviation
 00443C	Injector cylinder 3, control
 004443	Injector cylinder 4, control
-004445	Message (DREHMOMENT_ANF_AFS, 0xB9)
-004446	Message (DREHMOMENT_ANF_AFS, 0xB9)
-004447	Message (DREHMOMENT_ANF_AFS, 0xB9)
-004448	Message (DREHMOMENT_ANF_AFS, 0xB9)
+004445	Message (torque request from AFS, DREHMOMENT_ANF_AFS, 0xB9)
+004446	Message (torque request from AFS, DREHMOMENT_ANF_AFS, 0xB9)
+004447	Message (torque request from AFS, DREHMOMENT_ANF_AFS, 0xB9)
+004448	Message (torque request from AFS, DREHMOMENT_ANF_AFS, 0xB9)
 00444C	Injector cylinder 4, control
 004453	Injector cylinder 5, control
 004455	Combustion position control cylinder 4, control deviation
@@ -481,18 +481,18 @@
 004486	Rail pressure sensor offset test
 00448A	Oxygen sensor
 00448B	Oxygen sensor
-00448C	Montagemodus aktiv
+00448C	Assembly mode active
 00448D	Transmission control unit, status message
 004490	Engine protection, safety concept
-004492	Motor-Start-Stop-Automatik MSA (Layer_MSASTARTERREFLEX), Starter
-004493	Motor-Start-Stop-Automatik MSA (Layer_MSASTARTERTOTAL), Starter
+004492	Motor start stop-automatic MSA (Layer_MSASTARTERREFLEX), Starter
+004493	Motor start stop-automatic MSA (Layer_MSASTARTERTOTAL), Starter
 004494	Intelligent starter-generator cluster (Layer_ISGCOMP)
 004499	Automatic transmission oil cooler lines (Layer_GRBX_RP_OT_DMG)
 00449A	Boost pressure actuator, position sensor or status line
 00449B	Boost pressure actuator, position sensor or status line
 0044B9	Automatic transmission oil cooler lines (Layer_GRBX_RP_OT)
-0044BE	Message (BEDIENUNG_HDC, 0x31A)
-0044BF	Message (BEDIENUNG_HDC, 0x31A)
+0044BE	Message (HDC operation, BEDIENUNG_HDC, 0x31A)
+0044BF	Message (HDC operation, BEDIENUNG_HDC, 0x31A)
 0044C0	Number of requested injections limited
 0044C1	Number of requested injections limited
 0044C2	Number of requested injections limited
@@ -526,8 +526,8 @@
 004500	Rail pressure plausibility
 004501	EGR control, control deviation
 004502	Rail pressure plausibility
-004503	Message (STAT_SOLL_MOM_UMSETZUNG, 0xBC)
-004505	Message (STAT_SOLL_MOM_UMSETZUNG, 0xBC)
+004503	Message (target torque implementation status, STAT_SOLL_MOM_UMSETZUNG, 0xBC)
+004505	Message (target torque implementation status, STAT_SOLL_MOM_UMSETZUNG, 0xBC)
 004507	EGR control, control deviation
 004508	Auxiliary coolant pump, plausibility
 00450C	Oil pressure, plausibility
@@ -541,7 +541,7 @@
 004521	Boost pressure control, control deviation
 004522	Glow plug control unit, diagnostic feedback
 004523	VSU voltage stabiliser for vehicle electrical system support, control
-00452A	Info - Partikelfiltersystem
+00452A	Info - particulate filter system
 00452B	VSU voltage stabiliser for vehicle electrical system support, control
 00452C	VSU voltage stabiliser for vehicle electrical system support, control
 00452D	VSU voltage stabiliser for vehicle electrical system support, control
@@ -573,31 +573,31 @@
 004562	Supply voltage 4
 004563	Rail pressure plausibility, volume controlled
 004565	LIN bus, communication
-004566	Message (ANZEIGE_ACC_DCC, 0x193)
+004566	Message (ACC/DCC display, ANZEIGE_ACC_DCC, 0x193)
 00456C	Switchable piston cooling, control
 00456D	Switchable piston cooling, control
 00456E	Switchable piston cooling, control
 00456F	Switchable piston cooling, control
 004570	Rail pressure plausibility, volume controlled
-004571	Message (ANZEIGE_ACC_DCC, 0x193)
-004572	Message (ANZEIGE_ACC_DCC, 0x193)
-004573	Message (ANZEIGE_ACC_DCC, 0x193)
+004571	Message (ACC/DCC display, ANZEIGE_ACC_DCC, 0x193)
+004572	Message (ACC/DCC display, ANZEIGE_ACC_DCC, 0x193)
+004573	Message (ACC/DCC display, ANZEIGE_ACC_DCC, 0x193)
 004577	Message (CTR_CRASH_SWO_EKP, 0x135)
 004578	Message (CTR_CRASH_SWO_EKP, 0x135)
-00457A	Exhaust temperature before cat, plausibility
+00457A	Exhaust temperature before catalytic converter, plausibility
 00457B	Message (ST_GEN_LIN, 0x15, LIN)
-00457D	Exhaust temperature before cat, plausibility
+00457D	Exhaust temperature before catalytic converter, plausibility
 00457E	Reductant active tank temperature sensor, range
 00457F	Reductant active tank temperature sensor, range
 004580	Rail pressure plausibility, volume controlled
 004581	Reductant pressure line heater, control
 004582	Reductant active tank heater, control
-004583	Message (CALId-CVN from NOx sensor after DeNOx cat, 0x35B, sensor CAN)
-004585	Message (CALId-CVN from NOx sensor before DeNOx cat, 0x362, sensor CAN)
+004583	Message (CALId-CVN from NOx sensor after DeNOx catalytic converter, 0x35B, sensor CAN)
+004585	Message (CALId-CVN from NOx sensor before DeNOx catalytic converter, 0x362, sensor CAN)
 004586	DDE control unit internal (AccMonAccPedErr)
 004587	Fuel filter
 004588	Message (STAT_DS_VRFD_BN2000, 0x1E1)
-00458A	Exhaust temperature before cat during regeneration, plausibility
+00458A	Exhaust temperature before catalytic converter during regeneration, plausibility
 00458B	Message (STAT_DS_VRFD_BN2000, 0x1E1)
 00458C	Message (STAT_DS_VRFD_BN2000, 0x1E1)
 00458D	Message (STAT_DS_VRFD_BN2000, 0x1E1)
@@ -614,7 +614,7 @@
 00459C	Smooth running controller cylinder 1
 00459D	Exhaust temperature before particulate filter, plausibility
 0045A0	Rail pressure plausibility, volume controlled
-0045A1	Glow plug control unit, Fertigungsmodus aktiv
+0045A1	Glow plug control unit, production mode active
 0045A2	Coolant temperature sensor after low-pressure charge air cooler, signal
 0045A3	Coolant temperature sensor after low-pressure charge air cooler, signal
 0045A8	Coolant temperature sensor after low-pressure charge air cooler, signal
@@ -632,22 +632,22 @@
 0045BD	EGR control, dynamics
 0045C0	Rail pressure plausibility, volume controlled
 0045C1	Post-injection, plausibility
-0045C2	NOx sensor after DeNOx cat, plausibility
-0045C3	NOx sensor before DeNOx cat, plausibility
-0045C6	NOx sensor after DeNOx cat, lambda plausibility
-0045C7	NOx sensor before DeNOx cat, lambda plausibility
-0045C8	NOx sensor after DeNOx cat, lambda plausibility
-0045D1	NOx sensor before DeNOx cat, lambda plausibility
-0045D2	NOx sensor after DeNOx cat, lambda plausibility
-0045D3	NOx sensor before DeNOx cat, lambda plausibility
-0045D6	NOx sensor after DeNOx cat, lambda plausibility
-0045D7	NOx sensor before DeNOx cat, lambda plausibility
-0045D8	NOx sensor after DeNOx cat, lambda plausibility
-0045E1	NOx sensor before DeNOx cat, lambda plausibility
-0045E2	NOx sensor after DeNOx cat, lambda plausibility
-0045E6	NOx sensor before DeNOx cat, lambda plausibility
-0045E7	NOx sensor after DeNOx cat, lambda plausibility
-0045E8	NOx sensor before DeNOx cat, lambda plausibility
+0045C2	NOx sensor after DeNOx catalytic converter, plausibility
+0045C3	NOx sensor before DeNOx catalytic converter, plausibility
+0045C6	NOx sensor after DeNOx catalytic converter, lambda plausibility
+0045C7	NOx sensor before DeNOx catalytic converter, lambda plausibility
+0045C8	NOx sensor after DeNOx catalytic converter, lambda plausibility
+0045D1	NOx sensor before DeNOx catalytic converter, lambda plausibility
+0045D2	NOx sensor after DeNOx catalytic converter, lambda plausibility
+0045D3	NOx sensor before DeNOx catalytic converter, lambda plausibility
+0045D6	NOx sensor after DeNOx catalytic converter, lambda plausibility
+0045D7	NOx sensor before DeNOx catalytic converter, lambda plausibility
+0045D8	NOx sensor after DeNOx catalytic converter, lambda plausibility
+0045E1	NOx sensor before DeNOx catalytic converter, lambda plausibility
+0045E2	NOx sensor after DeNOx catalytic converter, lambda plausibility
+0045E6	NOx sensor before DeNOx catalytic converter, lambda plausibility
+0045E7	NOx sensor after DeNOx catalytic converter, lambda plausibility
+0045E8	NOx sensor before DeNOx catalytic converter, lambda plausibility
 0045F1	Reductant delivery module heater, control
 004600	Rail pressure plausibility, pressure controlled
 004601	Reductant delivery module heater, control
@@ -681,25 +681,25 @@
 00463E	Reductant pressure sensor, plausibility
 004640	Rail pressure plausibility, pressure controlled
 004642	Auxiliary coolant pump, diagnostic feedback
-004644	Message (VERZOEGERUNG_ANF_EMF, 0xAE)
-004649	Message (VERZOEGERUNG_ANF_EMF, 0xAE)
+004644	Message (deceleration request from EMF, VERZOEGERUNG_ANF_EMF, 0xAE)
+004649	Message (deceleration request from EMF, VERZOEGERUNG_ANF_EMF, 0xAE)
 00464A	Throttle valve, position control
 00464B	Throttle valve, position control
 00464C	Message (VRS_AUWP_LIN, 0x3A, LIN)
 00464D	Message (ST_AUWP_LIN, 0x38, LIN)
-00464E	Message (VERZOEGERUNG_ANF_EMF, 0xAE)
-00464F	Message (VERZOEGERUNG_ANF_EMF, 0xAE)
+00464E	Message (deceleration request from EMF, VERZOEGERUNG_ANF_EMF, 0xAE)
+00464F	Message (deceleration request from EMF, VERZOEGERUNG_ANF_EMF, 0xAE)
 004654	DDE control unit internal (MoCSOPPSIniTimeOut)
 004656	DDE control unit internal (LSU SPI)
 004659	DDE control unit internal (MoCSOPOSTimeOut)
-00465B	Message (GETRIEBEDATEN_4, 0x10A)
-00465C	Message (GETRIEBEDATEN_4, 0x10A)
-00465D	Message (GETRIEBEDATEN_4, 0x10A)
+00465B	Message (transmission data 4, GETRIEBEDATEN_4, 0x10A)
+00465C	Message (transmission data 4, GETRIEBEDATEN_4, 0x10A)
+00465D	Message (transmission data 4, GETRIEBEDATEN_4, 0x10A)
 00465E	DDE control unit internal (MoCSOPErrSPI)
 00465F	DDE control unit internal (MoCSOPErrRespTime)
 004660	Supply voltage
 004661	Supply voltage
-004662	Message (GETRIEBEDATEN_4, 0x10A)
+004662	Message (transmission data 4, GETRIEBEDATEN_4, 0x10A)
 004663	Low-pressure compressor bypass flap, control
 004664	DDE control unit internal (MoCSOPErrMMRespByte)
 004665	Particulate filter system
@@ -741,29 +741,29 @@
 00469A	Belt starter-generator (Layer_ISGSGREL)
 00469B	Belt starter-generator (Layer_ISGSGRME)
 00469C	Belt starter-generator (Layer_ISGSGRHT)
-0046A4	NOx sensor after DeNOx cat, NOx plausibility
+0046A4	NOx sensor after DeNOx catalytic converter, NOx plausibility
 0046A5	Belt starter-generator (Layer_ISGSGRMSAHWL)
 0046A6	Belt starter-generator (Layer_ISGSGRMSAPD)
 0046A7	Swirl flap actuator
 0046A8	Belt starter-generator (Layer_ISGSGRMSATD)
-0046A9	NOx sensor after DeNOx cat, NOx plausibility
+0046A9	NOx sensor after DeNOx catalytic converter, NOx plausibility
 0046AA	Throttle actuator position, long-term drift
 0046AB	Belt starter-generator (Layer_ISGSGRUP)
 0046AC	Belt starter-generator (Layer_ISGSGRSUL)
 0046AD	Belt starter-generator (Layer_ISGSGRSENS)
-0046AE	NOx sensor after DeNOx cat, NOx plausibility
+0046AE	NOx sensor after DeNOx catalytic converter, NOx plausibility
 0046AF	Reductant changeover valve, control
-0046B4	NOx sensor before DeNOx cat, NOx plausibility
+0046B4	NOx sensor before DeNOx catalytic converter, NOx plausibility
 0046B5	Engine auto start/stop MSA, safety concept (Layer_MSASIKO)
 0046B6	Recirculation flap high-pressure compressor 2, control
 0046B7	Swirl flap actuator
 0046B8	Recirculation flap high-pressure compressor 2, control
-0046B9	NOx sensor before DeNOx cat, NOx plausibility
+0046B9	NOx sensor before DeNOx catalytic converter, NOx plausibility
 0046BA	Throttle actuator position, short-term drift
 0046BB	Low-pressure compressor bypass flap, control
 0046BC	Recirculation flap high-pressure compressor 2, control
 0046BD	Recirculation flap high-pressure compressor 2, control
-0046BE	NOx sensor before DeNOx cat, NOx plausibility
+0046BE	NOx sensor before DeNOx catalytic converter, NOx plausibility
 0046BF	Reductant changeover valve, control
 0046C0	DDE control unit internal (MoCComErrCnt)
 0046C1	DDE control unit internal (MoCComSPI)
@@ -818,12 +818,12 @@
 00471C	Intelligent battery sensor (Layer_IBSELIN)
 004721	Battery condition detection (Layer_BZEBTDFK)
 004722	Power management (Layer_AEPVERBRED)
-004724	NOx sensor after DeNOx cat, lambda plausibility
-004729	NOx sensor after DeNOx cat, lambda plausibility
+004724	NOx sensor after DeNOx catalytic converter, lambda plausibility
+004729	NOx sensor after DeNOx catalytic converter, lambda plausibility
 00472C	Power management (Layer_AEPUSPG)
 00472D	Power management (Layer_AEPUESPG)
-00472E	NOx sensor after DeNOx cat, NOx range
-00472F	NOx sensor after DeNOx cat, NOx range
+00472E	NOx sensor after DeNOx catalytic converter, NOx range
+00472F	NOx sensor after DeNOx catalytic converter, NOx range
 004730	Volume control valve current control
 004731	Volume control valve current control
 004733	Power management, battery monitoring (Layer_AEPTIEFENTL)
@@ -834,35 +834,35 @@
 004740	DDE control unit internal (MoFOvR)
 004741	Pre-supply pump relay, control
 004742	Oxygen sensor, plausibility
-004743	Oxygen sensor after cat, plausibility
-004744	NOx sensor after DeNOx cat, NOx signal, binary lambda, linear lambda or heater
+004743	Oxygen sensor after catalytic converter, plausibility
+004744	NOx sensor after DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater
 004746	Reductant tank level, warning scenario
 004748	Reductant tank level, warning scenario
-004749	NOx sensor after DeNOx cat, NOx signal, binary lambda, linear lambda or heater
+004749	NOx sensor after DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater
 00474C	Reductant tank level, warning scenario
 00474D	Charge air cooler, plausibility
-00474E	NOx sensor after DeNOx cat, plausibility
-00474F	NOx sensor before DeNOx cat, plausibility
+00474E	NOx sensor after DeNOx catalytic converter, plausibility
+00474F	NOx sensor before DeNOx catalytic converter, plausibility
 004751	Boost pressure actuator position, short-term drift
 004752	Boost pressure actuator, position control
-004754	NOx sensor before DeNOx cat, NOx range
+004754	NOx sensor before DeNOx catalytic converter, NOx range
 004755	Boost pressure actuator, position control
 004756	Boost pressure actuator, plausibility
 004758	Boost pressure actuator position, long-term drift
-004759	NOx sensor before DeNOx cat, NOx range
+004759	NOx sensor before DeNOx catalytic converter, NOx range
 00475C	DDE control unit internal (TECUSPIErr)
-00475D	Neutral gear sensor, Plausibilitat (Layer_NGPLAUS)
-00475E	NOx sensor before DeNOx cat, NOx signal, binary lambda, linear lambda or heater
-00475F	NOx sensor before DeNOx cat, NOx signal, binary lambda, linear lambda or heater
+00475D	Neutral gear sensor, plausibility (Layer_NGPLAUS)
+00475E	NOx sensor before DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater
+00475F	NOx sensor before DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater
 004760	Oil level (Layer_MOELNIV)
-004764	NOx sensor before DeNOx cat, linear lambda range
-004769	NOx sensor before DeNOx cat, linear lambda range
-00476E	NOx sensor before DeNOx cat, lambda plausibility
-00476F	NOx sensor before DeNOx cat, lambda plausibility
+004764	NOx sensor before DeNOx catalytic converter, linear lambda range
+004769	NOx sensor before DeNOx catalytic converter, linear lambda range
+00476E	NOx sensor before DeNOx catalytic converter, lambda plausibility
+00476F	NOx sensor before DeNOx catalytic converter, lambda plausibility
 004774	Low-pressure EGR actuator position, long-term drift
 004779	Low-pressure EGR actuator position, short-term drift
-00477E	NOx sensor before DeNOx cat, binary lambda range
-00477F	NOx sensor before DeNOx cat, binary lambda range
+00477E	NOx sensor before DeNOx catalytic converter, binary lambda range
+00477F	NOx sensor before DeNOx catalytic converter, binary lambda range
 004780	DDE control unit internal (MoCADCTst)
 004784	Low-pressure EGR actuator position sensor, signal
 004789	Low-pressure EGR actuator position sensor, signal
@@ -898,7 +898,7 @@
 00480B	TD engine speed signal, control
 00480C	Boost pressure actuator, control
 00480D	Boost pressure actuator, control
-00480F	Message (NOx sensor after DeNOx cat, 0x130, sensor CAN)
+00480F	Message (NOx sensor after DeNOx catalytic converter, 0x130, sensor CAN)
 004811	Boost pressure actuator, control
 004812	Boost pressure actuator output 2 (DC-), control
 004813	Boost pressure actuator output 1 (DC-), control
@@ -911,49 +911,49 @@
 00481B	Boost pressure actuator, control
 00481C	Boost pressure actuator, control
 00481D	Boost pressure actuator (VNT), status line
-00481F	Message (NOx sensor before DeNOx cat, 0x135, sensor CAN)
+00481F	Message (NOx sensor before DeNOx catalytic converter, 0x135, sensor CAN)
 004820	A/C power output, control
 004821	A/C power output, control
 004822	A/C power output, control
 004823	A/C power output, control
-004824	Message (ANF_RADMOM_PT, 0xBF)
+004824	Message (powertrain wheel torque request, ANF_RADMOM_PT, 0xBF)
 004825	Boost pressure actuator (VNT), status line
 004827	Boost pressure actuator (VNT)
 004828	Boost pressure actuator (VNT), control
-004829	Message (ANF_RADMOM_PT, 0xBF)
+004829	Message (powertrain wheel torque request, ANF_RADMOM_PT, 0xBF)
 00482A	Energy saving mode active
 00482B	Energy saving mode active
 00482C	Energy saving mode active
 00482D	Boost pressure actuator (VNT)
-00482E	Message (ANF_RADMOM_PT, 0xBF)
-00482F	Message (ANF_RADMOM_PT, 0xBF)
+00482E	Message (powertrain wheel torque request, ANF_RADMOM_PT, 0xBF)
+00482F	Message (powertrain wheel torque request, ANF_RADMOM_PT, 0xBF)
 004830	Intake air temperature sensor
 004831	Intake air temperature sensor
 004833	Boost pressure actuator (VNT)
-004834	Message (DREHMOMENT_ANF_DKG, 0xB8)
+004834	Message (torque request from DKG, DREHMOMENT_ANF_DKG, 0xB8)
 004835	Boost pressure actuator, status line
 004837	Boost pressure actuator, status line
 004838	Boost pressure actuator
-004839	Message (DREHMOMENT_ANF_DKG, 0xB8)
+004839	Message (torque request from DKG, DREHMOMENT_ANF_DKG, 0xB8)
 00483A	Boost pressure actuator, control
 00483B	Boost pressure actuator
 00483C	Boost pressure actuator
 00483D	Throttle actuator
-00483E	Message (DREHMOMENT_ANF_DKG, 0xB8)
-00483F	Message (DREHMOMENT_ANF_DKG, 0xB8)
+00483E	Message (torque request from DKG, DREHMOMENT_ANF_DKG, 0xB8)
+00483F	Message (torque request from DKG, DREHMOMENT_ANF_DKG, 0xB8)
 004840	Boost pressure actuator
 004842	Boost pressure actuator, control
 004843	Boost pressure actuator
-004844	Message (GETRIEBEDATEN_3, 0x3B1)
+004844	Message (transmission data 3, GETRIEBEDATEN_3, 0x3B1)
 004845	Boost pressure actuator
 004847	DDE control unit internal (MonUMinSupply2)
 004848	DDE control unit internal (MonUMaxSupply2)
-004849	Message (GETRIEBEDATEN_3, 0x3B1)
-00484B	NOx sensor before DeNOx cat, NOx plausibility
-00484C	NOx sensor before DeNOx cat, NOx plausibility
+004849	Message (transmission data 3, GETRIEBEDATEN_3, 0x3B1)
+00484B	NOx sensor before DeNOx catalytic converter, NOx plausibility
+00484C	NOx sensor before DeNOx catalytic converter, NOx plausibility
 00484D	Swirl flap actuator
-00484E	Message (GETRIEBEDATEN_3, 0x3B1)
-00484F	Message (GETRIEBEDATEN_3, 0x3B1)
+00484E	Message (transmission data 3, GETRIEBEDATEN_3, 0x3B1)
+00484F	Message (transmission data 3, GETRIEBEDATEN_3, 0x3B1)
 004851	EGR cooler, plausibility
 004852	A/C pressure sensor, signal
 004853	A/C pressure sensor, signal
@@ -970,10 +970,10 @@
 004865	Air system, air to EGR mass flow plausibility
 004868	Air system, air to EGR mass flow plausibility
 00486A	Air system, air to EGR mass flow plausibility
-00486B	NOx sensor before DeNOx cat, plausibility
-00486C	NOx sensor after DeNOx cat, plausibility
-004871	NOx sensor before DeNOx cat, plausibility
-004872	NOx sensor after DeNOx cat, plausibility
+00486B	NOx sensor before DeNOx catalytic converter, plausibility
+00486C	NOx sensor after DeNOx catalytic converter, plausibility
+004871	NOx sensor before DeNOx catalytic converter, plausibility
+004872	NOx sensor after DeNOx catalytic converter, plausibility
 004873	EGR cooling, plausibility
 00487E	EGR valve, plausibility
 004894	TD engine speed signal, control
@@ -1012,7 +1012,7 @@
 0048ED	Intake air temperature sensor, plausibility
 0048EF	NOx sensors, request mode
 0048F1	Boost pressure actuator (VNT)
-0048F2	DDE control unit internal (Antriebsstrang CAN-Bus)
+0048F2	DDE control unit internal (powertrain CAN bus)
 0048F5	Boost pressure actuator (VNT), control
 0048F6	Boost pressure actuator (VNT)
 0048F8	Boost pressure actuator (VNT)
@@ -1036,18 +1036,18 @@
 004915	Oil condition sensor, plausibility
 004916	Oil condition sensor, signal
 004917	Injectors bank 1, charging switch
-004918	Oltemperatursensor, plausibility
-00491A	Oltemperatursensor, signal
+004918	Oil temperature sensor, plausibility
+00491A	Oil temperature sensor, signal
 00491B	Oil level sensor, plausibility
 00491D	Oil level sensor, plausibility
 00491F	Injector cylinder 6, control
 004921	Oil level sensor, signal
-004922	NOx sensor before DeNOx cat, heater plausibility
-004923	NOx sensor before DeNOx cat, plausibility
+004922	NOx sensor before DeNOx catalytic converter, heater plausibility
+004923	NOx sensor before DeNOx catalytic converter, plausibility
 004924	Injector cylinder 5, control
-004926	NOx sensor after DeNOx cat, heater plausibility
-004927	NOx sensor after DeNOx cat, NOx plausibility
-004928	NOx sensor after DeNOx cat, NOx plausibility
+004926	NOx sensor after DeNOx catalytic converter, heater plausibility
+004927	NOx sensor after DeNOx catalytic converter, NOx plausibility
+004928	NOx sensor after DeNOx catalytic converter, NOx plausibility
 004929	Injector cylinder 4, control
 00492C	Reductant active tank temperature sensor, plausibility
 00492D	Reductant active tank temperature sensor, signal
@@ -1069,8 +1069,8 @@
 004952	Reductant pressure control, plausibility
 004953	Reductant supply pump
 004954	DDE control unit internal (IVPSplyDCDCOff_0)
-004955	NOx sensor after DeNOx cat, NOx plausibility
-004956	NOx sensor after DeNOx cat, NOx plausibility
+004955	NOx sensor after DeNOx catalytic converter, NOx plausibility
+004956	NOx sensor after DeNOx catalytic converter, NOx plausibility
 004958	Reductant active tank delivery cup heater diagnosis, signal
 004959	DDE control unit internal (IVPSplyDCDCOff_1)
 00495C	Reductant active tank delivery cup heater diagnosis, signal
@@ -1081,34 +1081,34 @@
 004965	Reductant active tank delivery cup heater
 004966	Reductant active tank delivery cup heater
 004968	Reductant pressure line heater
-00496B	NOx sensor after DeNOx cat, NOx plausibility
-00496C	NOx sensor after DeNOx cat, NOx plausibility
-00496D	NOx sensor before DeNOx cat, NOx plausibility
-004976	NOx sensor before DeNOx cat, NOx plausibility
+00496B	NOx sensor after DeNOx catalytic converter, NOx plausibility
+00496C	NOx sensor after DeNOx catalytic converter, NOx plausibility
+00496D	NOx sensor before DeNOx catalytic converter, NOx plausibility
+004976	NOx sensor before DeNOx catalytic converter, NOx plausibility
 004977	Reductant active tank delivery cup heater
 004979	Enable line to CAS, control
 00497B	Message (OBDSensDiag, 0x580-0x5FF ID2=140)
 00497C	Boost pressure sensor, plausibility
 00497D	Exhaust pressure sensor before turbine, plausibility
-00497E	Message (STAT_GANG_RUECKWAERTS, 0x3B0)
-00497F	Message (STAT_GANG_RUECKWAERTS, 0x3B0)
+00497E	Message (reverse gear status, STAT_GANG_RUECKWAERTS, 0x3B0)
+00497F	Message (reverse gear status, STAT_GANG_RUECKWAERTS, 0x3B0)
 004986	Exhaust temperature sensor before catalytic converter, signal
 004987	Exhaust temperature sensor before catalytic converter, signal
-004988	Exhaust temperature sensor before cat, plausibility
+004988	Exhaust temperature sensor before catalytic converter, plausibility
 00498B	Exhaust temperature sensor after low-pressure EGR cooler, range
 00498C	Exhaust temperature sensor after low-pressure EGR cooler, range
 004990	Exhaust pressure sensor before turbine, plausibility
-004991	Message (STAT_KOMBI, 0x1B4)
-004992	Message (STAT_KOMBI, 0x1B4)
-004993	Message (STAT_KOMBI, 0x1B4)
+004991	Message (instrument cluster status, STAT_KOMBI, 0x1B4)
+004992	Message (instrument cluster status, STAT_KOMBI, 0x1B4)
+004993	Message (instrument cluster status, STAT_KOMBI, 0x1B4)
 004995	Transmission speed sensor, plausibility
 004996	Transmission speed sensor, signal
 004998	Transmission speed sensor, signal
-00499B	Oxygen sensor after cat
+00499B	Oxygen sensor after catalytic converter
 00499C	Oxygen sensor
 0049A1	LIN bus, communication
-0049A2	Message (A_TEMP_RELATIVZEIT, 0x310)
-0049A3	Message (A_TEMP_RELATIVZEIT, 0x310)
+0049A2	Message (outside temperature/relative time, A_TEMP_RELATIVZEIT, 0x310)
+0049A3	Message (outside temperature/relative time, A_TEMP_RELATIVZEIT, 0x310)
 0049A5	LIN bus, communication
 0049A6	LIN bus, communication
 0049AB	Clutch, plausibility (Layer_CLTPRTS3)
@@ -1139,71 +1139,71 @@
 0049EF	Oxygen sensor, pump current signal, Nernst voltage or virtual ground
 0049F0	CAN-Bus C
 0049F1	Sensor CAN bus
-0049F2	Message (GESCHWINDIGKEIT_RAD, 0xCE)
-0049F3	Message (GESCHWINDIGKEIT_RAD, 0xCE)
-0049F5	DDE control unit internal (LSU after cat SPI)
-0049F6	Oxygen sensor after cat, shunt detection
+0049F2	Message (wheel speed, GESCHWINDIGKEIT_RAD, 0xCE)
+0049F3	Message (wheel speed, GESCHWINDIGKEIT_RAD, 0xCE)
+0049F5	DDE control unit internal (LSU after catalytic converter SPI)
+0049F6	Oxygen sensor after catalytic converter, shunt detection
 0049F7	Swirl flap actuator
 0049F9	DDE control unit internal (MonUMinSupply1)
-0049FC	DDE control unit internal (LSU after cat reference resistance)
-0049FD	DDE control unit internal (LSU after cat reference resistance)
+0049FC	DDE control unit internal (LSU after catalytic converter reference resistance)
+0049FD	DDE control unit internal (LSU after catalytic converter reference resistance)
 0049FE	DDE control unit internal (MonUMaxSupply1)
 0049FF	Glow plug control unit, diagnostic feedback
-004A00	Oxygen sensor after cat, pressure compensation
-004A01	Oxygen sensor after cat, pressure compensation
+004A00	Oxygen sensor after catalytic converter, pressure compensation
+004A01	Oxygen sensor after catalytic converter, pressure compensation
 004A02	Wake-up line
 004A03	Wake-up line
 004A04	Glow plug control unit, diagnostic feedback
 004A09	Glow plug control unit, diagnostic feedback
-004A0B	Oxygen sensor after cat
-004A0C	Oxygen sensor after cat
-004A0D	Oxygen sensor after cat
+004A0B	Oxygen sensor after catalytic converter
+004A0C	Oxygen sensor after catalytic converter
+004A0D	Oxygen sensor after catalytic converter
 004A0E	Glow plug control unit, diagnostic feedback
 004A0F	Glow plug control unit, diagnostic feedback
 004A10	Bit-serial data interface BSD
-004A11	Oxygen sensor after cat
-004A12	Oxygen sensor after cat
+004A11	Oxygen sensor after catalytic converter
+004A12	Oxygen sensor after catalytic converter
 004A14	Glow plug cylinder 6, control
 004A19	Glow plug cylinder 6, control
-004A1B	Oxygen sensor after cat
-004A1C	DDE control unit internal (LSU after cat calibration)
-004A1D	DDE control unit internal (LSU after cat calibration)
+004A1B	Oxygen sensor after catalytic converter
+004A1C	DDE control unit internal (LSU after catalytic converter calibration)
+004A1D	DDE control unit internal (LSU after catalytic converter calibration)
 004A1E	Glow plug cylinder 6, control
 004A1F	Glow plug control unit
-004A21	Oxygen sensor after cat
+004A21	Oxygen sensor after catalytic converter
 004A24	Glow plug cylinder 5, control
 004A29	Glow plug cylinder 5, control
-004A2A	Oxygen sensor after cat, pump current signal, Nernst voltage or virtual ground
-004A2B	Oxygen sensor after cat, pump current signal, Nernst voltage or virtual ground
-004A2D	DDE control unit internal (LSU after cat SPI)
+004A2A	Oxygen sensor after catalytic converter, pump current signal, Nernst voltage or virtual ground
+004A2B	Oxygen sensor after catalytic converter, pump current signal, Nernst voltage or virtual ground
+004A2D	DDE control unit internal (LSU after catalytic converter SPI)
 004A2E	Glow plug cylinder 5, control
 004A2F	Glow plug control unit
 004A34	Glow plug cylinder 4, control
 004A39	Glow plug cylinder 4, control
-004A3B	Oxygen sensor after cat
-004A3C	Oxygen sensor after cat
-004A3D	Oxygen sensor after cat, virtual ground signal
+004A3B	Oxygen sensor after catalytic converter
+004A3C	Oxygen sensor after catalytic converter
+004A3D	Oxygen sensor after catalytic converter, virtual ground signal
 004A3E	Glow plug cylinder 4, control
 004A3F	Glow plug control unit
 004A44	Glow plug cylinder 3, control
 004A49	Glow plug cylinder 3, control
-004A4B	Oxygen sensor after cat, pump current signal
-004A4C	Oxygen sensor after cat, Nernst voltage signal
-004A4D	Oxygen sensor after cat, heater
+004A4B	Oxygen sensor after catalytic converter, pump current signal
+004A4C	Oxygen sensor after catalytic converter, Nernst voltage signal
+004A4D	Oxygen sensor after catalytic converter, heater
 004A4E	Glow plug cylinder 3, control
 004A4F	Glow plug control unit
-004A52	Oxygen sensor after cat, heater
-004A53	Oxygen sensor after cat, heater control
+004A52	Oxygen sensor after catalytic converter, heater
+004A53	Oxygen sensor after catalytic converter, heater control
 004A54	Glow plug cylinder 2, control
 004A59	Glow plug cylinder 2, control
-004A5B	Oxygen sensor after cat, heater control
-004A5C	Oxygen sensor after cat, heater control
-004A5D	Oxygen sensor after cat, heater control
+004A5B	Oxygen sensor after catalytic converter, heater control
+004A5C	Oxygen sensor after catalytic converter, heater control
+004A5D	Oxygen sensor after catalytic converter, heater control
 004A5E	Glow plug cylinder 2, control
 004A5F	Glow plug control unit
 004A64	Glow plug cylinder 1, control
 004A69	Glow plug cylinder 1, control
-004A6B	Oxygen sensor after cat
+004A6B	Oxygen sensor after catalytic converter
 004A6D	DDE control unit internal (IVPSplyStopDCDC_1)
 004A6E	Glow plug cylinder 1, control
 004A6F	Glow plug control unit
@@ -1227,8 +1227,8 @@
 004A9F	DDE control unit internal (injector cylinder 6, discharge time control)
 004AA4	DDE control unit internal (injector cylinder 1, voltage control)
 004AA6	DDE control unit internal (MoFVSS)
-004AA7	Message (STAT_ANHAENGER, 0x2E4)
-004AA8	Message (STAT_ANHAENGER, 0x2E4)
+004AA7	Message (trailer status, STAT_ANHAENGER, 0x2E4)
+004AA8	Message (trailer status, STAT_ANHAENGER, 0x2E4)
 004AA9	DDE control unit internal (injector cylinder 2, voltage control)
 004AAA	Exhaust temperature sensor 6, plausibility
 004AAB	Exhaust temperature sensor 5, plausibility
@@ -1241,13 +1241,13 @@
 004AB4	DDE control unit internal (injector cylinder 5, voltage control)
 004AB5	Exhaust temperature sensor 5, plausibility
 004AB6	Exhaust temperature sensor 4, plausibility
-004AB7	Message (UHRZEIT_DATUM, 0x2F8)
-004AB8	Message (UHRZEIT_DATUM, 0x2F8)
+004AB7	Message (time/date, UHRZEIT_DATUM, 0x2F8)
+004AB8	Message (time/date, UHRZEIT_DATUM, 0x2F8)
 004AB9	DDE control unit internal (injector cylinder 6, voltage control)
 004ABA	Exhaust temperature sensor before SCR cat, plausibility
 004ABB	Exhaust temperature sensor before particulate filter, plausibility
 004ABC	Oil condition sensor
-004ABD	Exhaust temperature sensor before cat, plausibility
+004ABD	Exhaust temperature sensor before catalytic converter, plausibility
 004ABE	DDE control unit internal (injector cylinder 1, drive voltage)
 004ABF	DDE control unit internal (injector cylinder 2, drive voltage)
 004AC1	xDFC_EnhSRCMinT6ExhTMon
@@ -1300,8 +1300,8 @@
 004B09	Swirl flap actuator, control
 004B0E	Swirl flap actuator output 1 (DC+), control
 004B0F	Swirl flap actuator output 2 (DC+), control
-004B12	Message (GESCHWINDIGKEIT, 0x1A0)
-004B13	Message (GESCHWINDIGKEIT, 0x1A0)
+004B12	Message (vehicle speed, GESCHWINDIGKEIT, 0x1A0)
+004B13	Message (vehicle speed, GESCHWINDIGKEIT, 0x1A0)
 004B14	Swirl flap actuator, control
 004B15	Zero quantity adaptation injector cylinder 5
 004B16	Zero quantity adaptation injector cylinder 5
@@ -1317,36 +1317,36 @@
 004B25	Zero quantity adaptation injector cylinder 6
 004B26	Zero quantity adaptation injector cylinder 6
 004B29	EGR actuator output 2 (DC-), control
-004B2C	Message (BEDIENUNG_MSA, 0x195)
-004B2D	Message (BEDIENUNG_MSA, 0x195)
+004B2C	Message (MSA operation, BEDIENUNG_MSA, 0x195)
+004B2D	Message (MSA operation, BEDIENUNG_MSA, 0x195)
 004B2E	EGR actuator output 1 (DC+), control
 004B2F	EGR actuator output 2 (DC-), control
 004B31	Reductant supply pump
 004B32	Electric fan
 004B39	EGR actuator, control
-004B3A	NOx sensor after DeNOx cat, linear lambda signal
-004B3B	NOx sensor after DeNOx cat, linear lambda signal
+004B3A	NOx sensor after DeNOx catalytic converter, linear lambda signal
+004B3B	NOx sensor after DeNOx catalytic converter, linear lambda signal
 004B3E	EGR actuator, control
 004B3F	EGR actuator, control
-004B41	NOx sensor after DeNOx cat, binary lambda signal
+004B41	NOx sensor after DeNOx catalytic converter, binary lambda signal
 004B42	Electric fan
-004B43	NOx sensor after DeNOx cat, binary lambda signal
-004B4A	Message (DREHMOMENT_ANF_STE, 0xB1)
-004B4B	Message (DREHMOMENT_ANF_STE, 0xB1)
-004B4C	Message (DREHMOMENT_ANF_STE, 0xB1)
-004B4D	Message (DREHMOMENT_ANF_STE, 0xB1)
-004B50	DDE control unit internal (Mengenabgleich)
+004B43	NOx sensor after DeNOx catalytic converter, binary lambda signal
+004B4A	Message (torque request from steering, DREHMOMENT_ANF_STE, 0xB1)
+004B4B	Message (torque request from steering, DREHMOMENT_ANF_STE, 0xB1)
+004B4C	Message (torque request from steering, DREHMOMENT_ANF_STE, 0xB1)
+004B4D	Message (torque request from steering, DREHMOMENT_ANF_STE, 0xB1)
+004B50	DDE control unit internal (quantity adjustment)
 004B51	Reductant heater relay, control
 004B52	Reductant heater relay, control
 004B53	Reductant heater relay, control
-004B60	DDE control unit internal (Mengendriftkompensation)
+004B60	DDE control unit internal (quantity drift compensation)
 004B61	Reductant heater relay, control
 004B62	Reductant passive tank level sensor, plausibility
 004B63	Reductant active tank level
 004B64	Engine oil, critical oil mass
 004B69	Engine oil, critical oil mass
-004B6A	NOx sensor before DeNOx cat, plausibility
-004B6B	Exhaust temperature sensor before DeNOx cat, plausibility
+004B6A	NOx sensor before DeNOx catalytic converter, plausibility
+004B6B	Exhaust temperature sensor before DeNOx catalytic converter, plausibility
 004B6C	Crankcase breather heater, control
 004B6E	Engine oil, condition
 004B70	Crankcase breather heater, control
@@ -1361,7 +1361,7 @@
 004B80	Rail pressure plausibility, volume controlled
 004B81	EGR rate control, control deviation
 004B82	EGR rate control, control deviation
-004B83	Message (NACHTANKMENGE, 0x311)
+004B83	Message (refuelling quantity, NACHTANKMENGE, 0x311)
 004B8C	EGR control, function
 004B8D	Low-pressure EGR control
 004B90	Rail pressure monitoring at engine start
@@ -1386,13 +1386,13 @@
 004BAD	Reductant active tank level sensor, plausibility
 004BAE	Injector cylinder 1, control
 004BAF	Injector cylinder 2, control
-004BB2	NOx sensor before DeNOx cat, NOx plausibility
-004BB3	NOx sensor before DeNOx cat, NOx plausibility
+004BB2	NOx sensor before DeNOx catalytic converter, NOx plausibility
+004BB3	NOx sensor before DeNOx catalytic converter, NOx plausibility
 004BB4	Injector cylinder 3, control
 004BB9	Injector cylinder 4, control
 004BBA	Particulate filter system
-004BBC	NOx sensor after DeNOx cat, NOx plausibility
-004BBD	NOx sensor after DeNOx cat, NOx plausibility
+004BBC	NOx sensor after DeNOx catalytic converter, NOx plausibility
+004BBD	NOx sensor after DeNOx catalytic converter, NOx plausibility
 004BBE	Injector cylinder 5, control
 004BBF	Injector cylinder 6, control
 004BC0	Mass air flow sensor
@@ -1404,13 +1404,13 @@
 004BC6	Intake air temperature sensor (reference signal for mass air flow sensor)
 004BC8	Exhaust temperature controller, plausibility
 004BC9	Injector cylinder 2, control
-004BCA	Diagnosemodus Kompressionstest
+004BCA	Diagnosis mode compression test
 004BCB	Reductant passive tank level sensor, signal
 004BCC	Reductant passive tank level sensor, signal
 004BCD	Reductant passive tank level sensor, plausibility
 004BCE	Injector cylinder 3, control
 004BCF	Injector cylinder 4, control
-004BD3	Reduktionsmittel, plausibility
+004BD3	Reductant, plausibility
 004BD4	Injector cylinder 5, control
 004BD5	Engine mount, control
 004BD6	Engine mount, control
@@ -1422,35 +1422,35 @@
 004BDC	Low-pressure fuel supply control (Layer_NDR1)
 004BDD	Low-pressure fuel supply control (Layer_NDR1)
 004BDE	DDE control unit internal (EEP)
-004BDF	Message (CODIERUNG_PM, 0x395)
+004BDF	Message (power management coding, CODIERUNG_PM, 0x395)
 004BE2	Message (transmission data, 0xBA)
 004BE3	Message (transmission data, 0xBA)
 004BE4	Overspeed detection
-004BE5	Message (GETRIEBEDATEN_2, 0x1A2)
-004BE6	Message (GETRIEBEDATEN_2, 0x1A2)
-004BE7	Message (GETRIEBEDATEN_2, 0x1A2)
-004BE8	Message (GETRIEBEDATEN_2, 0x1A2)
+004BE5	Message (transmission data 2, GETRIEBEDATEN_2, 0x1A2)
+004BE6	Message (transmission data 2, GETRIEBEDATEN_2, 0x1A2)
+004BE7	Message (transmission data 2, GETRIEBEDATEN_2, 0x1A2)
+004BE8	Message (transmission data 2, GETRIEBEDATEN_2, 0x1A2)
 004BEB	Low-pressure fuel supply control (Layer_NDR2)
 004BED	Low-pressure fuel supply control (Layer_NDR2)
 004BEE	xDFC_EnhSRCMaxT3ExhTMon
-004BF0	NOx sensor after DeNOx cat, NOx signal
-004BF1	NOx sensor after DeNOx cat, supply voltage
-004BF2	Message (WAERMESTROM_KLIMA, 0x1B5)
-004BF3	Message (WAERMESTROM_KLIMA, 0x1B5)
+004BF0	NOx sensor after DeNOx catalytic converter, NOx signal
+004BF1	NOx sensor after DeNOx catalytic converter, supply voltage
+004BF2	Message (climate control heat flow, WAERMESTROM_KLIMA, 0x1B5)
+004BF3	Message (climate control heat flow, WAERMESTROM_KLIMA, 0x1B5)
 004BF4	Particulate filter differential pressure sensor, signal
-004BF5	NOx sensor before DeNOx cat, NOx signal
-004BF6	NOx sensor before DeNOx cat, supply voltage
-004BF7	Message (KILOMETERSTAND, 0x330)
-004BF8	Message (KILOMETERSTAND, 0x330)
+004BF5	NOx sensor before DeNOx catalytic converter, NOx signal
+004BF6	NOx sensor before DeNOx catalytic converter, supply voltage
+004BF7	Message (mileage, KILOMETERSTAND, 0x330)
+004BF8	Message (mileage, KILOMETERSTAND, 0x330)
 004BF9	Particulate filter differential pressure sensor, signal
 004BFC	xDFC_ExhFlpLPSRCMin
 004BFD	xDFC_ExhFlpLPSRCMax
 004BFE	xDFC_EnhSRCMinT3ExhTMon
-004C00	Message (BEDIENUNG_TEMPOMAT, 0x194)
-004C01	Message (BEDIENUNG_TEMPOMAT, 0x194)
-004C02	Message (BEDIENUNG_TEMPOMAT, 0x194)
-004C03	Message (BEDIENUNG_TEMPOMAT, 0x194)
-004C04	Exhaust temperature sensor before cat, plausibility
+004C00	Message (cruise control operation, BEDIENUNG_TEMPOMAT, 0x194)
+004C01	Message (cruise control operation, BEDIENUNG_TEMPOMAT, 0x194)
+004C02	Message (cruise control operation, BEDIENUNG_TEMPOMAT, 0x194)
+004C03	Message (cruise control operation, BEDIENUNG_TEMPOMAT, 0x194)
+004C04	Exhaust temperature sensor before catalytic converter, plausibility
 004C06	Message (STAT_ARS, 0x1AC)
 004C07	Message (STAT_ARS, 0x1AC)
 004C08	Message (STAT_ARS, 0x1AC)
@@ -1464,27 +1464,27 @@
 004C11	xDFC_ExhFlpLPGovDvtMax
 004C12	Message (STAT_DSC, 0x19E)
 004C13	Message (STAT_DSC, 0x19E)
-004C15	Message (KLEMMENSTATUS, 0x130)
-004C16	Message (KLEMMENSTATUS, 0x130)
-004C17	Message (KLEMMENSTATUS, 0x130)
-004C18	Message (KLEMMENSTATUS, 0x130)
+004C15	Message (terminal status, KLEMMENSTATUS, 0x130)
+004C16	Message (terminal status, KLEMMENSTATUS, 0x130)
+004C17	Message (terminal status, KLEMMENSTATUS, 0x130)
+004C18	Message (terminal status, KLEMMENSTATUS, 0x130)
 004C1B	Outside temperature sensor, range
 004C1C	Outside temperature sensor, range
 004C1D	EGR actuator position sensor, range
-004C20	Message (DREHMOMENT_ANF_DSC, 0xB6)
-004C21	Message (DREHMOMENT_ANF_DSC, 0xB6)
-004C22	Message (DREHMOMENT_ANF_DSC, 0xB6)
-004C23	Message (DREHMOMENT_ANF_DSC, 0xB6)
+004C20	Message (torque request from DSC, DREHMOMENT_ANF_DSC, 0xB6)
+004C21	Message (torque request from DSC, DREHMOMENT_ANF_DSC, 0xB6)
+004C22	Message (torque request from DSC, DREHMOMENT_ANF_DSC, 0xB6)
+004C23	Message (torque request from DSC, DREHMOMENT_ANF_DSC, 0xB6)
 004C25	EGR actuator position sensor, range
 004C26	Low-pressure EGR actuator position sensor, range
-004C27	Message (GESCHWINDIGKEIT, 0x1A0)
-004C28	Message (GESCHWINDIGKEIT, 0x1A0)
+004C27	Message (vehicle speed, GESCHWINDIGKEIT, 0x1A0)
+004C28	Message (vehicle speed, GESCHWINDIGKEIT, 0x1A0)
 004C2A	Injectors, control
 004C2B	Low-pressure EGR actuator position sensor, range
 004C2C	Mass air flow sensor, range
 004C2D	Mass air flow sensor, range
-004C3C	Message (SOLL_MOM_ANF, 0xBB)
-004C3D	Message (SOLL_MOM_ANF, 0xBB)
+004C3C	Message (target torque request, SOLL_MOM_ANF, 0xBB)
+004C3D	Message (target torque request, SOLL_MOM_ANF, 0xBB)
 004C4D	Reductant transfer unit, control
 004C4E	Rail pressure control valve, adaptation
 004C4F	Rail pressure control valve, adaptation
@@ -1538,11 +1538,11 @@
 004CA9	EGR actuator position sensor, signal
 004CAE	EGR actuator position sensor, signal
 004CAF	DDE control unit internal (EngICO)
-004CB0	Message (Status_Klemmenanforderung, 0x365)
-004CB1	Message (Status_Klemmenanforderung, 0x365)
+004CB0	Message (terminal request status, Status_Klemmenanforderung, 0x365)
+004CB1	Message (terminal request status, Status_Klemmenanforderung, 0x365)
 004CB4	Enable line to CAS, control
 004CB7	Clutch switch, plausibility
-004CB8	Message (ANZEIGE_GETRIEBE, 0x1D2)
+004CB8	Message (transmission display, ANZEIGE_GETRIEBE, 0x1D2)
 004CB9	Enable line to CAS, control
 004CBE	Enable line to CAS, control
 004CD7	DDE control unit internal (MoFVehAccET)
@@ -1591,10 +1591,10 @@
 004D35	Reductant metering valve, plausibility
 004D36	Reductant pressure sensor, plausibility
 004D37	Reductant pressure sensor, plausibility
-004D3A	Message (STELLANF_EMF, 0x1A7)
-004D3B	Message (STELLANF_EMF, 0x1A7)
-004D3C	Message (STELLANF_EMF, 0x1A7)
-004D3D	Message (STELLANF_EMF, 0x1A7)
+004D3A	Message (actuation request EMF, STELLANF_EMF, 0x1A7)
+004D3B	Message (actuation request EMF, STELLANF_EMF, 0x1A7)
+004D3C	Message (actuation request EMF, STELLANF_EMF, 0x1A7)
+004D3D	Message (actuation request EMF, STELLANF_EMF, 0x1A7)
 004D40	Particulate filter system
 004D41	Reductant transfer unit, control
 004D42	Reductant transfer unit, control
@@ -1663,16 +1663,16 @@
 004DC2	Throttle actuator, control
 004DC3	Throttle actuator, control
 004DC5	Throttle actuator, control
-004DDC	Message (ANZEIGE_GETRIEBE, 0x1D2)
-004DDD	Message (ANZEIGE_GETRIEBE, 0x1D2)
+004DDC	Message (transmission display, ANZEIGE_GETRIEBE, 0x1D2)
+004DDD	Message (transmission display, ANZEIGE_GETRIEBE, 0x1D2)
 004DE4	EWS-DDE message faulty
 004DEC	Idle speed, plausibility
 004DED	Idle speed, plausibility
 004DEE	EWS-DDE message faulty
-004DF0	Message (DREHMOMENT_ANF_EGS, 0xB5)
-004DF1	Message (DREHMOMENT_ANF_EGS, 0xB5)
-004DF2	Message (DREHMOMENT_ANF_EGS, 0xB5)
-004DF3	Message (DREHMOMENT_ANF_EGS, 0xB5)
+004DF0	Message (torque request from EGS, DREHMOMENT_ANF_EGS, 0xB5)
+004DF1	Message (torque request from EGS, DREHMOMENT_ANF_EGS, 0xB5)
+004DF2	Message (torque request from EGS, DREHMOMENT_ANF_EGS, 0xB5)
+004DF3	Message (torque request from EGS, DREHMOMENT_ANF_EGS, 0xB5)
 004DF7	DDE control unit internal (CoVMErrL2)
 004DF9	Throttle actuator position sensor, signal
 004DFB	Engine off time
@@ -1688,4 +1688,4 @@
 004E19	Swirl flap actuator position sensor, signal
 004E1E	Swirl flap actuator position sensor, signal
 004E1F	Electric auxiliary heater 4 (nv)
-00CD87	Antriebsstrang CAN-Bus
+00CD87	Powertrain CAN bus

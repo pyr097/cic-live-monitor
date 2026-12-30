@@ -8,7 +8,7 @@
 003EE1	(0118) coolant temperature sensor
 003EE2	coolant temperature sensor
 003EE3	coolant temperature sensor
-003EF3	(0115) coolant temperature sensor Plausibilitaet
+003EF3	(0115) coolant temperature sensor plausibility
 003F00	(0238) manifold pressure sensor
 003F01	(0237) manifold pressure sensor
 003F02	manifold pressure sensor
@@ -36,9 +36,9 @@
 003F70	input-air temperature sensor
 003F71	input-air temperature sensor
 003F72	input-air temperature sensor
-003F80	surrounding temperature sensor (nv)
-003F81	surrounding temperature sensor (nv)
-003F82	surrounding temperature sensor (nv)
+003F80	ambient temperature sensor (nv)
+003F81	ambient temperature sensor (nv)
+003F82	ambient temperature sensor (nv)
 003F90	oil pressure sensor (nv)
 003F91	oil pressure sensor (nv)
 003FA0	oil temperature sensor
@@ -71,7 +71,7 @@
 004073	clutch switch
 004082	Brake light/brake test switch
 004083	Brake light/brake test switch
-004093	Sicherheitsfall
+004093	Safety case
 0040E0	Alternator
 004112	Fault path of air condition power stage (nv)
 004113	Fault path of air condition power stage (nv)
@@ -81,10 +81,10 @@
 004141	(1426) twist flap
 004152	(1427) twist flap
 004153	(1428) twist flap
-004155	exhaust thottle
-004156	exhaust thottle
-004157	exhaust thottle
-004158	exhaust thottle
+004155	exhaust throttle
+004156	exhaust throttle
+004157	exhaust throttle
+004158	exhaust throttle
 004165	particle filter system
 004166	particle filter system
 004170	additive dosing pump (nv)
@@ -99,14 +99,14 @@
 004186	particle filter system
 004188	particle filter system
 004191	(1252) manifold pressure actuator
-004195	torque requirement Klimaanlage
+004195	torque requirement climate control system
 0041A2	(1253) manifold pressure actuator
 0041A3	(1254) manifold pressure actuator
 0041A6	message (CBS_RESET, 0x580)
 0041A7	message (CBS_RESET, 0x580)
 0041A8	message (CBS_RESET, 0x580)
 0041B0	(1212) exhaust recirculation actuator
-0041B5	Fault path for Gearbox Temperature
+0041B5	Fault path for Transmission Temperature
 0041C0	exhaust air flap activation
 0041C1	exhaust air flap activation
 0041C2	exhaust air flap activation
@@ -151,30 +151,30 @@
 0042C1	Oil pressure indicator lamp
 0042C2	Oil pressure indicator lamp
 0042C3	Oil pressure indicator lamp
-0042C7	monitoring ZMS Oszillation
+0042C7	monitoring ZMS oscillation
 0042D0	Power Stage fault status for MIL (nv)
 0042D1	Power Stage fault status for MIL (nv)
 0042D2	Power Stage fault status for MIL (nv)
 0042D3	Power Stage fault status for MIL (nv)
-0042E2	rail-pressure-regulation switching PCV
-0042F2	rail-pressure-regulation switching MeUn
+0042E2	rail pressure control switchover PCV
+0042F2	rail pressure control switchover MeUn
 004302	(0001) volume-check-valve
 004303	(1291) volume-check-valve
 004310	(0004) volume-check-valve
 004321	volume-check-valve
-004332	rail-pressure-regulation-valve
-004333	rail-pressure-regulation-valve
-004340	rail-pressure-regulation-valve
-004351	(0091) rail-pressure-regulation-valve
+004332	rail pressure control valve
+004333	rail pressure control valve
+004340	rail pressure control valve
+004351	(0091) rail pressure control valve
 004360	Current control for rail pressure control valve
 004361	Current control for rail pressure control valve
 004362	Current control for rail pressure control valve
-004378	rail-pressure-regulation-valve test (nv)
-004382	rail-pressure-regulation-valve Stellertest
+004378	rail pressure control valve test (nv)
+004382	rail pressure control valve actuator test
 004390	(1246) boost air temperature sensor
 004391	(1245) boost air temperature sensor
 004392	boost air temperature sensor
-004397	volume-check-valve Stellertest
+004397	volume check valve actuator test
 0043A0	Starter lock relay
 0043A1	Starter lock relay
 0043A2	Starter lock relay
@@ -269,34 +269,34 @@
 0044D3	Alternator
 0044E2	Alternator
 0044E3	Alternator
-0044F0	plausibility rail-pressure pressure regulated (nv)
+0044F0	plausibility rail pressure pressure regulated (nv)
 004501	(0401) exhaust recirculation control
 004507	(0402) exhaust recirculation control
-004512	thermical sensor of oil level
-004513	thermical sensor of oil level
-004521	(1296) manifold pressure regulation
-004530	(1297) manifold pressure regulation
-004541	thermical sensor of oil level
-004560	(3002) plausibility rail-pressure volume regulated
-004570	plausibility rail-pressure volume regulated
-004580	(3003) plausibility rail-pressure volume regulated
+004512	thermal oil level sensor
+004513	thermal oil level sensor
+004521	(1296) manifold pressure control
+004530	(1297) manifold pressure control
+004541	thermal oil level sensor
+004560	(3002) plausibility rail pressure volume regulated
+004570	plausibility rail pressure volume regulated
+004580	(3003) plausibility rail pressure volume regulated
 004587	Fuel filter
-004590	plausibility rail-pressure volume regulated
-0045A0	(3004) plausibility rail-pressure volume regulated
-0045C0	plausibility rail-pressure volume regulated (nv)
+004590	plausibility rail pressure volume regulated
+0045A0	(3004) plausibility rail pressure volume regulated
+0045C0	plausibility rail pressure volume regulated (nv)
 0045E3	monitoring Master/Slave
 0045F2	monitoring Master/Slave
 0045F3	monitoring Master/Slave
-0045F5	message (DREHMOMENT_ANF_ACC, 0xB7)
-0045F6	message (DREHMOMENT_ANF_ACC, 0xB7)
-0045F7	message (DREHMOMENT_ANF_ACC, 0xB7)
-0045F8	message (DREHMOMENT_ANF_ACC, 0xB7)
-004600	(3005) plausibility rail-pressure pressure regulated
-004610	plausibility rail-pressure pressure regulated
-004620	(3006) plausibility rail-pressure pressure regulated
-004630	plausibility rail-pressure pressure regulated
-004640	plausibility rail-pressure pressure regulated
-004650	plausibility rail-pressure pressure regulated (nv)
+0045F5	message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+0045F6	message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+0045F7	message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+0045F8	message (torque request from ACC, DREHMOMENT_ANF_ACC, 0xB7)
+004600	(3005) plausibility rail pressure pressure regulated
+004610	plausibility rail pressure pressure regulated
+004620	(3006) plausibility rail pressure pressure regulated
+004630	plausibility rail pressure pressure regulated
+004640	plausibility rail pressure pressure regulated
+004650	plausibility rail pressure pressure regulated (nv)
 004660	Supply voltage
 004661	Supply voltage
 004670	(0643) supply voltage 1
@@ -344,8 +344,8 @@
 0047D0	MFC error path for Misfire cylinder 3 (nv)
 0047E0	MFC error path for Misfire cylinder 4 (nv)
 0047F0	MFC error path for Misfire cylinder 5 (nv)
-0047F7	message (STAT_SITZBELEGUNG_GURT, 0x2FA)
-0047F8	message (STAT_SITZBELEGUNG_GURT, 0x2FA)
+0047F7	message (seat occupancy/belt status, STAT_SITZBELEGUNG_GURT, 0x2FA)
+0047F8	message (seat occupancy/belt status, STAT_SITZBELEGUNG_GURT, 0x2FA)
 004803	torque monitoring ACC
 004810	torque intervention ACC
 004830	input-air temperature sensor
@@ -367,15 +367,15 @@
 004940	Misfire detection cylinder 4
 004950	Misfire detection cylinder 5
 004960	Misfire detection cylinder 6
-004991	message (STAT_KOMBI, 0x1B4)
-004992	message (STAT_KOMBI, 0x1B4)
-004993	message (STAT_KOMBI, 0x1B4)
-0049A2	message (A_TEMP_RELATIVZEIT, 0x310)
-0049A3	message (A_TEMP_RELATIVZEIT, 0x310)
+004991	message (instrument cluster status, STAT_KOMBI, 0x1B4)
+004992	message (instrument cluster status, STAT_KOMBI, 0x1B4)
+004993	message (instrument cluster status, STAT_KOMBI, 0x1B4)
+0049A2	message (outside temperature/relative time, A_TEMP_RELATIVZEIT, 0x310)
+0049A3	message (outside temperature/relative time, A_TEMP_RELATIVZEIT, 0x310)
 0049F2	message (WHEEL_SPEED, 0xCE)
 0049F3	message (WHEEL_SPEED, 0xCE)
-004A02	Clamp 15
-004A03	Clamp 15
+004A02	Terminal 15
+004A03	Terminal 15
 004A10	bit-serial data interface BSD
 004A13	bit-serial data interface BSD
 004A30	MFL steering wheel
@@ -391,7 +391,7 @@
 004A61	EWS manipulation
 004A62	EWS manipulation
 004A63	EWS manipulation
-004A70	characteristic diagram FMTC_trq2qBas_MAP falsch
+004A70	characteristic diagram FMTC_trq2qBas_MAP incorrect
 004A80	boost air hose monitoring
 004AB0	electric coolant temperature heater
 004AB2	electric coolant temperature heater
@@ -406,8 +406,8 @@
 004AF0	ECU temperature sensor
 004AF1	ECU temperature sensor
 004B00	ECU temperature
-004B10	(1278) engine-roughness regulator
-004B11	(1279) engine-roughness regulator
+004B10	(1278) rough running controller
+004B11	(1279) rough running controller
 004B20	electric fan
 004B22	electric fan
 004B30	electric fan 2 (nv)
@@ -417,7 +417,7 @@
 004B50	volume adjustment
 004B60	volume drift compensation
 004B71	ZMS pulsation
-004B80	plausibility rail-pressure volume regulated (nv)
+004B80	plausibility rail pressure volume regulated (nv)
 004B90	rail pressure monitoring at engine-start
 004BA0	(0113) input-air temperature sensor
 004BA1	(0112) input-air temperature sensor
@@ -471,8 +471,8 @@
 004C71	fault path for the additive tank component driver
 004C80	MFC error path for Misfire cylinder 6 (nv)
 004C90	MFC error path for Misfire cylinder 7 (nv)
-004CA2	message (POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
-004CA3	message (POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
+004CA2	message (power management battery voltage, POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
+004CA3	message (power management battery voltage, POWERMANAGMENT_BATTERYVOLTAGE, 0x3B4)
 004CB2	message (PWRMNG_LOADV, 0x334)
 004CB3	message (PWRMNG_LOADV, 0x334)
 004CE0	particle filter system

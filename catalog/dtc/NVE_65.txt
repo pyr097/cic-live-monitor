@@ -1,26 +1,26 @@
-00A748	Taster (ein/aus), Uberspannung oder Unterspannung
-00A749	Videoverbindung ECU
-00A74A	Failure smart switch
-00A74B	Diebstahlschutz
-00A74C	Energiesparmodus Ein
-00A74D	Spannungsversorgung ECU
-00A74E	LIN Kommunikation ECU
-00A74F	EEPROM - Kodierdatenfehler Autoliv
-00A750	EEPROM - Kodierdatenfehler BMW
-00A751	CAN: Schwenkmodus Aus Panning disable
-00A752	CAN: Ausfall Telegramm Lenkradwinkel
-00A753	CAN: Ausfall Telegramm Klemmenstatus
-00A754	CAN: Ausfall Telegramm Geschwindigkeit
-00A755	CAN: Ausfall Telegram Fahrzeugneigung@
-00A756	CAN: Ausfall Telegramm Aussentemperatur
-00A757	CAN: Ausfall Telegramm Status Fahrlicht
-00A758	CAN: Ausfall Telegramm Kilometer/Reichweite
-00A759	CAN: Ausfall Telegramm Lampenzustand
-00A75E	CAN: kein Acknowledge
-00A760	CAN: Signal ungultig Signal nicht aus
-00A761	CAN: Ausfall Telegramm Status Funkschlussel
+00A748	Button (on/off), overvoltage or undervoltage
+00A749	Video connection ECU
+00A74A	Smart switch failure
+00A74B	Anti-theft protection
+00A74C	Energy saving mode on
+00A74D	Power supply ECU
+00A74E	LIN communication ECU
+00A74F	EEPROM - coding data fault Autoliv
+00A750	EEPROM - coding data fault BMW
+00A751	CAN: swivel mode off Panning disable
+00A752	CAN: telegram failure: steering wheel angle, Lenkradwinkel
+00A753	CAN: telegram failure: terminal status, Klemmenstatus
+00A754	CAN: telegram failure: vehicle speed, Geschwindigkeit
+00A755	CAN: telegram failure: vehicle inclination, Fahrzeugneigung@
+00A756	CAN: telegram failure: outside temperature, Aussentemperatur
+00A757	CAN: telegram failure: driving light status, Status Fahrlicht
+00A758	CAN: telegram failure: mileage/range, Kilometer/Reichweite
+00A759	CAN: telegram failure: lamp state, Lampenzustand
+00A75E	CAN: no acknowledge
+00A760	CAN: signal invalid signal not off
+00A761	CAN: telegram failure: radio key status, Status Funkschlussel
 00A762	CAN: CAN No ID
 00A763	Microcontroller
 00DEC4	CAN-Low
-00DEC7	CAN BUS OFF oder Dual ported RAM
+00DEC7	CAN BUS OFF or dual ported RAM
 00FFFF	Unknown fault location

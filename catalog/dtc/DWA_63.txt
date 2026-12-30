@@ -1,9 +1,9 @@
 009CE8	Fault in RAM Memory
 009CE9	Fault in Flash Memory
 009CEA	Fault in EEPROM
-009CEB	'Energiesparmode' active
+009CEB	'energy saving mode' active
 009CF9	Fault in LED
-009D00	Fault in DWABUS
+009D00	Fault in DWA bus
 009D01	MUW implausible
 009D12	Fault in Internal Battery
 009D14	Fault in Protection Circuit

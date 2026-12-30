@@ -22,11 +22,11 @@
 003F21	Accelerator pedal module potentiometer 2, signal
 003F23	Accelerator pedal module potentiometer 2, signal
 003F25	boost air hose monitoring
-003F30	(0193) commen rail sensor, signal
-003F31	(0192) commen rail sensor, signal
+003F30	(0193) common rail sensor, signal
+003F31	(0192) common rail sensor, signal
 003F35	Charge air hose monitoring at idle
-003F40	(3000) commen rail sensor Offset-Test
-003F41	(3001) commen rail sensor Offset-Test
+003F40	(3000) common rail sensor Offset-Test
+003F41	(3001) common rail sensor Offset-Test
 003F48	Redundant evaluation brake light/brake test switch
 003F50	(0503) speed sensor signal
 003F51	speed sensor signal
@@ -38,9 +38,9 @@
 003F71	Input-air temperature sensor, signal
 003F72	Input-air temperature sensor, signal
 003F77	(1273) air charge pressure controller, control
-003F80	Umgebungstemperatursensor, signal
-003F81	Umgebungstemperatursensor, signal
-003F82	Umgebungstemperatursensor, signal
+003F80	Ambient temperature sensor, signal
+003F81	Ambient temperature sensor, signal
+003F82	Ambient temperature sensor, signal
 003F90	Oil pressure sensor, signal
 003F91	Oil pressure sensor, signal
 003F97	(1274) air charge pressure controller, Supply voltage
@@ -86,8 +86,8 @@
 00410C	swirl flap actuator
 004112	Fault path of air condition power stage (nv)
 004113	Fault path of air condition power stage (nv)
-004120	DDE mai relay
-004121	DDE mai relay
+004120	DDE main relay
+004121	DDE main relay
 004130	(1425) swirl flap actuator, control
 004141	(1426) swirl flap actuator, control
 004152	(1427) swirl flap actuator, control
@@ -100,15 +100,15 @@
 004161	Pre-charge pump relay, control
 004162	Pre-charge pump relay, control
 004163	Pre-charge pump relay, control
-004165	partikal filter system
-004166	partikal filter system
+004165	particulate filter system
+004166	particulate filter system
 004175	Exhaust temperature sensor before particulate filter, signal
 004176	Exhaust temperature sensor before particulate filter, signal
 004178	Exhaust temperature sensor before particulate filter, signal
 004180	(1251) air charge pressure controller, control
-004185	Exhaust temperature sensor before cat, signal
-004186	Exhaust temperature sensor before cat, signal
-004188	Exhaust temperature sensor before cat, signal
+004185	Exhaust temperature sensor before catalytic converter, signal
+004186	Exhaust temperature sensor before catalytic converter, signal
+004188	Exhaust temperature sensor before catalytic converter, signal
 004191	(1252) air charge pressure controller, control
 0041A2	(1253) air charge pressure controller, control
 0041A3	(1254) air charge pressure controller, control
@@ -118,28 +118,28 @@
 0041C2	Exhaust air flap actuator, control
 0041C3	Exhaust air flap actuator, control
 0041D1	(1213) exhaust controller, control
-0041D5	(2246) Lambda probe, Signal Nernst voltage
-0041D6	(2245) Lambda probe, Signal Nernst voltage
-0041D7	(2243) Lambda probe, Signal Nernst voltage
+0041D5	(2246) Oxygen sensor, Signal Nernst voltage
+0041D6	(2245) Oxygen sensor, Signal Nernst voltage
+0041D7	(2243) Oxygen sensor, Signal Nernst voltage
 0041D8	Oxygen sensor, Signal Nernst voltage
 0041E2	(1286) exhaust controller, control
 0041E3	(1269) exhaust controller, control
-0041E5	(2239) Lambda probe, Signal Pump current
-0041E6	(2238) Lambda probe, Signal Pump current
-0041E7	(2237) Lambda probe, Signal Pump current
+0041E5	(2239) Oxygen sensor, Signal Pump current
+0041E6	(2238) Oxygen sensor, Signal Pump current
+0041E7	(2237) Oxygen sensor, Signal Pump current
 0041E8	Oxygen sensor, Signal Pump current
 0041F0	Electric fan, control
 0041F1	Electric fan, control
 0041F2	Electric fan, control
 0041F3	Electric fan, control
-0041F5	(2253) Lambda probe, Signal virtual Mass
-0041F6	(2252) Lambda probe, Signal virtual Mass
-0041F7	(2251) Lambda probe, Signal virtual Mass
+0041F5	(2253) Oxygen sensor, Signal virtual Mass
+0041F6	(2252) Oxygen sensor, Signal virtual Mass
+0041F7	(2251) Oxygen sensor, Signal virtual Mass
 0041F8	Oxygen sensor, Signal virtual Mass
 004203	glow control unit
-004205	(0032) Lambda probe, activation heating
-004206	(0031) Lambda probe, activation heating
-004207	(0030) Lambda probe, activation heating
+004205	(0032) Oxygen sensor, activation heating
+004206	(0031) Oxygen sensor, activation heating
+004207	(0030) Oxygen sensor, activation heating
 004208	Oxygen sensor, activation heating
 004211	Glow plug cylinder 1, control
 004212	Glow plug cylinder 1, control
@@ -148,8 +148,8 @@
 004221	Glow plug cylinder 2, control
 004222	Glow plug cylinder 2, control
 004223	Glow plug cylinder 2, control
-004225	(0132) Lambda probe
-004226	(0131) Lambda probe
+004225	(0132) Oxygen sensor
+004226	(0131) Oxygen sensor
 004231	Glow plug cylinder 3, control
 004232	Glow plug cylinder 3, control
 004233	Glow plug cylinder 3, control
@@ -287,10 +287,10 @@
 0044A1	Injector bank 1, control
 0044A2	Injector bank 1, control
 0044A3	Injector bank 1, control
-0044A5	null set adaption Injector cyclinder 1
-0044A6	null set adaption Injector cyclinder 1
-0044A7	null set adaption Injector cyclinder 1
-0044A8	null set adaption Injector cyclinder 1
+0044A5	zero quantity adaptation Injector cylinder 1
+0044A6	zero quantity adaptation Injector cylinder 1
+0044A7	zero quantity adaptation Injector cylinder 1
+0044A8	zero quantity adaptation Injector cylinder 1
 0044AA	Injector bank 1, control
 0044AB	Injector bank 1, control
 0044AC	Injector bank 1, control
@@ -299,10 +299,10 @@
 0044B1	Injector bank 2, control
 0044B2	Injector bank 2, control
 0044B3	Injector bank 2, control
-0044B5	null set adaption Injector cyclinder 2
-0044B6	null set adaption Injector cyclinder 2
-0044B7	null set adaption Injector cyclinder 2
-0044B8	null set adaption Injector cyclinder 2
+0044B5	zero quantity adaptation Injector cylinder 2
+0044B6	zero quantity adaptation Injector cylinder 2
+0044B7	zero quantity adaptation Injector cylinder 2
+0044B8	zero quantity adaptation Injector cylinder 2
 0044BA	Injector bank 2, control
 0044BB	Injector bank 2, control
 0044BC	Injector bank 2, control
@@ -310,30 +310,30 @@
 0044C0	number of wanted fuel injection is limited
 0044C1	number of wanted fuel injection is limited
 0044C2	number of wanted fuel injection is limited
-0044C5	null set adaption Injector cyclinder 3
-0044C6	null set adaption Injector cyclinder 3
-0044C7	null set adaption Injector cyclinder 3
-0044C8	null set adaption Injector cyclinder 3
-0044D5	null set adaption Injector cyclinder 4
-0044D6	null set adaption Injector cyclinder 4
-0044D7	null set adaption Injector cyclinder 4
-0044D8	null set adaption Injector cyclinder 4
-0044E5	null set adaption Injector cyclinder 5
-0044E6	null set adaption Injector cyclinder 5
-0044E7	null set adaption Injector cyclinder 5
-0044E8	null set adaption Injector cyclinder 5
+0044C5	zero quantity adaptation Injector cylinder 3
+0044C6	zero quantity adaptation Injector cylinder 3
+0044C7	zero quantity adaptation Injector cylinder 3
+0044C8	zero quantity adaptation Injector cylinder 3
+0044D5	zero quantity adaptation Injector cylinder 4
+0044D6	zero quantity adaptation Injector cylinder 4
+0044D7	zero quantity adaptation Injector cylinder 4
+0044D8	zero quantity adaptation Injector cylinder 4
+0044E5	zero quantity adaptation Injector cylinder 5
+0044E6	zero quantity adaptation Injector cylinder 5
+0044E7	zero quantity adaptation Injector cylinder 5
+0044E8	zero quantity adaptation Injector cylinder 5
 0044F0	rail pressure plaus. pressure controlled (nv)
-0044F5	null set adaption Injector cyclinder 6
-0044F6	null set adaption Injector cyclinder 6
-0044F7	null set adaption Injector cyclinder 6
-0044F8	null set adaption Injector cyclinder 6
+0044F5	zero quantity adaptation Injector cylinder 6
+0044F6	zero quantity adaptation Injector cylinder 6
+0044F7	zero quantity adaptation Injector cylinder 6
+0044F8	zero quantity adaptation Injector cylinder 6
 004501	(0401) exhaust recirculation control, control deviation
 004507	(0402) exhaust recirculation control, control deviation
-004512	Thermic oil level ensor, signal
-004513	Thermic oil level ensor, signal
+004512	Thermal oil level sensor, signal
+004513	Thermal oil level sensor, signal
 004521	(1296) air charge control, control deviation
 004530	(1297) air charge control, control deviation
-004541	thermic oil level ensor
+004541	thermal oil level sensor
 004560	(3002) rail pressure plaus. amount controlled
 004570	rail pressure plaus. amount controlled
 004580	(3003) rail pressure plaus. amount controlled
@@ -344,11 +344,11 @@
 0045F2	Monitoring Master/Slave
 0045F3	Monitoring Master/Slave
 004600	(3005) rail pressure plaus. pressure controlled
-004605	partikal filter system
+004605	particulate filter system
 004610	rail pressure plaus. pressure controlled
 004618	environment pressure sensor (implemented in ECU)
 004620	(3006) rail pressure plaus. pressure controlled
-004628	partikal filter system
+004628	particulate filter system
 004630	rail pressure plaus. pressure controlled
 004640	rail pressure plaus. pressure controlled
 004645	exhaust controller
@@ -356,9 +356,9 @@
 004656	internal ECU 24
 004660	Supply voltage
 004661	Supply voltage
-004665	partikal filter system
-004666	partikal filter system
-004667	partikal filter system
+004665	particulate filter system
+004666	particulate filter system
+004667	particulate filter system
 004670	(0643) ext. voltage supply 1
 004671	(0642) ext. voltage supply 1
 004677	throttle valve actuator
@@ -452,14 +452,14 @@
 0049D8	data (ASC4)
 0049E7	throttle valve actuator
 0049F7	swirl flap actuator
-004A02	Clamp 15
-004A03	Clamp 15
-004A10	bitserielle data transmition BSD
-004A13	bitserielle data transmition BSD
-004A30	Multi funktion steering wheel, signal
-004A31	Multi funktion steering wheel, signal
-004A32	Multi funktion steering wheel, signal
-004A33	Multi funktion steering wheel, signal
+004A02	Terminal 15
+004A03	Terminal 15
+004A10	bitserial data transmission BSD
+004A13	bitserial data transmission BSD
+004A30	Multi function steering wheel, signal
+004A31	Multi function steering wheel, signal
+004A32	Multi function steering wheel, signal
+004A33	Multi function steering wheel, signal
 004A41	EWS Interface-Error
 004A42	EWS Interface-Error
 004A43	EWS Interface-Error
@@ -469,7 +469,7 @@
 004A61	EWS Manipulation
 004A62	EWS Manipulation
 004A63	EWS Manipulation
-004A70	characteristic diagram FMTC_trq2qBas_MAP falsch
+004A70	characteristic diagram FMTC_trq2qBas_MAP incorrect
 004A80	boost air hose monitoring
 004A92	data (ASC3)
 004A93	data (ASC3)
@@ -477,33 +477,33 @@
 004AA3	data (EGS2)
 004AB0	Electric auxiliary heater
 004AB2	Electric auxiliary heater
-004AC0	elect. spare heater 2 (nv)
-004AC2	elect. spare heater 2 (nv)
-004AD0	elect. spare heater 3 (nv)
-004AD2	elect. spare heater 3 (nv)
-004AD5	null set adaption Injector cyclinder 1
-004AD6	null set adaption Injector cyclinder 1
+004AC0	electric spare heater 2 (nv)
+004AC2	electric spare heater 2 (nv)
+004AD0	electric spare heater 3 (nv)
+004AD2	electric spare heater 3 (nv)
+004AD5	zero quantity adaptation Injector cylinder 1
+004AD6	zero quantity adaptation Injector cylinder 1
 004AE0	E-box fan, control
 004AE1	E-box fan, control
 004AE2	E-box fan, control
 004AE3	E-box fan, control
-004AE5	null set adaption Injector cyclinder 2
-004AE6	null set adaption Injector cyclinder 2
+004AE5	zero quantity adaptation Injector cylinder 2
+004AE6	zero quantity adaptation Injector cylinder 2
 004AF0	Temperature of the control unitsensor, signal
 004AF1	Temperature of the control unitsensor, signal
-004AF5	null set adaption Injector cyclinder 3
-004AF6	null set adaption Injector cyclinder 3
+004AF5	zero quantity adaptation Injector cylinder 3
+004AF6	zero quantity adaptation Injector cylinder 3
 004B00	temperature of the control unit
-004B05	null set adaption Injector cyclinder 4
-004B06	null set adaption Injector cyclinder 4
+004B05	zero quantity adaptation Injector cylinder 4
+004B06	zero quantity adaptation Injector cylinder 4
 004B10	(1278) rough controller
 004B11	(1279) rough controller
-004B15	null set adaption Injector cyclinder 5
-004B16	null set adaption Injector cyclinder 5
+004B15	zero quantity adaptation Injector cylinder 5
+004B16	zero quantity adaptation Injector cylinder 5
 004B20	Electric fan
 004B22	Electric fan
-004B25	null set adaption Injector cyclinder 6
-004B26	null set adaption Injector cyclinder 6
+004B25	zero quantity adaptation Injector cylinder 6
+004B26	zero quantity adaptation Injector cylinder 6
 004B30	elec. fan 2 (nv)
 004B32	elec. fan 2 (nv)
 004B40	elec. fan 3 (nv)
@@ -536,14 +536,14 @@
 004C43	Particulate filter heating, control
 004C80	MFC error path for Misfire cylinder 6 (nv)
 004C90	MFC error path for Misfire cylinder 7 (nv)
-004CE0	partikal filter system
+004CE0	particulate filter system
 004CF3	Exhaust back pressure sensor, signal
 004D00	Exhaust back pressure sensor
 004D01	Exhaust back pressure sensor
 004D03	Exhaust back pressure sensor
-004D13	partikal filter system
-004D23	partikal filter system
-004D40	partikal filter system
-004D73	partikal filter system
+004D13	particulate filter system
+004D23	particulate filter system
+004D40	particulate filter system
+004D73	particulate filter system
 00CD87	(3202) CAN Bus A
 00CD8B	(3202) CAN Bus B

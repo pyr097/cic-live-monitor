@@ -1,55 +1,55 @@
-005D0C	Energiesparmode - aktiv --- (Transportmodus aktiv)
+005D0C	Energy saving mode - active --- (transport mode active)
 005D0D	Control unit internal - Conti - EEPROM fault
-005D0E	Steuergerat intern - Conti - Walzen Fehler
-005D0F	Steuergerat intern - Conti - Mechanischer Spiegel Fehler > - 10 Grad
-005D10	Steuergerat intern - Conti - Temperaturspiegel Fehler
-005D11	Steuergerat intern - Conti - Powermodul Fehler extern (30 ms)
-005D12	Steuergerat intern - Conti - Powermodul Fehler intern 1 (10 ms 0 Z)
+005D0E	Control unit internal - Conti - roller flaps fault
+005D0F	Control unit internal - Conti - mechanical mirror fault > - 10 degrees
+005D10	Control unit internal - Conti - temperature level fault
+005D11	Control unit internal - Conti - power module fault external (30 ms)
+005D12	Control unit internal - Conti - power module fault internal 1 (10 ms 0 Z)
 005D14	Control unit internal - Conti - RAM/ROM fault
-005D15	Steuergerat intern - Conti - Watchdog Fehler
-005D16	Steuergerat intern - Conti - Start-up Hardware Fehler
-005D17	Steuergerat intern - Conti - Start-up Software Fehler
-005D18	Steuergerat intern - Conti - Produktionsdaten Fehler
-005D19	Control unit internal - Conti - Unbekannte HW Version
-005D1A	Coding - Transaktion gescheitert
+005D15	Control unit internal - Conti - watchdog fault
+005D16	Control unit internal - Conti - start-up hardware fault
+005D17	Control unit internal - Conti - start-up software fault
+005D18	Control unit internal - Conti - production data fault
+005D19	Control unit internal - Conti - unknown HW version
+005D1A	Coding - transaction failed
 005D1B	Coding - signature faulty
-005D1C	Coding - ungueltige Daten
+005D1C	Coding - invalid data
 005D1D	Coding - control unit not coded
-005D1E	Coding - Falsches Fahrzeug
-005D1F	Flash - Loeschen gescheitert
-005D20	Flash - Schreiben gescheitert
-005D21	Flash - Lesen gescheitert
-005D22	Flash - Vergleich gescheitert
-005D24	Diagnosemaster - Warteschlange geloescht
-005D25	Nichtfluchtiger Speicher - Schreiben gescheitert
-005D26	Nichtfluchtiger Speicher - Lesen gescheitert
-005D27	Nichtfluchtiger Speicher - Kontrolle gescheitert
-005D28	Nichtfluchtiger Speicher - Loeschen gescheitert
-005D29	Nichtfluchtiger Speicher - Schreiben gesamt gescheitert
-005D2A	Nichtfluchtiger Speicher - Lesen gesamt gescheitert
-005D2B	Nichtfluchtiger Speicher - Falsche Config-ID
-0065AC	Kalibrierung - nicht durchgefuhrt
-0065AD	Spannungsversorgung - Unterspannung Steuergerat FRR
-0065AE	Spannungsversorgung - Uberspannung Steuergerat FRR
-0065AF	Spannungsversorgung - Unterspannung Fahrzeug
-0065B0	Spannungsversorgung - Uberspannung Fahrzeug
-0065B1	Function fault - Sensor - Dejustiert
-0065B2	Function fault - Sensor - Blindheit
+005D1E	Coding - wrong vehicle
+005D1F	Flash - erasing failed
+005D20	Flash - writing failed
+005D21	Flash - reading failed
+005D22	Flash - comparison failed
+005D24	Diagnosis master - queue erased
+005D25	Non volatile memory - writing failed
+005D26	Non volatile memory - reading failed
+005D27	Non volatile memory - check failed
+005D28	Non volatile memory - erasing failed
+005D29	Non volatile memory - writing total failed
+005D2A	Non volatile memory - reading total failed
+005D2B	Non volatile memory - incorrect config ID
+0065AC	Calibration - not carried out
+0065AD	Power supply - undervoltage control unit FRR
+0065AE	Power supply - overvoltage control unit FRR
+0065AF	Power supply - undervoltage vehicle
+0065B0	Power supply - overvoltage vehicle
+0065B1	Function fault - Sensor - misaligned
+0065B2	Function fault - Sensor - blindness
 0065B3	Function fault - Sensor - temperature too high
 0065B4	Function fault - Sensor - temperature too low
-0065B7	Schnittstelle LDM - Unplausible Werte, FRR
-0065B8	Funktionsfehler Sensor - Temporare Radarstorung - Einstrahlung/Interferenz
-00D147	Kommunikationsfehler SF-CAN
-00D154	Signal error - Fahrzeug Daten SF-CAN 1,0x 733 - Ungultig / Undefiniert / Alive / Checksumme
-00D156	Signal error - Fahrzeug Daten SF-CAN 3,0x 704 - Ungultig / Undefiniert / Alive / Checksumme
-00D157	Signal error - Fahrzeug Daten SF-CAN 4, 0x705 - Ungultig / Undefiniert / Alive / Checksumme
-00D158	Signal error - Fahrzeug Daten SF-CAN 5, 0x706 - Ungultig / Undefiniert / Alive / Checksumme
-00D159	Signal error - Radgeschwindigkeit SF-CAN, 0x707 - Ungultig / Undefiniert / Alive / Checksumme
-00D15A	Message fault - Fahrzeug Daten SF-CAN 1, 733 - timeout
-00D15C	Message fault - Fahrzeug Daten SF-CAN 3, 704 - timeout
-00D15D	Message fault - Fahrzeug Daten SF-CAN 4, 705 - timeout
-00D15E	Message fault - Fahrzeug Daten SF-CAN 5, 706 - timeout
-00D15F	Signal error - Status LDM, 0x701 - Ungultig / Undefiniert / Alive / Checksumme
-00D167	Message fault - Radgeschwindigkeit SF-CAN, 707 - timeout
+0065B7	Interface LDM - implausible values, FRR
+0065B8	Function fault sensor - temporary radar fault - irradiation/interference
+00D147	Communication fault SF-CAN
+00D154	Signal error - vehicle data SF-CAN 1,0x 733 - invalid / undefined / alive / checksum
+00D156	Signal error - vehicle data SF-CAN 3,0x 704 - invalid / undefined / alive / checksum
+00D157	Signal error - vehicle data SF-CAN 4, 0x705 - invalid / undefined / alive / checksum
+00D158	Signal error - vehicle data SF-CAN 5, 0x706 - invalid / undefined / alive / checksum
+00D159	Signal error - wheel speed SF-CAN, 0x707 - invalid / undefined / alive / checksum
+00D15A	Message fault - vehicle data SF-CAN 1, 733 - timeout
+00D15C	Message fault - vehicle data SF-CAN 3, 704 - timeout
+00D15D	Message fault - vehicle data SF-CAN 4, 705 - timeout
+00D15E	Message fault - vehicle data SF-CAN 5, 706 - timeout
+00D15F	Signal error - Status LDM, 0x701 - invalid / undefined / alive / checksum
+00D167	Message fault - wheel speed SF-CAN, 707 - timeout
 00D168	Message fault - Status LDM, 701 - timeout
 00FFFF	Unknown fault location

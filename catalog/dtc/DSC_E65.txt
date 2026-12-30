@@ -22,17 +22,17 @@
 005EC1	valve inlet front right
 005EC2	valve inlet front left
 005EC3	precharge valve front axle
-005EC6	CAN error message : gearbox is not transmitting
+005EC6	CAN error message : transmission is not transmitting
 005EC7	DMER1 CAN error message
 005ECB	Lambda Error: speed comparison
 005ECC	Lambda Error: continuous controller activity
-005ED0	DSC passiv, interference on Uz
+005ED0	DSC passive, interference on Uz
 005ED1	DMER2 CAN error message
 005EDD	pressure Sensor: harness check
 005EE0	yaw rate Sensor: plausibility
 005EE2	ASC Cut off valve rear axle
 005EE3	precharge valve rear axle
-005EE4	prechargepump: interruption,short circuit,glueing
+005EE4	prechargepump: interruption,short circuit,sticking
 005EE5	low voltage
 005EE6	temporary system deactivation: LWS initialisation
 005EE7	steering angle Sensor: missing CAN message
@@ -48,9 +48,9 @@
 005EF8	SN-check, level of brake fluid container
 005EF9	end of line test
 005EFA	high voltage
-005EFB	CAN message: ASC acknowledge in not coming
+005EFB	CAN message: ASC acknowledgement is not received
 005EFE	pressure Sensor (Offset)
-005EFF	pressure Sensor interference on powersupply
+005EFF	pressure Sensor interference on power supply
 005F00	brake switch Error
 005F01	Brake light switch: permanently activated
 005F02	Status DME: internal Error DME
@@ -67,7 +67,7 @@
 005F12	CAN error message EMF
 005F13	CAN error message ARS
 005F14	CAN error message CAS
-005F15	CAN error message Kombi
+005F15	CAN error message instrument cluster
 005F16	temporary system deactivation: DRS initialisation
 005F17	wheel speed sensor front left wrong type
 005F18	wheel speed sensor front left air gap to wide
@@ -82,12 +82,12 @@
 005F21	wheel speed sensor rear left air gap to wide
 005F22	wheel speed sensor rear left power supply or quality in signal
 005F23	reduction in driving performance
-005F24	EMF Error overheating warning semiconducted relais
-005F25	EMF Error semiconducted relais overheated
-005F26	bake pad attrition service report VA inplausible
-005F27	bake pad attrition thickness VA < 3mm
-005F28	bake pad attrition service report HA inplausible
-005F29	bake pad attrition thickness HA < 3mm
+005F24	EMF error overheating warning semiconductor relay
+005F25	EMF error semiconductor relay overheated
+005F26	brake pad wear service report VA implausible
+005F27	brake pad wear thickness VA < 3mm
+005F28	brake pad wear service report HA implausible
+005F29	brake pad wear thickness HA < 3mm
 005F2A	DME Signal invalid
 005F2B	yaw rate Sensor: missing CAN message during driving with ignition off
 00D347	CAN Error: Bus off, CAN message to short

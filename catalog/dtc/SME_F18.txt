@@ -1,121 +1,121 @@
-020700	Energiesparmode aktiv
+020700	Energy saving mode active
 02FF07	Dummy fault memory entry in component fault range, for test purposes only
 21F000	Battery voltage: upper voltage limit tolerance exceeded
 21F001	Battery voltage: lower voltage limit tolerance exceeded
-21F002	HVS: Zellspannung: hoch (Fehlerschwelle)
-21F003	HVS: Zellspannung: niedig (Fehlerschwelle)
-21F004	HVS: Modulspannung: hoch (Fehlerschwelle)
-21F005	HVS: Modulspannung: niedrig (Fehlerschwelle)
+21F002	HVS: cell voltage: high (fault threshold)
+21F003	HVS: cell voltage: low (fault threshold)
+21F004	HVS: module voltage: high (fault threshold)
+21F005	HVS: module voltage: low (fault threshold)
 21F006	HVS: pack voltage sensor: open circuit
-21F007	HVS: Sensor Packspannung: Kurzschluss Fahrzeugmasse
+21F007	HVS: sensor pack voltage: short circuit vehicle ground
 21F008	HVS: pack voltage sensor: short circuit
-21F009	HVS: pack voltage sensor: Wert ausserhalb gultigem Bereich (Wertebereich)
-21F00A	HVS: Sensor Packspannung: Differenz Packspannung <=> Summe Modulspannungen zu hoch (Wertebereich)
+21F009	HVS: pack voltage sensor: value outside valid range (value range)
+21F00A	HVS: sensor pack voltage: difference pack voltage <=> sum of module voltages too high (value range)
 21F00B	HVS: DC link voltage sensor: open circuit
-21F00C	HVS: Sensor Zwischenkreisspannung: Kurzschluss Fahrzeugmasse
-21F00D	HVS: Sensor Zwischenkreisspannung: Kurzschluss zu Sensor Packspannung
-21F00E	HVS: DC link voltage sensor: Wert ausserhalb gultigem Bereich (Wertebereich)
-21F00F	HVS: DC link voltage sensor: Wert eingefrohren
-21F010	HVS: Sensor Zwischenkreisspannung: Differenz Zwischenkreisspannung <=> Summe Modulspannungen zu hoch (Wertebereich)
+21F00C	HVS: sensor DC link voltage: short circuit vehicle ground
+21F00D	HVS: sensor DC link voltage: short circuit to sensor pack voltage
+21F00E	HVS: DC link voltage sensor: value outside valid range (value range)
+21F00F	HVS: DC link voltage sensor: value frozen
+21F010	HVS: sensor DC link voltage: difference DC link voltage <=> sum of module voltages too high (value range)
 21F011	HVS: DFC_I14229FlashProgmFailr
 21F030	Current monitoring: upper current limit tolerance exceeded
 21F031	Current monitoring: lower current limit tolerance exceeded
 21F032	Current monitoring: overcurrent detected
-21F050	HVS: Isolationsuberwachung - interner Isolationsfehler (offene Schutze)
-21F051	Isolationsuberwachung - Isolationsfehler im Gesamtsystem (geschlossene Schutze)
-21F052	HVS: Isolationsuberwachung - interne Isolationwarnung (offene Schutze)
-21F053	Isolationsuberwachung - Isolationswarnung im Gesamtsystem (geschlossene Schutze)
+21F050	HVS: insulation monitoring - internal insulation fault (open contactors)
+21F051	Insulation monitoring - insulation fault in overall system (closed contactors)
+21F052	HVS: insulation monitoring - internal insulation warning (open contactors)
+21F053	Insulation monitoring - insulation warning in overall system (closed contactors)
 21F054	HVS: isolation monitoring - isolation monitoring deactivated
-21F060	HVS: Packtemperatur: hoch (Fehlerschwelle)
-21F061	HVS: Packtemperatur: niedrig (Fehlerschwelle)
-21F062	HVS: Modultemperatur: hoch (Fehlerschwelle)
-21F063	HVS: Modultemperatur: niedrig (Fehlerschwelle)
-21F070	HVS: Hauptschalter: pos. Schutze lassen sich nicht schliessen
-21F071	HVS: main switch: pos. Schutze kleben
-21F072	HVS: main switch: pos. Schutz offnet selbstandig
-21F073	HVS: Hauptschalter: pos. Schutz Leitungsunterbrechung
-21F074	HVS: Hauptschalter: pos. Schutz Kurzschluss Fahrzeugmasse
-21F075	HVS: Hauptschalter: pos. Schutz Widerstand zu hoch
-21F076	HVS: main switch output stage: pos. Schutz Diagnosewert ausserhalb gultigem Bereich (Wertebereich)
-21F077	HVS: Endstufe Hauptschalter: pos. Schutz Hi Kurzschluss Fahrzeugmasse
-21F078	HVS: Endstufe Hauptschalter: pos. Schutz Lo Kurzschluss Fahrzeugmasse
-21F079	HVS: Endstufe Hauptschalter: pos. Schutz Hi Kurzschluss Versorgungsspannung
-21F07A	HVS: Endstufe Hauptschalter: pos. Schutz Lo Kurzschluss Versorgungsspannung
-21F07B	HVS: Endstufe Hauptschalter: pos. Schutz Hi Leitungsunterbrechung
-21F07C	HVS: Endstufe Hauptschalter: pos. Schutz Lo Leitungsunterbrechung
-21F07D	HVS: Endstufe Hauptschalter: pos. Schutz Lo Ubertemperatur
-21F080	HVS: Hauptschalter: neg. Schutze lassen sich nicht schliessen
-21F081	HVS: main switch: neg. Schutze kleben
-21F082	HVS: main switch: neg. Schutz offnet selbstandig
-21F083	HVS: Hauptschalter: neg. Schutz Leitungsunterbrechung
-21F084	HVS: Hauptschalter: neg. Schutz Widerstand zu hoch
-21F085	HVS: main switch output stage: neg. Schutz Diagnosewert ausserhalb gultigem Bereich (Wertebereich)
-21F086	HVS: Endstufe Hauptschalter: neg. Schutz Hi Kurzschluss Fahrzeugmasse
-21F087	HVS: Endstufe Hauptschalter: neg. Schutz Lo Kurzschluss Fahrzeugmasse
-21F088	HVS: Endstufe Hauptschalter: neg. Schutz Hi Kurzschluss Versorgungsspannung
-21F089	HVS: Endstufe Hauptschalter: neg. Schutz Lo Kurzschluss Versorgungsspannung
-21F08A	HVS: Endstufe Hauptschalter: neg. Schutz Hi Leitungsunterbrechung
-21F08B	HVS: Endstufe Hauptschalter: neg. Schutz Lo Leitungsunterbrechung
-21F08C	HVS: Endstufe Hauptschalter: neg. Schutz Lo Ubertemperatur
-21F090	HVS: Hauptschalter: pre. Schutz lasst sich nicht schliessen
-21F092	HVS: Hauptschalter: pre. Schutz lasst sich nicht offnen
-21F093	HVS: main switch: pre. Schutz offnet selbstandig
-21F094	HVS: Hauptschalter: pre. Schutz Leitungsunterbrechung
-21F095	HVS: main switch output stage: pre. Schutz Diagnosewert ausserhalb gultigem Bereich (Wertebereich)
-21F096	HVS: Endstufe Hauptschalter: pre. Schutz Hi Kurzschluss Fahrzeugmasse
-21F097	HVS: Endstufe Hauptschalter: pre. Schutz Lo Kurzschluss Fahrzeugmasse
-21F098	HVS: Endstufe Hauptschalter: pre. Schutz Hi Kurzschluss Versorgungsspannung
-21F099	HVS: Endstufe Hauptschalter: pre. Schutz Lo Kurzschluss Versorgungsspannung
-21F09A	HVS: Endstufe Hauptschalter: pre. Schutz Hi Leitungsunterbrechung
-21F09B	HVS: Endstufe Hauptschalter: pre. Schutz Lo Ubertemperatur
-21F09C	HVS: Endstufe Hauptschalter: pre. Schutz Lo Leitungsunterbrechung
-21F0A0	HVS: Hauptschalter: pre. Schutz Vorladewiderstand defekt
+21F060	HVS: pack temperature: high (fault threshold)
+21F061	HVS: pack temperature: low (fault threshold)
+21F062	HVS: module temperature: high (fault threshold)
+21F063	HVS: module temperature: low (fault threshold)
+21F070	HVS: main switch: pos. contactors cannot be closed
+21F071	HVS: main switch: pos. contactors stick
+21F072	HVS: main switch: positive contactor opens automatically
+21F073	HVS: main switch: pos. protection open circuit
+21F074	HVS: main switch: pos. protection short circuit vehicle ground
+21F075	HVS: main switch: pos. protection resistor too high
+21F076	HVS: main switch output stage: pos. protection diagnosis value outside valid range (value range)
+21F077	HVS: output stage main switch: pos. protection Hi short circuit vehicle ground
+21F078	HVS: output stage main switch: pos. protection Lo short circuit vehicle ground
+21F079	HVS: output stage main switch: pos. protection Hi short circuit supply voltage
+21F07A	HVS: output stage main switch: pos. protection Lo short circuit supply voltage
+21F07B	HVS: output stage main switch: pos. protection Hi open circuit
+21F07C	HVS: output stage main switch: pos. protection Lo open circuit
+21F07D	HVS: output stage main switch: pos. protection Lo overtemperature
+21F080	HVS: main switch: neg. contactors cannot be closed
+21F081	HVS: main switch: neg. contactors stick
+21F082	HVS: main switch: negative contactor opens automatically
+21F083	HVS: main switch: neg. protection open circuit
+21F084	HVS: main switch: neg. protection resistor too high
+21F085	HVS: main switch output stage: neg. protection diagnosis value outside valid range (value range)
+21F086	HVS: output stage main switch: neg. protection Hi short circuit vehicle ground
+21F087	HVS: output stage main switch: neg. protection Lo short circuit vehicle ground
+21F088	HVS: output stage main switch: neg. protection Hi short circuit supply voltage
+21F089	HVS: output stage main switch: neg. protection Lo short circuit supply voltage
+21F08A	HVS: output stage main switch: neg. protection Hi open circuit
+21F08B	HVS: output stage main switch: neg. protection Lo open circuit
+21F08C	HVS: output stage main switch: neg. protection Lo overtemperature
+21F090	HVS: main switch: pre. contactor cannot be closed
+21F092	HVS: main switch: pre. contactor cannot be opened
+21F093	HVS: main switch: precharge contactor opens automatically
+21F094	HVS: main switch: pre. protection open circuit
+21F095	HVS: main switch output stage: pre. protection diagnosis value outside valid range (value range)
+21F096	HVS: output stage main switch: pre. protection Hi short circuit vehicle ground
+21F097	HVS: output stage main switch: pre. protection Lo short circuit vehicle ground
+21F098	HVS: output stage main switch: pre. protection Hi short circuit supply voltage
+21F099	HVS: output stage main switch: pre. protection Lo short circuit supply voltage
+21F09A	HVS: output stage main switch: pre. protection Hi open circuit
+21F09B	HVS: output stage main switch: pre. protection Lo overtemperature
+21F09C	HVS: output stage main switch: pre. protection Lo open circuit
+21F0A0	HVS: main switch: pre. protection precharge resistor defective
 21F0A1	Main switch: shutdown under load detected
-21F0A2	HVS: Deaktivierung Hauptschalter nach Fehler (CAT5)
-21F0A3	HVS: Deaktivierung Hauptschalter nach Fehler (CAT6)
+21F0A2	HVS: deactivation of main switch after fault (CAT5)
+21F0A3	HVS: deactivation of main switch after fault (CAT6)
 21F0A4	Main switch deactivated after fault
 21F0B0	Pre-charging: current too high
 21F0B1	Pre-charging: time too short
 21F0B2	Pre-charging: short circuit detected in DC link
 21F0B3	Pre-charging: time too long
-21F0C0	HVS: engagement prevented - Transport-Bit gesetzt
-21F0C1	Engagement prevented: Uberhitzungsschutz
-21F0C2	Engagement prevented: Maximale Anzahl Fehlversuche uberschritten.
+21F0C0	HVS: engagement prevented - transport bit set
+21F0C1	Engagement prevented: overheating protection
+21F0C2	Engagement prevented: maximum number failed attempts exceeded.
 21F0C3	Engagement prevented: DC link voltage outside permitted range
 21F0C4	Engagement prevented: security features not met
-21F0C5	HVS: engagement prevented - Entladeschutz aktiv, CSC im Standby
-21F0C6	HVS: Zuschaltung verhindert - NM nicht aktiv
-21F0E0	HVS: Endstufe Kuhlmittelpumpe: Pumpe nicht angeschlossen
+21F0C5	HVS: engagement prevented - discharge protection active, CSC in standby
+21F0C6	HVS: connection prevented - NM not active
+21F0E0	HVS: output stage coolant pump: pump not connected
 21F0E1	HVS: coolant pump output stage: short circuit to ground
-21F0E2	HVS: Endstufe Kuhlmittelpumpe: Kurzschluss Versorgungsspannung
+21F0E2	HVS: output stage coolant pump: short circuit supply voltage
 21F0E3	HVS: coolant pump output stage: overtemperature
-21F0F0	Hochvolt-Batterie, Kuhlkreislauf: Kuhlmittel-Absperrventil klemmt geschlossen
-21F0F1	Hochvolt-Batterie, Kuhlkreislauf: Kuhlmittel-Absperrventil klemmt offen
-21F0F2	HVS: Endstufe Kuhlventil: Pumpe nicht angeschlossen
-21F0F3	HVS: Endstufe Kuhlventil Lo: Kurzschluss Masse
-21F0F4	HVS: Endstufe Kuhlventil Lo: Kurzschluss Versorgungsspannung
-21F0F5	HVS: Endstufe Kuhlventil: Ubertemperatur
-21F0F6	HVS: Endstufe Kuhlventil Hi: Kurzschluss Versorgungsspannung
-21F0F7	HVS: Endstufe Kuhlventil Hi: Kurzschluss Masse
-21F100	HVS: Temperatursensor Kuhlmittel: nicht angeschlossen
-21F101	HVS: Temperatursensor Kuhlmittel: Kurzschluss Versorgungsspannung
-21F102	HVS: Temperatursensor Kuhlmittel: Wert ausserhalb gultigem Bereich (Wertebereich)
-21F103	HVS: Temperatursensor Kuhlmittel: Wert eingefrohren
+21F0F0	High-voltage battery, cooling circuit: coolant shutoff valve jammed closed
+21F0F1	High-voltage battery, cooling circuit: coolant shutoff valve jammed open
+21F0F2	HVS: output stage cooling valve: pump not connected
+21F0F3	HVS: output stage cooling valve Lo: short circuit to ground
+21F0F4	HVS: output stage cooling valve Lo: short circuit supply voltage
+21F0F5	HVS: output stage cooling valve: overtemperature
+21F0F6	HVS: output stage cooling valve Hi: short circuit supply voltage
+21F0F7	HVS: output stage cooling valve Hi: short circuit to ground
+21F100	HVS: temperature sensor coolant: not connected
+21F101	HVS: temperature sensor coolant: short circuit supply voltage
+21F102	HVS: temperature sensor coolant: value outside valid range (value range)
+21F103	HVS: temperature sensor coolant: value frozen
 21F110	HV-Interlock: short circuit to battery voltage
 21F111	HV-Interlock: short circuit to ground
 21F112	HV-Interlock: open line
 21F113	HVS: HV interlock: no signal generated
-21F120	HVS: Zellbalancing: defekt
+21F120	HVS: cell balancing: defective
 21F130	Service disconnect: is not plugged in
-21F131	Service Disconnect: Auswertung unplausibel
+21F131	Service Disconnect: evaluation implausible
 21F170	Crash monitoring (KL 30 C): undervoltage
 21F171	HVS: crash monitoring (KL 30 C): overvoltage
-21F172	Crash: Crash I (ACAN, reversibel) festgestellt
-21F173	Crash: Crash II (ACAN und KL30C, irreversibel) festgestellt
+21F172	Crash: Crash I (ACAN, reversible) detected
+21F173	Crash: Crash II (A-CAN and KL30C, irreversible) detected
 21F180	Undervoltage detected
 21F181	Overvoltage detected
-21F182	Unter- / -Uberspannung erkannt
-21F190	HVS: HW-Abschaltung
+21F182	Below- / -overvoltage detected
+21F190	HVS: HW shutdown
 21F1A0	HVS: FUSI shutdown: HvbRly
 21F1A1	HVS: FUSI shutdown: IAcq
 21F1A2	HVS: FUSI shutdown: IChk
@@ -123,7 +123,7 @@
 21F1A4	HVS: FUSI shutdown: OpenLine
 21F1A5	HVS: FUSI shutdown: TAcq
 21F1A6	HVS: FUSI shutdown: overtemperature
-21F1A7	HVS: FUSI-Abschaltung: Untertemperatur
+21F1A7	HVS: FUSI shutdown: undertemperature
 21F1A8	HVS: FUSI shutdown: TPlaus
 21F1A9	HVS: FUSI shutdown: UAcq
 21F1AA	HVS: FUSI shutdown: UBatt
@@ -132,7 +132,7 @@
 21F1AD	HVS: FUSI shutdown: UTest
 21F1C0	HVS: EEPROM: fault
 21F1D0	HVS: battery ageing: SOH low (fault threshold)
-21F1D1	HVS: Batteriealterung: Selbstentladung hoch (Fehlerschwelle)
+21F1D1	HVS: battery ageing: self discharge high (fault threshold)
 21F301	HVS: DFC_BattSafContIPck_C
 21F302	HVS: DFC_BattSafHtoMcu_C
 21F303	HVS: DFC_BattSafIntlck_C
@@ -231,89 +231,89 @@
 21F36B	HVS: DFC_TLoDurgOperMod6_C
 CAC486	A-CAN Control Module Bus OFF
 CACBFF	Dummy fault memory entry in network fault range, for test purposes only
-CAD400	Message (CTR_CR, 0x19B) fehlt, Empfanger SME, Sender ACSM
-CAD401	Botschaft (CTR_CR, 0x19B) fehlerhaft, Empfanger SME, Sender ACSM
-CAD402	Botschaft (CTR_CR, 0x19B) nicht aktuell, Empfanger SME, Sender ACSM
-CAD403	Message (CTR_CR, 0x19B) Prufsumme falsch, Empfanger SME, Sender ACSM
-CAD404	Message (DT_PT_2, 0x3F9) fehlt, Empfanger SME, Sender DME1
-CAD405	Botschaft (DT_PT_2, 0x3F9) fehlerhaft, Empfanger SME, Sender DME1
-CAD406	Botschaft (DT_PT_2, 0x3F9) nicht aktuell, Empfanger SME, Sender DME1
-CAD407	Message (DT_PT_2, 0x3F9) Prufsumme falsch, Empfanger SME, Sender DME1
-CAD408	Message (FRC_RD_INFO, 0x3CA) fehlt, Empfanger SME, Sender KOMBI
-CAD409	Botschaft (FRC_RD_INFO, 0x3CA) fehlerhaft, Empfanger SME, Sender KOMBI
-CAD40A	Message (STAT_ENG_STA_AUTO, 0x30B) fehlt, Empfanger SME, Sender DME1
-CAD40B	Botschaft (STAT_ENG_STA_AUTO, 0x30B) fehlerhaft, Empfanger SME, Sender DME1
-CAD40C	Botschaft (STAT_ENG_STA_AUTO, 0x30B) nicht aktuell, Empfanger SME, Sender DME1
-CAD40D	Message (STAT_ENG_STA_AUTO, 0x30B) Prufsumme falsch, Empfanger SME, Sender DME1
-CAD40E	Message (A_TEMP, 0x2CA) fehlt, Empfanger SME, Sender KOMBI
-CAD40F	Botschaft (A_TEMP, 0x2CA) fehlerhaft, Empfanger SME, Sender KOMBI
-CAD410	Message (CHGNG_ST, 0x3E9) fehlt, Empfanger SME, Sender EME_AE
-CAD411	Botschaft (CHGNG_ST, 0x3E9) fehlerhaft, Empfanger SME, Sender EME_AE
-CAD413	Botschaft (FZZSTD, 0x3A0) fehlerhaft, Empfanger SME, Sender JBBF
-CAD414	Message (KILOMETERSTAND, 0x330) fehlt, Empfanger SME, Sender KOMBI
-CAD415	Botschaft (KILOMETERSTAND, 0x330) fehlerhaft, Empfanger SME, Sender KOMBI
-CAD416	Message (KLEMMEN, 0x12F) fehlt, Empfanger SME, Sender CAS
-CAD417	Botschaft (KLEMMEN, 0x12F) fehlerhaft, Empfanger SME, Sender CAS
-CAD418	Botschaft (KLEMMEN, 0x12F) nicht aktuell, Empfanger SME, Sender CAS
-CAD419	Message (KLEMMEN, 0x12F) Prufsumme falsch, Empfanger SME, Sender CAS
-CAD41A	Message (RELATIVZEIT, 0x328) fehlt, Empfanger SME, Sender KOMBI
-CAD41B	Botschaft (RELATIVZEIT, 0x328) fehlerhaft, Empfanger SME, Sender KOMBI
-CAD41C	Message (RLS_COOL_HVSTO, 0x37B) fehlt, Empfanger SME, transmitter IHKA
-CAD41D	Botschaft (RLS_COOL_HVSTO, 0x37B) fehlerhaft, Empfanger SME, Sender IHKA
-CAD41E	Message (SPEC_DCSW_HVSTO, 0x10B) fehlt, Empfanger SME, Sender EME_AE
-CAD41F	Botschaft (SPEC_DCSW_HVSTO, 0x10B) fehlerhaft, Empfanger SME, Sender EME_AE
-CAD420	Botschaft (SPEC_DCSW_HVSTO, 0x10B) nicht aktuell, Empfanger SME, Sender EME_AE
-CAD421	Message (SPEC_DCSW_HVSTO, 0x10B) Prufsumme falsch, Empfanger SME, Sender EME_AE
-CAD422	Message (SPEC_HVSTO, 0x433) fehlt, Empfanger SME, Sender EME_AE
-CAD423	Botschaft (SPEC_HVSTO, 0x433) fehlerhaft, Empfanger SME, Sender EME_AE
-CAD424	Message (V_VEH, 0x1A1) fehlt, Empfanger SME, Sender ICM_QL
-CAD425	Botschaft (V_VEH, 0x1A1) fehlerhaft, Empfanger SME, Sender ICM_QL
-CAD426	Botschaft (V_VEH, 0x1A1) nicht aktuell, Empfanger SME, Sender ICM_QL
-CAD427	Message (V_VEH, 0x1A1) Prufsumme falsch, Empfanger SME, Sender ICM_QL
-CAD428	Message (CTR_CRASH_SWO_EKP, 0x135) fehlt, Empfanger SME, Sender ACSM
-CAD429	Botschaft (CTR_CRASH_SWO_EKP, 0x135) fehlerhaft, Empfanger SME, Sender ACSM
-CAD42A	Message (ST_DCDC, 0x429) fehlt, Empfanger SME, Sender EME_AE
-CAD42B	Botschaft (ST_DCDC, 0x429) fehlerhaft, Empfanger SME, Sender EME_AE
-CAD42C	Message (ST_HYB_2, 0x418) fehlt, Empfanger SME, Sender DME1
-CAD42D	Botschaft (ST_HYB_2, 0x418) fehlerhaft, Empfanger SME, Sender DME1
-CAD42E	Message (ST_MOT_1, 0x10F) fehlt, Empfanger SME, Sender EME_AE
-CAD42F	Botschaft (ST_MOT_1, 0x10F) fehlerhaft, Empfanger SME, Sender EME_AE
-CAD430	Botschaft (ST_MOT_1, 0x10F) nicht aktuell, Empfanger SME, Sender EME_AE
-CAD431	Message (ST_MOT_1, 0x10F) Prufsumme falsch, Empfanger SME, Sender EME_AE
-CAD432	Signal (TEMP_EX, 0x2CA) ungultig, Sender KOMBI
-CAD433	Signal (FRC_PWR_CHGNG, 0x3E9) ungultig, Sender EME_AE
-CAD434	Signal (RQ_CHGRDI, 0x3E9) ungultig, Sender EME_AE
-CAD435	Signal (WISH_UTS_ENC, 0x3E9) ungultig, Sender EME_AE
-CAD436	Signal (CTR_CLSY_CR, 0x19B) ungultig, Sender ACSM
-CAD437	Signal (CTR_AUTOM_ECAL_CR, 0x19B) ungultig, Sender ACSM
-CAD438	Signal (CTR_ITLI_CR, 0x19B) ungultig, Sender ACSM
-CAD439	Signal (CTR_SWO_EKP_CR, 0x19B) ungultig, Sender ACSM
-CAD43A	Signal (CTR_HAZW_CR, 0x19B) ungultig, Sender ACSM
-CAD43B	Signal (CTR_PCSH_MST, 0x19B) ungultig, Sender ACSM
-CAD43C	Signal (CTR_PHTR_CR, 0x19B) ungultig, Sender ACSM
-CAD43D	Signal (ST_EXCE_ACLN_THRV, 0x19B) ungultig, Sender ACSM
-CAD43E	Signal (ST_DRV_VEH, 0x3F9) ungultig, Sender DME1
-CAD43F	Signal (FRC_AVR_HVSTO_PWR, 0x3CA) ungultig, Sender KOMBI
-CAD440	Signal (SYNCN_FRC_RD_INFO, 0x3CA) ungultig, Sender KOMBI
-CAD441	Signal (MUX_FRC_RD_INFO, 0x3CA) ungultig, Sender KOMBI
-CAD442	Signal (ST_ENERG_FZM, 0x3A0) ungultig, Sender JBBF
-CAD443	Signal (ST_ILK_ERRM_FZM, 0x3A0) ungultig, Sender JBBF
-CAD444	Signal (MILE_KM, 0x330) ungultig, Sender KOMBI
-CAD445	Signal (ST_VEH_CON, 0x12F) ungultig, Sender CAS
-CAD446	Signal (ST_KL, 0x12F) ungultig, Sender CAS
-CAD447	Signal (ST_KL_30B, 0x12F) ungultig, Sender CAS
-CAD448	Signal (RLS_COOL_HVSTO, 0x37B) ungultig, Sender IHKA
-CAD449	Signal (RQ_PAIC, 0x37B) ungultig, Sender IHKA
-CAD44A	Signal (RQ_CSOV_HVSTO, 0x37B) ungultig, Sender IHKA
-CAD44B	Signal (ST_DCHG_LINK_2, 0x10B) ungultig, Sender EME_AE
-CAD44C	Signal (RQ_DCSW_HVSTO_CLO, 0x10B) ungultig, Sender EME_AE
-CAD44D	Signal (PRD_COSP_HV_I_PAIC, 0x433) ungultig, Sender EME_AE
-CAD44E	Signal (CTR_MEASMT_ISL, 0x433) ungultig, Sender EME_AE
-CAD44F	Signal (ST_HT_HVSTO, 0x433) ungultig, Sender EME_AE
-CAD450	Signal (SPEC_OPMO_HVSTO, 0x433) ungultig, Sender EME_AE
-CAD451	Signal (PRD_SIT_COOL_HVSTO, 0x433) ungultig, Sender EME_AE
-CAD452	Signal (RQ_EMMOD_HYB_HVSTO, 0x433) ungultig, Sender EME_AE
-CAD453	Signal (SPEC_TYP_ENGSTA, 0x30B) ungultig, Sender DME1
-CAD454	Signal (V_VEH_COG, 0x1A1) ungultig, Sender ICM_QL
-CAD455	Signal (QU_V_VEH_COG, 0x1A1) ungultig, Sender ICM_QL
+CAD400	Message (CTR_CR, 0x19B) missing, receiver SME, transmitter ACSM
+CAD401	Message (CTR_CR, 0x19B) faulty, receiver SME, transmitter ACSM
+CAD402	Message (CTR_CR, 0x19B) not current, receiver SME, transmitter ACSM
+CAD403	Message (CTR_CR, 0x19B) checksum incorrect, receiver SME, transmitter ACSM
+CAD404	Message (DT_PT_2, 0x3F9) missing, receiver SME, transmitter DME1
+CAD405	Message (DT_PT_2, 0x3F9) faulty, receiver SME, transmitter DME1
+CAD406	Message (DT_PT_2, 0x3F9) not current, receiver SME, transmitter DME1
+CAD407	Message (DT_PT_2, 0x3F9) checksum incorrect, receiver SME, transmitter DME1
+CAD408	Message (FRC_RD_INFO, 0x3CA) missing, receiver SME, transmitter instrument cluster
+CAD409	Message (FRC_RD_INFO, 0x3CA) faulty, receiver SME, transmitter instrument cluster
+CAD40A	Message (STAT_ENG_STA_AUTO, 0x30B) missing, receiver SME, transmitter DME1
+CAD40B	Message (STAT_ENG_STA_AUTO, 0x30B) faulty, receiver SME, transmitter DME1
+CAD40C	Message (STAT_ENG_STA_AUTO, 0x30B) not current, receiver SME, transmitter DME1
+CAD40D	Message (STAT_ENG_STA_AUTO, 0x30B) checksum incorrect, receiver SME, transmitter DME1
+CAD40E	Message (outside temperature, A_TEMP, 0x2CA) missing, receiver SME, transmitter instrument cluster
+CAD40F	Message (outside temperature, A_TEMP, 0x2CA) faulty, receiver SME, transmitter instrument cluster
+CAD410	Message (CHGNG_ST, 0x3E9) missing, receiver SME, transmitter EME_AE
+CAD411	Message (CHGNG_ST, 0x3E9) faulty, receiver SME, transmitter EME_AE
+CAD413	Message (vehicle condition, FZZSTD, 0x3A0) faulty, receiver SME, transmitter JBBF
+CAD414	Message (mileage, KILOMETERSTAND, 0x330) missing, receiver SME, transmitter instrument cluster
+CAD415	Message (mileage, KILOMETERSTAND, 0x330) faulty, receiver SME, transmitter instrument cluster
+CAD416	Message (terminals, KLEMMEN, 0x12F) missing, receiver SME, transmitter CAS
+CAD417	Message (terminals, KLEMMEN, 0x12F) faulty, receiver SME, transmitter CAS
+CAD418	Message (terminals, KLEMMEN, 0x12F) not current, receiver SME, transmitter CAS
+CAD419	Message (terminals, KLEMMEN, 0x12F) checksum incorrect, receiver SME, transmitter CAS
+CAD41A	Message (relative time, RELATIVZEIT, 0x328) missing, receiver SME, transmitter instrument cluster
+CAD41B	Message (relative time, RELATIVZEIT, 0x328) faulty, receiver SME, transmitter instrument cluster
+CAD41C	Message (RLS_COOL_HVSTO, 0x37B) missing, receiver SME, transmitter IHKA
+CAD41D	Message (RLS_COOL_HVSTO, 0x37B) faulty, receiver SME, transmitter IHKA
+CAD41E	Message (SPEC_DCSW_HVSTO, 0x10B) missing, receiver SME, transmitter EME_AE
+CAD41F	Message (SPEC_DCSW_HVSTO, 0x10B) faulty, receiver SME, transmitter EME_AE
+CAD420	Message (SPEC_DCSW_HVSTO, 0x10B) not current, receiver SME, transmitter EME_AE
+CAD421	Message (SPEC_DCSW_HVSTO, 0x10B) checksum incorrect, receiver SME, transmitter EME_AE
+CAD422	Message (SPEC_HVSTO, 0x433) missing, receiver SME, transmitter EME_AE
+CAD423	Message (SPEC_HVSTO, 0x433) faulty, receiver SME, transmitter EME_AE
+CAD424	Message (V_VEH, 0x1A1) missing, receiver SME, transmitter ICM_QL
+CAD425	Message (V_VEH, 0x1A1) faulty, receiver SME, transmitter ICM_QL
+CAD426	Message (V_VEH, 0x1A1) not current, receiver SME, transmitter ICM_QL
+CAD427	Message (V_VEH, 0x1A1) checksum incorrect, receiver SME, transmitter ICM_QL
+CAD428	Message (CTR_CRASH_SWO_EKP, 0x135) missing, receiver SME, transmitter ACSM
+CAD429	Message (CTR_CRASH_SWO_EKP, 0x135) faulty, receiver SME, transmitter ACSM
+CAD42A	Message (ST_DCDC, 0x429) missing, receiver SME, transmitter EME_AE
+CAD42B	Message (ST_DCDC, 0x429) faulty, receiver SME, transmitter EME_AE
+CAD42C	Message (ST_HYB_2, 0x418) missing, receiver SME, transmitter DME1
+CAD42D	Message (ST_HYB_2, 0x418) faulty, receiver SME, transmitter DME1
+CAD42E	Message (ST_MOT_1, 0x10F) missing, receiver SME, transmitter EME_AE
+CAD42F	Message (ST_MOT_1, 0x10F) faulty, receiver SME, transmitter EME_AE
+CAD430	Message (ST_MOT_1, 0x10F) not current, receiver SME, transmitter EME_AE
+CAD431	Message (ST_MOT_1, 0x10F) checksum incorrect, receiver SME, transmitter EME_AE
+CAD432	Signal (TEMP_EX, 0x2CA) invalid, transmitter instrument cluster
+CAD433	Signal (FRC_PWR_CHGNG, 0x3E9) invalid, transmitter EME_AE
+CAD434	Signal (RQ_CHGRDI, 0x3E9) invalid, transmitter EME_AE
+CAD435	Signal (WISH_UTS_ENC, 0x3E9) invalid, transmitter EME_AE
+CAD436	Signal (CTR_CLSY_CR, 0x19B) invalid, transmitter ACSM
+CAD437	Signal (CTR_AUTOM_ECAL_CR, 0x19B) invalid, transmitter ACSM
+CAD438	Signal (CTR_ITLI_CR, 0x19B) invalid, transmitter ACSM
+CAD439	Signal (CTR_SWO_EKP_CR, 0x19B) invalid, transmitter ACSM
+CAD43A	Signal (CTR_HAZW_CR, 0x19B) invalid, transmitter ACSM
+CAD43B	Signal (CTR_PCSH_MST, 0x19B) invalid, transmitter ACSM
+CAD43C	Signal (CTR_PHTR_CR, 0x19B) invalid, transmitter ACSM
+CAD43D	Signal (ST_EXCE_ACLN_THRV, 0x19B) invalid, transmitter ACSM
+CAD43E	Signal (ST_DRV_VEH, 0x3F9) invalid, transmitter DME1
+CAD43F	Signal (FRC_AVR_HVSTO_PWR, 0x3CA) invalid, transmitter instrument cluster
+CAD440	Signal (SYNCN_FRC_RD_INFO, 0x3CA) invalid, transmitter instrument cluster
+CAD441	Signal (MUX_FRC_RD_INFO, 0x3CA) invalid, transmitter instrument cluster
+CAD442	Signal (power supply status, ST_ENERG_FZM, 0x3A0) invalid, transmitter JBBF
+CAD443	Signal (fault memory lock, ST_ILK_ERRM_FZM, 0x3A0) invalid, transmitter JBBF
+CAD444	Signal (MILE_KM, 0x330) invalid, transmitter instrument cluster
+CAD445	Signal (ST_VEH_CON, 0x12F) invalid, transmitter CAS
+CAD446	Signal (ST_KL, 0x12F) invalid, transmitter CAS
+CAD447	Signal (ST_KL_30B, 0x12F) invalid, transmitter CAS
+CAD448	Signal (RLS_COOL_HVSTO, 0x37B) invalid, transmitter IHKA
+CAD449	Signal (RQ_PAIC, 0x37B) invalid, transmitter IHKA
+CAD44A	Signal (RQ_CSOV_HVSTO, 0x37B) invalid, transmitter IHKA
+CAD44B	Signal (ST_DCHG_LINK_2, 0x10B) invalid, transmitter EME_AE
+CAD44C	Signal (RQ_DCSW_HVSTO_CLO, 0x10B) invalid, transmitter EME_AE
+CAD44D	Signal (PRD_COSP_HV_I_PAIC, 0x433) invalid, transmitter EME_AE
+CAD44E	Signal (CTR_MEASMT_ISL, 0x433) invalid, transmitter EME_AE
+CAD44F	Signal (ST_HT_HVSTO, 0x433) invalid, transmitter EME_AE
+CAD450	Signal (SPEC_OPMO_HVSTO, 0x433) invalid, transmitter EME_AE
+CAD451	Signal (PRD_SIT_COOL_HVSTO, 0x433) invalid, transmitter EME_AE
+CAD452	Signal (RQ_EMMOD_HYB_HVSTO, 0x433) invalid, transmitter EME_AE
+CAD453	Signal (SPEC_TYP_ENGSTA, 0x30B) invalid, transmitter DME1
+CAD454	Signal (V_VEH_COG, 0x1A1) invalid, transmitter ICM_QL
+CAD455	Signal (QU_V_VEH_COG, 0x1A1) invalid, transmitter ICM_QL
 FFFFFF	Unknown fault location

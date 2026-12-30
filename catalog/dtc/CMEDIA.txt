@@ -1,40 +1,40 @@
-023600	Energiesparmode aktiv
+023600	Energy saving mode active
 02FF36	Dummy fault memory entry in component fault range, for test purposes only
 B7F180	Software Reset
-B7F181	Mikrofon 1: short circuit to positive
-B7F182	Mikrofon 2: short circuit to positive
-B7F183	Bluetooth-Antenne: short circuit to positive
+B7F181	Microphone 1: short circuit to positive
+B7F182	Microphone 2: short circuit to positive
+B7F183	Bluetooth antenna: short circuit to positive
 B7F184	AUX connection right: short circuit to positive
 B7F185	AUX connection left: short circuit to positive
 B7F186	AUX connection left: short circuit to ground
 B7F187	AUX connection right: short circuit to ground
-B7F188	Mikrofon 1: short circuit to ground
-B7F189	Mikrofon 2: short circuit to ground
-B7F18A	USB-Anschluss: Abschaltung wegen Uberlastung
-B7F18B	Snap-in-Adapter (USB-Anschluss): Abschaltung wegen Uberlastung
-B7F191	Mikrofon 2: open circuit
-B7F192	Mikrofon 1: open circuit
-B7F193	Bluetooth-Antenne: open circuit
-B7F1A0	interner Steuergeratefehler (ERROR RAM)
-B7F1A1	interner Steuergeratefehler (Flash Speicher)
-B7F1A2	interner Steuergeratefehler (INIC PCode)
-B7F1A3	interner Steuergeratefehler (DRM Chip)
-B7F1A4	interner Steuergeratefehler (USB Chip)
-B7F1A5	interner Steuergeratefehler (Ethernet Chip)
-B7F1A6	interner Steuergeratefehler (FPGA)
-B7F1A7	interner Steuergeratefehler (Bluecore Chip)
+B7F188	Microphone 1: short circuit to ground
+B7F189	Microphone 2: short circuit to ground
+B7F18A	USB connection: shutdown due to overload
+B7F18B	Snap-in-Adapter (USB connection): shutdown due to overload
+B7F191	Microphone 2: open circuit
+B7F192	Microphone 1: open circuit
+B7F193	Bluetooth antenna: open circuit
+B7F1A0	internal control unit fault (ERROR RAM)
+B7F1A1	internal control unit fault (flash memory)
+B7F1A2	internal control unit fault (INIC PCode)
+B7F1A3	internal control unit fault (DRM Chip)
+B7F1A4	internal control unit fault (USB Chip)
+B7F1A5	internal control unit fault (Ethernet Chip)
+B7F1A6	internal control unit fault (FPGA)
+B7F1A7	internal control unit fault (Bluecore Chip)
 B7F1B0	Coding: control unit is not coded
 B7F1B1	Coding: error occurred during coding
 B7F1B2	Coding: data signature invalid
 B7F1B3	Coding: coding does not match the vehicle
 B7F1B4	Coding: implausible data during transaction
 B7F1B5	Overvoltage
-B7F1B6	ungultige Bluetooth-Adresse
-B7F2E0	KISU Speicher oder Dateisystem defekt
-B7F2E1	KISU Inkonsistenter Systemzustand
+B7F1B6	invalid Bluetooth address
+B7F2E0	KISU memory or file system defective
+B7F2E1	KISU inconsistent system state
 B7F2E3	Hardware Reset
-B7F2E4	KISU Systemmonitor: Deinstallation nach Dauerreset
-B7F2EF	KISU Unspezifizierter Systemdefekt oder inkonsistenter Systemzustand
+B7F2E4	KISU system monitor: uninstallation after permanent reset
+B7F2EF	KISU unspecified system defect or inconsistent system state
 D6843F	MOST: receiver did not accept message
 D68442	Overtemperature shutdown
 D68445	MOST: Reset

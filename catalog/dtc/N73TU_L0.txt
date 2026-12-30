@@ -34,12 +34,12 @@
 002A1A	CDKTES 0x2A1A - Tank vent system, function
 002A1D	CDKFSTP 0x2A1D - Fuel level, plausibility
 002A1E	CDKFSTSI 0x2A1E - Fuel level, signal
-002A21	CDKFSTS2 0x2A21 - Tankfullstand 2, signal
+002A21	CDKFSTS2 0x2A21 - tank fill level 2, signal
 002A22	CDKFSTP 0x2A22 - Fuel level, correlation
 002A2A	CDKRBVE 0x2A2A - Return vent valve, control
 002A58	CDKVVTE 0x2A58 - Valvetronic, power supply
 002A59	CDKDVFFS 0x2A59 - Valvetronic, eccentric shaft sensor: control
-002A5B	CDKDVFRS 0x2A5B - Valvetronic, eccentric shaft sensor: Referenz
+002A5B	CDKDVFRS 0x2A5B - Valvetronic, eccentric shaft sensor: reference
 002A5D	CDKDVPLA 0x2A5D - Valvetronic, eccentric shaft sensor: plausibility
 002A5F	CDKDVUSE 0x2A5F - Valvetronic, eccentric shaft sensor: power supply
 002A61	CDKDVLRN 0x2A61 - Valvetronic, adjustment range
@@ -50,7 +50,7 @@
 002A6B	CDKDVPMN 0x2A6B - Valvetronic, power limitation
 002A6C	CDKDVAN 0x2A6C - Valvetronic, position at restart: plausibility
 002A6D	CDKDVOVL 0x2A6D - Valvetronic, electrical overload protection
-002A6F	CDKMINHUB 0x2A6F - Valvetronic, Minimalhub
+002A6F	CDKMINHUB 0x2A6F - Valvetronic, minimum lift
 002A78	CDKANWCX 0x2A78 - VANOS, exhaust, cold start
 002A79	CDKENWCX 0x2A79 - VANOS, intake, cold start
 002A7A	CDKANWCS 0x2A7A - VANOS, exhaust, cold start
@@ -59,8 +59,8 @@
 002A83	CDKENWS 0x2A83 - Intake VANOS
 002A85	CDKANWSE 0x2A85 - Exhaust VANOS, control
 002A88	CDKANWS 0x2A88 - Exhaust VANOS
-002A8A	CDKENWSAD 0x2A8A - Intake VANOS, Adaption Anschlag
-002A8C	CDKANWSAD 0x2A8C - Exhaust VANOS, Adaption Anschlag
+002A8A	CDKENWSAD 0x2A8A - Intake VANOS, adaptation stop
+002A8C	CDKANWSAD 0x2A8C - Exhaust VANOS, adaptation stop
 002A8E	CDKNWEKW 0x2A8E - Intake camshaft, tooth offset to crankshaft
 002A90	CDKNWAKW 0x2A90 - Exhaust camshaft, tooth offset to crankshaft
 002AE2	CDKLLRCS 0x2AE2 - Idle speed control, plausibility, cold start
@@ -81,10 +81,10 @@
 002B9B	CDKURROM 0x2B9B - Control unit, internal error: ROM
 002B9C	CDKURRST 0x2B9C - Control unit, internal error: reset
 002BA7	CDKMDB 0x2BA7 - DME, internal error: torque limitation monitoring level 1
-002BAC	CDKSGAPL 0x2BAC - DME, DME2: Programmstandsunterschied
+002BAC	CDKSGAPL 0x2BAC - DME, DME2: program version difference
 002BAD	CDKSGA 0x2BAD - DME,DME2: Hardware, plausibility
-002BC0	CDKTUMP 0x2BC0 - Umgebungstemperatursensor, plausibility
-002BC1	CDKTUME 0x2BC1 - Umgebungstemperatursensor, signal
+002BC0	CDKTUMP 0x2BC0 - ambient temperature sensor, plausibility
+002BC1	CDKTUME 0x2BC1 - ambient temperature sensor, signal
 002C24	CDKLSVV 0x2C24 - Oxygen sensors before catalytic converter, swapped
 002C31	CDKFTDLA 0x2C31 - Oxygen sensor before catalytic converter, trim control
 002C37	CDKHELSU 0x2C37 - Oxygen sensor before catalytic converter, heater interference
@@ -146,7 +146,7 @@
 002DDB	CDKCIHKA 0x2DDB - CAN, IHKA: signal error
 002DDC	CDKCSZL 0x2DDC - Message from SZL missing
 002DDD	CDKCVVT 0x2DDD - Message from Valvetronic control unit missing
-002DDE	CDKDVCAN 0x2DDE - Local-CAN Kommunikation
+002DDE	CDKDVCAN 0x2DDE - local-CAN communication
 002DE6	CDKCDM 0x2DE6 - Local-CAN, DME/DME2: communication
 002E24	CDKDZKU0 0x2E24 - Ignition coil cylinder 1
 002E25	CDKDZKU4 0x2E25 - Ignition coil cylinder 2
@@ -213,11 +213,11 @@
 002F17	CDKMTOEL 0x2F17 - Engine oil temperature, intermittently too high, EGS forced shift
 002F44	CDKWFS 0x2F44 - EWS tamper protection
 002F45	CDKDWA 0x2F45 - EWS-DME interface
-002F46	CDKWCA 0x2F46 - EWS Wechselcode-Abspeicherng
+002F46	CDKWCA 0x2F46 - EWS rolling code storage
 002F4E	CDKVFZE 0x2F4E - Vehicle speed, signal
 002F4F	CDKVFZNP 0x2F4F - Vehicle speed, plausibility
 002F50	CDKVAT 0x2F50 - Vehicle speed, plausibility
-002F59	CDKSTS 0x2F59 - Automatic start, Startsignal
+002F59	CDKSTS 0x2F59 - Automatic start, start signal
 002F5A	CDKSTA 0x2F5A - Automatic start
 002F62	CDKBREMS 0x2F62 - Brake light switch
 002F6C	CDKAKRE 0x2F6C - Exhaust flap, control

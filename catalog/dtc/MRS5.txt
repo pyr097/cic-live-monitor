@@ -8,7 +8,7 @@
 0093AF	ZK7 / Side airbag rear right
 0093B0	ZK8 / Curtainairbag left
 0093B1	ZK9 / Curtainairbag right
-0093B2	ZK10 / Security battery clampe
+0093B2	ZK10 / Safety battery terminal
 0093B3	ZK11 / Airbag Passenger 2.Stage
 0093B4	ZK12 / Airbag Driver 2.Stage
 0093B5	ZK13 / Belt tensioner rear left
@@ -22,7 +22,7 @@
 0093BD	Belt contact rear right
 0093BE	Passenger Airbag Off Switch (POS)
 0093BF	Pass. Airbag Off Switch (POS) inverse
-0093C0	Pass. Airbag Off Switch (POS) POS-Output Positiv and Inverse not komplementaer
+0093C0	Pass. Airbag Off Switch (POS) POS output positive and Inverse not complementary
 0093C1	SBE
 0093C2	SBE Seat mat
 0093C3	OC3
@@ -42,8 +42,8 @@
 0093D1	Supply voltage - Over voltage
 0093D2	Passenger Airbag Off lamp (POL)
 0093D3	CBD -Block - CRC Error through writing coding data
-0093D4	Crashtelegramm memory - Minimum one crashtelegramm is stored
-0093D5	Crashtelegramm memory - Three crashtelegramms are stored
+0093D4	Crash telegram memory - at least one crash telegram is stored
+0093D5	Crash telegram memory - three crash telegrams are stored
 0093D6	Central ECU - ECU is not locked
 0093D7	Central ECU - Internal Error
 0093D8	OC3 - System could not be enabled
@@ -65,20 +65,20 @@
 0093E8	MRSA Door right - Sensor Data Implausible
 0093E9	Airbag Warning lamp (AWL)
 0093EB	TCU-Output
-0093EC	EEPROM Layout do not match SW-Version
+0093EC	EEPROM Layout does not match software version
 0093ED	Central ECU/Satellites - Unknown Error
 0093EE	MRSA Door left - Pressure sensor out of measurement range
-0093EF	MRSA Door left - Absolut pressure out of measurement range
-0093F0	MRSA Door left - Difference of absolut pressure out of measurement range
+0093EF	MRSA Door left - absolute pressure out of measurement range
+0093F0	MRSA Door left - difference of absolute pressure out of measurement range
 0093F1	MRSA Door right - Pressure sensor out of measurement range
-0093F2	MRSA Door right - Absolut pressure out of measurement range
-0093F3	MRSA Door right - Difference of absolut pressure out of measurement range
-0093F4	MRSA Door left - Absolut pressure-Transmitting failure
-0093F5	MRSA Door right - Absolut pressure-Transmitting failure
-0093F6	Alert-Barrier - Check of activate barrier
+0093F2	MRSA Door right - absolute pressure out of measurement range
+0093F3	MRSA Door right - difference of absolute pressure out of measurement range
+0093F4	MRSA Door left - absolute pressure - transmission failure
+0093F5	MRSA Door right - absolute pressure - transmission failure
+0093F6	Alert-Barrier - check of activated barrier
 0093FB	SBR - function - Velocity signal missing
 009408	Supply voltage - low voltage in PDC
 00940A	Supply voltage - over voltage in PDC
-00C944	Bus Wiring error - Allg.
+00C944	Bus Wiring error - General
 00C947	Bus Communication error
 00FFFF	Unknown error location

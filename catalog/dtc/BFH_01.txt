@@ -1,4 +1,4 @@
-026A00	Energiesparmode aktiv
+026A00	Energy saving mode active
 02FF6A	DM_TEST_APPL, DTC for safeguarding diagnosis master function (set by telegram, never by function software)
 802F80	Hall sensor SLV: short circuit to negative
 802F81	Hall sensor SLV: short circuit to positive or open circuit
@@ -40,10 +40,10 @@
 802FA7	Temperature sensor, backrest heating pad: short circuit to positive
 802FA8	Temperature sensor, backrest heating pad: open circuit or short circuit to negative
 802FA9	Temperature sensor, backrest heating pad: sensor defective
-802FAA	Heizfeld Kissen: short circuit to positive or overload
-802FAB	Heizfeld Kissen: short circuit to negative or open circuit
-802FAC	Heizfeld Lehne: short circuit to positive or overload
-802FAD	Heizfeld Lehne: short circuit to negative or open circuit
+802FAA	Heating area cushion: short circuit to positive or overload
+802FAB	Heating area cushion: short circuit to negative or open circuit
+802FAC	Heating area backrest: short circuit to positive or overload
+802FAD	Heating area backrest: short circuit to negative or open circuit
 802FAF	Seat climate supply: short circuit to negative or overload
 802FB0	Seat climate supply: short circuit to positive or open circuit
 802FB1	Seat climate control, cushion: short circuit to negative or open circuit
@@ -52,25 +52,25 @@
 802FB4	Seat climate control, backrest: short circuit to negative or open circuit
 802FB5	Seat climate control, backrest: short circuit to positive
 802FB6	Seat climate control, backrest: at least one fan in alarm state
-802FB7	Motor Aktivsitz: Nockenmotor Kurzschluss oder Unterbrechung, Nockenschalter Kurzschluss oder Unterbrechung
-802FB8	Magnet Aktivsitz: short circuit to negative or overload
-802FB9	Magnet Aktivsitz: short circuit to positive or open circuit
-802FBA	Ventilblock Lordosenstutze: short circuit to negative or overload
+802FB7	Motor active seat: cam motor short circuit or open circuit, cam switch short circuit or open circuit
+802FB8	Solenoid active seat: short circuit to negative or overload
+802FB9	Solenoid active seat: short circuit to positive or open circuit
+802FBA	Valve block lumbar support: short circuit to negative or overload
 802FBB	Lumbar support valve block: short circuit to positive or valve not plugged in
 802FBC	Lumbar support pump: short circuit to negative or overload
 802FBD	Lumbar support pump: short circuit to positive or open circuit
 802FBE	Switch SVS: short circuit to negative
 802FBF	Switch SVS: short circuit to positive or open circuit
 802FC0	Switch SVS: switch stuck
-802FC1	Switch FEH: short circuit to negative on both sides
+802FC1	Switch FEH: short circuit to ground on both sides
 802FC2	Switch FEH: switch stuck
 802FC3	Switch LVK: short circuit to negative
 802FC4	Switch LVK: short circuit to positive or open circuit
 802FC5	Switch LVK: switch defective
 802FC6	Switch LIN: switch stuck
-802FC7	UKB: adaptation range exceeded on forward adjustment
-802FC8	UKB: adaptation range exceeded on backward adjustment
-802FCA	Sitzpositionsubergabe Frau/Mann: seat position not sent due to missing or invalid calibration (SLV front)
+802FC7	UKB: adaptation range exceeded in forward adjustment
+802FC8	UKB: adaptation range exceeded in backward adjustment
+802FCA	Seat position transfer woman/man: seat position not sent due to missing or invalid calibration (SLV front)
 802FCE	Relay supply voltage (30s): short circuit to negative or driver defective
 802FCF	Relay supply voltage (30s): short circuit to positive
 802FD3	Overvoltage detected
@@ -113,10 +113,10 @@
 803028	Motor LKV: shutdown due to motor adjustment time limit
 803029	Backrest folding map: restricted adjustment due to missing calibration (SLV rear and/or SHV lower and/or KHV lower)
 80302A	KHV map: restricted adjustment due to missing calibration (SHV lower and/or LNV front and/or KHV lower)
-E3840B	K-CAN Bus: Defekt erkannt
+E3840B	K-CAN Bus: defect detected
 E38414	K-CAN: Control Module Bus OFF
 E38BFF	DM_TEST_COM, DTC for safeguarding diagnosis master function (set by telegram, never by function software)
 E38C1E	LIN-Bus: seat adjustment switch does not respond
 E38C1F	LIN-Bus: luggage compartment switch does not respond
-E3AC00	Signal (0x23A) received invalid: Nummer_Schlussel_Personalisierung_Aktuell
+E3AC00	Invalid signal (0x23A) received: current personalisation key number, Nummer_Schlussel_Personalisierung_Aktuell
 FFFFFF	Unknown fault location

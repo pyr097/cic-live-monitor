@@ -1,16 +1,16 @@
 00930E	Error Light not off
-00AA88	Dummmy Application DTC
+00AA88	Dummy Application DTC
 00AA89	Overvoltage detected
 00AA8A	Control unit not coded
-00AA8B	Codierdaten-Transaktion fehlgeschlagen
-00AA8C	Signatur uber Nettocodierdaten ungueltig
-00AA8D	Steuergeraet falsch codiert
-00AA8E	Codierdaten-Transaktion mit ungueltigen Daten
-00AA8F	Energiesparmode aktiv
+00AA8B	Coding data transaction failed
+00AA8C	Signature via net coding data invalid
+00AA8D	Control unit incorrect coded
+00AA8E	Coding data transaction with invalid data
+00AA8F	Energy saving mode active
 00AA90	Host triggered a reset from the INIC after a fatal error
 00AA9A	Internal control unit fault, hardware
 00AA9B	Internal control unit fault, software
-00AA9D	FBAS-Ausgang 1: short circuit
+00AA9D	FBAS output 1: short circuit
 00AA9E	FBAS output 1: open circuit or faulty sink
 00AA9F	Short circuit antenna 1
 00AAA0	Antenna 1 not connected, high impedance
@@ -19,7 +19,7 @@
 00AAA3	Short circuit antenna 3
 00AAA4	Antenna 3 not connected, high impedance
 00AAA5	FBAS output 2: open circuit or faulty sink
-00AAA6	FBAS-Ausgang 2: short circuit
+00AAA6	FBAS output 2: short circuit
 00DBCD	MOST_WAKEUPFAILED
 00DBCE	Error Light not off
 00DBD0	MOST Ring-Break-Diagnosis failed

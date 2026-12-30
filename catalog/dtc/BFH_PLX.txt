@@ -16,23 +16,23 @@
 009E57	Fault Motor STV
 009E58	Fault Motor LBV
 009E59	Fault Motor AFR
-009E5A	Error Schnellheizfeld NTC pillow
-009E5B	Error Schnellheizfeld NTC rest
-009E5C	Error Restheizfeld NTC pillow
-009E5D	Error Restheizfeld NTC rest
-009E5E	Error Schnellheizfeld pillow
-009E5F	Error Schnellheizfeld back
-009E60	Error Restheizfeld pillow
-009E61	Error Restheizfeld back
+009E5A	Error rapid heating area NTC cushion
+009E5B	Error rapid heating area NTC backrest
+009E5C	Error residual heating area NTC cushion
+009E5D	Error residual heating area NTC backrest
+009E5E	Error rapid heating area cushion
+009E5F	Error rapid heating area backrest
+009E60	Error residual heating area cushion
+009E61	Error residual heating area backrest
 009E62	shorted errors heater driver or NTC defective
 009E63	Error air supply cushion and backrest
-009E64	Error climate control pillow
+009E64	Error climate control cushion
 009E65	Error climate control seat
 009E66	Error Active seat motor
 009E67	Error Active seat Magnet
 009E68	Error Active seat pressure switch
-009E69	Error lordosis valves
-009E6A	Error lordosis pump
+009E69	Error lumbar support valves
+009E6A	Error lumbar support pump
 009E6B	Internal error supply voltage U12s or U12H
 009E6C	internal error supply voltage Kl30s
 009E6D	Internal error EEPROM
@@ -41,11 +41,11 @@
 009E70	Error switch FEH
 009E71	Error switch LDC
 009E72	Error switch MFS switch
-009E73	Error EFL adaptation range overstepping ago
-009E74	Error EFL adaptation range overstepping back
-009E75	defective Error EFL renewable energy sector
-009E76	FaultUEKB current detection error
-009E77	Error normalization SLV
+009E73	EFL fault: adaptation range exceeded (ago)
+009E74	EFL fault: adaptation range exceeded (back)
+009E75	defective: fault EFL renewable energy sector
+009E76	Fault UEKB current detection error
+009E77	Normalisation fault SLV
 009EA8	no Hall pulses SLV
 009EA9	no Hall pulses SHV
 009EAA	no Hall pulses LNV
@@ -64,23 +64,23 @@
 009EB7	Fault Motor STV
 009EB8	Fault Motor LBV
 009EB9	Fault Motor AFR
-009EBA	Error Schnellheizfeld NTC pillow
-009EBB	Error Schnellheizfeld NTC rest
-009EBC	Error Restheizfeld NTC pillow
-009EBD	Error Restheizfeld NTC rest
-009EBE	Error Schnellheizfeld pillow
-009EBF	Error Schnellheizfeld back
-009EC0	Error Restheizfeld pillow
-009EC1	Error Restheizfeld back
+009EBA	Error rapid heating area NTC cushion
+009EBB	Error rapid heating area NTC backrest
+009EBC	Error residual heating area NTC cushion
+009EBD	Error residual heating area NTC backrest
+009EBE	Error rapid heating area cushion
+009EBF	Error rapid heating area backrest
+009EC0	Error residual heating area cushion
+009EC1	Error residual heating area backrest
 009EC2	shorted errors heater driver or NTC defective
 009EC3	Error air supply cushion and backrest
-009EC4	Error climate control pillow
+009EC4	Error climate control cushion
 009EC5	Error climate control seat
 009EC6	Error Active seat motor
 009EC7	Error Active seat Magnet
 009EC8	Error Active seat pressure switch
-009EC9	Error lordosis valves
-009ECA	Error lordosis pump
+009EC9	Error lumbar support valves
+009ECA	Error lumbar support pump
 009ECB	Internal error supply voltage U12s or U12H
 009ECC	internal error supply voltage Kl30s
 009ECD	Internal error EEPROM
@@ -89,11 +89,11 @@
 009ED0	Error switch FEH
 009ED1	Error switch LDC
 009ED2	Error switch MFS switch
-009ED3	Error EFL adaptation range overstepping ago
-009ED4	Error EFL adaptation range overstepping back
-009ED5	defective Error EFL renewable energy sector
-009ED6	FaultUEKB current detection error
-009ED7	Error normalization SLV
+009ED3	EFL fault: adaptation range exceeded (ago)
+009ED4	EFL fault: adaptation range exceeded (back)
+009ED5	defective: fault EFL renewable energy sector
+009ED6	Fault UEKB current detection error
+009ED7	Normalisation fault SLV
 009F08	no Hall pulses SLV
 009F09	no Hall pulses SHV
 009F0A	no Hall pulses LNV
@@ -112,23 +112,23 @@
 009F17	Fault Motor STV
 009F18	Fault Motor LBV
 009F19	Fault Motor AFR
-009F1A	Error Schnellheizfeld NTC pillow
-009F1B	Error Schnellheizfeld NTC rest
-009F1C	Error Restheizfeld NTC pillow
-009F1D	Error Restheizfeld NTC rest
-009F1E	Error Schnellheizfeld pillow
-009F1F	Error Schnellheizfeld back
-009F20	Error Restheizfeld pillow
-009F21	Error Restheizfeld back
+009F1A	Error rapid heating area NTC cushion
+009F1B	Error rapid heating area NTC backrest
+009F1C	Error residual heating area NTC cushion
+009F1D	Error residual heating area NTC backrest
+009F1E	Error rapid heating area cushion
+009F1F	Error rapid heating area backrest
+009F20	Error residual heating area cushion
+009F21	Error residual heating area backrest
 009F22	shorted errors heater driver or NTC defective
 009F23	Error air supply cushion and backrest
-009F24	Error climate control pillow
+009F24	Error climate control cushion
 009F25	Error climate control seat
 009F26	Error Active seat motor
 009F27	Error Active seat Magnet
 009F28	Error Active seat pressure switch
-009F29	Error lordosis valves
-009F2A	Error lordosis pump
+009F29	Error lumbar support valves
+009F2A	Error lumbar support pump
 009F2B	Internal error supply voltage U12s or U12H
 009F2C	internal error supply voltage Kl30s
 009F2D	Internal error EEPROM
@@ -137,11 +137,11 @@
 009F30	Error switch FEH
 009F31	Error switch LDC
 009F32	Error switch MFS switch
-009F33	Error EFL adaptation range overstepping ago
-009F34	Error EFL adaptation range overstepping back
-009F35	defective Error EFL renewable energy sector
-009F36	FaultUEKB current detection error
-009F37	Error normalization SLV
+009F33	EFL fault: adaptation range exceeded (ago)
+009F34	EFL fault: adaptation range exceeded (back)
+009F35	defective: fault EFL renewable energy sector
+009F36	Fault UEKB current detection error
+009F37	Normalisation fault SLV
 009F68	no Hall pulses SLV
 009F69	no Hall pulses SHV
 009F6A	no Hall pulses LNV
@@ -160,23 +160,23 @@
 009F77	Fault Motor STV
 009F78	Fault Motor LBV
 009F79	Fault Motor AFR
-009F7A	Error Schnellheizfeld NTC pillow
-009F7B	Error Schnellheizfeld NTC rest
-009F7C	Error Restheizfeld NTC pillow
-009F7D	Error Restheizfeld NTC rest
-009F7E	Error Schnellheizfeld pillow
-009F7F	Error Schnellheizfeld back
-009F80	Error Restheizfeld pillow
-009F81	Error Restheizfeld back
+009F7A	Error rapid heating area NTC cushion
+009F7B	Error rapid heating area NTC backrest
+009F7C	Error residual heating area NTC cushion
+009F7D	Error residual heating area NTC backrest
+009F7E	Error rapid heating area cushion
+009F7F	Error rapid heating area backrest
+009F80	Error residual heating area cushion
+009F81	Error residual heating area backrest
 009F82	shorted errors heater driver or NTC defective
 009F83	Error air supply cushion and backrest
-009F84	Error climate control pillow
+009F84	Error climate control cushion
 009F85	Error climate control seat
 009F86	Error Active seat motor
 009F87	Error Active seat Magnet
 009F88	Error Active seat pressure switch
-009F89	Error lordosis valves
-009F8A	Error lordosis pump
+009F89	Error lumbar support valves
+009F8A	Error lumbar support pump
 009F8B	Internal error supply voltage U12s or U12H
 009F8C	internal error supply voltage Kl30s
 009F8D	Internal error EEPROM
@@ -185,11 +185,11 @@
 009F90	Error switch FEH
 009F91	Error switch LDC
 009F92	Error switch MFS switch
-009F93	Error EFL adaptation range overstepping ago
-009F94	Error EFL adaptation range overstepping back
-009F95	defective Error EFL renewable energy sector
-009F96	FaultUEKB current detection error
-009F97	Error normalization SLV
+009F93	EFL fault: adaptation range exceeded (ago)
+009F94	EFL fault: adaptation range exceeded (back)
+009F95	defective: fault EFL renewable energy sector
+009F96	Fault UEKB current detection error
+009F97	Normalisation fault SLV
 00E344	K-CAN: bus line fault
 00E347	off controller, bus
 00E384	K-CAN: bus line fault

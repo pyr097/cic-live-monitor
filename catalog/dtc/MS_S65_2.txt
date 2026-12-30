@@ -12,8 +12,8 @@
 00271B	VANOS control exhaust bank 1
 00271C	VANOS control intake bank 2
 00271D	VANOS control exhaust bank 2
-00271E	Nockenwellen Synchronisation Bank 1
-00271F	Nockenwellen Synchronisation Bank 2
+00271E	Camshaft synchronisation bank 1
+00271F	Camshaft synchronisation bank 2
 002720	Control unit internal error, INJ processor check
 002721	Message (DKG torque request)
 002722	Fuel pressure sensor electrical diagnosis
@@ -68,10 +68,10 @@
 00275C	Ignition cyl10 control electrical diagnosis
 00275D	Lambda controller limit stop error bank 1
 00275E	Lambda controller limit stop error bank 2
-00275F	VANOS Maximal-Anschlag Einlass Bank 1
-002760	VANOS Maximal-Anschlag Auslass Bank 1
-002761	VANOS Maximal-Anschlag Einlass Bank 2
-002762	VANOS Maximal-Anschlag Auslass Bank 2
+00275F	VANOS Maximal end stop inlet bank 1
+002760	VANOS Maximal end stop outlet bank 1
+002761	VANOS Maximal end stop inlet bank 2
+002762	VANOS Maximal end stop outlet bank 2
 002763	VANOS valve intake bank 1
 002764	VANOS valve exhaust bank 1
 002765	VANOS valve intake bank 2
@@ -105,27 +105,27 @@
 002786	Plausibility of fuel pressure sensor against mechanical pressure regulator
 002787	Fuel pressure target/actual comparison, controlled operation
 002788	Fuel pressure target/actual comparison at maximum pressure
-002789	Katalysator-KonvertierungBank 1
-00278A	Katalysator-KonvertierungBank 2
+002789	Catalytic converter conversion bank 1
+00278A	Catalytic converter conversion bank 2
 00278B	VANOS pressure accumulator valve control
 00278C	Alternator
-00278D	BSD-Schnittstelle
-00278E	Oelqualitaetssensor
-00278F	IBS Kommunikation
-002790	IBS unplausibel
-002791	IBS allgemein
-002792	Power-Management Bordnetz
+00278D	BSD interface
+00278E	Oil quality sensor
+00278F	IBS communication
+002790	IBS implausible
+002791	IBS general
+002792	Power management vehicle electrical system
 002793	Battery power management
 002794	Brake servo vacuum sensor
 002796	Engine emergency program activated
 002797	Suction jet pump system check
-002798	EWS-Schnittstelle
+002798	EWS interface
 002799	EWS
 00279A	IBS communication error
 00279B	Alternator communication error
 00279C	BSD bus error (general)
 00279D	Power management battery closed-circuit current violation
-00279E	Oelqualitaetssensor
+00279E	Oil quality sensor
 00279F	E-box fan control electrical diagnosis
 0027A0	Control unit internal error
 0027A1	Throttle actuator enable line bank 1
@@ -141,7 +141,7 @@
 0027AB	Lambda adaptation at limit, pre-cat bank 2
 0027AC	Crankcase ventilation diagnosis bank 1
 0027AD	Crankcase ventilation diagnosis bank 2
-0027AE	Tankfuellstand unplausibel
+0027AE	Tank fill level implausible
 0027AF	Secondary air pump
 0027B0	Secondary air system flow rate bank 1
 0027B1	Secondary air system flow rate bank 2
@@ -154,8 +154,8 @@
 0027B8	Electric fan control electrical diagnosis
 0027BA	Fuel system diagnosis bank 1
 0027BB	Fuel system diagnosis bank 2
-0027BC	Katschutz Bank 1
-0027BD	Katschutz Bank 2
+0027BC	Catalytic converter protection bank 1
+0027BD	Catalytic converter protection bank 2
 0027BE	Message (transmission status)
 0027BF	Message (wheel torque request)
 0027C0	Fuel level sender electrical fault
@@ -211,7 +211,7 @@
 002AFA	Coolant temperature sensor plausibility
 002AFB	Intake air temperature sensor bank 1
 002AFC	Intake air temperature sensor bank 2
-002AFD	Relativzeit Plausibilitaet
+002AFD	Relative time plausibility
 002AFE	Voltage at terminal 87
 002AFF	Radiator outlet temperature sensor
 002B00	Control unit temperature sensor
@@ -228,7 +228,7 @@
 002B0F	SMG shift sequence monitoring
 002B10	SMG module monitoring
 002B11	SMG speed monitoring
-002B12	Umgebungstemperatursensor Plausibilitaet
+002B12	Ambient temperature sensor plausibility
 002B13	Speed acquisition
 002B14	Throttle actuator initialisation
 002B15	Throttle actuator controller monitoring bank 1
@@ -268,22 +268,22 @@
 002B3C	Misfire with shutoff, cyl 8
 002B3D	Misfire with shutoff, cyl 9
 002B3E	Misfire with shutoff, cyl 10
-002B3F	Ionenstromsignal Bank 1
-002B40	Ionenstromsignal Bank 2
+002B3F	Ion current signal bank 1
+002B40	Ion current signal bank 2
 002B41	Misfire with shutoff, several cyl
-002B42	Emissions-worsening misfire cyl 1
-002B43	Emissions-worsening misfire cyl 2
-002B44	Emissions-worsening misfire cyl 3
-002B45	Emissions-worsening misfire cyl 4
-002B46	Emissions-worsening misfire cyl 5
-002B47	Emissions-worsening misfire cyl 6
-002B48	Emissions-worsening misfire cyl 7
-002B49	Emissions-worsening misfire cyl 8
-002B4A	Emissions-worsening misfire cyl 9
-002B4B	Emissions-worsening misfire cyl 10
+002B42	Emission-relevant misfire cyl 1
+002B43	Emission-relevant misfire cyl 2
+002B44	Emission-relevant misfire cyl 3
+002B45	Emission-relevant misfire cyl 4
+002B46	Emission-relevant misfire cyl 5
+002B47	Emission-relevant misfire cyl 6
+002B48	Emission-relevant misfire cyl 7
+002B49	Emission-relevant misfire cyl 8
+002B4A	Emission-relevant misfire cyl 9
+002B4B	Emission-relevant misfire cyl 10
 002B4C	Ion current control unit internal bank 1
 002B4D	Ion current control unit internal bank 2
-002B4E	Emissions-worsening misfire, several cyl
+002B4E	Emission-relevant misfire, several cyl
 002B4F	Intake air temperature sensor plausibility bank 1
 002B50	DKG request plausibility check
 002B51	Message (EKP status)
@@ -303,10 +303,10 @@
 002B5F	CAS start line control electrical diagnosis
 002B60	Longitudinal acceleration sensor, manual transmission
 002B61	Transmission input speed sensor / slipping clutch
-002B62	Umgebungstemperatursensor
+002B62	Ambient temperature sensor
 002B63	Idle speed controller monitoring - CSS
 002B64	Coolant temperature sensor shunt
-002B65	Nachadaption Laengsbeschleunigungssensor HSG
+002B65	Post adaptation longitudinal acceleration sensor HSG
 002B66	INDEX_110_IGN
 002B67	INDEX_111_IGN
 002B68	INDEX_112_IGN
@@ -347,7 +347,7 @@
 00CDBE	Idle actuator CAN message bank 2
 00CDBF	Throttle actuator CAN message bank 1
 00CDC0	Throttle actuator CAN message bank 2
-00CDC1	SMG CAN-Nachricht 1
-00CDC2	SMG CAN-Nachricht 2
-00CDC3	SMG CAN-Nachricht 3
+00CDC1	SMG CAN message 1
+00CDC2	SMG CAN message 2
+00CDC3	SMG CAN message 3
 00FFFF	Unknown fault location

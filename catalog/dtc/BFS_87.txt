@@ -14,7 +14,7 @@
 009E55	Error cushion heating field
 009E56	Error heating field back
 009E57	Internal error supply voltage U12s or U12H
-009E58	Short-circuit heating or internal fault supply voltage Kl30s
+009E58	Short circuit heating or internal fault supply voltage Kl30s
 009E59	Internal error EEPROM
 009E5A	Energy-saving mode active
 009E5B	Error switch SVS
@@ -36,7 +36,7 @@
 009EB5	Error cushion heating field
 009EB6	Error heating field back
 009EB7	Internal error supply voltage U12s
-009EB8	Short-circuit heating or internal fault supply voltage Kl30s
+009EB8	Short circuit heating or internal fault supply voltage Kl30s
 009EB9	Internal error EEPROM
 009EBA	Energy-saving mode active
 009EBB	Error switch SVS
@@ -58,7 +58,7 @@
 009F15	Error cushion heating field
 009F16	Error heating field back
 009F17	Internal error supply voltage U12s
-009F18	Short-circuit heating or internal fault supply voltage Kl30s
+009F18	Short circuit heating or internal fault supply voltage Kl30s
 009F19	Internal error EEPROM
 009F1A	Energy-saving mode active
 009F1B	Error switch SVS
@@ -80,7 +80,7 @@
 009F75	Error cushion heating field
 009F76	Error heating field back
 009F77	Internal error supply voltage U12s
-009F78	Short-circuit heating or internal fault supply voltage Kl30s
+009F78	Short circuit heating or internal fault supply voltage Kl30s
 009F79	Internal error EEPROM
 009F7A	Energy-saving mode active
 009F7B	Error switch SVS

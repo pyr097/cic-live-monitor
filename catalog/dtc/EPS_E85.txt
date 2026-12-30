@@ -22,9 +22,9 @@
 006121	Error Code 21: Rotation-speed of vehicle-motor
 006122	Error Code 22: EEPROM, high risk
 006123	Error Code 23: Module motor-regulation
-006124	Error Code 24: Temperature to high
-006125	Error Code 25: Supply voltage to low
-006126	Error Code 26: Power drain (output) to high
+006124	Error Code 24: Temperature too high
+006125	Error Code 25: Supply voltage too low
+006126	Error Code 26: Power drain (output) too high
 006127	Error 27
 006128	Error 28
 006129	Error 29

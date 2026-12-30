@@ -18,43 +18,43 @@
 002721	INDEX_17_INJ
 002722	error fuel pressure sensor
 002723	INDEX_19_INJ
-002724	Lambda sensor electric diagnostic VKAT bank 1
-002725	Lambda sensor electric diagnostic VKAT bank 2
-002726	Lambda sensor plausibility VKAT bank 1
-002727	Lambda sensor plausibility VKAT bank 2
-002728	Lambda sensor thrust diagnostic VKAT bank 1
-002729	Lambda sensor thrust diagnostic VKAT bank 2
-00272A	Lambda sensor electric diagnostic NKAT bank 1
-00272B	Lambda sensor electric diagnostic NKAT bank 2
-00272C	Lambda sensor driver diagnostic heating NKAT bank 1
-00272D	Lambda sensor driver diagnostic heating NKAT bank 2
+002724	Oxygen sensor electric diagnostic VKAT bank 1
+002725	Oxygen sensor electric diagnostic VKAT bank 2
+002726	Oxygen sensor plausibility VKAT bank 1
+002727	Oxygen sensor plausibility VKAT bank 2
+002728	Oxygen sensor overrun diagnosis VKAT bank 1
+002729	Oxygen sensor overrun diagnosis VKAT bank 2
+00272A	Oxygen sensor electric diagnostic NKAT bank 1
+00272B	Oxygen sensor electric diagnostic NKAT bank 2
+00272C	Oxygen sensor driver diagnostic heating NKAT bank 1
+00272D	Oxygen sensor driver diagnostic heating NKAT bank 2
 002737	Fill plausibility bank 1
 002738	Fill plausibility bank 2
 002739	Secondary air mini HFM
-00273A	Lambda sensor vibration test NKAT bank 1
-00273B	Lambda sensor vibration test NKAT bank 2
-00273C	Lambda sensor part/full diagnostic VKAT bank 1
-00273D	Lambda sensor part/full diagnostic VKAT bank 2
-00273E	Lambda sensor terminal stage heating VKAT bank 1
-00273F	Lambda sensor terminal stage heating VKAT bank 2
-002740	Lambda sensor heating control diagnostic VKAT bank 1
-002741	Lambda sensor heating control diagnostic VKAT bank 2
-002742	Lambda sensor heater resistance diagnostic VKAT bank 1
-002743	Lambda sensor heater resistance diagnostic VKAT bank 2
-002744	Lambda sensor heater diagnostic after START VKAT bank 1
-002745	Lambda sensor heater diagnostic after START VKAT bank 2
-002746	Lambda sensor reference current diagnostic VKAT bank 1
-002747	Lambda sensor reference current diagnostic VKAT bank 2
-002748	Lambda sensor diagnostic ATIC42 block VKAT bank 1
-002749	Lambda sensor diagnostic ATIC42 block VKAT bank 2
-00274A	Lambda sensor pump current assimilation error VKAT bank 1
-00274B	Lambda sensor pump current assimilation error VKAT bank 2
+00273A	Oxygen sensor vibration test NKAT bank 1
+00273B	Oxygen sensor vibration test NKAT bank 2
+00273C	Oxygen sensor part/full diagnostic VKAT bank 1
+00273D	Oxygen sensor part/full diagnostic VKAT bank 2
+00273E	Oxygen sensor terminal stage heating VKAT bank 1
+00273F	Oxygen sensor terminal stage heating VKAT bank 2
+002740	Oxygen sensor heating control diagnostic VKAT bank 1
+002741	Oxygen sensor heating control diagnostic VKAT bank 2
+002742	Oxygen sensor heater resistance diagnostic VKAT bank 1
+002743	Oxygen sensor heater resistance diagnostic VKAT bank 2
+002744	Oxygen sensor heater diagnostic after START VKAT bank 1
+002745	Oxygen sensor heater diagnostic after START VKAT bank 2
+002746	Oxygen sensor reference current diagnostic VKAT bank 1
+002747	Oxygen sensor reference current diagnostic VKAT bank 2
+002748	Oxygen sensor diagnostic ATIC42 block VKAT bank 1
+002749	Oxygen sensor diagnostic ATIC42 block VKAT bank 2
+00274A	Oxygen sensor pump current assimilation error VKAT bank 1
+00274B	Oxygen sensor pump current assimilation error VKAT bank 2
 00274C	INDEX_60_INJ
 00274D	INDEX_61_INJ
-00274E	Lambda sensor error Nernst cable VKAT bank 1
-00274F	Lambda sensor error Nernst cable VKAT bank 2
-002750	Lambda sensor error pump current cable VKAT bank 1
-002751	Lambda sensor error pump current cable VKAT bank 2
+00274E	Oxygen sensor error Nernst cable VKAT bank 1
+00274F	Oxygen sensor error Nernst cable VKAT bank 2
+002750	Oxygen sensor error pump current cable VKAT bank 1
+002751	Oxygen sensor error pump current cable VKAT bank 2
 002752	SG internal error Inj working page
 002753	Ignition cyl 1 actuation electric diagnostic
 002754	Ignition cyl 2 actuation electric diagnostic
@@ -86,16 +86,16 @@
 00276E	Injection valve cyl 8 electric diagnostic
 00276F	Injection valve cyl 9 electric diagnostic
 002770	Injection valve cyl 10 electric diagnostic
-002771	Lambda sensor dynamic diagnostic VKAT bank 1
-002772	Lambda sensor dynamic diagnostic VKAT bank 2
+002771	Oxygen sensor dynamic diagnostic VKAT bank 1
+002772	Oxygen sensor dynamic diagnostic VKAT bank 2
 002776	DMTL pump
 002777	DMTL valve
 002778	DMTL heating
 002779	DMTL leak detection
 00277A	DMTL pump moisture cut-out
 00277B	Tank cover message
-00277C	Lambda sensor trim control diagnostic bank 1
-00277D	Lambda sensor trim control diagnostic bank 2
+00277C	Oxygen sensor trim control diagnostic bank 1
+00277D	Oxygen sensor trim control diagnostic bank 2
 00277E	Main relay actuation electric diagnostic
 00277F	EKP module actuation electric diagnostic
 002780	Intake jet pump actuation electric diagnostic
@@ -137,8 +137,8 @@
 0027A7	Tank ventilation actuation bank 2
 0027A8	SG internal monitor level 2
 0027A9	Crankshaft sensor
-0027AA	Lambda adaption at VKAT stop bank 1
-0027AB	Lambda adaption at VKAT stop bank 2
+0027AA	Lambda adaptation at VKAT stop bank 1
+0027AB	Lambda adaptation at VKAT stop bank 2
 0027AC	Crankcase ventilation diagnostic bank 1
 0027AD	Crankcase ventilation diagnostic bank 2
 0027AE	Tank fuel level implausible
@@ -147,8 +147,8 @@
 0027B1	Secondary air system throughput bank 2
 0027B2	Secondary air system throughput main section
 0027B3	Energy saving mode active
-0027B4	Gear switch manual gearbox
-0027B5	Clutch switch manual gearbox
+0027B4	Gear switch manual transmission
+0027B5	Clutch switch manual transmission
 0027B6	VANOS oil pressure
 0027B7	Electric vacuum pump for brake servo
 0027B8	E blower actuation electric diagnostic
@@ -201,8 +201,8 @@
 002B14	initialisation throttle positioner
 002B15	Throttle valve actuator control monitor bank 1
 002B16	Throttle valve actuator control monitor bank 2
-002B17	Throttle valve adaption bank 1
-002B18	Throttle valve adaption bank 2
+002B17	Throttle valve adaptation bank 1
+002B18	Throttle valve adaptation bank 2
 002B19	Ion current signal amplification bank 1
 002B1A	Ion current measurement voltage selection bank 1
 002B1B	Ion current signal amplification bank 2

@@ -1,5 +1,5 @@
 00A068	PGS interior front defective
-00A069	rear interior antenna defect
+00A069	rear interior antenna defective
 00A06A	trunk antenna defective
 00A06B	bumper antenna defective
 00A072	PGS_Relays_Trei_Faulty
@@ -24,80 +24,80 @@
 00A085	PGS reserve failure 03
 00A086	PGS reserve failure 02
 00A087	PGS reserve failure 01
-00A088	days1: watchdog reset
-00A089	days1: watchdog timer
-00A08A	days1: abic no reaction
+00A088	TAGE1: watchdog reset
+00A089	TAGE1: watchdog timer
+00A08A	TAGE1: abic no reaction
 00A08B	TAGE1_Ubat_outside_ULF
-00A08C	days1: antenna defective
-00A08D	days1: timeout capacity sensor
-00A08E	days1: timeout pressure sensor
+00A08C	TAGE1: antenna defective
+00A08D	TAGE1: timeout capacity sensor
+00A08E	TAGE1: timeout pressure sensor
 00A08F	TAGE1 Timeout pull sensor
 00A090	TAGE1 nibble protection active
-00A091	days1: checksum EEPROM
-00A092	days1: checksum ROM
-00A093	days1: interrupt unused
-00A094	days1: error code unknown
-00A095	days1: coding timeout KBUS
-00A096	days1: WUP wrong answer
-00A097	days1: WUP no answer
-00A098	days2: watchdog reset
-00A099	days2: watchdog timer
-00A09A	days2: abic no reaction
+00A091	TAGE1: checksum EEPROM
+00A092	TAGE1: checksum ROM
+00A093	TAGE1: interrupt unused
+00A094	TAGE1: error code unknown
+00A095	TAGE1: coding timeout KBUS
+00A096	TAGE1: WUP wrong answer
+00A097	TAGE1: WUP no answer
+00A098	TAGE2: watchdog reset
+00A099	TAGE2: watchdog timer
+00A09A	TAGE2: abic no reaction
 00A09B	TAGE2_Ubat_outside_ULF
-00A09C	days2: antenna defective
-00A09D	days2: timeout capacity sensor
-00A09E	days2: timeout pressure sensor
+00A09C	TAGE2: antenna defective
+00A09D	TAGE2: timeout capacity sensor
+00A09E	TAGE2: timeout pressure sensor
 00A09F	TAGE2 Timeout pull sensor
 00A0A0	TAGE2 nibble protection active
-00A0A1	days2: checksum EEPROM
-00A0A2	days2: checksum ROM
-00A0A3	days2: interrupt unused
-00A0A4	days2: error code unknown
-00A0A5	days2: coding timeout KBUS
-00A0A6	days2: WUP wrong answer
-00A0A7	days2: WUP no answer
-00A0A8	days3: watchdog reset
-00A0A9	days3: watchdog timer
-00A0AA	days3: abic no reaction
+00A0A1	TAGE2: checksum EEPROM
+00A0A2	TAGE2: checksum ROM
+00A0A3	TAGE2: interrupt unused
+00A0A4	TAGE2: error code unknown
+00A0A5	TAGE2: coding timeout KBUS
+00A0A6	TAGE2: WUP wrong answer
+00A0A7	TAGE2: WUP no answer
+00A0A8	TAGE3: watchdog reset
+00A0A9	TAGE3: watchdog timer
+00A0AA	TAGE3: abic no reaction
 00A0AB	TAGE3_Ubat_outside_ULF
-00A0AC	days3: antenna defective
-00A0AD	days3: timeout capacity sensor
-00A0AE	days3: timeout pressure sensor
+00A0AC	TAGE3: antenna defective
+00A0AD	TAGE3: timeout capacity sensor
+00A0AE	TAGE3: timeout pressure sensor
 00A0AF	TAGE3 Timeout pull sensor
 00A0B0	TAGE3 nibble protection active
-00A0B1	days3: checksum EEPROM
-00A0B2	days3: checksum ROM
-00A0B3	days3: interrupt unused
-00A0B4	days3: error code unknown
-00A0B5	days3: coding timeout KBUS
-00A0B6	days3: WUP wrong answer
-00A0B7	days3: WUP no answer
-00A0B8	days4: watchdog reset
-00A0B9	days4: watchdog timer
-00A0BA	days4: abic no reaction
+00A0B1	TAGE3: checksum EEPROM
+00A0B2	TAGE3: checksum ROM
+00A0B3	TAGE3: interrupt unused
+00A0B4	TAGE3: error code unknown
+00A0B5	TAGE3: coding timeout KBUS
+00A0B6	TAGE3: WUP wrong answer
+00A0B7	TAGE3: WUP no answer
+00A0B8	TAGE4: watchdog reset
+00A0B9	TAGE4: watchdog timer
+00A0BA	TAGE4: abic no reaction
 00A0BB	TAGE4_Ubat_outside_ULF
-00A0BC	days4: antenna defective
-00A0BD	days4: timeout capacity sensor
-00A0BE	days4: timeout pressure sensor
+00A0BC	TAGE4: antenna defective
+00A0BD	TAGE4: timeout capacity sensor
+00A0BE	TAGE4: timeout pressure sensor
 00A0BF	TAGE4 Timeout pull sensor
 00A0C0	TAGE4 nibble protection active
-00A0C1	days4: checksum EEPROM
-00A0C2	days4: checksum ROM
-00A0C3	days4: interrupt unused
-00A0C4	days4: error code unknown
-00A0C5	days4: coding timeout KBUS
-00A0C6	days4: WUP wrong answer
-00A0C7	days4: WUP no answer
+00A0C1	TAGE4: checksum EEPROM
+00A0C2	TAGE4: checksum ROM
+00A0C3	TAGE4: interrupt unused
+00A0C4	TAGE4: error code unknown
+00A0C5	TAGE4: coding timeout KBUS
+00A0C6	TAGE4: WUP wrong answer
+00A0C7	TAGE4: WUP no answer
 00D2C4	K_CAN_LOW
 00D2C5	K_CAN_HIGH
 00D2C6	GroundShift
 00D2C7	CAN_Controller
 00D2FC	Received_Error_Value
-00D2FD	Unplausible_Signal
+00D2FD	implausible signal, Unplausible_Signal
 00D2FE	Telegram_Timeout_While_Receiving
 00D2FF	error_at_receive_NM_message
 00D300	error value send
-00D301	Unplausible_Signal1
+00D301	implausible signal 1, Unplausible_Signal1
 00D302	Telegram_Timeout_when _Sending
 00D303	Error_While_Sending
 00FFFF	Unknown error location

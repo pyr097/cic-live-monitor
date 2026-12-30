@@ -1,9 +1,9 @@
-026B00	Energiesparmode aktiv
+026B00	Energy saving mode active
 02FF6B	Dummy fault memory entry in component fault range, for test purposes only
 801701	Internal control unit fault
 801703	Undervoltage detected
 801704	Overvoltage detected
-801706	HKL Spielschutz aktiv
+801706	HKL anti-play protection active
 801707	HKL motor left: short circuit to positive
 801708	HKL motor left: short circuit to negative or KL30 fuse defective
 801709	HKL motor left: open circuit
@@ -21,8 +21,8 @@
 801727	HKL button inside illumination: short circuit to negative
 801728	HKL button inside illumination: short circuit to positive
 801729	HKL button inside illumination: open circuit
-801730	HKL-Sensorversorgungsspannung Hallsensor
-801732	Manueller Schliessvorgang nach Abschaltung HKL
+801730	HKL sensor supply voltage Hall sensor
+801732	Manual closing process after shutdown HKL
 80175F	HKFM Buzzer: short circuit to negative
 801760	HKFM Buzzer: short circuit to positive
 801771	Coding: control unit is not coded
@@ -33,13 +33,13 @@
 E3C40B	K-CAN physical bus fault
 E3C414	K-CAN Control Module Bus OFF
 E3CBFF	Dummy fault memory entry in network fault range, for test purposes only
-E3D401	Fahrzeuggeschwindigkeit ungultig
-E3D402	Temperatur ausserhalb Betriebsbereich
-E3D403	Klemmenstatus ungultig
-E3D404	Innenraumtaster ungultig
-E3D405	CAN-ID - Signal Taster Heckklappenlift aussen und innen (an und in Heckklappe)
-E3D406	CAN-ID - Signal Taster Fernbedienung
-E3D407	CAN-ID - Signal Softcloseautomatik
-E3D408	CAN-ID - Signal Centerlocktaster ungultig
-E3D409	Weiterfahr-Taste klemmt oder defekt
+E3D401	Vehicle speed invalid
+E3D402	Temperature outside operating range
+E3D403	Terminal status invalid
+E3D404	Interior button invalid
+E3D405	CAN-ID - signal button tailgate lift outside and inside (on and in tailgate)
+E3D406	CAN-ID - signal button remote control
+E3D407	CAN-ID - signal automatic soft close
+E3D408	CAN-ID - signal centre-lock button invalid
+E3D409	Continued driving button jammed or defective
 FFFFFF	Unknown fault location

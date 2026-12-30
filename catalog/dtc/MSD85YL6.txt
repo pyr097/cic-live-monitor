@@ -1,5 +1,5 @@
 000000	000000 fault location not defined
-021200	0x021200 Transportmodus: active
+021200	0x021200 transport mode: active
 100201	0x100201 Throttle valve, sluggish: too slow
 100301	0x100301 DME, internal error, throttle valve control: oxygen sensor
 100401	0x100401 Throttle valve, sluggish: too slow
@@ -10,10 +10,10 @@
 100901	0x100901 Throttle valve 2, function: stuck
 100A02	0x100A02 Throttle valve, throttle potentiometer 1 and 2: double fault
 100B02	0x100B02 Throttle valve 2, throttle potentiometer 1 and 2: double fault
-100C08	0x100C08 Throttle valve, throttle potentiometer 1: signal implausible against air mass
-100D08	0x100D08 Throttle valve 2, throttle potentiometer 1: signal implausible against air mass
-100E08	0x100E08 Throttle valve, throttle potentiometer 2: signal implausible against air mass
-100F08	0x100F08 Throttle valve 2, throttle potentiometer 2: signal implausible against air mass
+100C08	0x100C08 Throttle valve, throttle potentiometer 1: signal implausible compared with air mass
+100D08	0x100D08 Throttle valve 2, throttle potentiometer 1: signal implausible compared with air mass
+100E08	0x100E08 Throttle valve, throttle potentiometer 2: signal implausible compared with air mass
+100F08	0x100F08 Throttle valve 2, throttle potentiometer 2: signal implausible compared with air mass
 101001	0x101001 Throttle valve, throttle potentiometer 1: short circuit to positive or open circuit
 101002	0x101002 Throttle valve: throttle potentiometer 1, short circuit to ground
 101101	0x101101 Throttle valve 2, throttle potentiometer 1: short circuit to positive or open circuit
@@ -163,8 +163,8 @@
 112804	0x112804 Injector cylinder 8, control: short circuit from high side to low side
 112808	0x112808 Injector cylinder 8, control: open circuit with injector charged
 112F01	0x112F01 Injection, plausibility, cold start: number of injections implausible
-115D04	0x115D04 Injector quantity calibration, plausibility: Energie-Nominalwert
-115D08	0x115D08 Injector quantity calibration, plausibility: Kleinmengen-Nominalwert
+115D04	0x115D04 Injector quantity calibration, plausibility: nominal energy value
+115D08	0x115D08 Injector quantity calibration, plausibility: small quantity nominal value
 118001	0x118001 Mixture control: mixture too lean
 118002	0x118002 Mixture control: mixture too rich
 118101	0x118101 Mixture control 2: mixture too lean
@@ -338,14 +338,14 @@
 130901	0x130901 Exhaust camshaft, position monitoring: tooth skip
 130A01	0x130A01 Intake camshaft 2, position monitoring: tooth skip
 130B01	0x130B01 Exhaust camshaft 2, position monitoring: tooth skip
-130C01	0x130C01 Kurbelwelle - Einlassnockenwelle, Referenz: Winkelunterschied ausserhalb Grenzwert
-130D01	0x130D01 Kurbelwelle - Auslassnockenwelle, Referenz: Winkelunterschied ausserhalb Grenzwert
-130E01	0x130E01 Kurbelwelle - Einlassnockenwelle, synchronisation: Nockenwellensignal ausserhalb Grenzwert
-130F01	0x130F01 Kurbelwelle - Auslassnockenwelle, synchronisation: Nockenwellensignal ausserhalb Grenzwert
-131001	0x131001 Kurbelwelle - Einlassnockenwelle 2, Referenz: Winkelunterschied ausserhalb Grenzwert
-131101	0x131101 Kurbelwelle - Auslassnockenwelle 2, Referenz: Winkelunterschied ausserhalb Grenzwert
-131201	0x131201 Kurbelwelle - Einlassnockenwelle 2, synchronisation: Nockenwellensignal ausserhalb Grenzwert
-131301	0x131301 Kurbelwelle - Auslassnockenwelle 2, synchronisation: Nockenwellensignal ausserhalb Grenzwert
+130C01	0x130C01 crankshaft - inlet camshaft, reference: angle difference outside limit
+130D01	0x130D01 crankshaft - exhaust camshaft, reference: angle difference outside limit
+130E01	0x130E01 crankshaft - inlet camshaft, synchronisation: camshaft signal outside limit
+130F01	0x130F01 crankshaft - exhaust camshaft, synchronisation: camshaft signal outside limit
+131001	0x131001 crankshaft - inlet camshaft 2, reference: angle difference outside limit
+131101	0x131101 crankshaft - exhaust camshaft 2, reference: angle difference outside limit
+131201	0x131201 crankshaft - inlet camshaft 2, synchronisation: camshaft signal outside limit
+131301	0x131301 crankshaft - exhaust camshaft 2, synchronisation: camshaft signal outside limit
 131401	0x131401 VANOS, exhaust, cold start: cannot be controlled
 131408	0x131408 VANOS, exhaust, cold start: cannot be controlled
 131501	0x131501 VANOS, intake, cold start: cannot be controlled
@@ -428,18 +428,18 @@
 160101	0x160101 Crankshaft sensor, synchronisation: malfunction
 160201	0x160201 Crankshaft sensor signal, tooth error: number of teeth wrong
 160301	0x160301 Crankshaft sensor signal, gap error: tooth time implausible
-160402	0x160402 Crankshaft sensor, Segmentadaption: limit value exceeded
+160402	0x160402 Crankshaft sensor, segment adaptation: limit value exceeded
 162001	0x162001 Intake camshaft sensor, synchronisation: malfunction
-162101	0x162101 Intake camshaft sensor, electrical: Signal fehlt
+162101	0x162101 Intake camshaft sensor, electrical: signal missing
 162201	0x162201 Intake camshaft sensor, function: segment time error
 162301	0x162301 Intake camshaft sensor 2, synchronisation: malfunction
-162401	0x162401 Intake camshaft sensor 2, electrical: Signal fehlt
+162401	0x162401 Intake camshaft sensor 2, electrical: signal missing
 162501	0x162501 Intake camshaft sensor 2, function: segment time error
 163101	0x163101 Exhaust camshaft sensor, synchronisation: malfunction
-163201	0x163201 Exhaust camshaft sensor, electrical: Signal fehlt
+163201	0x163201 Exhaust camshaft sensor, electrical: signal missing
 163301	0x163301 Exhaust camshaft sensor, function: segment time error
 163401	0x163401 Exhaust camshaft sensor 2, synchronisation: malfunction
-163501	0x163501 Exhaust camshaft sensor 2, electrical: Signal fehlt
+163501	0x163501 Exhaust camshaft sensor 2, electrical: signal missing
 163601	0x163601 Exhaust camshaft sensor 2, function: segment time error
 168001	0x168001 Knock sensor 1, signal: engine noise above limit
 168002	0x168002 Knock sensor 1, signal: engine noise below limit
@@ -453,10 +453,10 @@
 168301	0x168301 Knock sensor 4, signal: engine noise above limit
 168302	0x168302 Knock sensor 4, signal: engine noise below limit
 168308	0x168308 Knock sensor 4, signal: implausible
-180001	0x180001 Catalytic converter: Wirkungsgrad unterhalb Grenzwert
+180001	0x180001 Catalytic converter: efficiency below limit
 180002	0x180002 Catalytic converter: defective
 180008	0x180008 Catalytic converter: efficiency below limit (not validated)
-180101	0x180101 Catalytic converter 2: Wirkungsgrad unterhalb Grenzwert
+180101	0x180101 Catalytic converter 2: efficiency below limit
 180102	0x180102 Catalytic converter 2: defective
 180108	0x180108 Catalytic converter 2: efficiency below limit (not validated)
 190001	0x190001 DMTL solenoid valve, control: short circuit to positive
@@ -477,7 +477,7 @@
 190802	0x190802 DMTL, system error: pump current too low during reference measurement
 190904	0x190904 DMTL, system error: aborted due to current fluctuations during reference measurement
 190A08	0x190A08 DMTL, system error: pump current reaches limit during valve test
-190F04	0x190F04 Tank vent system: Fehlfunktion Bandende
+190F04	0x190F04 Tank vent system: malfunction end-of-line
 190F08	0x190F08 Tank vent system: malfunction
 191001	0x191001 Tank vent valve, control: short circuit to positive
 191002	0x191002 Tank vent valve, control: short circuit to ground
@@ -485,11 +485,11 @@
 192001	0x192001 Fuel filler cap: not closed correctly
 193001	0x193001 Fuel level sensor, left, signal: short circuit to positive or open circuit
 193002	0x193002 Fuel level sensor, left, signal: short circuit to ground
-193008	0x193008 Fuel level sensor, left, signal: CAN Wert unplausibel
+193008	0x193008 Fuel level sensor, left, signal: CAN value implausible
 193101	0x193101 Fuel level sensor, right, signal: short circuit to positive or open circuit
 193102	0x193102 Fuel level sensor, right, signal: short circuit to ground
-193108	0x193108 Fuel level sensor, right, signal: CAN Wert unplausibel
-193208	0x193208 Fuel level, plausibility: implausible against consumption value
+193108	0x193108 Fuel level sensor, right, signal: CAN value implausible
+193208	0x193208 Fuel level, plausibility: implausible compared with consumption value
 1A2001	0x1A2001 Electric fan, control: short circuit to positive
 1A2002	0x1A2002 Electric fan, control: short circuit to ground
 1A2004	0x1A2004 Electric fan, control: open circuit
@@ -506,7 +506,7 @@
 1B0204	0x1B0204 Vehicle speed, plausibility: speed implausible or CAN bus communication faulty
 1B0301	0x1B0301 Vehicle speed, plausibility: speed too low at low load
 1B0401	0x1B0401 Vehicle speed, signal change: implausible
-1B0501	0x1B0501 Vehicle speed, signal: festliegend auf Null
+1B0501	0x1B0501 Vehicle speed, signal: stuck on zero
 1B0601	0x1B0601 Vehicle speed, signal: stuck
 1B0701	0x1B0701 Vehicle speed, plausibility: speed too high
 1B0B01	0x1B0B01 Vehicle speed, wheel speed sensor front left, signal change: implausible
@@ -514,7 +514,7 @@
 1B0D01	0x1B0D01 Vehicle speed, wheel speed sensor rear left, signal change: implausible
 1B0E01	0x1B0E01 Vehicle speed, wheel speed sensor rear right, signal change: implausible
 1B2002	0x1B2002 EWS tamper protection: no start value programmed
-1B2008	0x1B2008 EWS tamper protection: erwartete Antwort unplausibel
+1B2008	0x1B2008 EWS tamper protection: expected response implausible
 1B2101	0x1B2101 EWS-DME interface: hardware error
 1B2102	0x1B2102 EWS-DME interface: frame error
 1B2104	0x1B2104 EWS-DME interface: timeout
@@ -529,7 +529,7 @@
 1B5001	0x1B5001 Terminal 15 monitoring: wake-up line short circuit to positive
 1B5002	0x1B5002 Terminal 15 monitoring: wake-up line short circuit to ground
 1B5004	0x1B5004 Terminal 15 monitoring: message from CAS missing or faulty
-1B5008	0x1B5008 Terminal 15 monitoring: wake-up line signal implausible against CAS terminal status message
+1B5008	0x1B5008 Terminal 15 monitoring: wake-up line signal implausible compared with CAS terminal status message
 1B5101	0x1B5101 Terminal 15_3, line from CAS, electrical: short circuit to positive
 1B5102	0x1B5102 Terminal 15_3, line from CAS, electrical: short circuit to ground
 1B9104	0x1B9104 Engine off time, time counter instrument cluster - time counter DME, comparison: instrument cluster time counter value implausible with engine running/after-run
@@ -538,7 +538,7 @@
 1B9408	0x1B9408 Engine off time, time counter instrument cluster - time counter DME, comparison: instrument cluster time counter value implausible during after-run
 1B9508	0x1B9508 Engine off time, plausibility: time too short relative to engine coolant cool-down
 1B9608	0x1B9608 Engine off time, plausibility: time too long relative to engine coolant cool-down
-1BAF08	0x1BAF08 Accelerator pedal module - brake pedal, comparison: Pedalwerte zueinander unplausibel
+1BAF08	0x1BAF08 Accelerator pedal module - brake pedal, comparison: pedal values to each other implausible
 1BD408	0x1BD408 Vehicle speed, wheel speed sensor rear left, electrical: malfunction
 1BD508	0x1BD508 Vehicle speed, wheel speed sensor front left, electrical: malfunction
 1BD608	0x1BD608 Vehicle speed, wheel speed sensor rear right, electrical: malfunction
@@ -549,7 +549,7 @@
 1C5001	0x1C5001 Oil condition sensor: temperature measurement
 1C5002	0x1C5002 Oil condition sensor: level measurement
 1C5004	0x1C5004 Oil condition sensor: communication error
-1C5008	0x1C5008 Oil condition sensor: permittivity error
+1C5008	0x1C5008 Oil condition sensor: permittivity fault
 1C5104	0x1C5104 Oil condition sensor, communication: no communication
 1D2008	0x1D2008 Map-controlled thermostat: stuck open
 1D2204	0x1D2204 Map-controlled thermostat, control: open circuit
@@ -583,10 +583,10 @@
 1F0404	0x1F0404 DME, internal error, multiple output stage module: SPI communication faulty
 1F0502	0x1F0502 Terminal 15N from CAS, signal: not switched
 1F0601	0x1F0601 Terminal 15N from CAS, shift delay: switches too late
-1F0801	0x1F0801 Warm Reset Diagnose: Geplanter Software Reset
-1F0802	0x1F0802 Warm Reset Diagnose: unerwunschter Software Reset
-1F0804	0x1F0804 Warm Reset Diagnose: Power On Reset
-1F0808	0x1F0808 Warm Reset Diagnose: Hardware Reset
+1F0801	0x1F0801 warm reset diagnosis: planned software reset
+1F0802	0x1F0802 warm reset diagnosis: undesired software reset
+1F0804	0x1F0804 warm reset diagnosis: Power On Reset
+1F0808	0x1F0808 warm reset diagnosis: Hardware Reset
 1F1408	0x1F1408 DME, internal error, MSA monitoring: faulty calculation
 1F2004	0x1F2004 Coding missing: coding data in EEPROM faulty
 1F2008	0x1F2008 Coding missing: no coding after programming
@@ -609,8 +609,8 @@
 1F2701	0x1F2701 Coding: error writing variant
 1F2702	0x1F2702 Coding: variant check faulty
 1F2704	0x1F2704 Coding: implausible variant
-1F2801	0x1F2801 DME, software: Programm ungultig
-1F2802	0x1F2802 DME, software: Daten ungultig
+1F2801	0x1F2801 DME, software: program invalid
+1F2802	0x1F2802 DME, software: data invalid
 1F2804	0x1F2804 DME, software: program and data invalid
 1F3008	0x1F3008 DME, internal error, accelerator pedal module: pedal position sensor 1 power supply
 1F3108	0x1F3108 DME, internal error, accelerator pedal module: pedal position sensor 2 power supply
@@ -683,7 +683,7 @@
 215601	0x215601 Intelligent battery sensor, plausibility: temperature implausible
 215701	0x215701 Intelligent battery sensor, self-diagnosis: system error
 215801	0x215801 Intelligent battery sensor, wake-up line: short circuit
-215901	0x215901 Intelligent battery sensor, compatibility: version not plausible
+215901	0x215901 Intelligent battery sensor, compatibility: version implausible
 215A01	0x215A01 Intelligent battery sensor, wake-up line: open circuit
 215B01	0x215B01 Intelligent battery sensor, communication: no communication
 216002	0x216002 MSA, monitoring: engine start too slow
@@ -694,23 +694,23 @@
 218101	0x218101 Battery charging unit: line monitoring faulty
 218201	0x218201 Battery charging unit: auxiliary battery defective
 218301	0x218301 Battery charging unit: fault in isolating relay or wiring harness, or auxiliary battery deeply discharged
-21A001	0x21A001 Montagemode: active
+21A001	0x21A001 assembly mode: active
 230004	0x230004 Sleep coordinator communication: timeout
-230008	0x230008 Sleep coordinator communication: Nachricht unplausibel
+230008	0x230008 Sleep coordinator communication: message implausible
 231101	0x231101 Dummy Application DTC: application DTC
 231301	0x231301 Dummy Network DTC: network DTC
-231501	0x231501 Aktive DTC-reporting: DTC-Puffer voll
-231502	0x231502 Aktive DTC-reporting: DTC transmission faulty
+231501	0x231501 active DTC reporting: DTC buffer full
+231502	0x231502 active DTC reporting: DTC transmission faulty
 231F04	0x231F04 EGS via A and FA CAN: communication error
-233004	0x233004 Dienst (0x5E0, OBD Sensor Diagnosestatus): missing
+233004	0x233004 service (0x5E0, OBD sensor diagnosis status): missing
 CD8408	0xCD8408 FlexRay Bus: controller reset performed
 CD840A	0xCD840A FA-CAN Bus: communication error
 CD8420	0xCD8420 FlexRay Bus: communication error
 CD8486	0xCD8486 A-CAN Bus: communication error
 CD8487	0xCD8487 FlexRay controller error on BUS 2: error at startup
-CD8508	0xCD8508 FlexRay Bus: Hardware defekt
-CD8601	0xCD8601 FlexRay controller, synchronisation: Asynchronmodus
-CD8801	0xCD8801 FlexRay controller, Startupzeit: maximum startup time exceeded
+CD8508	0xCD8508 FlexRay Bus: hardware defective
+CD8601	0xCD8601 FlexRay controller, synchronisation: asynchronous mode
+CD8801	0xCD8801 FlexRay controller, start-up time: maximum startup time exceeded
 CD8E01	0xCD8E01 LIN bus, communication error: short circuit
 CD8E02	0xCD8E02 LIN bus, communication error: open circuit
 CD8F01	0xCD8F01 LIN, message (intelligent battery sensor): missing

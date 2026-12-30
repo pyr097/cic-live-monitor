@@ -2,18 +2,18 @@
 006292	EKP-Motor: voltage too low
 006293	EKP-Motor: current too high
 006294	EKP-Motor: current too low
-006295	EKP-Motor: Strom fehlt
-006296	EKP-Motor: Drehzahl fehlt
+006295	EKP-Motor: current missing
+006296	EKP-Motor: speed missing
 006297	EKP-Motor: speed too high
 006298	EKP-Motor: speed too low
-006299	Endstufe (high-side): Ubertemperatur Stufe 2
-00629A	Endstufe (high-side): Ubertemperatur Stufe 1
-00629B	Kodierdaten: Notlauf-Datensatz
+006299	Output stage (high-side): overtemperature stage 2
+00629A	Output stage (high-side): overtemperature stage 1
+00629B	Coding data: limp home mode data record
 00629C	EEPROM: CRC fault
-00629D	Kodierdaten: Nicht kodiert
-00629E	Externer Fehler: CRASH/+Batterie-Abschaltung
+00629D	Coding data: not coded
+00629E	External fault: CRASH/+battery shutdown
 00629F	ASIC: shutdown
-0062A0	Kodierdaten: EKPM oder DDE/DME falsch
+0062A0	Coding data: EKPM or DDE/DME incorrect
 00CEC7	External fault: CAN-Bus-Off
-00CED4	External fault: CAN-ID 0xAA (TORQUE_3) fehlt(e)
+00CED4	External fault: CAN-ID 0xAA (TORQUE_3) missing(e)
 00FFFF	Unknown fault location

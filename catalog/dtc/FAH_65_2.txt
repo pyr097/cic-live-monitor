@@ -22,19 +22,19 @@
 009E5D	error fast heating area back
 009E5E	error carryover/remain heating area cushion
 009E5F	error carryover/remain heating area back
-009E60	Error driver unit heating trough-alloyed or NTC defect
+009E60	Error driver unit heating trough-alloyed or NTC defective
 009E61	Error a/c supply cushion and back
 009E62	error a/c ecu-control cushion
 009E63	error a/c ecu-control back
-009E64	error activeseat engine
-009E65	error activeseat magnet
-009E66	error activeseat switch
-009E67	error lordosis valve
-009E68	error lordosis pump
+009E64	error active seat engine
+009E65	error active seat solenoid
+009E66	error active seat switch
+009E67	error lumbar support valve
+009E68	error lumbar support pump
 009E69	internal error supply voltage U12s
 009E6A	internal error supply voltage Kl30s
 009E6B	internal error EEPROM
-009E6C	Energiesavemode active
+009E6C	Energy saving mode active
 009EA8	no hall pulse SLV
 009EA9	no hall pulse SHV
 009EAA	no hall pulse LBV
@@ -59,19 +59,19 @@
 009EBD	error fast heating area back
 009EBE	error carryover/remain heating area cushion
 009EBF	error carryover/remain heating area back
-009EC0	Error driver unit heating trough-alloyed or NTC defect
+009EC0	Error driver unit heating trough-alloyed or NTC defective
 009EC1	Error a/c supply cushion and back
 009EC2	error a/c ecu-control cushion
 009EC3	error a/c ecu-control back
-009EC4	error activeseat engine
-009EC5	error activeseat magnet
-009EC6	error activeseat switch
-009EC7	error lordosis valve
-009EC8	error lordosis pump
+009EC4	error active seat engine
+009EC5	error active seat solenoid
+009EC6	error active seat switch
+009EC7	error lumbar support valve
+009EC8	error lumbar support pump
 009EC9	internal error supply voltage U12s
 009ECA	internal error supply voltage Kl30s
 009ECB	internal error EEPROM
-009ECC	Energiesavemode active
+009ECC	Energy saving mode active
 009F08	no hall pulse SLV
 009F09	no hall pulse SHV
 009F0A	no hall pulse LBV
@@ -96,19 +96,19 @@
 009F1D	error fast heating area back
 009F1E	error carryover/remain heating area cushion
 009F1F	error carryover/remain heating area back
-009F20	Error driver unit heating trough-alloyed or NTC defect
+009F20	Error driver unit heating trough-alloyed or NTC defective
 009F21	Error a/c supply cushion and back
 009F22	error a/c ecu-control cushion
 009F23	error a/c ecu-control back
-009F24	error activeseat engine
-009F25	error activeseat magnet
-009F26	error activeseat switch
-009F27	error lordosis valve
-009F28	error lordosis pump
+009F24	error active seat engine
+009F25	error active seat solenoid
+009F26	error active seat switch
+009F27	error lumbar support valve
+009F28	error lumbar support pump
 009F29	internal error supply voltage U12s
 009F2A	internal error supply voltage Kl30s
 009F2B	internal error EEPROM
-009F2C	Energiesavemode active
+009F2C	Energy saving mode active
 009F68	no hall pulse SLV
 009F69	no hall pulse SHV
 009F6A	no hall pulse LBV
@@ -133,25 +133,25 @@
 009F7D	error fast heating area back
 009F7E	error carryover/remain heating area cushion
 009F7F	error carryover/remain heating area back
-009F80	Error driver unit heating trough-alloyed or NTC defect
+009F80	Error driver unit heating trough-alloyed or NTC defective
 009F81	Error a/c supply cushion and back
 009F82	error a/c ecu-control cushion
 009F83	error a/c ecu-control back
-009F84	error activeseat engine
-009F85	error activeseat magnet
-009F86	error activeseat switch
-009F87	error lordosis valve
-009F88	error lordosis pump
+009F84	error active seat engine
+009F85	error active seat solenoid
+009F86	error active seat switch
+009F87	error lumbar support valve
+009F88	error lumbar support pump
 009F89	internal error supply voltage U12s
 009F8A	internal error supply voltage Kl30s
 009F8B	internal error EEPROM
-009F8C	Energiesavemode active
-00E344	CAN-Low, physical buserror
+009F8C	Energy saving mode active
+00E344	CAN-Low, physical bus fault
 00E347	Controller, Bus off
-00E384	CAN-Low, physical buserror
+00E384	CAN-Low, physical bus fault
 00E387	Controller, Bus off
-00E444	CAN-Low, physical buserror
+00E444	CAN-Low, physical bus fault
 00E447	Controller, Bus off
-00E484	CAN-Low, physical buserror
+00E484	CAN-Low, physical bus fault
 00E487	Controller, Bus off
 00FFFF	Unknown error location

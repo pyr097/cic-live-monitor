@@ -1,15 +1,15 @@
-024B00	Energiesparmode aktiv
-02FF4B	DM_TEST_APPL - Dummy Appl DTC Diagnose Master
+024B00	Energy saving mode active
+02FF4B	DM_TEST_APPL - dummy application DTC diagnosis master
 B7FA80	Control unit not coded
-B7FA81	Codierdaten-Transaktion fehlgeschlagen
-B7FA82	Signatur uber Nettocodierdaten ungueltig
-B7FA83	Steuergeraet falsch codiert
-B7FA84	Codierdaten-Transaktion mit ungueltigen Daten
+B7FA81	Coding data transaction failed
+B7FA82	Signature via net coding data invalid
+B7FA83	Control unit incorrect coded
+B7FA84	Coding data transaction with invalid data
 B7FA85	unused
 B7FA86	Overvoltage detected
 B7FA87	Internal control unit fault, hardware
 B7FA88	Internal control unit fault, software
-B7FA90	FBAS-Ausgang 1: short circuit
+B7FA90	FBAS output 1: short circuit
 B7FA91	FBAS output 1: open circuit or faulty sink
 B7FA92	Short circuit antenna 1
 B7FA93	Antenna 1 not connected, high impedance
@@ -17,11 +17,11 @@ B7FA94	Short circuit antenna 2
 B7FA95	Antenna 2 not connected, high impedance
 B7FA96	Short circuit antenna 3
 B7FA97	Antenna 3 not connected, high impedance
-B7FAA0	FBAS-Ausgang 2: short circuit
+B7FAA0	FBAS output 2: short circuit
 B7FAA1	FBAS output 2: open circuit or faulty sink
-DBC43F	Empfangerknoten: hat Nachricht nicht abgenommen; Puffer voll
+DBC43F	Receiver node: has not accepted message; buffer full
 DBC440	Monitoring circuit triggered a reset
 DBC442	Transceiver module (FOT): temperature exceeds critical threshold
-DBC445	EHC hat bei fatalem Fehler vom INIC einen Reset ausgelost
-DBCBFF	DM_TEST_COM - Dummy Network DTC Diagnose Master
+DBC445	EHC triggered a reset after fatal fault of the INIC
+DBCBFF	DM_TEST_COM - dummy network DTC diagnosis master
 FFFFFF	Unknown fault location

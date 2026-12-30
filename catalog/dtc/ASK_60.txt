@@ -2,7 +2,7 @@
 00A18C	Minidisc Overcurrent detected
 00A18D	Minidisc Overtemperature detected
 00A18E	Minidisc back-up powerdown detected
-00A18F	Minidisc: Mechanic Failure during Loading detected
+00A18F	Minidisc: Mechanical failure detected during loading
 00A190	Minidisc loading completion-Switch Failure detected
 00A191	I2C-Driver Error
 00A192	DSP Self-Test failed
@@ -13,9 +13,9 @@
 00A197	ST10 Self-Test DSP communication failed
 00A198	ST10 Self-Test Minidisc TABII communication failed
 00A199	ST10 Watchdog timeout
-00A19A	DSP has lost Audio Synchronation(obsolete)
+00A19A	DSP has lost Audio Synchronisation(obsolete)
 00A19B	DSP watchdog timeout
-00A19C	Microphon not connected or short cut
+00A19C	Microphone not connected or short circuit
 00A19D	AUX not connected
 00A1A1	Invalid ACK from DSP received (obsolete)
 00A1A2	DSP Reset after 3 communication retries

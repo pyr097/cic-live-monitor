@@ -1,116 +1,116 @@
-00640C	allgemeiner Steuergerate Hardware Fehler
-00640D	Fahrgestellnummer Vergleich
-00640E	Codierdaten Fehler
-00640F	Boot oder Flash Fehler
-006410	Leitung AL Kurzschluss oder Unterbrechung
-006411	Sicherheitsabschaltung Diversitaeres Rechnen
-006412	Betriebssystem Eigen-Diagnose
-006413	EVV sporadischer Fehler
-006414	Servo sporadischer Fehler
-006415	Werksmodus AL ist aktiv
-006416	allgemeiner Steuergerate Softwareware Fehler
-006417	Modus fuer Rollenprufstand aktiv
-00641A	Unterspannung Klemme 30 (< 9 Volt)
-00641B	Ueberspannung Klemme 30 (>16 Volt)
-00641C	Diversitaeres Rechnen CRC-Fehler
-00641D	Sensor-Abgleiche nicht durchgefuhrt
-006421	Signalsammelfehler Sender AL
-006422	Signalfehler in der Botschaft (ST_LTRQD_BAX_ACT, ID=13E) von QSG ICM-CAN
-006423	Signalsammelfehler Sensorcluster
-006424	Signalfehler in der Botschaft (Lenkradwinkel Oben 2, ID=C9) von SZL F-CAN
-006425	Signalsammelfehler Sender DME
-006426	Signalfehler in der Botschaft (Status Anhaenger, ID=2E4) von AHM PT-CAN
-006427	Signalsammelfehler Sender CAS
-006428	Signalfehler in der Botschaft (Status Sollmomentumsetzung, ID=BC) von VGSG PT-CAN
-006429	Signalfehler in der Botschaft (Drehmoment 1, ID=0A8) von DME PT-CAN
-00642A	Signalfehler in der Botschaft (Drehmoment 3, ID=0AA) von DME PT-CAN
-00642B	Signalfehler in der Botschaft (Motordaten, ID=1D0) von DME PT-CAN
-00642C	Signalfehler in der Botschaft (Status DSC PT-CAN, ID=19E) von EHB3 PT-CAN
-00642D	Signalfehler in der Botschaft (Raddruecke PT-CAN, ID=2B2) von EHB3 PT-CAN
-00642E	Signalfehler in der Botschaft (Klemmenstatus, ID=130) von CAS PT-CAN
-00642F	Sensorcluster Typ unbekannt
-006430	Signalfehler in der Botschaft (Fahrgestellnummer, ID=380) von CAS PT-CAN
-006431	Signalfehler in der Botschaft (Status Lenkung Vorderachse Stellglied, ID=13D) von ASA ICM-CAN
-006432	Signalfehler in der Botschaft (Status Lenkung Vorderachse Stellglied Erweitert, ID=13F) von ASA ICM-CAN
-006433	Signalfehler in der Botschaft (Radgeschwindigkeiten, ID=0CE) von EHB3 F-CAN
-006434	Signalfehler in der Botschaft (Regeleingriffe DSC, ID=11E) von EHB3 F-CAN
-006435	Signalfehler in der Botschaft (Austausch DSC, ID=12D) von EHB3 F-CAN
-006436	Signalfehler in der Botschaft (CLU1 VDA, ID=0D8) von SC_VDA F-CAN
-006437	Signalfehler in der Botschaft (CLU2 VDA, ID=0E3) von SC_VDA F-CAN
-006438	Signalfehler in der Botschaft (CLU3 VDA, ID=0F4) von SC_VDA F-CAN
-006439	Signalfehler in der Botschaft (CLU Status VDA, ID=165) von SC_VDA F-CAN
-00643A	Signalfehler in der Botschaft (Status ARS Modul, ID=1AC) von ARS PT-CAN
-00643B	EVV Unterbrechung Schaltkreis
-00643C	EVV Kurzschluss Masse gegen Low Side
-00643D	EVV Kurzschluss Klemme 30 gegen Low Side
-00643E	EVV Kurzschluss Masse gegen High Side
-006440	EVV Kurzschluss Klemme 30 gegen High Side
-006441	EVV Kurzschluss Spulenwindung
-006442	EVV nicht lokalisierbarer Kurzschluss gegen Masse
-006443	EVV nicht lokalisierbarer Kurzschluss gegen Klemme 30
-006444	Servo Unterbrechung Schaltkreis
-006445	Servo Kurzschluss Masse gegen Low Side
-006446	Servo Kurzschluss Klemme 30 gegen Low Side
-006447	Servo Kurzschluss Masse gegen High Side
-006448	Servo Kurzschluss Klemme 30 gegen High Side
-006449	Servo Kurzschluss Spulenwindung
-00644A	Servo nicht lokalisierbarer Kurzschluss gegen Masse
-00644B	Servo nicht lokalisierbarer Kurzschluss gegen Klemme 30
-00644C	Motorlagewinkel AL ungueltig
-00644D	AL inaktiv und Fahrzeug rollt
-00644E	AL im Pausemodus und Fahrzeug rollt (Motor abgewuergt, Unterspannung, ...)
-00644F	AL im Errormodus
-006450	AL im undefinierten Statemaschine Zustand (haengt im Init, Postrun fest)
-006451	AL im Werksmodus
-006452	SZL neu abgeglichen
-006453	SZL neu verbaut
-006454	AL gestoert: schnelle Lenkwinkelsynchronisation
-006455	AL gestoert: langsame Lenkwinkelsynchronisation
-006456	AL gestoert: AGB (verfuegbare Dynamik zu gering, Fehleramplitude zu gross)
-006457	Signal ZfmFs_r_vx nicht nutzbar (fsqual nicht in Ordnung)
-006458	Signal ZfmFs_i_engine_run nicht nutzbar (fsqual nicht in Ordnung)
-006459	Signal ZfmFs_i_ASA_sq nicht nutzbar (fsqual nicht in Ordnung)
-00645A	Signal ZfmFs_r_lwVA_akt_max_dyn nicht nutzbar (fsqual nicht in Ordnung)
-00645B	AL kann nicht in aktiven Modus wechseln
-00645C	Signalfehler in der Botschaft (Sensor Daten ROSE, ID=12A) von ACSM_ROSE F-CAN
-00645D	Codierdaten Checksummenfehler
-00645E	falsch codierte AL
-00645F	AL Grenze fuer Lenkwinkelendanschlag ueberschritten
-006460	SZL in Initialisierungsphase
-006461	Signalueberwachung der Sensorclustersignale hat angeschlagen
-006462	Signalueberwachung der Lenkwinkelsignale hat angeschlagen
-006463	Fehler in Codierdaten. System im Errormode
-006464	AY-Check Threshold war oder ist aktiv
-00D007	F-CAN Kommunikationsfehler
-00D008	F-CAN physikalisch gestoert
+00640C	general control unit hardware fault
+00640D	Vehicle identification number comparison
+00640E	Coding data fault
+00640F	Boot or flash fault
+006410	Line AL short circuit or open circuit
+006411	Safety shutdown diverse calculation
+006412	Operating system self-diagnosis
+006413	EVV sporadic fault
+006414	Servo sporadic fault
+006415	Plant mode AL is active
+006416	general control unit software fault
+006417	Mode for roller test bench active
+00641A	Undervoltage terminal 30 (< 9 Volt)
+00641B	Overvoltage terminal 30 (>16 Volt)
+00641C	Diverse calculation CRC fault
+00641D	Sensor adjustment not carried out
+006421	Signal collective fault sender AL
+006422	Signal fault in the message (ST_LTRQD_BAX_ACT, ID=13E) from QSG ICM-CAN
+006423	Signal collective fault sensor cluster
+006424	Signal fault in the message (top steering wheel angle 2, Lenkradwinkel Oben 2, ID=C9) from SZL F-CAN
+006425	Signal collective fault sender DME
+006426	Signal fault in the message (trailer status, Status Anhaenger, ID=2E4) from AHM PT-CAN
+006427	Signal collective fault sender CAS
+006428	Signal fault in the message (target torque implementation status, Status Sollmomentumsetzung, ID=BC) from VGSG PT-CAN
+006429	Signal fault in the message (torque 1, Drehmoment 1, ID=0A8) from DME PT-CAN
+00642A	Signal fault in the message (torque 3, Drehmoment 3, ID=0AA) from DME PT-CAN
+00642B	Signal fault in the message (engine data, Motordaten, ID=1D0) from DME PT-CAN
+00642C	Signal fault in the message (Status DSC PT-CAN, ID=19E) from EHB3 PT-CAN
+00642D	Signal fault in the message (wheel pressures, Raddruecke PT-CAN, ID=2B2) from EHB3 PT-CAN
+00642E	Signal fault in the message (terminal status, Klemmenstatus, ID=130) from CAS PT-CAN
+00642F	Sensor cluster type unknown
+006430	Signal fault in the message (vehicle identification number, Fahrgestellnummer, ID=380) from CAS PT-CAN
+006431	Signal fault in the message (front axle steering actuator status, Status Lenkung Vorderachse Stellglied, ID=13D) from ASA ICM-CAN
+006432	Signal fault in the message (extended front axle steering actuator status, Status Lenkung Vorderachse Stellglied Erweitert, ID=13F) from ASA ICM-CAN
+006433	Signal fault in the message (wheel speeds, Radgeschwindigkeiten, ID=0CE) from EHB3 F-CAN
+006434	Signal fault in the message (DSC control interventions, Regeleingriffe DSC, ID=11E) from EHB3 F-CAN
+006435	Signal fault in the message (DSC data exchange, Austausch DSC, ID=12D) from EHB3 F-CAN
+006436	Signal fault in the message (CLU1 VDA, ID=0D8) from SC_VDA F-CAN
+006437	Signal fault in the message (CLU2 VDA, ID=0E3) from SC_VDA F-CAN
+006438	Signal fault in the message (CLU3 VDA, ID=0F4) from SC_VDA F-CAN
+006439	Signal fault in the message (CLU Status VDA, ID=165) from SC_VDA F-CAN
+00643A	Signal fault in the message (ARS module status, Status ARS Modul, ID=1AC) from ARS PT-CAN
+00643B	EVV open circuit
+00643C	EVV short circuit ground to low side
+00643D	EVV short circuit terminal 30 to low side
+00643E	EVV short circuit ground to high side
+006440	EVV short circuit terminal 30 to high side
+006441	EVV short circuit coil winding
+006442	EVV non-localisable short circuit to ground
+006443	EVV non-localisable short circuit to terminal 30
+006444	Servo interruption circuit
+006445	Servo short circuit to ground to low side
+006446	Servo short circuit terminal 30 to low side
+006447	Servo short circuit to ground to high side
+006448	Servo short circuit terminal 30 to high side
+006449	Servo short circuit coil winding
+00644A	Servo not localisable short circuit to ground
+00644B	Servo not localisable short circuit to terminal 30
+00644C	Motor position angle AL invalid
+00644D	AL inactive and vehicle rolling
+00644E	AL in pause mode and vehicle rolling (motor stalled, undervoltage, ...)
+00644F	AL in error mode
+006450	AL in undefined state machine state (stuck in init, Postrun stuck)
+006451	AL in factory mode
+006452	SZL new adjusted
+006453	SZL new installed
+006454	AL faulty: fast steering angle synchronisation
+006455	AL faulty: slow steering angle synchronisation
+006456	AL faulty: AGB (available dynamics too low, fault amplitude too large)
+006457	Signal ZfmFs_r_vx not usable (fsqual not OK)
+006458	Signal ZfmFs_i_engine_run not usable (fsqual not OK)
+006459	Signal ZfmFs_i_ASA_sq not usable (fsqual not OK)
+00645A	Signal ZfmFs_r_lwVA_akt_max_dyn not usable (fsqual not OK)
+00645B	AL cannot switch to active mode
+00645C	Signal fault in the message (ROSE sensor data, Sensor Daten ROSE, ID=12A) from ACSM_ROSE F-CAN
+00645D	Coding data checksum error
+00645E	incorrectly coded AL
+00645F	AL limit for steering angle end stop exceeded
+006460	SZL in initialisation phase
+006461	Signal monitoring of the sensor cluster signals has at end stop
+006462	Signal monitoring of the steering angle signals has at end stop
+006463	Fault in coding data. system in Error mode
+006464	AY check threshold was or is active
+00D007	F-CAN communication fault
+00D008	F-CAN physical fault
 00D00B	PT-CAN communication error
-00D00C	PT-CAN physikalisch gestoert
-00D00E	ICM-CAN physikalisch gestoert
-00D00F	ICM-CAN Kommunikationsfehler
-00D010	Message (Lenkradwinkel oben, ID=0C9) von SZL F-CAN
-00D011	Message (Radgeschwindigkeiten, ID=0CE) von EHB3 F-CAN
-00D012	Message (CLU1 VDA, ID=0D8) von SC_VDA F-CAN
-00D013	Message (CLU2 VDA, ID=0E3) von SC_VDA F-CAN
-00D014	Message (CLU3 VDA, ID=0F4) von SC_VDA F-CAN
-00D015	Message (Regeleingriffe DSC AFS, ID=11E) von EHB3 F-CAN
-00D016	Message (Austausch DSC ICM, ID=12D) von EHB3 F-CAN
-00D017	Message (terminal status, ID=130) von CAS F-CAN
-00D018	Message (CLU Status VDA, ID=165) von SC_VDA F-CAN
-00D019	Message (Sensor Daten ROSE, ID=12A) von ACSM_ROSE F-CAN
-00D020	Message (Drehmoment 1, ID=0A8) von DME PT-CAN
-00D021	Message (Drehmoment 3, ID=0AA) von DME PT-CAN
-00D022	Message (transmission data, ID=0BA) von EGS_EL PT-CAN
-00D023	Message (target torque implementation status, ID=0BC) von VGSG PT-CAN
-00D024	Message (terminal status, ID=130) von CAS PT-CAN
-00D025	Message (Status DSC PT-CAN, ID=19E) von EHB3 PT-CAN
-00D026	Message (Status ARS Modul ID=1AC) von ARS PT-CAN
-00D027	Message (Motordaten, ID=1D0) von DME PT-CAN
-00D028	Message (Raddruecke PT-CAN, ID=2B2) von EHB3 PT-CAN
-00D029	Message (Status Anhaenger, ID=2E4) von AHM PT-CAN
-00D02A	Message (Kilometerstand, ID=330) von Kombi PT-CAN
-00D02B	Message (Fahrgestellnummer, ID=380) von CAS PT-CAN
-00D030	Botschaft (Status Lenkung Vorderachse Stellglied, ID=13D) von ASA ICM-CAN
-00D031	Botschaft (Status Quermomentenverteilung Hinterachse Stellglied, ID=13E) von QSG PT-CAN
-00D032	Botschaft (Status Lenkung Vorderachse Stellglied Erweitert, ID=13F) von ASA PT-CAN
-00D033	Message (Entwicklungsdaten ID=7C8) von QSG ICM-CAN
+00D00C	PT-CAN: physical fault
+00D00E	ICM-CAN physical fault
+00D00F	ICM-CAN communication fault
+00D010	Message (top steering wheel angle, Lenkradwinkel oben, ID=0C9) from SZL F-CAN
+00D011	Message (wheel speeds, Radgeschwindigkeiten, ID=0CE) from EHB3 F-CAN
+00D012	Message (CLU1 VDA, ID=0D8) from SC_VDA F-CAN
+00D013	Message (CLU2 VDA, ID=0E3) from SC_VDA F-CAN
+00D014	Message (CLU3 VDA, ID=0F4) from SC_VDA F-CAN
+00D015	Message (DSC/AFS control interventions, Regeleingriffe DSC AFS, ID=11E) from EHB3 F-CAN
+00D016	Message (DSC/ICM data exchange, Austausch DSC ICM, ID=12D) from EHB3 F-CAN
+00D017	Message (terminal status, ID=130) from CAS F-CAN
+00D018	Message (CLU Status VDA, ID=165) from SC_VDA F-CAN
+00D019	Message (ROSE sensor data, Sensor Daten ROSE, ID=12A) from ACSM_ROSE F-CAN
+00D020	Message (torque 1, Drehmoment 1, ID=0A8) from DME PT-CAN
+00D021	Message (torque 3, Drehmoment 3, ID=0AA) from DME PT-CAN
+00D022	Message (transmission data, ID=0BA) from EGS_EL PT-CAN
+00D023	Message (target torque implementation status, ID=0BC) from VGSG PT-CAN
+00D024	Message (terminal status, ID=130) from CAS PT-CAN
+00D025	Message (Status DSC PT-CAN, ID=19E) from EHB3 PT-CAN
+00D026	Message (ARS module status, Status ARS Modul ID=1AC) from ARS PT-CAN
+00D027	Message (engine data, Motordaten, ID=1D0) from DME PT-CAN
+00D028	Message (wheel pressures, Raddruecke PT-CAN, ID=2B2) from EHB3 PT-CAN
+00D029	Message (trailer status, Status Anhaenger, ID=2E4) from AHM PT-CAN
+00D02A	Message (mileage, Kilometerstand, ID=330) of instrument cluster PT-CAN
+00D02B	Message (vehicle identification number, Fahrgestellnummer, ID=380) from CAS PT-CAN
+00D030	Message (front axle steering actuator status, Status Lenkung Vorderachse Stellglied, ID=13D) from ASA ICM-CAN
+00D031	Message (rear axle lateral torque distribution actuator status, Status Quermomentenverteilung Hinterachse Stellglied, ID=13E) from QSG PT-CAN
+00D032	Message (extended front axle steering actuator status, Status Lenkung Vorderachse Stellglied Erweitert, ID=13F) from ASA PT-CAN
+00D033	Message (development data, Entwicklungsdaten ID=7C8) from QSG ICM-CAN
 00FFFF	Unknown fault location

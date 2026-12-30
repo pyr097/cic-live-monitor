@@ -7,13 +7,13 @@
 009C10	Central locking motor ER defective
 009C11	Central locking motor COM defective
 009C12	Central locking motor VR/ZS defective
-009C13	Electic opening: motor defective
+009C13	Electric opening: motor defective
 009C14	SCA motor defective
 009C15	Child safety lock sensor defective
 009C16	Central locking ER sensor defective
 009C17	SCA sensor defective
-009C18	Electic opening: sensor defective
-009C19	Electic opening: unlock without TAG
+009C18	Electric opening: sensor defective
+009C19	Electric opening: unlock without TAG
 009C1A	Footwell light defective
 009C1B	Warning lamp door defective
 009C1C	Ambient light defective
@@ -23,18 +23,18 @@
 009C22	Power window mechanics tight
 009C23	Hall sensor defective
 009C24	Transistor bridge defective
-009C25	Motor-clamp-voltage not plausible
+009C25	Motor-clamp-voltage implausible
 009C26	Window position not valid
 009C27	Characteristic line not valid
-009C28	Temperature value not plausible
+009C28	Temperature value implausible
 009C29	Magnetic wheel pole width invalid
 009C2F	crush protection defective
 009C30	Horizontal mirror motor defective
 009C31	Vertical mirror motor defective
 009C32	Flap motor defective
 009C33	Mirror heating defective
-009C34	Mirror heating Shortcut
-009C35	Vertical mirror position poti defective
-009C36	Horizontal mirror position poti defective
+009C34	Mirror heating Short circuit
+009C35	Vertical mirror position potentiometer defective
+009C36	Horizontal mirror position potentiometer defective
 00DCC4	CAN_Low, physical failure
 00DCC7	Controller, Bus Off

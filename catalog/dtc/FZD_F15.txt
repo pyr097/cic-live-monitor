@@ -1,25 +1,25 @@
-025600	Energiesparmode aktiv
+025600	Energy saving mode active
 02FF56	Dummy fault memory entry in component fault range, for test purposes only
 030200	SHD, open relay, output voltage missing: stuck relay or fuse defective or short circuit to ground
 030201	SHD, close relay, no output voltage: stuck relay or fuse defective or short circuit to ground
 030202	SHD, open relay: short circuit to battery voltage or stuck relay
 030203	SHD, close relay: short circuit to battery voltage or stuck relay
-030205	SHD, Hallelement A: Hall element defective or open circuit
-030206	SHD, Hallelement B: Hall element defective or open circuit
+030205	SHD, Hall element A: Hall element defective or open circuit
+030206	SHD, Hall element B: Hall element defective or open circuit
 030207	SHD, Hall elements A and B: motor unit defective or open circuit
 030208	SHD: Hall elements A and B: motor supply line short circuit to battery voltage or stuck relay or unit moved mechanically
 030209	SHD, Hall elements A and B: short circuit between supply lines or motor unit defective
-03020A	SHD, Hallelement A: short circuit to ground
-03020B	SHD, Hallelement B: short circuit to ground
-03020C	SHD, Hallelement A: short circuit to battery voltage
-03020D	SHD, Hallelement B: short circuit to battery voltage
-03020E	SHD, Hallelement A: open circuit
-03020F	SHD, Hallelement B: open circuit
+03020A	SHD, Hall element A: short circuit to ground
+03020B	SHD, Hall element B: short circuit to ground
+03020C	SHD, Hall element A: short circuit to battery voltage
+03020D	SHD, Hall element B: short circuit to battery voltage
+03020E	SHD, Hall element A: open circuit
+03020F	SHD, Hall element B: open circuit
 030210	SHD: Hall elements indicate wrong direction of rotation: connector or wiring harness polarity reversed
 030211	SHD, wrong motor moving: connector or wiring harness polarity reversed
 030212	SHD: activation timeout, no blockage detection
-030214	SHD: Nullposition uberfahren, Normierungsverlust
-030215	SHD: ungultige Kennlinie, not normalised
+030214	SHD: zero position run over, loss of standardisation
+030215	SHD: invalid characteristic curve, not normalised
 030216	SHD: motor temperature 90% threshold exceeded
 030217	SHD: motor operation interrupted due to overtemperature
 030218	SHD: no engine start due to overvoltage or undervoltage
@@ -32,22 +32,22 @@
 030281	ESH, close relay, no output voltage: stuck relay or fuse defective or short circuit to ground
 030282	ESH, open relay: short circuit to battery voltage or stuck relay
 030283	ESH, close relay: short circuit to battery voltage or stuck relay
-030285	ESH, Hallelement A: Hall element defective or open circuit
-030286	ESH, Hallelement B: Hall element defective or open circuit
+030285	ESH, Hall element A: Hall element defective or open circuit
+030286	ESH, Hall element B: Hall element defective or open circuit
 030287	ESH, Hall elements A and B: motor unit defective or open circuit
 030288	ESH: Hall elements A and B: motor supply line short circuit to battery voltage or stuck relay or unit moved mechanically
 030289	ESH, Hall elements A and B: short circuit between supply lines or motor unit defective
-03028A	ESH, Hallelement A: short circuit to ground
-03028B	ESH, Hallelement B: short circuit to ground
-03028C	ESH, Hallelement A: short circuit to battery voltage
-03028D	ESH, Hallelement B: short circuit to battery voltage
-03028E	ESH, Hallelement A: open circuit
-03028F	ESH, Hallelement B: open circuit
+03028A	ESH, Hall element A: short circuit to ground
+03028B	ESH, Hall element B: short circuit to ground
+03028C	ESH, Hall element A: short circuit to battery voltage
+03028D	ESH, Hall element B: short circuit to battery voltage
+03028E	ESH, Hall element A: open circuit
+03028F	ESH, Hall element B: open circuit
 030290	ESH: Hall elements indicate wrong direction of rotation: connector or wiring harness polarity reversed
 030291	ESH, wrong motor moving: connector or wiring harness polarity reversed
 030292	ESH: activation timeout, no blockage detection
-030294	ESH: Nullposition uberfahren, Normierungsverlust
-030295	ESH: ungultige Kennlinie, not normalised
+030294	ESH: zero position run over, loss of standardisation
+030295	ESH: invalid characteristic curve, not normalised
 030296	ESH: motor temperature 90% threshold exceeded
 030297	ESH: motor operation interrupted due to overtemperature
 030298	ESH: no engine start due to overvoltage or undervoltage
@@ -56,29 +56,29 @@
 03029D	ESH: Hall supply shutdown due to overvoltage
 03029E	ESH: motor control not possible, no voltage at relay input
 0302A0	ESH: system not normalised
-801A00	Diebstahlwarnanlage, Ultraschall-Senorik: ein oder zwei Kanale defekt
-801A01	Diebstahlwarnanlage: LED oder Leitung LED Kurzschluss nach Plus
+801A00	Anti-theft alarm system, ultrasonic sensors: one or two channels defective
+801A01	Anti-theft alarm system: LED or line LED short circuit to positive
 801A02	Coding: control unit is not coded
-801A03	Schiebedach, Bedienschalter: unzulassige Kombination der Schaltereingange
+801A03	Slide/tilt sunroof, operating switch: impermissible combination of the switch inputs
 801A05	Coding: error occurred during coding
 801A06	Coding: data signature invalid
 801A07	Coding: coding does not match the vehicle
 801A08	Coding: implausible data during transaction
-801A32	Schiebedach, Bedienschalter: Taster hangt
+801A32	Slide/tilt sunroof, operating switch: button stuck
 801A38	Undervoltage detected
 801A39	Overvoltage detected
-801A4B	SINE: Externe Versorgung Unterspannung
-801A4C	SINE: Interne Versorgung Unterspannung
-801A4D	SINE: EEPROM fehlerhaft
-801A4E	SINE: Aktiver Schutz fehlerhaft
-801A4F	SINE: Aufweckzeit fehlerhaft
-801A50	SINE: Sirenenschaltkreis defekt
-801A51	SINE: Neigungsgeber defekt
-801A52	SINE: Kodierdaten Schreibfehler
-801A53	SINE: Selbsttest timeout
-801A54	Diebstahlwarnanlage: DWA-LED: short circuit to ground
-801A55	Diebstahlwarnanlage: Alarm - Details im Alarmspeicher
-801A56	Diebstahlwarnanlage: Panikalarm - Details im Panikspeicher
+801A4B	SINE: external supply undervoltage
+801A4C	SINE: internal supply undervoltage
+801A4D	SINE: EEPROM faulty
+801A4E	SINE: active protection faulty
+801A4F	SINE: wake-up time faulty
+801A50	SINE: siren circuit defective
+801A51	SINE: inclination sensor defective
+801A52	SINE: coding data write error
+801A53	SINE: self-test timeout
+801A54	Anti-theft alarm system: DWA-LED: short circuit to ground
+801A55	Anti-theft alarm system: Alarm - details in alarm memory
+801A56	Anti-theft alarm system: panic alarm - details in panic memory
 DE8468	BODY-CAN Control Module Bus OFF
 DE8BFF	Dummy fault memory entry in network fault range, for test purposes only
 DE8C5E	LIN Sine, communication error
