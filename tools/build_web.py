@@ -2,9 +2,11 @@
 
   python tools/build_web.py           needs Docker and the CFW SDK (--sdk or CFW_SDK)
   python tools/build_web.py --local   the same with an installed Emscripten instead of Docker
+  python tools/build_web.py --pinned  the same with Docker and tools/lv_conf.h, without the CFW SDK (GitHub does this)
   python tools/build_web.py --check   only tell whether web/wasm/ belongs to the present sources
 
-The result is kept in Git, with the hash of what it was made from, so that the web needs no build.
+GitHub builds the preview again for every change of the app, so the published editor always follows it. The copy in Git, with
+the hash of what it was made from, is for working on the PC, and for GitHub when Docker Hub does not answer.
 """
 import argparse
 import hashlib
@@ -84,9 +86,14 @@ def lvgl():
     return target
 
 def build(sdk,local=False):
-    from build import sdk_check
+    """sdk None: with tools/lv_conf.h, the copy of the one in the CFW SDK."""
     (ROOT/'web/editor/engines.json').write_text(engines(),newline='\n')
-    sdk,_=sdk_check(sdk);deps=lvgl();work=ROOT/'out/wasm';work.mkdir(parents=True,exist_ok=True)
+    if sdk is None:conf=(ROOT/'tools/lv_conf.h').read_bytes()
+    else:
+        from build import sdk_check
+        conf=(sdk_check(sdk)[0]/'include/lv_conf.h').read_bytes()
+        (ROOT/'tools/lv_conf.h').write_bytes(conf)
+    deps=lvgl();work=ROOT/'out/wasm';work.mkdir(parents=True,exist_ok=True)
     flags='-Oz -DLV_CONF_INCLUDE_SIMPLE -I/app/include -I/conf -I/lvgl'
     script=f'''set -e
 mkdir -p /tmp/o && cd /tmp/o
@@ -96,7 +103,7 @@ emcc -Oz *.o -o /out/live.mjs -sMODULARIZE -sEXPORT_ES6 -sENVIRONMENT=web,node -
  -sSTACK_SIZE=1048576 -sEXPORTED_FUNCTIONS={','.join('_live_'+e for e in EXPORTS)} -sEXPORTED_RUNTIME_METHODS=HEAPU8,UTF8ToString
 '''
     config=work/'conf';config.mkdir(exist_ok=True)
-    (config/'lv_conf.h').write_bytes((sdk/'include/lv_conf.h').read_bytes())
+    (config/'lv_conf.h').write_bytes(conf)
     mounts=[]
     for source,target in ((ROOT,'/app:ro'),(deps,'/lvgl:ro'),(config,'/conf:ro'),(work,'/out')):mounts+=['-v',f'{source}:{target}']
     if local: # the emcc of this computer, for where Docker is not available
@@ -123,9 +130,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--check',action='store_true')
     p.add_argument('--sdk',default=os.environ.get('CFW_SDK',ROOT.parent/'cic-plugin-framework/out/sdk'))
+    p.add_argument('--pinned',action='store_true',help='Use tools/lv_conf.h instead of the CFW SDK')
     p.add_argument('--local',action='store_true',help='Use the emcc of this computer instead of the Docker image')
     args=p.parse_args()
     if args.check:sys.exit(check() or 0)
-    build(args.sdk,args.local)
+    build(None if args.pinned else args.sdk,args.local)
 
 if __name__=='__main__':main()

@@ -3,7 +3,7 @@ name: Web
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'src/**', 'include/**', 'profiles/ef/coverage.json', 'tests/web/**', '.github/workflows/pages.yml']
+    paths: ['web/**', 'src/**', 'include/**', 'profiles/ef/**', 'tests/web/**', 'tools/build_web.py', 'tools/lv_conf.h', 'dependencies.lock.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: python3 tools/build_web.py --check
+      # The preview of the editor is the app itself, so it is built from the sources of this commit.
+      # If that is not possible, the copy in Git will do, but only when it belongs to the same sources.
+      - name: Build the preview of the editor from the app
+        run: |
+          python3 tools/build_web.py --pinned && exit 0
+          echo "::warning::The preview was not built. Using the copy in Git."
+          git checkout -- web
+          python3 tools/build_web.py --check
       - run: node --test tests/web/*.test.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

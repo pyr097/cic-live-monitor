@@ -35,15 +35,17 @@ as PNG; the images in `docs/images` come from there.
 
 ## Web
 
-`web/` needs no build, except the preview of the editor. After a change in `src/ui.c`, `src/screens.c`, `src/core.c` or their
-headers, or in the engine profiles, build it again (needs Docker):
+The web editor updates by itself: after every change of the app in `main`, `.github/workflows/pages.yml` builds its preview and its
+list of engines from the same sources, runs the web tests and publishes the site. If a test fails, the earlier site stays.
+
+To update the copy in Git, for work on the PC (needs Docker):
 
 ```powershell
 python tools/build_web.py
 ```
 
 The first build downloads the pinned LVGL sources to `out/deps/`. To see the site, serve `web/` with any static server that gives
-`.js` and `.mjs` as `text/javascript`. `.github/workflows/pages.yml` publishes it from `main`.
+`.js` and `.mjs` as `text/javascript`.
 
 ## SH4 package
 
