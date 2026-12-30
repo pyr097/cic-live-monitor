@@ -11,7 +11,7 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.5.
-The current build is **0.9.5 Release 3** (version 0.9.5.3). Compared with the original:
+The current build is **0.9.5 Release 4** (version 0.9.5.4). Compared with the original:
 
 **Look**
 
@@ -31,7 +31,7 @@ The current build is **0.9.5 Release 3** (version 0.9.5.3). Compared with the or
 
 - New **Faults** tab, built on [BMW Diagnostics](https://github.com/josemalm32/cic-bmw-diagnostics) by the same author: scans
   every control unit, shows its faults with their stored data, and clears one unit or all of them after a confirmation.
-- Fault descriptions in **English** for all control units, and English names for the units.
+- Fault descriptions in **English** for all control units. The names of the units are in German, as BMW writes them.
 - The **Monitor** tab (Engine in the original) can be customised: choose which values it shows and in what order.
 - **German, French, Italian, Dutch, Portuguese, Polish and Russian** as well as English and Spanish, following the CIC or chosen in Settings.
 - The menu entry is called **Live Monitor** and opens the monitor directly, without a menu of views first.
@@ -273,8 +273,8 @@ fault to see the data stored with it, when the unit gives it and its format is k
 | ![Live tab in Portuguese](docs/images/language-portuguese.png) | ![Settings in Dutch](docs/images/language-dutch.png) |
 
 With **Settings > Language** on **Auto** the app follows the CIC, and uses English when the CIC is in a language it does not have.
-Menus, pages, messages and pop-ups are translated. Names of control units and fault descriptions come from the fault
-catalog and are not translated.
+Menus, pages, messages and pop-ups are translated. Names of control units (German) and fault descriptions (English) come from
+the fault catalog and are the same in every language.
 In Spanish, German, French and Italian, accented letters are written without the accent. Dutch, Portuguese, Polish and Russian have
 all their letters.
 
@@ -384,7 +384,7 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.5.3 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.5.4 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 

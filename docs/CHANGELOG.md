@@ -2,6 +2,14 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.5 Release 4 (0.9.5.4)
+
+- Faults tab: the **names of the control units** are in German, as BMW writes them, for example `Zentrales Info Display`. They were
+  in English before. The fault descriptions stay in English.
+- Smaller package: the 85 engine profiles are no longer added as files, because the same ones are inside the program. Icons that
+  were never shown are gone from two fonts.
+- Nothing else changes.
+
 ## 0.9.5 Release 3 (0.9.5.3)
 
 - **Fault descriptions in English for all control units**: 108,975 descriptions in 566 fault lists. Before, only the D73N57B0 was

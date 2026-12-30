@@ -17,9 +17,12 @@ def catalog_files():
 
 
 def profile_files():
+    """Profiles of the package. Those of profiles/ef are compiled into app.so (ef.inc)."""
     root = Path(__file__).resolve().parents[1] / 'profiles'
     files = {}
     for path in root.rglob('*.profile'):
+        if path.parent.name == 'ef':
+            continue
         name = path.name
         if path.parent.name == 'candidates' and (root / 'ef' / name).exists():
             name = 'candidate-' + name
@@ -28,7 +31,7 @@ def profile_files():
         files[name] = path
     if 'dde.profile' in files:
         raise ValueError('dde.profile replaces the built-in profile of a car: only for a private package')
-    if len(files) < 89 or len(list((root / 'ef').glob('*.profile'))) < 85:
+    if len(files) < 4 or len(list((root / 'ef').glob('*.profile'))) < 85:
         raise ValueError('Incomplete profile catalog')
     return files
 

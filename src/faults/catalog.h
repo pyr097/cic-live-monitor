@@ -1,6 +1,6 @@
 /* Compact ECU/fault catalog written by tools/bmw_catalog.py (E and F series).
  *   ecus.tsv         series proto addr var diag sgbd group name
- *   dtc-<SGBD>.txt   CODE6HEX<TAB>text (German; D73N57B0 is in English)
+ *   dtc-<SGBD>.txt   CODE6HEX<TAB>text (English); the names in ecus.tsv are German
  * They are assets of the app: files of catalog/ with the folder in the name. */
 #ifndef BD_CATALOG_H
 #define BD_CATALOG_H

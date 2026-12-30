@@ -14,9 +14,16 @@ class BuildTests(unittest.TestCase):
         verify = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(verify)
         files = verify.profile_files()
-        self.assertEqual(set(files.values()), set((ROOT/'profiles').rglob('*.profile')))
+        engines = set((ROOT/'profiles/ef').glob('*.profile'))
+        self.assertEqual(set(files.values()), set((ROOT/'profiles').rglob('*.profile'))-engines)
+        # The engine profiles are in the program and not in the package: the two must be the same.
+        compiled = (ROOT/'profiles/ef.inc').read_text(encoding='ascii')
+        for path in engines:
+            lines = path.read_text(encoding='ascii').splitlines()
+            self.assertIn('static const char ef_'+path.stem+'[] =\n'+
+                          '\n'.join(' '+json.dumps(line+'\n') for line in lines)+';', compiled)
         self.assertEqual(len(files), len(set(k.lower() for k in files)))
-        self.assertEqual(files['MSV70.profile'], ROOT/'profiles/ef/MSV70.profile')
+        self.assertNotIn('MSV70.profile', files)
         self.assertIn('candidate-MSV70.profile', files)
 
     def test_vehicle_entry(self):

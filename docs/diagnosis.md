@@ -45,7 +45,7 @@ two: fault codes belong to BMW Diagnostics.
 ## Profile
 
 The collector reads `dde.profile` from the persistent `data_dir` of CFW, outside the versioned binary
-folder. A profile in the data directory has priority over the one packaged with the app. The profile is
+folder. A profile in the data directory has priority over the one built into the app. The profile is
 selected after the DDE is identified and its requests and units are cross-checked.
 
 Version 3 (current, KWP):
