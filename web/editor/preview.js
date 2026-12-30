@@ -1,6 +1,8 @@
 // The graphic view of the app (web/wasm) on a canvas.
 import create from '../wasm/live.mjs';
 
+const LANGUAGES = ['en', 'es', 'de', 'fr', 'it', 'nl', 'pt', 'pl', 'ru']; // in the order of include/n57/i18n.h, from 1
+
 export async function openPreview() {
   const live = await create();
   const encoder = new TextEncoder();
@@ -28,7 +30,7 @@ export async function openPreview() {
       live._live_engine(diesel ? 1 : 0, low, high);
     },
     unit: (id) => string(live._live_unit(id)),
-    language(l) { live._live_language(l === 'es' ? 1 : 0); },
+    language(l) { live._live_language(1 + Math.max(0, LANGUAGES.indexOf(l))); },
     drive(now) { live._live_drive(now); },
     /** Three minutes of driving on a page, so that its charts have something to show. The time it ends at. */
     past(page, now) {

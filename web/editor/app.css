@@ -1,0 +1,137 @@
+/* The editor inside the USB Suite, in the colours, letters and spaces of the app. Everything here is under html.app. */
+@font-face { font-family: 'Montserrat App'; src: url('Montserrat-Medium.ttf'); }
+html.app {
+  --bg: #071119; --panel: #0c1d2b; --raised: #14384f; --line: #102a3c; --edge: #1d4a66;
+  --ink: #eafaff; --soft: #8fb4c8; --blue: #14384f; --glow: #7fd4ff; --glow-soft: #14384f; --bad: #ff6a5c; --good: #58d68d;
+  --dash: 'Montserrat App', sans-serif;
+}
+.app body { font: 15px/1.45 'Montserrat App', sans-serif; height: 100dvh; overflow: hidden; display: block; user-select: none; }
+.app #top, .app #bar, .app #library h2, .app #library .note:not(.aim), .app .tips, .app #strip > p, .app .card canvas, .app .units .note, .app #modes [data-mode=pages] { display: none; }
+.app h1, .app h2, .app h3, .app h4, .app b, .app .kind, .app .engine b, .app .primary { font-weight: 500; }
+.app button, .app select, .app .button { border-color: transparent; border-radius: 6px; }
+.app button:hover:not(:disabled), .app select:hover { border-color: var(--edge); }
+.app :focus-visible { outline: 2px solid var(--glow); outline-offset: -2px; }
+
+.app main { height: 100dvh; padding: 24px 34px; display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 32px; }
+.app #library, .app #stage { grid-row: 1; }
+.app #library { grid-column: 1; display: flex; flex-direction: column; border: 0; border-radius: 8px; padding: 0; overflow: hidden; }
+.app #stage { grid-column: 2; padding: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; }
+.app #view-tools { grid-row: 1; }
+.app #frame { grid-row: 2; }
+.app #inspector { grid-column: 1; grid-row: 3; }
+.app #library[hidden] { display: flex !important; }
+.app [data-mode=alerts] #stage { grid-column: 2; }
+
+.app #car { flex: none; height: 60px; justify-content: flex-start; background: none; border: 0; border-bottom: 1px solid var(--bg); border-radius: 0; padding: 0 18px; font-size: 16px; }
+.app #car .icon { color: var(--soft); }
+.app #library .aim { flex: none; margin: 0; padding: 10px 18px; border-bottom: 1px solid var(--bg); }
+.app .search { flex: none; border-bottom: 1px solid var(--bg); }
+.app .search input { height: 52px; border: 0; border-radius: 0; background: none; padding-left: 50px; }
+.app .search .icon { left: 18px; top: 16px; }
+.app #values { display: block; flex: 1 1 0; min-height: 0; overflow-y: auto; }
+.app #values section { margin: 0; }
+.app #values h3 { margin: 0; padding: 14px 18px 6px; color: #5fc8f5; font-size: 14px; }
+.app #values .note { display: block !important; padding: 14px 18px; }
+.app .signal { min-height: 42px; padding: 6px 18px; border: 0; border-radius: 0; color: var(--soft); }
+.app .signal .icon, .app .signal .on { display: none; }
+.app .signal.used { color: var(--ink); }
+.app .signal.used .unit { color: #5fc8f5; }
+.app .signal:hover:not(:disabled) { background: #122c41; }
+.app .signal-name small { display: block; margin: 0; }
+.app #extras { flex: none; margin: 0; padding: 8px; border-top: 1px solid var(--bg); }
+.app #extras h3 { display: none; }
+.app .extras { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.app .extras button { flex-direction: column; justify-content: center; text-align: center; gap: 4px; padding: 8px 2px; background: none; font-size: 12.5px; line-height: 1.2; }
+.app .extras small { display: none; }
+
+.app #view-tools, .app #view-tools[hidden] { display: flex !important; margin: 0; gap: 8px; align-items: center; justify-content: flex-start; min-width: 0; }
+.app #strip { flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0; padding: 4px; background: var(--panel); border-radius: 8px; }
+.app #strip[hidden] { display: none !important; }
+.app .card { flex: none; width: auto; min-height: 36px; padding: 0 16px; background: none; color: var(--soft); border: 1px solid transparent; }
+.app .card[aria-current=true] { background: var(--raised); color: var(--ink); border-color: var(--glow); box-shadow: none; }
+.app [data-mode=alerts] .card[aria-current=true] { background: none; color: var(--soft); border-color: transparent; }
+.app .card.add { min-height: 36px; width: 40px; padding: 0; border: 0; color: #5fc8f5; }
+.app .card.add span { display: none; }
+.app .segments { flex: none; padding: 4px; border: 0; border-radius: 8px; background: var(--panel); }
+.app .segments button { min-height: 36px; padding: 0 14px; border: 1px solid transparent; }
+.app .segments button[aria-pressed=true] { background: var(--raised); border-color: var(--glow); box-shadow: none; }
+.app #app-tools { flex: none; margin-left: auto; display: flex; align-items: center; }
+.app #app-tools .quiet { min-width: 40px; min-height: 44px; }
+.app #app-tools .quiet:not(:disabled) { color: var(--ink); }
+
+.app #frame { min-height: 0; container-type: size; display: grid; place-items: start center; }
+.app #screen { width: min(100cqw, calc(100cqh * var(--shape, 2.6667))); margin: 0; border: 0; border-radius: 8px; outline: 0; box-shadow: 0 0 0 1px var(--edge); }
+.app #alerts { min-height: 0; overflow-y: auto; align-content: start; grid-row: 2 / -1; }
+.app #alerts[hidden] { display: none !important; }
+.app [data-mode=alerts] #frame { display: none; }
+.app .alert { border: 0; border-radius: 8px; gap: 16px; padding: 20px; }
+.app .alert h2 { font-size: 16px; }
+.app .alert .segments { background: var(--bg); flex: 0 1 auto; flex-wrap: wrap; }
+.app .limit output { font-weight: 500; }
+
+.app #inspector { border: 0; border-radius: 8px; padding: 12px 18px; min-height: 116px; max-height: 44dvh; overflow-y: auto; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 10px 16px; }
+.app #inspector[hidden] { display: none !important; }
+.app #inspector > * + * { margin: 0; }
+.app #inspector header { align-items: center; }
+.app #inspector header .kind, .app #inspector header button { display: none; }
+.app #inspector h2 { font-size: 16px; }
+.app .editing#inspector header { display: none; }
+.app #inspector .field > span { display: none; }
+.app #inspector .field { flex: none; }
+.app #inspector .field small { display: none; }
+.app #inspector .pair .field { display: flex; align-items: center; gap: 8px; }
+.app #inspector .pair .field > span { display: inline; margin: 0; white-space: nowrap; }
+.app #inspector .pair { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.app #inspector .pair input { width: 84px; }
+.app #inspector .note, .app #inspector .bad, .app #inspector .warn { flex: 1 1 100%; }
+.app #inspector select { width: 168px; min-height: 40px; background: var(--bg); border: 0; }
+.app #inspector input[type=text] { width: 200px; border: 0; min-height: 40px; }
+.app input[type=number] { border: 0; }
+.app .looks { display: flex; gap: 4px; padding: 4px; background: var(--bg); border-radius: 8px; }
+.app .looks button { flex-direction: row; min-height: 36px; padding: 0 11px; background: none; color: var(--soft); font-size: 14px; border: 1px solid transparent; }
+.app .looks .icon { display: none; }
+.app .looks [aria-pressed=true] { background: var(--raised); color: var(--ink); border-color: var(--glow); }
+.app .swatches { flex-wrap: nowrap; gap: 6px; }
+.app .swatch { width: 24px; min-height: 24px; border: 0; border-radius: 50%; }
+.app .swatch[aria-pressed=true] { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--glow); }
+.app .auto { min-height: 34px; background: none; border: 1px solid transparent; }
+.app .auto[aria-pressed=true] { border-color: var(--glow); background: var(--raised); }
+.app input[type=color] { width: 32px; height: 26px; }
+.app #inspector .actions { flex-wrap: nowrap; }
+.app .editing#inspector > .field:nth-of-type(-n+2), .app .editing#inspector > .field:has(.looks) { order: -2; }
+.app .editing#inspector .actions { margin-left: auto; order: -1; }
+.app #inspector .actions button { background: none; padding: 6px 8px; font-size: 14px; }
+.app .editing#inspector .actions button { font-size: 0; gap: 0; }
+.app #inspector details { flex: 0 1 auto; }
+.app #inspector details[open] { flex: 1 1 100%; }
+.app #inspector summary { min-height: 0; }
+.app .check { font-size: 14px; }
+
+@media (max-width: 1000px) {
+  .app main { grid-template-columns: 224px minmax(0, 1fr); gap: 20px; }
+  .app #inspector select { width: 134px; }
+  .app .looks button { padding: 0 8px; font-size: 13px; }
+  .app .editing#inspector .actions { order: 0; }
+  .app .card { padding: 0 12px; }
+  .app .extras button { font-size: 11px; }
+}
+
+/* The first choice and the other questions fill the page. */
+.app dialog, .app dialog.narrow { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; background: var(--bg); padding: 28px 40px; scrollbar-color: #1d4a66 #071119; }
+.app dialog h2 { font-size: 24px; }
+.app dialog > header button { width: 40px; min-height: 40px; }
+.app dialog > h3 { margin: 24px 0 14px; font-size: 15px; color: #5fc8f5; }
+.app dialog .segments { display: inline-flex; }
+.app .engines, .app .designs { gap: 12px; }
+.app .engine, .app .design, .app .ecu { background: var(--panel); border: 1px solid transparent; border-radius: 8px; }
+.app .engine { padding: 12px 16px; gap: 4px; }
+.app .engine[aria-pressed=true], .app .ecu[aria-pressed=true] { border-color: var(--glow); background: var(--raised); }
+.app .engine b { font-size: 16px; }
+.app .design { padding: 8px 8px 14px; gap: 4px; }
+.app .design canvas { border: 0; border-radius: 4px; }
+.app .design b, .app .design span { padding: 0 8px; }
+.app dialog .primary, .app dialog footer button, .app .wrong button, .app #blank button { min-height: 48px; padding: 0 24px; background: var(--raised); }
+.app dialog footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.app #blank h2 { font-size: 20px; }
+.app .primary { border-color: var(--glow); }
+.app #toast { border: 0; bottom: 14px; }

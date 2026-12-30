@@ -9,7 +9,7 @@ int main(int argc,char **argv)
   if(live_open(widths[w]) || live_load((unsigned)n))return 1;
   for(p=0;p<10;p++){
    unsigned long h=2166136261UL;unsigned i;
-   live_language((int)p&1);live_page(p);
+   live_language(1+((int)p&1));live_page(p);
    for(s=0;s<60;s++){live_drive(s*1000u);live_draw(s*1000u);}
    for(i=0;i<(unsigned)widths[w]*480u*4u;i++)h=((h^live_pixels()[i])*16777619UL)&0xffffffffUL;
    printf("%d %u %08lx\n",widths[w],live_shown(),h);

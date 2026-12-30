@@ -2,6 +2,7 @@
  * Built by tools/build_web.py. The tests build the same file for this computer and compare the pictures. */
 #include "n57/ui.h"
 #include "n57/faults.h"
+#include "n57/i18n.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -54,7 +55,8 @@ void live_engine(int diesel,unsigned low,unsigned high)
  strcpy(model.identity,diesel?"DDE / D73N57B0":"DME / MSD80");
  n57_available(&model,((N57Mask)high<<32|low)&~N57_EXPORT_MASK);
 }
-void live_language(int spanish){model.spanish=spanish!=0;}
+/* N57_LANG_*: English, Spanish and on. */
+void live_language(int language){model.spanish=language==N57_LANG_ES;n57_language=language>N57_LANG_AUTO && language<N57_LANGS?(unsigned)language:N57_LANG_EN;}
 /* 0..5 = usual page, live_first() and more = page of the file. */
 void live_page(unsigned page){model.page=page;}
 unsigned live_shown(void){return model.page;}

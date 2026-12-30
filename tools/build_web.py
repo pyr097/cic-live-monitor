@@ -3,6 +3,7 @@
   python tools/build_web.py           needs Docker and the CFW SDK (--sdk or CFW_SDK)
   python tools/build_web.py --local   the same with an installed Emscripten instead of Docker
   python tools/build_web.py --pinned  the same with Docker and tools/lv_conf.h, without the CFW SDK (GitHub does this)
+  python tools/build_web.py --app     list the files of the editor for the USB Suite, in web/app.json (not in Git)
   python tools/build_web.py --check   only tell whether web/wasm/ belongs to the present sources
 
 GitHub builds the preview again for every change of the app, so the published editor always follows it. The copy in Git, with
@@ -26,7 +27,7 @@ OUT=ROOT/'web/wasm'
 APP=['src/ui.c','src/core.c','src/check.c','src/screens.c','src/timer.c','src/i18n.c','src/fonts/font16.c','src/fonts/font24.c','src/fonts/letters.c',
      'web/wasm/live.c']
 HEADERS=['src/screens_ui.h','src/text.h','src/i18n_table.h','src/sport.h','src/slant.h','src/monitor_ui.h',
-         'src/settings_ui.h','src/faults_ui.h','src/check_ui.h','src/extra_ui.h','include/n57/faults.h','include/n57/ui.h','include/n57/core.h','include/n57/screens.h']
+         'src/settings_ui.h','src/faults_ui.h','src/check_ui.h','src/extra_ui.h','include/n57/faults.h','include/n57/ui.h','include/n57/i18n.h','include/n57/core.h','include/n57/screens.h']
 EXPORTS=['open','text','text_size','load','line','reason','signals','key','unit','min','max','engine','language','page',
          'shown','first','drive','draw','pixels','grid']
 
@@ -61,6 +62,15 @@ def check():
         if hashlib.sha256((OUT/name).read_bytes().replace(b'\r\n',b'\n') if name.endswith('.mjs') else
                           (OUT/name).read_bytes()).hexdigest()!=wanted:return name+' is not the one that was built'
     return ''
+
+def app():
+    """What the BMW CIC USB Suite downloads to show the editor in its own window."""
+    web=ROOT/'web'
+    files=['editor.html',*(p.relative_to(web).as_posix() for p in sorted((web/'editor').iterdir()) if p.is_file()),
+           'analyzer/dom.js','analyzer/i18n.js','analyzer/signals.js','wasm/live.mjs','wasm/live.wasm','wasm/LVGL-LICENCE.txt']
+    listed=[{'path':f,'size':(web/f).stat().st_size,'sha256':hashlib.sha256((web/f).read_bytes()).hexdigest()} for f in files]
+    (web/'app.json').write_text(json.dumps({'version':1,'files':listed},indent=1)+'\n',newline='\n')
+    return listed
 
 # The older Emscripten of --local asks Node for require() and __dirname, which an ES module does not have.
 NODE=(b"if(globalThis.process?.versions?.node){const{createRequire}=await import('node:module');"
@@ -129,10 +139,13 @@ emcc -Oz *.o -o /out/live.mjs -sMODULARIZE -sEXPORT_ES6 -sENVIRONMENT=web,node -
 def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--check',action='store_true')
+    p.add_argument('--app',action='store_true')
     p.add_argument('--sdk',default=os.environ.get('CFW_SDK',ROOT.parent/'cic-plugin-framework/out/sdk'))
     p.add_argument('--pinned',action='store_true',help='Use tools/lv_conf.h instead of the CFW SDK')
     p.add_argument('--local',action='store_true',help='Use the emcc of this computer instead of the Docker image')
     args=p.parse_args()
+    if args.app:
+        listed=app();print(len(listed),'files,',sum(f['size'] for f in listed),'bytes');return
     if args.check:sys.exit(check() or 0)
     build(None if args.pinned else args.sdk,args.local)
 

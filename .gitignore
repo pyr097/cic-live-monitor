@@ -5,3 +5,4 @@ private/
 *.stackdump
 faults-*.txt
 session-*.csv
+web/app.json

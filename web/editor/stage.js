@@ -3,6 +3,7 @@ import { $, el } from '../analyzer/dom.js';
 import { S, t, say, reason, change, commit, hooks, page, list, own, picked, open, has, nameOf, labelOf, sampleOf, kindOf, stockName, widgetName, setSignal, addWidget, removeWidget, addList, move } from './state.js';
 import { icon } from './icons.js';
 import { thumb, hasChart } from './thumbs.js';
+import { APP } from './host.js';
 import * as M from './model.js';
 
 let clock = 40000, loaded = '', charted = '', cell = null;
@@ -34,7 +35,7 @@ export function useCar() {
   S.live.engine(S.signals ? [...S.signals.any] : S.live.signals.keys(), !S.signals || S.signals.diesel);
   charted = '';
 }
-export function useWidth() { $('canvas').width = S.width; S.live.open(S.width); }
+export function useWidth() { $('canvas').width = S.width; $('screen').style.setProperty('--shape', S.width / 480); S.live.open(S.width); }
 let last = 0, running = false;
 export function play() {
   if (running || !S.playing) return;
@@ -198,17 +199,17 @@ function sortable(e, type, i, swap) {
 
 /* ---- Pages or lists, below ---- */
 function strip(gallery) {
-  const pages = S.mode === 'pages', all = S.model[S.mode] ?? [], most = pages ? M.MAX_PAGES : M.MAX_LISTS;
-  $('strip').hidden = S.mode === 'alerts' || !all.length;
+  const pages = S.mode === 'pages' || APP, mode = APP ? 'pages' : S.mode, all = S.model[mode] ?? [], most = pages ? M.MAX_PAGES : M.MAX_LISTS;
+  $('strip').hidden = (S.mode === 'alerts' && !APP) || !all.length;
   if ($('strip').hidden) return;
   $('strip').setAttribute('aria-label', t(pages ? 'pagesOf' : 'listsOf'));
   $('strip').replaceChildren(...all.map((p, i) => {
-    const name = p.stock ? stockName(p.stock) : p.title, on = i === S.at[S.mode];
+    const name = p.stock ? stockName(p.stock) : p.title, on = i === S.at[mode];
     const canvas = pages ? el('canvas', { width: 320, height: 109 }) : null;
     if (pages) thumb(canvas, p);
-    const card = el('button', { type: 'button', class: 'card', draggable: true, 'aria-current': String(on), 'data-f': `card${i}`, onclick: () => open(i) },
+    const card = el('button', { type: 'button', class: 'card', draggable: true, 'aria-current': String(on), 'data-f': `card${i}`, onclick: () => open(i, mode) },
       canvas ?? el('span', { class: 'mini' }, ...(p.values.length ? p.values.slice(0, 4) : ['']).map((v) => el('span', {}, v && labelOf(v)))), el('span', { class: 'card-name' }, name || '—'));
-    sortable(card, S.mode, i, (from, to) => { S.at[S.mode] = to; change(() => move(all, from, to)); });
+    sortable(card, mode, i, (from, to) => { S.at[mode] = to; change(() => move(all, from, to)); });
     return card;
   }), el('button', { type: 'button', class: 'card add', disabled: all.length >= most, title: all.length >= most ? t('maxPages', { n: most }) : '', 'data-f': 'add', onclick: pages ? gallery : addList }, icon('plus'), el('span', {}, t(pages ? 'addPage' : 'addList'))),
   ...(pages ? [el('p', { class: 'note' }, t('settingsTab'))] : []));

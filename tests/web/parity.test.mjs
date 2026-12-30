@@ -14,7 +14,7 @@ test('preview equals the app', {skip: !process.env.LIVE_PARITY && 'run from test
     assert.equal(live._live_open(width), 0);
     assert.equal(live._live_load(file.length), 0);
     for (let page = 0; page < 10; page++) {
-      live._live_language(page & 1);
+      live._live_language(1 + (page & 1));
       live._live_page(page);
       for (let s = 0; s < 60; s++) { live._live_drive(s * 1000); live._live_draw(s * 1000); }
       let h = 2166136261;

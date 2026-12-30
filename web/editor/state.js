@@ -3,6 +3,7 @@ import { lang } from '../analyzer/i18n.js';
 import { $ } from '../analyzer/dom.js';
 import { SIGNALS } from '../analyzer/signals.js';
 import { TEXT } from './i18n.js';
+import { MORE, NAMES, NOTES } from './languages.js';
 import { CATALOG } from './catalog.js';
 import { ANY, carSignals } from './cars.js';
 import * as M from './model.js';
@@ -13,12 +14,13 @@ export const S = {
   picked: -1, target: null, // the widget selected, or the empty cell that waits for a value
   car: '', width: 1280, playing: true, live: null, engines: {}, signals: null,
 };
-export const hooks = { render() {} };
+export const hooks = { render() {}, kept() {} };
 let past = [], future = [], group = '';
 
-export const t = (key, vars = {}) => TEXT[lang][key].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
-export const plural = (key, n) => TEXT[lang][key][n === 1 ? 0 : 1].replace('{n}', n);
-export const reason = (e) => TEXT[lang].errors[e.code] || TEXT[lang].errors[2];
+const words = (key) => TEXT[lang]?.[key] ?? MORE[lang]?.[key] ?? TEXT.en[key];
+export const t = (key, vars = {}) => words(key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+export const plural = (key, n) => words(key)[n === 1 ? 0 : 1].replace('{n}', n);
+export const reason = (e) => words('errors')[e.code] || words('errors')[2];
 
 export const page = () => S.mode === 'pages' ? S.model.pages[S.at.pages] : undefined;
 export const list = () => S.mode === 'lists' ? S.model.lists[S.at.lists] : undefined;
@@ -29,12 +31,12 @@ export const picked = () => own()?.widgets[S.picked];
 const id = (key) => S.live.signals.indexOf(key);
 export const has = (key) => !S.signals || S.signals.any.has(id(key));
 export const doubtful = (key) => has(key) && !!S.signals && !S.signals.all.has(id(key));
-export const nameOf = (key) => CATALOG[key][lang];
+export const nameOf = (key) => NAMES[lang]?.[key] ?? CATALOG[key][lang] ?? CATALOG[key].en;
 export const unitOf = (key) => key === 'power' ? S.live.unit(id(key)) : SIGNALS[id(key)].unit;
 /** The name that the car gives it in the BMW lists, and a value to show there. */
-export const labelOf = (key) => SIGNALS[id(key)][lang];
+export const labelOf = (key) => SIGNALS[id(key)][lang] ?? SIGNALS[id(key)].en;
 export const sampleOf = (key) => key === 'regen' ? t('inactive') : `${CATALOG[key].scale[2].toFixed(SIGNALS[id(key)].digits)} ${unitOf(key)}`;
-export const noteOf = (key) => CATALOG[key].note?.[lang === 'es' ? 0 : 1] ?? '';
+export const noteOf = (key) => NOTES[lang]?.[key] ?? CATALOG[key].note?.[lang === 'es' ? 0 : 1] ?? '';
 export const kindOf = (key) => CATALOG[key].kind;
 export const stockName = (s) => t(s === 'dpf' && S.signals && !S.signals.diesel ? 's_dpf_petrol' : 's_' + s);
 export const widgetName = (w) => w.kind === 'text' ? w.text : w.signals.map(nameOf).join(', ');
@@ -71,7 +73,7 @@ function step(from, to) {
 export const undo = () => step(past, future), redo = () => step(future, past);
 
 const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode: only this visit */ } };
-const keep = () => store(KEY, S.model);
+const keep = () => { store(KEY, S.model); hooks.kept(); };
 export const keepView = () => store(VIEW, { car: S.car, width: S.width, playing: S.playing });
 /** Brings back the last visit. false = there was none. */
 export function restore() {

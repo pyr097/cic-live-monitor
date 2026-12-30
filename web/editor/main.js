@@ -2,11 +2,12 @@ import { $ } from '../analyzer/dom.js';
 import { startLanguage, setLanguage, lang } from '../analyzer/i18n.js';
 import { openPreview } from './preview.js';
 import { openThumbs } from './thumbs.js';
-import { S, t, say, hooks, settle, restore, keepView, undo, redo, canUndo, canRedo, picked, open, carName } from './state.js';
+import { S, t, say, hooks, settle, restore, keepView, undo, redo, canUndo, canRedo, picked, open, carName, stockName } from './state.js';
 import { stage, startStage, keys, play, useCar, useWidth } from './stage.js';
 import { library } from './library.js';
 import { inspector, alerts } from './inspector.js';
-import { start, gallery, chooseCar, openFile, toCar } from './dialogs.js';
+import { start, gallery, chooseCar, openFile, toCar, finished, result } from './dialogs.js';
+import { APP, appLanguage, arrange, listen, send } from './host.js';
 import { carSignals } from './cars.js';
 import { icon } from './icons.js';
 
@@ -22,6 +23,7 @@ function render(how) {
   $('search').placeholder = t('search'); $('about').textContent = t('about_' + S.mode);
   $('car-name').textContent = S.car ? carName() : t('chooseCar');
   for (const b of $('modes').children) b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode));
+  if (APP) { $('sizes').children[0].textContent = '8.8″'; $('sizes').children[1].textContent = '6.5″'; }
   for (const b of $('sizes').children) b.setAttribute('aria-pressed', String(Number(b.dataset.width) === S.width));
   $('play').replaceChildren(icon(S.playing ? 'pause' : 'play')); label($('play'), t(S.playing ? 'pause' : 'play'));
   stage(gallery); library(); inspector(); alerts();
@@ -30,6 +32,7 @@ function render(how) {
 
 async function begin() {
   startLanguage(); hooks.render = render;
+  if (APP) { setLanguage(appLanguage); arrange(); }
   document.documentElement.lang = lang;
   for (const e of document.querySelectorAll('[data-icon]')) e.prepend(icon(e.dataset.icon));
   try {
@@ -61,6 +64,23 @@ async function begin() {
   document.addEventListener('dragover', (e) => { if (e.dataTransfer.types.includes('Files')) e.preventDefault(); });
   document.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); openFile(f); } });
   render(); play();
+  if (APP) join();
   if (!known) start();
+}
+/** Tells the app what there is, and answers it. */
+function join() {
+  let timer;
+  const tell = () => {
+    const { pages, alerts } = S.model, some = pages.length || Object.keys(alerts).length;
+    const { text, wrong } = some ? result() : { text: '', wrong: [] };
+    send({ type: 'state', text: wrong.length ? '' : text, names: pages.map((p) => p.stock ? stockName(p.stock) : p.title), some: !!some });
+  };
+  hooks.kept = () => { clearTimeout(timer); timer = setTimeout(tell, 200); };
+  listen({
+    give: (m) => { send({ type: 'file', for: m.for, text: finished() }); },
+    language: (m) => { setLanguage(m.lang); S.live.language(m.lang); say(''); if ($('dialog').open) $('dialog').close(); render(); tell(); if (!S.model.pages.length) start(); },
+  });
+  tell();
+  send({ type: 'ready' });
 }
 begin();
