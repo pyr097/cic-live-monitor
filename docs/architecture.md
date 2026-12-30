@@ -113,9 +113,9 @@ copy in `CFW_DATA`. One value per second of every signal is kept while the monit
 `web/` is a static site without a build step: the screen editor, the CSV analyzer and a home page.
 
 - `web/wasm/` is `ui.c`, `screens.c` and `core.c` with the pinned LVGL, built with Emscripten by `tools/build_web.py`.
+  `build.json` has the hash of the sources, and a test fails when they no longer match.
 - The BMW CIC USB Suite shows the same editor in its own window: `editor.html?app`, with the look of the app from `web/editor/app.css`, its
   languages from `languages.js` and the messages of `host.js`. It downloads the files that `app.json` lists, which `pages.yml` writes.
-  `build.json` has the hash of the sources, and a test fails when they no longer match.
 - Another test draws the same pages here and in WebAssembly and compares every pixel.
 - `web/editor/`: `state.js` holds the design and its undo history, `stage.js` the screen, `library.js` the values, `inspector.js`
   the properties, `dialogs.js` the engine, the gallery and the way to the car, and `designs.js` lays out the ready-made pages.
