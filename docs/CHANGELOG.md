@@ -2,6 +2,18 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.7 Release 1 (0.9.7.1)
+
+Changes since 0.9.5 Release 4. The base is now version 0.9.7 of the original (before: 0.9.5).
+
+- **Speed of the car**: the CIC sends it in tenths of km/h, and the app expected another format. The **0-100 km/h (0-60 mph) timer**
+  and the `speed` rows of the CSV log now get it. Before, the speed was not understood.
+- **N54 of the F series (MSD87)**: intake pressure and boost come from the manifold sensor. The value used before stayed below the
+  atmospheric pressure and went blank on throttle.
+- The battery voltage fix of 0.9.7 was already in this fork.
+
+**Unchanged:** the design, languages, pages and settings of this fork. The other engines read the same values as before.
+
 ## 0.9.5 Release 4 (0.9.5.4)
 
 - Faults tab: the **names of the control units** are in German, as BMW writes them, for example `Zentrales Info Display`. They were

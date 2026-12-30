@@ -10,8 +10,8 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 
 ## What's new:
 
-This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.5.
-The current build is **0.9.5 Release 4** (version 0.9.5.4). Compared with the original:
+This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.7.
+The current build is **0.9.7 Release 1** (version 0.9.7.1). Compared with the original:
 
 **Look**
 
@@ -48,7 +48,6 @@ The current build is **0.9.5 Release 4** (version 0.9.5.4). Compared with the or
 - **Battery and charging**: current, temperature and charging target beside the battery voltage, on the Monitor tab and on
   your own screens, on engines that give them.
 - The [screen editor](https://pyr097.github.io/cic-live-monitor/editor.html) knows which engines give the battery values.
-- Fixes a fault of 0.9.5 of the original, where the battery voltage was never asked from the car.
 
 **Removed**
 
@@ -384,7 +383,7 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.5.4 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.1 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 

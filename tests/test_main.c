@@ -105,7 +105,7 @@ int main(void)
  assert(seen.page==N57_PAGES && !strcmp(asked,"N57/1 PAGE 1 7 0")); /* rpm, coolant and the oil alert */
  /* Position and speed go to the collector while the log runs. */
  n57_link_send(N57_TO_VIEW,"N57/1 LOGSTATE 1 0");run(40);
- {static const unsigned char where[]={0,9,0,'1',0,'2',0,',',0,'-',0,'3',0,0},fast[]={0,9,0,'8',0,'7',0,0},no[]={0,9,0,'0',0,',',0,'0',0,0};
+ {static const unsigned char where[]={0,9,0,'1',0,'2',0,',',0,'-',0,'3',0,0},fast[]={0,0,0,231,0,0,3,102},no[]={0,9,0,'0',0,',',0,'0',0,0};
   char p[N57_WIRE_MAX];
   while(n57_link_recv(N57_TO_COLLECTOR,p)){}
   a->data(230,no,sizeof no);assert(!n57_link_recv(N57_TO_COLLECTOR,p));
