@@ -18,7 +18,7 @@ function show(title, note, ...parts) {
   box().replaceChildren(el('header', {}, el('div', {}, el('h2', {}, title), note ? el('p', { class: 'note' }, note) : null),
     el('button', { type: 'button', class: 'quiet', title: t('close'), 'aria-label': t('close'), onclick: close }, icon('close'))), ...parts.filter(Boolean));
   box().classList.toggle('narrow', title === t('carTitle'));
-  if (!box().open) { box().showModal(); if (APP) document.activeElement.blur(); }
+  if (!box().open) { box().showModal(); if (APP) { document.activeElement.blur(); box().scrollTop = 0; } }
 }
 export function setCar(id) { S.car = id; S.signals = id ? carSignals(id, S.engines) : null; useCar(); keepView(); hooks.render(); }
 
