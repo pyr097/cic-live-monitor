@@ -56,7 +56,11 @@ The current build is **0.9.7 Release 3** (version 0.9.7.3). Compared with the or
 - **Acceleration times**: 0-100 and 100-200 km/h (0-60 and 60-130 mph with miles), with splits and your five best times.
 - **Tyre pressures and temperatures** on the Overview layout, on cars that measure them, E series included.
 - **Oil pressure** on 31 of the 88 engine control units, and many more values on petrol engines (see [what works](#what-works-on-which-engine)).
-- Dials and scales that fit the engine: RPM, power and torque.
+- **Power and torque scales that grow with your engine**: they start at 300 hp and 600 Nm. If the engine gives more, they get longer
+  and stay so, also after a restart. The same scale on every layout and on your own screens.
+- Only values that mean something: no oil pressure without a sensor, no corrections for cylinders the engine does not have, no
+  boost values on engines without a turbo.
+- The Minimal layout of the original is gone; [the others](#live-layouts) show more.
 - **Engine check** at idle on diesels: injectors, rail pressure, boost, DPF back pressure and coolant, each marked
   **Good** or **Take a look**, with earlier results kept.
 - **Pull recorder**: ten seconds of hard acceleration drawn as curves of boost and rail pressure against their targets.
@@ -73,7 +77,7 @@ The current build is **0.9.7 Release 3** (version 0.9.7.3). Compared with the or
 
 - **88 built-in engine profiles** for E and F series: diesel N47, N57, M57, B37/B47 and petrol N54, N55,
   N20, N63, S55, S63 and more. The ECU is identified automatically and the matching profile is loaded.
-- **Five layouts for the Live tab**: gauges, digital with shift lights, slanted bars, a minimal view and an overview of the car.
+- **Four layouts for the Live tab**: gauges, digital with shift lights, slanted bars and an overview of the car.
 - **Fault codes** of every control unit, with their stored data, and clearing after a confirmation.
 - **Lean rendering**: only what changes is redrawn, needles and bars glide between samples.
 - **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels, with lambda before the filter on 26 diesel
@@ -147,15 +151,17 @@ engine control unit asks of the alternator).
 Move the controller up or down on the Live tab to switch layouts, or use **Settings > Layout**. A clean install starts on **Gauges**, and the choice is remembered.
 Engines without boost, torque or oil temperature show other signals they do have in their place.
 
+**Power and torque** start with a scale up to 300 hp (240 kW) and 600 Nm (440 lb-ft). When the engine goes past the end for a moment, the
+scale changes to the next one: 400, 500, 600 and up to 1000 hp, 800 and 1000 Nm. It is kept for each engine control unit, on every
+layout. A scale you set yourself in the screen editor stays as it is.
+
 | Gauges | Digital |
 | --- | --- |
 | ![Gauges layout](docs/images/drive-gauges.png) | ![Digital layout with shift lights](docs/images/drive-digital.png) |
-| **Bars** | **Minimal** |
-| ![Bars layout](docs/images/drive-bars.png) | ![Minimal layout](docs/images/drive-minimal.png) |
-| **Overview** | |
-| ![Overview layout](docs/images/overview.png) | |
+| **Bars** | **Overview** |
+| ![Bars layout](docs/images/drive-bars.png) | ![Overview layout](docs/images/overview.png) |
 
-The shift lights on Digital and Minimal go from red to white with engine speed. The RPM scale follows the engine: diesel or
+The shift lights on Digital go from red to white with engine speed. The RPM scale follows the engine: diesel or
 petrol.
 
 The temperatures of oil and coolant have the same colours on every page:
@@ -176,7 +182,7 @@ The upper limits are those at which BMW's training manuals say the petrol engine
 RPM and speed are at the top right. The boxes show oil, coolant, fuel pressure, boost, intake air and battery. On diesels the fuel
 pressure is that of the rail, on petrol engines the low side where the engine gives it. **Oil pressure takes its place** on engines that
 measure it, as soon as there is some. The control unit has a number for it also in cars without the sensor, which then stays at 0:
-those keep the fuel pressure. The oil lamp of the car is what counts.
+those keep the fuel pressure, and after 8 seconds with the engine running the oil pressure leaves the Monitor tab too. The oil lamp of the car is what counts.
 
 ![Overview of a petrol engine with oil pressure](docs/images/overview-petrol.png)
 
@@ -390,11 +396,11 @@ The file is plain text; [its format](docs/screens.md) is documented.
 
 | Family | ECUs | Values |
 | --- | --- | --- |
-| N57 diesel | D73N57 A0 to E0 | 30 to 32: boost, rail, injection, cylinder corrections, full DPF |
+| N57 diesel | D73N57 A0 to E0 | 31 or 32: boost, rail, injection, cylinder corrections, full DPF |
 | N47 / B37 / B47 diesel | D70 to D83 | 29 to 32, full DPF |
 | M57 / M47 diesel | DDE 6 | 25 to 27, incl. cylinder corrections (smooth-running control) |
 | M57 / M47 diesel | DDE 5 | 10 to 18 |
-| N54 / N53 petrol | MSD80, MSD81 | 19, incl. oil and rail pressure, ignition, lambda per bank, wastegate, low-pressure fuel |
+| N54 / N53 / N43 petrol | MSD80, MSD81 | 19 (N43: 17), incl. oil and rail pressure, ignition, lambda per bank, low-pressure fuel |
 | N54 / N55 F series | MSD87, N55 | 20 to 23 |
 | N20 / N13 / N63 / S55 / S63 | MEVD17, N63TU, S55, S63TU, MSD85 | 19 to 22 |
 | N52 / N51 / N46 / N45 | MSV70/80/90, ME17, MEV17, MSS70 | 12 to 16 |
@@ -409,8 +415,15 @@ for an exact ECU identity.
 Cylinder corrections are the smooth-running quantity correction per physical cylinder, in mg per
 stroke with sign, read as INPA and ISTA do. Two owners of an M57 saw them stay at zero.
 
-BMW gives the **throttle** in degrees instead of % on the N43, N51, N52, N53, N54, N63, N74, S54 and M54: about 90° is fully open. On
-the V8 and V12 petrol engines intake pressure, rail pressure and throttle are those of the first bank.
+Some control units are in different engines. The monitor finds out which one it is: the N47 with a control unit of the N57 shows four
+cylinder corrections, and target boost and wastegate of the N54 appear with the first boost, because the N53, which has no turbo, gives the same name.
+
+**Power** is worked out from the torque the engine control unit reports and the engine speed. It is the power at the engine, not at the
+wheels. On the N43, N51, N52, N53, N54, N63, N74 and S54 that torque still contains the friction of the engine, so the monitor takes
+it off. A tuned control unit reports the torque of its own map; a tuning box outside of it is not seen.
+
+BMW gives the **throttle** in degrees on the N43, N51, N52, N53, N54, N63, N74, S54 and M54. The monitor shows % there too, with 90° as
+fully open. On the V8 and V12 petrol engines intake pressure, rail pressure and throttle are those of the first bank.
 
 ## CSV log
 
@@ -451,8 +464,9 @@ which therefore sees the area of the route.
 | 15, 16 | Soot mass, ash mass | 37 | Battery current |
 | 17 | Regeneration active | 38, 39 | Battery temperature, charging target |
 | | | 40 | Oil pressure |
+| | | 41 | Engine friction (CSV only) |
 
-Values 34 and 35 are read only while logging and never appear on screen. Pressures are in hPa
+Values 34, 35 and 41 never appear on screen; 34 and 35 are read only while logging. The torque (5) is without the friction (41). Pressures are in hPa
 (1 hPa = 1 mbar).
 
 ## More for your CIC

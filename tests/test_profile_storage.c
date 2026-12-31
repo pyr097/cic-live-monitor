@@ -45,6 +45,11 @@ int main(void){
  assert(n57_settings_save(&m)==0);
  n57_init(&n,1);assert(n57_settings_load(&n)==0);
  assert(n.power==N57_POWER_HP && n.units==N57_UNITS_US && n.favorites[0]==N57_RAIL && n.demo==1);
+ {/* The Minimal layout is gone: who had it gets the gauges. The overview keeps its number in the file. */
+  static const char was[]="N57SETTINGS 5\nunits_cv 0\nfavorites 1 2 3\nlimits 0 0 0\nlayout 3\nunits 0\npopups 7\n";char text[256];long size;
+  cfw_file_write(CFW_DATA,"settings.ini",was,sizeof was-1);assert(!n57_settings_load(&n) && n.layout==0);
+  n.layout=N57_OVERVIEW;assert(!n57_settings_save(&n));size=cfw_file_read(CFW_DATA,"settings.ini",0,text,sizeof text-1);text[size]=0;
+  assert(strstr(text,"\nlayout 4\n"));n.layout=1;assert(!n57_settings_load(&n) && n.layout==N57_OVERVIEW);}
  cfw_file_write(CFW_DATA,"settings.ini","N57SETTINGS 1\nunits_cv 1\nfavorites 1 2 3\n",41);assert(!n57_settings_load(&n) && n.power);
  cfw_file_write(CFW_DATA,"settings.ini","N57SETTINGS 1\nunits_cv 1\nfavorites 1 2 3\nx",42);assert(n57_settings_load(&n)<0);
  cfw_file_write(CFW_DATA,"session-00000001.csv","kept",4);              /* a log the index does not know */

@@ -32,7 +32,11 @@ export function carSignals(choice, engines) {
   if (!cars.length || (ecu && !(cars[0].ecus.includes(ecu) && engines[ecu]))) return null;
   const sets = (ecu ? [ecu] : cars.flatMap((c) => c.ecus)).map((e) => engines[e] ?? []);
   const any = new Set(sets.flat());
+  // Four cylinders, also with a control unit that the N57 has too: no corrections 5 and 6.
+  if (id === 'N47') for (const s of [24, 25]) any.delete(s);
   // "Any diesel" says nothing about one car, so nothing is marked as doubtful there.
   const all = ANY.includes(id) ? any : new Set([...any].filter((s) => sets.every((o) => o.includes(s))));
+  // The N53 and the N54 have the same control unit; only the N54 has a turbo.
+  if (cars.some((c) => c.id === 'N53 / N54') && ecu !== 'MSD87' && !ANY.includes(id)) for (const s of [6, 30]) all.delete(s);
   return { diesel: cars[0].fuel === 'diesel', any, all };
 }

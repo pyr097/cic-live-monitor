@@ -9,7 +9,7 @@ Published profiles use `verified 1`. Built-ins require a matching ECU selector. 
 
 The host suite selects 88 profiles across 193 ECU identifiers and checks the address,
 protocol and signal masks. The LVGL host test draws the Driving page of every profile in
-its five layouts at 800 and 1280 pixels. Both SH4 packages include the same live-data definitions.
+its four layouts at 800 and 1280 pixels. Both SH4 packages include the same live-data definitions.
 
 To rebuild the catalog, prepare the pinned EdiabasLib reference and place the
 BMW Diagnostics checkout next to this repository. The generator reads local PRGs
@@ -23,7 +23,7 @@ python tools/install_ef.py
 python -m unittest discover -s tests
 ```
 
-The offline replay exercises 1,742 signal mappings with 13,812 inputs, including
+The offline replay exercises 1,758 signal mappings with 13,934 inputs, including
 out-of-range values. The exported catalog contains the selector and read definitions.
 Vehicle identities and PRGs remain local. On another computer `N57_PRG` names the folder with the PRG files and `N57_ORACLE` the built
 `Batch.dll`. The profiles of 0.9.7 Release 3 are from the ECU folder of Rheingold 3.47.10.
@@ -49,6 +49,9 @@ checks). Neither proves behaviour in a vehicle.
 | Several values per request: `2C F0`, `F303` and `2C 10`, smaller groups when refused | pass | n/a |
 | LVGL pages at 1280x480 and 800x480 | pass | n/a |
 | Every Live layout, Monitor and DPF after a simulated drive equal to the page painted anew, pixel by pixel | pass | n/a |
+| Power and torque scales: growth, wrong single values, units, file, same end on every layout and own page | pass | n/a |
+| No oil pressure sensor, N53 or N54, cylinders counted, friction taken off the torque (simulated cars) | pass | n/a |
+| Values refused directly are asked for through `F303`, also those only some engines have | pass | n/a |
 | Engine that refuses every value added in 0.9.7 Release 3: the others are read as before | pass | n/a |
 | Acceleration times, tyre answers, warnings and their limits (synthetic values) | pass | n/a |
 | Screens of this fork in US units (°F, psi, miles, 0-60 and 60-130 mph) at 800 and 1280 | pass | n/a |

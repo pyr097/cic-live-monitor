@@ -44,6 +44,7 @@ export const SIGNALS = {
   38: S('Temperatura de la batería', 'Battery temperature', '°C', 0),
   39: S('Tensión de carga pedida', 'Charging target', 'V', 1),
   40: S('Presión de aceite', 'Oil pressure', 'bar', 1),
+  41: S('Fricción del motor', 'Engine friction', 'Nm', 0),
   speed: S('Velocidad', 'Speed', 'km/h', 0),
   speed_gps: S('Velocidad según posición (aprox.)', 'Speed from position (approx.)', 'km/h', 0),
 };

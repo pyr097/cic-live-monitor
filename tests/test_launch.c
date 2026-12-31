@@ -21,6 +21,7 @@ void faults_refuse(void){++frefused;}
 void faults_run(void){assert(!n57_collect_wanted());fbusy=1;++fruns;} /* the reader was told to stop first */
 int faults_key(unsigned k,unsigned steps){(void)steps;return k==8?2:0;}
 void faults_language(int on){(void)on;}
+static char engines[512];static unsigned engine_reads; /* what was learned */
 static char settings[256];static unsigned saves;
 static char file[2][512]; /* screens.txt: in the CIC, on the USB drive */
 static int screens_file(int w,const char *n){assert(w==CFW_DATA || w==CFW_USB);return !strcmp(n,"screens.txt");}
@@ -33,6 +34,7 @@ long cfw_file_read(int w,const char *n,uint32_t o,void *b,uint32_t s)
 {
  if(history_file(n))return -1;
  if(screens_file(w,n)){const char *f=file[w==CFW_USB];assert(!o && s>N57_SCREENS_BYTES);if(!*f)return -1;strcpy(b,f);return (long)strlen(f);}
+ if(!strcmp(n,"engines.txt")){++engine_reads;return -1;}
  if(strcmp(n,"settings.ini") || !settings[0])return -1;
  strncpy(b,settings,s);return (long)strlen(settings);}
 int cfw_file_write(int w,const char *n,const void *b,uint32_t s)
@@ -40,6 +42,7 @@ int cfw_file_write(int w,const char *n,const void *b,uint32_t s)
  assert(w==CFW_DATA);
  if(history_file(n))return 0;
  if(screens_file(w,n)){memcpy(file[0],b,s);file[0][s]=0;return 0;}
+ if(!strcmp(n,"engines.txt")){memcpy(engines,b,s);engines[s]=0;return 0;}
  if(strcmp(n,"settings.ini"))return 0;
  memcpy(settings,b,s);settings[s]=0;++saves;return 0;}
 int cfw_file_append(int w,const char *n,const void *b,uint32_t s){(void)w;(void)n;(void)b;(void)s;return -1;}
@@ -106,6 +109,10 @@ int main(void)
  /* BACK leaves for good: nothing opens it again, and the next time the maxima are new. */
  full=-1;press(2);assert(full==0);a->visible(0);a->hmi(CFW_HMI_LIST);assert(full==0 && rows==1);run(5000);assert(full==0);
  a->select(0);assert(full==1);a->visible(1);run(40);assert(most()==-1);torque(90);assert(most()==90);
+  /* Twice the torque: the scale grows, is saved, and stays when the reader starts again. */
+ for(n=0;n<4;n++)torque(700);
+ assert(!strcmp(engines,"N57ENGINES 1\ntest 0 700 0 0\n") && n57_top(&seen,N57_TORQUE)==800);
+ a->visible(0);run(25000);end_job();a->visible(1);run(40);torque(90);assert(n57_top(&seen,N57_TORQUE)==800 && engine_reads==1);
  a->visible(0);a->stop();
  { /* Started with the CIC: it watches without asking for the screen, and pops up. */
   unsigned n;

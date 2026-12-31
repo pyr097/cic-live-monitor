@@ -37,7 +37,7 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
   *name=say(m,"Layout","Presentacion");
   switch(m->layout%N57_LAYOUTS){
   case 0:return say(m,"Gauges","Relojes");case 1:return say(m,"Digital","Digital");case 2:return say(m,"Bars","Barras");
-  case 3:return say(m,"Minimal","Minima");default:return say(m,"Overview","Resumen");}
+  default:return say(m,"Overview","Resumen");}
  case 9:*name=say(m,"Import screens from USB","Importar pantallas del USB");return m->screens_note[0]?m->screens_note:NULL;
  case 10:*name=say(m,"Back to the standard screens","Volver a las pantallas de serie");return NULL;
  case 11:*name=say(m,"Language","Idioma");return languages[m->lang_choice%N57_LANGS];

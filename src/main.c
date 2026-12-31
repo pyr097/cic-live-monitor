@@ -50,6 +50,7 @@ static N57Timer timer;
 static N57Check check;
 static N57Pull pull;
 #define CHECK_FILE "checks.txt"
+#define ENGINES_FILE "engines.txt" /* what was learned about each engine */
 static void history_load(void)
 {
  static int loaded;static char text[N57_DPF_FILE_BYTES];long n;
@@ -60,6 +61,18 @@ static void history_load(void)
  if(n>0){text[n]=0;n57_dpf_read(&dpf,text);}else n57_dpf_clear(&dpf);
  n=cfw_file_read(CFW_DATA,CHECK_FILE,0,text,sizeof text-1u);
  if(n>0){text[n]=0;n57_check_read(&check,text);}
+}
+static void engines_load(void)
+{
+ static int read;char text[N57_ENGINE_BYTES];long n;
+ if(read)return;
+ read=1;n=cfw_file_read(CFW_DATA,ENGINES_FILE,0,text,sizeof text-1u);
+ if(n>0){text[n]=0;n57_engines_read(&model,text);}
+}
+static void engines_save(void)
+{
+ char text[N57_ENGINE_BYTES];int n=n57_engines_write(&model,text,sizeof text);
+ if(n<0 || cfw_file_write(CFW_DATA,ENGINES_FILE,text,(uint32_t)n))cfw_log("engines not saved");
 }
 static void dpf_save(void)
 {
@@ -127,12 +140,12 @@ static void begin(void)
 {
  uint32_t next=client.pending.next; /* the collector ignores a command it has already seen */
  N57Model *m=&model;
- static double peaks[N57_SIGNALS];static unsigned char valid[sizeof m->peak_valid];
+ static double peaks[N57_SIGNALS];static unsigned char valid[sizeof m->peak_valid];static N57Engine engine[N57_ENGINES];unsigned engines=m->engines;
  /* A new session after a long parking manoeuvre is still the same drive: the maxima stay. */
- memcpy(peaks,m->peaks,sizeof peaks);memcpy(valid,m->peak_valid,sizeof valid);
+ memcpy(peaks,m->peaks,sizeof peaks);memcpy(valid,m->peak_valid,sizeof valid);memcpy(engine,m->engine,sizeof engine);
  reset();client.pending.next=next;
- memcpy(m->peaks,peaks,sizeof peaks);memcpy(m->peak_valid,valid,sizeof valid);
- m->popups=N57_POP_ALL;n57_settings_load(m);monitor_load(m);language_load(m);history_load();loaded=1;
+ memcpy(m->peaks,peaks,sizeof peaks);memcpy(m->peak_valid,valid,sizeof valid);memcpy(m->engine,engine,sizeof engine);m->engines=engines;
+ m->popups=N57_POP_ALL;n57_settings_load(m);monitor_load(m);language_load(m);history_load();engines_load();loaded=1;
  strcpy(m->status,"Identificando ECU");
  n57_link_clear();n57_collect_run(1);sent_page=N57_PAGES;
  if(cfw_job(n57_collect,ended,NULL)){
@@ -379,7 +392,11 @@ static void tick(uint32_t elapsed)
  if(reading && running){
   while((n=n57_link_recv(N57_TO_VIEW,packet))>0)n57_client_packet(&model,&client,packet,(size_t)n);
   ask(now);
-  if(loaded){times_mode();look(now);measure(now);}
+  if(loaded){
+   times_mode();look(now);measure(now);
+   n57_derive(&model,now);
+   if(n57_learn(&model,now))engines_save();
+  }
   if(in_use(now))closed_ms=now;
   else if((uint32_t)(now-closed_ms)>=(model.logging?LOG_KEEP_MS:KEEP_MS)){
    /* The pop-ups go on reading; a forgotten log still ends. */

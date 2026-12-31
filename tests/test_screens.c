@@ -33,7 +33,7 @@ int main(void)
  assert(!strcmp(s.page[0].widget[5].text,"Mi # coche"));
  assert(s.page[1].stock && s.page[1].page==N57_ENGINE);
  assert(s.list[0].count==2 && s.list[0].signal[1]==N57_COOLANT);
- for(i=0;i<N57_SIGNALS;i++){const char *k=n57_signal_key(i);assert((N57_BIT(i)&N57_EXPORT_MASK)?!k:n57_signal_find(k)==(int)i);}
+ for(i=0;i<N57_SIGNALS;i++){const char *k=n57_signal_key(i);assert((N57_BIT(i)&(N57_EXPORT_MASK|N57_HELP_MASK))?!k:n57_signal_find(k)==(int)i);}
  assert(n57_signal_find("")<0);
  bad("",N57_SCREENS_HEADER,1);bad("hello\n",N57_SCREENS_HEADER,1);bad("LIVESCREENS 2\n",N57_SCREENS_HEADER,1);
  bad(H,N57_SCREENS_EMPTY,1);bad(H "\npages \"A\"\n",N57_SCREENS_WORD,3);

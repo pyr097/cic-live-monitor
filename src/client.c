@@ -12,7 +12,7 @@ int n57_client_packet(N57Model *m,N57Client *c,const char *packet,size_t bytes)
   if(sscanf(packet+10,"%llx %u %n",&mask,&bank,&offset)==2 && bank==m->secondary && offset && packet[10+offset]){
    int first=!m->available && mask;
    snprintf(m->identity,sizeof m->identity,"%.95s",packet+10+offset);
-   n57_available(m,(N57Mask)mask);
+   n57_available(m,n57_known(m,(N57Mask)mask));
    return first;
   }
  }

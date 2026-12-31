@@ -9,8 +9,12 @@ tried in a car of every engine.
 
 **New**
 
+- **Power and torque scales that grow with the engine.** They start at 300 hp (240 kW) and 600 Nm. When the engine goes past the end for a
+  moment, the next scale comes and stays, also after a restart, for each engine control unit. The same scale on Gauges, Digital, Bars and
+  your own screens; before, some bars ended at 220 kW and others at 360 or 480.
 - **Oil pressure** on 31 engine control units: N43, N53, N54, N51/N52, N55, N13, N20, S55, N63, S63, B38, B37, B47 and some N47 and N57. On the
   Overview it takes the place of the fuel pressure once there is some; also on the Monitor tab, in the CSV log and in the screen editor.
+  After 8 seconds with the engine running and no pressure at all, the car has no sensor and the value goes.
 - **Tyre pressures on the E series** with tyre pressure sensors, and on the F01, F07, F10 and F12. A tyre counts as low 0.3 bar under what
   the car was set to.
 - **Petrol engines** give more values: rail pressure and its target, target boost, wastegate, low-pressure fuel, accelerator pedal, battery
@@ -20,17 +24,25 @@ tried in a car of every engine.
 - Battery current and temperature on the N57, N47, B37 and B47 of the F series and on DDE 6.
 - Three more engine control units: DDE 8.12, and DME 8.4 and 8.8.
 
+**Changed**
+
+- **Throttle in %** on every engine. BMW gives degrees on the N43, N51, N52, N53, N54, N63, N74, S54 and M54, which were marked as %; now 90° is 100 %.
+- **Power and torque of the N43, N51, N52, N53, N54, N63, N74 and S54** without the friction of the engine, which their control units leave in. They
+  read a little lower and mean the same as on the other engines.
+- The **Minimal** layout is gone. Who had chosen it gets Gauges.
+
 **Fixed**
 
 - **N54, N53, N74 and N63**: intake pressure and boost are read after the throttle over the whole range. The sensor used for the N54 of the F
   series since Release 1 ends at 1.2 bar, so real boost did not show.
 - **N43, N45, N46, N51 and N52 of the E series**: the intake pressure is the one in the manifold. Before, another value was read.
-- **Throttle in degrees** where BMW gives degrees; it was marked as %.
-- Cylinders 5 and 6 on the N57 with control unit D72N47A0. Cylinder 1 of D73N57C0 with the same resolution as the others.
-- Dials for power, torque and RPM have a higher end on engines that need it.
+- **Cylinders 5 and 6**: on the N57 with control units D72N47A0 and D73N57E0 they are there, on the N47 with the same ones they are not. Cylinder 1 of
+  D73N57C0 has the same resolution as the others.
+- Target boost and wastegate no longer show on the N43 and N53, which have no turbo. On the N54 of the E series they come with the first boost.
+- F-series diesels that refuse direct requests also give oil pressure, battery current, battery temperature and charging target.
 - A value that an engine never answers no longer makes the app connect again.
 
-**Unchanged:** all values of the N57 with control unit D73N57B0, and the design.
+**Unchanged:** all values of the N57 with control unit D73N57B0.
 
 ## 0.9.7 Release 2 (0.9.7.2)
 

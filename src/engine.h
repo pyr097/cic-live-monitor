@@ -97,5 +97,6 @@ static N57Mask engine_signals(const N57Profile *p,const EngineDef *e)
 mask&=~N57_EXPORT_MASK;
  if(p->no_dpf || !e || !e->diesel || !(mask & N57_FILTER_MASK))
   mask&=~N57_RANGE(N57_EGT,N57_PEDAL);
+ if(e && !strcmp(e->family,"N47"))mask&=~N57_RANGE(N57_CORR5,N57_IGNITION); /* four cylinders, with the ECU of the N57 */
  return mask;
 }

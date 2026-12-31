@@ -6,8 +6,8 @@ const mg = [-5, 5, 2, 4];
 export const CATALOG = {
   rpm: S('Revoluciones', 'Engine speed', 'gauge', [0, 6000, 4000, 5000]),
   boost: S('Presión del turbo', 'Boost pressure', 'gauge', [0, 2.5, 1.8, 2.2]),
-  power: S('Potencia', 'Power', 'number', [0, 250, 150, 200], ['Calculada con el par y las revoluciones', 'Worked out from torque and engine speed']),
-  torque: S('Par motor', 'Torque', 'number', [0, 700, 450, 600]),
+  power: S('Potencia', 'Power', 'number', [0, 240, 150, 200], ['Calculada con el par y las revoluciones', 'Worked out from torque and engine speed']),
+  torque: S('Par motor', 'Torque', 'number', [0, 600, 400, 520]),
   pedal: S('Pedal del acelerador', 'Accelerator pedal', 'bar', [0, 100, 60, 90]),
   coolant: S('Refrigerante', 'Coolant', 'number', [40, 130, 100, 115]),
   oil: S('Aceite', 'Oil', 'number', [40, 150, 115, 130]),

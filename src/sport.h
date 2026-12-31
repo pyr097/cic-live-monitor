@@ -112,14 +112,9 @@ static lv_obj_t *centered(lv_obj_t *p,const char *s,int cx,int y,int w,const lv_
 }
 /* Art that others are drawn over (the UI test skips it in its overlap check). */
 static void art(lv_obj_t *o){lv_obj_add_flag(o,LV_OBJ_FLAG_USER_1);}
-/* The top of the power and torque scales, in the unit on screen. */
-static int sport_max(const N57Model *m,unsigned id)
-{
- return n57_top(m,id);
-}
 static void sport_dial(N57Ui *u,const N57Model *m,unsigned g,unsigned id,int cx,int cy,int r)
 {
- int k,max=sport_max(m,id);char text[12];
+ int k,max=n57_top(m,id);char text[12];
  lv_obj_t *face=lv_img_create(u->screen),*o;lv_meter_scale_t *scale;
  art(face);lv_img_set_src(face,&sport_image);lv_obj_set_pos(face,cx-r-6,cy-r-6);
  for(k=0;k<5;k++){

@@ -1,0 +1,18 @@
+# Planned
+
+Ideas for later releases, with what was found in BMW's files so far. Nothing here is in the app yet.
+
+## Sport position of the gearbox
+
+- Open another layout when the lever goes to D/S, and the one before when it goes back; with a setting to turn it off, and never over
+  Settings, Faults or a test in progress.
+- Current gear and oil temperature of the gearbox as new values.
+- E series with GS19B and GS19D, gearbox at address `18`, all read-only: `21 17` lever (`05` D, `06` N, `07` R, `1F` D/S, `20` M-, `21` M+), `21 19` shift
+  program (`02` S, `03` XS, `08` Steptronic), `21 0A` gear (1 to 6, `07` R), `21 01` oil temperature. What a car answers in D/S has not been seen.
+- Still to look at: F series, dual-clutch gearboxes.
+
+## Fault codes
+
+- About 3,850 codes of BMW's newer files are not in the lists, most of them of DME_BX8, N73H, MEVD1724, S55, MSD80, MEVD172Y, S63TU and N63TU. D83BX7C0
+  and DME8FF have no list at all.
+- The data saved with a fault (distance, engine speed and so on) for the petrol engines and the F series.

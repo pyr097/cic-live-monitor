@@ -28,7 +28,8 @@ const N57Definition n57_definition[N57_SIGNALS] = {
  /* The lowest temperature is what a car without the sensor answers with: not shown. */
  {"Corriente bateria","A",-1000,200,5000},
  {"Temperatura bateria","C",-49,150,5000}, {"Carga objetivo","V",5,30,5000},
- {"Presion aceite","bar",-1,15,5000}
+ {"Presion aceite","bar",-1,15,5000},
+ {"Par de friccion","Nm",-400,400,5000}, {"Cilindros","",0,16,60000}
 };
 
 void n57_init(N57Model *m, int demo)
@@ -37,7 +38,7 @@ void n57_init(N57Model *m, int demo)
  demo=0;
 #endif
  memset(m,0,sizeof *m);
- m->available=(N57_BIT(N57_SIGNALS)-1u)&~N57_PETROL_MASK&~N57_EXPORT_MASK&~N57_BIT(N57_OIL_BAR); /* the demo is an N57 diesel */
+ m->available=(N57_BIT(N57_CARDS)-1u)&~N57_PETROL_MASK&~N57_EXPORT_MASK&~N57_BIT(N57_OIL_BAR); /* the demo is an N57 diesel */
  m->demo=demo!=0; m->power=N57_POWER_KW; m->popups=7;
  m->favorites[0]=N57_RPM; m->favorites[1]=N57_BOOST; m->favorites[2]=N57_OIL;
  strcpy(m->status,demo?"DEMO - sin conexion al vehiculo":"ECU sin identificar");
@@ -526,6 +527,7 @@ N57Mask n57_needed(const N57Model *m)
  else for(i=0;i<count;i++)if(ids[i]<N57_SIGNALS)NEED(ids[i]);
  if(m->page==N57_DRIVE){NEED(N57_COOLANT);NEED(N57_OIL);NEED(N57_BATTERY);NEED(N57_REGEN);NEED(N57_RPM);} /* its warnings */
  for(i=0;i<3;i++)if(m->limits[i]>0)NEED(alert[i]);
+ if(mask&N57_BIT(N57_OIL_BAR))NEED(N57_RPM); /* only a running engine tells whether there is a sensor */
  if(mask&N57_BIT(N57_BOOST)){NEED(N57_MAP);NEED(N57_BARO);}
  if(mask&N57_BIT(N57_POWER)){NEED(N57_RPM);NEED(N57_TORQUE);}
 #undef NEED
@@ -535,6 +537,7 @@ N57Mask n57_needed(const N57Model *m)
 unsigned n57_interval(unsigned id,unsigned page)
 {
  unsigned base;
+ if(N57_BIT(id)&N57_HELP_MASK)return 1000u;
  if(!N57_LIVE(id)) return 0;
  base=n57_definition[id].ttl==15000?5000u:(n57_definition[id].ttl==5000?1000u:100u);
  if(page!=N57_ENGINE && (id==N57_RAIL || id==N57_RAIL_TARGET ||
@@ -589,34 +592,19 @@ static int is_ecu(const N57Model *m,const char *const *list)
  for(s+=3;*list;list++){n=strlen(*list);if(!strncmp(s,*list,n))return 1;}
  return 0;
 }
-/* BMW gives the throttle of these in degrees, 0 to about 90, not in per cent. */
-static int throttle_degrees(const N57Model *m)
-{
- static const char *const list[]={"MSD80","MSD85","MSD87","MSV70","MSV80","MSV90","MSS70","MS450DS0",NULL};
- return is_ecu(m,list);
-}
 int n57_top_rpm(const N57Model *m,int dial)
 {
  static const char *const high[]={"MSS","MS_S65","S55",NULL}; /* S54, S65, S85, S55: the red line is above 7500 */
  if(strncmp(m->identity,"DME / ",6))return dial?6000:5000;
  return dial?10000:is_ecu(m,high)?9000:7500;
 }
-int n57_top(const N57Model *m,unsigned id)
-{
- /* Over 400 hp or 640 Nm as they left the factory, and the N54, which is often tuned. */
- static const char *const power[]={"MS_S65","S55","S63TU","N63TU","MSD85","MSD87","MSD80 ","N55_ALP","N73","DME8FF","D73N57D0","D73N57E0",NULL};
- static const char *const torque[]={"S63TU","N63TU","MSD85","MSD87_","N73","DME8FF","D73N57D0","D73N57E0","D63",NULL};
- if(id==N57_TORQUE)return strcmp(n57_display_unit(m,id),"lb-ft")?is_ecu(m,torque)?800:640:is_ecu(m,torque)?600:480;
- if(m->power==N57_POWER_KW)return is_ecu(m,power)?480:360;
- return is_ecu(m,power)?640:400;
-}
+#include "learn.h"
 /* factor and offset of the unit on screen; NULL = the one of the definition */
 static const char *unit_of(const N57Model *m,unsigned id,double *factor,double *offset)
 {
  const char *u=n57_definition[id].unit;
  unsigned car=m->units==N57_UNITS_US?N57_CAR_F|N57_CAR_PSI|N57_CAR_MILES:m->units==N57_UNITS_METRIC?0u:m->car_units;
  *offset=0;
- if(id==N57_THROTTLE && throttle_degrees(m)){*factor=1;return DEGREE;}
  if(id==N57_POWER){
   if(m->power==N57_POWER_CV){*factor=1.3596216173;return "CV";}
   if(m->power==N57_POWER_HP){*factor=1.3410220896;return "hp";}

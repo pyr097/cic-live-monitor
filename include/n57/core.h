@@ -5,8 +5,8 @@
 #define N57_VERSION "0.9.7.3"
 #define N57_HISTORY 301
 #define N57_PAGES 6
-#define N57_LAYOUTS 5 /* Driving page: gauges, digital, bars, minimal, overview */
-#define N57_OVERVIEW 4 /* until 0.9.7.1 this number was the 0-100 layout, now on the Tests page */
+#define N57_LAYOUTS 4 /* Driving page: gauges, digital, bars, overview */
+#define N57_OVERVIEW 3
 #define N57_SETTINGS_ITEMS 16 /* 12, 13, 14: the pop-ups; 15: units */
 /* The order on the screen: five sections. */
 #define N57_SETTINGS_SECTIONS 5
@@ -29,8 +29,12 @@ enum N57Signal {
   * N57_BATTERY is the voltage the engine ECU measures; the other three only some ECUs give. */
  N57_BATTERY, N57_BATT_A, N57_BATT_T, N57_CHARGE,
  N57_OIL_BAR, /* 0 in a car whose engine has no sensor for it */
+ /* Never on screen: the reader uses them to put the others right. The friction of the engine, taken off the torque of the
+  * petrol ECUs that give it without; and the number of cylinders. */
+ N57_TORQUE_LOSS, N57_CYLINDERS,
  N57_SIGNALS
 };
+#define N57_CARDS N57_TORQUE_LOSS /* the signals before this one can be on screen */
 typedef unsigned long long N57Mask; /* one bit per signal: more than 32 signals */
 #define N57_BIT(id) ((N57Mask)1<<(id))
 #define N57_RANGE(first,end) (N57_BIT(end)-N57_BIT(first))
@@ -39,14 +43,15 @@ typedef unsigned long long N57Mask; /* one bit per signal: more than 32 signals 
 #define N57_DRIVE_SLOTS 6
 #define N57_PAGE_SLOTS 20 /* most values on one page */
 #define N57_TABS 10       /* most pages of the graphic view: 8 of the user and Settings */
-#define N57_BATT_MASK N57_RANGE(N57_BATTERY,N57_SIGNALS)
+#define N57_BATT_MASK N57_RANGE(N57_BATTERY,N57_CARDS)
+#define N57_HELP_MASK N57_RANGE(N57_CARDS,N57_SIGNALS)
 #define N57_ENGINE_MASK (N57_BATT_MASK|N57_BIT(N57_MAP)|N57_RANGE(N57_BOOST_TARGET,N57_EGT)|N57_RANGE(N57_PEDAL,N57_IGNITION))
 #define N57_EXPORT_MASK N57_RANGE(N57_DPF_DIFF_FLT,N57_BATTERY)
 /* Signals a profile may read: measured values and export-only channels, not derived ones. */
 #define N57_READABLE(id) ((id)<N57_BOOST || ((id)>=N57_DPF_DIFF_FLT && (id)<N57_SIGNALS))
 #define N57_PETROL_MASK N57_RANGE(N57_IGNITION,N57_BOOST) /* shown on the DPF page slot */
-#define N57_LIVE(id) ((id)<N57_BOOST || ((id)>=N57_BATTERY && (id)<N57_SIGNALS)) /* read from the ECU for the screen */
-#define N57_CARD(id) ((id)<N57_DPF_DIFF_FLT || ((id)>=N57_BATTERY && (id)<N57_SIGNALS)) /* can be shown */
+#define N57_LIVE(id) ((id)<N57_BOOST || ((id)>=N57_BATTERY && (id)<N57_CARDS)) /* read from the ECU for the screen */
+#define N57_CARD(id) ((id)<N57_DPF_DIFF_FLT || ((id)>=N57_BATTERY && (id)<N57_CARDS)) /* can be shown */
 #define N57_READ_MASK ((N57_BIT(N57_BOOST)-1u)|N57_BATT_MASK) /* derived signals are never read */
 /* Units on screen. Samples, limits, the CSV log and the screens file are always in those of n57_definition. */
 enum N57Units { N57_UNITS_CAR, N57_UNITS_METRIC, N57_UNITS_US, N57_UNITS_MODES };
@@ -81,6 +86,16 @@ typedef struct { double value[3]; unsigned valid; uint32_t stamp; } N57Point;
 #define N57_TYRE_TEMP 2u
 #define N57_TYRE_MS 60000u /* older ones are not shown */
 typedef struct { float bar,temp; unsigned has; uint32_t stamp; float target; /* bar, what the car was set to; 0 = not known */ } N57Tyre;
+/* What was learned about an engine while it ran, kept for each engine ECU: the tops of the power and torque scales follow
+ * the highest values, and some values are only there in a part of the engines with the same ECU. */
+#define N57_ENGINES 6u
+#define N57_ENGINE_BYTES 512u
+#define N57_OIL_WAIT_MS 8000u /* running this long without oil pressure: there is no sensor */
+enum { N57_OIL_ASK, N57_OIL_SEEN, N57_OIL_NONE };
+typedef struct {
+ char ecu[24];float power,torque; /* kW, Nm */
+ unsigned boost,oil;              /* boost was seen; N57_OIL_* (NONE is not kept in the file) */
+} N57Engine;
 /* The Overview layout: three boxes on either side of the car and a value at each wheel. N57_SIGNALS = empty. */
 typedef struct { unsigned box[6],corner[4]; } N57Overview;
 /* What the Live tab warns of, the most important first: one bit each. */
@@ -124,6 +139,9 @@ typedef struct {
  unsigned view_at,view_button; /* N57_VIEW_*; the highlighted button or card */
  N57Tyre tyre[N57_TYRES];
  const struct N57Check *check;const struct N57Pull *pull; /* or NULL */
+ N57Engine engine[N57_ENGINES];unsigned engines; /* the latest one first */
+ struct {double value[3];uint32_t stamp;unsigned count;} above[3]; /* power, torque, boost: samples in a row */
+ uint32_t oil_since;unsigned oil_waits;
 } N57Model;
 extern const N57Definition n57_definition[N57_SIGNALS];
 void n57_init(N57Model *m, int demo);
@@ -145,8 +163,14 @@ unsigned n57_interval(unsigned id, unsigned page);
 /* The cards of the Tests page this engine can do. Returns how many. */
 unsigned n57_tests(const N57Model *m,unsigned views[3]);
 void n57_overview(const N57Model *m,N57Overview *o);
-/* Tops of the scales for this engine: 0 = what most engines get. Power in kW or hp, torque in Nm or lb-ft, as on the screen. */
+/* Follows the values; 1 = something new was learned, to be saved. */
+int n57_learn(N57Model *m,uint32_t now);
+int n57_engines_write(const N57Model *m,char *out,size_t cap);
+int n57_engines_read(N57Model *m,const char *text);
+/* Without the values that this engine does not have, as far as it is known. */
+N57Mask n57_known(const N57Model *m,N57Mask mask);
 int n57_top_rpm(const N57Model *m,int dial);
+/* Top of the scale of power or torque, in the unit on screen: 300 hp and 600 Nm, more once the engine gave more. */
 int n57_top(const N57Model *m,unsigned id);
 /* Whether any tyre has a value, and whether one has too little pressure. */
 int n57_tyres(const N57Model *m,uint32_t now);

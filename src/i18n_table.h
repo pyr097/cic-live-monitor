@@ -232,7 +232,6 @@
     {"Pop-ups","Meldungen","Alertes","Avvisi","Meldingen","Avisos","Powiadomienia","Уведомления"},
     {"Logging","Protokoll","Journal","Registro","Logboek","Registo","Zapis","Журнал"},
     {"Digital","Digital","Numerique","Digitale","Digitaal","Digital","Cyfrowy","Цифры"},
-    {"Minimal","Minimal","Minimal","Minimo","Minimaal","Mínimo","Minimalny","Минимум"},
     {"Primary","Haupt","Principal","Principale","Primair","Principal","Główny","Первый"},
     {"mi ago","mi","mi","mi fa","mi geleden","mi","mi temu","миль назад"},
     {"km ago","km","km","km fa","km geleden","km","km temu","км назад"},

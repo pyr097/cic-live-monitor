@@ -6616,12 +6616,12 @@
             477.992695035
           ],
           [
-            2742,
-            19.999328142
+            2468,
+            18.000854068
           ]
         ],
-        "factor": 1,
-        "line": "value 29 0 21 2 0 0 0.007293701 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 0 21 2 0 0 0.00810411222222222 0"
       }
     }
   },
@@ -7591,8 +7591,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "3": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "JA;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 2 1 0 1 8 0"
+      },
+      "3": {
+        "job": 2,
         "key": "STAT_SAUGROHRDRUCK_WERT",
         "unit": "hPa",
         "argument": "JA;IPSAU",
@@ -7631,10 +7673,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 1 2 2 0 0 0.0829175263643265 0"
+        "line": "value 3 2 2 2 0 0 0.0829175263643265 0"
       },
       "4": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_0X4201_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x4201_WERT",
@@ -7673,10 +7715,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 2 2 2 0 0 0.0829175263643265 0"
+        "line": "value 4 3 2 2 0 0 0.0829175263643265 0"
       },
       "19": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "JA;IFPWG",
@@ -7715,10 +7757,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 3 2 1 0 0 0.390625 0"
+        "line": "value 19 4 2 1 0 0 0.390625 0"
       },
       "40": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_OELDRUCK_IST_WERT",
         "unit": "hPa",
         "argument": "JA;IPOEL",
@@ -7757,10 +7799,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 40 4 2 2 0 1 0.001 0"
+        "line": "value 40 5 2 2 0 1 0.001 0"
       },
       "2": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0C",
         "argument": "JA;ITOEL",
@@ -7799,10 +7841,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 5 2 2 0 1 0.100000001490116 0"
+        "line": "value 2 6 2 2 0 1 0.100000001490116 0"
       },
       "29": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_DROSSELKLAPPENWINKEL_WERT",
         "unit": "\u00b0TPS",
         "argument": "JA;IWDKL",
@@ -7836,15 +7878,15 @@
             478.02188065834366
           ],
           [
-            2742,
-            20.000549275428067
+            2468,
+            18.00195317715407
           ]
         ],
-        "factor": 1,
-        "line": "value 29 6 2 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 7 2 2 0 0 0.00810460704896186 0"
       },
       "26": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_ZUENDZEITPUNKT_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "JA;IZZY1",
@@ -7883,10 +7925,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 7 2 1 0 0 0.5 -64"
+        "line": "value 26 8 2 1 0 0 0.5 -64"
       },
       "27": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_LAMBDA_ISTWERT_GRUPPE1_WERT",
         "unit": "-",
         "argument": "JA;ILAG1",
@@ -7925,10 +7967,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 8 2 1 0 0 0.0078125 0"
+        "line": "value 27 9 2 1 0 0 0.0078125 0"
       },
       "28": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_LAMBDA_ISTWERT_GRUPPE2_WERT",
         "unit": "-",
         "argument": "JA;ILAG2",
@@ -7967,10 +8009,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 9 2 1 0 0 0.0078125 0"
+        "line": "value 28 10 2 1 0 0 0.0078125 0"
       },
       "31": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_KRAFTSTOFF_NIEDERDRUCK_WERT",
         "unit": "hPa",
         "argument": "JA;IPKND",
@@ -8009,10 +8051,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 31 10 2 2 0 0 0.00265336084365845 0"
+        "line": "value 31 11 2 2 0 0 0.00265336084365845 0"
       },
       "7": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_RAILDRUCK_WERT",
         "unit": "hPa",
         "argument": "JA;IPRAI",
@@ -8047,94 +8089,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 7 11 2 2 0 0 0.00530672168731689 0"
-      },
-      "30": {
-        "job": 12,
-        "key": "STAT_WASTEGATE_1_PWM_WERT",
-        "unit": "%",
-        "argument": "JA;IWG1P",
-        "samples": [
-          [
-            0,
-            0
-          ],
-          [
-            1,
-            0.00152587890625
-          ],
-          [
-            10922,
-            16.6656494140625
-          ],
-          [
-            32767,
-            49.99847412109375
-          ],
-          [
-            32768,
-            50
-          ],
-          [
-            43690,
-            66.6656494140625
-          ],
-          [
-            65535,
-            99.99847412109375
-          ],
-          [
-            26214,
-            39.9993896484375
-          ]
-        ],
-        "factor": 1,
-        "line": "value 30 12 2 2 0 0 0.00152587890625 0"
-      },
-      "6": {
-        "job": 13,
-        "key": "STAT_LADEDRUCK_SOLL_WERT",
-        "unit": "hPa",
-        "argument": "JA;IPLDS",
-        "samples": [
-          [
-            0,
-            0
-          ],
-          [
-            1,
-            0.0390625
-          ],
-          [
-            10922,
-            426.640625
-          ],
-          [
-            32767,
-            1279.9609375
-          ],
-          [
-            32768,
-            1280
-          ],
-          [
-            43690,
-            1706.640625
-          ],
-          [
-            65535,
-            2559.9609375
-          ],
-          [
-            33280,
-            1300
-          ]
-        ],
-        "factor": 1,
-        "line": "value 6 13 2 2 0 0 0.0390625 0"
+        "line": "value 7 12 2 2 0 0 0.00530672168731689 0"
       },
       "36": {
-        "job": 14,
+        "job": 13,
         "key": "STAT_UBATT_WERT",
         "unit": "V",
         "argument": "JA;IUBAT",
@@ -8173,7 +8131,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 14 2 2 0 0 0.0149999996647239 0"
+        "line": "value 36 13 2 2 0 0 0.0149999996647239 0"
       }
     }
   },
@@ -14057,8 +14015,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "3": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "JA;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 2 1 0 1 8 0"
+      },
+      "3": {
+        "job": 2,
         "key": "STAT_DRUCK_NACH_DROSSELKLAPPE_WERT",
         "unit": "hPa",
         "argument": "JA;IPNDK",
@@ -14097,10 +14097,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 1 2 2 0 0 0.0390625 0"
+        "line": "value 3 2 2 2 0 0 0.0390625 0"
       },
       "19": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "JA;IFPWG",
@@ -14139,10 +14139,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 2 2 1 0 0 0.390625 0"
+        "line": "value 19 3 2 1 0 0 0.390625 0"
       },
       "40": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_OELDRUCK_IST_WERT",
         "unit": "hPa",
         "argument": "JA;IPOEL",
@@ -14181,10 +14181,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 40 3 2 2 0 1 0.001 0"
+        "line": "value 40 4 2 2 0 1 0.001 0"
       },
       "4": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_UMGEBUNGSDRUCK_WERT",
         "unit": "hPa",
         "argument": "JA;IPUMG",
@@ -14223,10 +14223,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 4 2 2 0 0 0.0829175263643265 0"
+        "line": "value 4 5 2 2 0 0 0.0829175263643265 0"
       },
       "2": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0C",
         "argument": "JA;ITOEL",
@@ -14265,10 +14265,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 5 2 2 0 1 0.100000001490116 0"
+        "line": "value 2 6 2 2 0 1 0.100000001490116 0"
       },
       "29": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_DROSSELKLAPPENWINKEL_WERT",
         "unit": "\u00b0TPS",
         "argument": "JA;IWDKL",
@@ -14302,15 +14302,15 @@
             478.02188065834343
           ],
           [
-            2742,
-            20.000549275428057
+            2468,
+            18.001953177154064
           ]
         ],
-        "factor": 1,
-        "line": "value 29 6 2 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 7 2 2 0 0 0.00810460704896185 0"
       },
       "26": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_ZUENDZEITPUNKT_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "JA;IZZY1",
@@ -14349,10 +14349,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 7 2 1 0 0 0.5 -64"
+        "line": "value 26 8 2 1 0 0 0.5 -64"
       },
       "27": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_LAMBDA_ISTWERT_GRUPPE1_WERT",
         "unit": "-",
         "argument": "JA;ILAG1",
@@ -14391,10 +14391,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 8 2 1 0 0 0.0078125 0"
+        "line": "value 27 9 2 1 0 0 0.0078125 0"
       },
       "28": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_LAMBDA_ISTWERT_GRUPPE2_WERT",
         "unit": "-",
         "argument": "JA;ILAG2",
@@ -14433,10 +14433,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 9 2 1 0 0 0.0078125 0"
+        "line": "value 28 10 2 1 0 0 0.0078125 0"
       },
       "31": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_KRAFTSTOFF_NIEDERDRUCK_WERT",
         "unit": "hPa",
         "argument": "JA;IPKND",
@@ -14475,10 +14475,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 31 10 2 2 0 0 0.00265336084365845 0"
+        "line": "value 31 11 2 2 0 0 0.00265336084365845 0"
       },
       "7": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_RAILDRUCK_WERT",
         "unit": "hPa",
         "argument": "JA;IPRAI",
@@ -14513,10 +14513,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 7 11 2 2 0 0 0.00530672168731689 0"
+        "line": "value 7 12 2 2 0 0 0.00530672168731689 0"
       },
       "30": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_WASTEGATE_1_PWM_WERT",
         "unit": "%",
         "argument": "JA;IWG1P",
@@ -14555,10 +14555,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 30 12 2 2 0 0 0.00152587890625 0"
+        "line": "value 30 13 2 2 0 0 0.00152587890625 0"
       },
       "6": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_LADEDRUCK_SOLL_WERT",
         "unit": "hPa",
         "argument": "JA;IPLDS",
@@ -14597,10 +14597,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 6 13 2 2 0 0 0.0390625 0"
+        "line": "value 6 14 2 2 0 0 0.0390625 0"
       },
       "36": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_UBATT_WERT",
         "unit": "V",
         "argument": "JA;IUBAT",
@@ -14639,7 +14639,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 14 2 2 0 0 0.0149999996647239 0"
+        "line": "value 36 15 2 2 0 0 0.0149999996647239 0"
       }
     }
   },
@@ -14952,12 +14952,12 @@
             478.02188065834366
           ],
           [
-            2742,
-            20.000549275428067
+            2468,
+            18.00195317715407
           ]
         ],
-        "factor": 1,
-        "line": "value 29 6 2 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 6 2 2 0 0 0.00810460704896186 0"
       },
       "26": {
         "job": 7,
@@ -15168,6 +15168,36 @@
         ],
         "factor": 1,
         "line": "value 36 11 2 2 0 0 0.0149999996647239 0"
+      },
+      "41": {
+        "job": 12,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "58CC",
+        "samples": [
+          [
+            0,
+            0.0
+          ],
+          [
+            1,
+            8.0
+          ],
+          [
+            5,
+            40.0
+          ],
+          [
+            251,
+            -40.0
+          ],
+          [
+            255,
+            -8.0
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 12 2 1 0 1 8 0"
       }
     }
   },
@@ -15403,8 +15433,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "3": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "JA;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 2 1 0 1 8 0"
+      },
+      "3": {
+        "job": 2,
         "key": "STAT_SAUGROHRDRUCK_WERT",
         "unit": "hPa",
         "argument": "JA;IPSAU",
@@ -15443,10 +15515,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 1 2 2 0 0 0.0829175263643265 0"
+        "line": "value 3 2 2 2 0 0 0.0829175263643265 0"
       },
       "19": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "JA;IFPWG",
@@ -15485,10 +15557,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 2 2 1 0 0 0.390625 0"
+        "line": "value 19 3 2 1 0 0 0.390625 0"
       },
       "40": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_OELDRUCK_IST_WERT",
         "unit": "hPa",
         "argument": "JA;IPOEL",
@@ -15527,10 +15599,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 40 3 2 2 0 1 0.001 0"
+        "line": "value 40 4 2 2 0 1 0.001 0"
       },
       "4": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_UMGEBUNGSDRUCK_WERT",
         "unit": "hPa",
         "argument": "JA;IPUMG",
@@ -15569,10 +15641,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 4 2 2 0 0 0.0829175263643265 0"
+        "line": "value 4 5 2 2 0 0 0.0829175263643265 0"
       },
       "2": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0C",
         "argument": "JA;ITOEL",
@@ -15611,10 +15683,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 5 2 2 0 1 0.100000001490116 0"
+        "line": "value 2 6 2 2 0 1 0.100000001490116 0"
       },
       "29": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_DROSSELKLAPPENWINKEL_WERT",
         "unit": "\u00b0TPS",
         "argument": "JA;IWDKL",
@@ -15648,15 +15720,15 @@
             478.02188065834343
           ],
           [
-            2742,
-            20.000549275428057
+            2468,
+            18.001953177154064
           ]
         ],
-        "factor": 1,
-        "line": "value 29 6 2 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 7 2 2 0 0 0.00810460704896185 0"
       },
       "26": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_ZUENDZEITPUNKT_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "JA;IZZY1",
@@ -15695,10 +15767,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 7 2 1 0 0 0.5 -64"
+        "line": "value 26 8 2 1 0 0 0.5 -64"
       },
       "27": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_LAMBDA_ISTWERT_GRUPPE1_WERT",
         "unit": "-",
         "argument": "JA;ILAG1",
@@ -15737,10 +15809,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 8 2 1 0 0 0.0078125 0"
+        "line": "value 27 9 2 1 0 0 0.0078125 0"
       },
       "28": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_LAMBDA_ISTWERT_GRUPPE2_WERT",
         "unit": "-",
         "argument": "JA;ILAG2",
@@ -15779,10 +15851,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 9 2 1 0 0 0.0078125 0"
+        "line": "value 28 10 2 1 0 0 0.0078125 0"
       },
       "36": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_UBATT_WERT",
         "unit": "V",
         "argument": "JA;IUBAT",
@@ -15821,7 +15893,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 10 2 2 0 0 0.0149999996647239 0"
+        "line": "value 36 11 2 2 0 0 0.0149999996647239 0"
       }
     }
   },
@@ -24165,8 +24237,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "3": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "JA;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 2 1 0 1 8 0"
+      },
+      "3": {
+        "job": 2,
         "key": "STAT_0X4815_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x4815_WERT",
@@ -24205,10 +24319,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 1 2 2 0 0 0.125 0"
+        "line": "value 3 2 2 2 0 0 0.125 0"
       },
       "6": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_0X5AB0_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x5AB0_WERT",
@@ -24247,10 +24361,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 6 2 2 2 0 0 0.125 0"
+        "line": "value 6 3 2 2 0 0 0.125 0"
       },
       "7": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_0X481A_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x481A_WERT",
@@ -24285,10 +24399,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 7 3 2 2 0 0 0.00530672168731689 0"
+        "line": "value 7 4 2 2 0 0 0.00530672168731689 0"
       },
       "8": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_0X4840_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x4840_WERT",
@@ -24323,10 +24437,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 8 4 2 2 0 0 0.00530672168731689 0"
+        "line": "value 8 5 2 2 0 0 0.00530672168731689 0"
       },
       "19": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "JA;IFPWG",
@@ -24365,10 +24479,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 5 2 1 0 0 0.390625 0"
+        "line": "value 19 6 2 1 0 0 0.390625 0"
       },
       "29": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_0X4820_WERT",
         "unit": "\u00b0TPS",
         "argument": "JA;STAT_0x4820_WERT",
@@ -24402,15 +24516,15 @@
             478.02188065834366
           ],
           [
-            2742,
-            20.000549275428067
+            2468,
+            18.00195317715407
           ]
         ],
-        "factor": 1,
-        "line": "value 29 6 2 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 7 2 2 0 0 0.00810460704896186 0"
       },
       "30": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_0X5AAB_WERT",
         "unit": "%",
         "argument": "JA;STAT_0x5AAB_WERT",
@@ -24449,10 +24563,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 30 7 2 2 0 0 0.00152587890625 0"
+        "line": "value 30 8 2 2 0 0 0.00152587890625 0"
       },
       "31": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_0X5A2E_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x5A2E_WERT",
@@ -24491,10 +24605,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 31 8 2 2 0 0 0.00265336084365845 0"
+        "line": "value 31 9 2 2 0 0 0.00265336084365845 0"
       },
       "38": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_0X58AC_WERT",
         "unit": "\u00b0C",
         "argument": "JA;STAT_0x58AC_WERT",
@@ -24533,10 +24647,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 9 2 1 0 1 1 0"
+        "line": "value 38 10 2 1 0 1 1 0"
       },
       "40": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_0X586F_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x586F_WERT",
@@ -24575,10 +24689,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 40 10 2 1 0 0 0.032 0"
+        "line": "value 40 11 2 1 0 0 0.032 0"
       },
       "4": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_UMGEBUNGSDRUCK_WERT",
         "unit": "hPa",
         "argument": "JA;IPUMG",
@@ -24617,10 +24731,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 11 2 2 0 0 0.0829175263643265 0"
+        "line": "value 4 12 2 2 0 0 0.0829175263643265 0"
       },
       "2": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0 C",
         "argument": "JA;ITOEL",
@@ -24659,10 +24773,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 12 2 2 0 1 0.100000001490116 0"
+        "line": "value 2 13 2 2 0 1 0.100000001490116 0"
       },
       "26": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_ZUENDZEITPUNKT_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "JA;IZZY1",
@@ -24701,10 +24815,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 13 2 1 0 0 0.5 -64"
+        "line": "value 26 14 2 1 0 0 0.5 -64"
       },
       "27": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_LAMBDA_ISTWERT_GRUPPE1_WERT",
         "unit": "-",
         "argument": "JA;ILAG1",
@@ -24743,10 +24857,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 14 2 1 0 0 0.0078125 0"
+        "line": "value 27 15 2 1 0 0 0.0078125 0"
       },
       "28": {
-        "job": 15,
+        "job": 16,
         "key": "STAT_LAMBDA_ISTWERT_GRUPPE2_WERT",
         "unit": "-",
         "argument": "JA;ILAG2",
@@ -24785,10 +24899,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 15 2 1 0 0 0.0078125 0"
+        "line": "value 28 16 2 1 0 0 0.0078125 0"
       },
       "36": {
-        "job": 16,
+        "job": 17,
         "key": "STAT_UBATT_WERT",
         "unit": "V",
         "argument": "JA;IUBAT",
@@ -24827,7 +24941,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 16 2 2 0 0 0.0149999996647239 0"
+        "line": "value 36 17 2 2 0 0 0.0149999996647239 0"
       }
     }
   },
@@ -27408,8 +27522,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "3": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "JA;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 2 1 0 1 8 0"
+      },
+      "3": {
+        "job": 2,
         "key": "STAT_0X4815_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x4815_WERT",
@@ -27448,10 +27604,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 1 2 2 0 0 0.125 0"
+        "line": "value 3 2 2 2 0 0 0.125 0"
       },
       "6": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_0X5AB0_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x5AB0_WERT",
@@ -27490,10 +27646,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 6 2 2 2 0 0 0.125 0"
+        "line": "value 6 3 2 2 0 0 0.125 0"
       },
       "7": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_0X481A_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x481A_WERT",
@@ -27528,10 +27684,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 7 3 2 2 0 0 0.00530672168731689 0"
+        "line": "value 7 4 2 2 0 0 0.00530672168731689 0"
       },
       "8": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_0X4840_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x4840_WERT",
@@ -27566,10 +27722,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 8 4 2 2 0 0 0.00530672168731689 0"
+        "line": "value 8 5 2 2 0 0 0.00530672168731689 0"
       },
       "19": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "JA;IFPWG",
@@ -27608,10 +27764,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 5 2 1 0 0 0.390625 0"
+        "line": "value 19 6 2 1 0 0 0.390625 0"
       },
       "29": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_0X4820_WERT",
         "unit": "\u00b0TPS",
         "argument": "JA;STAT_0x4820_WERT",
@@ -27645,15 +27801,15 @@
             478.02188065834343
           ],
           [
-            2742,
-            20.000549275428057
+            2468,
+            18.001953177154064
           ]
         ],
-        "factor": 1,
-        "line": "value 29 6 2 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 7 2 2 0 0 0.00810460704896185 0"
       },
       "30": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_0X5AAB_WERT",
         "unit": "%",
         "argument": "JA;STAT_0x5AAB_WERT",
@@ -27692,10 +27848,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 30 7 2 2 0 0 0.00152587890625 0"
+        "line": "value 30 8 2 2 0 0 0.00152587890625 0"
       },
       "31": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_0X5A2E_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x5A2E_WERT",
@@ -27734,10 +27890,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 31 8 2 2 0 0 0.00265336084365845 0"
+        "line": "value 31 9 2 2 0 0 0.00265336084365845 0"
       },
       "38": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_0X58AC_WERT",
         "unit": "\u00b0C",
         "argument": "JA;STAT_0x58AC_WERT",
@@ -27776,10 +27932,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 9 2 1 0 1 1 0"
+        "line": "value 38 10 2 1 0 1 1 0"
       },
       "40": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_0X586F_WERT",
         "unit": "hPa",
         "argument": "JA;STAT_0x586F_WERT",
@@ -27818,10 +27974,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 40 10 2 1 0 0 0.032 0"
+        "line": "value 40 11 2 1 0 0 0.032 0"
       },
       "4": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_UMGEBUNGSDRUCK_WERT",
         "unit": "hPa",
         "argument": "JA;IPUMG",
@@ -27860,10 +28016,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 11 2 2 0 0 0.0829175263643265 0"
+        "line": "value 4 12 2 2 0 0 0.0829175263643265 0"
       },
       "2": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0 C",
         "argument": "JA;ITOEL",
@@ -27902,10 +28058,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 12 2 2 0 1 0.100000001490116 0"
+        "line": "value 2 13 2 2 0 1 0.100000001490116 0"
       },
       "26": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_ZUENDZEITPUNKT_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "JA;IZZY1",
@@ -27944,10 +28100,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 13 2 1 0 0 0.5 -64"
+        "line": "value 26 14 2 1 0 0 0.5 -64"
       },
       "27": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_LAMBDA_ISTWERT_GRUPPE1_WERT",
         "unit": "-",
         "argument": "JA;ILAG1",
@@ -27986,10 +28142,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 14 2 1 0 0 0.0078125 0"
+        "line": "value 27 15 2 1 0 0 0.0078125 0"
       },
       "28": {
-        "job": 15,
+        "job": 16,
         "key": "STAT_LAMBDA_ISTWERT_GRUPPE2_WERT",
         "unit": "-",
         "argument": "JA;ILAG2",
@@ -28028,10 +28184,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 15 2 1 0 0 0.0078125 0"
+        "line": "value 28 16 2 1 0 0 0.0078125 0"
       },
       "36": {
-        "job": 16,
+        "job": 17,
         "key": "STAT_UBATT_WERT",
         "unit": "V",
         "argument": "JA;IUBAT",
@@ -28070,7 +28226,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 16 2 2 0 0 0.0149999996647239 0"
+        "line": "value 36 17 2 2 0 0 0.0149999996647239 0"
       }
     }
   },
@@ -34614,12 +34770,12 @@
             478.02188065834366
           ],
           [
-            2742,
-            20.000549275428067
+            2468,
+            18.00195317715407
           ]
         ],
-        "factor": 1,
-        "line": "value 29 9 2 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 9 2 2 0 0 0.00810460704896186 0"
       },
       "5": {
         "job": 10,
@@ -34746,6 +34902,36 @@
         ],
         "factor": 1,
         "line": "value 36 12 2 2 0 0 0.0149999996647239 0"
+      },
+      "41": {
+        "job": 13,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "58CC",
+        "samples": [
+          [
+            0,
+            0.0
+          ],
+          [
+            1,
+            8.0
+          ],
+          [
+            5,
+            40.0
+          ],
+          [
+            251,
+            -40.0
+          ],
+          [
+            255,
+            -8.0
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 13 2 1 0 1 8 0"
       }
     }
   },
@@ -49698,8 +49884,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "3": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "3;JA;ARG;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 3 1 0 1 8 0"
+      },
+      "3": {
+        "job": 2,
         "key": "STAT_0X4815_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4815_WERT",
@@ -49738,10 +49966,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 1 3 2 0 0 0.125 0"
+        "line": "value 3 2 3 2 0 0 0.125 0"
       },
       "7": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_0X481A_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x481A_WERT",
@@ -49776,10 +50004,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 7 2 3 2 0 0 0.00530672168731689 0"
+        "line": "value 7 3 3 2 0 0 0.00530672168731689 0"
       },
       "8": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_0X4840_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4840_WERT",
@@ -49814,10 +50042,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 8 3 3 2 0 0 0.00530672168731689 0"
+        "line": "value 8 4 3 2 0 0 0.00530672168731689 0"
       },
       "19": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;IFPWG",
@@ -49856,10 +50084,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 4 3 1 0 0 0.390625 0"
+        "line": "value 19 5 3 1 0 0 0.390625 0"
       },
       "29": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_0X4820_WERT",
         "unit": "\u00b0TPS",
         "argument": "3;JA;ARG;STAT_0x4820_WERT",
@@ -49893,15 +50121,15 @@
             478.02188065834343
           ],
           [
-            2742,
-            20.000549275428057
+            2468,
+            18.001953177154064
           ]
         ],
-        "factor": 1,
-        "line": "value 29 5 3 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 6 3 2 0 0 0.00810460704896185 0"
       },
       "30": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_0X4AAB_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;STAT_0x4AAB_WERT",
@@ -49940,10 +50168,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 30 6 3 2 0 0 0.00152587890625 0"
+        "line": "value 30 7 3 2 0 0 0.00152587890625 0"
       },
       "31": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_0X4A2E_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A2E_WERT",
@@ -49982,10 +50210,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 31 7 3 2 0 0 0.00265336084365845 0"
+        "line": "value 31 8 3 2 0 0 0.00265336084365845 0"
       },
       "38": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_0X58AC_WERT",
         "unit": "\u00b0C",
         "argument": "3;JA;ARG;STAT_0x58AC_WERT",
@@ -50024,10 +50252,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 8 3 1 0 1 1 0"
+        "line": "value 38 9 3 1 0 1 1 0"
       },
       "4": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_UMGEBUNGSDRUCK_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;IPUMG",
@@ -50066,10 +50294,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 9 3 2 0 0 0.0829175263643265 0"
+        "line": "value 4 10 3 2 0 0 0.0829175263643265 0"
       },
       "2": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0 C",
         "argument": "3;JA;ARG;ITOEL",
@@ -50108,10 +50336,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 10 3 2 0 1 0.100000001490116 0"
+        "line": "value 2 11 3 2 0 1 0.100000001490116 0"
       },
       "26": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_ZUENDWINKEL_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "3;JA;ARG;IZWZ1",
@@ -50150,10 +50378,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 11 3 1 0 0 0.375 -35.6249989382923"
+        "line": "value 26 12 3 1 0 0 0.375 -35.6249989382923"
       },
       "27": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_LAMBDA_BANK1_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB1",
@@ -50192,10 +50420,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 12 3 2 0 0 0.0009765625 0"
+        "line": "value 27 13 3 2 0 0 0.0009765625 0"
       },
       "28": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_LAMBDA_BANK2_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB2",
@@ -50234,10 +50462,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 13 3 2 0 0 0.0009765625 0"
+        "line": "value 28 14 3 2 0 0 0.0009765625 0"
       },
       "36": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_UBATT_WERT",
         "unit": "V",
         "argument": "3;JA;ARG;IUBAT",
@@ -50276,7 +50504,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 14 3 2 0 0 0.0149999996647239 0"
+        "line": "value 36 15 3 2 0 0 0.0149999996647239 0"
       }
     }
   },
@@ -51875,8 +52103,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "3": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "3;JA;ARG;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 3 1 0 1 8 0"
+      },
+      "3": {
+        "job": 2,
         "key": "STAT_0X4A2D_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A2D_WERT",
@@ -51915,10 +52185,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 1 3 2 0 0 0.0390625 0"
+        "line": "value 3 2 3 2 0 0 0.0390625 0"
       },
       "6": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_0X4AB0_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4AB0_WERT",
@@ -51957,10 +52227,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 6 2 3 2 0 0 0.0390625 0"
+        "line": "value 6 3 3 2 0 0 0.0390625 0"
       },
       "7": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_0X4A2F_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A2F_WERT",
@@ -51995,10 +52265,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 7 3 3 2 0 0 0.00530672168731689 0"
+        "line": "value 7 4 3 2 0 0 0.00530672168731689 0"
       },
       "19": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;IFPWG",
@@ -52037,10 +52307,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 4 3 1 0 0 0.390625 0"
+        "line": "value 19 5 3 1 0 0 0.390625 0"
       },
       "30": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_0X4AAB_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;STAT_0x4AAB_WERT",
@@ -52079,10 +52349,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 30 5 3 2 0 0 0.00152587890625 0"
+        "line": "value 30 6 3 2 0 0 0.00152587890625 0"
       },
       "31": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_0X4A2E_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A2E_WERT",
@@ -52121,10 +52391,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 31 6 3 2 0 0 0.00265336084365845 0"
+        "line": "value 31 7 3 2 0 0 0.00265336084365845 0"
       },
       "38": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_0X58A0_WERT",
         "unit": "\u00b0C",
         "argument": "3;JA;ARG;STAT_0x58A0_WERT",
@@ -52163,10 +52433,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 7 3 1 0 1 1 0"
+        "line": "value 38 8 3 1 0 1 1 0"
       },
       "40": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_0X4A25_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A25_WERT",
@@ -52205,10 +52475,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 40 8 3 2 0 1 0.001 0"
+        "line": "value 40 9 3 2 0 1 0.001 0"
       },
       "4": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_UMGEBUNGSDRUCK_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;IPUMG",
@@ -52247,10 +52517,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 9 3 2 0 0 0.0829175263643265 0"
+        "line": "value 4 10 3 2 0 0 0.0829175263643265 0"
       },
       "2": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0 C",
         "argument": "3;JA;ARG;ITOEL",
@@ -52289,10 +52559,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 10 3 2 0 1 0.100000001490116 0"
+        "line": "value 2 11 3 2 0 1 0.100000001490116 0"
       },
       "29": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_DROSSELKLAPPENWINKEL_WERT",
         "unit": "\u00b0TPS",
         "argument": "3;JA;ARG;IWDKL",
@@ -52326,15 +52596,15 @@
             478.02188065834343
           ],
           [
-            2742,
-            20.000549275428057
+            2468,
+            18.001953177154064
           ]
         ],
-        "factor": 1,
-        "line": "value 29 11 3 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 12 3 2 0 0 0.00810460704896185 0"
       },
       "26": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_ZUENDWINKEL_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "3;JA;ARG;IZWZ1",
@@ -52373,10 +52643,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 12 3 1 0 0 0.375 -35.6249989382923"
+        "line": "value 26 13 3 1 0 0 0.375 -35.6249989382923"
       },
       "27": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_LAMBDA_BANK1_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB1",
@@ -52415,10 +52685,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 13 3 2 0 0 0.0009765625 0"
+        "line": "value 27 14 3 2 0 0 0.0009765625 0"
       },
       "28": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_LAMBDA_BANK2_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB2",
@@ -52457,10 +52727,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 14 3 2 0 0 0.0009765625 0"
+        "line": "value 28 15 3 2 0 0 0.0009765625 0"
       },
       "36": {
-        "job": 15,
+        "job": 16,
         "key": "STAT_UBATT_AD_WANDLER_WERT",
         "unit": "V",
         "argument": "3;JA;ARG;IUADW",
@@ -52499,7 +52769,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 15 3 2 0 0 0.0280601158738136 0"
+        "line": "value 36 16 3 2 0 0 0.0280601158738136 0"
       }
     }
   },
@@ -52727,8 +52997,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "3": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "3;JA;ARG;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 3 1 0 1 8 0"
+      },
+      "3": {
+        "job": 2,
         "key": "STAT_0X4A2D_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A2D_WERT",
@@ -52767,10 +53079,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 1 3 2 0 0 0.125 0"
+        "line": "value 3 2 3 2 0 0 0.125 0"
       },
       "6": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_0X4AB0_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4AB0_WERT",
@@ -52809,10 +53121,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 6 2 3 2 0 0 0.125 0"
+        "line": "value 6 3 3 2 0 0 0.125 0"
       },
       "7": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_0X4A2F_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A2F_WERT",
@@ -52847,10 +53159,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 7 3 3 2 0 0 0.00530672168731689 0"
+        "line": "value 7 4 3 2 0 0 0.00530672168731689 0"
       },
       "8": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_0X4840_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4840_WERT",
@@ -52885,10 +53197,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 8 4 3 2 0 0 0.00530672168731689 0"
+        "line": "value 8 5 3 2 0 0 0.00530672168731689 0"
       },
       "19": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;IFPWG",
@@ -52927,10 +53239,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 5 3 1 0 0 0.390625 0"
+        "line": "value 19 6 3 1 0 0 0.390625 0"
       },
       "29": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_0X5858_WERT",
         "unit": "\u00b0TPS",
         "argument": "3;JA;ARG;STAT_0x5858_WERT",
@@ -52964,15 +53276,15 @@
             119.04046833515167
           ],
           [
-            43,
-            20.073490738868713
+            39,
+            18.206189274787903
           ]
         ],
-        "factor": 1,
-        "line": "value 29 6 3 1 0 0 0.466825366020203 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 7 3 1 0 0 0.518694851133559 0"
       },
       "30": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_0X4AAB_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;STAT_0x4AAB_WERT",
@@ -53011,10 +53323,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 30 7 3 2 0 0 0.00152587890625 0"
+        "line": "value 30 8 3 2 0 0 0.00152587890625 0"
       },
       "31": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_0X4A2E_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A2E_WERT",
@@ -53053,10 +53365,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 31 8 3 2 0 0 0.00265336084365845 0"
+        "line": "value 31 9 3 2 0 0 0.00265336084365845 0"
       },
       "38": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_0X58A0_WERT",
         "unit": "\u00b0C",
         "argument": "3;JA;ARG;STAT_0x58A0_WERT",
@@ -53095,10 +53407,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 9 3 1 0 1 1 0"
+        "line": "value 38 10 3 1 0 1 1 0"
       },
       "4": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_UMGEBUNGSDRUCK_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;IPUMG",
@@ -53137,10 +53449,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 10 3 2 0 0 0.0829175263643265 0"
+        "line": "value 4 11 3 2 0 0 0.0829175263643265 0"
       },
       "2": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0 C",
         "argument": "3;JA;ARG;ITOEL",
@@ -53179,10 +53491,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 11 3 2 0 1 0.100000001490116 0"
+        "line": "value 2 12 3 2 0 1 0.100000001490116 0"
       },
       "26": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_ZUENDWINKEL_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "3;JA;ARG;IZWZ1",
@@ -53221,10 +53533,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 12 3 1 0 0 0.375 -35.6249989382923"
+        "line": "value 26 13 3 1 0 0 0.375 -35.6249989382923"
       },
       "27": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_LAMBDA_BANK1_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB1",
@@ -53263,10 +53575,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 13 3 2 0 0 0.0009765625 0"
+        "line": "value 27 14 3 2 0 0 0.0009765625 0"
       },
       "28": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_LAMBDA_BANK2_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB2",
@@ -53305,10 +53617,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 14 3 2 0 0 0.0009765625 0"
+        "line": "value 28 15 3 2 0 0 0.0009765625 0"
       },
       "36": {
-        "job": 15,
+        "job": 16,
         "key": "STAT_UBATT_AD_WANDLER_WERT",
         "unit": "V",
         "argument": "3;JA;ARG;IUADW",
@@ -53347,7 +53659,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 15 3 2 0 0 0.0280601158738136 0"
+        "line": "value 36 16 3 2 0 0 0.0280601158738136 0"
       }
     }
   },
@@ -53575,8 +53887,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "19": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "3;JA;ARG;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 3 1 0 1 8 0"
+      },
+      "19": {
+        "job": 2,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;IFPWG",
@@ -53615,10 +53969,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 1 3 1 0 0 0.390625 0"
+        "line": "value 19 2 3 1 0 0 0.390625 0"
       },
       "38": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_0X58A0_WERT",
         "unit": "\u00b0C",
         "argument": "3;JA;ARG;STAT_0x58A0_WERT",
@@ -53657,10 +54011,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 2 3 1 0 1 1 0"
+        "line": "value 38 3 3 1 0 1 1 0"
       },
       "40": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_0X4A25_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A25_WERT",
@@ -53699,10 +54053,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 40 3 3 2 0 1 0.001 0"
+        "line": "value 40 4 3 2 0 1 0.001 0"
       },
       "4": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_UMGEBUNGSDRUCK_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;IPUMG",
@@ -53741,10 +54095,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 4 3 2 0 0 0.0829175263643265 0"
+        "line": "value 4 5 3 2 0 0 0.0829175263643265 0"
       },
       "3": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_SAUGROHRDRUCK_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;IPSAU",
@@ -53783,10 +54137,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 5 3 2 0 0 0.0829175263643265 0"
+        "line": "value 3 6 3 2 0 0 0.0829175263643265 0"
       },
       "2": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0 C",
         "argument": "3;JA;ARG;ITOEL",
@@ -53825,10 +54179,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 6 3 2 0 1 0.100000001490116 0"
+        "line": "value 2 7 3 2 0 1 0.100000001490116 0"
       },
       "29": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_DROSSELKLAPPENWINKEL_WERT",
         "unit": "\u00b0TPS",
         "argument": "3;JA;ARG;IWDKL",
@@ -53862,15 +54216,15 @@
             478.02188065834343
           ],
           [
-            2742,
-            20.000549275428057
+            2468,
+            18.001953177154064
           ]
         ],
-        "factor": 1,
-        "line": "value 29 7 3 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 8 3 2 0 0 0.00810460704896185 0"
       },
       "26": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_ZUENDWINKEL_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "3;JA;ARG;IZWZ1",
@@ -53909,10 +54263,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 8 3 1 0 0 0.375 -35.6249989382923"
+        "line": "value 26 9 3 1 0 0 0.375 -35.6249989382923"
       },
       "27": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_LAMBDA_BANK1_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB1",
@@ -53951,10 +54305,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 9 3 2 0 0 0.0009765625 0"
+        "line": "value 27 10 3 2 0 0 0.0009765625 0"
       },
       "28": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_LAMBDA_BANK2_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB2",
@@ -53993,10 +54347,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 10 3 2 0 0 0.0009765625 0"
+        "line": "value 28 11 3 2 0 0 0.0009765625 0"
       },
       "36": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_UBATT_AD_WANDLER_WERT",
         "unit": "V",
         "argument": "3;JA;ARG;IUADW",
@@ -54035,7 +54389,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 11 3 2 0 0 0.0268817190080881 0"
+        "line": "value 36 12 3 2 0 0 0.0268817190080881 0"
       }
     }
   },
@@ -56127,8 +56481,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "3": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "3;JA;ARG;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 3 1 0 1 8 0"
+      },
+      "3": {
+        "job": 2,
         "key": "STAT_0X4A2D_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A2D_WERT",
@@ -56167,10 +56563,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 1 3 2 0 0 0.125 0"
+        "line": "value 3 2 3 2 0 0 0.125 0"
       },
       "6": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_0X4AB0_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4AB0_WERT",
@@ -56209,10 +56605,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 6 2 3 2 0 0 0.125 0"
+        "line": "value 6 3 3 2 0 0 0.125 0"
       },
       "7": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_0X4A2F_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A2F_WERT",
@@ -56247,10 +56643,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 7 3 3 2 0 0 0.00530672168731689 0"
+        "line": "value 7 4 3 2 0 0 0.00530672168731689 0"
       },
       "8": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_0X4840_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4840_WERT",
@@ -56285,10 +56681,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 8 4 3 2 0 0 0.00530672168731689 0"
+        "line": "value 8 5 3 2 0 0 0.00530672168731689 0"
       },
       "19": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;IFPWG",
@@ -56327,10 +56723,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 5 3 1 0 0 0.390625 0"
+        "line": "value 19 6 3 1 0 0 0.390625 0"
       },
       "29": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_0X5858_WERT",
         "unit": "\u00b0TPS",
         "argument": "3;JA;ARG;STAT_0x5858_WERT",
@@ -56364,15 +56760,15 @@
             119.04046833515167
           ],
           [
-            43,
-            20.073490738868713
+            39,
+            18.206189274787903
           ]
         ],
-        "factor": 1,
-        "line": "value 29 6 3 1 0 0 0.466825366020203 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 7 3 1 0 0 0.518694851133559 0"
       },
       "30": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_0X4AAB_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;STAT_0x4AAB_WERT",
@@ -56411,10 +56807,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 30 7 3 2 0 0 0.00152587890625 0"
+        "line": "value 30 8 3 2 0 0 0.00152587890625 0"
       },
       "31": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_0X4A2E_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4A2E_WERT",
@@ -56453,10 +56849,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 31 8 3 2 0 0 0.00265336084365845 0"
+        "line": "value 31 9 3 2 0 0 0.00265336084365845 0"
       },
       "38": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_0X58A0_WERT",
         "unit": "\u00b0C",
         "argument": "3;JA;ARG;STAT_0x58A0_WERT",
@@ -56495,10 +56891,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 9 3 1 0 1 1 0"
+        "line": "value 38 10 3 1 0 1 1 0"
       },
       "4": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_UMGEBUNGSDRUCK_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;IPUMG",
@@ -56537,10 +56933,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 10 3 2 0 0 0.0829175263643265 0"
+        "line": "value 4 11 3 2 0 0 0.0829175263643265 0"
       },
       "2": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0 C",
         "argument": "3;JA;ARG;ITOEL",
@@ -56579,10 +56975,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 11 3 2 0 1 0.100000001490116 0"
+        "line": "value 2 12 3 2 0 1 0.100000001490116 0"
       },
       "26": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_ZUENDWINKEL_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "3;JA;ARG;IZWZ1",
@@ -56621,10 +57017,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 12 3 1 0 0 0.375 -35.6249989382923"
+        "line": "value 26 13 3 1 0 0 0.375 -35.6249989382923"
       },
       "27": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_LAMBDA_BANK1_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB1",
@@ -56663,10 +57059,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 13 3 2 0 0 0.0009765625 0"
+        "line": "value 27 14 3 2 0 0 0.0009765625 0"
       },
       "28": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_LAMBDA_BANK2_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB2",
@@ -56705,10 +57101,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 14 3 2 0 0 0.0009765625 0"
+        "line": "value 28 15 3 2 0 0 0.0009765625 0"
       },
       "36": {
-        "job": 15,
+        "job": 16,
         "key": "STAT_UBATT_AD_WANDLER_WERT",
         "unit": "V",
         "argument": "3;JA;ARG;IUADW",
@@ -56747,7 +57143,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 15 3 2 0 0 0.0280601158738136 0"
+        "line": "value 36 16 3 2 0 0 0.0280601158738136 0"
       }
     }
   },
@@ -57907,8 +58303,50 @@
         "factor": 1,
         "line": "value 5 0 25 2 0 1 0.03125 0"
       },
-      "3": {
+      "41": {
         "job": 1,
+        "key": "STAT_0X58CC_WERT",
+        "unit": "Nm",
+        "argument": "3;JA;ARG;STAT_0x58CC_WERT",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            42,
+            336
+          ],
+          [
+            127,
+            1016
+          ],
+          [
+            128,
+            -1024
+          ],
+          [
+            170,
+            -688
+          ],
+          [
+            255,
+            -8
+          ],
+          [
+            251,
+            -40
+          ]
+        ],
+        "factor": 1,
+        "line": "value 41 1 3 1 0 1 8 0"
+      },
+      "3": {
+        "job": 2,
         "key": "STAT_0X4815_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4815_WERT",
@@ -57947,10 +58385,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 1 3 2 0 0 0.125 0"
+        "line": "value 3 2 3 2 0 0 0.125 0"
       },
       "7": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_0X481A_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x481A_WERT",
@@ -57985,10 +58423,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 7 2 3 2 0 0 0.00530672168731689 0"
+        "line": "value 7 3 3 2 0 0 0.00530672168731689 0"
       },
       "8": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_0X4840_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x4840_WERT",
@@ -58023,10 +58461,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 8 3 3 2 0 0 0.00530672168731689 0"
+        "line": "value 8 4 3 2 0 0 0.00530672168731689 0"
       },
       "19": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;IFPWG",
@@ -58065,10 +58503,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 4 3 1 0 0 0.390625 0"
+        "line": "value 19 5 3 1 0 0 0.390625 0"
       },
       "29": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_0X4820_WERT",
         "unit": "\u00b0TPS",
         "argument": "3;JA;ARG;STAT_0x4820_WERT",
@@ -58102,15 +58540,15 @@
             478.02188065834343
           ],
           [
-            2742,
-            20.000549275428057
+            2468,
+            18.001953177154064
           ]
         ],
-        "factor": 1,
-        "line": "value 29 5 3 2 0 0 0.00729414634406567 0"
+        "factor": 1.1111111111111112,
+        "line": "value 29 6 3 2 0 0 0.00810460704896185 0"
       },
       "30": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_0X4AAB_WERT",
         "unit": "%",
         "argument": "3;JA;ARG;STAT_0x4AAB_WERT",
@@ -58149,10 +58587,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 30 6 3 2 0 0 0.00152587890625 0"
+        "line": "value 30 7 3 2 0 0 0.00152587890625 0"
       },
       "31": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_0X5A2E_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;STAT_0x5A2E_WERT",
@@ -58191,10 +58629,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 31 7 3 2 0 0 0.00265336084365845 0"
+        "line": "value 31 8 3 2 0 0 0.00265336084365845 0"
       },
       "38": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_0X58AC_WERT",
         "unit": "\u00b0C",
         "argument": "3;JA;ARG;STAT_0x58AC_WERT",
@@ -58233,10 +58671,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 8 3 1 0 1 1 0"
+        "line": "value 38 9 3 1 0 1 1 0"
       },
       "4": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_UMGEBUNGSDRUCK_WERT",
         "unit": "hPa",
         "argument": "3;JA;ARG;IPUMG",
@@ -58275,10 +58713,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 9 3 2 0 0 0.0829175263643265 0"
+        "line": "value 4 10 3 2 0 0 0.0829175263643265 0"
       },
       "2": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_OELTEMPERATUR_WERT",
         "unit": "\u00b0 C",
         "argument": "3;JA;ARG;ITOEL",
@@ -58317,10 +58755,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 10 3 2 0 1 0.100000001490116 0"
+        "line": "value 2 11 3 2 0 1 0.100000001490116 0"
       },
       "26": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_ZUENDWINKEL_ZYL1_WERT",
         "unit": "\u00b0CRK",
         "argument": "3;JA;ARG;IZWZ1",
@@ -58359,10 +58797,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 26 11 3 1 0 0 0.375 -35.6249989382923"
+        "line": "value 26 12 3 1 0 0 0.375 -35.6249989382923"
       },
       "27": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_LAMBDA_BANK1_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB1",
@@ -58401,10 +58839,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 12 3 2 0 0 0.0009765625 0"
+        "line": "value 27 13 3 2 0 0 0.0009765625 0"
       },
       "28": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_LAMBDA_BANK2_WERT",
         "unit": "-",
         "argument": "3;JA;ARG;ILAB2",
@@ -58443,10 +58881,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 28 13 3 2 0 0 0.0009765625 0"
+        "line": "value 28 14 3 2 0 0 0.0009765625 0"
       },
       "36": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_UBATT_WERT",
         "unit": "V",
         "argument": "3;JA;ARG;IUBAT",
@@ -58485,7 +58923,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 14 3 2 0 0 0.0149999996647239 0"
+        "line": "value 36 15 3 2 0 0 0.0149999996647239 0"
       }
     }
   },
@@ -58535,8 +58973,50 @@
       }
     ],
     "signals": {
-      "40": {
+      "42": {
         "job": 0,
+        "key": "STAT_EPM_NUMCYL_WERT",
+        "unit": "-",
+        "argument": "LABEL;Epm_numCyl",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            127,
+            127
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            255,
+            255
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "factor": 1,
+        "line": "value 42 0 3 1 0 0 1 0"
+      },
+      "40": {
+        "job": 1,
         "key": "STAT_OIL_PPSWMP_WERT",
         "unit": "hPa",
         "argument": "LABEL;Oil_pPSwmp",
@@ -58575,10 +59055,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 40 0 3 2 0 0 0.001 0"
+        "line": "value 40 1 3 2 0 0 0.001 0"
       },
       "37": {
-        "job": 1,
+        "job": 2,
         "key": "STAT_BATTERIESTROM_IBS_WERT",
         "unit": "A",
         "argument": "LABEL;I_batt",
@@ -58617,10 +59097,10 @@
           ]
         ],
         "factor": -1,
-        "line": "value 37 1 3 2 0 0 -0.08 200"
+        "line": "value 37 2 3 2 0 0 -0.08 200"
       },
       "38": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_BATTERIETEMPERATUR_IBS_WERT",
         "unit": "degC",
         "argument": "LABEL;T_batt",
@@ -58659,10 +59139,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 2 3 2 0 0 0.009237 -50"
+        "line": "value 38 3 3 2 0 0 0.009237 -50"
       },
       "39": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_SOLLWERT_GENERATORSPANNUNG_WERT",
         "unit": "V",
         "argument": "LABEL;U_gen",
@@ -58701,10 +59181,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 39 3 3 2 0 0 0.1 0"
+        "line": "value 39 4 3 2 0 0 0.1 0"
       },
       "0": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_MOTORDREHZAHL_WERT",
         "unit": "rpm",
         "argument": "",
@@ -58743,10 +59223,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 0 4 3 2 0 0 0.5 0"
+        "line": "value 0 5 3 2 0 0 0.5 0"
       },
       "1": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_KUEHLMITTELTEMPERATUR_WERT",
         "unit": "degC",
         "argument": "",
@@ -58785,10 +59265,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 1 5 3 1 0 0 1 -40"
+        "line": "value 1 6 3 1 0 0 1 -40"
       },
       "2": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_TOEL_WERT",
         "unit": "degC",
         "argument": "LABEL;Toel",
@@ -58827,10 +59307,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 6 3 2 0 0 0.005417 -100"
+        "line": "value 2 7 3 2 0 0 0.005417 -100"
       },
       "3": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_LADEDRUCK_IST_WERT",
         "unit": "hPa",
         "argument": "",
@@ -58869,10 +59349,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 7 3 2 0 0 0.091554 0"
+        "line": "value 3 8 3 2 0 0 0.091554 0"
       },
       "4": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_ATMOSPHAERENDRUCK_WERT",
         "unit": "hPa",
         "argument": "",
@@ -58911,10 +59391,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 8 3 2 0 0 0.030518 0"
+        "line": "value 4 9 3 2 0 0 0.030518 0"
       },
       "6": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_LADEDRUCK_SOLL_WERT",
         "unit": "hPa",
         "argument": "",
@@ -58953,10 +59433,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 6 9 3 2 0 0 0.091554 0"
+        "line": "value 6 10 3 2 0 0 0.091554 0"
       },
       "7": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_RAILDRUCK_IST_WERT",
         "unit": "bar",
         "argument": "",
@@ -58995,10 +59475,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 7 10 3 2 0 0 0.045777 0"
+        "line": "value 7 11 3 2 0 0 0.045777 0"
       },
       "8": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_RAILDRUCK_SOLL_WERT",
         "unit": "bar",
         "argument": "",
@@ -59037,10 +59517,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 8 11 3 2 0 0 0.045777 0"
+        "line": "value 8 12 3 2 0 0 0.045777 0"
       },
       "9": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_ANSAUGLUFTTEMPERATUR_WERT",
         "unit": "degC",
         "argument": "",
@@ -59079,10 +59559,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 9 12 3 2 0 0 0.01 -50"
+        "line": "value 9 13 3 2 0 0 0.01 -50"
       },
       "10": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_LMM_MASSE_WERT",
         "unit": "g/s",
         "argument": "",
@@ -59121,10 +59601,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 10 13 3 2 0 0 0.01 0"
+        "line": "value 10 14 3 2 0 0 0.01 0"
       },
       "12": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_ABGASTEMPERATUR_KAT_WERT",
         "unit": "degC",
         "argument": "",
@@ -59163,10 +59643,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 12 14 3 2 0 0 0.031281 -50"
+        "line": "value 12 15 3 2 0 0 0.031281 -50"
       },
       "13": {
-        "job": 15,
+        "job": 16,
         "key": "STAT_ABGASTEMPERATUR_CSF_WERT",
         "unit": "degC",
         "argument": "",
@@ -59205,10 +59685,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 13 15 3 2 0 0 0.031281 -50"
+        "line": "value 13 16 3 2 0 0 0.031281 -50"
       },
       "17": {
-        "job": 16,
+        "job": 17,
         "key": "STAT_REGENERATION_LAEUFT_WERT",
         "unit": "boolean",
         "argument": "",
@@ -59216,10 +59696,10 @@
           0,
           1
         ],
-        "line": "bit 17 16 7 1 02"
+        "line": "bit 17 17 7 1 02"
       },
       "19": {
-        "job": 17,
+        "job": 18,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "LABEL;APP_rFlt_mp",
@@ -59258,10 +59738,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 17 3 2 0 0 0.001526 0"
+        "line": "value 19 18 3 2 0 0 0.001526 0"
       },
       "16": {
-        "job": 18,
+        "job": 19,
         "key": "STAT_OELASCHENMASSE_WERT",
         "unit": "g",
         "argument": "LABEL;PFltLd_mAshOilEG",
@@ -59300,10 +59780,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 16 18 3 2 0 0 0.015259 0"
+        "line": "value 16 19 3 2 0 0 0.015259 0"
       },
       "15": {
-        "job": 19,
+        "job": 20,
         "key": "STAT_RUSSMASSE_IM_PARTIKELFILTER_WERT",
         "unit": "g",
         "argument": "LABEL;PFltLd_mSot",
@@ -59342,10 +59822,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 15 19 3 2 0 0 0.015259 0"
+        "line": "value 15 20 3 2 0 0 0.015259 0"
       },
       "18": {
-        "job": 20,
+        "job": 21,
         "key": "STAT_STRECKE_SEIT_ERFOLGREICHER_REGENERATION_WERT",
         "unit": "m",
         "argument": "LABEL;PFltRgn_lSnceRgn",
@@ -59384,10 +59864,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 18 20 3 4 0 0 0.001 0"
+        "line": "value 18 21 3 4 0 0 0.001 0"
       },
       "35": {
-        "job": 21,
+        "job": 22,
         "key": "STAT_EXH_PPFLTDIFF_WERT",
         "unit": "hPa",
         "argument": "LABEL;Exh_pPFltDiff",
@@ -59426,10 +59906,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 35 21 3 2 0 0 0.045777 -1000"
+        "line": "value 35 22 3 2 0 0 0.045777 -1000"
       },
       "14": {
-        "job": 22,
+        "job": 23,
         "key": "STAT_DIFFERENZDRUCK_UEBER_PARTIKELFILTER_WERT",
         "unit": "hPa",
         "argument": "LABEL;Exh_pAdapPPFltDiff",
@@ -59468,10 +59948,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 14 22 3 2 0 0 0.045777 -1000"
+        "line": "value 14 23 3 2 0 0 0.045777 -1000"
       },
       "34": {
-        "job": 23,
+        "job": 24,
         "key": "STAT_EXH_PFLTPPFLTDIFF_WERT",
         "unit": "hPa",
         "argument": "LABEL;Exh_pFltPPFltDiff",
@@ -59510,10 +59990,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 34 23 3 2 0 0 0.045777 -1000"
+        "line": "value 34 24 3 2 0 0 0.045777 -1000"
       },
       "11": {
-        "job": 24,
+        "job": 25,
         "key": "STAT_EINSPRITZMENGE_AKTUELL_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;InjCtl_qCurr",
@@ -59552,10 +60032,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 11 24 3 2 0 0 0.003052 -100"
+        "line": "value 11 25 3 2 0 0 0.003052 -100"
       },
       "5": {
-        "job": 25,
+        "job": 26,
         "key": "STAT_MOTORMOMENT_AKTUELL_WERT",
         "unit": "Nm",
         "argument": "LABEL;ActMod_trq",
@@ -59594,10 +60074,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 5 25 3 2 0 0 0.114443 -2500"
+        "line": "value 5 26 3 2 0 0 0.114443 -2500"
       },
       "20": {
-        "job": 26,
+        "job": 27,
         "key": "STAT_FBC_QDVTCYLPHYS_0_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_0",
@@ -59636,10 +60116,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 20 26 3 2 0 0 0.003052 -100"
+        "line": "value 20 27 3 2 0 0 0.003052 -100"
       },
       "21": {
-        "job": 27,
+        "job": 28,
         "key": "STAT_FBC_QDVTCYLPHYS_1_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_1",
@@ -59678,10 +60158,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 21 27 3 2 0 0 0.003052 -100"
+        "line": "value 21 28 3 2 0 0 0.003052 -100"
       },
       "22": {
-        "job": 28,
+        "job": 29,
         "key": "STAT_FBC_QDVTCYLPHYS_2_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_2",
@@ -59720,10 +60200,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 22 28 3 2 0 0 0.003052 -100"
+        "line": "value 22 29 3 2 0 0 0.003052 -100"
       },
       "23": {
-        "job": 29,
+        "job": 30,
         "key": "STAT_FBC_QDVTCYLPHYS_3_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_3",
@@ -59762,10 +60242,94 @@
           ]
         ],
         "factor": 1,
-        "line": "value 23 29 3 2 0 0 0.003052 -100"
+        "line": "value 23 30 3 2 0 0 0.003052 -100"
+      },
+      "24": {
+        "job": 31,
+        "key": "STAT_FBC_QDVTCYLPHYS_4_WERT",
+        "unit": "mg/hub",
+        "argument": "LABEL;FBC_qDvtCylPhys_4",
+        "samples": [
+          [
+            0,
+            -100
+          ],
+          [
+            1,
+            -99.996948
+          ],
+          [
+            10922,
+            -66.666056
+          ],
+          [
+            32767,
+            0.004884000000004107
+          ],
+          [
+            32768,
+            0.007936000000000831
+          ],
+          [
+            43690,
+            33.34188
+          ],
+          [
+            65535,
+            100.01282
+          ],
+          [
+            32929,
+            0.4993079999999992
+          ]
+        ],
+        "factor": 1,
+        "line": "value 24 31 3 2 0 0 0.003052 -100"
+      },
+      "25": {
+        "job": 32,
+        "key": "STAT_FBC_QDVTCYLPHYS_5_WERT",
+        "unit": "mg/hub",
+        "argument": "LABEL;FBC_qDvtCylPhys_5",
+        "samples": [
+          [
+            0,
+            -100
+          ],
+          [
+            1,
+            -99.996948
+          ],
+          [
+            10922,
+            -66.666056
+          ],
+          [
+            32767,
+            0.004884000000004107
+          ],
+          [
+            32768,
+            0.007936000000000831
+          ],
+          [
+            43690,
+            33.34188
+          ],
+          [
+            65535,
+            100.01282
+          ],
+          [
+            32929,
+            0.4993079999999992
+          ]
+        ],
+        "factor": 1,
+        "line": "value 25 32 3 2 0 0 0.003052 -100"
       },
       "36": {
-        "job": 30,
+        "job": 33,
         "key": "STAT_UBATT_WERT",
         "unit": "Volt",
         "argument": "LABEL;OBD_PID42_BattU_uSens",
@@ -59804,10 +60368,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 30 3 2 0 0 0.001 0"
+        "line": "value 36 33 3 2 0 0 0.001 0"
       },
       "27": {
-        "job": 31,
+        "job": 34,
         "key": "STAT_LAMBDA0_WERT",
         "unit": "-",
         "argument": "LABEL;LSU_rLam_0",
@@ -59846,7 +60410,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 31 3 2 0 0 0.001 0"
+        "line": "value 27 34 3 2 0 0 0.001 0"
       }
     }
   },
@@ -60812,8 +61376,50 @@
       }
     ],
     "signals": {
-      "40": {
+      "42": {
         "job": 0,
+        "key": "STAT_EPM_NUMCYL_WERT",
+        "unit": "-",
+        "argument": "LABEL;Epm_numCyl",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            127,
+            127
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            255,
+            255
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "factor": 1,
+        "line": "value 42 0 3 1 0 0 1 0"
+      },
+      "40": {
+        "job": 1,
         "key": "STAT_OIL_PPSWMP_WERT",
         "unit": "hPa",
         "argument": "LABEL;Oil_pPSwmp",
@@ -60852,10 +61458,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 40 0 3 2 0 0 0.001 0"
+        "line": "value 40 1 3 2 0 0 0.001 0"
       },
       "37": {
-        "job": 1,
+        "job": 2,
         "key": "STAT_BATTERIESTROM_IBS_WERT",
         "unit": "A",
         "argument": "LABEL;I_batt",
@@ -60894,10 +61500,10 @@
           ]
         ],
         "factor": -1,
-        "line": "value 37 1 3 2 0 0 -0.08 200"
+        "line": "value 37 2 3 2 0 0 -0.08 200"
       },
       "38": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_BATTERIETEMPERATUR_IBS_WERT",
         "unit": "degC",
         "argument": "LABEL;T_batt",
@@ -60936,10 +61542,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 2 3 2 0 0 0.009237 -50"
+        "line": "value 38 3 3 2 0 0 0.009237 -50"
       },
       "39": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_SOLLWERT_GENERATORSPANNUNG_WERT",
         "unit": "V",
         "argument": "LABEL;U_gen",
@@ -60978,10 +61584,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 39 3 3 2 0 0 0.1 0"
+        "line": "value 39 4 3 2 0 0 0.1 0"
       },
       "0": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_MOTORDREHZAHL_WERT",
         "unit": "rpm",
         "argument": "",
@@ -61020,10 +61626,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 0 4 3 2 0 0 0.5 0"
+        "line": "value 0 5 3 2 0 0 0.5 0"
       },
       "1": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_KUEHLMITTELTEMPERATUR_WERT",
         "unit": "degC",
         "argument": "",
@@ -61062,10 +61668,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 1 5 3 1 0 0 1 -40"
+        "line": "value 1 6 3 1 0 0 1 -40"
       },
       "2": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_TOEL_WERT",
         "unit": "degC",
         "argument": "LABEL;Toel",
@@ -61104,10 +61710,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 6 3 2 0 0 0.005417 -100"
+        "line": "value 2 7 3 2 0 0 0.005417 -100"
       },
       "3": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_LADEDRUCK_IST_WERT",
         "unit": "hPa",
         "argument": "",
@@ -61146,10 +61752,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 7 3 2 0 0 0.091554 0"
+        "line": "value 3 8 3 2 0 0 0.091554 0"
       },
       "4": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_ATMOSPHAERENDRUCK_WERT",
         "unit": "hPa",
         "argument": "",
@@ -61188,10 +61794,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 8 3 2 0 0 0.030518 0"
+        "line": "value 4 9 3 2 0 0 0.030518 0"
       },
       "6": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_LADEDRUCK_SOLL_WERT",
         "unit": "hPa",
         "argument": "",
@@ -61230,10 +61836,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 6 9 3 2 0 0 0.091554 0"
+        "line": "value 6 10 3 2 0 0 0.091554 0"
       },
       "7": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_RAILDRUCK_IST_WERT",
         "unit": "bar",
         "argument": "",
@@ -61272,10 +61878,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 7 10 3 2 0 0 0.045777 0"
+        "line": "value 7 11 3 2 0 0 0.045777 0"
       },
       "8": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_RAILDRUCK_SOLL_WERT",
         "unit": "bar",
         "argument": "",
@@ -61314,10 +61920,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 8 11 3 2 0 0 0.045777 0"
+        "line": "value 8 12 3 2 0 0 0.045777 0"
       },
       "9": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_ANSAUGLUFTTEMPERATUR_WERT",
         "unit": "degC",
         "argument": "",
@@ -61356,10 +61962,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 9 12 3 2 0 0 0.01 -50"
+        "line": "value 9 13 3 2 0 0 0.01 -50"
       },
       "10": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_LMM_MASSE_WERT",
         "unit": "g/s",
         "argument": "",
@@ -61398,10 +62004,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 10 13 3 2 0 0 0.01 0"
+        "line": "value 10 14 3 2 0 0 0.01 0"
       },
       "12": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_ABGASTEMPERATUR_KAT_WERT",
         "unit": "degC",
         "argument": "",
@@ -61440,10 +62046,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 12 14 3 2 0 0 0.031281 -50"
+        "line": "value 12 15 3 2 0 0 0.031281 -50"
       },
       "13": {
-        "job": 15,
+        "job": 16,
         "key": "STAT_ABGASTEMPERATUR_CSF_WERT",
         "unit": "degC",
         "argument": "",
@@ -61482,10 +62088,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 13 15 3 2 0 0 0.031281 -50"
+        "line": "value 13 16 3 2 0 0 0.031281 -50"
       },
       "17": {
-        "job": 16,
+        "job": 17,
         "key": "STAT_REGENERATION_LAEUFT_WERT",
         "unit": "boolean",
         "argument": "",
@@ -61493,10 +62099,10 @@
           0,
           1
         ],
-        "line": "bit 17 16 7 1 02"
+        "line": "bit 17 17 7 1 02"
       },
       "19": {
-        "job": 17,
+        "job": 18,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "LABEL;APP_rFlt_mp",
@@ -61535,10 +62141,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 17 3 2 0 0 0.001526 0"
+        "line": "value 19 18 3 2 0 0 0.001526 0"
       },
       "16": {
-        "job": 18,
+        "job": 19,
         "key": "STAT_OELASCHENMASSE_WERT",
         "unit": "g",
         "argument": "LABEL;PFltLd_mAshOilEG",
@@ -61577,10 +62183,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 16 18 3 2 0 0 0.015259 0"
+        "line": "value 16 19 3 2 0 0 0.015259 0"
       },
       "15": {
-        "job": 19,
+        "job": 20,
         "key": "STAT_RUSSMASSE_IM_PARTIKELFILTER_WERT",
         "unit": "g",
         "argument": "LABEL;PFltLd_mSot",
@@ -61619,10 +62225,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 15 19 3 2 0 0 0.015259 0"
+        "line": "value 15 20 3 2 0 0 0.015259 0"
       },
       "18": {
-        "job": 20,
+        "job": 21,
         "key": "STAT_STRECKE_SEIT_ERFOLGREICHER_REGENERATION_WERT",
         "unit": "m",
         "argument": "LABEL;PFltRgn_lSnceRgn",
@@ -61661,10 +62267,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 18 20 3 4 0 0 0.001 0"
+        "line": "value 18 21 3 4 0 0 0.001 0"
       },
       "35": {
-        "job": 21,
+        "job": 22,
         "key": "STAT_EXH_PPFLTDIFF_WERT",
         "unit": "hPa",
         "argument": "LABEL;Exh_pPFltDiff",
@@ -61703,10 +62309,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 35 21 3 2 0 0 0.045777 -1000"
+        "line": "value 35 22 3 2 0 0 0.045777 -1000"
       },
       "14": {
-        "job": 22,
+        "job": 23,
         "key": "STAT_DIFFERENZDRUCK_UEBER_PARTIKELFILTER_WERT",
         "unit": "hPa",
         "argument": "LABEL;Exh_pAdapPPFltDiff",
@@ -61745,10 +62351,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 14 22 3 2 0 0 0.045777 -1000"
+        "line": "value 14 23 3 2 0 0 0.045777 -1000"
       },
       "34": {
-        "job": 23,
+        "job": 24,
         "key": "STAT_EXH_PFLTPPFLTDIFF_WERT",
         "unit": "hPa",
         "argument": "LABEL;Exh_pFltPPFltDiff",
@@ -61787,10 +62393,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 34 23 3 2 0 0 0.045777 -1000"
+        "line": "value 34 24 3 2 0 0 0.045777 -1000"
       },
       "11": {
-        "job": 24,
+        "job": 25,
         "key": "STAT_EINSPRITZMENGE_AKTUELL_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;InjCtl_qCurr",
@@ -61829,10 +62435,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 11 24 3 2 0 0 0.003052 -100"
+        "line": "value 11 25 3 2 0 0 0.003052 -100"
       },
       "5": {
-        "job": 25,
+        "job": 26,
         "key": "STAT_MOTORMOMENT_AKTUELL_WERT",
         "unit": "Nm",
         "argument": "LABEL;ActMod_trq",
@@ -61871,10 +62477,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 5 25 3 2 0 0 0.114443 -2500"
+        "line": "value 5 26 3 2 0 0 0.114443 -2500"
       },
       "20": {
-        "job": 26,
+        "job": 27,
         "key": "STAT_FBC_QDVTCYLPHYS_0_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_0",
@@ -61913,10 +62519,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 20 26 3 2 0 0 0.003052 -100"
+        "line": "value 20 27 3 2 0 0 0.003052 -100"
       },
       "21": {
-        "job": 27,
+        "job": 28,
         "key": "STAT_FBC_QDVTCYLPHYS_1_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_1",
@@ -61955,10 +62561,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 21 27 3 2 0 0 0.003052 -100"
+        "line": "value 21 28 3 2 0 0 0.003052 -100"
       },
       "22": {
-        "job": 28,
+        "job": 29,
         "key": "STAT_FBC_QDVTCYLPHYS_2_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_2",
@@ -61997,10 +62603,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 22 28 3 2 0 0 0.003052 -100"
+        "line": "value 22 29 3 2 0 0 0.003052 -100"
       },
       "23": {
-        "job": 29,
+        "job": 30,
         "key": "STAT_FBC_QDVTCYLPHYS_3_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_3",
@@ -62039,10 +62645,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 23 29 3 2 0 0 0.003052 -100"
+        "line": "value 23 30 3 2 0 0 0.003052 -100"
       },
       "24": {
-        "job": 30,
+        "job": 31,
         "key": "STAT_FBC_QDVTCYLPHYS_4_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_4",
@@ -62081,10 +62687,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 24 30 3 2 0 0 0.003052 -100"
+        "line": "value 24 31 3 2 0 0 0.003052 -100"
       },
       "25": {
-        "job": 31,
+        "job": 32,
         "key": "STAT_FBC_QDVTCYLPHYS_5_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_5",
@@ -62123,10 +62729,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 25 31 3 2 0 0 0.003052 -100"
+        "line": "value 25 32 3 2 0 0 0.003052 -100"
       },
       "36": {
-        "job": 32,
+        "job": 33,
         "key": "STAT_UBATT_WERT",
         "unit": "Volt",
         "argument": "LABEL;OBD_PID42_BattU_uSens",
@@ -62165,10 +62771,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 32 3 2 0 0 0.001 0"
+        "line": "value 36 33 3 2 0 0 0.001 0"
       },
       "27": {
-        "job": 33,
+        "job": 34,
         "key": "STAT_LAMBDA0_WERT",
         "unit": "-",
         "argument": "LABEL;LSU_rLam_0",
@@ -62207,7 +62813,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 33 3 2 0 0 0.001 0"
+        "line": "value 27 34 3 2 0 0 0.001 0"
       }
     }
   },
@@ -69625,8 +70231,50 @@
       }
     ],
     "signals": {
-      "40": {
+      "42": {
         "job": 0,
+        "key": "STAT_EPM_NUMCYL_WERT",
+        "unit": "-",
+        "argument": "LABEL;Epm_numCyl",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            127,
+            127
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            255,
+            255
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "factor": 1,
+        "line": "value 42 0 3 1 0 0 1 0"
+      },
+      "40": {
+        "job": 1,
         "key": "STAT_P_OELIST_OFFKORR_WERT",
         "unit": "hPa",
         "argument": "LABEL;P_oelist_offkorr",
@@ -69665,10 +70313,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 40 0 3 2 0 0 0.001 0"
+        "line": "value 40 1 3 2 0 0 0.001 0"
       },
       "37": {
-        "job": 1,
+        "job": 2,
         "key": "STAT_BATTERIESTROM_IBS_WERT",
         "unit": "A",
         "argument": "LABEL;I_batt",
@@ -69707,10 +70355,10 @@
           ]
         ],
         "factor": -1,
-        "line": "value 37 1 3 2 0 0 -0.08 200"
+        "line": "value 37 2 3 2 0 0 -0.08 200"
       },
       "38": {
-        "job": 2,
+        "job": 3,
         "key": "STAT_BATTERIETEMPERATUR_IBS_WERT",
         "unit": "degC",
         "argument": "LABEL;T_batt",
@@ -69749,10 +70397,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 38 2 3 2 0 0 0.00923704890516518 -50"
+        "line": "value 38 3 3 2 0 0 0.00923704890516518 -50"
       },
       "39": {
-        "job": 3,
+        "job": 4,
         "key": "STAT_SOLLWERT_GENERATORSPANNUNG_WERT",
         "unit": "V",
         "argument": "LABEL;U_gen",
@@ -69791,10 +70439,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 39 3 3 2 0 0 0.1 0"
+        "line": "value 39 4 3 2 0 0 0.1 0"
       },
       "0": {
-        "job": 4,
+        "job": 5,
         "key": "STAT_MOTORDREHZAHL_WERT",
         "unit": "rpm",
         "argument": "",
@@ -69833,10 +70481,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 0 4 3 2 0 0 0.5 0"
+        "line": "value 0 5 3 2 0 0 0.5 0"
       },
       "2": {
-        "job": 5,
+        "job": 6,
         "key": "STAT_TOEL_WERT",
         "unit": "degC",
         "argument": "LABEL;Toel",
@@ -69875,10 +70523,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 2 5 3 2 0 0 0.00541695277332723 -100"
+        "line": "value 2 6 3 2 0 0 0.00541695277332723 -100"
       },
       "4": {
-        "job": 6,
+        "job": 7,
         "key": "STAT_ATMOSPHAERENDRUCK_WERT",
         "unit": "hPa",
         "argument": "",
@@ -69917,10 +70565,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 4 6 3 2 0 0 0.0305180437933928 0"
+        "line": "value 4 7 3 2 0 0 0.0305180437933928 0"
       },
       "9": {
-        "job": 7,
+        "job": 8,
         "key": "STAT_ANSAUGLUFTTEMPERATUR_WERT",
         "unit": "degC",
         "argument": "",
@@ -69959,10 +70607,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 9 7 3 2 0 0 0.01 -50"
+        "line": "value 9 8 3 2 0 0 0.01 -50"
       },
       "10": {
-        "job": 8,
+        "job": 9,
         "key": "STAT_LMM_MASSE_WERT",
         "unit": "g/s",
         "argument": "",
@@ -70001,10 +70649,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 10 8 3 2 0 0 0.01 0"
+        "line": "value 10 9 3 2 0 0 0.01 0"
       },
       "17": {
-        "job": 9,
+        "job": 10,
         "key": "STAT_REGENERATION_LAEUFT_WERT",
         "unit": "boolean",
         "argument": "",
@@ -70012,10 +70660,10 @@
           0,
           1
         ],
-        "line": "bit 17 9 7 1 02"
+        "line": "bit 17 10 7 1 02"
       },
       "19": {
-        "job": 10,
+        "job": 11,
         "key": "STAT_FAHRERWUNSCH_PEDAL_WERT",
         "unit": "%",
         "argument": "LABEL;APP_rFlt_mp",
@@ -70054,10 +70702,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 19 10 3 2 0 0 0.00152590218966964 0"
+        "line": "value 19 11 3 2 0 0 0.00152590218966964 0"
       },
       "6": {
-        "job": 11,
+        "job": 12,
         "key": "STAT_LADEDRUCK_SOLL_WERT",
         "unit": "hPa",
         "argument": "LABEL;PCR_pDesVal",
@@ -70096,10 +70744,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 6 11 3 2 0 0 0.0915541313801785 0"
+        "line": "value 6 12 3 2 0 0 0.0915541313801785 0"
       },
       "16": {
-        "job": 12,
+        "job": 13,
         "key": "STAT_OELASCHENMASSE_WERT",
         "unit": "g",
         "argument": "LABEL;PFltLd_mAshOilEG",
@@ -70138,10 +70786,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 16 12 3 2 0 0 0.0152590218966964 0"
+        "line": "value 16 13 3 2 0 0 0.0152590218966964 0"
       },
       "15": {
-        "job": 13,
+        "job": 14,
         "key": "STAT_RUSSMASSE_IM_PARTIKELFILTER_WERT",
         "unit": "g",
         "argument": "LABEL;PFltLd_mSot",
@@ -70180,10 +70828,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 15 13 3 2 0 0 0.0152590218966964 0"
+        "line": "value 15 14 3 2 0 0 0.0152590218966964 0"
       },
       "18": {
-        "job": 14,
+        "job": 15,
         "key": "STAT_STRECKE_SEIT_ERFOLGREICHER_REGENERATION_WERT",
         "unit": "m",
         "argument": "LABEL;PFltRgn_lSnceRgn",
@@ -70222,10 +70870,10 @@
           ]
         ],
         "factor": 0.001,
-        "line": "value 18 14 3 4 0 0 0.001 0"
+        "line": "value 18 15 3 4 0 0 0.001 0"
       },
       "35": {
-        "job": 15,
+        "job": 16,
         "key": "STAT_EXH_PPFLTDIFF_WERT",
         "unit": "hPa",
         "argument": "LABEL;Exh_pPFltDiff",
@@ -70264,10 +70912,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 35 15 3 2 0 0 0.0457770656900893 -1000"
+        "line": "value 35 16 3 2 0 0 0.0457770656900893 -1000"
       },
       "13": {
-        "job": 16,
+        "job": 17,
         "key": "STAT_ABGASTEMPERATUR_VOR_PARTIKELFILTER_1_WERT",
         "unit": "degC",
         "argument": "LABEL;Exh_tPFltUs",
@@ -70306,10 +70954,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 13 16 3 2 0 0 0.0312809948882277 -50"
+        "line": "value 13 17 3 2 0 0 0.0312809948882277 -50"
       },
       "12": {
-        "job": 17,
+        "job": 18,
         "key": "STAT_ABGASTEMPERATUR_VOR_KATALYSATOR_WERT",
         "unit": "degC",
         "argument": "LABEL;Exh_tOxiCatUs",
@@ -70348,10 +70996,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 12 17 3 2 0 0 0.0312809948882277 -50"
+        "line": "value 12 18 3 2 0 0 0.0312809948882277 -50"
       },
       "14": {
-        "job": 18,
+        "job": 19,
         "key": "STAT_DIFFERENZDRUCK_UEBER_PARTIKELFILTER_WERT",
         "unit": "hPa",
         "argument": "LABEL;Exh_pAdapPPFltDiff",
@@ -70390,10 +71038,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 14 18 3 2 0 0 0.0457770656900893 -1000"
+        "line": "value 14 19 3 2 0 0 0.0457770656900893 -1000"
       },
       "34": {
-        "job": 19,
+        "job": 20,
         "key": "STAT_EXH_PFLTPPFLTDIFF_WERT",
         "unit": "hPa",
         "argument": "LABEL;Exh_pFltPPFltDiff",
@@ -70432,10 +71080,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 34 19 3 2 0 0 0.0457770656900893 -1000"
+        "line": "value 34 20 3 2 0 0 0.0457770656900893 -1000"
       },
       "11": {
-        "job": 20,
+        "job": 21,
         "key": "STAT_EINSPRITZMENGE_AKTUELL_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;InjCtl_qCurr",
@@ -70474,10 +71122,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 11 20 3 2 0 0 0.00305180437933928 -100"
+        "line": "value 11 21 3 2 0 0 0.00305180437933928 -100"
       },
       "1": {
-        "job": 21,
+        "job": 22,
         "key": "STAT_KUEHLMITTELTEMPERATUR_WERT",
         "unit": "degC",
         "argument": "LABEL;CEngDsT_t",
@@ -70516,10 +71164,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 1 21 3 2 0 0 0.01 -100"
+        "line": "value 1 22 3 2 0 0 0.01 -100"
       },
       "8": {
-        "job": 22,
+        "job": 23,
         "key": "STAT_RAILDRUCK_SOLL_WERT",
         "unit": "bar",
         "argument": "LABEL;Rail_pSetPoint",
@@ -70558,10 +71206,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 8 22 3 2 0 0 0.0457770656900893 0"
+        "line": "value 8 23 3 2 0 0 0.0457770656900893 0"
       },
       "7": {
-        "job": 23,
+        "job": 24,
         "key": "STAT_RAILDRUCK_WERT",
         "unit": "bar",
         "argument": "LABEL;RailP_pFlt",
@@ -70600,10 +71248,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 7 23 3 2 0 0 0.0762951094834821 0"
+        "line": "value 7 24 3 2 0 0 0.0762951094834821 0"
       },
       "3": {
-        "job": 24,
+        "job": 25,
         "key": "STAT_LADEDRUCK_WERT",
         "unit": "hPa",
         "argument": "LABEL;Air_pIntkVUs",
@@ -70642,10 +71290,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 3 24 3 2 0 0 0.152590218966964 0"
+        "line": "value 3 25 3 2 0 0 0.152590218966964 0"
       },
       "5": {
-        "job": 25,
+        "job": 26,
         "key": "STAT_MOTORMOMENT_AKTUELL_WERT",
         "unit": "Nm",
         "argument": "LABEL;ActMod_trq",
@@ -70684,10 +71332,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 5 25 3 2 0 0 0.114442664225223 -2500"
+        "line": "value 5 26 3 2 0 0 0.114442664225223 -2500"
       },
       "20": {
-        "job": 26,
+        "job": 27,
         "key": "STAT_FBC_QDVTCYLPHYS_0_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_0",
@@ -70726,10 +71374,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 20 26 3 2 0 0 0.00305180437933928 -100"
+        "line": "value 20 27 3 2 0 0 0.00305180437933928 -100"
       },
       "21": {
-        "job": 27,
+        "job": 28,
         "key": "STAT_FBC_QDVTCYLPHYS_1_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_1",
@@ -70768,10 +71416,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 21 27 3 2 0 0 0.00305180437933928 -100"
+        "line": "value 21 28 3 2 0 0 0.00305180437933928 -100"
       },
       "22": {
-        "job": 28,
+        "job": 29,
         "key": "STAT_FBC_QDVTCYLPHYS_2_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_2",
@@ -70810,10 +71458,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 22 28 3 2 0 0 0.00305180437933928 -100"
+        "line": "value 22 29 3 2 0 0 0.00305180437933928 -100"
       },
       "23": {
-        "job": 29,
+        "job": 30,
         "key": "STAT_FBC_QDVTCYLPHYS_3_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_3",
@@ -70852,10 +71500,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 23 29 3 2 0 0 0.00305180437933928 -100"
+        "line": "value 23 30 3 2 0 0 0.00305180437933928 -100"
       },
       "24": {
-        "job": 30,
+        "job": 31,
         "key": "STAT_FBC_QDVTCYLPHYS_4_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_4",
@@ -70894,10 +71542,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 24 30 3 2 0 0 0.00305180437933928 -100"
+        "line": "value 24 31 3 2 0 0 0.00305180437933928 -100"
       },
       "25": {
-        "job": 31,
+        "job": 32,
         "key": "STAT_FBC_QDVTCYLPHYS_5_WERT",
         "unit": "mg/hub",
         "argument": "LABEL;FBC_qDvtCylPhys_5",
@@ -70936,10 +71584,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 25 31 3 2 0 0 0.00305180437933928 -100"
+        "line": "value 25 32 3 2 0 0 0.00305180437933928 -100"
       },
       "36": {
-        "job": 32,
+        "job": 33,
         "key": "STAT_UBATT_WERT",
         "unit": "Volt",
         "argument": "LABEL;OBD_PID42_BattU_uSens",
@@ -70978,10 +71626,10 @@
           ]
         ],
         "factor": 1,
-        "line": "value 36 32 3 2 0 0 0.001 0"
+        "line": "value 36 33 3 2 0 0 0.001 0"
       },
       "27": {
-        "job": 33,
+        "job": 34,
         "key": "STAT_LAMBDA0_WERT",
         "unit": "-",
         "argument": "LABEL;LSU_rLam_0",
@@ -71020,7 +71668,7 @@
           ]
         ],
         "factor": 1,
-        "line": "value 27 33 3 2 0 0 0.001 0"
+        "line": "value 27 34 3 2 0 0 0.001 0"
       }
     }
   },

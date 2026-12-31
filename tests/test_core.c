@@ -103,11 +103,47 @@ int main(void) {
   n57_sample(&m,N57_OIL_BAR,0,1000,N57_DEMO);n57_overview(&m,&o);assert(o.box[2]==N57_FUEL_LOW);
   n57_sample(&m,N57_OIL_BAR,2.2,1000,N57_DEMO);n57_overview(&m,&o);assert(o.box[2]==N57_OIL_BAR && n57_decimals(&m,N57_OIL_BAR)==1);
   /* Units and scales that depend on the ECU. */
-  assert(!strcmp(n57_display_unit(&m,N57_THROTTLE),"%") && n57_top_rpm(&m,1)==6000 && n57_top(&m,N57_TORQUE)==640 && n57_top(&m,N57_POWER)==360);
-  strcpy(m.identity,"DME / MSD80 N53/N54");assert(!strcmp(n57_display_unit(&m,N57_THROTTLE),"\xc2\xb0") && n57_top_rpm(&m,0)==7500 && n57_top(&m,N57_POWER)==480);
-  strcpy(m.identity,"DME / MSD80N43 N43");assert(!strcmp(n57_display_unit(&m,N57_THROTTLE),"\xc2\xb0") && n57_top(&m,N57_POWER)==360);
+  assert(!strcmp(n57_display_unit(&m,N57_THROTTLE),"%") && n57_top_rpm(&m,1)==6000 && n57_top(&m,N57_TORQUE)==600 && n57_top(&m,N57_POWER)==240);
+  strcpy(m.identity,"DME / MSD80 N53/N54");assert(!strcmp(n57_display_unit(&m,N57_THROTTLE),"%") && n57_top_rpm(&m,0)==7500);
   strcpy(m.identity,"DME / MSS60 S65");assert(!strcmp(n57_display_unit(&m,N57_THROTTLE),"%") && n57_top_rpm(&m,0)==9000 && n57_top_rpm(&m,1)==10000);
-  strcpy(m.identity,"DME / S63TU_R0 S63");assert(n57_top(&m,N57_TORQUE)==800);
+  {/* The scales grow with the engine, after a few samples in a row, and are kept for each ECU. */
+   static N57Model t,back;char text[N57_ENGINE_BYTES];unsigned k;uint32_t at=1000;N57Mask all=~(N57Mask)0;
+#define GIVE(rpm,nm) do{at+=100;n57_sample(&t,N57_RPM,rpm,at,N57_DIAG);n57_sample(&t,N57_TORQUE,nm,at,N57_DIAG);n57_derive(&t,at);}while(0)
+   n57_init(&t,0);strcpy(t.identity,"DDE / D73N57B0 N57");t.available=(1u<<N57_RPM)|(1u<<N57_TORQUE);t.power=N57_POWER_HP;
+   assert(n57_top(&t,N57_POWER)==300 && n57_top(&t,N57_TORQUE)==600);
+   for(k=0;k<9;k++){GIVE(4000,500);assert(!n57_learn(&t,at));}            /* 281 hp */
+   GIVE(4000,990);assert(!n57_learn(&t,at));assert(!n57_learn(&t,at));GIVE(4000,500);assert(!n57_learn(&t,at)); /* one wrong value */
+   GIVE(3000,650);n57_learn(&t,at);GIVE(3000,640);n57_learn(&t,at);assert(n57_top(&t,N57_TORQUE)==600);
+   GIVE(3000,655);assert(n57_learn(&t,at) && n57_top(&t,N57_TORQUE)==800 && n57_top(&t,N57_POWER)==300); /* 270 hp */
+   for(k=0;k<3;k++){GIVE(4000,570);assert(n57_learn(&t,at)==(k==2));}
+   assert(n57_top(&t,N57_POWER)==400);t.power=N57_POWER_CV;assert(n57_top(&t,N57_POWER)==400);t.power=N57_POWER_KW;assert(n57_top(&t,N57_POWER)==240);
+   for(k=0;k<4;k++){GIVE(4000,570);assert(!n57_learn(&t,at));}            /* nothing new: not saved again */
+   strcpy(t.identity,"DME / S63TU_R0 S63");assert(n57_top(&t,N57_POWER)==240 && n57_top(&t,N57_TORQUE)==600);
+   for(k=0;k<4;k++){GIVE(6000,700);n57_learn(&t,at);}assert(n57_top(&t,N57_POWER)==480 && n57_top(&t,N57_TORQUE)==800); /* 440 kW */
+   assert(n57_engines_write(&t,text,sizeof text)>0);n57_init(&back,0);assert(!n57_engines_read(&back,text) && back.engines==2);
+   strcpy(back.identity,"DDE / D73N57B0 N57");back.power=N57_POWER_HP;assert(n57_top(&back,N57_POWER)==400 && n57_top(&back,N57_TORQUE)==800);
+   back.car_units=N57_CAR_MILES;assert(n57_top(&back,N57_TORQUE)==600);
+   n57_engines_read(&back,"N57ENGINES 1\nX 9999 1 0 0\n");assert(!back.engines);assert(n57_engines_read(&back,"else")<0);
+   for(k=0;k<9;k++){sprintf(t.identity,"DME / E%u x",k);n57_learn(&t,at);}assert(t.engines==N57_ENGINES && !strcmp(t.engine[0].ecu,"E8") && !strcmp(t.engine[5].ecu,"E3"));
+   /* The N53 and the N54 have the same name: target boost and wastegate come with the first boost. */
+   n57_init(&t,0);strcpy(t.identity,"DME / MSD80 N53/N54");t.available=(1u<<N57_MAP)|(1u<<N57_BARO)|(1u<<N57_RPM)|N57_BIT(N57_OIL_BAR);
+   assert(!(n57_known(&t,all)&N57_BIT(N57_BOOST_TARGET)) && !(n57_known(&t,all)&N57_BIT(N57_WASTEGATE)));
+#define AIR(hpa) do{at+=100;n57_sample(&t,N57_BARO,1000,at,N57_DIAG);n57_sample(&t,N57_MAP,hpa,at,N57_DIAG);n57_derive(&t,at);}while(0)
+   for(k=0;k<9;k++){AIR(1010);assert(!n57_learn(&t,at));}
+   for(k=0;k<3;k++){AIR(1400);assert(n57_learn(&t,at)==(k==2));}assert(n57_known(&t,all)==all);
+   strcpy(t.identity,"DME / MSD80N43 N43");assert(n57_known(&t,all)==all); /* its profile has neither */
+   /* No oil pressure 8 s after the engine started: there is no sensor. With the engine off nothing is decided. */
+#define OIL(rpm,bar) do{at+=500;n57_sample(&t,N57_RPM,rpm,at,N57_DIAG);n57_sample(&t,N57_OIL_BAR,bar,at,N57_DIAG);n57_learn(&t,at);}while(0)
+   for(k=0;k<60;k++)OIL(0,0);
+   assert(n57_known(&t,all)==all);
+   for(k=0;k<16;k++)OIL(700,0);
+   assert(n57_known(&t,all)==all);OIL(700,0);assert(!(n57_known(&t,all)&N57_BIT(N57_OIL_BAR)));
+   OIL(700,2);assert(n57_known(&t,all)==all);for(k=0;k<60;k++)OIL(700,0);
+   assert(n57_known(&t,all)==all); /* it had pressure once: a real zero is shown */
+#undef GIVE
+#undef AIR
+#undef OIL
+  }
   for(i=0;i<4;i++){m.tyre[i].bar=2.3f;m.tyre[i].has=N57_TYRE_BAR;m.tyre[i].stamp=1000;}
   assert(n57_tyres(&m,1000) && !n57_tyre_low(&m,0,1000) && !n57_tyres(&m,1000+N57_TYRE_MS));
   m.tyre[1].bar=2.0f;assert(n57_tyre_low(&m,1,1000) && !n57_tyre_low(&m,0,1000));m.tyre[1].bar=1.7f;m.tyre[0].bar=1.7f;assert(n57_tyre_low(&m,0,1000));

@@ -100,7 +100,7 @@ static void engines_drive(lv_disp_t *display,N57Ui *ui){
    for(k=0;k<N57_SIGNALS;k++)if(ui->values[k]){
     ++drawn;assert(m.available&N57_BIT(k) && strcmp(lv_label_get_text(ui->values[k]),"--"));
    }
-   assert(drawn==(l==3 && count>3?3:count));
+   assert(drawn==count);
    for(k=0;k<width*height*4;k++)h=(h^pixels[k])*16777619UL&0xffffffffUL;
    hash[l]=h;
    /* Up/down must show something else (one signal alone: dial or bar). */
@@ -211,7 +211,7 @@ int main(int argc,char **argv){
   snprintf(name,sizeof name,"out/preview/%s-%u.ppm",names[page],width);image(name);
  }
  {/* Driving presentations */
-  static const char *lname[]={"gauges","digital","bars","minimal"};unsigned l;
+  static const char *lname[]={"gauges","digital","bars"};unsigned l;
   m.page=N57_DRIVE;
   for(l=0;l<N57_OVERVIEW;l++){
    m.layout=l;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
@@ -220,7 +220,7 @@ int main(int argc,char **argv){
    snprintf(name,sizeof name,"out/preview/drive-%s-%u.ppm",lname[l],width);image(name);
   }
   m.layout=0;assert(n57_key(&m,10,1,1)==N57_CMD_NONE && m.layout==1 && m.page==N57_DRIVE);
-  n57_key(&m,9,1,1);n57_key(&m,9,1,1);assert(m.layout==4);m.layout=0;
+  n57_key(&m,9,1,1);n57_key(&m,9,1,1);assert(m.layout==N57_OVERVIEW);m.layout=0;
  }
  engines_drive(display,&ui);
  {/* Petrol: the DPF slot becomes the petrol page */
@@ -250,7 +250,7 @@ int main(int argc,char **argv){
   n57_sample(&m,N57_OIL,100,149000,N57_DEMO);n57_sample(&m,N57_COOLANT,90,149000,N57_DEMO);n57_sample(&m,N57_TORQUE,400,149000,N57_DEMO);n57_derive(&m,149000);
   m.page=N57_DRIVE;
   for(l=0;l<N57_LAYOUTS;l++){m.layout=l;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
-   if(!l)assert(has_text(ui.screen,"18.9 psi") && has_text(ui.screen,"lb-ft") && ui.dial_max[1]==480);
+   if(!l)assert(has_text(ui.screen,"18.9 psi") && has_text(ui.screen,"lb-ft") && ui.dial_max[1]==440);
    snprintf(name,sizeof name,"out/preview/us-%u-%u.ppm",l,width);image(name);}
   m.layout=0;m.page=N57_SETTINGS;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
   assert(has_text(ui.screen,"Units") && has_text(ui.screen,"\xc2\xb0""F, psi, mi") && has_text(ui.screen,"248.0 \xc2\xb0""F") && has_text(ui.screen,"hp"));
@@ -365,9 +365,9 @@ int main(int argc,char **argv){
   k=(unsigned)bu.slant[0].pos;PUT(N57_TORQUE,200,2200); /* 100 ms after the one before: 120 ms to get there */
   for(t=0;t<=6;t++){
    unsigned last=k;n57_ui_update(&bu,&b,2200+t*20);lv_refr_now(display);k=(unsigned)bu.slant[0].pos;
-   if(t)assert(k-last>=156 && k-last<=159); /* the same step every frame: 944 eighths in six */
+   if(t)assert(k-last>=166 && k-last<=169); /* the same step every frame: 1007 eighths in six */
   }
-  assert(k==(unsigned)((1-200.0/640)*236*8+.5));
+  assert(k==(unsigned)((1-200.0/600)*236*8+.5));
   PUT(N57_TORQUE,-30,2700);n57_ui_update(&bu,&b,2700);n57_ui_update(&bu,&b,3400);assert(bu.slant[0].pos==236*8 && !strcmp(lv_label_get_text(bu.values[N57_TORQUE]),"0"));
   PUT(N57_BOOST,-.08,3400);PUT(N57_POWER,-5,3400);n57_ui_update(&bu,&b,3400);n57_ui_update(&bu,&b,4000);
   assert(!strcmp(lv_label_get_text(bu.values[N57_BOOST]),"0.00") && !strcmp(lv_label_get_text(bu.values[N57_POWER]),"0") && bu.slant[2].pos==236*8);
@@ -577,7 +577,7 @@ int main(int argc,char **argv){
   PUT(N57_OIL_BAR,3.4);SHOT("overview-oil");assert(has_text(ou.screen,"OIL PRESSURE") && has_text(ou.screen,"3.4") && !has_text(ou.screen,"FUEL PRESSURE"));
   PUT(N57_RAIL,148);PUT(N57_RAIL_TARGET,150);PUT(N57_BOOST_TARGET,1640);PUT(N57_MAF,88);PUT(N57_PEDAL,34);PUT(N57_WASTEGATE,41);PUT(N57_LAMBDA1,0.94);PUT(N57_LAMBDA2,0.95);PUT(N57_BATT_A,12);PUT(N57_BATT_T,27);PUT(N57_CHARGE,14.6);
   o.page=N57_ENGINE;SHOT("monitor-petrol");o.page=N57_DPF;SHOT("page-petrol");
-  o.page=N57_DRIVE;o.layout=0;PUT(N57_TORQUE,590);PUT(N57_RPM,5197);n57_derive(&o,at);SHOT("gauges-n54");assert(ou.dial_max[0]==480 && ou.dial_max[1]==640);
+  o.page=N57_DRIVE;o.layout=0;PUT(N57_TORQUE,590);PUT(N57_RPM,5197);n57_derive(&o,at);SHOT("gauges-n54");assert(ou.dial_max[0]==240 && ou.dial_max[1]==600);
   {static N57Pull pp;o.pull=&pp;o.page=N57_ENGINE;o.view_at=N57_VIEW_PULL;assert(n57_has_pull(&o) && !n57_has_check(&o));n57_pull_arm(&pp);
    for(k=0;k<=50;k++){double s=k*0.2;at+=200;PUT(N57_PEDAL,100);PUT(N57_MAP,1010+700*(1-exp(-s/1.2)));PUT(N57_BOOST_TARGET,1050+700*(1-exp(-s)));PUT(N57_RAIL,60+90*(1-exp(-s)));
     PUT(N57_RAIL_TARGET,65+90*(1-exp(-s/0.9)));PUT(N57_RPM,2000+300*s);n57_pull_feed(&pp,&o,at);}
@@ -626,8 +626,31 @@ o.layout=N57_OVERVIEW;
   n57_sample(&n,N57_TORQUE,-40,1000,N57_DEMO);n57_derive(&n,1000);n.page=N57_DRIVE;
   assert(!n57_ui_init(&nu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
   n57_ui_update(&nu,&n,1000);assert(nu.sport && !strcmp(lv_label_get_text(nu.values[N57_TORQUE]),"0") &&
-    !strcmp(lv_label_get_text(nu.values[N57_POWER]),"0") && has_text(nu.screen,"400") && has_text(nu.screen,"hp"));
+    !strcmp(lv_label_get_text(nu.values[N57_POWER]),"0") && has_text(nu.screen,"300") && has_text(nu.screen,"hp"));
   n57_ui_finish(&nu);
+ }
+{ /* Power and torque have the same scale on every layout and on the pages of the user, and it grows with the engine. */
+  static N57Ui gu;static N57Model g;static N57Screens s;unsigned step,l,k,line=0;uint32_t t=1000;char name[96];
+  static const char text[]="LIVESCREENS 1\npage \"Mine\"\ngauge power 0 0 4 5\nbar torque 4 0 4 2\ngauge torque 8 0 4 5\nbar power 4 3 4 2 min=0 max=500\n";
+  assert(!n57_screens_parse(text,sizeof text-1,&s,&line));
+  n57_init(&g,0);strcpy(g.identity,"DDE / D73N57B0 N57");g.power=N57_POWER_HP;g.screens=&s;
+  n57_available(&g,N57_DRIVE_MASK|N57_BIT(N57_BARO));assert(!n57_ui_init(&gu,(int)width,(int)height));
+  for(step=0;step<3;step++){
+   int hp=step==0?300:step==1?400:500,nm=step==0?600:800;
+   for(k=0;k<4;k++){t+=200;n57_sample(&g,N57_RPM,4000,t,N57_DIAG);n57_sample(&g,N57_TORQUE,step==0?500:step==1?640:790,t,N57_DIAG);
+    n57_sample(&g,N57_COOLANT,90,t,N57_DIAG);n57_sample(&g,N57_OIL,99,t,N57_DIAG);n57_sample(&g,N57_MAP,2300,t,N57_DIAG);n57_sample(&g,N57_BARO,1000,t,N57_DIAG);
+    n57_derive(&g,t);n57_learn(&g,t);}
+   for(l=0;l<4;l++){
+    if(l<3){g.page=N57_DRIVE;g.layout=l;}else g.page=N57_PAGES;
+    n57_ui_update(&gu,&g,t);n57_ui_update(&gu,&g,t+600);lv_refr_now(display);opaque();fits(gu.screen);
+    if(l==0)assert(gu.dial_max[0]==hp && gu.dial_max[1]==nm);
+    else if(l==1)for(k=0;k<N57_SIGNALS;k++){if(gu.bars[k] && (k==N57_POWER || k==N57_TORQUE))assert(gu.bar_min[k]==0 && gu.bar_max[k]==(k==N57_POWER?hp:nm));}
+    else if(l==2){for(k=0;k<gu.slants;k++){if(gu.slant[k].id==N57_POWER)assert(gu.slant[k].max==hp);if(gu.slant[k].id==N57_TORQUE)assert(gu.slant[k].max==nm && gu.slant[k].pos>0);}}
+    else {assert(gu.widget[0].max==hp && gu.widget[1].max==nm && gu.widget[2].max==nm);assert(gu.widget[3].max>670 && gu.widget[3].max<671);} /* 500 kW, chosen */
+    snprintf(name,sizeof name,"out/preview/scale-%u-%u-%u.ppm",step,l,width);image(name);
+   }
+  }
+  n57_ui_finish(&gu);
  }
  { /* Only what moved is painted: after a drive every page must look as if it had been painted anew. */
   static N57Ui du;static N57Model dm;unsigned page,step;unsigned char *kept=malloc((size_t)width*height*4);assert(kept);

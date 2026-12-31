@@ -14,8 +14,6 @@ static void usual_range(const N57Model *m,const N57Widget *w,float *min,float *m
  else if(id==N57_BATTERY){*min=10;*max=16;}
  else if(id==N57_OIL_BAR){*min=0;*max=8;}
  else if((id==N57_RAIL || id==N57_RAIL_TARGET) && !strncmp(m->identity,"DME / ",6))*max=250;
- else if(id==N57_POWER)*max=220;
- else if(id==N57_TORQUE)*max=800;
  else if(id==N57_LAMBDA1 || id==N57_LAMBDA2)*max=2;
 }
 static unsigned tint(const N57Widget *w){return w->colored?w->color:accent(w->signal[0]);}
@@ -155,6 +153,7 @@ static void user_build(N57Ui *u,const N57Model *m)
   if(w->kind!=N57_W_TEXT && w->kind!=N57_W_CHART){
    usual_range(m,w,&s->min,&s->max);
    n57_scale(m,w->signal[0],&s->min,&s->max);
+   if(!w->ranged && (w->signal[0]==N57_POWER || w->signal[0]==N57_TORQUE))s->max=(float)n57_top(m,w->signal[0]);
   }
   if(w->kind!=N57_W_TEXT){
    unsigned k,none=1;

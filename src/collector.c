@@ -61,7 +61,7 @@ static int identify(N57Session *s,const N57Profile *p,int automatic,N57Response 
  cfw_log("identify ECU=%02X rc=%d nrc=%02X %s bytes=%u",p->target,rc,r->nrc,rc?"-":(*kwp?"KWP":"UDS"),r->size);
  return rc;
 }
-#define SLOTS_SENT (N57_BOOST+3u+(N57_SIGNALS-N57_BATTERY))
+#define SLOTS_SENT (N57_BOOST+3u+(N57_CARDS-N57_BATTERY))
 /* A job that only gives battery current, temperature or charging target: not every engine ECU has them. */
 static int optional_job(const N57Profile *p,unsigned job)
 {
@@ -84,6 +84,20 @@ static N57Mask job_signals(const N57Profile *p,unsigned job)
  unsigned i;N57Mask mask=0;
  for(i=0;i<p->count;i++)if(p->reads[i].job==job)mask|=N57_BIT(p->reads[i].signal);
  return mask;
+}
+/* The number of cylinders is asked until it is known; then the corrections of those the engine does not have go. */
+static void count_cylinders(N57Model *m)
+{
+ unsigned n=(unsigned)m->sample[N57_CYLINDERS].value;
+ if(m->sample[N57_CYLINDERS].quality!=N57_VALID || n<3u || n>6u)return;
+ m->available&=~(N57_RANGE(N57_CORR1+n,N57_IGNITION)|N57_BIT(N57_CYLINDERS));
+}
+/* The torque of some petrol ECUs still holds the friction of the engine. BMW counts it as a negative torque; whatever
+ * the sign, it makes the torque smaller. */
+static double without_friction(const N57Model *m,unsigned id,double value,uint32_t now)
+{
+ double loss=m->sample[N57_TORQUE_LOSS].value;
+ return id==N57_TORQUE && n57_valid(m,N57_TORQUE_LOSS,now)?value-(loss<0?-loss:loss):value;
 }
 /* What was last sent of each slot. */
 typedef struct {double value;uint32_t stamp,at;unsigned quality,once;} Sent;
@@ -249,13 +263,15 @@ void n57_collect(void *unused)
   }else if(ready){
    unsigned checked,wanted[N57_PROFILE_READS],j,i;
    /* Export-only channels are read just while the CSV log runs. */
-   N57Mask readable=m.available|(m.logging?N57_EXPORT_MASK:0);
+   N57Mask readable=m.available|(m.logging?N57_EXPORT_MASK:0),want=need;
+   if(want&N57_BIT(N57_TORQUE))want|=N57_BIT(N57_TORQUE_LOSS);
+   if(want&N57_RANGE(N57_CORR1,N57_IGNITION))want|=N57_BIT(N57_CYLINDERS);
    /* Read only what is on screen; with the CSV log on every signal is recorded. */
    for(j=0;j<profile.job_count;j++)wanted[j]=0xffffffffu;
    for(i=0;i<profile.count;i++){
     unsigned ms;j=profile.reads[i].job;
     if(refused[j]>=2u || !(readable & N57_BIT(profile.reads[i].signal)) ||
-       !(m.logging || (need & N57_BIT(profile.reads[i].signal))))continue;
+       !(m.logging || (want & N57_BIT(profile.reads[i].signal))))continue;
     ms=n57_interval(profile.reads[i].signal,page);if(ms<wanted[j])wanted[j]=ms;
    }
    for(checked=0;checked<profile.job_count;checked++){
@@ -270,7 +286,8 @@ void n57_collect(void *unused)
      if(!r){
       failures=group_failures=0;
       for(i=0;i<profile.count;i++)if(valid[i] && (readable>>profile.reads[i].signal&1u))
-       n57_sample(&m,profile.reads[i].signal,values[i],stamp,N57_DIAG);
+       n57_sample(&m,profile.reads[i].signal,without_friction(&m,profile.reads[i].signal,values[i],stamp),stamp,N57_DIAG);
+      count_cylinders(&m);
       break;
      }
      {char operation[40];snprintf(operation,sizeof operation,"group of %u values",group.count);diag_result(operation,r,&response);}
@@ -295,7 +312,8 @@ void n57_collect(void *unused)
       length[at]=(unsigned char)(response.size-profile.jobs[at].read.prefix_size);
      due[at]=cfw_time_ms();next=(at+1u)%profile.job_count;
      for(i=0;i<profile.count;i++)if(profile.reads[i].job==at && !r && (readable>>profile.reads[i].signal&1u))
-      n57_sample(&m,profile.reads[i].signal,values[i],due[at],N57_DIAG);
+      n57_sample(&m,profile.reads[i].signal,without_friction(&m,profile.reads[i].signal,values[i],due[at]),due[at],N57_DIAG);
+     count_cylinders(&m);
      if(r && optional_job(&profile,at)){
       /* Left alone: no reconnection. After three the value is hidden. */
       note_fault(&fault[at],&log,&profile.jobs[at],r,&response);
@@ -304,6 +322,12 @@ void n57_collect(void *unused)
          profile.jobs[at].read.request[0]==0x22 && !n57_job_direct(&profile,at)){
        switched[at]=1;missed[at]=0;due[at]-=interval;next=at;
        cfw_log("diagnostic job %u refused rc=%d nrc=%02X: trying direct read",at,r,response.nrc);worked=1;break;
+      }
+      /* And others the other way round (F10 diesel). */
+      if(r==1 && response.nrc!=0x21 && !switched[at] && !profile.jobs[at].step_count &&
+         profile.jobs[at].read.request[0]==0x22 && !n57_job_dynamic(&profile,at)){
+       switched[at]=1;missed[at]=0;due[at]-=interval;next=at;
+       cfw_log("diagnostic job %u refused rc=%d nrc=%02X: trying dynamic block F303",at,r,response.nrc);worked=1;break;
       }
       if((r==1?response.nrc!=0x21:(r==2 || diag.opened)) && ++missed[at]>=3u){
        refused[at]=2;m.available&=~job_signals(&profile,at);

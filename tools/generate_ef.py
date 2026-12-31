@@ -50,7 +50,7 @@ LABEL_MAP.update({'INJVLV_QFBCCYL[%d]'%i:20+i for i in range(6)})
 # CSV export only (34, 35): filtered and uncorrected DPF pressure drop, to compare with ISTA.
 # Values taken by their number in BMW's table, whatever the names above would find: {signal: number}. The first rule that
 # has the signal counts. 3 intake pressure, 5 torque, 6 target boost, 7/8 rail, 26 ignition, 27/28 lambda, 29 throttle,
-# 30 wastegate, 31 low fuel pressure, 36-39 battery, 40 oil pressure.
+# 30 wastegate, 31 low fuel pressure, 36-39 battery, 40 oil pressure, 41 friction, 42 number of cylinders.
 #  - N54, N53, N74, N63, S63: 'PS_IST', pressure after the throttle over the whole range. The sensor in the manifold (4202)
 #    ends at 1.2 bar and the one read before (4205) is below the atmosphere at any load (issue 40).
 #  - Without a turbo: the sensor in the manifold. 4205 is a pressure difference there (N45, N46) or nothing.
@@ -59,7 +59,10 @@ KWP_BOSCH={6:'5AB0',7:'5A2F',8:'5837',19:'480B',30:'5AAB',31:'5A2E',37:'5852',38
 UDS_BOSCH={6:'4AB0',7:'58EF',8:'5837',19:'480B',30:'4AAB',31:'58F3',37:'5852',38:'589F',39:'4613',40:'586F'}
 MSD85={3:'4815',6:'5AB0',7:'481A',8:'4840',19:'480B',29:'4820',30:'5AAB',31:'5A2E',38:'58AC',40:'586F'}
 M_GMBH={1:'5802',3:'5C76',5:'5817',10:'5804',19:'5FC1',26:'5F5F',27:'5827',28:'5828',29:'5840',31:'5809',37:'5C80',38:'5C81',39:'5C6A'}
+FRICTION={41:'58CC'} # TQI_AV still holds the friction of the engine: the reader takes it off
 PICK=[
+ ('MSD80(N43)?|MSD85.*|MSD87.*|MSV[789]0|MSS70',FRICTION),
+ ('D72N47A0|D73N57E0|D83BX7C0',{42:'5956'}), # with four or six cylinders
  ('MSD80',{3:'5A2D',19:'480B',40:'5A25'}),
  ('MSD80N43',{3:'4202',4:'4201',19:'480B',40:'5A25'}),
  ('MSV70',{3:'4202',19:'480B'}),
@@ -88,6 +91,8 @@ PICK=[
  ('D7[05]BX7A0|D83BX7C0',{40:'42B9'}),
  ('D70BX7A0|D72N47A0|D73N57[AE]0|D75BX7A0|D83BX7C0',{37:'4286',38:'428C',39:'4283'}),
 ]
+# No turbo in the N43: its files have the values of the N54 (6 target boost, 30 wastegate), which mean nothing there.
+DROP={'MSD80N43':(6,30)}
 def picks(ecu):
     out={}
     for pattern,values in PICK:
@@ -126,13 +131,15 @@ def factor(sig,unit):
     if sig==19 and u in ('%','%ped'):return 1
     if sig==26 and u in ('crk','kw','grdkw','gradkw','grad','deg','kwvot'):return 1
     if sig in (27,28) and u in ('-','','lambda'):return 1
-    if sig==29 and u in ('%','%dk','tps','dk','grad','deg'):return 1 # tps and dk are degrees: DEGREES in src/core.c
+    if sig==29:return {'%':1,'%dk':1,'tps':100/90,'dk':100/90,'grad':100/90,'deg':100/90}.get(u) # degrees: fully open is about 90
     if sig==30 and u=='%':return 1
     if sig==BATTERY:return {'v':1,'volt':1,'mv':.001}.get(u)
     # BMW counts the current that leaves the battery: the scale goes from -200 A to over 1000 A, which only the starter takes.
     if sig==37:return {'a':-1,'-':-1}.get(u)
     if sig==38 and u in ('degc','c','gradc'):return 1
     if sig==39 and u=='v':return 1
+    if sig==41 and u=='nm':return 1
+    if sig==42 and u in ('','-'):return 1
     if sig==40:return {'hpa':.001,'kpa':.01}.get(u)
     if sig==31:return {'hpa':.001,'mbar':.001,'bar':1,'kpa':.01}.get(u)
 
@@ -154,7 +161,7 @@ def prefix(q):
     return '6C10'
 
 # Choose physically plausible test inputs in the monitor's display units.
-TYPICAL=[1800,85,90,1200,1000,150,1300,400,450,35,25,20,350,300,30,12,10,1,70,25]+[0.5]*6+[12,1.0,1.0,20,40,5]+[0,0,30,30,14,-10,30,14,4]  # 32,33 derived; 34,35 export-only DPF
+TYPICAL=[1800,85,90,1200,1000,150,1300,400,450,35,25,20,350,300,30,12,10,1,70,25]+[0.5]*6+[12,1.0,1.0,20,40,5]+[0,0,30,30,14,-10,30,14,4,-40,4]  # 32,33 derived; 34,35 export-only DPF
 
 def fit(call,key,n,sig,factor):
     def get(data):
@@ -211,8 +218,8 @@ def generate(item):
     b=Bench(path)
     signals={};jobs={}
     # A single SGBD can serve both four- and six-cylinder applications.
-    # D72N47A0 is in cars with the N57 too (issue 58): BMW's list has no name for them.
-    four=ecu!='D72N47A0' and any('4 Zylinder' in r['name'] or 'N47' in r['name'] for r in rows)
+    # These two are in cars with either (issue 58): src/engine.h and the number of cylinders (42) decide in the car.
+    four=ecu not in ('D72N47A0','D73N57E0') and any('4 Zylinder' in r['name'] or 'N47' in r['name'] for r in rows)
     chosen=picks(ecu)
     def probe(job,arg,n,desired=None,extra={}):
         cache={}
@@ -231,7 +238,7 @@ def generate(item):
         for key in rec:
             if not key.endswith('_WERT'):continue
             sig=RESULTS.get(key,EXTRA.get(ecu,{}).get(key,extra.get(key)))
-            if sig in chosen and not desired:continue
+            if sig in chosen and not desired or sig in DROP.get(ecu,()):continue
             if desired and desired[0]==key:sig=desired[1]
             if sig is None or sig in signals or (not diesel and (12<=sig<=18 or sig in (34,35))) or (diesel and sig in PETROL and not (desired and desired[0]==key)):continue
             if four and sig in (24,25):continue
@@ -285,7 +292,6 @@ def generate(item):
         for sig,numbers in chosen.items():
             for number in numbers:
                 if number in by_id and sig not in signals:table_read(by_id[number],sig)
-            if sig not in signals:print(ecu,'has no',sig,numbers,flush=True)
         for sig,job,_,_ in SIGNALS:
             if sig==2 and bus_oil:table_read(bus_oil,2)
             if job in available and sig not in signals and (diesel or sig<12):
@@ -305,6 +311,15 @@ def generate(item):
             for r in rows_of:
                 if diesel and LAMBDA not in signals and r.get('RESULTNAME','').upper()==name:table_read(r,LAMBDA)
         if BATTERY not in signals and 'STATUS_UBATT' in available:probe('STATUS_UBATT','',32)
+        if 41 in chosen and 41 not in signals and '58CC' in by_id and signals.get(5,{}).get('key')=='STAT_MOTORMOMENT_AKTUELL_WERT':
+            # In the table with its number, but without the name the job takes: asked for as the torque next to it is.
+            t=by_id['58CC'];like=signals[5];seq=next(q for q,(idx,_) in jobs.items() if idx==like['job'])
+            assert (t['DATENTYP'],t['MUL'],t['DIV'],t['ADD'])==('signed char','8,0','1','0,0') and like['line'].endswith(' 1 0 1 8 0') and '58D1' in seq[1]
+            own=tuple(q.replace('58D1','58CC') for q in seq);idx=jobs.setdefault(own,(len(jobs),'STATUS_MESSWERTBLOCK_LESEN'))[0]
+            signals[41]=dict(job=idx,key='STAT_0X58CC_WERT',unit='Nm',argument='58CC',samples=[[raw,(raw-256 if raw>127 else raw)*8.0] for raw in (0,1,5,251,255)],factor=1,
+                             line=re.sub(r'^value 5 \d+',f'value 41 {idx}',like['line']))
+        for sig in chosen:
+            if sig not in signals:print(ecu,'has no',sig,chosen[sig],flush=True)
         if not diesel and not rows_of:
             for job,results in PETROL_JOBS:
                 if job in available:probe(job,'',64,extra=results)

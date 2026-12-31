@@ -252,10 +252,10 @@ static void bar_card(N57Ui *u,const N57Model *m,unsigned id,int x,int y,int w,in
  caps(label(p,live_name(id),16,11,w-30,&lv_font_montserrat_14,CAPTION));
  u->values[id]=label(p,"--",16,(h-bh-18-f->line_height)/2+16,w-30,f,TEXT);u->value_fonts[id]=f;
  level(u,p,id,16,h-bh-14,w-32,bh,id==N57_RPM?0.0f:(id==N57_BOOST?0.0f:(float)n57_definition[id].min),
-       id==N57_RPM?rpm_max(m):(id==N57_BOOST?2.5f:id==N57_POWER?220.0f:
-       id==N57_TORQUE?(float)(n57_definition[id].max*0.8):id==N57_OIL || id==N57_COOLANT?130.0f:(float)n57_definition[id].max));
+       id==N57_RPM?rpm_max(m):(id==N57_BOOST?2.5f:id==N57_OIL || id==N57_COOLANT?130.0f:(float)n57_definition[id].max));
  if(id==N57_OIL || id==N57_COOLANT)u->bar_min[id]=40.0f;
  u->bar_min[id]=(float)n57_convert(m,id,u->bar_min[id]);u->bar_max[id]=(float)n57_convert(m,id,u->bar_max[id]);
+ if(id==N57_POWER || id==N57_TORQUE){u->bar_min[id]=0;u->bar_max[id]=(float)n57_top(m,id);} /* as the Sport dials */
 }
 /* Dial scales. Boost is drawn in hundredths of a bar: LVGL meters are integer. */
 typedef struct {int min,max,edge[2];unsigned zone[3];float scale;} Dial;
@@ -342,10 +342,6 @@ static void drive_layout(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned
   }
   break;}
  case 2:drive_slant(u,m,ids,count);break;
- case 3:{ /* Minimal: up to three large numbers */
-  int n=count<3?(int)count:3,cw=(span-(n-1)*gap)/n;
-  for(i=0;i<(unsigned)n;i++)bar_card(u,m,ids[i],left+(int)i*(cw+gap),top,cw,hh-gap);
-  break;}
  default:
   if((m->available&(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))==(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))
    drive_sport(u,m,ids,count);
@@ -608,6 +604,7 @@ static unsigned long build_key(const N57Model *m)
  h=mix(h,&m->selected,sizeof m->selected);h=mix(h,&m->demo,sizeof m->demo);
  h=mix(h,m->favorites,sizeof m->favorites);h=mix(h,&m->favorite_slot,sizeof m->favorite_slot);
  h=mix(h,&m->power,sizeof m->power);h=mix(h,&m->units,sizeof m->units);h=mix(h,&m->car_units,sizeof m->car_units);h=mix(h,&m->layout,sizeof m->layout);h=mix(h,&m->logging,sizeof m->logging);
+ {int top[2];top[0]=n57_top(m,N57_POWER);top[1]=n57_top(m,N57_TORQUE);h=mix(h,top,sizeof top);}
  h=mix(h,m->limits,sizeof m->limits);h=mix(h,m->identity,strlen(m->identity));
  if(m->detail && m->selected<N57_SIGNALS){
   h=mix(h,&m->peak_valid[m->selected],sizeof(unsigned));h=mix(h,&m->peaks[m->selected],sizeof(double));

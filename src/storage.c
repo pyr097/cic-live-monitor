@@ -9,6 +9,8 @@
 
 /* Version 4 is written both by the original app (units) and by earlier releases of this fork (popups), so this one
  * writes 5, with both. The power unit of this fork used to be 0 = kW, 1 = hp. */
+/* The number of the layout in the file: 3 was the Minimal layout, removed in 0.9.7.3, and the overview is still 4. */
+#define OVERVIEW_FILE 4u
 int n57_settings_load(N57Model *m)
 {
  char text[256];unsigned version,power,units=0,a,b,c,layout=0,popups=N57_POP_ALL,original=0;double x=0,y=0,z=0;int used=0,more=0;
@@ -23,7 +25,8 @@ int n57_settings_load(N57Model *m)
   used+=more;more=0;
  }
  if(version>=3){
-  if(sscanf(text+used,"layout %u %n",&layout,&more)!=1 || !more || layout>=N57_LAYOUTS)return -1;
+  if(sscanf(text+used,"layout %u %n",&layout,&more)!=1 || !more || layout>OVERVIEW_FILE)return -1;
+  layout=layout==OVERVIEW_FILE?N57_OVERVIEW:layout>=N57_OVERVIEW?0u:layout;
   used+=more;more=0;
  }
  if(version>=4){
@@ -49,7 +52,7 @@ int n57_settings_save(const N57Model *m)
 {
  char text[256];
  int n=snprintf(text,sizeof text,"N57SETTINGS 5\nunits_cv %u\nfavorites %u %u %u\nlimits %.2f %.2f %.2f\nlayout %u\nunits %u\npopups %u\n",m->power,
-                m->favorites[0],m->favorites[1],m->favorites[2],m->limits[0],m->limits[1],m->limits[2],m->layout,m->units,m->popups);
+                m->favorites[0],m->favorites[1],m->favorites[2],m->limits[0],m->limits[1],m->limits[2],m->layout==N57_OVERVIEW?OVERVIEW_FILE:m->layout,m->units,m->popups);
  return n<=0 || (size_t)n>=sizeof text?-1:cfw_file_write(CFW_DATA,SETTINGS,text,(uint32_t)n);
 }
 #define SCREENS "screens.txt"
@@ -145,8 +148,8 @@ int n57_log_write(N57Log *l,const N57Model *m,uint32_t now)
  unsigned i;char row[160];int n;
  if(!l->open || l->failed)return -1;
  for(i=0;i<N57_SIGNALS;i++){
-  /* The throttle of some petrol engines is in degrees; every other signal is always in the unit of its definition. */
-  const char *unit=i==N57_THROTTLE && strcmp(n57_display_unit(m,i),"%")?"deg":n57_definition[i].unit;
+  const char *unit=n57_definition[i].unit;
+  if(i==N57_CYLINDERS)continue;
   if(n57_valid(m,i,now))n=snprintf(row,sizeof row,"%lu,%u,%.9g,%s,%u,%u\n",(unsigned long)now,i,
                  m->sample[i].value,unit,m->sample[i].source,(unsigned)N57_VALID);
   else n=snprintf(row,sizeof row,"%lu,%u,,%s,%u,0\n",(unsigned long)now,i,unit,m->sample[i].source);

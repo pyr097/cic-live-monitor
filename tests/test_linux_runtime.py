@@ -149,11 +149,39 @@ class RuntimeTests(unittest.TestCase):
         finally:
             process.terminate();process.wait(timeout=4);ui.close()
 
+    def test_friction_is_taken_off_the_torque(self):
+        """MSV90 (N52): 160 Nm with the friction in it, 40 Nm of friction."""
+        session=self.out/'friction';session.mkdir();data=self.out/'friction-data';data.mkdir()
+        ui=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);ui.bind(str(session/'ui'));ui.settimeout(.2);state={}
+        def answer(q):
+            if q=='22f150':return '62f1500f13e0'
+            if q=='224000':
+                d=bytearray(60);d[7:9]=b'\x0b\xb8';d[15]=99;d[16]=191;d[22:24]=b'\x14\x00';return '624000'+d.hex()
+            if q=='2c03f303':return '6c03f303'
+            if q.startswith('2c01f303'):state['did']=q[8:];return '6c01f303'
+            if q=='22f303':
+                e=state['did'];return '62f303'+''.join({'58cc':'fb'}.get(e[i:i+4],'00'*int(e[i+6:i+8],16)) for i in range(0,len(e),8))
+            return '7f%s31'%q[:2]
+        requests=self.simulated_car(answer)
+        process=subprocess.Popen([str(self.out/'n57-collect'),str(session),str(data),str(data)],stdout=subprocess.DEVNULL)
+        torques=[]
+        try:
+            deadline=time.monotonic()+20
+            while time.monotonic()<deadline and 120.0 not in torques:
+                try:p=ui.recv(192).decode().split()
+                except socket.timeout:continue
+                if p[1]=='P':torques.append(float(p[3]))
+                elif p[1] in 'SX':self.assertNotIn(p[2],('41','42'))   # only the reader needs these
+            self.assertEqual(torques[-1:],[120.0],(torques[-5:],requests[-20:]))
+            self.assertLessEqual(set(torques),{160.0,120.0})
+        finally:
+            process.terminate();process.wait(timeout=4);ui.close()
+
     def test_refused_reads_use_the_dynamic_block_or_are_disabled(self):
         """F10 diesel, 2026-12-22: only 06/FA answers and every direct 22 <did> gets NRC 31."""
         session=self.out/'refused';session.mkdir();data=self.out/'refused-data';data.mkdir()
         ui=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);ui.bind(str(session/'ui'));ui.settimeout(.2)
-        requests=[];errors=[];done=threading.Event()
+        requests=[];masks=[];errors=[];done=threading.Event()
         server=socket.socket();server.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
         server.bind(('127.0.0.1',10200));server.listen(4);server.settimeout(.2);self.start_service()
         def packet(body):return struct.pack('>H',len(body)+2)+body
@@ -173,7 +201,7 @@ class RuntimeTests(unittest.TestCase):
                 state['did']=q[8:];return '6c01f303'
             if q=='22f303':
                 entries=state['did'];plausible={'4cf0':'8000','428e':'6b30','45d4':'8000','48a5':'5556','44f8':'5556','44fa':'5556','44ed':'5556',
-                    '5591':'8000','5592':'8000','5593':'8000','5594':'8000','44bd':'0000','44be':'0000','44bf':'00000000'}
+                    '5591':'8000','5592':'8000','5593':'8000','5594':'8000','44bd':'0000','44be':'0000','44bf':'00000000','5956':'04'}
                 return '62f303'+''.join(plausible.get(entries[i:i+4],'20'*int(entries[i+6:i+8],16)) for i in range(0,len(entries),8))
             return '7f%s31'%q[:2]
         def serve():
@@ -202,17 +230,21 @@ class RuntimeTests(unittest.TestCase):
         try:
             deadline=time.monotonic()+20
             while time.monotonic()<deadline and requests.count('2c01f30342320102')<2:
-                try:ui.recv(256)
-                except socket.timeout:pass
+                try:p=ui.recv(256).decode().split()
+                except socket.timeout:continue
+                if p[1]=='CAP':masks.append(int(p[2],16))
             settle=time.monotonic()+4
             while time.monotonic()<settle:
-                try:ui.recv(256)
-                except socket.timeout:pass
+                try:p=ui.recv(256).decode().split()
+                except socket.timeout:continue
+                if p[1]=='CAP':masks.append(int(p[2],16))
         finally:
             process.terminate();process.wait(timeout=4);done.set();thread.join(2);server.close();ui.close()
             log.seek(0);text=log.read().decode(errors='replace');log.close()
         if errors:raise errors[0]
         self.assertIn('ECU index=0F17B0 profile=D73N57E0',text)
+        self.assertEqual(sum('5956' in q for q in requests if q.startswith('2c01')),1,'the cylinders are counted once')
+        self.assertTrue(masks and all(m>>23&1 and not m>>24&3 for m in masks),masks)   # four of them: no corrections 5 and 6
         self.assertEqual(requests.count('22428e'),1,text)              # direct read asked once
         self.assertGreaterEqual(requests.count('2c01f303428e0102'),1,text)  # then through F303, alone and with others
         self.assertTrue(any(len(q)>16 and '428e0102' in q for q in requests if q.startswith('2c01f303')),text)
