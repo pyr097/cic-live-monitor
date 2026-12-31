@@ -1,6 +1,6 @@
 # Validation status
 
-The USB ZIP contains 89 separate `.profile` files in `plugins/n57-monitor/`. The 85 E/F definitions are also embedded. The extra D71N47A0 and MSV70 variants use a `candidate-` prefix to prevent filename collisions. External telemetry overrides still require an exact identity match.
+The 85 E/F definitions are embedded in `app.so`. The USB ZIP has only four separate `.profile` files. The extra D71N47A0 and MSV70 variants use a `candidate-` prefix to prevent filename collisions. External telemetry overrides still require an exact identity match.
 
 Published profiles use `verified 1`. Built-ins require a matching ECU selector. External telemetry overrides still require the exact identity. The v1 identification probe has no telemetry jobs. Vehicle validation remains pending.
 
@@ -9,7 +9,7 @@ Published profiles use `verified 1`. Built-ins require a matching ECU selector. 
 
 The host suite selects 85 profiles across 182 ECU identifiers and checks the address,
 protocol and signal masks. The LVGL host test draws the Driving page of every profile in
-its four layouts at 800 and 1280 pixels. Both SH4 packages include the same live-data definitions.
+its five layouts at 800 and 1280 pixels. Both SH4 packages include the same live-data definitions.
 
 To rebuild the catalog, prepare the pinned EdiabasLib reference and place the
 BMW Diagnostics checkout next to this repository. The generator reads local PRGs
@@ -23,7 +23,7 @@ python tools/engines.py
 python -m unittest discover -s tests
 ```
 
-The offline replay exercises 931 signal mappings with 7,382 inputs, including
+The offline replay exercises 1,268 signal mappings with 10,045 inputs, including
 out-of-range values. The exported catalog contains the selector and read definitions.
 Vehicle identities and PRGs remain local.
 

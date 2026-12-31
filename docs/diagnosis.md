@@ -1,7 +1,8 @@
 # Diagnosis: MOIP, KWP and profiles
 
 BMW CIC Live Monitor reads the selected engine ECU (primary `12` or secondary `13`) from inside the CIC. It never
-needs HSFZ, a cable or a laptop. Everything is **read-only**.
+needs HSFZ, a cable or a laptop. Everything on this page is **read-only**. Only the Faults tab (`src/faults`), which is separate
+code, can clear fault codes, after a confirmation.
 
 <p align="center"><img src="images/moip-route.svg" width="95%" alt="Route from the collector through the MOIP service and the JBE gateway to the DDE"></p>
 
@@ -28,7 +29,7 @@ Car evidence, E90 2009, N57, 2026-12-20:
 | EF, EE, EC, DF | No answer, not even from the JBE |
 
 So no gateway table or coding change is needed, only the right tester instance. The wire protocol is
-documented in the CFW [MOIP API](https://github.com/josemalm32/cic-plugin-framework/blob/main/docs/moip-api.md).
+documented in the CFW [MOIP API](https://github.com/pyr097/cic-plugin-framework/blob/main/docs/develop/moip-api.md).
 
 ## KWP jobs on the DDE
 
@@ -37,10 +38,10 @@ documented in the CFW [MOIP API](https://github.com/josemalm32/cic-plugin-framew
 | Identity | `1A 80` | `5A 80 ...` (BMW reference 8510221) |
 | Live value | `2C 10 <id16> [<id16>...]` | `6C 10 <data>` (the id is not repeated) |
 
-`2C 10` only reads. Fault reading and clearing, adaptations, coding, routines and forced regeneration are not
+`2C 10` only reads. In the collector, fault reading and clearing, adaptations, coding, routines and forced regeneration are not
 implemented. The guard `n57_request_allowed` accepts only `1A 80`, `2C 10`, UDS `22 <did>`, the F303 define/clear pair used by
 the older UDS profiles, and the `18 02` and `19 02` that a profile may name in its `dtc` line. The collector never sends those
-two: fault codes belong to BMW Diagnostics.
+two: fault codes belong to the Faults tab.
 
 ## Profile
 

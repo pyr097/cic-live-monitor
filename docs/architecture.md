@@ -65,9 +65,10 @@ N57/1 A <id>
 
 ## Data model
 
-34 signals (`enum N57Signal` in `include/n57/core.h`): 26 diesel and common values, 6 petrol values
-(ignition advance, lambda bank 1 and 2, throttle, wastegate duty, low-pressure fuel) and two derived
-values (relative boost, estimated power). Signal sets travel as 64-bit masks (`N57Mask`). Each signal has
+40 signals (`enum N57Signal` in `include/n57/core.h`): 26 diesel and common values, 6 petrol values
+(ignition advance, lambda bank 1 and 2, throttle, wastegate duty, low-pressure fuel), two derived
+values (relative boost, estimated power), two DPF pressure drops for the CSV log only, and four battery values
+(voltage, current, temperature, charging target). Signal sets travel as 64-bit masks (`N57Mask`). Each signal has
 a range and a time-to-live. A sample
 is `VALID`, `MISSING` or `REJECTED`; a value older than its TTL is shown as unavailable. Relative boost
 is absolute manifold pressure minus barometric pressure; estimated power derives from RPM and torque
@@ -98,8 +99,8 @@ The app draws on the LVGL display of CFW, which has the size of the CIC overlay 
 - **Flat fills**: panels use solid colours; captions, values and accents are plain text and rectangles.
 - Every five seconds the app logs `perf: fps draw max kpx easing` to the CFW plugin log.
 
-The Driving page has four layouts (`N57_LAYOUTS`): gauges, digital, bars and minimal. Up/down on the
-Driving page or the Settings row switch them; the choice is stored in `settings.ini` (version 3). `n57_drive_signals()` picks up to six
+The Live page has five layouts (`N57_LAYOUTS`): gauges, digital, bars, minimal and the 0-100 timer. Up/down on the
+Live page or the Settings row switch them; the choice is stored in `settings.ini` (version 5). `n57_drive_signals()` picks up to six
 signals the engine has, for the layouts and for the reads.
 
 ## Screens of the user

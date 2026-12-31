@@ -319,14 +319,15 @@ The file is plain text; [its format](docs/screens.md) is documented.
 
 | Family | ECUs | Values |
 | --- | --- | --- |
-| N57 diesel | D73N57 A0 to E0 | 25 to 27: boost, rail, injection, cylinder corrections, full DPF |
-| N47 / B37 / B47 diesel | D70 to D75 | 24 to 25, full DPF |
-| M57 / M47 diesel | DDE 6 | 21 to 23, incl. cylinder corrections (smooth-running control) |
-| M57 / M47 diesel | DDE 5 | 9 to 15 |
-| N54 / N53 petrol | MSD80, MSD81 | 16, incl. ignition, lambda per bank, wastegate, low-pressure fuel |
-| N54 / N55 F series | MSD87, N55 | 11 to 12 |
-| N20 / N13 / N63 / S55 / S63 | MEVD17, N63TU, S55, S63TU, MSD85 | 9 to 11 |
-| N52 / N51 / N46 / N45 / S65 | MSV70/80/90, ME17, MEV17, MSS70 | 10 to 12 |
+| N57 diesel | D73N57 A0 to E0 | 26 to 28: boost, rail, injection, cylinder corrections, full DPF |
+| N47 / B37 / B47 diesel | D70 to D75 | 26, full DPF |
+| M57 / M47 diesel | DDE 6 | 23 to 25, incl. cylinder corrections (smooth-running control) |
+| M57 / M47 diesel | DDE 5 | 10 to 17 |
+| N54 / N53 petrol | MSD80, MSD81 | 17, incl. ignition, lambda per bank, wastegate, low-pressure fuel |
+| N54 / N55 F series | MSD87, N55 | 12 to 13 |
+| N20 / N13 / N63 / S55 / S63 | MEVD17, N63TU, S55, S63TU, MSD85 | 11 to 12 |
+| N52 / N51 / N46 / N45 | MSV70/80/90, ME17, MEV17, MSS70 | 11 to 13 |
+| Older petrol: N62, N73, N45, N46, S65 | ME9, MEV9, N62, N73, MS_S65, MSS60 | 2 to 12, most of them 5 |
 
 The full list is in the [ECU inventory](profiles/ef/inventario.csv) and the
 [signal coverage](profiles/ef/coverage.json). Each [profile](profiles/ef) is a readable text file:
@@ -397,7 +398,7 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 
 1. Install CFW first, if the car does not have it yet: follow the steps of
    [CFW](https://github.com/pyr097/cic-plugin-framework).
-2. Extract the ZIP of this app to the root of a FAT32 USB stick and insert it with the CIC running.
+2. Extract the ZIP of the [latest release](https://github.com/pyr097/cic-live-monitor/releases/latest) to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
    An earlier version of this fork or of the original is **updated automatically** to 0.9.7.1 when the stick is inserted;
