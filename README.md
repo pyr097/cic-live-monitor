@@ -112,8 +112,8 @@ The engine control unit found is shown at the top right of the screen and in **S
 | Battery current and temperature, charging target | yes | **no** | **no** | **no** | **no** |
 | Fault descriptions in English | yes | yes | yes | yes | yes |
 
-All of this comes from the engine profiles and data files. **None
-of it has been checked in a car of each group.**
+The app is tested in a car with the N57 (group A). For the other groups this comes from the engine profiles and data files, and **has
+not been checked in a car of each group.**
 
 ## Battery and charging
 

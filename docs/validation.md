@@ -2,7 +2,7 @@
 
 The 85 E/F definitions are embedded in `app.so`. The USB ZIP has only four separate `.profile` files. The extra D71N47A0 and MSV70 variants use a `candidate-` prefix to prevent filename collisions. External telemetry overrides still require an exact identity match.
 
-Published profiles use `verified 1`. Built-ins require a matching ECU selector. External telemetry overrides still require the exact identity. The v1 identification probe has no telemetry jobs. Vehicle validation remains pending.
+Published profiles use `verified 1`. Built-ins require a matching ECU selector. External telemetry overrides still require the exact identity. The v1 identification probe has no telemetry jobs. The app is tested in a car with the N57 (`D73N57B0`). Validation in cars with the other engines remains pending.
 
 
 ## 0.4.0 profile coverage
