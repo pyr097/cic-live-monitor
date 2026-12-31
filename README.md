@@ -112,7 +112,7 @@ The engine control unit found is shown at the top right of the screen and in **S
 | Battery current and temperature, charging target | yes | **no** | **no** | **no** | **no** |
 | Fault descriptions in English | yes | yes | yes | yes | yes |
 
-The app is tested in a car with the N57 (group A). For the other groups this comes from the engine profiles of the
+The app is tested in a **BMW E92 330d from 2010** with CIC HIGH: N57 engine, control unit `D73N57B0` (group A). For the other groups this comes from the engine profiles of the
 original project, and **has not been checked in a car of each group.**
 
 ## Battery and charging
