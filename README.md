@@ -11,6 +11,8 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 
 ![Live tab, Gauges layout](docs/images/drive-gauges.png)
 
+**More for your CIC:** xDrive control, Android Auto and CarPlay, [see below](#more-for-your-cic).
+
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.7.
@@ -375,6 +377,18 @@ which therefore sees the area of the route.
 
 Values 34 and 35 are read only while logging and never appear on screen. Pressures are in hPa
 (1 hPa = 1 mbar).
+
+## More for your CIC
+
+| xDrive | CFW, the app manager |
+| --- | --- |
+| [![xDrive: main page](https://raw.githubusercontent.com/pyr097/cic-xdrive/main/docs/images/main.png)](https://github.com/pyr097/cic-xdrive) | [![CFW: the app manager with the installed apps](https://raw.githubusercontent.com/pyr097/cic-plugin-framework/main/docs/images/manager-installed.png)](https://github.com/pyr097/cic-plugin-framework) |
+
+- **[xDrive](https://github.com/pyr097/cic-xdrive)**: switches xDrive off and on, watches the transfer case and clears DSC faults.
+- **[CFW](https://github.com/pyr097/cic-plugin-framework)**: the app manager that Live Monitor and xDrive run on. It installs, updates and removes the apps on the CIC.
+- **[Android Auto](https://github.com/pyr097/bmw-cic-androidauto)** and **[CarPlay](https://github.com/pyr097/bmw-cic-mmi)**, by cable or wireless. Each needs a stick of its own, apart from CFW.
+
+**[USB Suite](https://github.com/pyr097/bmw-cic-usb-suite)**, a Windows app, makes the stick for any of these projects, always with the latest versions.
 
 ## Installation
 
