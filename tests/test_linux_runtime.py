@@ -69,13 +69,13 @@ class RuntimeTests(unittest.TestCase):
         try:
             time.sleep(3)  # Deliberately fill the receiver queue.
             seen=set();kinds=set();deadline=time.monotonic()+6
-            while time.monotonic()<deadline and (seen!=set(range(32))|set(range(36,40)) or not {'T','CAP','LOGSTATE','P'}<=kinds):
+            while time.monotonic()<deadline and (seen!=set(range(32))|set(range(36,41)) or not {'T','CAP','LOGSTATE','P'}<=kinds):
                 try:parts=ui.recv(192).decode().split()
                 except socket.timeout:continue
                 kinds.add(parts[1])
                 if parts[1] in ('S','X'):seen.add(int(parts[2]))
                 if parts[1]=='P':seen.update((0,5))
-            self.assertEqual(seen,set(range(32))|set(range(36,40)))
+            self.assertEqual(seen,set(range(32))|set(range(36,41)))
             self.assertLessEqual({'T','CAP','LOGSTATE'},kinds)
             self.assertIn('P',kinds,'paired acquisition was split by publication/backpressure')
             for command in (b'N57/1 C 1 LOG 1',b'N57/1 C 2 EXPORT'):
@@ -225,7 +225,8 @@ class RuntimeTests(unittest.TestCase):
         """N55 MEVD172Y. block answers the F303 definition; every value also exists as 22 <did>."""
         session=self.out/name;session.mkdir();data=self.out/(name+'-data');data.mkdir()
         ui=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);ui.bind(str(session/'ui'));ui.settimeout(.2)
-        dids={'4201':'6400','4205':'3000','4402':'00b8','4600':'0400','460a':'0320','4a49':'0064','5889':'1000'} # 460A: battery voltage
+        dids={'4201':'6400','4205':'3000','4402':'00b8','4600':'0400','460a':'0320','4a49':'0064','5889':'1000', # 460A: battery voltage
+              '480b':'8000','4ab0':'8000','58ef':'9c40','5837':'9c40','4aab':'4000','58f3':'1388','5852':'251c','589f':'60','4613':'26','586f':'0fa0'}
         requests=[];errors=[];done=threading.Event()
         server=socket.socket();server.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
         server.bind(('127.0.0.1',10200));server.listen(4);server.settimeout(.2);self.start_service()
@@ -267,7 +268,7 @@ class RuntimeTests(unittest.TestCase):
         log=open(self.out/(name+'.log'),'w+b')
         process=subprocess.Popen([str(self.out/'n57-collect'),str(session),str(data),str(data)],
                                  stdout=subprocess.DEVNULL,stderr=log)
-        want={2,3,4,26,27,29,36};values={};sent=False;end=time.monotonic()+45
+        want={2,3,4,7,26,27,29,31,36,37,38,39,40};values={};sent=False;end=time.monotonic()+45
         try:
             while time.monotonic()<end:
                 try:p=ui.recv(256).decode().split()
@@ -281,7 +282,8 @@ class RuntimeTests(unittest.TestCase):
             log.seek(0);text=log.read().decode(errors='replace');log.close()
         if errors:raise errors[0]
         self.assertIn('profile=MEVD172Y',text)
-        self.assertEqual({k:values.get(k) for k in want},{2:{90.0},3:{960.0},4:{1000.0},26:{10.0},27:{1.0},29:{25.0},36:{12.0}},text)
+        self.assertEqual({k:values.get(k) for k in want},{2:{90.0},3:{960.0},4:{1000.0},26:{10.0},27:{1.0},29:{25.0},36:{12.0},
+                          7:{200.0},31:{5.0},37:{10.0},38:{24.0},39:{14.4},40:{4.0}},text)
         self.assertNotIn('disabled',text)
         self.assertFalse(any(q.startswith('2c01f303') and len(q)>16 for q in requests),'grouped again through F303')
         csv=''.join(f.read_text() for f in sorted(data.rglob('session-*.csv')))
@@ -291,9 +293,9 @@ class RuntimeTests(unittest.TestCase):
 
     def test_refused_block_is_read_directly(self):
         requests,text,csv=self.petrol_f303('direct','7f2c31')
-        self.assertEqual(sum(q.startswith('2c01f303') for q in requests),7,'one refusal per value is enough\n'+text)
+        self.assertEqual(sum(q.startswith('2c01f303') for q in requests),17,'one refusal per value is enough\n'+text)
         self.assertEqual(requests.count('22f150'),1,'the session was dropped\n'+text)
-        self.assertEqual(csv.count(',error,NRC 31,2C01F303'),7,csv[:600])
+        self.assertEqual(csv.count(',error,NRC 31,2C01F303'),17,csv[:600])
 
     def test_unanswered_block_is_read_directly(self):
         requests,text,csv=self.petrol_f303('silent','')
@@ -338,7 +340,11 @@ class RuntimeTests(unittest.TestCase):
                                 if q=='1a80':state['idents'][-1]+=1;reply(ident)
                                 elif q=='2cf004':reply('6cf0')
                                 elif q.startswith('2cf002'):
-                                    entries=[q[i:i+12] for i in range(4,len(q),12)];state['defined'].append(len(entries))
+                                    entries=[q[i:i+12] for i in range(4,len(q),12)]
+                                    if any(e[4:] not in blocks for e in entries): # values this ECU does not have
+                                        self.assertEqual(len(entries),1,'an unknown value joined the others')
+                                        state['unknown']=state.get('unknown',0)+1;reply('7f2c31');continue
+                                    state['defined'].append(len(entries))
                                     block=''.join(blocks[e[4:]] for e in entries);reply('6cf0')
                                 elif q=='224000':reply('7f2212')
                                 elif q=='21f0':

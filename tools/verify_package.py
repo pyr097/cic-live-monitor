@@ -31,7 +31,7 @@ def profile_files():
         files[name] = path
     if 'dde.profile' in files:
         raise ValueError('dde.profile replaces the built-in profile of a car: only for a private package')
-    if len(files) < 4 or len(list((root / 'ef').glob('*.profile'))) < 85:
+    if len(files) < 4 or len(list((root / 'ef').glob('*.profile'))) < 88:
         raise ValueError('Incomplete profile catalog')
     return files
 

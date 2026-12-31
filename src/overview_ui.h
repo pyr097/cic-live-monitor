@@ -17,12 +17,12 @@ static void car_draw(int large,unsigned kind)
  lv_img_cache_invalidate_src(&car_image);
 }
 /* What changes the drawing, not only its numbers: the warnings, and these. */
-enum { OV_COLD=1u<<12, OV_TYRES=1u<<13, OV_PRESSURE=1u<<14 /* one bit for each wheel */ };
+enum { OV_COLD=1u<<12, OV_TYRES=1u<<13, OV_PRESSURE=1u<<14 /* one bit for each wheel */, OV_OIL=1u<<18 };
 static unsigned overview_state(const N57Ui *u,const N57Model *m,uint32_t now)
 {
- unsigned s,i;
+ unsigned s,i;N57Overview o;
  if(m->page!=N57_DRIVE || m->layout!=N57_OVERVIEW)return 0;
- s=u->warnings;
+ s=u->warnings;n57_overview(m,&o);if(o.box[2]==N57_OIL_BAR)s|=OV_OIL;
  if(n57_cold(m,m->available&N57_BIT(N57_OIL)?N57_OIL:N57_COOLANT,now))s|=OV_COLD;
  if(n57_tyres(m,now)){
   s|=OV_TYRES;
@@ -94,8 +94,8 @@ static void overview_box(N57Ui *u,const N57Model *m,unsigned id,unsigned state,i
  case N57_BATTERY:lo=10;hi=16;break;
  case N57_SOOT:lo=0;hi=40;break;
  case N57_DPF_DIFF:lo=0;hi=200;break;
- case N57_FUEL_LOW:lo=0;hi=8;break;
- case N57_RAIL:lo=0;hi=2000;break;
+ case N57_FUEL_LOW:case N57_OIL_BAR:lo=0;hi=8;break;
+ case N57_RAIL:lo=0;hi=strncmp(m->identity,"DME / ",6)?2000:250;break;
  case N57_LAMBDA1:case N57_LAMBDA2:lo=0.6f;hi=1.6f;break;
  }
  level(u,p,id,pad,h-18,w-2*pad,6,(float)n57_convert(m,id,lo),(float)n57_convert(m,id,hi));

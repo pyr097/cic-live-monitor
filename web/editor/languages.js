@@ -176,6 +176,7 @@ export const NAMES = column({
   ignition: ['Zündwinkel', "Avance à l'allumage", 'Anticipo accensione', 'Ontstekingsvervroeging', 'Avanço da ignição', 'Wyprzedzenie zapłonu', 'Угол зажигания'],
   lambda1: ['Lambda, Bank 1', 'Lambda, banc 1', 'Lambda, bancata 1', 'Lambda, bank 1', 'Lambda, banco 1', 'Lambda, bank 1', 'Лямбда, банк 1'],
   lambda2: ['Lambda, Bank 2', 'Lambda, banc 2', 'Lambda, bancata 2', 'Lambda, bank 2', 'Lambda, banco 2', 'Lambda, bank 2', 'Лямбда, банк 2'],
+  oil_pressure: ['Öldruck', "Pression d'huile", 'Pressione olio', 'Oliedruk', 'Pressão do óleo', 'Ciśnienie oleju', 'Давление масла'],
   battery: ['Batterie', 'Batterie', 'Batteria', 'Accu', 'Bateria', 'Akumulator', 'Аккумулятор'],
   battery_current: ['Batteriestrom', 'Courant batterie', 'Corrente batteria', 'Accustroom', 'Corrente da bateria', 'Prąd akumulatora', 'Ток аккумулятора'],
   battery_temp: ['Batterietemperatur', 'Température batterie', 'Temperatura batteria', 'Accutemperatuur', 'Temperatura da bateria', 'Temp. akumulatora', 'Темп. аккумулятора'],

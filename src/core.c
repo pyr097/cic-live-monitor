@@ -27,7 +27,8 @@ const N57Definition n57_definition[N57_SIGNALS] = {
  {"Bateria","V",0,30,15000},
  /* The lowest temperature is what a car without the sensor answers with: not shown. */
  {"Corriente bateria","A",-1000,200,5000},
- {"Temperatura bateria","C",-49,150,5000}, {"Carga objetivo","V",5,30,5000}
+ {"Temperatura bateria","C",-49,150,5000}, {"Carga objetivo","V",5,30,5000},
+ {"Presion aceite","bar",-1,15,5000}
 };
 
 void n57_init(N57Model *m, int demo)
@@ -36,7 +37,7 @@ void n57_init(N57Model *m, int demo)
  demo=0;
 #endif
  memset(m,0,sizeof *m);
- m->available=(N57_BIT(N57_SIGNALS)-1u)&~N57_PETROL_MASK&~N57_EXPORT_MASK; /* the demo is an N57 diesel */
+ m->available=(N57_BIT(N57_SIGNALS)-1u)&~N57_PETROL_MASK&~N57_EXPORT_MASK&~N57_BIT(N57_OIL_BAR); /* the demo is an N57 diesel */
  m->demo=demo!=0; m->power=N57_POWER_KW; m->popups=7;
  m->favorites[0]=N57_RPM; m->favorites[1]=N57_BOOST; m->favorites[2]=N57_OIL;
  strcpy(m->status,demo?"DEMO - sin conexion al vehiculo":"ECU sin identificar");
@@ -136,6 +137,7 @@ void n57_demo(N57Model *m,uint32_t now)
   case N57_BATT_A:v=12-6*load;break;
   case N57_BATT_T:v=31;break;
   case N57_CHARGE:v=14.6;break;
+  case N57_OIL_BAR:v=1.8+2.6*load;break;
   default:if(i>=N57_CORR1 && i<=N57_CORR6)v=((int)i-22)*0.12;break;
   }
   if(N57_LIVE(i)) n57_sample(m,i,v,now,N57_DEMO);
@@ -411,16 +413,17 @@ static unsigned take(N57Mask *left,const unsigned char *list)
  return N57_SIGNALS;
 }
 /* Each place has its own value; what the engine does not give is replaced by something else it does. The third box is for
- * the oil pressure, which no known request reads: fuel pressure instead. */
+ * the oil pressure, once there is some: the ECU has a number for it also in cars without the sensor. */
 void n57_overview(const N57Model *m,N57Overview *o)
 {
- static const unsigned char box[6][6]={{N57_OIL,END},{N57_COOLANT,END},{N57_FUEL_LOW,N57_RAIL,N57_SOOT,N57_DPF_DIFF,N57_EGT_DPF,END},
+ static const unsigned char box[6][7]={{N57_OIL,END},{N57_COOLANT,END},{N57_OIL_BAR,N57_FUEL_LOW,N57_RAIL,N57_SOOT,N57_DPF_DIFF,N57_EGT_DPF,END},
   {N57_BOOST,N57_MAP,END},{N57_IAT,END},{N57_BATTERY,END}};
  static const unsigned char corner[4][4]={{N57_TORQUE,END},{N57_POWER,END},{N57_REGEN_DISTANCE,N57_THROTTLE,N57_PEDAL,END},
   {N57_EGT,N57_IGNITION,N57_EGT_DPF,END}};
  static const unsigned char any[]={N57_THROTTLE,N57_IGNITION,N57_LAMBDA1,N57_EGT,N57_PEDAL,N57_MAF,N57_RAIL,N57_WASTEGATE,
   N57_INJECTION,N57_MAP,N57_CHARGE,N57_BATT_A,N57_BATT_T,N57_LAMBDA2,N57_BARO,END};
  N57Mask left=m->available;unsigned i;
+ if(!m->peak_valid[N57_OIL_BAR] || m->peaks[N57_OIL_BAR]<0.3)left&=~N57_BIT(N57_OIL_BAR);
  for(i=0;i<6;i++)o->box[i]=take(&left,box[i]);
  if(o->box[3]!=END)left&=~N57_BIT(N57_MAP); /* the same reading twice */
  for(i=0;i<4;i++)o->corner[i]=take(&left,corner[i]);
@@ -435,11 +438,13 @@ int n57_tyres(const N57Model *m,uint32_t now)
  for(i=0;i<N57_TYRES;i++)if(tyre_fresh(m,i,now))return 1;
  return 0;
 }
-/* Guide limits, not BMW figures: under 1.8 bar, or 0.3 bar less than the other wheel of the axle. */
+/* 0.3 bar under what the car was set to. Where that is not known, guide limits: under 1.8 bar, or 0.3 bar less than the
+ * other wheel of the axle. */
 int n57_tyre_low(const N57Model *m,unsigned i,uint32_t now)
 {
  const N57Tyre *t=&m->tyre[i],*other=&m->tyre[i^1u];
  if(!tyre_fresh(m,i,now) || !(t->has&N57_TYRE_BAR))return 0;
+ if(t->target>0)return t->target-t->bar>=0.295f;
  return t->bar<1.8f || (tyre_fresh(m,i^1u,now) && (other->has&N57_TYRE_BAR) && other->bar-t->bar>=0.295f);
 }
 static int above(const N57Model *m,unsigned id,double limit,uint32_t now){return n57_valid(m,id,now) && m->sample[id].value>limit;}
@@ -473,7 +478,7 @@ double n57_speed(const N57Model *m,uint32_t now)
 }
 unsigned n57_page_signals(const N57Model *m,unsigned page,unsigned ids[N57_PAGE_SLOTS])
 {
- static const unsigned engine[]={N57_MAP,N57_BOOST_TARGET,N57_RAIL,N57_RAIL_TARGET,N57_IAT,N57_MAF,N57_INJECTION,N57_PEDAL,
+ static const unsigned engine[]={N57_MAP,N57_BOOST_TARGET,N57_OIL_BAR,N57_RAIL,N57_RAIL_TARGET,N57_IAT,N57_MAF,N57_INJECTION,N57_PEDAL,
   N57_CORR1,N57_CORR2,N57_CORR3,N57_CORR4,N57_CORR5,N57_CORR6,
   N57_BATTERY,N57_BATT_A,N57_BATT_T,N57_CHARGE};
  static const unsigned dpf[]={N57_REGEN,N57_SOOT,N57_ASH,N57_DPF_DIFF,N57_EGT,N57_EGT_DPF,N57_REGEN_DISTANCE,
@@ -514,7 +519,7 @@ N57Mask n57_needed(const N57Model *m)
  if(m->view_at && m->page==N57_ENGINE)
   mask=m->view_at==N57_VIEW_CHECK?n57_check_mask():m->view_at==N57_VIEW_PULL?n57_pull_mask():m->view_at==N57_VIEW_TIMES?N57_BIT(N57_RPM):0;
  else if(m->page==N57_DRIVE && m->layout==N57_OVERVIEW){
-  N57Overview o;n57_overview(m,&o);NEED(N57_RPM);NEED(N57_SOOT);
+  N57Overview o;n57_overview(m,&o);NEED(N57_RPM);NEED(N57_SOOT);NEED(N57_OIL_BAR);
   for(i=0;i<6;i++)if(o.box[i]<N57_SIGNALS)NEED(o.box[i]);
   for(i=0;i<4;i++)if(o.corner[i]<N57_SIGNALS)NEED(o.corner[i]);
  }
@@ -576,12 +581,42 @@ int n57_wire_read(N57Model *m,const char *wire,size_t bytes)
 }
 
 #define DEGREE "\xc2\xb0"
+/* The name of the ECU in the identity: "DME / MSD80 N53/N54". */
+static int is_ecu(const N57Model *m,const char *const *list)
+{
+ const char *s=strstr(m->identity," / ");size_t n;
+ if(!s)return 0;
+ for(s+=3;*list;list++){n=strlen(*list);if(!strncmp(s,*list,n))return 1;}
+ return 0;
+}
+/* BMW gives the throttle of these in degrees, 0 to about 90, not in per cent. */
+static int throttle_degrees(const N57Model *m)
+{
+ static const char *const list[]={"MSD80","MSD85","MSD87","MSV70","MSV80","MSV90","MSS70","MS450DS0",NULL};
+ return is_ecu(m,list);
+}
+int n57_top_rpm(const N57Model *m,int dial)
+{
+ static const char *const high[]={"MSS","MS_S65","S55",NULL}; /* S54, S65, S85, S55: the red line is above 7500 */
+ if(strncmp(m->identity,"DME / ",6))return dial?6000:5000;
+ return dial?10000:is_ecu(m,high)?9000:7500;
+}
+int n57_top(const N57Model *m,unsigned id)
+{
+ /* Over 400 hp or 640 Nm as they left the factory, and the N54, which is often tuned. */
+ static const char *const power[]={"MS_S65","S55","S63TU","N63TU","MSD85","MSD87","MSD80 ","N55_ALP","N73","DME8FF","D73N57D0","D73N57E0",NULL};
+ static const char *const torque[]={"S63TU","N63TU","MSD85","MSD87_","N73","DME8FF","D73N57D0","D73N57E0","D63",NULL};
+ if(id==N57_TORQUE)return strcmp(n57_display_unit(m,id),"lb-ft")?is_ecu(m,torque)?800:640:is_ecu(m,torque)?600:480;
+ if(m->power==N57_POWER_KW)return is_ecu(m,power)?480:360;
+ return is_ecu(m,power)?640:400;
+}
 /* factor and offset of the unit on screen; NULL = the one of the definition */
 static const char *unit_of(const N57Model *m,unsigned id,double *factor,double *offset)
 {
  const char *u=n57_definition[id].unit;
  unsigned car=m->units==N57_UNITS_US?N57_CAR_F|N57_CAR_PSI|N57_CAR_MILES:m->units==N57_UNITS_METRIC?0u:m->car_units;
  *offset=0;
+ if(id==N57_THROTTLE && throttle_degrees(m)){*factor=1;return DEGREE;}
  if(id==N57_POWER){
   if(m->power==N57_POWER_CV){*factor=1.3596216173;return "CV";}
   if(m->power==N57_POWER_HP){*factor=1.3410220896;return "hp";}
@@ -619,7 +654,7 @@ int n57_decimals(const N57Model *m,unsigned id)
  const char *u=n57_display_unit(m,id);
  if(!strcmp(u,"psi"))return id==N57_DPF_DIFF?2:id==N57_RAIL || id==N57_RAIL_TARGET?0:1;
  if(!strcmp(u,"kPa"))return id==N57_DPF_DIFF?1:0;
- return id==N57_BOOST || (id>=N57_CORR1 && id<=N57_CORR6) || id==N57_LAMBDA1 || id==N57_LAMBDA2 || id==N57_FUEL_LOW?2:id==N57_IGNITION || id==N57_BATTERY || id==N57_CHARGE?1:0;
+ return id==N57_BOOST || (id>=N57_CORR1 && id<=N57_CORR6) || id==N57_LAMBDA1 || id==N57_LAMBDA2 || id==N57_FUEL_LOW?2:id==N57_IGNITION || id==N57_BATTERY || id==N57_CHARGE || id==N57_OIL_BAR?1:0;
 }
 void n57_scale(const N57Model *m,unsigned id,float *min,float *max)
 {

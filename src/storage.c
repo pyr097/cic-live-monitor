@@ -145,9 +145,11 @@ int n57_log_write(N57Log *l,const N57Model *m,uint32_t now)
  unsigned i;char row[160];int n;
  if(!l->open || l->failed)return -1;
  for(i=0;i<N57_SIGNALS;i++){
+  /* The throttle of some petrol engines is in degrees; every other signal is always in the unit of its definition. */
+  const char *unit=i==N57_THROTTLE && strcmp(n57_display_unit(m,i),"%")?"deg":n57_definition[i].unit;
   if(n57_valid(m,i,now))n=snprintf(row,sizeof row,"%lu,%u,%.9g,%s,%u,%u\n",(unsigned long)now,i,
-                 m->sample[i].value,n57_definition[i].unit,m->sample[i].source,(unsigned)N57_VALID);
-  else n=snprintf(row,sizeof row,"%lu,%u,,%s,%u,0\n",(unsigned long)now,i,n57_definition[i].unit,m->sample[i].source);
+                 m->sample[i].value,unit,m->sample[i].source,(unsigned)N57_VALID);
+  else n=snprintf(row,sizeof row,"%lu,%u,,%s,%u,0\n",(unsigned long)now,i,unit,m->sample[i].source);
   if(n<0 || (size_t)n>=sizeof row || add(l,row,n))return fail(l);
  }
  /* A name in place of the index, like the error rows. */

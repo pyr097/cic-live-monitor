@@ -123,7 +123,7 @@ The build neither installs nor packages it.
 
 ## E and F series catalog
 
-`tools/generate_ef.py` builds the 85 built-in profiles from the PRGs in `C:/EDIABAS`. For every ECU of the
+`tools/generate_ef.py` builds the 88 built-in profiles from the PRGs in `C:/EDIABAS`. For every ECU of the
 engine groups in `T_GRTB` it runs the jobs in EdiabasLib on the PC and fits each result the same way:
 
 - `STATUS_MESSWERTE` and the per-signal `STATUS_*` jobs.
@@ -135,6 +135,9 @@ engine groups in `T_GRTB` it runs the jobs in EdiabasLib on the PC and fits each
 A direct `22 <did>` read that the ECU refuses with NRC 11, 12 or 31 is repeated through F303 (up to four bytes). A block F303 of one
 value that is refused, or fails twice without ever working, is repeated as `22 <did>`. Each value changes its way once.
 A job refused twice in a row is disabled until another ECU is identified; the session and the other values continue.
+
+`PICK` in the generator names values by their number in BMW's table where the names below would find another one or none: intake
+pressure, target boost, rail pressure, battery, oil pressure and all values of the S65 and S85.
 
 Petrol values come from the DME result names: `ZUENDWINKEL_ZYL1` / `ZUENDZEITPUNKT_ZYL1` (ignition),
 `LAMBDA_BANK1/2` or `LAMBDA_ISTWERT_GRUPPE1/2` (lambda), `DROSSELKLAPPENWINKEL` (throttle),

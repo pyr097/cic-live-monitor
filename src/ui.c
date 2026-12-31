@@ -243,7 +243,7 @@ static void level(N57Ui *u,lv_obj_t *p,unsigned id,int x,int y,int w,int h,float
  lv_bar_set_range(b,0,1000);lv_bar_set_value(b,0,LV_ANIM_OFF);
  u->bars[id]=b;u->bar_min[id]=min;u->bar_max[id]=max;
 }
-static float rpm_max(const N57Model *m){return !strncmp(m->identity,"DME / ",6)?7500.0f:5000.0f;}
+static float rpm_max(const N57Model *m){return (float)n57_top_rpm(m,0);}
 static void bar_card(N57Ui *u,const N57Model *m,unsigned id,int x,int y,int w,int h)
 {
  lv_obj_t *p=panel(u->screen,x,y,w,h);int bh=h>120?16:10;
@@ -266,7 +266,7 @@ static void dial_scale(const N57Model *m,unsigned id,Dial *d)
  static const Dial temperature={40,140,{70,120},{CYAN,GREEN,RED},1.0f},fahrenheit={120,280,{158,248},{CYAN,GREEN,RED},1.0f};
  const char *unit=n57_display_unit(m,id);
  if(id==N57_RPM){
-  d->min=0;d->max=!strncmp(m->identity,"DME / ",6)?10000:6000;
+  d->min=0;d->max=n57_top_rpm(m,1);
   d->edge[0]=d->max*60/100;d->edge[1]=d->max*85/100;
   d->zone[0]=GREEN;d->zone[1]=AMBER;d->zone[2]=RED;d->scale=1.0f;
  }else if(id==N57_BOOST)*d=!strcmp(unit,"psi")?boost_psi:!strcmp(unit,"kPa")?boost_kpa:boost;

@@ -2,6 +2,36 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.7 Release 3 (0.9.7.3)
+
+All engine profiles were made again from BMW's own files and compared with BMW's own calculation on a PC. The new values have not been
+tried in a car of every engine.
+
+**New**
+
+- **Oil pressure** on 31 engine control units: N43, N53, N54, N51/N52, N55, N13, N20, S55, N63, S63, B38, B37, B47 and some N47 and N57. On the
+  Overview it takes the place of the fuel pressure once there is some; also on the Monitor tab, in the CSV log and in the screen editor.
+- **Tyre pressures on the E series** with tyre pressure sensors, and on the F01, F07, F10 and F12. A tyre counts as low 0.3 bar under what
+  the car was set to.
+- **Petrol engines** give more values: rail pressure and its target, target boost, wastegate, low-pressure fuel, accelerator pedal, battery
+  current and temperature. M3, M5 and M6 (S65, S85): coolant, torque, power, air flow, lambda, ignition, throttle and more, 18 values instead of 5.
+  Older engines (N45, N46, N62, N73, M54): ignition, throttle, lambda and pedal where BMW has them.
+- **Pull recorder** on petrol engines with a turbo.
+- Battery current and temperature on the N57, N47, B37 and B47 of the F series and on DDE 6.
+- Three more engine control units: DDE 8.12, and DME 8.4 and 8.8.
+
+**Fixed**
+
+- **N54, N53, N74 and N63**: intake pressure and boost are read after the throttle over the whole range. The sensor used for the N54 of the F
+  series since Release 1 ends at 1.2 bar, so real boost did not show.
+- **N43, N45, N46, N51 and N52 of the E series**: the intake pressure is the one in the manifold. Before, another value was read.
+- **Throttle in degrees** where BMW gives degrees; it was marked as %.
+- Cylinders 5 and 6 on the N57 with control unit D72N47A0. Cylinder 1 of D73N57C0 with the same resolution as the others.
+- Dials for power, torque and RPM have a higher end on engines that need it.
+- A value that an engine never answers no longer makes the app connect again.
+
+**Unchanged:** all values of the N57 with control unit D73N57B0, and the design.
+
 ## 0.9.7 Release 2 (0.9.7.2)
 
 **New**

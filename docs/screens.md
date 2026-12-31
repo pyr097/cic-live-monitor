@@ -59,9 +59,10 @@ overlap. A page takes up to 12.
 
 `rpm` `coolant` `oil` `map` `baro` `torque` `boost_target` `rail` `rail_target` `iat` `maf` `injection` `egt` `egt_dpf`
 `dpf_diff` `soot` `ash` `regen` `regen_distance` `pedal` `corr1` to `corr6` `ignition` `lambda1` `lambda2` `throttle`
-`wastegate` `fuel_low` `boost` `power` `battery` `battery_current` `battery_temp` `charge_target`
+`wastegate` `fuel_low` `boost` `power` `battery` `battery_current` `battery_temp` `charge_target` `oil_pressure`
 
-The last three are only given by the DDE 7 diesel control units of the N47 and N57.
+Not every engine gives all of them: the editor shows those of the engine you choose. `throttle` is in degrees instead of % on
+the N43, N51, N52, N53, N54, N63, N74 and M54, as in BMW's own files.
 
 The [CSV log](../README.md#csv-log) table describes them. A signal that the engine does not give is not requested: its box says "Not available on this engine". `--` is a value that has not arrived.
 The file only chooses among these signals: it cannot define requests to the car.

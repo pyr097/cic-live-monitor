@@ -118,8 +118,10 @@ test('long gaps cut the line', () => {
 
 test('signals: groups share a unit, position has no chart, both languages complete', () => {
   for (const g of GROUPS) assert.equal(new Set(g.keys.map((k) => SIGNALS[k].unit)).size, 1, g.id);
-  const t = trip(2, { 8: 1, lat: 1, lon: 1, 40: 1 });
-  assert.deepEqual(tripGroups(t).map((g) => g.keys), [['8'], ['40']]);
-  assert.equal(signalInfo('40', 'es', { 40: 'V' }).unit, 'V');
+  const t = trip(2, { 8: 1, lat: 1, lon: 1, 60: 1 });
+  assert.deepEqual(tripGroups(t).map((g) => g.keys), [['8'], ['60']]);
+  assert.equal(signalInfo('60', 'es', { 60: 'V' }).unit, 'V');
+  assert.equal(signalInfo('40', 'en').unit, 'bar');
+  assert.equal(signalInfo('29', 'en', { 29: 'deg' }).unit, '°');
   assert.deepEqual(Object.keys(TEXT.es).sort(), Object.keys(TEXT.en).sort());
 });

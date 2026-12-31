@@ -19,7 +19,8 @@ int n57_client_packet(N57Model *m,N57Client *c,const char *packet,size_t bytes)
  else if(!strncmp(packet,"N57/1 I ",8)){n57_available(m,0);snprintf(m->identity,sizeof m->identity,"%.95s",packet+8);}
  else if(!strncmp(packet,"N57/1 TYRE ",11)){
   unsigned which;unsigned long stamp;N57Tyre t;
-  if(sscanf(packet+11,"%u %u %f %f %lu",&which,&t.has,&t.bar,&t.temp,&stamp)==5 && which<N57_TYRES){
+  t.target=0;
+  if(sscanf(packet+11,"%u %u %f %f %lu %f",&which,&t.has,&t.bar,&t.temp,&stamp,&t.target)>=5 && which<N57_TYRES){
    t.stamp=(uint32_t)stamp;m->tyre[which]=t;
   }
  }

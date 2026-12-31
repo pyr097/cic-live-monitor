@@ -130,13 +130,14 @@ static void pull_graph(N57Ui *u,const N57Model *m,const N57Pull *q,int first,con
 {
  lv_obj_t *p=card_box(u,title,x,y,w,h);
  unsigned id=first==N57_TRACE_BOOST?N57_MAP:N57_RAIL;float low,top_value;
- int left=58,top=36,wide=w-left-16,high=h-top-28,i,k,ceiling=floor_value+1000;char b[96];
+ int left=58,top=36,wide=w-left-16,high=h-top-28,i,k;char b[96];
+ int petrol=first==N57_TRACE_RAIL && !strncmp(m->identity,"DME / ",6),ceiling=floor_value+(petrol?100:1000);
  lv_obj_set_width(lv_obj_get_child(p,-1),w-220);fit_caption(lv_obj_get_child(p,-1));
  bar(p,w-208,17,22,3,RED);label(p,say(m,"Actual","Real"),w-180,10,70,&lv_font_montserrat_14,TEXT);
  bar(p,w-104,18,22,2,CAPTION);label(p,say(m,"Target","Objetivo"),w-76,10,70,&lv_font_montserrat_14,TEXT);
  if(q->state==N57_PULL_DONE)
-  for(k=first;k<first+2;k++)while(q->peak[k]>(float)ceiling)ceiling+=500;
- else ceiling=floor_value+2000;
+  for(k=first;k<first+2;k++)while(q->peak[k]>(float)ceiling)ceiling+=petrol?50:500;
+ else ceiling=floor_value+(petrol?200:2000);
  low=(float)floor_value;top_value=(float)ceiling;n57_scale(m,id,&low,&top_value);
  for(i=0;i<3;i++){
   bar(p,left,top+high*i/2,wide,1,LINE);

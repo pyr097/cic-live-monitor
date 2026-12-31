@@ -35,7 +35,7 @@ def generate():
             family='/'.join(dict.fromkeys(re.findall(r'(?<![A-Z0-9])[MNBS][0-9]{2}(?![0-9])',row['name'])))
             diesel=int('diesel' in row['name'].lower())
             mappings.append(' {0x%x,%d,0x%x,"%s","%s",%d,"%s",ef_%s},'%(*key,ecu,diesel,family,ecu))
-    if len(set(keys.values()))<85:raise ValueError('Incomplete engine set')
+    if len(set(keys.values()))<88:raise ValueError('Incomplete engine set')
     (ROOT/'profiles/ef.inc').write_text('\n'.join(definitions+['static const EngineDef engines[]={']+
                                                   sorted(set(mappings))+['};','']),encoding='ascii')
 

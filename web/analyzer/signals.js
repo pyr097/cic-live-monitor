@@ -43,6 +43,7 @@ export const SIGNALS = {
   37: S('Corriente de la batería', 'Battery current', 'A', 0),
   38: S('Temperatura de la batería', 'Battery temperature', '°C', 0),
   39: S('Tensión de carga pedida', 'Charging target', 'V', 1),
+  40: S('Presión de aceite', 'Oil pressure', 'bar', 1),
   speed: S('Velocidad', 'Speed', 'km/h', 0),
   speed_gps: S('Velocidad según posición (aprox.)', 'Speed from position (approx.)', 'km/h', 0),
 };
@@ -51,7 +52,8 @@ export const SIGNALS = {
 export const GROUPS = [
   { id: 'speed', keys: ['speed', 'speed_gps'], on: true },
   { id: 'rpm', keys: ['0'], on: true },
-  { id: 'pedal', keys: ['19', '29'], on: true },
+  { id: 'pedal', keys: ['19'], on: true },
+  { id: 'throttle', keys: ['29'], on: true },
   { id: 'boost', keys: ['3', '6', '4'], on: true },
   { id: 'boostRel', keys: ['32'] },
   { id: 'rail', keys: ['7', '8'], on: true },
@@ -70,6 +72,7 @@ export const GROUPS = [
   { id: 'lambda', keys: ['27', '28'] },
   { id: 'wastegate', keys: ['30'] },
   { id: 'fuelLow', keys: ['31'] },
+  { id: 'oilPressure', keys: ['40'] },
   { id: 'battery', keys: ['36', '39'] },
   { id: 'batteryCurrent', keys: ['37'] },
   { id: 'batteryTemp', keys: ['38'] },
@@ -90,6 +93,7 @@ export function tripGroups(trip) {
 
 export function signalInfo(key, lang, units = {}) {
   const s = SIGNALS[key];
-  if (s) return { name: s[lang], unit: s.unit, digits: s.digits };
+  // The throttle is in degrees on some petrol engines: the log says so.
+  if (s) return { name: s[lang], unit: units[key] === 'deg' ? '°' : s.unit, digits: s.digits };
   return { name: key, unit: units[key] || '', digits: 2 };
 }

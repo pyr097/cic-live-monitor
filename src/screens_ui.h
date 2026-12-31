@@ -8,10 +8,12 @@ static void usual_range(const N57Model *m,const N57Widget *w,float *min,float *m
  unsigned id=w->signal[0];const N57Definition *d=&n57_definition[id];
  if(w->ranged){*min=w->min;*max=w->max;return;}
  *min=d->min<0 && id!=N57_IGNITION && (id<N57_CORR1 || id>N57_CORR6)?0.0f:(float)d->min;*max=(float)d->max;
- if(id==N57_RPM)*max=!strncmp(m->identity,"DME / ",6)?(w->kind==N57_W_GAUGE?10000.0f:7500.0f):(w->kind==N57_W_GAUGE?6000.0f:5000.0f);
+ if(id==N57_RPM)*max=(float)n57_top_rpm(m,w->kind==N57_W_GAUGE);
  else if(id==N57_BOOST)*max=w->kind==N57_W_GAUGE?3.0f:2.5f;
  else if(id==N57_COOLANT || id==N57_OIL){*min=40;*max=w->kind==N57_W_GAUGE?140.0f:130.0f;}
  else if(id==N57_BATTERY){*min=10;*max=16;}
+ else if(id==N57_OIL_BAR){*min=0;*max=8;}
+ else if((id==N57_RAIL || id==N57_RAIL_TARGET) && !strncmp(m->identity,"DME / ",6))*max=250;
  else if(id==N57_POWER)*max=220;
  else if(id==N57_TORQUE)*max=800;
  else if(id==N57_LAMBDA1 || id==N57_LAMBDA2)*max=2;

@@ -57,7 +57,7 @@ python tools/verify_package.py out/bmw-cic-live-monitor-<version>-cfw.zip
 `--dev` accepts a CFW SDK other than the locked revision (for example a local framework checkout). The LVGL contract is still
 enforced and the receipt records `cfw_sdk: unpinned-development`.
 
-The ZIP holds `app.so` with the 85 engine profiles inside, `plugin.ini`, the lists of control units and fault descriptions, a few extra
+The ZIP holds `app.so` with the 88 engine profiles inside, `plugin.ini`, the lists of control units and fault descriptions, a few extra
 profiles, the dependency lock, the LVGL licence and a build receipt.
 
 `verify_package.py` checks the closed file list, the receipt, the hashes and that `app.so` is an SH4 library that asks for no

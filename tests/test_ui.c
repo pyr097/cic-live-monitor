@@ -571,7 +571,19 @@ int main(int argc,char **argv){
   strcpy(o.identity,"DME / MSD80 N53/N54");n57_available(&o,N57_RANGE(N57_RPM,N57_RAIL_TARGET)|N57_BIT(N57_IAT)|N57_BIT(N57_MAF)|N57_PETROL_MASK|N57_BIT(N57_BATTERY));
   PUT(N57_RPM,2147);PUT(N57_TORQUE,235);PUT(N57_OIL,101);PUT(N57_COOLANT,96);PUT(N57_FUEL_LOW,5.1);PUT(N57_THROTTLE,22);PUT(N57_IGNITION,14.5);
   PUT(N57_IAT,35);PUT(N57_BATTERY,14.2);PUT(N57_MAP,1635);PUT(N57_BARO,1005);n57_derive(&o,at);o.place.speed_stamp=at;
-  SHOT("overview-petrol");assert(has_text(ou.screen,"FUEL PRESSURE") && ou.values[N57_IGNITION] && ou.values[N57_THROTTLE]);
+  SHOT("overview-petrol");assert(has_text(ou.screen,"FUEL PRESSURE") && ou.values[N57_IGNITION] && ou.values[N57_THROTTLE] && has_text(ou.screen,"22"));
+  /* The first oil pressure takes the place of the fuel pressure; the other pages with everything a petrol engine gives. */
+  o.available|=N57_BIT(N57_OIL_BAR)|N57_BIT(N57_BOOST_TARGET)|N57_BIT(N57_PEDAL)|N57_BATT_MASK;o.peak_valid[N57_OIL_BAR]=0;PUT(N57_OIL_BAR,0);SHOT("overview-no-oil-sensor");assert(has_text(ou.screen,"FUEL PRESSURE"));
+  PUT(N57_OIL_BAR,3.4);SHOT("overview-oil");assert(has_text(ou.screen,"OIL PRESSURE") && has_text(ou.screen,"3.4") && !has_text(ou.screen,"FUEL PRESSURE"));
+  PUT(N57_RAIL,148);PUT(N57_RAIL_TARGET,150);PUT(N57_BOOST_TARGET,1640);PUT(N57_MAF,88);PUT(N57_PEDAL,34);PUT(N57_WASTEGATE,41);PUT(N57_LAMBDA1,0.94);PUT(N57_LAMBDA2,0.95);PUT(N57_BATT_A,12);PUT(N57_BATT_T,27);PUT(N57_CHARGE,14.6);
+  o.page=N57_ENGINE;SHOT("monitor-petrol");o.page=N57_DPF;SHOT("page-petrol");
+  o.page=N57_DRIVE;o.layout=0;PUT(N57_TORQUE,590);PUT(N57_RPM,5197);n57_derive(&o,at);SHOT("gauges-n54");assert(ou.dial_max[0]==480 && ou.dial_max[1]==640);
+  {static N57Pull pp;o.pull=&pp;o.page=N57_ENGINE;o.view_at=N57_VIEW_PULL;assert(n57_has_pull(&o) && !n57_has_check(&o));n57_pull_arm(&pp);
+   for(k=0;k<=50;k++){double s=k*0.2;at+=200;PUT(N57_PEDAL,100);PUT(N57_MAP,1010+700*(1-exp(-s/1.2)));PUT(N57_BOOST_TARGET,1050+700*(1-exp(-s)));PUT(N57_RAIL,60+90*(1-exp(-s)));
+    PUT(N57_RAIL_TARGET,65+90*(1-exp(-s/0.9)));PUT(N57_RPM,2000+300*s);n57_pull_feed(&pp,&o,at);}
+   assert(pp.state==N57_PULL_DONE);SHOT("pull-petrol");assert(has_text(ou.screen,"200"));o.pull=NULL;o.view_at=0;o.page=N57_DRIVE;at+=1000;
+   PUT(N57_RPM,2147);PUT(N57_TORQUE,235);PUT(N57_OIL,101);PUT(N57_COOLANT,96);PUT(N57_MAP,1635);PUT(N57_BARO,1005);n57_derive(&o,at);}
+o.layout=N57_OVERVIEW;
   n57_available(&o,N57_BIT(N57_RPM)|N57_BIT(N57_COOLANT)|N57_BIT(N57_IAT));SHOT("overview-few");
   n57_ui_finish(&ou);
 #undef PUT

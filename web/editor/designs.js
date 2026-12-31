@@ -15,7 +15,7 @@ export const DESIGNS = [
   D('turbo', ['Turbo', 'Lo que pide el motor y lo que hay'], ['Turbo', 'What the engine asks for and what it gets'], ['Turbo', 'Turbo'], ['boost', 'map'],
     { gauges: ['boost'], items: ['map', 'boost_target', 'maf', 'iat', 'wastegate', 'throttle', 'baro'], most: 6 }),
   D('mix', ['Mezcla y encendido', 'Lambda, avance y mariposa'], ['Mixture and ignition', 'Lambda, advance and throttle'], ['Mezcla', 'Mixture'], ['ignition'],
-    { gauges: ['rpm'], items: ['ignition', 'throttle', 'lambda1', 'lambda2', 'fuel_low', 'rail', 'iat'], most: 6 }),
+    { gauges: ['rpm'], items: ['ignition', 'throttle', 'lambda1', 'lambda2', 'fuel_low', 'rail', 'oil_pressure', 'iat'], most: 6 }),
   D('trace', ['Gráfica', 'Cómo cambian los datos en el tiempo'], ['Chart', 'How the values change over time'], ['Grafica', 'Chart'], ['rpm', 'coolant'],
     { chart: ['boost', 'coolant', 'oil', 'iat'], items: ['boost', 'oil', 'coolant', 'rpm'], most: 3, kind: 'number' }),
   D('injectors', ['Inyectores', 'La corrección de cada cilindro'], ['Injectors', 'The correction of each cylinder'], ['Inyectores', 'Injectors'], ['corr1'],

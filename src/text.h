@@ -6,6 +6,7 @@ static const struct {const char *es,*en;} translations[]={
     {"Temperatura bateria","Battery temperature"},
     {"Corriente bateria","Battery current"},
     {"Carga objetivo","Charging target"},
+    {"Presion aceite","Oil pressure"},
     {"No se pudo iniciar el servicio","Could not start service"},
     {"Arriba/abajo: indicador   Der: asignar favorito   Izq: cambiar hueco","Up/down: gauge   Right: set favorite   Left: change slot"},
     {"Falta perfil ECU verificado / no se consulta el motor","No verified ECU profile / engine not queried"},

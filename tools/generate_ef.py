@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -9,7 +10,7 @@ from series_ef import BASE, ROOT, Bench, catalog, prg
 from prepare_reference import REVISION
 from kwp_catalog import SIGNALS
 from diag_catalog import LABELS
-sys.path.insert(0,str(ROOT.parent/'cic-bmw-diagnostics/tools'))
+sys.path.insert(0,os.environ.get('N57_PRG_TOOLS') or str(ROOT.parent/'cic-bmw-diagnostics/tools'))
 from prg import tables
 
 NAMES=[
@@ -47,6 +48,60 @@ LABEL_MAP.update({'FBC_QDVTCYLPHYS_01_'+str(i):20+i for i in range(6)})
 # EDC16 (DDE6, M57N2): smooth-running (FBC) quantity correction per physical cylinder.
 LABEL_MAP.update({'INJVLV_QFBCCYL[%d]'%i:20+i for i in range(6)})
 # CSV export only (34, 35): filtered and uncorrected DPF pressure drop, to compare with ISTA.
+# Values taken by their number in BMW's table, whatever the names above would find: {signal: number}. The first rule that
+# has the signal counts. 3 intake pressure, 5 torque, 6 target boost, 7/8 rail, 26 ignition, 27/28 lambda, 29 throttle,
+# 30 wastegate, 31 low fuel pressure, 36-39 battery, 40 oil pressure.
+#  - N54, N53, N74, N63, S63: 'PS_IST', pressure after the throttle over the whole range. The sensor in the manifold (4202)
+#    ends at 1.2 bar and the one read before (4205) is below the atmosphere at any load (issue 40).
+#  - Without a turbo: the sensor in the manifold. 4205 is a pressure difference there (N45, N46) or nothing.
+#  - M engines (S65, S85): all of theirs are at 58xx to 5Fxx.
+KWP_BOSCH={6:'5AB0',7:'5A2F',8:'5837',19:'480B',30:'5AAB',31:'5A2E',37:'5852',38:'589F',39:'4613',40:'5A25'}
+UDS_BOSCH={6:'4AB0',7:'58EF',8:'5837',19:'480B',30:'4AAB',31:'58F3',37:'5852',38:'589F',39:'4613',40:'586F'}
+MSD85={3:'4815',6:'5AB0',7:'481A',8:'4840',19:'480B',29:'4820',30:'5AAB',31:'5A2E',38:'58AC',40:'586F'}
+M_GMBH={1:'5802',3:'5C76',5:'5817',10:'5804',19:'5FC1',26:'5F5F',27:'5827',28:'5828',29:'5840',31:'5809',37:'5C80',38:'5C81',39:'5C6A'}
+PICK=[
+ ('MSD80',{3:'5A2D',19:'480B',40:'5A25'}),
+ ('MSD80N43',{3:'4202',4:'4201',19:'480B',40:'5A25'}),
+ ('MSV70',{3:'4202',19:'480B'}),
+ ('MSV80',{3:'4202',19:'480B',40:'5A25'}),
+ ('MSV90',{19:'480B',38:'58A0',40:'4A25'}),
+ ('MSS70',{3:'580B',19:'480B',26:'5A49',27:'5A50',28:'5A51'}),
+ ('MSD87',{3:'4A2D',6:'4AB0',7:'4A2F',19:'480B',30:'4AAB',31:'4A2E',38:'58A0',40:'4A25'}),
+ ('MSD87_[LR]0',{3:'4A2D',6:'4AB0',7:'4A2F',8:'4840',19:'480B',29:'5858',30:'4AAB',31:'4A2E',38:'58A0'}),
+ ('MSD85Y?',MSD85),
+ ('MSD85Y?L6',{**{k:v for k,v in MSD85.items() if k not in (6,40)},30:'4AAB',31:'4A2E'}),
+ ('MEV17N46|ME17N45',{3:'4202',4:'4201',19:'480B'}),
+ ('MEVD174K|MEVD176K|MEVD17KW',KWP_BOSCH),
+ ('MEVD172Y?|MEVD172[45]|N55_ALP|N63TU_[LR]0|S63TU_[LR]0|S55',UDS_BOSCH),
+ ('DME_BX8|DME8FF_[LR]',{**UDS_BOSCH,5:'5891',10:'5812',30:'5927',37:'4606',39:None}),
+ ('DME_BX8',{36:'460A 460C'}),
+ ('N73H_[LR]0',{36:'5815'}),
+ ('MSS60',{**M_GMBH,29:'580F'}),
+ ('MS_S65.*',M_GMBH),
+ # Diesel. 20: the same item as cylinders 2 to 6, not the short copy.
+ ('D73N57C0',{20:'14B4'}),
+ ('D50M57E0',{37:'00B4',38:'00B3'}),
+ ('D6.*',{37:'00F2',38:'00FE'}),
+ ('D72N47B0|D73N47A0|D73N57D0',{40:'0A8F'}),
+ ('D7[0-3]N.*(?<!57A0)(?<!57E0)(?<!72N47A0)',{37:'01B2',38:'01B8',39:'01AF'}),
+ ('D72N47A0|D73N57E0',{40:'4B5E'}),
+ ('D7[05]BX7A0|D83BX7C0',{40:'42B9'}),
+ ('D70BX7A0|D72N47A0|D73N57[AE]0|D75BX7A0|D83BX7C0',{37:'4286',38:'428C',39:'4283'}),
+]
+def picks(ecu):
+    out={}
+    for pattern,values in PICK:
+        if re.fullmatch(pattern,ecu):
+            for sig,number in values.items():out.setdefault(sig,number)
+    return {sig:number.split() for sig,number in out.items() if number}
+# Older petrol engines have no table: jobs that read (service 22) and what they give.
+PETROL_JOBS=[
+ ('STATUS_MESSWERTE',{'STAT_ZWOUT_WERT':26,'STAT_WDKBA_WERT':29}),
+ ('STATUS_GEMISCH',{'STAT_LAMSONI_WERT':27,'STAT_LAMSONI2_WERT':28}),
+ ('STATUS_FASTA2',{'STAT_WPED_WERT':19}),
+ ('STATUS_MESSWERTE_IBS',{'STAT_IBATT_IBS_WERT':37,'STAT_I_BATT_WERT':37,'STAT_TBATT_IBS_WERT':38,'STAT_T_BATT_WERT':38}),
+ ('STATUS_MESSWERTE_GEN',{'STAT_UFGEN_WERT':39}),
+ ('STATUS_MESSWERTE_DI',{'STAT_PRIST_WERT':7,'STAT_PRSOLL_WERT':8})]
 EXPORT_ONLY={'EXH_PFLTPPFLTDIFF':34,'EXH_PPFLTDIFF':35}
 LABEL_MAP.update(EXPORT_ONLY)
 # Per ECU: results of a job that is read anyway. Ignition and throttle of the N62 TU (issue 11).
@@ -71,13 +126,19 @@ def factor(sig,unit):
     if sig==19 and u in ('%','%ped'):return 1
     if sig==26 and u in ('crk','kw','grdkw','gradkw','grad','deg','kwvot'):return 1
     if sig in (27,28) and u in ('-','','lambda'):return 1
-    if sig==29 and u in ('%','%dk','tps','grad','deg'):return 1
+    if sig==29 and u in ('%','%dk','tps','dk','grad','deg'):return 1 # tps and dk are degrees: DEGREES in src/core.c
     if sig==30 and u=='%':return 1
     if sig==BATTERY:return {'v':1,'volt':1,'mv':.001}.get(u)
+    # BMW counts the current that leaves the battery: the scale goes from -200 A to over 1000 A, which only the starter takes.
+    if sig==37:return {'a':-1,'-':-1}.get(u)
+    if sig==38 and u in ('degc','c','gradc'):return 1
+    if sig==39 and u=='v':return 1
+    if sig==40:return {'hpa':.001,'kpa':.01}.get(u)
     if sig==31:return {'hpa':.001,'mbar':.001,'bar':1,'kpa':.01}.get(u)
 
 def read_spec(d,target,uds):
     seq=[x for x in d.get('exchanges',[]) if x['request'] not in ('1A80','22F150')]
+    seq=seq[:1]+[b for a,b in zip(seq,seq[1:]) if a['request']!=b['request']] # some ask again for each value
     if not seq or any(x['target']!=target for x in seq):return
     q=[x['request'] for x in seq]
     if len(q)==1 and (re.fullmatch('22....',q[0]) and q[0]!='22F303' or
@@ -93,7 +154,7 @@ def prefix(q):
     return '6C10'
 
 # Choose physically plausible test inputs in the monitor's display units.
-TYPICAL=[1800,85,90,1200,1000,150,1300,400,450,35,25,20,350,300,30,12,10,1,70,25]+[0.5]*6+[12,1.0,1.0,20,40,5]+[0,0,30,30,14]  # 32,33 derived; 34,35 export-only DPF
+TYPICAL=[1800,85,90,1200,1000,150,1300,400,450,35,25,20,350,300,30,12,10,1,70,25]+[0.5]*6+[12,1.0,1.0,20,40,5]+[0,0,30,30,14,-10,30,14,4]  # 32,33 derived; 34,35 export-only DPF
 
 def fit(call,key,n,sig,factor):
     def get(data):
@@ -150,8 +211,10 @@ def generate(item):
     b=Bench(path)
     signals={};jobs={}
     # A single SGBD can serve both four- and six-cylinder applications.
-    four=any('4 Zylinder' in r['name'] or 'N47' in r['name'] for r in rows)
-    def probe(job,arg,n,desired=None):
+    # D72N47A0 is in cars with the N57 too (issue 58): BMW's list has no name for them.
+    four=ecu!='D72N47A0' and any('4 Zylinder' in r['name'] or 'N47' in r['name'] for r in rows)
+    chosen=picks(ecu)
+    def probe(job,arg,n,desired=None,extra={}):
         cache={}
         def data(payload):
             if payload not in cache:
@@ -167,7 +230,8 @@ def generate(item):
             return values
         for key in rec:
             if not key.endswith('_WERT'):continue
-            sig=RESULTS.get(key,EXTRA.get(ecu,{}).get(key))
+            sig=RESULTS.get(key,EXTRA.get(ecu,{}).get(key,extra.get(key)))
+            if sig in chosen and not desired:continue
             if desired and desired[0]==key:sig=desired[1]
             if sig is None or sig in signals or (not diesel and (12<=sig<=18 or sig in (34,35))) or (diesel and sig in PETROL and not (desired and desired[0]==key)):continue
             if four and sig in (24,25):continue
@@ -201,11 +265,12 @@ def generate(item):
                 line=f'value {sig} {idx} {offset} {w} {little} {signed} {m*f:.15g} {a*f:.15g}')
     try:
         available={r.get('JOBNAME') for r in b.run('_JOBS')['results']}
-        if 'STATUS_MESSWERTE' in available:probe('STATUS_MESSWERTE','',32)
         rows_of=[r for name,tab in tables(path,{'SG_FUNKTIONEN' if uds else 'MESSWERTETAB'}) for r in tab]
         # Diesel: 'Toel' is the oil temperature the DDE sends on the bus, so the one the instrument cluster shows.
         # The other oil values are the level sensor's or a sensor many engines do not have (issues 28 and 33).
         bus_oil=next((r for r in rows_of if diesel and r.get('RESULTNAME','').upper()=='STAT_TOEL_WERT'),None)
+        by_id={}
+        for r in rows_of:by_id.setdefault(r.get('ID','')[2:].upper(),r)
         def table_read(r,sig):
             label=r.get('LABEL','')
             width=WIDTH.get(r.get('DATENTYP','-').split()[-1].lower())
@@ -216,6 +281,11 @@ def generate(item):
                 # Bosch UDS DMEs (MSD87, MEVD17, N55/S55): dynamic block F303 by table argument.
                 job,arg='STATUS_BLOCK_LESEN','3;JA;ARG;'+r['ARG']
             if job in available:probe(job,arg,width,(r.get('RESULTNAME','').upper(),sig))
+        if 'STATUS_MESSWERTE' in available:probe('STATUS_MESSWERTE','',32)
+        for sig,numbers in chosen.items():
+            for number in numbers:
+                if number in by_id and sig not in signals:table_read(by_id[number],sig)
+            if sig not in signals:print(ecu,'has no',sig,numbers,flush=True)
         for sig,job,_,_ in SIGNALS:
             if sig==2 and bus_oil:table_read(bus_oil,2)
             if job in available and sig not in signals and (diesel or sig<12):
@@ -235,6 +305,9 @@ def generate(item):
             for r in rows_of:
                 if diesel and LAMBDA not in signals and r.get('RESULTNAME','').upper()==name:table_read(r,LAMBDA)
         if BATTERY not in signals and 'STATUS_UBATT' in available:probe('STATUS_UBATT','',32)
+        if not diesel and not rows_of:
+            for job,results in PETROL_JOBS:
+                if job in available:probe(job,'',64,extra=results)
     finally:b.close()
     lines=['N57PROFILE '+('2' if uds else '3'),'name '+ecu,'target %02X'%target,
            'tester '+('F4' if uds else 'F7'),'verified 0','evidence offline-bench-only',

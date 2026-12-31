@@ -115,12 +115,11 @@ static void art(lv_obj_t *o){lv_obj_add_flag(o,LV_OBJ_FLAG_USER_1);}
 /* The top of the power and torque scales, in the unit on screen. */
 static int sport_max(const N57Model *m,unsigned id)
 {
- if(id==N57_TORQUE)return !strcmp(n57_display_unit(m,id),"lb-ft")?480:640;
- return m->power==N57_POWER_KW?360:400;
+ return n57_top(m,id);
 }
 static void sport_dial(N57Ui *u,const N57Model *m,unsigned g,unsigned id,int cx,int cy,int r)
 {
- int k,max=sport_max(m,id);char text[8];
+ int k,max=sport_max(m,id);char text[12];
  lv_obj_t *face=lv_img_create(u->screen),*o;lv_meter_scale_t *scale;
  art(face);lv_img_set_src(face,&sport_image);lv_obj_set_pos(face,cx-r-6,cy-r-6);
  for(k=0;k<5;k++){

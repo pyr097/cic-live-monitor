@@ -3,8 +3,8 @@
 const E = (id, fuel, es, en, models, ...ecus) => ({ id, fuel, es, en, models, ecus });
 
 export const CARS = [
-  E('N47', 'diesel', '4 cilindros 2.0', '4 cylinders 2.0', '118d · 120d · 318d · 320d · 520d · X1 · X3', 'D70N47A0', 'D70N47B0', 'D71N47A0', 'D71N47B0', 'D71N47C0', 'D71N47D0', 'D72N47A0', 'D72N47B0', 'D73N47A0', 'D73N57E0', 'D70BX7A0', 'D75BX7A0'),
-  E('N57', 'diesel', '6 cilindros 3.0', '6 cylinders 3.0', '325d · 330d · 530d · 535d · 730d · X5 · X6', 'D73N57A0', 'D73N57B0', 'D73N57C0', 'D73N57D0', 'D73N57E0', 'D72N47A0', 'D70BX7A0', 'D75BX7A0'),
+  E('N47', 'diesel', '4 cilindros 2.0', '4 cylinders 2.0', '118d · 120d · 318d · 320d · 520d · X1 · X3', 'D70N47A0', 'D70N47B0', 'D71N47A0', 'D71N47B0', 'D71N47C0', 'D71N47D0', 'D72N47A0', 'D72N47B0', 'D73N47A0', 'D73N57E0', 'D70BX7A0', 'D75BX7A0', 'D83BX7C0'),
+  E('N57', 'diesel', '6 cilindros 3.0', '6 cylinders 3.0', '325d · 330d · 530d · 535d · 730d · X5 · X6', 'D73N57A0', 'D73N57B0', 'D73N57C0', 'D73N57D0', 'D73N57E0', 'D72N47A0', 'D70BX7A0', 'D75BX7A0', 'D83BX7C0'),
   E('M57', 'diesel', '6 cilindros 3.0', '6 cylinders 3.0', '325d · 330d · 335d · 530d · 535d · X3 · X5', 'D50M57A0', 'D50M57A1', 'D50M57B1', 'D50M57C0', 'D50M57D0', 'D50M57E0', 'D50M57E1', 'D60M57A0', 'D60M57D0', 'D62M57A0', 'D62M57B0'),
   E('M47', 'diesel', '4 cilindros 2.0', '4 cylinders 2.0', '118d · 120d · 318d · 320d · 520d · X3', 'DDE50K47', 'D50M47A', 'D50M47B1', 'D60M47A0'),
   E('M67', 'diesel', 'V8', 'V8', '740d · 745d', 'D51MM670', 'D51SM670', 'D63MM670', 'D63SM670'),
@@ -18,8 +18,8 @@ export const CARS = [
   E('N62', 'petrol', 'V8', 'V8', '540i · 545i · 550i · 750i', 'ME9E65_6', 'ME9N62', 'ME9N62_2', 'N62_TUE', 'N62_TUE2'),
   E('N63', 'petrol', 'V8 turbo', 'V8, turbo', '550i · 650i · 750i · X5 · X6', 'MSD85', 'MSD85Y', 'MSD85L6', 'MSD85YL6', 'N63TU_L0', 'N63TU_R0'),
   E('N73 / N74', 'petrol', 'V12', 'V12', '760i · Hydrogen 7', 'N73_L0', 'N73_R0', 'N73TU_L0', 'N73TU_R0', 'N73H_L0', 'N73H_R0', 'MSD87_L0', 'MSD87_R0'),
-  E('M', 'petrol', 'S54 · S55 · S63 · S65 · S85', 'S54 · S55 · S63 · S65 · S85', 'M3 · M4 · M5 · M6 · Z4 M', 'MSS70', 'S55', 'MSS60', 'MS_S65', 'MS_S65_2', 'MS_S65_3', 'MSD85', 'S63TU_L0', 'S63TU_R0'),
-  E('B38 / B48', 'petrol', '3 y 4 cilindros turbo', '3 and 4 cylinders, turbo', 'Mini', 'DME_BX8'),
+  E('M', 'petrol', 'S54 · S55 · S63 · S65 · S85', 'S54 · S55 · S63 · S65 · S85', 'M3 · M4 · M5 · M6 · Z4 M', 'MSS70', 'S55', 'MSS60', 'MS_S65', 'MS_S65_2', 'MS_S65_3', 'MSD85', 'S63TU_L0', 'S63TU_R0', 'DME8FF_L'),
+  E('B38 / B48', 'petrol', '3 y 4 cilindros turbo', '3 and 4 cylinders, turbo', 'Mini', 'DME_BX8', 'DME8FF_R'),
   E('eDME', 'electric', 'Eléctrico', 'Electric', 'ActiveE', 'EDME82'),
 ];
 /** For who does not know the engine. */

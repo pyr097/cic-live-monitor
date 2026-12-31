@@ -98,10 +98,23 @@ int main(void) {
   assert(o.box[0]==N57_OIL && o.box[2]==N57_RAIL && o.box[5]==N57_BATTERY && o.corner[2]==N57_REGEN_DISTANCE && (n57_needed(&m)&N57_BIT(N57_SOOT)));
   m.available&=~(N57_BIT(N57_RAIL)|N57_BIT(N57_SOOT)|N57_BIT(N57_DPF_DIFF));n57_overview(&m,&o);assert(o.box[2]==N57_EGT_DPF);
   m.available|=N57_BIT(N57_RAIL)|N57_BIT(N57_FUEL_LOW);n57_overview(&m,&o);assert(o.box[2]==N57_FUEL_LOW);
+  /* The oil pressure takes the box once there is some: a car without the sensor answers with 0. */
+  m.available|=N57_BIT(N57_OIL_BAR);m.peak_valid[N57_OIL_BAR]=0;n57_overview(&m,&o);assert(o.box[2]==N57_FUEL_LOW && (n57_needed(&m)&N57_BIT(N57_OIL_BAR)));
+  n57_sample(&m,N57_OIL_BAR,0,1000,N57_DEMO);n57_overview(&m,&o);assert(o.box[2]==N57_FUEL_LOW);
+  n57_sample(&m,N57_OIL_BAR,2.2,1000,N57_DEMO);n57_overview(&m,&o);assert(o.box[2]==N57_OIL_BAR && n57_decimals(&m,N57_OIL_BAR)==1);
+  /* Units and scales that depend on the ECU. */
+  assert(!strcmp(n57_display_unit(&m,N57_THROTTLE),"%") && n57_top_rpm(&m,1)==6000 && n57_top(&m,N57_TORQUE)==640 && n57_top(&m,N57_POWER)==360);
+  strcpy(m.identity,"DME / MSD80 N53/N54");assert(!strcmp(n57_display_unit(&m,N57_THROTTLE),"\xc2\xb0") && n57_top_rpm(&m,0)==7500 && n57_top(&m,N57_POWER)==480);
+  strcpy(m.identity,"DME / MSD80N43 N43");assert(!strcmp(n57_display_unit(&m,N57_THROTTLE),"\xc2\xb0") && n57_top(&m,N57_POWER)==360);
+  strcpy(m.identity,"DME / MSS60 S65");assert(!strcmp(n57_display_unit(&m,N57_THROTTLE),"%") && n57_top_rpm(&m,0)==9000 && n57_top_rpm(&m,1)==10000);
+  strcpy(m.identity,"DME / S63TU_R0 S63");assert(n57_top(&m,N57_TORQUE)==800);
   for(i=0;i<4;i++){m.tyre[i].bar=2.3f;m.tyre[i].has=N57_TYRE_BAR;m.tyre[i].stamp=1000;}
   assert(n57_tyres(&m,1000) && !n57_tyre_low(&m,0,1000) && !n57_tyres(&m,1000+N57_TYRE_MS));
   m.tyre[1].bar=2.0f;assert(n57_tyre_low(&m,1,1000) && !n57_tyre_low(&m,0,1000));m.tyre[1].bar=1.7f;m.tyre[0].bar=1.7f;assert(n57_tyre_low(&m,0,1000));
   assert(n57_warnings(&m,1000,0)==(N57_WARN_TYRE|N57_WARN_TYRE<<1));
+  /* With the pressure the car was set to, that one counts. */
+  m.tyre[2].target=2.5f;assert(!n57_tyre_low(&m,2,1000));m.tyre[2].bar=2.2f;assert(n57_tyre_low(&m,2,1000));m.tyre[3].target=1.9f;m.tyre[3].bar=1.75f;assert(!n57_tyre_low(&m,3,1000));
+  m.tyre[2].bar=m.tyre[3].bar=2.3f;m.tyre[2].target=m.tyre[3].target=0;
 #define PUT(id,v) n57_sample(&m,id,v,1000,N57_DEMO)
   PUT(N57_COOLANT,116.4);PUT(N57_OIL,147.4);PUT(N57_BATTERY,11.5);assert(n57_warnings(&m,1000,0)==(N57_WARN_TYRE|N57_WARN_TYRE<<1)); /* engine off */
   PUT(N57_RPM,800);PUT(N57_COOLANT,116.6);PUT(N57_REGEN,1);assert(n57_warnings(&m,1000,0)==(N57_WARN_COOLANT|N57_WARN_TYRE|N57_WARN_TYRE<<1|N57_WARN_BATTERY|N57_WARN_FILTER));

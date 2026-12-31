@@ -2,7 +2,7 @@
 #define N57_CORE_H
 #include <stddef.h>
 #include <stdint.h>
-#define N57_VERSION "0.9.7.2"
+#define N57_VERSION "0.9.7.3"
 #define N57_HISTORY 301
 #define N57_PAGES 6
 #define N57_LAYOUTS 5 /* Driving page: gauges, digital, bars, minimal, overview */
@@ -27,7 +27,9 @@ enum N57Signal {
  N57_DPF_DIFF_FLT, N57_DPF_DIFF_RAW,
  /* Battery and charging. After the export channels: the numbers in logs, settings and profiles stay.
   * N57_BATTERY is the voltage the engine ECU measures; the other three only some ECUs give. */
- N57_BATTERY, N57_BATT_A, N57_BATT_T, N57_CHARGE, N57_SIGNALS
+ N57_BATTERY, N57_BATT_A, N57_BATT_T, N57_CHARGE,
+ N57_OIL_BAR, /* 0 in a car whose engine has no sensor for it */
+ N57_SIGNALS
 };
 typedef unsigned long long N57Mask; /* one bit per signal: more than 32 signals */
 #define N57_BIT(id) ((N57Mask)1<<(id))
@@ -78,7 +80,7 @@ typedef struct { double value[3]; unsigned valid; uint32_t stamp; } N57Point;
 #define N57_TYRE_BAR 1u
 #define N57_TYRE_TEMP 2u
 #define N57_TYRE_MS 60000u /* older ones are not shown */
-typedef struct { float bar,temp; unsigned has; uint32_t stamp; } N57Tyre;
+typedef struct { float bar,temp; unsigned has; uint32_t stamp; float target; /* bar, what the car was set to; 0 = not known */ } N57Tyre;
 /* The Overview layout: three boxes on either side of the car and a value at each wheel. N57_SIGNALS = empty. */
 typedef struct { unsigned box[6],corner[4]; } N57Overview;
 /* What the Live tab warns of, the most important first: one bit each. */
@@ -143,6 +145,9 @@ unsigned n57_interval(unsigned id, unsigned page);
 /* The cards of the Tests page this engine can do. Returns how many. */
 unsigned n57_tests(const N57Model *m,unsigned views[3]);
 void n57_overview(const N57Model *m,N57Overview *o);
+/* Tops of the scales for this engine: 0 = what most engines get. Power in kW or hp, torque in Nm or lb-ft, as on the screen. */
+int n57_top_rpm(const N57Model *m,int dial);
+int n57_top(const N57Model *m,unsigned id);
 /* Whether any tyre has a value, and whether one has too little pressure. */
 int n57_tyres(const N57Model *m,uint32_t now);
 int n57_tyre_low(const N57Model *m,unsigned which,uint32_t now);

@@ -4,7 +4,7 @@ target 12
 tester F7
 verified 1
 evidence offline-bench-only
-provenance 663ccfd65af3fe9ecce5f1a0129e3914f5775425713da0d702593fd3c809490c
+provenance fd99693694d07101a221a721676adadf5b6e0784422f6b95b6dedf9eca72eb73
 reference 568ce0e1ef0393293ed9202db46f20e083b45b48
 job 0 STATUS_MESSWERTE 224000 624000
 value 0 0 10 2 0 0 0.25 0
@@ -12,3 +12,10 @@ value 9 0 17 1 0 0 0.75 -48
 value 1 0 18 1 0 0 0.75 -48
 value 10 0 21 2 0 0 0.0277777777777778 0
 value 36 0 25 1 0 0 0.0942 0
+value 26 0 19 1 0 1 0.75 0
+value 29 0 20 1 0 0 0.39216 0
+job 1 STATUS_GEMISCH 224004 624004
+value 27 1 17 2 0 0 0.00024 0
+value 28 1 19 2 0 0 0.00024 0
+job 2 STATUS_FASTA2 22400D 62400D
+value 19 2 19 2 0 0 0.0015259 0

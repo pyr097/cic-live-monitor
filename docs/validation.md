@@ -1,13 +1,13 @@
 # Validation status
 
-The 85 E/F definitions are embedded in `app.so`. The USB ZIP has only four separate `.profile` files. The extra D71N47A0 and MSV70 variants use a `candidate-` prefix to prevent filename collisions. External telemetry overrides still require an exact identity match.
+The 88 E/F definitions are embedded in `app.so`. The USB ZIP has only four separate `.profile` files. The extra D71N47A0 and MSV70 variants use a `candidate-` prefix to prevent filename collisions. External telemetry overrides still require an exact identity match.
 
 Published profiles use `verified 1`. Built-ins require a matching ECU selector. External telemetry overrides still require the exact identity. The v1 identification probe has no telemetry jobs. The app is tested in a BMW E92 330d from 2010 (N57, `D73N57B0`). Validation in cars with the other engines remains pending.
 
 
 ## 0.4.0 profile coverage
 
-The host suite selects 85 profiles across 182 ECU identifiers and checks the address,
+The host suite selects 88 profiles across 193 ECU identifiers and checks the address,
 protocol and signal masks. The LVGL host test draws the Driving page of every profile in
 its five layouts at 800 and 1280 pixels. Both SH4 packages include the same live-data definitions.
 
@@ -19,13 +19,14 @@ from the EDIABAS ECU and EnglishEcu directories.
 dotnet build tools/Batch.csproj -p:BaseIntermediateOutputPath=../out/batchobj/
 python tools/generate_ef.py
 python tools/package_ef.py
-python tools/engines.py
+python tools/install_ef.py
 python -m unittest discover -s tests
 ```
 
-The offline replay exercises 1,268 signal mappings with 10,045 inputs, including
+The offline replay exercises 1,742 signal mappings with 13,812 inputs, including
 out-of-range values. The exported catalog contains the selector and read definitions.
-Vehicle identities and PRGs remain local.
+Vehicle identities and PRGs remain local. On another computer `N57_PRG` names the folder with the PRG files and `N57_ORACLE` the built
+`Batch.dll`. The profiles of 0.9.7 Release 3 are from the ECU folder of Rheingold 3.47.10.
 
 Two levels of evidence, never mixed: **host** (PC tests, renders and a simulated car) and **build** (SH4 ELF and package
 checks). Neither proves behaviour in a vehicle.
@@ -48,6 +49,7 @@ checks). Neither proves behaviour in a vehicle.
 | Several values per request: `2C F0`, `F303` and `2C 10`, smaller groups when refused | pass | n/a |
 | LVGL pages at 1280x480 and 800x480 | pass | n/a |
 | Every Live layout, Monitor and DPF after a simulated drive equal to the page painted anew, pixel by pixel | pass | n/a |
+| Engine that refuses every value added in 0.9.7 Release 3: the others are read as before | pass | n/a |
 | Acceleration times, tyre answers, warnings and their limits (synthetic values) | pass | n/a |
 | Screens of this fork in US units (°F, psi, miles, 0-60 and 60-130 mph) at 800 and 1280 | pass | n/a |
 | Only functions and services that CFW gives to isolated apps | n/a | pass |

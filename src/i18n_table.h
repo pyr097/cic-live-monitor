@@ -125,6 +125,7 @@
     {"DPF regeneration","DPF-Regeneration","Regeneration FAP","Rigenerazione DPF","DPF-regeneratie","Regeneração DPF","Regeneracja DPF","Регенерация DPF"},
     {"Engine oil warm","Motoroel warm","Huile moteur chaude","Olio motore caldo","Motorolie warm","Óleo do motor quente","Olej rozgrzany","Масло прогрето"},
     {"Warning limits","Warnschwellen","Seuils d'alerte","Soglie di avviso","Waarschuwingsgrenzen","Limites de aviso","Progi ostrzeżeń","Пределы предупреждений"},
+    {"Oil pressure","Oeldruck","Pression huile","Pressione olio","Oliedruk","Pressão do óleo","Ciśnienie oleju","Давление масла"},
     {"Acceleration","Beschleunigung","Acceleration","Accelerazione","Acceleratie","Aceleração","Przyspieszenie","Разгон"},
     {"Boost (abs.)","Ladedruck (abs.)","Turbo (abs.)","Turbo (ass.)","Turbodruk (abs.)","Turbo (abs.)","Doładowanie (abs.)","Наддув (абс.)"},
     {"Start the engine","Motor starten","Demarrez le moteur","Avviare il motore","Start de motor","Ligue o motor","Uruchom silnik","Запустите двигатель"},

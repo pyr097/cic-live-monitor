@@ -111,8 +111,9 @@ signals the engine has, for the layouts and for the reads, and `n57_overview()` 
 ## Tyres
 
 While the Live tab is in front, the view sends `N57/1 TYRES` and the collector puts one request to the tyre unit (address `20`) between
-those for the engine. All of them are read-only (`src/tyres.c`): `21 30` to `21 33` or `21 10` to `21 14` on the E series, `22 DC D5` to `DC D8` on
-the F series. A round takes place every 10 s. After four requests without an answer the unit is left alone until the engine is
+those for the engine. All of them are read-only (`src/tyres.c`): `21 30` to `21 33` or `21 10` to `21 14` on the E series, `22 DC C1` to `DC C4`
+(F01, F10) or `22 DC D5` to `DC D8` on the F series. BMW's files for these units give the layout of the answers; the pressures are
+absolute, for the old unit of the E60 and E65 by analogy. A round takes place every 10 s. After four requests without an answer the unit is left alone until the engine is
 identified anew.
 
 ## Tests

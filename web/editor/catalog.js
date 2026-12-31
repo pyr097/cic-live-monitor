@@ -26,6 +26,7 @@ export const CATALOG = {
   ignition: S('Avance de encendido', 'Ignition advance', 'number', [-20, 50, 30, 40]),
   lambda1: S('Lambda, banco 1', 'Lambda, bank 1', 'number', [0.7, 1.3, 1.05, 1.15]),
   lambda2: S('Lambda, banco 2', 'Lambda, bank 2', 'number', [0.7, 1.3, 1.05, 1.15]),
+  oil_pressure: S('Presión de aceite', 'Oil pressure', 'number', [0, 8, 5, 7]),
   battery: S('Batería', 'Battery', 'number', [10, 16, 14.8, 15.2]),
   battery_current: S('Corriente de la batería', 'Battery current', 'number', [-100, 100, 40, 70]),
   battery_temp: S('Temperatura de la batería', 'Battery temperature', 'number', [-20, 70, 45, 55]),
@@ -47,7 +48,7 @@ export const GROUPS = [
   { id: 'main', keys: ['rpm', 'boost', 'power', 'torque', 'pedal', 'battery', 'battery_current', 'battery_temp', 'charge_target'] },
   { id: 'temps', keys: ['coolant', 'oil', 'iat', 'egt'] },
   { id: 'air', keys: ['map', 'boost_target', 'baro', 'maf', 'wastegate', 'throttle'] },
-  { id: 'fuel', keys: ['rail', 'rail_target', 'injection', 'fuel_low', 'ignition', 'lambda1', 'lambda2'] },
+  { id: 'fuel', keys: ['rail', 'rail_target', 'injection', 'fuel_low', 'oil_pressure', 'ignition', 'lambda1', 'lambda2'] },
   { id: 'dpf', keys: ['soot', 'ash', 'regen', 'regen_distance', 'egt_dpf', 'dpf_diff'] },
   { id: 'cylinders', keys: ['corr1', 'corr2', 'corr3', 'corr4', 'corr5', 'corr6'] },
 ];

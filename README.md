@@ -21,14 +21,14 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.7.
-The current build is **0.9.7 Release 2** (version 0.9.7.2). Compared with the original:
+The current build is **0.9.7 Release 3** (version 0.9.7.3). Compared with the original:
 
 **Look**
 
 - New design in the style of BMW's Sport displays, with the same dark blue and red colours on every page.
 - **Gauges** layout: power and torque dials with glowing bands, with RPM, boost, oil and coolant around them.
 - **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
-- **Overview** layout: the car from above with the temperatures, fuel pressure, boost, intake air and battery around it.
+- **Overview** layout: the car from above with the temperatures, oil or fuel pressure, boost, intake air and battery around it.
 - Power in **kW** by default, the official unit in Germany (the original shows PS). hp and PS are in **Settings**; in
   Spanish and Italian PS is written CV, in French ch, in Dutch pk, in Polish KM, in Russian л.с.
 - Power and torque never go below zero on the Gauges and Bars layouts, and no bar does.
@@ -54,7 +54,9 @@ The current build is **0.9.7 Release 2** (version 0.9.7.2). Compared with the or
 - **Warnings at the top left of the Live tab**: coolant or oil too hot, a tyre low on pressure, battery not charging, DPF cleaning itself.
 - **Tests** page on the Monitor tab, with the acceleration times, the engine check and the pull recorder.
 - **Acceleration times**: 0-100 and 100-200 km/h (0-60 and 60-130 mph with miles), with splits and your five best times.
-- **Tyre pressures and temperatures** on the Overview layout, on cars that measure them.
+- **Tyre pressures and temperatures** on the Overview layout, on cars that measure them, E series included.
+- **Oil pressure** on 31 of the 88 engine control units, and many more values on petrol engines (see [what works](#what-works-on-which-engine)).
+- Dials and scales that fit the engine: RPM, power and torque.
 - **Engine check** at idle on diesels: injectors, rail pressure, boost, DPF back pressure and coolant, each marked
   **Good** or **Take a look**, with earlier results kept.
 - **Pull recorder**: ten seconds of hard acceleration drawn as curves of boost and rail pressure against their targets.
@@ -69,16 +71,15 @@ The current build is **0.9.7 Release 2** (version 0.9.7.2). Compared with the or
 
 ## Highlights
 
-- **85 built-in engine profiles** for E and F series: diesel N47, N57, M57, B37/B47 and petrol N54, N55,
+- **88 built-in engine profiles** for E and F series: diesel N47, N57, M57, B37/B47 and petrol N54, N55,
   N20, N63, S55, S63 and more. The ECU is identified automatically and the matching profile is loaded.
 - **Five layouts for the Live tab**: gauges, digital with shift lights, slanted bars, a minimal view and an overview of the car.
 - **Fault codes** of every control unit, with their stored data, and clearing after a confirmation.
 - **Lean rendering**: only what changes is redrawn, needles and bars glide between samples.
 - **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels, with lambda before the filter on 26 diesel
-  control units; ignition advance, lambda,
-  throttle, wastegate and low-pressure fuel on petrol engines.
+  control units; ignition advance, lambda, throttle, wastegate, rail and low-pressure fuel on petrol engines.
 - **Charts** of any three signals over five minutes.
-- **Tests**: acceleration times on every engine; **engine check** and **pull recorder** on diesel engines that give the values they need.
+- **Tests**: acceleration times on every engine; **engine check** and **pull recorder** on engines that give the values they need.
 - **Warnings** for coolant, oil, tyres, battery and DPF, with limits of your own if you like, session peaks, CSV logging with export to USB.
 - **A Monitor tab you arrange yourself**, directly on the iDrive.
 - **Your own screens**: design pages in the [screen editor](https://pyr097.github.io/cic-live-monitor/editor.html)
@@ -97,9 +98,9 @@ The engine control unit found is shown at the top right of the screen and in **S
 | Group | Engine control units |
 | --- | --- |
 | **A** Diesel N47 / N57, E series | D70N47, D71N47, D72N47B0, D73N47, D73N57B0, C0 and D0 |
-| **B** Diesel, F series | D70BX7, D72N47A0, D73N57A0 and E0, D75BX7 |
+| **B** Diesel, F series | D70BX7, D72N47A0, D73N57A0 and E0, D75BX7, D83BX7C0 |
 | **C** Older diesel M57 / M47 | DDE50K47, D50, D51, D60, D62, D63 |
-| **D** Petrol, F series type | MEVD172x, N55 ALP, N63TU, S55, S63TU, MSD85L6 and YL6, MSD87, MSV90, DME BX8 |
+| **D** Petrol, F series type | MEVD172x, N55 ALP, N63TU, S55, S63TU, MSD85L6 and YL6, MSD87, MSV90, DME BX8, DME8FF |
 | **E** Petrol, E series type | MSD80, MSD81, MSD85, MSV70 and 80, MEV, MEVD17, ME9, ME17, N73, MSS, N62 |
 
 | Feature | A | B | C | D | E |
@@ -108,18 +109,22 @@ The engine control unit found is shown at the top right of the screen and in **S
 | DPF tab | yes | yes | most | no (Petrol tab) | no (Petrol tab) |
 | DPF history and DPF pop-up | yes | yes | **no** | no | no |
 | Engine check | yes | yes | 7 of 19 | **no** | **no** |
-| Pull recorder | yes | yes | **no** | **no** | **no** |
+| Pull recorder | yes | yes | **no** | turbo engines | turbo engines |
 | Cylinder corrections | yes | yes | 7 of 19 | no | no |
 | Oil temperature and oil pop-ups | yes | yes | 7 of 19 | yes | 18 of 33 |
-| Torque and power | yes | yes | 11 of 19 | all but DME BX8 | 14 of 33 |
-| Boost | yes | yes | yes | 15 of 17 | 11 of 33 |
-| Lambda | yes | yes | 10 of 19 | yes | 14 of 33 |
+| Oil pressure | 3 of 11 | 5 of 6 | no | 15 of 19 | 8 of 33 |
+| Torque and power | yes | yes | 11 of 19 | yes | 18 of 33 |
+| Boost | yes | yes | yes | yes | 15 of 33 |
+| Lambda | yes | yes | 10 of 19 | yes | 27 of 33 |
 | Battery voltage | yes | yes | yes | yes | 32 of 33 |
-| Battery current and temperature, charging target | yes | **no** | **no** | **no** | **no** |
+| Battery current | yes | yes | 8 of 19 | 13 of 19 | 9 of 33 |
+| Battery temperature | yes | yes | 8 of 19 | yes | 11 of 33 |
+| Charging target | yes | yes | no | 10 of 19 | 8 of 33 |
 | Fault descriptions in English | yes | yes | yes | yes | yes |
 
-The app is tested in a **BMW E92 330d from 2010** with CIC HIGH: N57 engine, control unit `D73N57B0` (group A). For the other groups this comes from the engine profiles of the
-original project, and **has not been checked in a car of each group.**
+The app is tested in a **BMW E92 330d from 2010** with CIC HIGH: N57 engine, control unit `D73N57B0` (group A). For the other groups the values were taken from BMW's own
+files for each control unit and checked on a PC against BMW's own calculation, but **not in a car of each group.** Owners of the original have reported
+working values on the N52, N54, N55, N62, M57 and N57.
 
 ## Battery and charging
 
@@ -128,8 +133,8 @@ engine control unit asks of the alternator).
 
 | Value | Engine control units |
 | --- | --- |
-| Voltage | all but EDME82 (84 of 85) |
-| Current, temperature, charging target | **group A only** (DDE 7 diesels of the N47 and N57) |
+| Voltage | all but EDME82 (87 of 88) |
+| Current, temperature, charging target | see the table above |
 
 - The voltage is the one the engine control unit measures. Current and temperature come from the battery sensor (IBS).
 - If you have arranged the Monitor tab yourself, add them with **Edit**.
@@ -169,13 +174,15 @@ The upper limits are those at which BMW's training manuals say the petrol engine
 ### Overview
 
 RPM and speed are at the top right. The boxes show oil, coolant, fuel pressure, boost, intake air and battery. On diesels the fuel
-pressure is that of the rail, on petrol engines the low side where the engine gives it. There is no oil pressure: no way to read it is known for any of
-the engines.
+pressure is that of the rail, on petrol engines the low side where the engine gives it. **Oil pressure takes its place** on engines that
+measure it, as soon as there is some. The control unit has a number for it also in cars without the sensor, which then stays at 0:
+those keep the fuel pressure. The oil lamp of the car is what counts.
+
+![Overview of a petrol engine with oil pressure](docs/images/overview-petrol.png)
 
 Beside the wheels are the tyres, on cars that measure them:
 
-- **F series**: pressure and temperature.
-- **E series with tyre pressure sensors (RDC)**: the temperature only. Where the control unit gives the pressure is not known yet.
+- **Cars with tyre pressure sensors (RDC)**, E and F series: pressure and temperature.
 - **Other cars**, also those that only warn of a flat tyre: torque, power, the distance since the last DPF cleaning and the exhaust
   temperature; on petrol engines throttle and ignition in place of the last two.
 
@@ -192,7 +199,7 @@ They appear at the top left of every Live layout, the most important first. **+1
 | Warning | When |
 | --- | --- |
 | Coolant too hot, Oil too hot | above the limit in the table or your own; shown above the tabs on the other pages too |
-| Low tyre | under 1.8 bar, or 0.3 bar less than the other wheel of the axle; only where the pressure is measured |
+| Low tyre | 0.3 bar under the pressure the car was set to; where that is not known, under 1.8 bar or 0.3 bar less than the other wheel of the axle |
 | Battery not charging | under 12 V with the engine running |
 | DPF cleaning: keep driving | while a regeneration runs |
 
@@ -365,7 +372,7 @@ control unit does not give stays in its place and says **Not available on this e
 ![Own page on an engine without some of its values](docs/images/own-screen-unavailable.png)
 
 The battery values can be put on your own screens too: the voltage on all but one engine, current, temperature and charging
-target only on group A. With an engine chosen, the editor offers only what it gives.
+target on those of the table. With an engine chosen, the editor offers only what it gives.
 
 ![Page made with the editor](docs/images/own-screen.png)
 
@@ -383,15 +390,16 @@ The file is plain text; [its format](docs/screens.md) is documented.
 
 | Family | ECUs | Values |
 | --- | --- | --- |
-| N57 diesel | D73N57 A0 to E0 | 26 to 28: boost, rail, injection, cylinder corrections, full DPF |
-| N47 / B37 / B47 diesel | D70 to D75 | 26, full DPF |
-| M57 / M47 diesel | DDE 6 | 23 to 25, incl. cylinder corrections (smooth-running control) |
-| M57 / M47 diesel | DDE 5 | 10 to 17 |
-| N54 / N53 petrol | MSD80, MSD81 | 17, incl. ignition, lambda per bank, wastegate, low-pressure fuel |
-| N54 / N55 F series | MSD87, N55 | 12 to 13 |
-| N20 / N13 / N63 / S55 / S63 | MEVD17, N63TU, S55, S63TU, MSD85 | 11 to 12 |
-| N52 / N51 / N46 / N45 | MSV70/80/90, ME17, MEV17, MSS70 | 11 to 13 |
-| Older petrol: N62, N73, N45, N46, S65 | ME9, MEV9, N62, N73, MS_S65, MSS60 | 2 to 12, most of them 5 |
+| N57 diesel | D73N57 A0 to E0 | 30 to 32: boost, rail, injection, cylinder corrections, full DPF |
+| N47 / B37 / B47 diesel | D70 to D83 | 29 to 32, full DPF |
+| M57 / M47 diesel | DDE 6 | 25 to 27, incl. cylinder corrections (smooth-running control) |
+| M57 / M47 diesel | DDE 5 | 10 to 18 |
+| N54 / N53 petrol | MSD80, MSD81 | 19, incl. oil and rail pressure, ignition, lambda per bank, wastegate, low-pressure fuel |
+| N54 / N55 F series | MSD87, N55 | 20 to 23 |
+| N20 / N13 / N63 / S55 / S63 | MEVD17, N63TU, S55, S63TU, MSD85 | 19 to 22 |
+| N52 / N51 / N46 / N45 | MSV70/80/90, ME17, MEV17, MSS70 | 12 to 16 |
+| S65 / S85 (M3, M5, M6) | MSS60, MS_S65 | 18 |
+| Older petrol: N62, N73, N45, N46, M54 | ME9, MEV9, N62, N73, MS450 | 5 to 13, most of them 10 |
 
 The full list is in the [ECU inventory](profiles/ef/inventario.csv) and the
 [signal coverage](profiles/ef/coverage.json). Each [profile](profiles/ef) is a readable text file:
@@ -399,7 +407,10 @@ jobs, byte positions and scales. A profile placed in the app's data folder overr
 for an exact ECU identity.
 
 Cylinder corrections are the smooth-running quantity correction per physical cylinder, in mg per
-stroke with sign, as INPA and ISTA show them.
+stroke with sign, read as INPA and ISTA do. Two owners of an M57 saw them stay at zero.
+
+BMW gives the **throttle** in degrees instead of % on the N43, N51, N52, N53, N54, N63, N74, S54 and M54: about 90° is fully open. On
+the V8 and V12 petrol engines intake pressure, rail pressure and throttle are those of the first bank.
 
 ## CSV log
 
@@ -439,6 +450,7 @@ which therefore sees the area of the route.
 | 14 | DPF pressure drop (corrected, as INPA/ISTA) | 36 | Battery voltage |
 | 15, 16 | Soot mass, ash mass | 37 | Battery current |
 | 17 | Regeneration active | 38, 39 | Battery temperature, charging target |
+| | | 40 | Oil pressure |
 
 Values 34 and 35 are read only while logging and never appear on screen. Pressures are in hPa
 (1 hPa = 1 mbar).
@@ -482,7 +494,7 @@ To remove only Live Monitor, use **Settings > CFW** in the car. The **Uninstall*
 2. Extract the ZIP of the [latest release](https://github.com/pyr097/cic-live-monitor/releases/latest) to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.2 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.3 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 

@@ -69,6 +69,16 @@ static int optional_job(const N57Profile *p,unsigned job)
  for(i=0;i<p->count;i++)if(p->reads[i].job==job && p->reads[i].signal>=N57_BATT_A)return 1;
  return 0;
 }
+/* A job of a petrol engine for what only some have. An ECU that says nothing to it still gives the others. */
+static int extra_job(const N57Profile *p,unsigned job)
+{
+ N57Mask extra=N57_BIT(N57_BOOST_TARGET)|N57_BIT(N57_RAIL)|N57_BIT(N57_RAIL_TARGET)|N57_BIT(N57_PEDAL)|N57_BIT(N57_WASTEGATE)|N57_BIT(N57_FUEL_LOW);
+ unsigned i;
+ for(i=0;i<p->count;i++)if(p->reads[i].signal>=N57_IGNITION && p->reads[i].signal<=N57_THROTTLE)break;
+ if(i==p->count)return 0; /* a diesel */
+ for(i=0;i<p->count;i++)if(p->reads[i].job==job && !(extra>>p->reads[i].signal&1u))return 0;
+ return 1;
+}
 static N57Mask job_signals(const N57Profile *p,unsigned job)
 {
  unsigned i;N57Mask mask=0;
@@ -118,7 +128,7 @@ static void read_tyres(Tyres *t,uint32_t now)
  }
  if(n57_tyre_reply(&t->scan,rc,r.bytes,r.size,&which,&v)){
   char b[N57_WIRE_MAX];
-  snprintf(b,sizeof b,"N57/1 TYRE %u %u %.3f %.1f %lu",which,v.has,(double)v.bar,(double)v.temp,(unsigned long)now);
+  snprintf(b,sizeof b,"N57/1 TYRE %u %u %.3f %.1f %lu %.3f",which,v.has,(double)v.bar,(double)v.temp,(unsigned long)now,(double)v.target);
   n57_link_send(N57_TO_VIEW,b);
  }
  if(t->scan.off)cfw_log("tyres: no tyre pressure monitor to read");
@@ -287,8 +297,14 @@ void n57_collect(void *unused)
      for(i=0;i<profile.count;i++)if(profile.reads[i].job==at && !r && (readable>>profile.reads[i].signal&1u))
       n57_sample(&m,profile.reads[i].signal,values[i],due[at],N57_DIAG);
      if(r && optional_job(&profile,at)){
-      /* Left alone: no other way of asking, no reconnection. After three the value is hidden. */
+      /* Left alone: no reconnection. After three the value is hidden. */
       note_fault(&fault[at],&log,&profile.jobs[at],r,&response);
+      /* Some ECUs refuse the dynamic block and give the same value directly. */
+      if((r==1?response.nrc!=0x21:r==2 && !block_ok) && !switched[at] && profile.jobs[at].step_count &&
+         profile.jobs[at].read.request[0]==0x22 && !n57_job_direct(&profile,at)){
+       switched[at]=1;missed[at]=0;due[at]-=interval;next=at;
+       cfw_log("diagnostic job %u refused rc=%d nrc=%02X: trying direct read",at,r,response.nrc);worked=1;break;
+      }
       if((r==1?response.nrc!=0x21:(r==2 || diag.opened)) && ++missed[at]>=3u){
        refused[at]=2;m.available&=~job_signals(&profile,at);
        cfw_log("diagnostic job %u: the engine ECU does not give this value, hidden",at);
@@ -321,6 +337,11 @@ void n57_collect(void *unused)
                r,response.nrc,converted?way:refused[at]<2u?"one more try":"disabled");
        worked=1;break;
       }
+     }
+     if(r==2 && extra_job(&profile,at)){
+      /* The other values must not wait for one that this ECU leaves without an answer. */
+      if(++missed[at]>=3u){refused[at]=2;cfw_log("diagnostic job %u: no answer, not asked again",at);}
+      worked=1;break;
      }
      /* r<0 with the session open: answered, but the value is out of range. The link is fine. */
      failures=r && !(r<0 && diag.opened)?failures+1u:0u;if(!r)refused[at]=0;
