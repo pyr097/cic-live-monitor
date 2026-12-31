@@ -124,7 +124,7 @@ static void sport_dial(N57Ui *u,const N57Model *m,unsigned g,unsigned id,int cx,
  centered(u->screen,id==N57_TORQUE?n57_display_unit(m,id):power_unit(m),cx,cy-44,130,&lv_font_montserrat_48,TEXT);
  u->value_fonts[id]=&lv_font_montserrat_28;
  u->values[id]=centered(u->screen,"--",cx,cy+14,110,&lv_font_montserrat_28,TEXT);
- centered(u->screen,id==N57_POWER?(spanish?"Potencia":"Power"):(spanish?"Par motor":"Torque"),cx,cy+r*82/100,2*r,&lv_font_montserrat_28,TEXT);
+ centered(u->screen,id==N57_POWER?(spanish?"Potencia":"Power"):(spanish?"Par motor":"Torque"),cx,cy-20+r*82/100,2*r,&lv_font_montserrat_28,TEXT);
  o=lv_meter_create(u->screen);u->gauge[g]=o;u->gauge_id[g]=id;
  lv_obj_remove_style_all(o);lv_obj_set_pos(o,cx-r,cy-r);lv_obj_set_size(o,2*r,2*r);
  scale=lv_meter_add_scale(o);lv_meter_set_scale_ticks(o,scale,0,0,0,lv_color_hex(LINE));
@@ -150,7 +150,7 @@ static void sport_update(N57Ui *u,const N57Model *m)
 }
 static void drive_sport(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count)
 {
- int w=u->width,wide=w>=1100,r=wide?SPORT_R:135,cx=w*(wide?33:31)/100,cy=222;
+ int w=u->width,wide=w>=1100,r=wide?SPORT_R:135,cx=w*(wide?33:31)/100,cy=242;
  unsigned i,n=0,other[4];
  const lv_font_t *f=wide?&lv_font_montserrat_40:&lv_font_montserrat_20;
  for(i=0;i<count && n<4;i++)if(ids[i]!=N57_POWER && ids[i]!=N57_TORQUE)other[n++]=ids[i];

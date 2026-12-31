@@ -2,6 +2,12 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## Next release
+
+**Changed**
+
+- The dials of the Gauges layout are a little lower, closer to **Power** and **Torque**.
+
 ## 0.9.7 Release 3 (0.9.7.3)
 
 All engine profiles were made again from BMW's own files and compared with BMW's own calculation on a PC. The new values have not been
