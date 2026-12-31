@@ -4,6 +4,7 @@
 #include "n57/place.h"
 #include "n57/storage.h"
 #include "n57/control.h"
+#include "n57/tyres.h"
 #include <cicfw/app.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -74,27 +75,54 @@ static N57Mask job_signals(const N57Profile *p,unsigned job)
  for(i=0;i<p->count;i++)if(p->reads[i].job==job)mask|=N57_BIT(p->reads[i].signal);
  return mask;
 }
-/* Goes on where the queue was full. Every value, status and result is sent again and again. */
-static void publish(const N57Model *m,const char *status,
-                    const char *identity,unsigned *cursor)
+/* What was last sent of each slot. */
+typedef struct {double value;uint32_t stamp,at;unsigned quality,once;} Sent;
+/* A value goes out when it is new, and everything again once a second: a packet may have been lost, or the view has begun
+ * anew. Goes on where the queue was full. */
+static void publish(const N57Model *m,const char *status,const char *identity,unsigned *cursor,Sent sent[SLOTS_SENT],uint32_t now)
 {
- unsigned burst;
- for(burst=0;burst<8;burst++){
-  char b[N57_WIRE_MAX];unsigned slot=*cursor;
-  const N57Sample *rpm=&m->sample[N57_RPM],*torque=&m->sample[N57_TORQUE];
+ unsigned burst=0,seen;
+ for(seen=0;seen<SLOTS_SENT && burst<8u;seen++){
+  char b[N57_WIRE_MAX];unsigned slot=*cursor,id=slot<N57_BOOST?slot:N57_BATTERY+slot-(N57_BOOST+3u);Sent *last=&sent[slot];
+  int is_value=slot<N57_BOOST || slot>=N57_BOOST+3u;
+  const N57Sample *rpm=&m->sample[N57_RPM],*torque=&m->sample[N57_TORQUE],*s=is_value?&m->sample[id]:NULL;
   int pair=rpm->quality==N57_VALID && torque->quality==N57_VALID &&
            rpm->stamp==torque->stamp && rpm->source==torque->source;
-  if(slot==N57_TORQUE && pair){*cursor=(*cursor+1u)%SLOTS_SENT;continue;}
+  *cursor=(slot+1u)%SLOTS_SENT;
+  if(slot==N57_TORQUE && pair)continue; /* goes with the RPM */
+  if(last->once && (uint32_t)(now-last->at)<1000u && (!s || (s->stamp==last->stamp && s->quality==last->quality && s->value==last->value)))continue;
   if(slot==N57_RPM && pair)snprintf(b,sizeof b,"N57/1 P %.9g %.9g %lu %u",rpm->value,torque->value,(unsigned long)rpm->stamp,rpm->source);
-  else if(slot<N57_BOOST)n57_wire_sample(b,sizeof b,slot,&m->sample[slot]);
-  else if(slot>=N57_BOOST+3u){unsigned id=N57_BATTERY+slot-(N57_BOOST+3u);n57_wire_sample(b,sizeof b,id,&m->sample[id]);}
+  else if(is_value)n57_wire_sample(b,sizeof b,id,s);
   else if(slot==N57_BOOST)snprintf(b,sizeof b,"N57/1 T %.95s",status);
   else if(slot==N57_BOOST+1 && !m->available)snprintf(b,sizeof b,"N57/1 I %.95s",identity);
   else if(slot==N57_BOOST+1)snprintf(b,sizeof b,"N57/1 CAP %llx %u %.95s",(unsigned long long)m->available,m->secondary,identity);
   else snprintf(b,sizeof b,"N57/1 LOGSTATE %u %u",m->logging,m->log_error);
-  if(n57_link_send(N57_TO_VIEW,b))break;
-  *cursor=(*cursor+1u)%SLOTS_SENT;
+  if(n57_link_send(N57_TO_VIEW,b)){*cursor=slot;break;}
+  burst++;last->once=1;last->at=now;
+  if(s){last->value=s->value;last->stamp=s->stamp;last->quality=s->quality;}
  }
+}
+/* The tyre unit, asked only while the Overview layout is in front: one request, then the engine goes on. */
+typedef struct {N57TyreScan scan;uint32_t wanted,next;unsigned on,told;} Tyres;
+static void read_tyres(Tyres *t,uint32_t now)
+{
+ unsigned char req[3];unsigned which=0,n,kind=t->scan.kind,at=t->scan.at;CfwCarStep step;static CfwCarReply r;N57Tyre v;int rc;
+ if(!t->on || (uint32_t)(now-t->wanted)>1500u || (int32_t)(now-t->next)<0 || !(n=n57_tyre_request(&t->scan,req)))return;
+ step.bytes=req;step.size=n;r.size=0;r.nrc=0;
+ rc=cfw_car_query(N57_TYRE_UNIT,&step,1,0,600u,&r);
+ now=cfw_time_ms();
+ if(t->told<8u){ /* without the number of the sensor */
+  char hex[40]="";unsigned i,from=rc==0?6u:0u;
+  for(i=from;i<r.size && i<from+12u;i++)sprintf(hex+(i-from)*2u,"%02X",r.bytes[i]);
+  cfw_log("tyres: request %02X%02X rc=%d nrc=%02X %s",req[0],n==3?req[2]:req[1],rc,r.nrc,rc>=0?hex:"");t->told++;
+ }
+ if(n57_tyre_reply(&t->scan,rc,r.bytes,r.size,&which,&v)){
+  char b[N57_WIRE_MAX];
+  snprintf(b,sizeof b,"N57/1 TYRE %u %u %.3f %.1f %lu",which,v.has,(double)v.bar,(double)v.temp,(unsigned long)now);
+  n57_link_send(N57_TO_VIEW,b);
+ }
+ if(t->scan.off)cfw_log("tyres: no tyre pressure monitor to read");
+ t->next=now+(t->scan.found && !t->scan.at && t->scan.kind==kind && at?N57_TYRE_REST_MS:200u);
 }
 /* CFW_DATA has a profile the user installed; CFW_ASSET the ones of the app. */
 void n57_collect(void *unused)
@@ -112,9 +140,9 @@ void n57_collect(void *unused)
  unsigned block_ok=0,block_mute=0; /* F303 worked once; F303 left without answer */
  /* length: data bytes of each job's own reply, known after its first read. */
  unsigned char length[N57_PROFILE_READS];N57Group group;unsigned group_limit=N57_GROUP_JOBS,group_failures=0;
- N57Mask need=~(N57Mask)0;unsigned silence=0;unsigned page=0,ready=0,valid_profile,next=0,cursor=0,failures=0,retry_ms=0;
- int automatic,loaded;
- (void)unused;
+ N57Mask need=~(N57Mask)0,known_mask=0;unsigned silence=0;unsigned page=0,ready=0,valid_profile,next=0,cursor=0,failures=0,retry_ms=0;
+ int automatic,loaded;Tyres tyres;static Sent sent[SLOTS_SENT];unsigned told_state=0;
+ (void)unused;memset(&tyres,0,sizeof tyres);memset(sent,0,sizeof sent);
  n57_init(&m,0);m.available=0;memset(&log,0,sizeof log);memset(due,0,sizeof due);memset(refused,0,sizeof refused);
  memset(switched,0,sizeof switched);memset(fault,0,sizeof fault);memset(length,0,sizeof length);
  memset(missed,0,sizeof missed);
@@ -146,6 +174,7 @@ void n57_collect(void *unused)
     if(bank!=m.secondary){
      unsigned kwp=profile.version==3;retry_ms=0;
      n57_session_close(&diag);
+     memset(sent,0,sizeof sent);
      m.secondary=bank;m.available=0;ready=0;valid_profile=1;automatic=1;
      next=failures=cursor=0;last_id=now-5000u;
      memset(m.sample,0,sizeof m.sample);memset(due,0,sizeof due);
@@ -157,6 +186,7 @@ void n57_collect(void *unused)
    }
    if(sscanf(packet,"N57/1 PAGE %u %llx %n",&v,&wide,&used)==2 && used && !packet[used] && v<N57_PAGES){page=v;need=wide;continue;}
    if(n57_place_read(&m,packet,now))continue;
+   if(!strcmp(packet,"N57/1 TYRES")){tyres.wanted=now;tyres.on=1;continue;}
   n=n57_command_accept(&control,packet,&id,&op,&arg);if(n<0)continue;
    if(n==1){
     if(op==N57_OP_LOG){
@@ -202,6 +232,7 @@ void n57_collect(void *unused)
      m.available=engine_signals(&profile,engine);
      {unsigned j;for(j=0;j<profile.job_count;j++)if(refused[j]>=2u && optional_job(&profile,j))m.available&=~job_signals(&profile,j);}
      group.defined=0;
+     if(tyres.scan.off)memset(&tyres.scan,0,sizeof tyres.scan); /* perhaps it was only asleep */
      automatic=0;ready=1;strcpy(status,"ECU identificada / valores de solo lectura");
     }else {m.available=0;valid_profile=0;n57_session_close(&diag);strcpy(status,"ECU sin perfil de lectura compatible");}
    }
@@ -306,8 +337,13 @@ void n57_collect(void *unused)
     }
    }
   }
-  if(strcmp(shown,status)){strcpy(shown,status);cfw_log("status: %s",status);}
-  now=cfw_time_ms();n57_tick(&m,now);publish(&m,status,identity,&cursor);
+  if(ready && diag.opened)read_tyres(&tyres,cfw_time_ms());
+  /* A new status, engine or log state goes out at once. */
+  if(strcmp(shown,status)){strcpy(shown,status);cfw_log("status: %s",status);sent[N57_BOOST].once=0;}
+  if(known_mask!=m.available || told_state!=(m.logging<<1|m.log_error)){
+   known_mask=m.available;told_state=m.logging<<1|m.log_error;sent[N57_BOOST+1].once=sent[N57_BOOST+2].once=0;
+  }
+  now=cfw_time_ms();n57_tick(&m,now);publish(&m,status,identity,&cursor,sent,now);
   if(m.logging && (uint32_t)(now-last_log)>=1000u){
    if(n57_log_write(&log,&m,now)){m.logging=0;m.log_error=1;strcpy(status,"Registro detenido: almacenamiento no disponible");}
    last_log=now;

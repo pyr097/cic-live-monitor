@@ -223,10 +223,14 @@ static void user_update(N57Ui *u,const N57Model *m,uint32_t now)
   if(s->bar || s->segments || s->gauge)part=glide(&s->glide,part,valid,u->ease,now);
   if(s->value){
    if(valid)value_text(m,id,s->gauge!=NULL,b);else strcpy(b,"--");
-   set_color(s->value,!valid?MUTED:w->colored?w->color:id==N57_OIL && oil_cold(m,now)?COLD:TEXT);
+   {unsigned state=valid?temperature_color(u,m,id,now):0; /* too hot wins over a colour of the user */
+    set_color(s->value,!valid?MUTED:state==TOO_HOT?state:w->colored?w->color:state?state:TEXT);}
    put_value(s->value,s->font,b);
   }
-  if(s->bar && lv_bar_get_value(s->bar)!=(int)(part*1000.0f))lv_bar_set_value(s->bar,(int)(part*1000.0f),LV_ANIM_OFF);
+  if(s->bar){
+   move_bar(s->bar,(int)(part*1000.0f));
+   if(id==N57_OIL || id==N57_COOLANT){unsigned c=temperature_color(u,m,id,now);bar_color(s->bar,c && (c==TOO_HOT || !w->colored)?c:tint(w));}
+  }
   if(s->segments){
    unsigned lit=!valid?0u:(unsigned)(part*(float)s->segments+0.5f);
    float z1=w->zoned?((float)shown(m,id,w->zone[0])-s->min)/(s->max-s->min):0.60f;

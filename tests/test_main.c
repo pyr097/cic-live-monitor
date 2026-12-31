@@ -1,5 +1,6 @@
 /* The app as CFW runs it: entry, screen and engine session, with a fake collector and screen. */
 #include "n57/link.h"
+#include "n57/timer.h"
 #include "n57/ui.h"
 #include <cicfw/app.h>
 #include <assert.h>
@@ -58,7 +59,7 @@ static const CfwApp *a;static char asked[N57_WIRE_MAX];
 static void run(unsigned ms)
 {
  char p[N57_WIRE_MAX];
- while(ms>=20){now+=20;ms-=20;a->tick(20);while(n57_link_recv(N57_TO_COLLECTOR,p))strcpy(asked,p);}
+ while(ms>=20){now+=20;ms-=20;a->tick(20);while(n57_link_recv(N57_TO_COLLECTOR,p))if(strcmp(p,"N57/1 TYRES"))strcpy(asked,p);}
 }
 static void end_job(void){assert(!n57_collect_wanted());done(0);}
 static int press(unsigned k){CicFwKeyEventV1 e;e.struct_size=sizeof e;e.key=k;e.steps=1;e.pressed=1;return a->key(&e);}
@@ -118,6 +119,27 @@ int main(void)
  n57_link_send(N57_TO_VIEW,"N57/1 CAP fffff 0 DDE / test");run(40);
  for(n=0;n<6 && seen.page!=N57_SETTINGS;n++){press(12);run(40);}
  choose(10);press(8);run(40);assert(!file[0][0] && !strcmp(seen.screens_note,"pantallas de serie") && !seen.screens->pages);
+ { /* Acceleration is timed on its page only; the tyres are asked for on the Live tab only. */
+  unsigned v,k;char p[N57_WIRE_MAX];int tyres;
+#define DRIVE() do{for(v=0;v<=110;v+=10){unsigned char b[8]={0,0,0,231,0,0,(unsigned char)(v*10>>8),(unsigned char)(v*10)};a->data(231,b,sizeof b);run(500);}}while(0)
+  for(n=0;n<8 && seen.page!=N57_DRIVE;n++){press(12);run(40);}
+  DRIVE();assert(!seen.timer->run[0].count && seen.timer->state==N57_TIMER_NO_SPEED && seen.place.speed_known);
+  for(k=0;k<N57_LAYOUTS;k++){
+   while(n57_link_recv(N57_TO_COLLECTOR,p)){}
+   now+=400;a->tick(20);for(tyres=0;n57_link_recv(N57_TO_COLLECTOR,p);)tyres|=!strcmp(p,"N57/1 TYRES");
+   assert(tyres);press(10);run(40);
+  }
+  press(12);run(40);assert(seen.page==N57_ENGINE);while(n57_link_recv(N57_TO_COLLECTOR,p)){}
+  now+=400;a->tick(20);while(n57_link_recv(N57_TO_COLLECTOR,p))assert(strcmp(p,"N57/1 TYRES"));
+  press(10);press(8);press(8);run(40);assert(seen.view_at==N57_VIEW_TIMES);
+  DRIVE();assert(seen.timer->run[0].count==1);n=(unsigned)(seen.timer->run[0].best[0]*10+.5f);assert(n>=45 && n<=55);
+  press(2);DRIVE();assert(seen.timer->run[0].count==1);press(2);run(40);assert(!seen.view_at);
+  /* Standing before the page opens, without another word from the CIC: it is ready all the same. */
+  {static const unsigned char still[]={0,0,0,231,0,0,0,0};a->data(231,still,sizeof still);}
+  run(9000);press(8);press(8);run(100);assert(seen.view_at==N57_VIEW_TIMES && seen.timer->state==N57_TIMER_READY);
+  press(2);press(2);run(40);assert(!seen.view_at && seen.timer->state==N57_TIMER_NO_SPEED);
+#undef DRIVE
+ }
  a->visible(0);a->hmi(CFW_HMI_LIST);
  { /* Faults tab: reading pauses for a fault job and comes back by itself. */
   unsigned before;

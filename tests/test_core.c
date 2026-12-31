@@ -49,7 +49,7 @@ int main(void) {
  assert(n57_sample(&m,N57_RPM,1000,0,N57_DIAG)<0);
  assert(n57_key(&m,13,2,1)==N57_CMD_NONE && m.page==N57_DPF);
  n57_key(&m,14,1,1); assert(m.page==N57_ENGINE);
- n57_key(&m,10,2,1);n57_key(&m,8,1,1); assert(m.detail && !m.edit); /* past Edit and Engine check to the first card */
+ n57_key(&m,10,2,1);n57_key(&m,8,1,1); assert(m.detail && !m.edit); /* past Edit and Tests to the first card */
  assert(n57_key(&m,2,1,1)==N57_CMD_NONE && !m.detail);
  assert(n57_key(&m,2,1,1)==N57_CMD_EXIT);
  n57_key(&m,13,1,0); assert(m.page==N57_ENGINE);
@@ -61,14 +61,14 @@ int main(void) {
  assert(n57_interval(N57_SOOT,N57_DPF)==5000);
  assert(n57_interval(N57_RAIL,N57_DRIVE)>n57_interval(N57_RAIL,N57_ENGINE));
  n57_init(&m,0);m.page=N57_DRIVE;
- assert(n57_needed(&m)==((1u<<N57_RPM)|(1u<<N57_TORQUE)|(1u<<N57_OIL)|(1u<<N57_COOLANT)|(1u<<N57_MAP)|(1u<<N57_BARO)));
+ assert(n57_needed(&m)==((1u<<N57_RPM)|(1u<<N57_TORQUE)|(1u<<N57_OIL)|(1u<<N57_COOLANT)|(1u<<N57_MAP)|(1u<<N57_BARO)|N57_BIT(N57_REGEN)|N57_BIT(N57_BATTERY)));
  m.page=N57_SETTINGS;assert(n57_needed(&m)==0);
  m.limits[1]=110;assert(n57_needed(&m)==(1u<<N57_OIL));m.limits[1]=0;
  m.page=N57_CHARTS;m.favorites[2]=N57_RAIL;assert((n57_needed(&m)&(1u<<N57_RAIL)) && !(n57_needed(&m)&(1u<<N57_SOOT)));
  m.page=N57_DPF;assert((n57_needed(&m)&(1u<<N57_SOOT)) && !(n57_needed(&m)&(1u<<N57_RPM)));
  n57_init(&m,0);n57_sample(&m,N57_COOLANT,105,0,N57_DIAG);
- assert(n57_alert(&m,0)==0);m.limits[0]=100;assert(n57_alert(&m,0)==1);
- assert(n57_alert(&m,15000)==0);
+ assert(!n57_warnings(&m,0,0));m.limits[0]=100;assert(n57_warnings(&m,0,0)==N57_WARN_COOLANT);
+ assert(!n57_warnings(&m,15000,0) && !n57_boost_high(&m,0));
  m.page=N57_SETTINGS;m.selected=4;n57_key(&m,12,1,1);assert(m.limits[0]==105);
  n57_init(&m,0);m.detail=1;m.page=N57_CHARTS;m.selected=N57_RAIL;
  n57_key(&m,12,1,1);assert(m.favorites[0]==N57_RAIL && m.favorite_slot==1);
@@ -81,6 +81,42 @@ int main(void) {
   assert(!strcmp(n57_display_unit(&m,N57_REGEN_DISTANCE),"mi") && !strcmp(n57_display_unit(&m,N57_MAF),"g/s"));
   m.units=N57_UNITS_METRIC;assert(!strcmp(n57_display_unit(&m,N57_RAIL),"bar"));
   m.units=N57_UNITS_CAR;m.car_units=N57_CAR_KPA;assert(!strcmp(n57_display_unit(&m,N57_RAIL),"bar") && !strcmp(n57_display_unit(&m,N57_MAP),"kPa"));
+ }
+ {/* The Tests page: three cards and Back; a petrol engine without a filter and corrections has fewer. */
+  unsigned v[3];N57Overview o;
+  n57_init(&m,1);m.page=N57_ENGINE;m.mon_at=1;assert(n57_tests(&m,v)==3 && v[0]==N57_VIEW_TIMES);
+  n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_TESTS && !n57_needed(&m));
+  n57_key(&m,9,1,1);assert(m.view_button==3);n57_key(&m,8,1,1);assert(!m.view_at && m.page==N57_ENGINE);
+  n57_key(&m,8,1,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_TIMES && n57_needed(&m)==N57_BIT(N57_RPM));
+  n57_key(&m,10,1,1);assert(n57_key(&m,8,1,1)==N57_CMD_NONE && m.times_armed);n57_key(&m,9,1,1);assert(!m.times_armed);
+  n57_key(&m,10,1,1);n57_key(&m,8,1,1);assert(n57_key(&m,8,1,1)==N57_CMD_TIMES);
+  n57_key(&m,2,1,1);assert(m.view_at==N57_VIEW_TESTS && !m.view_button);
+  n57_key(&m,10,2,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_PULL && n57_key(&m,8,1,1)==N57_CMD_PULL);
+  n57_key(&m,13,1,1);assert(!m.view_at && m.page==N57_DPF);
+  /* The Overview: tyres, and what stands in for a missing value. */
+  n57_init(&m,1);m.layout=N57_OVERVIEW;n57_overview(&m,&o);
+  assert(o.box[0]==N57_OIL && o.box[2]==N57_RAIL && o.box[5]==N57_BATTERY && o.corner[2]==N57_REGEN_DISTANCE && (n57_needed(&m)&N57_BIT(N57_SOOT)));
+  m.available&=~(N57_BIT(N57_RAIL)|N57_BIT(N57_SOOT)|N57_BIT(N57_DPF_DIFF));n57_overview(&m,&o);assert(o.box[2]==N57_EGT_DPF);
+  m.available|=N57_BIT(N57_RAIL)|N57_BIT(N57_FUEL_LOW);n57_overview(&m,&o);assert(o.box[2]==N57_FUEL_LOW);
+  for(i=0;i<4;i++){m.tyre[i].bar=2.3f;m.tyre[i].has=N57_TYRE_BAR;m.tyre[i].stamp=1000;}
+  assert(n57_tyres(&m,1000) && !n57_tyre_low(&m,0,1000) && !n57_tyres(&m,1000+N57_TYRE_MS));
+  m.tyre[1].bar=2.0f;assert(n57_tyre_low(&m,1,1000) && !n57_tyre_low(&m,0,1000));m.tyre[1].bar=1.7f;m.tyre[0].bar=1.7f;assert(n57_tyre_low(&m,0,1000));
+  assert(n57_warnings(&m,1000,0)==(N57_WARN_TYRE|N57_WARN_TYRE<<1));
+#define PUT(id,v) n57_sample(&m,id,v,1000,N57_DEMO)
+  PUT(N57_COOLANT,116.4);PUT(N57_OIL,147.4);PUT(N57_BATTERY,11.5);assert(n57_warnings(&m,1000,0)==(N57_WARN_TYRE|N57_WARN_TYRE<<1)); /* engine off */
+  PUT(N57_RPM,800);PUT(N57_COOLANT,116.6);PUT(N57_REGEN,1);assert(n57_warnings(&m,1000,0)==(N57_WARN_COOLANT|N57_WARN_TYRE|N57_WARN_TYRE<<1|N57_WARN_BATTERY|N57_WARN_FILTER));
+  /* At its limit a value does not blink: the warning ends two degrees lower. */
+  PUT(N57_COOLANT,115);assert(!(n57_warnings(&m,1000,0)&N57_WARN_COOLANT) && (n57_warnings(&m,1000,N57_WARN_COOLANT)&N57_WARN_COOLANT));
+  PUT(N57_COOLANT,114);assert(!(n57_warnings(&m,1000,N57_WARN_COOLANT)&N57_WARN_COOLANT));
+  PUT(N57_OIL,147.6);assert(n57_warnings(&m,1000,0)&N57_WARN_OIL);PUT(N57_OIL,140);PUT(N57_COOLANT,116);
+  m.limits[0]=120;m.limits[1]=130;assert((n57_warnings(&m,1000,0)&3u)==N57_WARN_OIL);
+  /* Blue until the number on the screen says 80 (coolant) and 75 (oil). */
+  PUT(N57_COOLANT,79.4);PUT(N57_OIL,74.4);assert(n57_cold(&m,N57_COOLANT,1000) && n57_cold(&m,N57_OIL,1000));
+  PUT(N57_COOLANT,79.5);PUT(N57_OIL,74.5);assert(!n57_cold(&m,N57_COOLANT,1000) && !n57_cold(&m,N57_OIL,1000) && !n57_cold(&m,N57_RPM,1000));
+#undef PUT
+  /* The speed: a car that stands need not be told so again, one that moves must. */
+  assert(n57_speed(&m,0)<0);m.place.speed_known=1;m.place.speed=0;m.place.speed_stamp=1000;assert(n57_speed(&m,900000)==0);
+  m.place.speed=50;assert(n57_speed(&m,2000)==50 && n57_speed(&m,1000+N57_PLACE_MS)<0);
  }
  puts("core: validity, wrap, derived values, IPC, demo, navigation, history, scheduler OK");
  return 0;

@@ -47,7 +47,9 @@ checks). Neither proves behaviour in a vehicle.
 | Refused, unanswered, missed and late replies: session kept, values never mixed, reason in the CSV | pass | n/a |
 | Several values per request: `2C F0`, `F303` and `2C 10`, smaller groups when refused | pass | n/a |
 | LVGL pages at 1280x480 and 800x480 | pass | n/a |
-| Screens of this fork in US units (°F, psi, miles, 0-60 mph) at 800 and 1280 | pass | n/a |
+| Every Live layout, Monitor and DPF after a simulated drive equal to the page painted anew, pixel by pixel | pass | n/a |
+| Acceleration times, tyre answers, warnings and their limits (synthetic values) | pass | n/a |
+| Screens of this fork in US units (°F, psi, miles, 0-60 and 60-130 mph) at 800 and 1280 | pass | n/a |
 | Only functions and services that CFW gives to isolated apps | n/a | pass |
 | Package: closed file list, receipt, hashes, SH4 ELF | n/a | pass |
 

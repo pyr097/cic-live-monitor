@@ -66,21 +66,41 @@ static void run(N57Timer *t,uint32_t *at,double seconds,unsigned every)
 }
 static void times(void)
 {
- N57Timer t,u;uint32_t at=1000;char text[128];unsigned i;
+ N57Timer t,u;uint32_t at=1000;char text[N57_TIMES_BYTES];unsigned i;const N57Run *a=&t.run[N57_RUN_START],*b=&t.run[N57_RUN_ROLLING];float ahead;
  memset(&t,0,sizeof t);
  n57_timer_feed(&t,50,500);assert(t.state==N57_TIMER_MOVING);
- run(&t,&at,7.3,500);assert(t.count==1 && fabsf(t.best[0]-7.3f)<0.05f && t.every==500);
- run(&t,&at,6.1,200);run(&t,&at,9.0,1000);assert(t.count==3 && fabsf(t.best[0]-6.1f)<0.05f && fabsf(t.best[2]-9.0f)<0.05f);
+ run(&t,&at,7.3,500);assert(a->count==1 && fabsf(a->best[0]-7.3f)<0.05f && t.every==500 && fabsf(a->best_split[2]-4.38f)<0.05f && !b->count);
+ run(&t,&at,6.1,200);run(&t,&at,9.0,1000);assert(a->count==3 && fabsf(a->best[0]-6.1f)<0.05f && fabsf(a->best[2]-9.0f)<0.05f && fabsf(a->best_split[4]-6.1f)<0.05f);
  /* Lifting off, or too slow: no time. */
- n57_timer_feed(&t,0,at);n57_timer_feed(&t,30,at+500);n57_timer_feed(&t,60,at+1000);n57_timer_feed(&t,50,at+1500);n57_timer_feed(&t,110,at+2000);assert(t.count==3);
- at+=10000;run(&t,&at,70,1000);assert(t.count==3);
+ n57_timer_feed(&t,0,at);n57_timer_feed(&t,30,at+500);n57_timer_feed(&t,60,at+1000);n57_timer_feed(&t,50,at+1500);n57_timer_feed(&t,110,at+2000);assert(a->count==3);
+ at+=10000;run(&t,&at,70,1000);assert(a->count==3);
  for(i=0;i<6;i++)run(&t,&at,5.0+i*0.1,100);
- assert(t.count==N57_BESTS && fabsf(t.best[0]-5.0f)<0.05f);
- assert(n57_timer_write(&t,text,sizeof text)>0);memset(&u,0,sizeof u);assert(!n57_timer_read(&u,text) && u.count==N57_BESTS);
- n57_timer_clear(&u);assert(!u.count);
+ assert(a->count==N57_BESTS && fabsf(a->best[0]-5.0f)<0.05f);
+ /* 100 to 200: rolling, 5 km/h a second, 20 s. It needs neither a standstill nor a sample at exactly 100. */
+ n57_timer_feed(&t,93,at);
+ for(i=1;i<=22;i++){n57_timer_feed(&t,93+5.0*i,at+i*1000u);if(i==1)assert(n57_timer_running(&t)==-1);if(i==2)assert(n57_timer_running(&t)==N57_RUN_ROLLING);}
+ assert(b->count==1 && fabsf(b->best[0]-20.0f)<0.05f && b->passed==N57_SPLITS && fabsf(b->split[1]-8.0f)<0.05f && a->count==N57_BESTS);
+ /* The next one is quicker, and is told so on the way. */
+ at+=60000;n57_timer_feed(&t,95,at);
+ for(i=1;i<=6;i++)n57_timer_feed(&t,95+8.0*i,at+i*1000u);
+ assert(b->running && b->passed==2 && n57_timer_ahead(b,&ahead) && ahead>2.9f && ahead<3.1f);
+ n57_timer_feed(&t,120,at+7000);assert(n57_timer_running(&t)==-1 && b->count==1 && !n57_timer_ahead(b,&ahead)); /* braked */
+ /* No sample for a while: the start is not known, nothing begins. */
+ n57_timer_feed(&t,80,at+8000);n57_timer_feed(&t,130,at+20000);assert(n57_timer_running(&t)==-1);
+ n57_timer_feed(&t,0,at+30000);n57_timer_feed(&t,10,at+31000);assert(n57_timer_running(&t)==N57_RUN_START);
+ n57_timer_tick(&t,at+33000);assert(n57_timer_running(&t)==N57_RUN_START);n57_timer_tick(&t,at+35000);assert(n57_timer_running(&t)==-1 && t.state==N57_TIMER_MOVING); /* the speed is gone */
+ n57_timer_pause(&t);assert(n57_timer_running(&t)==-1 && t.state==N57_TIMER_NO_SPEED && a->count==N57_BESTS);
+ i=(unsigned)n57_timer_write(&t,text,sizeof text);assert(i>0 && i<sizeof text);memset(&u,0,sizeof u);
+ assert(!n57_timer_read(&u,text) && u.run[0].count==N57_BESTS && u.run[1].count==1 && fabsf(u.run[1].best_split[1]-8.0f)<0.05f);
+ assert(!n57_timer_read(&u,"N57TIMES 1\n6.10\n7.30\n") && u.run[0].count==2 && !u.run[1].count); /* the file of earlier versions */
+ assert(n57_timer_read(&u,"N57TIMES 2\n6.10 7.30\n")<0 && !u.run[0].count && n57_timer_read(&u,"junk")<0);
+ n57_timer_mode(&u,1);n57_timer_feed(&u,0,1000);
+ for(i=1;i<=30;i++)n57_timer_feed(&u,8.0*i,1000+i*500u);
+ assert(u.run[0].count==1 && fabsf(u.run[0].best[0]-6.03f)<0.05f && u.run[1].count==1 && fabsf(u.run[1].best[0]-7.04f)<0.05f);
+ n57_timer_clear(&u);assert(!u.run[0].count && !u.run[1].count);
 }
 int main(void)
 {
  filter();warnings();times();
- puts("watch: pop-ups, filter history, 0-100 times OK");return 0;
+ puts("watch: pop-ups, filter history, acceleration times OK");return 0;
 }

@@ -59,10 +59,7 @@ N57Mask n57_watch_mask(const N57Model *m)
 {
  N57Mask mask=0;
  if(m->popups&N57_POP_DPF)mask|=N57_BIT(N57_REGEN)|N57_BIT(N57_SOOT)|N57_BIT(N57_REGEN_DISTANCE);
- if(m->popups&N57_POP_WARN){
-  if(m->limits[0]>0)mask|=N57_BIT(N57_COOLANT);
-  if(m->limits[1]>0)mask|=N57_BIT(N57_OIL);
- }
+ if(m->popups&N57_POP_WARN)mask|=N57_BIT(N57_COOLANT)|N57_BIT(N57_OIL);
  if(m->popups&N57_POP_WARM)mask|=N57_BIT(N57_OIL);
  if(mask)mask|=N57_BIT(N57_COOLANT); /* the engine check follows it over the drive */
  return mask; /* what the engine does not have is left out by the reader */
@@ -113,11 +110,11 @@ static int filter(N57Watch *w,N57Dpf *d,const N57Model *m,uint32_t now,uint32_t 
 }
 static void limit(N57Watch *w,const N57Model *m,unsigned id,unsigned index,unsigned say,uint32_t now)
 {
- double top=m->limits[index],v;
- if(!(m->popups&N57_POP_WARN) || top<=0){w->hot&=~(1u<<index);w->pending&=~(1u<<say);return;}
+ double top=n57_hottest(m,id),v;
+ if(!(m->popups&N57_POP_WARN)){w->hot&=~(1u<<index);w->pending&=~(1u<<say);return;}
  if(!n57_valid(m,id,now))return;
  v=m->sample[id].value;
- if(v>top && !(w->hot>>index&1u)){w->hot|=1u<<index;w->pending|=1u<<say;}
+ if(v>top+0.5 && !(w->hot>>index&1u)){w->hot|=1u<<index;w->pending|=1u<<say;}
  else if(v<top-3){w->hot&=~(1u<<index);w->pending&=~(1u<<say);}
 }
 int n57_watch(N57Watch *w,N57Dpf *d,const N57Model *m,uint32_t now,uint32_t unix_time)

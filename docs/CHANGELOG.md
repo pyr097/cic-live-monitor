@@ -2,6 +2,36 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.7 Release 2 (0.9.7.2)
+
+**New**
+
+- **Overview**, a fifth Live layout: the car from above with oil, coolant, fuel pressure, boost, intake air and battery, and a value at
+  each wheel. The DPF lights up on the car while it cleans itself, the bonnet is blue when the engine is cold and red when too hot.
+- **Tyre pressures and temperatures** on the Overview, on cars that measure them (F series; on the E series with RDC the temperature only).
+- **Warnings** at the top left of every Live layout: coolant or oil too hot, low tyre, battery not charging, DPF cleaning itself.
+- **Tests** page on the Monitor tab, with acceleration times, engine check and pull recorder. The pull recorder was on the Charts tab.
+- **Acceleration times**: 100-200 km/h (60-130 mph) as well as 0-100 km/h (0-60 mph), with splits, only while the page is open, and
+  a button to clear the times. The old 0-100 times are kept. It replaces the 0-100 Live layout; who had chosen that one now gets
+  the Overview.
+
+**Changed**
+
+- Coolant is blue until 80 °C, like oil until 75 °C. Both are red when too hot: from 117 °C (coolant) and 148 °C (oil), or over
+  your own limit. The pop-up for coolant or oil too hot uses the same limits, also when none was set.
+- Larger text in the tabs and at the top right of every page.
+- Temperatures show °C or °F on every page. The same names for boost, power and torque on every Live layout.
+
+**Lighter**
+
+- Bars, needles and numbers repaint only what moved. In the same simulated drive on a PC, half to two thirds less is painted on the
+  Live layouts (one fifth less on Bars).
+- A value goes from the reader to the screen when it is new, instead of being repeated all the time.
+
+**Fixed**
+
+- An acceleration run is not missed when the page is opened with the car already standing.
+
 ## 0.9.7 Release 1 (0.9.7.1)
 
 Changes since 0.9.5 Release 4. The base is now version 0.9.7 of the original (before: 0.9.5).

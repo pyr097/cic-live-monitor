@@ -103,11 +103,11 @@ static void faults_page(N57Ui *u,const N57Model *m)
  unsigned i;
  faults_screen(&s);
  label(u->screen,spanish?"Averias":"Fault codes",24,10,220,&lv_font_montserrat_20,CAPTION);
- right_label(u->screen,tr(s.refused?(spanish?"Detenga primero el registro CSV":"Stop the CSV log first"):
+ top_right(right_label(u->screen,tr(s.refused?(spanish?"Detenga primero el registro CSV":"Stop the CSV log first"):
    faults_busy()?(spanish?"Leyendo... motor en pausa":"Working... live values paused"):
    s.focus?(spanish?"Pulsar: elegir   Atras: volver":"Press: select   Back: go back"):
    (spanish?"Pulsar para entrar en la lista":"Press to enter the list")),
-   w-notch+36,13,notch-52,&lv_font_montserrat_14,s.refused?0xff6a5c:TEXT);
+   w-notch+36,13,notch-60,&n57_font_16,s.refused?0xff6a5c:TEXT));
  bw=(width-(FAULTS_BUTTONS-1)*8)/FAULTS_BUTTONS;
  for(i=0;i<s.buttons;i++){
   const FaultRow *r=&s.button[i];char text[160];lv_obj_t *card;

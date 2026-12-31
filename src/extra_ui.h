@@ -1,5 +1,4 @@
-/* The 0-100 layout of the Live tab and the history of the particulate filter. Included by ui.c. */
-#define SPEED_OLD_MS 5000u
+/* The history of the particulate filter, and what several pages share. Included by ui.c. */
 static const char *say(const N57Model *m,const char *en,const char *es){return m->spanish?es:en;}
 static lv_obj_t *centred(lv_obj_t *o){lv_obj_set_style_text_align(o,LV_TEXT_ALIGN_CENTER,0);return o;}
 static lv_obj_t *card_box(N57Ui *u,const char *title,int x,int y,int w,int h)
@@ -8,41 +7,6 @@ static lv_obj_t *card_box(N57Ui *u,const char *title,int x,int y,int w,int h)
  lv_obj_set_style_radius(o,0,0);
  caps(label(p,title,16,11,w-32,&lv_font_montserrat_14,CAPTION));
  return p;
-}
-static void timer_page(N57Ui *u,const N57Model *m,int top,int bottom)
-{
- const N57Timer *t=m->timer;int w=u->width,high=bottom-top-8,left=(w-48)*3/5,right=w-48-left-8,row=(high-78)/(int)N57_BESTS;
- unsigned i;lv_obj_t *p=card_box(u,in_miles(m)?"0-60 mph":"0-100 km/h",24,top,left,high);
- u->timer_time=centred(label(p,"--",16,high/2-92,left-32,&lv_font_montserrat_48,TEXT));
- u->timer_speed=centred(label(p,"--",16,high/2-28,left-32,&lv_font_montserrat_28,CAPTION));
- u->timer_note=centred(label(p,"",16,high/2+22,left-32,&lv_font_montserrat_20,TEXT));
- u->timer_every=centred(label(p,"",16,high-34,left-32,&lv_font_montserrat_14,MUTED));
- p=card_box(u,say(m,"Best times","Mejores tiempos"),32+left,top,right,high);
- for(i=0;i<N57_BESTS;i++){
-  char place[8],time[24];
-  snprintf(place,sizeof place,"%u",i+1u);
-  if(t && i<t->count)snprintf(time,sizeof time,"%.1f s",(double)t->best[i]);else strcpy(time,"--");
-  raw_label(p,place,20,34+(int)i*row+(row-22)/2,30,&lv_font_montserrat_20,MUTED);
-  raw_label(p,time,60,34+(int)i*row+(row-34)/2,right-76,&lv_font_montserrat_28,i?TEXT:CAPTION);
- }
- centred(label(p,m->times_armed?say(m,"Press again to clear","Pulsar otra vez para borrar"):say(m,"Press: clear times","Pulsar: borrar tiempos"),
-   8,high-30,right-16,&lv_font_montserrat_14,m->times_armed?RED:MUTED));
-}
-static void timer_update(N57Ui *u,const N57Model *m,uint32_t now)
-{
- const N57Timer *t=m->timer;char b[64];float s;int fresh=t && t->state!=N57_TIMER_NO_SPEED && (uint32_t)(now-t->at)<SPEED_OLD_MS;
- s=t?n57_timer_now(t,now):0;
- if(t && (s>0 || t->state==N57_TIMER_RUNNING))snprintf(b,sizeof b,"%.1f s",(double)s);else strcpy(b,"--");
- set_text(u->timer_time,b);
- if(!fresh)snprintf(b,sizeof b,"-- %s",in_miles(m)?"mph":"km/h");
- else snprintf(b,sizeof b,"%.0f %s",in_miles(m)?(double)t->speed/N57_KM_PER_MILE:(double)t->speed,in_miles(m)?"mph":"km/h");
- set_text(u->timer_speed,b);
- set_text(u->timer_note,!fresh?say(m,"No speed from the car yet","El coche aun no da velocidad"):
-  t->state==N57_TIMER_READY?say(m,"Ready: drive off","Listo: arranca"):
-  t->state==N57_TIMER_RUNNING?say(m,"Timing...","Cronometrando..."):say(m,"Stop to start a new run","Para el coche para empezar"));
- set_color(u->timer_note,fresh && t->state==N57_TIMER_READY?0x7fd4ff:TEXT);
- if(t && t->every)snprintf(b,sizeof b,"%s %.1f s",say(m,"Speed updates every","Velocidad cada"),(double)t->every/1000.0);else b[0]=0;
- set_text(u->timer_every,b);
 }
 /* Day and month of a time of the CIC clock. */
 static void date_text(uint32_t unix_time,char out[16])

@@ -11,6 +11,8 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 
 ![Live tab, Gauges layout](docs/images/drive-gauges.png)
 
+![Live tab, Overview layout](docs/images/overview.png)
+
 > [!TIP]
 > **Recommended way to install:** [BMW CIC USB Suite](https://github.com/pyr097/bmw-cic-usb-suite), a Windows app that makes the USB stick for you. [How](#recommended-bmw-cic-usb-suite)
 
@@ -19,18 +21,19 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.7.
-The current build is **0.9.7 Release 1** (version 0.9.7.1). Compared with the original:
+The current build is **0.9.7 Release 2** (version 0.9.7.2). Compared with the original:
 
 **Look**
 
 - New design in the style of BMW's Sport displays, with the same dark blue and red colours on every page.
 - **Gauges** layout: power and torque dials with glowing bands, with RPM, boost, oil and coolant around them.
 - **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
+- **Overview** layout: the car from above with the temperatures, fuel pressure, boost, intake air and battery around it.
 - Power in **kW** by default, the official unit in Germany (the original shows PS). hp and PS are in **Settings**; in
   Spanish and Italian PS is written CV, in French ch, in Dutch pk, in Polish KM, in Russian л.с.
 - Power and torque never go below zero on the Gauges and Bars layouts, and no bar does.
 - The highest power and torque of the session are shown under the live numbers.
-- Oil temperature is blue while the oil is cold, up to 74 °C, wherever it is shown.
+- Oil and coolant temperatures are **blue while cold and red when too hot**, wherever they are shown.
 - Needles, bars and shift lights glide at a steady speed between samples, on your own screens too.
 - Every screen of this fork follows the **Units** setting of the original: °F, psi, miles and lb-ft as well as metric.
 - Larger tab names, and captions that shorten themselves instead of being cut off.
@@ -48,7 +51,10 @@ The current build is **0.9.7 Release 1** (version 0.9.7.1). Compared with the or
   started, finished or interrupted, coolant or oil over your limit, and engine oil warm.
 - On your own screens, a value your engine does not give is marked **Not available on this engine**.
 - **DPF history**: the last regenerations with distance, duration and soot, and the average distance between them.
-- **0-100 km/h** timer (**0-60 mph** with miles) with your five best times, as a fifth Live layout.
+- **Warnings at the top left of the Live tab**: coolant or oil too hot, a tyre low on pressure, battery not charging, DPF cleaning itself.
+- **Tests** page on the Monitor tab, with the acceleration times, the engine check and the pull recorder.
+- **Acceleration times**: 0-100 and 100-200 km/h (0-60 and 60-130 mph with miles), with splits and your five best times.
+- **Tyre pressures and temperatures** on the Overview layout, on cars that measure them.
 - **Engine check** at idle on diesels: injectors, rail pressure, boost, DPF back pressure and coolant, each marked
   **Good** or **Take a look**, with earlier results kept.
 - **Pull recorder**: ten seconds of hard acceleration drawn as curves of boost and rail pressure against their targets.
@@ -65,15 +71,15 @@ The current build is **0.9.7 Release 1** (version 0.9.7.1). Compared with the or
 
 - **85 built-in engine profiles** for E and F series: diesel N47, N57, M57, B37/B47 and petrol N54, N55,
   N20, N63, S55, S63 and more. The ECU is identified automatically and the matching profile is loaded.
-- **Five layouts for the Live tab**: gauges, digital with shift lights, slanted bars, a minimal view and a 0-100 timer.
+- **Five layouts for the Live tab**: gauges, digital with shift lights, slanted bars, a minimal view and an overview of the car.
 - **Fault codes** of every control unit, with their stored data, and clearing after a confirmation.
 - **Lean rendering**: only what changes is redrawn, needles and bars glide between samples.
 - **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels, with lambda before the filter on 26 diesel
   control units; ignition advance, lambda,
   throttle, wastegate and low-pressure fuel on petrol engines.
 - **Charts** of any three signals over five minutes.
-- **Engine check** and **pull recorder** on diesel engines that give the values they need.
-- **Personal alerts** for coolant, oil and boost, session peaks, CSV logging with export to USB.
+- **Tests**: acceleration times on every engine; **engine check** and **pull recorder** on diesel engines that give the values they need.
+- **Warnings** for coolant, oil, tyres, battery and DPF, with limits of your own if you like, session peaks, CSV logging with export to USB.
 - **A Monitor tab you arrange yourself**, directly on the iDrive.
 - **Your own screens**: design pages in the [screen editor](https://pyr097.github.io/cic-live-monitor/editor.html)
   and import them from the USB drive.
@@ -98,7 +104,7 @@ The engine control unit found is shown at the top right of the screen and in **S
 
 | Feature | A | B | C | D | E |
 | --- | --- | --- | --- | --- | --- |
-| Live, Monitor, Charts, Faults, 0-100 / 0-60 | yes | yes | yes | yes | yes |
+| Live, Monitor, Charts, Faults, acceleration times | yes | yes | yes | yes | yes |
 | DPF tab | yes | yes | most | no (Petrol tab) | no (Petrol tab) |
 | DPF history and DPF pop-up | yes | yes | **no** | no | no |
 | Engine check | yes | yes | 7 of 19 | **no** | **no** |
@@ -141,22 +147,63 @@ Engines without boost, torque or oil temperature show other signals they do have
 | ![Gauges layout](docs/images/drive-gauges.png) | ![Digital layout with shift lights](docs/images/drive-digital.png) |
 | **Bars** | **Minimal** |
 | ![Bars layout](docs/images/drive-bars.png) | ![Minimal layout](docs/images/drive-minimal.png) |
-| **0-100** | |
-| ![0-100 km/h timer](docs/images/timer.png) | |
+| **Overview** | |
+| ![Overview layout](docs/images/overview.png) | |
 
 The shift lights on Digital and Minimal go from red to white with engine speed. The RPM scale follows the engine: diesel or
 petrol.
 
-Oil temperature is blue up to 74 °C, on every page that shows it:
+The temperatures of oil and coolant have the same colours on every page:
 
-![Bars layout with cold oil](docs/images/cold-oil.png)
+| | Blue: still cold | White | Red: too hot |
+| --- | --- | --- | --- |
+| Coolant | up to 79 °C | 80 to 116 °C | from 117 °C |
+| Oil | up to 74 °C | 75 to 147 °C | from 148 °C |
+
+The upper limits are those at which BMW's training manuals say the petrol engines begin to protect themselves (coolant 117 °C, oil
+148 to 150 °C). No figure was found for the diesels, which normally run cooler, so the same ones are used. A limit of your own under
+**Settings > Warning limits** takes their place.
+
+![Bars layout with a cold engine](docs/images/cold-oil.png)
+
+### Overview
+
+RPM and speed are at the top right. The boxes show oil, coolant, fuel pressure, boost, intake air and battery. On diesels the fuel
+pressure is that of the rail, on petrol engines the low side where the engine gives it. There is no oil pressure: no way to read it is known for any of
+the engines.
+
+Beside the wheels are the tyres, on cars that measure them:
+
+- **F series**: pressure and temperature.
+- **E series with tyre pressure sensors (RDC)**: the temperature only. Where the control unit gives the pressure is not known yet.
+- **Other cars**, also those that only warn of a flat tyre: torque, power, the distance since the last DPF cleaning and the exhaust
+  temperature; on petrol engines throttle and ignition in place of the last two.
+
+A value your engine does not give is replaced by another one.
+
+| DPF cleaning itself | Too hot |
+| --- | --- |
+| ![The filter and the exhaust drawn on the car](docs/images/overview-cleaning.png) | ![Red bonnet and red coolant temperature](docs/images/overview-hot.png) |
+
+### Warnings
+
+They appear at the top left of every Live layout, the most important first. **+1** means there is one more.
+
+| Warning | When |
+| --- | --- |
+| Coolant too hot, Oil too hot | above the limit in the table or your own; shown above the tabs on the other pages too |
+| Low tyre | under 1.8 bar, or 0.3 bar less than the other wheel of the axle; only where the pressure is measured |
+| Battery not charging | under 12 V with the engine running |
+| DPF cleaning: keep driving | while a regeneration runs |
+
+**The limits for tyres and battery are guide values, not BMW figures.** The warnings of the car itself come first.
 
 ## Pop-ups
 
 The monitor keeps reading in the background and writes a line on the BMW screen when:
 
 - a DPF regeneration starts, so that you keep driving, and when it finishes or is interrupted
-- coolant or oil goes over the limit you set in **Settings** (boost is not watched in the background)
+- coolant or oil is [too hot](#live-layouts), or over the limit you set in **Settings** (boost is not watched in the background)
 - the engine oil reaches 74 °C, once per drive, only when it started cold
 
 Each of the three has its own switch under **Settings > Pop-ups**, red when on:
@@ -180,20 +227,35 @@ follow regenerations while its screen is closed.
 | --- | --- |
 | ![History button on the DPF tab](docs/images/dpf-history-chip.png) | ![Past regenerations](docs/images/dpf-history.png) |
 
-## 0-100 km/h
+## Tests
 
-![0-100 timer with the best times](docs/images/timer.png)
+Turn to **Tests** on the Monitor tab and press. The page has three cards; what your engine cannot do is left out.
 
-Move up or down on the Live tab to the timer. It starts by itself when the car drives off from standstill and stops at
-100 km/h. With **Units** in miles it is a 0-60 mph timer, with best times of its own. Press twice to clear the best times. The speed comes from the CIC, not from a measuring device: the screen shows how
-often it arrives, and a time is only as exact as that. Use it where it is safe and legal.
+![Tests page with acceleration, engine check and pull recorder](docs/images/tests.png)
+
+With pages of your own, the Tests page needs the standard Monitor page among them.
+
+## Acceleration times
+
+| Waiting | During a run |
+| --- | --- |
+| ![Best times of 0-100 and 100-200 km/h](docs/images/acceleration.png) | ![A run with its splits](docs/images/acceleration-run.png) |
+
+- **0-100 km/h** starts by itself when the car drives off from standstill, **100-200 km/h** when it passes 100 km/h. With **Units** in
+  miles they are 0-60 and 60-130 mph, with best times of their own.
+- During a run the page shows the time on the way and how it compares with your best one. Lifting off ends it without a time.
+- Times are taken **only while this page is open**.
+- **Clear times** at the top deletes all of them; it asks for a second press.
+
+The speed comes from the CIC, not from a measuring device: the page shows how often it arrives, and a time is only as exact as
+that. Use it only where it is safe and legal, and do not look at the screen while driving.
 
 ## Engine check
 
 ![Engine check with its results and earlier checks](docs/images/engine-check.png)
 
 1. Warm the engine up and stop the car with the engine idling.
-2. On the Monitor tab, turn to **Engine check** and press.
+2. On the Monitor tab, open **Tests > Engine check**.
 3. Press **Run check**. It measures for 20 seconds. If something is not right for measuring (engine cold, not idling, car
    moving, DPF regenerating), the screen says so and waits.
 
@@ -213,7 +275,7 @@ last checks are kept, and four are shown.
 
 ![Boost and rail pressure over a hard acceleration](docs/images/pull-recorder.png)
 
-1. On the Charts tab, press while **Pull recorder** is highlighted.
+1. On the Monitor tab, open **Tests > Pull recorder**.
 2. Press **Record**, then drive off and accelerate hard. Recording starts when the accelerator passes 80 % and ends after ten
    seconds, or a second after you lift off.
 3. The curves show boost and rail pressure against their targets, with the peaks, the highest exhaust temperature and the
@@ -222,7 +284,6 @@ last checks are kept, and four are shown.
 Do this only where it is safe and legal, and do not look at the screen while driving. How smooth the curves are depends on how
 fast the engine ECU answers, which has not been measured in a car. A recording is kept until the monitor restarts.
 
-**Change lines**, next to the button, picks the signals of the five-minute chart as before.
 
 ## Pages
 
@@ -421,7 +482,7 @@ To remove only Live Monitor, use **Settings > CFW** in the car. The **Uninstall*
 2. Extract the ZIP of the [latest release](https://github.com/pyr097/cic-live-monitor/releases/latest) to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.1 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.2 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 
@@ -436,11 +497,10 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 | Change page | Move left or right, or turn |
 | Change the Live layout | Move up or down on the Live tab |
 | Open the DPF history | Press on **History** on the DPF tab |
-| Open the engine check | Turn to **Engine check** on the Monitor tab and press |
-| Open the pull recorder | Press on **Pull recorder** on the Charts tab |
+| Open acceleration times, engine check or pull recorder | Turn to **Tests** on the Monitor tab and press |
 | Browse values | Move up or down on the other pages |
 | Arrange the Monitor tab | Press on **Edit** |
-| Change the chart signals | Turn to **Change lines** on the Charts tab and press |
+| Change the chart signals | Press on **Change lines** on the Charts tab |
 | Enter the fault list | Press on the Faults tab; turn or move to browse, Back to go up a level |
 | Open a value in detail (peak, source) | Press |
 | Assign a value to a chart slot | In detail: left picks the slot, right assigns |
@@ -452,7 +512,7 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 | --- | --- |
 | Display | Power in kW, PS or hp, units, Live layout, language |
 | Pop-ups | DPF regeneration, engine oil warm, coolant or oil too hot: each on or off |
-| Warning limits | Coolant, oil and boost: left or right to change, down to **Off** |
+| Warning limits | Coolant, oil and boost: left or right to change. All the way down: **Usual** (116 °C coolant, 147 °C oil), for boost **Off** |
 | Logging | CSV log, export logs to USB, reset session peaks |
 | Engine and screens | Primary or secondary ECU on dual-controller engines, import screens from USB, back to the standard screens |
 
@@ -497,3 +557,5 @@ See [NOTICE.md](NOTICE.md) for the required attribution and third-party terms. T
 - The Faults tab uses the code and the fault catalog of
   [BMW Diagnostics](https://github.com/josemalm32/cic-bmw-diagnostics), also by josemalm32.
 - The app runs on [CFW](https://github.com/pyr097/cic-plugin-framework), also by josemalm32.
+- How to ask for the tyre values: [bmw-cic-suite](https://github.com/kvachakhia/bmw-cic-suite) by kvachakhia (F series) and
+  [bmw-cic-tpms](https://github.com/mr-perfekt/bmw-cic-tpms) by mr-perfekt (E series).

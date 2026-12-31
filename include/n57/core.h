@@ -2,11 +2,11 @@
 #define N57_CORE_H
 #include <stddef.h>
 #include <stdint.h>
-#define N57_VERSION "0.9.7.1"
+#define N57_VERSION "0.9.7.2"
 #define N57_HISTORY 301
 #define N57_PAGES 6
-#define N57_LAYOUTS 5 /* Driving page: gauges, digital, bars, minimal, 0-100 */
-#define N57_TIMER_LAYOUT 4
+#define N57_LAYOUTS 5 /* Driving page: gauges, digital, bars, minimal, overview */
+#define N57_OVERVIEW 4 /* until 0.9.7.1 this number was the 0-100 layout, now on the Tests page */
 #define N57_SETTINGS_ITEMS 16 /* 12, 13, 14: the pop-ups; 15: units */
 /* The order on the screen: five sections. */
 #define N57_SETTINGS_SECTIONS 5
@@ -73,6 +73,26 @@ typedef struct { double value; uint32_t stamp; unsigned source, quality; } N57Sa
 typedef struct { double lat, lon, speed; uint32_t stamp, speed_stamp; unsigned known, speed_known; } N57Place;
 #define N57_PLACE_MS 5000u /* older ones are not written */
 typedef struct { double value[3]; unsigned valid; uint32_t stamp; } N57Point;
+/* Front left, front right, rear left, rear right. */
+#define N57_TYRES 4u
+#define N57_TYRE_BAR 1u
+#define N57_TYRE_TEMP 2u
+#define N57_TYRE_MS 60000u /* older ones are not shown */
+typedef struct { float bar,temp; unsigned has; uint32_t stamp; } N57Tyre;
+/* The Overview layout: three boxes on either side of the car and a value at each wheel. N57_SIGNALS = empty. */
+typedef struct { unsigned box[6],corner[4]; } N57Overview;
+/* What the Live tab warns of, the most important first: one bit each. */
+enum { N57_WARN_COOLANT=1u, N57_WARN_OIL=2u, N57_WARN_TYRE=4u /* and the next three bits */, N57_WARN_BATTERY=64u,
+       N57_WARN_FILTER=128u /* cleaning itself */ };
+/* The last good temperatures, C, for whoever has set no limits of his own. BMW's training manuals start to protect the
+ * petrol engines at 117 (coolant) and 148 to 150 (oil); no figure for the diesels was found. Below the others the engine
+ * is still cold. */
+#define N57_MAX_COOLANT 116.0
+#define N57_MAX_OIL 147.0
+#define N57_WARM_COOLANT 80.0
+#define N57_WARM_OIL 75.0
+/* In front of the Monitor tab. The first three are the cards of the last one. */
+enum { N57_VIEW_NONE, N57_VIEW_CHECK, N57_VIEW_PULL, N57_VIEW_TIMES, N57_VIEW_TESTS };
 typedef struct {
  N57Sample sample[N57_SIGNALS];
  N57Point history[N57_HISTORY];
@@ -99,9 +119,8 @@ typedef struct {
  unsigned popups;                    /* N57_POP_* */
  unsigned dpf_at,dpf_history,times_armed; /* DPF page: 0 = History button; times_armed: clearing asked once */
  const struct N57Dpf *dpf;const struct N57Timer *timer; /* or NULL */
- /* Engine check (1, Monitor tab) and pull recorder (2, Charts tab) in front; 0 = neither.
-  * view_button: 0 = run or record, 1 = back. chart_at: 0 = Pull recorder, 1 = Change lines. */
- unsigned view_at,view_button,chart_at;
+ unsigned view_at,view_button; /* N57_VIEW_*; the highlighted button or card */
+ N57Tyre tyre[N57_TYRES];
  const struct N57Check *check;const struct N57Pull *pull; /* or NULL */
 } N57Model;
 extern const N57Definition n57_definition[N57_SIGNALS];
@@ -121,6 +140,20 @@ unsigned n57_page_order(const N57Model *m,unsigned out[N57_TABS]);
 /* The page the graphic view opens with. */
 unsigned n57_first_page(const N57Model *m);
 unsigned n57_interval(unsigned id, unsigned page);
+/* The cards of the Tests page this engine can do. Returns how many. */
+unsigned n57_tests(const N57Model *m,unsigned views[3]);
+void n57_overview(const N57Model *m,N57Overview *o);
+/* Whether any tyre has a value, and whether one has too little pressure. */
+int n57_tyres(const N57Model *m,uint32_t now);
+int n57_tyre_low(const N57Model *m,unsigned which,uint32_t now);
+/* N57_WARN_*. before: the result of the last time, so that a value that trembles at its limit does not blink. */
+unsigned n57_warnings(const N57Model *m,uint32_t now,unsigned before);
+/* The highest good temperature of the coolant or the oil: the user's or the usual one. */
+double n57_hottest(const N57Model *m,unsigned id);
+/* Coolant or oil that has not reached its temperature, as the rounded number on the screen says. */
+int n57_cold(const N57Model *m,unsigned id,uint32_t now);
+/* Speed of the car in km/h, or -1. The CIC need not repeat a value that does not change, so a car that stood still still does. */
+double n57_speed(const N57Model *m,uint32_t now);
 /* Signals of the Driving page, most important first. An engine without some of the usual six
  * gets others it does have in their place. Returns how many, up to N57_DRIVE_SLOTS. */
 unsigned n57_drive_signals(const N57Model *m,unsigned ids[N57_DRIVE_SLOTS]);
@@ -140,5 +173,6 @@ int n57_decimals(const N57Model *m, unsigned id);
 void n57_scale(const N57Model *m, unsigned id, float *min, float *max);
 double n57_display_value(const N57Model *m, unsigned id);
 const char *n57_display_unit(const N57Model *m, unsigned id);
-unsigned n57_alert(const N57Model *m,uint32_t now);
+/* Above the user's own limit for the boost. */
+int n57_boost_high(const N57Model *m,uint32_t now);
 #endif

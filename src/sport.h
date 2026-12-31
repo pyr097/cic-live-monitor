@@ -90,6 +90,22 @@ static void sport_needle(lv_event_t *event)
   tip.width=3;tip.color=lv_color_hex(0xfff3ea);lv_draw_line(d->draw_ctx,&tip,a,b);
  }
 }
+/* Turns a needle. LVGL draws it at whole degrees and would repaint from the centre of the dial; the visible part begins
+ * outside the centre (sport_needle), so only that is repainted, and nothing while the degree stays the same. */
+static void sport_turn(N57Ui *u,unsigned g,int value)
+{
+ lv_meter_indicator_t *n=u->needle[g];int range=u->dial_max[g]-u->dial_min[g],r=lv_obj_get_width(u->gauge[g])/2,k;
+ int angle[2]={145+(n->end_value-u->dial_min[g])*250/range,145+(value-u->dial_min[g])*250/range};lv_area_t dial;
+ n->end_value=value;
+ if(angle[0]==angle[1])return;
+ lv_obj_get_coords(u->gauge[g],&dial);
+ for(k=0;k<2;k++){
+  int c=lv_trigo_sin((int16_t)(angle[k]+90)),s=lv_trigo_sin((int16_t)angle[k]),x0=c*(r*42/100)/32767,x1=c*r/32767,y0=s*(r*42/100)/32767,y1=s*r/32767;lv_area_t a;
+  a.x1=(lv_coord_t)(dial.x1+r+(x0<x1?x0:x1)-8);a.x2=(lv_coord_t)(dial.x1+r+(x0<x1?x1:x0)+8);
+  a.y1=(lv_coord_t)(dial.y1+r+(y0<y1?y0:y1)-8);a.y2=(lv_coord_t)(dial.y1+r+(y0<y1?y1:y0)+8);
+  lv_obj_invalidate_area(u->gauge[g],&a);
+ }
+}
 static lv_obj_t *centered(lv_obj_t *p,const char *s,int cx,int y,int w,const lv_font_t *font,unsigned color)
 {
  lv_obj_t *o=label(p,s,cx-w/2,y,w,font,color);lv_obj_set_style_text_align(o,LV_TEXT_ALIGN_CENTER,0);return o;
@@ -125,10 +141,6 @@ static void sport_dial(N57Ui *u,const N57Model *m,unsigned g,unsigned id,int cx,
  lv_obj_add_event_cb(o,sport_needle,LV_EVENT_DRAW_PART_BEGIN,NULL);
  lv_obj_add_event_cb(o,sport_needle,LV_EVENT_DRAW_PART_END,NULL);
 }
-/* Cold oil is blue wherever its temperature is shown: up to 74 degrees C (165 F). */
-#define OIL_WARM 74.5
-#define COLD 0x3da5ff
-static int oil_cold(const N57Model *m,uint32_t now){return n57_valid(m,N57_OIL,now) && m->sample[N57_OIL].value<OIL_WARM;}
 /* The session peaks under the live numbers. Called on every update. */
 static void sport_update(N57Ui *u,const N57Model *m)
 {
@@ -141,16 +153,6 @@ static void sport_update(N57Ui *u,const N57Model *m)
   }
   if(u->peak[g] && strcmp(lv_label_get_text(u->peak[g]),text))lv_label_set_text(u->peak[g],text);
  }
-}
-/* The two values at the top right. */
-static void sport_corner(N57Ui *u,unsigned id,int right)
-{
- int w=u->width,wide=w>=1100,notch=wide?420:340,half=(notch-48)/2,x=w-notch+36+right*half;
- const lv_font_t *f=wide?&n57_font_24:&lv_font_montserrat_20;
- lv_obj_t *name=label(u->screen,spanish && !wide && id==N57_COOLANT?"Agua":n57_definition[id].name,x,wide?13:14,half*55/100,wide?&n57_font_16:&lv_font_montserrat_14,CAPTION);
- lv_obj_t *value=label(u->screen,"--",x+half*55/100,wide?7:9,half*45/100-4,f,TEXT);
- caps(name);u->values[id]=value;u->value_fonts[id]=f;
- if(right){lv_obj_set_style_text_align(name,LV_TEXT_ALIGN_RIGHT,0);lv_obj_set_style_text_align(value,LV_TEXT_ALIGN_RIGHT,0);}
 }
 static void drive_sport(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count)
 {
@@ -168,9 +170,9 @@ static void drive_sport(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned 
   unsigned id=other[i];int right=i&1u;lv_obj_t *name,*value;
   if(i<2){ /* beside the dials */
    int width=wide?190:100,x=right?w-24-width:22,y=wide?180:190;
-   name=label(u->screen,id==N57_BOOST?(spanish?"Turbo":"Boost"):n57_definition[id].name,x,y,width,&lv_font_montserrat_14,0x5fc8f5);
+   name=label(u->screen,live_name(id),x,y,width,&lv_font_montserrat_14,0x5fc8f5);
    value=label(u->screen,"--",x,y+22,width,f,TEXT);u->value_fonts[id]=f;
-  }else {sport_corner(u,id,(int)i-2);continue;}
+  }else {corner_signal(u,id,(int)i-2);continue;}
   caps(name);u->values[id]=value;
   if(right){lv_obj_set_style_text_align(name,LV_TEXT_ALIGN_RIGHT,0);lv_obj_set_style_text_align(value,LV_TEXT_ALIGN_RIGHT,0);}
  }

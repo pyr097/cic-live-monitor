@@ -107,6 +107,11 @@ static void check_page(N57Ui *u,const N57Model *m,int top,int bottom)
    }
   }
   check_row(u,m,title,detail,verdict,x,y,right,row);
+  if(item==N57_ITEM_COOLANT && c->seen){ /* the same colours as everywhere */
+   lv_obj_t *box=lv_obj_get_child(u->screen,-1);
+   if(c->coolant<N57_WARM_COOLANT-0.5)set_color(lv_obj_get_child(box,-1),COLD);
+   else if(c->coolant>n57_hottest(m,N57_COOLANT)+0.5)set_color(lv_obj_get_child(box,-1),TOO_HOT);
+  }
  }
  p=card_box(u,say(m,"Earlier checks","Revisiones anteriores"),x,top+4*(row+8),right,high-4*(row+8));
  if(!c->count)label(p,say(m,"No earlier checks","Aun no hay revisiones"),16,42,right-32,&lv_font_montserrat_20,MUTED);

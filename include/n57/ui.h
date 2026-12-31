@@ -19,7 +19,15 @@ typedef struct {
  float min,max,from,to,shown;uint32_t at,ms,stamp,gap; /* the glide, 0..1 of the bar; gap: between the last two samples */
 } N57Slant;
 typedef struct {
- lv_obj_t *timer_time,*timer_speed,*timer_note,*timer_every; /* 0-100 layout */
+ lv_obj_t *speed; /* of the car, at the top right */
+ lv_obj_t *run_time,*run_unit,*run_speed,*run_bar,*run_note[2],*run_every; /* acceleration times */
+ unsigned overview; /* the Overview layout is drawn */
+ unsigned warnings,noticed; /* N57_WARN_* of the last update, and those the message at the top left was made of */
+ lv_obj_t *notice;
+ struct { double value; unsigned color; } drawn[N57_SIGNALS]; /* what the numbers show; color 0: nothing yet */
+ struct { lv_obj_t *value,*unit; int x; } tail[10]; unsigned tails; /* units that follow their number */
+ lv_obj_t *tyre[4][2]; /* pressure or temperature, and the line below */
+ lv_obj_t *puff[3]; /* what leaves the exhaust while the filter cleans itself */
  lv_obj_t *screen,*status,*values[N57_SIGNALS],*gauge[2],*chart,*detail,*fps;
  lv_meter_indicator_t *needle[2];
  unsigned gauge_id[2];int dial_min[2],dial_max[2];float dial_scale[2]; /* signal and range of each dial */

@@ -59,7 +59,8 @@ N57/1 A <id>
   changes, so estimated power is always computed from one acquisition.
 - `POS` and `SPEED` go to the collector only while the CSV log is on. The log writes them while they are under 5 s old.
 - A page of the user is announced as the Engine page, with the mask of its own signals.
-- Snapshots use a persistent cursor and repair values, metadata and results after a full queue.
+- A value is sent when it is new, and everything again once a second, which repairs what was lost. A persistent cursor goes on where
+  the queue was full.
 - Commands are retried until `A` (ACK) and de-duplicated by id, so side effects such as export are not
   repeated. The visible page is re-announced periodically.
 
@@ -93,15 +94,31 @@ The app draws on the LVGL display of CFW, which has the size of the CIC overlay 
   are updated at the same rate. The frame rate reached on the CIC is in the `perf:` log line.
 - **Direct mode**: LVGL draws straight into the frame that CFW presents, without an intermediate buffer or copy.
 - **Partial repaint**: pages are rebuilt only when their content changes (page, layout, units, language,
-  ECU). Values, needles, shift lights and bars repaint only their own area.
+  ECU). A bar repaints the strip between its old end and the new one, a needle its visible part and only when it moves by a degree, and a number
+  its own width. `tests/test_ui.c` compares the result with the whole page painted anew, pixel by pixel.
 - **Gliding needles and bars**: needles, bars and shift lights cross to each new sample at a steady speed, in
   100 to 450 ms. When the average frame takes longer than 40 ms they jump to each sample, and glide again below 25 ms.
 - **Flat fills**: panels use solid colours; captions, values and accents are plain text and rectangles.
 - Every five seconds the app logs `perf: fps draw max kpx easing` to the CFW plugin log.
 
-The Live page has five layouts (`N57_LAYOUTS`): gauges, digital, bars, minimal and the 0-100 timer. Up/down on the
+The Live page has five layouts (`N57_LAYOUTS`): gauges, digital, bars, minimal and the overview. Up/down on the
 Live page or the Settings row switch them; the choice is stored in `settings.ini` (version 5). `n57_drive_signals()` picks up to six
-signals the engine has, for the layouts and for the reads.
+signals the engine has, for the layouts and for the reads, and `n57_overview()` the ones of the overview.
+
+`n57_warnings()` decides what the Live tab warns of, `src/notice.h` draws it. The car of the overview is `src/car_art.h`, made by
+`tools/car_art.py`: one drawing with four sets of colours (warm, cold, hot, DPF at work).
+
+## Tyres
+
+While the Live tab is in front, the view sends `N57/1 TYRES` and the collector puts one request to the tyre unit (address `20`) between
+those for the engine. All of them are read-only (`src/tyres.c`): `21 30` to `21 33` or `21 10` to `21 14` on the E series, `22 DC D5` to `DC D8` on
+the F series. A round takes place every 10 s. After four requests without an answer the unit is left alone until the engine is
+identified anew.
+
+## Tests
+
+`N57Model.view_at` is the page in front of the Monitor tab: the Tests page, the acceleration times, the engine check or the pull recorder. `src/timer.c` measures the
+two runs from the speed of the CIC (`CICFW_DATA_SPEED`), and only while its page is open. The times are in `times.txt` and `times-mph.txt`.
 
 ## Screens of the user
 

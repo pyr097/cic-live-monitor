@@ -83,11 +83,6 @@ static void slant_draw(lv_event_t *event)
   slant_box(ctx,left+1,mark-2,right-1,mark-2,255-fy);slant_box(ctx,left+1,mark+2,right-1,mark+2,fy);
   slant_box(ctx,left,mark-1,left,mark+1,255-fx);slant_box(ctx,right,mark-1,right,mark+1,fx);}
 }
-static const char *slant_name(unsigned id)
-{
- return id==N57_TORQUE?(spanish?"Par motor":"Torque"):id==N57_POWER?(spanish?"Potencia":"Power"):
-  id==N57_BOOST?(spanish?"Turbo":"Boost"):n57_definition[id].name;
-}
 static void drive_slant(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count)
 {
  static const unsigned first[]={N57_TORQUE,N57_POWER,N57_BOOST,N57_OIL,N57_COOLANT,N57_RPM};
@@ -111,7 +106,7 @@ static void drive_slant(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned 
   lv_obj_set_pos(s->box,foot-SLANT_LEFT(bw),50);lv_obj_set_size(s->box,SLANT_WIDTH(bw),SLANT_ALL);
   lv_obj_clear_flag(s->box,LV_OBJ_FLAG_SCROLLABLE);
   lv_obj_add_event_cb(s->box,slant_draw,LV_EVENT_DRAW_MAIN,s);
-  caps(label(u->screen,slant_name(id),x,312,pitch-(wide?80:24),&lv_font_montserrat_14,CAPTION));
+  caps(label(u->screen,live_name(id),x,312,pitch-(wide?80:24),&lv_font_montserrat_14,CAPTION));
   u->values[id]=label(u->screen,"--",x-1,328,wide?170:112,f,TEXT);u->value_fonts[id]=f;
   s->unit=label(u->screen,n57_display_unit(m,id),x+80,wide?346:340,pitch/3,wide?&lv_font_montserrat_20:&lv_font_montserrat_14,TEXT);
   if(id==N57_POWER || id==N57_TORQUE)
@@ -120,14 +115,14 @@ static void drive_slant(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned 
  u->slants=bars;
  /* The rest at the top right, the coolant outermost as on the Sport page. */
  if(n==bars+2 && order[bars]==N57_COOLANT){order[bars]=order[bars+1];order[bars+1]=N57_COOLANT;}
- for(;i<n && i<bars+2;i++)sport_corner(u,order[i],(int)(i-bars));
+ for(;i<n && i<bars+2;i++)corner_signal(u,order[i],(int)(i-bars));
 }
 /* Called on every update, after the numbers. */
 static void slant_update(N57Ui *u,const N57Model *m,uint32_t now)
 {
  unsigned i;
  for(i=0;i<u->slants;i++){
-  N57Slant *s=&u->slant[i];int valid=n57_valid(m,s->id,now),pos=-1,cold=s->id==N57_OIL && oil_cold(m,now);float target=0;lv_point_t size;char digits[24];
+  N57Slant *s=&u->slant[i];int valid=n57_valid(m,s->id,now),pos=-1,cold=n57_cold(m,s->id,now);float target=0;lv_point_t size;char digits[24];
   if(valid){
    target=((float)n57_display_value(m,s->id)-s->min)/(s->max-s->min);
    target=target<0?0:(target>1?1:target);

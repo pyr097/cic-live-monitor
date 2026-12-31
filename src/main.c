@@ -69,13 +69,13 @@ static void dpf_save(void)
 static const char *times_file(void){return timer.mph?"times-mph.txt":TIMES_FILE;}
 static void times_save(void)
 {
- char text[128];int n=n57_timer_write(&timer,text,sizeof text);
+ char text[N57_TIMES_BYTES];int n=n57_timer_write(&timer,text,sizeof text);
  if(n<0 || cfw_file_write(CFW_DATA,times_file(),text,(uint32_t)n))cfw_log("times not saved");
 }
-/* Best times of 0-100 km/h and, with miles, of 0-60 mph: each in its own file. */
+/* The times in km/h and, with miles, in mph: each in its own file. */
 static void times_mode(void)
 {
- static int was=-1;char text[128];long n;
+ static int was=-1;char text[N57_TIMES_BYTES];long n;
  int mph=!strcmp(n57_display_unit(&model,N57_REGEN_DISTANCE),"mi");
  if(mph==was)return;
  was=mph;n57_timer_mode(&timer,(unsigned)mph);
@@ -114,14 +114,14 @@ static void language_load(N57Model *m)
  if(cfw_file_read(CFW_DATA,LANGUAGE_FILE,0,&choice,1)!=1 || choice>=N57_LANGS)choice=0;
  m->lang_choice=choice;apply_language();
 }
-/* A fresh model: nothing is known about the car. The screens of the user and the language stay. */
+/* A fresh model: nothing is known about the engine. What the CIC told, the screens of the user and the language stay. */
 static void reset(void)
 {
- unsigned serial=model.screens_serial,spanish=model.spanish,car=model.car_units;char note[sizeof model.screens_note];
+ unsigned serial=model.screens_serial,spanish=model.spanish,car=model.car_units;char note[sizeof model.screens_note];N57Place place=model.place;
  strcpy(note,model.screens_note);
  n57_init(&model,0);memset(&client,0,sizeof client);loaded=0;
  model.screens=&screens;model.screens_serial=serial;strcpy(model.screens_note,note);
- model.available=0;model.spanish=spanish;model.car_units=car;
+ model.available=0;model.spanish=spanish;model.car_units=car;model.place=place;
 }
 static void begin(void)
 {
@@ -173,10 +173,10 @@ static void ask(uint32_t now)
  N57Mask need=shown?n57_needed(m):0;
  if(page>=N57_PAGES)page=N57_ENGINE;
  if(loaded)need|=n57_watch_mask(m);
- if(shown && m->view_at==2)page=N57_ENGINE; /* rail pressure as often as on the Monitor tab */
  if(page!=sent_page || (uint32_t)(now-page_ms)>=PAGE_MS){
   snprintf(packet,sizeof packet,"N57/1 PAGE %u %llx %u",page,need,m->secondary);
   if(!n57_link_send(N57_TO_COLLECTOR,packet)){page_ms=now;sent_page=page;}
+  if(shown && m->page==N57_DRIVE)n57_link_send(N57_TO_COLLECTOR,"N57/1 TYRES");
  }
  if(client.pending.id && (uint32_t)(now-client.pending.sent)>=250u &&
     !n57_link_send(N57_TO_COLLECTOR,client.pending.packet))client.pending.sent=now;
@@ -338,17 +338,21 @@ static int start(void)
  return 0;
 }
 static void stop(void){stop_reading();}
-/* The check and the recorder run only while their screen is in front. */
+/* The times, the check and the recorder run only while their screen is in front. */
+static int timing(void){return shown && model.page==N57_ENGINE && model.view_at==N57_VIEW_TIMES;}
 static void measure(uint32_t now)
 {
  const N57Model *m=&model;
- double speed=timer.state!=N57_TIMER_NO_SPEED && (uint32_t)(now-timer.at)<5000u?(double)timer.speed:-1.0;
+ double speed=n57_speed(m,now);
  n57_check_coolant(&check,m,now);
- if(shown && m->view_at==1 && m->page==N57_ENGINE){
+ if(shown && m->view_at==N57_VIEW_CHECK && m->page==N57_ENGINE){
   if(n57_check_feed(&check,m,speed,now,cfw_unix_time()))check_save();
  }else n57_check_cancel(&check);
- if(shown && m->view_at==2 && m->page==N57_CHARTS)n57_pull_feed(&pull,m,now);
+ if(shown && m->view_at==N57_VIEW_PULL && m->page==N57_ENGINE)n57_pull_feed(&pull,m,now);
  else n57_pull_cancel(&pull);
+ if(!timing()){if(timer.state!=N57_TIMER_NO_SPEED)n57_timer_pause(&timer);}
+ else if(timer.state==N57_TIMER_NO_SPEED){if(speed>=0 && speed<=0.5)n57_timer_feed(&timer,speed,now);} /* it stood still before the page opened */
+ else n57_timer_tick(&timer,now);
 }
 /* Pop-ups only while the monitor is not in front: its own screen covers the line of the car. */
 static void look(uint32_t now)
@@ -386,7 +390,7 @@ static void tick(uint32_t elapsed)
  if(held && !running && !faults_busy()){if(shown)resume();else held=0;}
  if(shown)draw(now,elapsed);
 }
-/* Position and speed of the car: for the CSV log, the speed also for the acceleration times; and the units set in the car. */
+/* Position and speed of the car: for the CSV log, the speed also for the screen; and the units set in the car. */
 static void data(uint32_t id,const uint8_t *bytes,unsigned size)
 {
  static int told,told_units;char packet[N57_WIRE_MAX];int32_t lat,lon;double speed;
@@ -411,7 +415,12 @@ static void data(uint32_t id,const uint8_t *bytes,unsigned size)
   }
   if(bad)return;
   times_mode();
-  {unsigned before=timer.serial;n57_timer_feed(&timer,speed,cfw_time_ms());if(timer.serial!=before)times_save();}
+  model.place.speed=speed;model.place.speed_stamp=cfw_time_ms();model.place.speed_known=1;
+  if(timing()){
+   unsigned before=timer.done;
+   n57_timer_feed(&timer,speed,cfw_time_ms());
+   if(timer.done!=before)times_save();
+  }
   snprintf(packet,sizeof packet,"N57/1 SPEED %.5g",speed);
  }else return;
  if(running && model.logging)n57_link_send(N57_TO_COLLECTOR,packet);

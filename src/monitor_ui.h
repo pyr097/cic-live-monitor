@@ -12,9 +12,9 @@ static void monitor_cards(N57Ui *u,const N57Model *m,int top,int bottom)
 {
  unsigned ids[N57_PAGE_SLOTS],count=n57_page_signals(m,N57_ENGINE,ids),i;
  int w=u->width,wide=w>=1100,cols,rows,cw,ch;
- unsigned buttons=1u+(unsigned)n57_has_check(m);
+ const unsigned buttons=2;
  monitor_chip(u,m->spanish?"Editar":"Edit",150,m->mon_at==0);
- if(buttons==2)wide_chip(u,m->spanish?"Revisar motor":"Engine check",264,190,m->mon_at==1);
+ wide_chip(u,m->spanish?"Pruebas":"Tests",264,130,m->mon_at==1);
  if(!count)return;
  cols=count<=3?(int)count:count<=8?4:(wide?5:4);rows=((int)count+cols-1)/cols;
  cw=(w-40)/cols;ch=(bottom-top)/rows;
@@ -40,8 +40,8 @@ static void monitor_editor(N57Ui *u,const N57Model *m,int top,int bottom)
  monitor_chip(u,m->spanish?"Original":"Reset",322,m->edit_at==1);
  o=label(u->screen,m->edit_held?(m->spanish?"Girar: mover   Pulsar: soltar":"Turn: move   Press: drop"):
     (m->spanish?"Pulsar: coger   Atras: guardar":"Press: pick up   Back: save"),
-    w-(wide?360:300),13,wide?340:288,&lv_font_montserrat_14,TEXT);
- lv_obj_set_style_text_align(o,LV_TEXT_ALIGN_RIGHT,0);
+    w-(wide?364:312),13,wide?340:288,&n57_font_16,TEXT);
+ top_right(o);
  if(!rows)return;
  ch=(bottom-top)/rows;if(ch>56)ch=56;
  for(i=0;i<m->arr_n;i++){

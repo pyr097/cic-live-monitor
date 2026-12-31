@@ -21,7 +21,11 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
  case 4:case 5:case 6:
   *name=i==4?say(m,"Coolant","Refrigerante"):i==5?say(m,"Oil","Aceite"):"Turbo";
   if(i==6 && !m->spanish)*name="Boost";
-  if(m->limits[i-4]<=0)return say(m,"Off","No");
+  if(m->limits[i-4]<=0){
+   if(i==6)return say(m,"Off","No");
+   snprintf(b,128,"%s (%.0f %s)",say(m,"Usual","Habitual"),n57_convert(m,i==4?N57_COOLANT:N57_OIL,i==4?N57_MAX_COOLANT:N57_MAX_OIL),n57_display_unit(m,N57_OIL));
+   return b;
+  }
   {static const unsigned of[]={N57_COOLANT,N57_OIL,N57_BOOST};unsigned id=of[i-4];
    const char *unit=n57_display_unit(m,id);
    snprintf(b,128,"%.1f %s",n57_convert(m,id,m->limits[i-4]),unit);}
@@ -33,7 +37,7 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
   *name=say(m,"Layout","Presentacion");
   switch(m->layout%N57_LAYOUTS){
   case 0:return say(m,"Gauges","Relojes");case 1:return say(m,"Digital","Digital");case 2:return say(m,"Bars","Barras");
-  case 3:return say(m,"Minimal","Minima");default:return in_miles(m)?"0-60":"0-100";}
+  case 3:return say(m,"Minimal","Minima");default:return say(m,"Overview","Resumen");}
  case 9:*name=say(m,"Import screens from USB","Importar pantallas del USB");return m->screens_note[0]?m->screens_note:NULL;
  case 10:*name=say(m,"Back to the standard screens","Volver a las pantallas de serie");return NULL;
  case 11:*name=say(m,"Language","Idioma");return languages[m->lang_choice%N57_LANGS];
@@ -41,7 +45,7 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
  case 13:*name=say(m,"Coolant or oil too hot","Refrigerante o aceite muy caliente");*on=!!(m->popups&N57_POP_WARN);return NULL;
  case 14:*name=say(m,"Engine oil warm","Aceite del motor caliente");*on=!!(m->popups&N57_POP_WARM);return NULL;
  default:*name=say(m,"Units","Unidades");
-  return m->units==N57_UNITS_US?"F, psi, mi":m->units==N57_UNITS_METRIC?"C, bar, km":say(m,"As set in the car","Las del coche");
+  return m->units==N57_UNITS_US?"\xc2\xb0""F, psi, mi":m->units==N57_UNITS_METRIC?"\xc2\xb0""C, bar, km":say(m,"As set in the car","Las del coche");
  }
 }
 static void settings_page(N57Ui *u,const N57Model *m,int top,int bottom)
