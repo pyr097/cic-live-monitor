@@ -11,6 +11,9 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 
 ![Live tab, Gauges layout](docs/images/drive-gauges.png)
 
+> [!TIP]
+> **Recommended way to install:** [BMW CIC USB Suite](https://github.com/pyr097/bmw-cic-usb-suite), a Windows app that makes the USB stick for you. [How](#recommended-bmw-cic-usb-suite)
+
 **More for your CIC:** xDrive control, Android Auto and CarPlay, [see below](#more-for-your-cic).
 
 ## What's new:
@@ -396,6 +399,23 @@ Values 34 and 35 are read only while logging and never appear on screen. Pressur
 Needs [CFW](https://github.com/pyr097/cic-plugin-framework) 0.12.0 or later and `REMOTE_HMI` active. **Start with the CIC** needs
 the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
 
+### Recommended: BMW CIC USB Suite
+
+[BMW CIC USB Suite](https://github.com/pyr097/bmw-cic-usb-suite) is a free app for Windows 10 and 11 that makes the stick for you, always with the latest
+version. Nothing to extract, and nothing to install on the PC.
+
+[![USB Suite: CFW with Live Monitor and xDrive](https://raw.githubusercontent.com/pyr097/bmw-cic-usb-suite/main/docs/images/install.png)](https://github.com/pyr097/bmw-cic-usb-suite)
+
+1. **[Download BMW-CIC-USB-Suite.exe](https://github.com/pyr097/bmw-cic-usb-suite/releases/latest/download/BMW-CIC-USB-Suite.exe)** and open it. If Windows says it protected your PC, press
+   **More info > Run anyway**: the app is not signed.
+2. Choose **CFW + Plugins** and leave **Live Monitor** on. CFW is always included. Turn **xDrive** off if your car does not have it.
+3. Insert a USB stick, tick the red box and press **Erase and make stick**. **Everything on the stick is erased.**
+4. With the CIC fully started, insert the stick and leave it in until the CIC restarts by itself. Then open **Vehicle information > Live Monitor**.
+
+To remove only Live Monitor, use **Settings > CFW** in the car. The **Uninstall** tab of the app removes CFW with all its apps.
+
+### By hand, with the ZIP
+
 1. Install CFW first, if the car does not have it yet: follow the steps of
    [CFW](https://github.com/pyr097/cic-plugin-framework).
 2. Extract the ZIP of the [latest release](https://github.com/pyr097/cic-live-monitor/releases/latest) to the root of a FAT32 USB stick and insert it with the CIC running.
@@ -404,6 +424,8 @@ the [CFW fork](https://github.com/pyr097/cic-plugin-framework).
    An earlier version of this fork or of the original is **updated automatically** to 0.9.7.1 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
+
+### Good to know
 
 After leaving with Back, the entry shows one row, **Live Monitor**. Press it to open the monitor again.
 
