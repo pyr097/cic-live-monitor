@@ -71,9 +71,9 @@ emulator guarantees them. The first car check is done parked; driving checks nee
 
 ## Engine check and pull recorder
 
-Host only: `tests/test_check.c` (logic) and `tests/test_ui.c` (screens at 800 and 1280 pixels, simulated values). Not tried in
-a car. The limits of the engine check are general guide values, not checked against BMW data, and the rate at which a car
-delivers the values of the pull recorder is unknown.
+Host: `tests/test_check.c` (logic) and `tests/test_ui.c` (screens at 800 and 1280 pixels, simulated values). Also tried in
+a car with the N57. The limits of the engine check are general guide values, not checked against BMW data, and the rate at which a car
+delivers the values of the pull recorder has not been measured.
 
 ## Known open points
 
