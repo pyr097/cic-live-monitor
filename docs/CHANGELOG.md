@@ -2,7 +2,7 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
-## Next release
+## 0.9.7 Release 4 (0.9.7.4)
 
 **New**
 
