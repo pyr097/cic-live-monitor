@@ -5,9 +5,11 @@
 #define N57_VERSION "0.9.7.3"
 #define N57_HISTORY 301
 #define N57_PAGES 6
-#define N57_LAYOUTS 4 /* Driving page: gauges, digital, bars, overview */
+#define N57_LAYOUTS 6 /* Driving page: gauges, digital, bars, overview, G series, Sport */
 #define N57_OVERVIEW 3
-#define N57_SETTINGS_ITEMS 16 /* 12, 13, 14: the pop-ups; 15: units */
+#define N57_GSERIES 4
+#define N57_SPORT 5
+#define N57_SETTINGS_ITEMS 17 /* 12, 13, 14: the pop-ups; 15: units; 16: the Sport layout by the lever */
 /* The order on the screen: five sections. */
 #define N57_SETTINGS_SECTIONS 5
 extern const unsigned char n57_settings_order[N57_SETTINGS_ITEMS];
@@ -86,6 +88,16 @@ typedef struct { double value[3]; unsigned valid; uint32_t stamp; } N57Point;
 #define N57_TYRE_TEMP 2u
 #define N57_TYRE_MS 60000u /* older ones are not shown */
 typedef struct { float bar,temp; unsigned has; uint32_t stamp; float target; /* bar, what the car was set to; 0 = not known */ } N57Tyre;
+/* The automatic gearbox. Its unit is only asked while the Live tab is in front. */
+enum { N57_GEAR_NONE, N57_GEAR_D, N57_GEAR_S, N57_GEAR_M };
+typedef struct {
+ unsigned known,place;   /* place: 'P', 'R', 'N', 'D' or 0 */
+ unsigned gear,mode;     /* 1 to 8 in D, or 0; N57_GEAR_* */
+ unsigned sport;         /* the lever is at D/S or M, or the Sport button is on */
+ unsigned converter;     /* 0 open, 1 regulating, 2 locked, 3 not known */
+ unsigned has_oil;float oil;uint32_t stamp; /* C */
+} N57Gear;
+#define N57_GEAR_MS 4000u /* older ones are not shown */
 /* What was learned about an engine while it ran, kept for each engine ECU: the tops of the power and torque scales follow
  * the highest values, and some values are only there in a part of the engines with the same ECU. */
 #define N57_ENGINES 6u
@@ -138,6 +150,9 @@ typedef struct {
  const struct N57Dpf *dpf;const struct N57Timer *timer; /* or NULL */
  unsigned view_at,view_button; /* N57_VIEW_*; the highlighted button or card */
  N57Tyre tyre[N57_TYRES];
+ N57Gear gear;
+ unsigned by_lever;              /* the lever brings the Sport layout */
+ unsigned layout_back,sport_was; /* the layout to return to, plus 1; what the lever said the last time */
  const struct N57Check *check;const struct N57Pull *pull; /* or NULL */
  N57Engine engine[N57_ENGINES];unsigned engines; /* the latest one first */
  struct {double value[3];uint32_t stamp;unsigned count;} above[3]; /* power, torque, boost: samples in a row */
@@ -172,6 +187,13 @@ N57Mask n57_known(const N57Model *m,N57Mask mask);
 int n57_top_rpm(const N57Model *m,int dial);
 /* Top of the scale of power or torque, in the unit on screen: 300 hp and 600 Nm, more once the engine gave more. */
 int n57_top(const N57Model *m,unsigned id);
+/* The gearbox has answered lately. */
+int n57_geared(const N57Model *m,uint32_t now);
+/* Sport layout when the lever goes to D/S, and back. Only on the Live tab; a layout chosen by hand stays until the lever
+ * moves again. */
+void n57_follow_gear(N57Model *m,uint32_t now);
+/* The layout that was chosen, without the one the lever brought. */
+unsigned n57_chosen_layout(const N57Model *m);
 /* Whether any tyre has a value, and whether one has too little pressure. */
 int n57_tyres(const N57Model *m,uint32_t now);
 int n57_tyre_low(const N57Model *m,unsigned which,uint32_t now);

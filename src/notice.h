@@ -17,7 +17,7 @@ static const char *warning_text(const N57Model *m,unsigned one)
 static void notice_update(N57Ui *u,const N57Model *m)
 {
  static const lv_font_t *const font[]={&lv_font_montserrat_20,&n57_font_16,&lv_font_montserrat_14};
- char b[128];unsigned rest=u->warnings,first=rest&(0u-rest),more=0,f,color;int most=(u->width>=1100?560:360)-40;lv_point_t size;lv_obj_t *o;
+ char b[128];unsigned rest=u->warnings,first=rest&(0u-rest),more=0,f,color;int most=(u->width>=1100?u->wings?330:560:u->wings?230:360)-40;lv_point_t size;lv_obj_t *o;
  if(u->warnings==u->noticed)return;
  u->noticed=u->warnings;
  if(u->notice){lv_obj_del(u->notice);u->notice=NULL;}
@@ -30,7 +30,11 @@ static void notice_update(N57Ui *u,const N57Model *m)
   if(size.x<=most || f==2)break;
  }
  if(size.x>most)size.x=(lv_coord_t)most;
- u->notice=panel(u->screen,24,6,size.x+40,34);lv_obj_set_style_border_color(u->notice,lv_color_hex(color),0);
+ /* The dials reach to the top: there it stands between them, above the tabs. */
+ {int low=u->layout==N57_SPORT || u->wings,x=low?(u->width-size.x-40)/2:24;
+  u->notice=panel(u->screen,x,low?PAGE_BOTTOM(u->height)-32:6,size.x+40,34);}
+ if(u->wings || u->layout==N57_SPORT)art(u->notice);
+ lv_obj_set_style_border_color(u->notice,lv_color_hex(color),0);
  o=bar(u->notice,0,0,6,32,color);lv_obj_set_style_radius(o,0,0);
  raw_label(u->notice,b,22,(32-font[f]->line_height)/2+1,size.x+2,font[f],color);
 }

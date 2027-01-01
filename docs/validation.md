@@ -9,7 +9,7 @@ Published profiles use `verified 1`. Built-ins require a matching ECU selector. 
 
 The host suite selects 88 profiles across 193 ECU identifiers and checks the address,
 protocol and signal masks. The LVGL host test draws the Driving page of every profile in
-its four layouts at 800 and 1280 pixels. Both SH4 packages include the same live-data definitions.
+its six layouts at 800 and 1280 pixels. Both SH4 packages include the same live-data definitions.
 
 To rebuild the catalog, prepare the pinned EdiabasLib reference and place the
 BMW Diagnostics checkout next to this repository. The generator reads local PRGs
@@ -48,6 +48,9 @@ checks). Neither proves behaviour in a vehicle.
 | Refused, unanswered, missed and late replies: session kept, values never mixed, reason in the CSV | pass | n/a |
 | Several values per request: `2C F0`, `F303` and `2C 10`, smaller groups when refused | pass | n/a |
 | LVGL pages at 1280x480 and 800x480 | pass | n/a |
+| G series and Sport, with and without a gearbox, for every engine in nine languages at 800 and 1280; drawing code with ASan and UBSan | pass | n/a |
+| Gearbox: requests and answers of GS19B, GS19D and F series (synthetic, from BMW's files), lost answers, no gearbox | pass | n/a |
+| Layout follows the lever, only on the Live tab, a choice by hand stays, never saved as the chosen layout | pass | n/a |
 | Every Live layout, Monitor and DPF after a simulated drive equal to the page painted anew, pixel by pixel | pass | n/a |
 | Power and torque scales: growth, wrong single values, units, file, same end on every layout and own page | pass | n/a |
 | No oil pressure sensor, N53 or N54, cylinders counted, friction taken off the torque (simulated cars) | pass | n/a |

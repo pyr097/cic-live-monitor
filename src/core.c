@@ -39,7 +39,7 @@ void n57_init(N57Model *m, int demo)
 #endif
  memset(m,0,sizeof *m);
  m->available=(N57_BIT(N57_CARDS)-1u)&~N57_PETROL_MASK&~N57_EXPORT_MASK&~N57_BIT(N57_OIL_BAR); /* the demo is an N57 diesel */
- m->demo=demo!=0; m->power=N57_POWER_KW; m->popups=7;
+ m->demo=demo!=0; m->power=N57_POWER_KW; m->popups=7;m->by_lever=1;
  m->favorites[0]=N57_RPM; m->favorites[1]=N57_BOOST; m->favorites[2]=N57_OIL;
  strcpy(m->status,demo?"DEMO - sin conexion al vehiculo":"ECU sin identificar");
  strcpy(m->identity,demo?"N57 3.0 / datos simulados":"Sin identificacion verificada");
@@ -107,6 +107,8 @@ void n57_demo(N57Model *m,uint32_t now)
 {
  unsigned i; double load=0.5+0.5*sin((double)(now%30000u)/4774.65);
  if(!m->demo) return;
+ m->gear.known=m->gear.sport=m->gear.has_oil=1;m->gear.place='D';m->gear.mode=N57_GEAR_S;m->gear.gear=2u+(unsigned)(load*3.9);
+ m->gear.converter=load>0.3?2u:1u;m->gear.oil=(float)(86+4*load);m->gear.stamp=now;
  for(i=0;i<N57_SIGNALS;i++) {
   double v=0;
   switch(i) {
@@ -172,16 +174,16 @@ unsigned n57_first_page(const N57Model *m)
 unsigned n57_setting_visible(const N57Model *m,unsigned index)
 {
  static const unsigned alert[]={N57_COOLANT,N57_OIL,N57_BOOST};
- if((index>=7 && index<=9) || index==11 || index==13 || index==15)return 1;
+ if((index>=7 && index<=9) || index==11 || index==13 || index==15 || index==16)return 1;
  if(index==12)return !m->available || !!(m->available & N57_BIT(N57_REGEN));
  if(index==14)return !m->available || !!(m->available & N57_BIT(N57_OIL));
  if(index==10)return m->screens && (m->screens->pages || m->screens->lists);
  if(index==0)return !!(m->available & N57_BIT(N57_POWER));
  return index<4 || (index<7 && (m->available & N57_BIT(alert[index-4])));
 }
-const unsigned char n57_settings_group[N57_SETTINGS_SECTIONS]={4,3,3,3,3};
+const unsigned char n57_settings_group[N57_SETTINGS_SECTIONS]={5,3,3,3,3};
 const unsigned char n57_settings_order[N57_SETTINGS_ITEMS]={
- 0,15,8,11, /* display: power, units, layout, language */
+ 0,15,8,16,11, /* display: power, units, layout, Sport by the lever, language */
  12,14,13, /* pop-ups: filter, warm oil, too hot */
  4,5,6,    /* warning limits: coolant, oil, boost */
  1,2,3,    /* logging: CSV, export, peaks */
@@ -344,7 +346,8 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
  if(key==8) {
   if(m->page==N57_SETTINGS) {
    if(m->selected==7)m->secondary=!m->secondary;
-   else if(m->selected==8)m->layout=(m->layout+1u)%N57_LAYOUTS;
+   else if(m->selected==8){m->layout=(n57_chosen_layout(m)+1u)%N57_LAYOUTS;m->layout_back=0;}
+   else if(m->selected==16)m->by_lever=!m->by_lever;
    else if(m->selected==0)m->power=(m->power+1u)%N57_POWER_UNITS;
    else if(m->selected==15)m->units=(m->units+1u)%N57_UNITS_MODES;
    else if(m->selected==1)return N57_CMD_LOG;
@@ -368,7 +371,7 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
   m->limits[at]=next;
  }else if(m->page==N57_DRIVE && !m->detail && (key==9 || key==10)) {
   /* Driving page: up/down switch the presentation */
-  m->layout=(m->layout+(key==10?1u:N57_LAYOUTS-1u))%N57_LAYOUTS;
+  m->layout=(m->layout+(key==10?1u:N57_LAYOUTS-1u))%N57_LAYOUTS;m->layout_back=0;
  }else if(key==9 || key==10) {
   count=(unsigned)N57_SIGNALS;
   if(m->page==N57_SETTINGS)m->selected=next_setting(m,m->selected,key==10);
@@ -432,6 +435,21 @@ void n57_overview(const N57Model *m,N57Overview *o)
  for(i=0;i<4;i++)if(o->corner[i]==END)o->corner[i]=take(&left,any);
 }
 #undef END
+int n57_geared(const N57Model *m,uint32_t now){return m->gear.known && (uint32_t)(now-m->gear.stamp)<N57_GEAR_MS;}
+unsigned n57_chosen_layout(const N57Model *m){return m->layout_back?m->layout_back-1u:m->layout;}
+void n57_follow_gear(N57Model *m,uint32_t now)
+{
+ int fresh=n57_geared(m,now);unsigned sport;
+ if(!m->by_lever){if(m->layout_back){m->layout=m->layout_back-1u;m->layout_back=0;}m->sport_was=0;return;}
+ if(m->page!=N57_DRIVE || m->detail)return;
+ /* A few lost answers change nothing; a gearbox that went to sleep is no longer at D/S. */
+ if(!fresh && m->gear.known && (uint32_t)(now-m->gear.stamp)<4u*N57_GEAR_MS)return;
+ sport=fresh && m->gear.sport;
+ if(sport==m->sport_was)return;
+ m->sport_was=sport;
+ if(sport){if(m->layout!=N57_SPORT){m->layout_back=m->layout+1u;m->layout=N57_SPORT;}}
+ else if(m->layout_back){m->layout=m->layout_back-1u;m->layout_back=0;}
+}
 static int tyre_fresh(const N57Model *m,unsigned i,uint32_t now){return m->tyre[i].has && (uint32_t)(now-m->tyre[i].stamp)<N57_TYRE_MS;}
 int n57_tyres(const N57Model *m,uint32_t now)
 {

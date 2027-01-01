@@ -114,12 +114,29 @@ The app draws on the LVGL display of CFW, which has the size of the CIC overlay 
 - **Flat fills**: panels use solid colours; captions, values and accents are plain text and rectangles.
 - Every five seconds the app logs `perf: fps draw max kpx easing` to the CFW plugin log.
 
-The Live page has four layouts (`N57_LAYOUTS`): gauges, digital, bars and the overview. Up/down on the
-Live page or the Settings row switch them; the choice is stored in `settings.ini` (version 5). `n57_drive_signals()` picks up to six
+The Live page has six layouts (`N57_LAYOUTS`): gauges, digital, bars, the overview, G series and Sport. Up/down on the
+Live page or the Settings row switch them; the choice is stored in `settings.ini` (version 6). `n57_drive_signals()` picks up to six
 signals the engine has, for the layouts and for the reads, and `n57_overview()` the ones of the overview.
 
 `n57_warnings()` decides what the Live tab warns of, `src/notice.h` draws it. The car of the overview is `src/car_art.h`, made by
 `tools/car_art.py`: one drawing with four sets of colours (warm, cold, hot, DPF at work).
+
+The round dials (`src/sport.h`) and the angular scales (`src/gseries.h`) are not LVGL meters. For each pixel of a scale its place on it is
+worked out once; drawing copies the picture in strips of 16 rows and lights what is behind the needle, and a needle repaints only the part of the
+scale beside it. Both share one block of memory, because only one of these layouts is on the screen.
+
+## Gearbox
+
+While the Live tab is in front, and the Sport layout is either shown or switched by the lever, the view sends `N57/1 GEARBOX 0` or `1` (`1`: the gear is on
+the screen) and the collector puts requests to the gearbox unit (address `18`) between those for the engine, for at most about a quarter of the
+time. All of them are read-only (`src/gear.c`). `1A 80` tells the unit by its diagnosis index:
+
+- GS19D (`0204`) and GS19B (`0202`): `21 17` lever, `21 18` position, `21 19` shift program, `21 0A` gear, `21 0B` converter, `21 01` oil, `21 16` buttons.
+- F series (`22 F1 50` starting with `0F 14`): `22 DA 27` lever, `22 DA 2E` gear, `22 DA 12` oil, as found by the Gearbox Monitor of robfenlon.
+- Any other unit is left alone, and after four requests without an answer too, until the engine is identified anew.
+
+D/S: with GS19D the lever says so (`1F`, `20`, `21`); in D a sport program alone does not count, because the gearbox may choose one itself. With GS19B the shift program (`02`, `03`)
+decides, once it was read twice. `n57_follow_gear()` changes the layout and keeps the chosen one in `layout_back`; only that one is saved.
 
 ## Tyres
 

@@ -18,6 +18,10 @@ typedef struct {
  lv_obj_t *box,*unit;unsigned id;int width,pos,cold,unit_x;
  float min,max,from,to,shown;uint32_t at,ms,stamp,gap; /* the glide, 0..1 of the bar; gap: between the last two samples */
 } N57Slant;
+/* A number of a scale: where on it, and the middle of its line. */
+typedef struct { lv_obj_t *label; int at,near,y; } N57Mark;
+/* A value and its unit, centred together. */
+typedef struct { lv_obj_t *value,*unit; const lv_font_t *font; int cx,most,shown; } N57Pair;
 typedef struct {
  lv_obj_t *speed; /* of the car, at the top right */
  lv_obj_t *run_time,*run_unit,*run_speed,*run_bar,*run_note[2],*run_every; /* acceleration times */
@@ -38,9 +42,14 @@ typedef struct {
  lv_obj_t *seg[24]; /* RPM shift lights */
  unsigned seg_count,seg_lit;
  N57Glide bar_glide[N57_SIGNALS],seg_glide;
- unsigned sport; /* the Driving gauges are the Sport dials */
+ unsigned sport; /* round dials: the Gauges and the Sport layout */
+ unsigned wings; /* the scales of the G series layout */
+ lv_obj_t *dial_top[2]; int dial_at[2],dial_peak[2],dial_red[2]; unsigned dial_steps[2]; /* places on the scale, -1: none */
+ N57Mark mark[2][12]; unsigned marks[2]; const lv_font_t *mark_font[2];
+ N57Pair pair[6]; unsigned pairs;
+ lv_obj_t *gear_label,*gear_mode,*gear_oil,*lamp,*sweep; int gear_y; uint32_t sweep_at; unsigned layout;
  N57Slant slant[4];unsigned slants; /* the bars of the Bars layout */
- lv_obj_t *peak[2]; /* session peaks on the Sport dials */
+ lv_obj_t *peak[2]; /* session peaks on the round dials and in the Bars layout */
  unsigned page,detail_id;int width,height;
  unsigned long key,chart_key; /* rebuild / chart refresh only when these change */
  int needle_value[2];

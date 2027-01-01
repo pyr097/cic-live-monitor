@@ -1,27 +1,22 @@
 # Planned
 
-Ideas for later releases, with what was found in BMW's files so far. Nothing here is in the app yet.
+Ideas for later releases, with what was found in BMW's files so far. What is already in the app is marked as such.
 
-## Sport position of the gearbox
+## Gearbox
 
-- Open another layout when the lever goes to D/S, and the one before when it goes back; with a setting to turn it off, and never over
-  Settings, Faults or a test in progress.
-- Current gear and oil temperature of the gearbox as new values.
-- E series with GS19B and GS19D, gearbox at address `18`, all read-only: `21 17` lever (`05` D, `06` N, `07` R, `1F` D/S, `20` M-, `21` M+), `21 19` shift
-  program (`02` S, `03` XS, `08` Steptronic), `21 0A` gear (1 to 6, `07` R), `21 01` oil temperature. What a car answers in D/S has not been seen.
-- Still to look at: F series, dual-clutch gearboxes.
-- What was agreed: a Sport layout in black and red with the gear, a rev scale, power, torque, boost and gearbox oil; it can also be picked by hand, and a
-  change by hand holds until the next move of the lever. Edges flash at the shift point. A short red sweep when it opens.
-- Look of Sport: two round dials (power; engine speed with the gear inside), torque, boost and gearbox oil between them.
-- Normal mode: the Gauges layout gets the same round dials in its own colours, and a new layout called **G series** has two angular scales (engine speed,
-  boost) with power, torque, oil and coolant between them. The highest value stands in the gap at the bottom of the dial, between the inner and the outer circle.
-- Highest values stay visible on every layout, not only on Sport. Extra for Sport: the highest values of this sport drive when leaving it.
-- Also: M1 to M6, converter lamp, warnings for gearbox oil too hot or still cold, and a page with time in each gear, shifts, slip and highest oil
-  temperature.
-- Petrol cars with a Sport button: many engine units report it (`B_pedsport`). No such value was found for the diesels.
-- Order: mockups; a build that only records what the gearbox answers in P, R, N, D, D/S and M; the layout and the switching; the rest.
+The Sport layout, the switch by the lever, the gear, the converter and the oil temperature are in the app (see `docs/architecture.md`). Left to do:
 
-Two projects to look at when this starts:
+- Check with the log of a car what GS19B and GS19D answer in P, R, N, D, D/S and M.
+- The highest values of a drive in Sport, shown for a moment when leaving it.
+- Warnings for gearbox oil that is too hot or still cold.
+- A page with the time in each gear, shifts, slip and highest oil temperature.
+- Edges that flash at the shift point.
+- Dual-clutch gearboxes, GS19, GS19A, GS19C and GS1912, and D/S on the F series.
+- Petrol cars with a Sport button: many engine units report it (`B_pedsport`); the gearbox unit has a bit for it, which is used. No such
+  value was found for the diesels.
+- Yellow is only for the highest values on the dials of Gauges and Sport, not for other layouts.
+
+Two projects to look at:
 
 - [Gearbox Monitor](https://github.com/robfenlon/cic-gearbox-monitor) by robfenlon, for the ZF 8HP: time in each gear, count of gear changes,
   converter slip (engine minus turbine speed), highest oil temperature. Its requests (`22 DAxx` at address `18`: `DA27` lever, `DA2E` gear, `DA2A`

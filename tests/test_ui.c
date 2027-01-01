@@ -59,6 +59,7 @@ static void fits(lv_obj_t *screen){
  letters(screen);
  for(i=0;i<n;i++){
   lv_area_t a,b,x;lv_obj_t *o=lv_obj_get_child(screen,(int)i);lv_obj_get_coords(o,&a);
+  if(!(a.x1>=0 && a.y1>=0 && a.x2<(int)width && a.y2<(int)height))fprintf(stderr,"outside: %d %d %d %d %s\n",a.x1,a.y1,a.x2,a.y2,lv_obj_check_type(o,&lv_label_class)?lv_label_get_text(o):"");
   assert(a.x1>=0 && a.y1>=0 && a.x2<(int)width && a.y2<(int)height);
   if(lv_obj_check_type(o,&lv_label_class))continue; /* dial captions sit on their dial */
   if(a.y1>(int)height-50)continue; /* tabs */
@@ -110,6 +111,18 @@ static void engines_drive(lv_disp_t *display,N57Ui *ui){
     snprintf(name,sizeof name,"out/preview/partial-%s-%u-%u.ppm",e->name,l,width);image(name);
    }
   }
+  for(l=N57_GSERIES;l<N57_LAYOUTS+1u;l++){ /* Sport also with a gearbox to read */
+   unsigned lang,was=n57_language;
+   m.layout=l<N57_SPORT?l:N57_SPORT;memset(&m.gear,0,sizeof m.gear);
+   if(l==N57_LAYOUTS){m.gear.known=m.gear.sport=m.gear.has_oil=1;m.gear.place='D';m.gear.gear=6;m.gear.mode=N57_GEAR_M;m.gear.converter=2;m.gear.oil=104;m.gear.stamp=1000;}
+   for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){
+    n57_language=lang;m.spanish=lang==N57_LANG_ES;m.screens_serial++;n57_ui_update(ui,&m,1000);lv_refr_now(display);opaque();fits(ui->screen);
+    if(i%9==0 || lang==N57_LANG_EN){snprintf(name,sizeof name,"out/preview/%s-%u-%s-%u-%u.ppm",l==N57_GSERIES?"gs":l==N57_SPORT?"race":"gear",i,"l",lang,width);image(name);}
+   }
+   n57_language=was;m.spanish=0;
+   assert((ui->gear_label!=NULL)==(l==N57_LAYOUTS));
+  }
+  memset(&m.gear,0,sizeof m.gear);
   m.layout=N57_OVERVIEW;if(m.available&N57_BIT(N57_REGEN))n57_sample(&m,N57_REGEN,0,1000,N57_DIAG);
   m.layout=N57_OVERVIEW;n57_ui_update(ui,&m,1000);lv_refr_now(display);opaque();fits(ui->screen);
   {N57Overview o;N57Mask seen=0;unsigned id;n57_overview(&m,&o);all=n57_needed(&m);
@@ -191,7 +204,7 @@ int main(int argc,char **argv){
  for(page=0;page<N57_PAGES;page++){
   m.page=page;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
   assert(!strncmp(lv_label_get_text(ui.status),"DEMO",4) && lv_obj_has_flag(ui.status,LV_OBJ_FLAG_HIDDEN));assert(presents);
-  if(page==N57_DRIVE)assert(ui.sport && lv_obj_get_style_text_font(ui.values[N57_POWER],0)==&n57_text_28);
+  if(page==N57_DRIVE)assert(ui.sport && ui.dial_at[0]>0 && ui.dial_peak[1]>0);
   if(page==N57_CHARTS){
    unsigned x,y,series_pixels=0;
    assert(lv_obj_get_width(ui.chart)>500 && lv_obj_get_height(ui.chart)>100);
@@ -220,7 +233,10 @@ int main(int argc,char **argv){
    snprintf(name,sizeof name,"out/preview/drive-%s-%u.ppm",lname[l],width);image(name);
   }
   m.layout=0;assert(n57_key(&m,10,1,1)==N57_CMD_NONE && m.layout==1 && m.page==N57_DRIVE);
-  n57_key(&m,9,1,1);n57_key(&m,9,1,1);assert(m.layout==N57_OVERVIEW);m.layout=0;
+  n57_key(&m,9,1,1);n57_key(&m,9,1,1);assert(m.layout==N57_SPORT);m.layout=0;
+  for(l=N57_GSERIES;l<N57_LAYOUTS;l++){m.layout=l;n57_ui_update(&ui,&m,149000);lv_refr_now(display);assert(l==N57_SPORT?ui.sport && ui.gear_label!=NULL:ui.wings);
+   snprintf(name,sizeof name,"out/preview/drive-%s-%u.ppm",l==N57_SPORT?"sport":"gseries",width);image(name);}
+  m.layout=0;
  }
  engines_drive(display,&ui);
  {/* Petrol: the DPF slot becomes the petrol page */
@@ -252,8 +268,8 @@ int main(int argc,char **argv){
   for(l=0;l<N57_LAYOUTS;l++){m.layout=l;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
    if(!l)assert(has_text(ui.screen,"18.9 psi") && has_text(ui.screen,"lb-ft") && ui.dial_max[1]==440);
    snprintf(name,sizeof name,"out/preview/us-%u-%u.ppm",l,width);image(name);}
-  m.layout=0;m.page=N57_SETTINGS;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
-  assert(has_text(ui.screen,"Units") && has_text(ui.screen,"\xc2\xb0""F, psi, mi") && has_text(ui.screen,"248.0 \xc2\xb0""F") && has_text(ui.screen,"hp"));
+  m.layout=0;m.page=N57_SETTINGS;m.selected=5;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
+  assert(has_text(ui.screen,"Units") && has_text(ui.screen,"\xc2\xb0""F, psi, mi") && has_part(ui.screen,"248.0 \xc2\xb0""F") && has_text(ui.screen,"hp"));
   snprintf(name,sizeof name,"out/preview/us-settings-%u.ppm",width);image(name);
   m.units=0;m.power=N57_POWER_CV;m.limits[1]=0;
  }
@@ -267,9 +283,9 @@ int main(int argc,char **argv){
  snprintf(name,sizeof name,"out/preview/petrol-%u.ppm",width);image(name);
  n57_init(&m,0);m.spanish=1;n57_sample(&m,N57_RPM,3000,0,N57_DIAG);n57_sample(&m,N57_TORQUE,200,0,N57_DIAG); /* the Sport dials show power and torque */
  n57_ui_update(&ui,&m,0);lv_refr_now(display);assert(has_text(ui.screen,"3000"));
- assert(ui.needle[1]->opa==LV_OPA_COVER);
+ assert(ui.dial_at[1]>=0);
  n57_ui_update(&ui,&m,3u*n57_definition[N57_RPM].ttl);lv_refr_now(display);assert(has_text(ui.screen,"--"));
- assert(ui.needle[1]->opa==LV_OPA_TRANSP);
+ assert(ui.dial_at[1]<0);
  snprintf(name,sizeof name,"out/preview/missing-%u.ppm",width);image(name);
  n57_available(&m,N57_BIT(N57_RPM)|N57_BIT(N57_IAT));
  n57_ui_update(&ui,&m,0);assert(!has_text(ui.screen,"DPF"));
@@ -441,7 +457,7 @@ int main(int argc,char **argv){
   n57_language=N57_LANG_IT;x.page=N57_SETTINGS;SHOT("settings-it");
   n57_demo(&x,at);n57_tick(&x,at);x.edit_serial++;
   n57_language=N57_LANG_RU;x.lang_choice=N57_LANG_RU;t.serial++;SHOT("settings-ru");assert(has_text(xu.screen,"Русский") && has_text(xu.screen,"Настройки"));
-  x.page=N57_DRIVE;x.layout=0;SHOT("drive-ru");assert(has_text(xu.screen,"Мощность"));
+  x.page=N57_DRIVE;x.layout=0;SHOT("drive-ru");assert(has_text(xu.screen,"МОЩНОСТЬ"));
   x.power=N57_POWER_CV;SHOT("drive-ru-ps");assert(has_text(xu.screen,"л.с."));x.power=N57_POWER_HP;
   x.page=N57_DPF;SHOT("dpf-ru");x.page=N57_ENGINE;SHOT("monitor-ru");
   {static const struct{unsigned lang;const char *code,*own,*power;}more[]={{N57_LANG_NL,"nl","Nederlands","Vermogen"},{N57_LANG_PT,"pt","Português","Potência"},{N57_LANG_PL,"pl","Polski","Moc"},{N57_LANG_DE,"de","Deutsch","Leistung"}};
@@ -449,7 +465,7 @@ int main(int argc,char **argv){
    for(k=0;k<4;k++){
     n57_language=x.lang_choice=more[k].lang;x.page=N57_SETTINGS;t.serial++;
     snprintf(shot,sizeof shot,"settings-%s",more[k].code);SHOT(shot);assert(has_text(xu.screen,more[k].own));
-    x.page=N57_DRIVE;snprintf(shot,sizeof shot,"drive-%s",more[k].code);SHOT(shot);assert(has_text(xu.screen,more[k].power));
+    x.page=N57_DRIVE;snprintf(shot,sizeof shot,"drive-%s",more[k].code);SHOT(shot);assert((n57_upper(name,more[k].power,sizeof name),has_text(xu.screen,name)));
    }}
   x.spanish=0;
   for(k=N57_LANG_EN;k<N57_LANGS;k++){
@@ -655,7 +671,7 @@ o.layout=N57_OVERVIEW;
  { /* Only what moved is painted: after a drive every page must look as if it had been painted anew. */
   static N57Ui du;static N57Model dm;unsigned page,step;unsigned char *kept=malloc((size_t)width*height*4);assert(kept);
   assert(!n57_ui_init(&du,(int)width,(int)height));
-  for(page=0;page<N57_LAYOUTS+2;page++){
+  for(page=0;page<N57_LAYOUTS+2;page++){unsigned long painted=0;
    n57_init(&dm,1);dm.power=N57_POWER_HP;dm.page=page<N57_LAYOUTS?N57_DRIVE:page==N57_LAYOUTS?N57_ENGINE:N57_DPF;dm.layout=page<N57_LAYOUTS?page:0;dm.place.speed_known=1;
    for(step=0;step<360;step++){
     uint32_t t=1000+step*33u;
@@ -663,12 +679,13 @@ o.layout=N57_OVERVIEW;
     if(step%90==40)n57_sample(&dm,N57_COOLANT,119,t,N57_DEMO);
     if(step%90==70)n57_sample(&dm,N57_OIL,40,t,N57_DEMO);
     n57_sample(&dm,N57_REGEN,step>200 && step<300,t,N57_DEMO);
-    dm.place.speed=step/2.0;dm.place.speed_stamp=t;n57_tick(&dm,t);n57_ui_update(&du,&dm,t);lv_refr_now(display);
+    dm.place.speed=step/2.0;dm.place.speed_stamp=t;n57_tick(&dm,t);n57_ui_update(&du,&dm,t);sent=0;lv_refr_now(display);painted+=sent;
     if(step%45==44){
      memcpy(kept,pixels,(size_t)width*height*4);lv_obj_invalidate(du.screen);lv_refr_now(display);
-     if(memcmp(kept,pixels,(size_t)width*height*4)){printf("left behind: page %u step %u\n",page,step);assert(0);}
+     if(memcmp(kept,pixels,(size_t)width*height*4)){fprintf(stderr,"left behind: page %u step %u\n",page,step);assert(0);}
     }
    }
+   printf("page %u: %lu pixels a frame at %u\n",page,painted/360u,width);
   }
   free(kept);n57_ui_finish(&du);
  }

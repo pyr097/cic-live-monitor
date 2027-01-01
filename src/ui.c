@@ -306,6 +306,7 @@ static void drive_gauges(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned
  }
 }
 static lv_obj_t *raw_label(lv_obj_t *p,const char *s,int x,int y,int w,const lv_font_t *font,unsigned color);
+static const char *say(const N57Model *m,const char *en,const char *es); /* extra_ui.h */
 #include "corner.h"
 #include "sport.h"
 /* The shortest and longest glide: a lone change still moves quickly, a slow car never lags far. */
@@ -328,7 +329,8 @@ static float glide(N57Glide *g,float target,int valid,unsigned ease,uint32_t now
  return g->shown=gone>=g->ms?target:g->from+(target-g->from)*(float)gone/(float)g->ms;
 }
 #include "slant.h"
-static void drive_layout(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count,int top,int bottom)
+#include "gseries.h"
+static void drive_layout(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count,int top,int bottom,uint32_t now)
 {
  int gap=10,left=24,span=u->width-48,hh=bottom-top;unsigned i;
  switch(m->layout){
@@ -342,9 +344,11 @@ static void drive_layout(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned
   }
   break;}
  case 2:drive_slant(u,m,ids,count);break;
+ case N57_GSERIES:drive_wings(u,m,ids,count);break;
+ case N57_SPORT:drive_race(u,m,ids,count,now);break;
  default:
   if((m->available&(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))==(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))
-   drive_sport(u,m,ids,count);
+   drive_round(u,m,ids,count);
   else drive_gauges(u,m,ids,count,top,bottom); /* no power or torque: the dials of before */
  }
 }
@@ -466,7 +470,11 @@ static void build_page(N57Ui *u,const N57Model *m,uint32_t now)
  memset(u->needle_glide,0,sizeof u->needle_glide);memset(u->bar_glide,0,sizeof u->bar_glide);memset(&u->seg_glide,0,sizeof u->seg_glide);
  u->speed=u->run_time=u->run_unit=u->run_speed=u->run_bar=u->run_every=u->run_note[0]=u->run_note[1]=NULL;
  u->overview=u->tails=0;u->notice=NULL;u->noticed=0;memset(u->drawn,0,sizeof u->drawn);memset(u->tyre,0,sizeof u->tyre);u->puff[0]=NULL;
- u->sport=u->slants=0;u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
+ u->sport=u->slants=u->wings=u->pairs=u->marks[0]=u->marks[1]=0;u->dial_top[0]=u->dial_top[1]=NULL;u->dial_at[0]=u->dial_at[1]=u->dial_peak[0]=u->dial_peak[1]=-1;
+ u->gear_label=u->gear_mode=u->gear_oil=u->lamp=u->sweep=NULL;
+ skin=&skins[m->page==N57_DRIVE && m->layout==N57_SPORT];
+ {lv_color_t back=lv_color_hex(skin->bg);if(lv_obj_get_style_bg_color(u->screen,0).full!=back.full)lv_obj_set_style_bg_color(u->screen,back,0);}
+u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
  memset(u->series,0,sizeof u->series);u->chart=NULL;u->fps=NULL;u->detail=NULL;u->page=m->page;u->detail_id=m->detail;
  /* No header: the whole screen above the tabs is data. The identity is in Settings. */
  for(i=0;i<count;i++)tabs+=n57_visible(m,order[i]);
@@ -474,17 +482,17 @@ static void build_page(N57Ui *u,const N57Model *m,uint32_t now)
  for(i=0;i<count;i++)if(n57_visible(m,order[i])){
   unsigned page=order[i];int ty=(35-tab_text->line_height)/2+(tab_text==&lv_font_montserrat_20?1:0);
   int x=(int)tab++*w/(int)tabs;lv_obj_t *p=panel(u->screen,x+3,h-43,w/(int)tabs-6,39);
-  lv_obj_set_style_bg_color(p,lv_color_hex(m->page==page?SELECT:BG),0);
-  if(m->page!=page)lv_obj_set_style_border_width(p,0,0);
+  lv_obj_set_style_bg_color(p,lv_color_hex(m->page==page?skin->select:skin->bg),0);
+  if(m->page!=page)lv_obj_set_style_border_width(p,0,0);else lv_obj_set_style_border_color(p,lv_color_hex(skin->edge),0);
   {lv_obj_t *t=caps(page>=N57_PAGES?
-    raw_label(p,m->screens->page[page-N57_PAGES].title,2,ty,w/(int)tabs-10,tab_text,m->page==page?TEXT:MUTED):
-    label(p,page_name(m,page),2,ty,w/(int)tabs-10,tab_text,m->page==page?TEXT:MUTED));
+    raw_label(p,m->screens->page[page-N57_PAGES].title,2,ty,w/(int)tabs-10,tab_text,m->page==page?skin->text:skin->unit):
+    label(p,page_name(m,page),2,ty,w/(int)tabs-10,tab_text,m->page==page?skin->text:skin->unit));
    lv_obj_set_style_text_align(t,LV_TEXT_ALIGN_CENTER,0);}
   if(m->page==page){bar(p,0,36,w/(int)tabs-6,3,HOT);lv_obj_set_style_radius(lv_obj_get_child(p,-1),0,0);}
  }
 
  /* The user's own pages keep their whole grid; the Sport dials and Faults draw their own header. */
- if(m->page<N57_PAGES && m->page!=N57_FAULTS && !(m->page==N57_DRIVE && (m->layout==2 || ((m->layout==0 || m->layout>=N57_LAYOUTS) &&
+ if(m->page<N57_PAGES && m->page!=N57_FAULTS && !(m->page==N57_DRIVE && (m->layout==2 || m->layout>=N57_GSERIES || (m->layout==0 &&
     (m->available&(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))==(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))))){
   static const char *const view[][2]={{NULL,NULL},{"Engine check","Revisar motor"},{"Pull recorder","Registro a fondo"},{"Acceleration","Aceleracion"},{"Tests","Pruebas"}};
   if(m->page==N57_DRIVE && m->layout==N57_OVERVIEW){} /* its own header */
@@ -497,7 +505,7 @@ static void build_page(N57Ui *u,const N57Model *m,uint32_t now)
  else if(m->page==N57_DRIVE){
   unsigned ids[N57_DRIVE_SLOTS],count=n57_drive_signals(m,ids);
   if(m->layout==N57_OVERVIEW)overview_page(u,m,now,top,bottom);
-  else if(count)drive_layout(u,m,ids,count,top,bottom);
+  else if(count)drive_layout(u,m,ids,count,top,bottom,now);
  }else if(m->page==N57_ENGINE && m->view_at){
   if(m->view_at==N57_VIEW_CHECK)check_page(u,m,top,bottom);
   else if(m->view_at==N57_VIEW_PULL)pull_page(u,m,top,bottom);
@@ -579,6 +587,16 @@ static void build(N57Ui *u,const N57Model *m,uint32_t now)
  lv_obj_set_style_pad_ver(u->status,5,0);lv_obj_set_style_radius(u->status,4,0);
  lv_obj_add_flag(u->status,LV_OBJ_FLAG_HIDDEN);
 }
+/* A red line runs across the top once when the Sport layout comes to the front. */
+#define SWEEP_MS 400u
+static void sweep_update(N57Ui *u,uint32_t now)
+{
+ int w;
+ if(!u->sweep)return;
+ w=(int)((uint32_t)(now-u->sweep_at)*(uint32_t)(u->width*3/4)/SWEEP_MS);
+ if(w>=u->width*3/4 || !u->ease){lv_obj_del(u->sweep);u->sweep=NULL;return;}
+ lv_obj_set_x(u->sweep,(lv_coord_t)w);
+}
 /* FNV-1a over everything build() draws that is not refreshed in place. */
 static unsigned long mix(unsigned long h,const void *p,size_t n)
 {const unsigned char *b=p;while(n--){h^=*b++;h*=16777619UL;h&=0xffffffffUL;}return h;}
@@ -636,9 +654,12 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
  /* Settings and detail contain selection/identity text: rebuild on update. */
  {
   /* Rebuilding repaints the whole 1280x480 overlay: only when its content changed. */
-  unsigned long key=build_key(m)^(n57_language*97003UL)^(m->lang_choice*7919UL)^(m->edit_serial*40503UL)^(m->page==N57_FAULTS?faults_serial()*2654435761UL:0)^(overview_state(u,m,now)*2246822519UL);
+  unsigned long key=build_key(m)^(n57_language*97003UL)^(m->lang_choice*7919UL)^(m->edit_serial*40503UL)^(m->page==N57_FAULTS?faults_serial()*2654435761UL:0)^((overview_state(u,m,now)+gear_state(m,now))*2246822519UL);
   if(u->page!=m->page || u->detail_id!=m->detail || u->key!=key){
-   build(u,m,now);u->key=key;u->chart_key=0;u->needle_value[0]=u->needle_value[1]=-1;
+   {int race=m->page==N57_DRIVE && m->layout==N57_SPORT,came=race && u->layout!=N57_SPORT && u->page==N57_DRIVE;
+    build(u,m,now);u->layout=race?N57_SPORT:0;
+    if(came && u->ease){u->sweep=bar(u->screen,0,0,u->width/4,4,skin->hot);art(u->sweep);u->sweep_at=now;}}
+   u->key=key;u->chart_key=0;u->needle_value[0]=u->needle_value[1]=-1;
    /* Resolve newly built geometry before fitting text or updating chart points. */
    lv_obj_update_layout(u->screen);
   }
@@ -657,24 +678,26 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
   }
  }
  if(u->sport || u->slants)sport_update(u,m);
+ gear_update(u,m);sweep_update(u,now);
  if(u->speed)speed_update(u,m,now);
  if(u->run_time || u->run_note[0])times_update(u,m,now);
  if(u->overview){tyres_update(u,m,now);puffs_update(u,u->ease?now:0);}
  for(i=0;i<N57_SIGNALS;i++)if(u->values[i]){
   int valid=n57_valid(m,i,now);unsigned color=MUTED;double value=valid?m->sample[i].value:0;
-  if(valid){color=temperature_color(u,m,i,now);if(!color && u->overview)color=overview_mark(u->warnings,i);if(!color)color=TEXT;}
+  if(valid){color=temperature_color(u,m,i,now);if(!color && u->overview)color=overview_mark(u->warnings,i);if(!color)color=skin->text;}
   /* The same number in the same colour is not written again. Anything else that changes it builds the page anew. */
   if(u->drawn[i].color==color && u->drawn[i].value==value)continue;
   u->drawn[i].color=color;u->drawn[i].value=value;moved=1;
   if(valid){
-   value_text(m,i,(m->page==N57_ENGINE && !m->detail) || u->overview || slant_plain(u,i) || (u->gauge[0] && (u->sport?i==N57_POWER || i==N57_TORQUE || i==N57_RPM: i==N57_RPM || i==N57_BOOST)),b);
+   value_text(m,i,(m->page==N57_ENGINE && !m->detail) || u->overview || u->pairs || slant_plain(u,i) || (u->gauge[0] && (u->sport?i==N57_POWER || i==N57_TORQUE || i==N57_RPM: i==N57_RPM || i==N57_BOOST)),b);
    /* The Sport dials start at zero: braking torque reads 0, as their needles do. */
-   if((u->sport || u->slants) && (i==N57_POWER || i==N57_TORQUE) && n57_display_value(m,i)<0.5)strcpy(b,"0");
+   if((u->sport || u->slants || u->wings) && (i==N57_POWER || i==N57_TORQUE) && n57_display_value(m,i)<0.5)strcpy(b,"0");
    else if(b[0]=='-' && slant_bar(u,i))snprintf(b,sizeof b,"%.*f",n57_decimals(m,i),0.0); /* a bar ends at zero */
   }else strcpy(b,"--");
   set_color(u->values[i],color);put_value(u->values[i],u->value_fonts[i],b);
  }
  if(u->tails && moved)tails_update(u);
+ if(u->pairs)pairs_update(u);
  if(u->slants)slant_update(u,m,now);
  user_trace(u,m,now);
  if(u->user)user_update(u,m,now);
@@ -708,6 +731,11 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
    if(target<(float)u->dial_min[g])target=(float)u->dial_min[g];
    if(target>(float)u->dial_max[g])target=(float)u->dial_max[g];
    target=glide(&u->needle_glide[g],target,valid,u->ease,now);
+   if(u->sport || u->wings){
+    int at=valid?(int)((target-(float)u->dial_min[g])*(float)(u->sport?ROUND_SPAN:WING_ONE)/(float)(u->dial_max[g]-u->dial_min[g])+0.5f):-1;
+    if(u->sport)round_turn(u,g,at);else wing_turn(u,g,at);
+    continue;
+   }
    value=(int)(target+0.5f);cached=valid?value:-2;
    if(u->needle_value[g]==cached)continue;
    if((u->needle_value[g]==-2)!=(cached==-2) || u->needle_value[g]==-1){
@@ -715,8 +743,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
     u->needle[g]->opa=valid?LV_OPA_COVER:LV_OPA_TRANSP;lv_obj_invalidate(u->gauge[g]);
    }
    u->needle_value[g]=cached;
-   if(u->sport)sport_turn(u,g,value);
-   else lv_meter_set_indicator_value(u->gauge[g],u->needle[g],value); /* invalidates old+new needle only */
+   lv_meter_set_indicator_value(u->gauge[g],u->needle[g],value); /* invalidates old+new needle only */
   }
  }
  if(u->chart){

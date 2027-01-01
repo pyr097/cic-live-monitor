@@ -26,13 +26,16 @@ The current build is **0.9.7 Release 3** (version 0.9.7.3). Compared with the or
 **Look**
 
 - New design in the style of BMW's Sport displays, with the same dark blue and red colours on every page.
-- **Gauges** layout: power and torque dials with glowing bands, with RPM, boost, oil and coolant around them.
+- **Gauges** layout: round power and torque dials with a glowing band behind the needle, with RPM, boost, oil and coolant around them.
+- **G series** layout: two angular scales for RPM and boost, with power, torque, oil and coolant between them.
+- **Sport** layout in black and red: power and torque dials with the gear, RPM, boost and gearbox oil between them. On automatic cars
+  it [comes by itself](#sport) when the lever goes to D/S.
 - **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
 - **Overview** layout: the car from above with the temperatures, oil or fuel pressure, boost, intake air and battery around it.
 - Power in **kW** by default, the official unit in Germany (the original shows PS). hp and PS are in **Settings**; in
   Spanish and Italian PS is written CV, in French ch, in Dutch pk, in Polish KM, in Russian л.с.
 - Power and torque never go below zero on the Gauges and Bars layouts, and no bar does.
-- The highest power and torque of the session are shown under the live numbers.
+- The highest power and torque of the session are marked in yellow on the dials of Gauges and Sport, and shown on Bars.
 - Oil and coolant temperatures are **blue while cold and red when too hot**, wherever they are shown.
 - Needles, bars and shift lights glide at a steady speed between samples, on your own screens too.
 - Every screen of this fork follows the **Units** setting of the original: °F, psi, miles and lb-ft as well as metric.
@@ -51,7 +54,7 @@ The current build is **0.9.7 Release 3** (version 0.9.7.3). Compared with the or
   started, finished or interrupted, coolant or oil over your limit, and engine oil warm.
 - On your own screens, a value your engine does not give is marked **Not available on this engine**.
 - **DPF history**: the last regenerations with distance, duration and soot, and the average distance between them.
-- **Warnings at the top left of the Live tab**: coolant or oil too hot, a tyre low on pressure, battery not charging, DPF cleaning itself.
+- **Warnings on the Live tab**: coolant or oil too hot, a tyre low on pressure, battery not charging, DPF cleaning itself.
 - **Tests** page on the Monitor tab, with the acceleration times, the engine check and the pull recorder.
 - **Acceleration times**: 0-100 and 100-200 km/h (0-60 and 60-130 mph with miles), with splits and your five best times.
 - **Tyre pressures and temperatures** on the Overview layout, on cars that measure them, E series included.
@@ -77,7 +80,7 @@ The current build is **0.9.7 Release 3** (version 0.9.7.3). Compared with the or
 
 - **88 built-in engine profiles** for E and F series: diesel N47, N57, M57, B37/B47 and petrol N54, N55,
   N20, N63, S55, S63 and more. The ECU is identified automatically and the matching profile is loaded.
-- **Four layouts for the Live tab**: gauges, digital with shift lights, slanted bars and an overview of the car.
+- **Six layouts for the Live tab**: gauges, digital with shift lights, slanted bars, an overview of the car, G series and Sport.
 - **Fault codes** of every control unit, with their stored data, and clearing after a confirmation.
 - **Lean rendering**: only what changes is redrawn, needles and bars glide between samples.
 - **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels, with lambda before the filter on 26 diesel
@@ -160,6 +163,8 @@ layout. A scale you set yourself in the screen editor stays as it is.
 | ![Gauges layout](docs/images/drive-gauges.png) | ![Digital layout with shift lights](docs/images/drive-digital.png) |
 | **Bars** | **Overview** |
 | ![Bars layout](docs/images/drive-bars.png) | ![Overview layout](docs/images/overview.png) |
+| **G series** | **Sport** |
+| ![G series layout](docs/images/drive-g-series.png) | ![Sport layout with the gear](docs/images/drive-sport.png) |
 
 The shift lights on Digital go from red to white with engine speed. The RPM scale follows the engine: diesel or
 petrol.
@@ -176,6 +181,21 @@ The upper limits are those at which BMW's training manuals say the petrol engine
 **Settings > Warning limits** takes their place.
 
 ![Bars layout with a cold engine](docs/images/cold-oil.png)
+
+### Sport
+
+On cars with an automatic gearbox, moving the lever to **D/S** opens the Sport layout, and moving it back to **D** returns to the layout you had.
+It only happens on the Live tab. If you pick another layout while in D/S, it stays until you move the lever again. Turn it
+off with **Settings > Sport layout in D/S**. You can also pick Sport by hand like any other layout.
+
+- Between the dials: the gear, **D**, **D/S** or **M**, RPM, boost and the temperature of the gearbox oil. **Converter locked** shows
+  when the converter of the gearbox no longer slips.
+- The gear and D/S need a six-speed automatic of the E series with a GS19B or GS19D control unit. Other E series automatics are left alone.
+- F series with the eight-speed automatic: gear and oil temperature, but D/S is not recognised, so choose Sport by hand.
+- Manual gearboxes, or a gearbox that does not answer: RPM stands in place of the gear.
+
+The meaning of the answers comes from BMW's own files and was tested with a simulated gearbox. What a real gearbox answers in P, R, N, D, D/S and M
+is written to the plugin log, in lines that start with `gearbox:`.
 
 ### Overview
 
@@ -200,7 +220,7 @@ A value your engine does not give is replaced by another one.
 
 ### Warnings
 
-They appear at the top left of every Live layout, the most important first. **+1** means there is one more.
+They appear at the top left of the Live tab, on G series and Sport above the tabs, the most important first. **+1** means there is one more.
 
 | Warning | When |
 | --- | --- |
@@ -536,7 +556,7 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 
 | Section | Settings |
 | --- | --- |
-| Display | Power in kW, PS or hp, units, Live layout, language |
+| Display | Power in kW, PS or hp, units, Live layout, Sport layout in D/S, language |
 | Pop-ups | DPF regeneration, engine oil warm, coolant or oil too hot: each on or off |
 | Warning limits | Coolant, oil and boost: left or right to change. All the way down: **Usual** (116 °C coolant, 147 °C oil), for boost **Off** |
 | Logging | CSV log, export logs to USB, reset session peaks |

@@ -4,6 +4,7 @@
 #include "n57/place.h"
 #include "n57/storage.h"
 #include "n57/control.h"
+#include "n57/gear.h"
 #include "n57/tyres.h"
 #include <cicfw/app.h>
 #include <stdio.h>
@@ -148,6 +149,31 @@ static void read_tyres(Tyres *t,uint32_t now)
  if(t->scan.off)cfw_log("tyres: no tyre pressure monitor to read");
  t->next=now+(t->scan.found && !t->scan.at && t->scan.kind==kind && at?N57_TYRE_REST_MS:200u);
 }
+/* The gearbox, asked only while the Live tab is in front, and for no more than about a quarter of the time. */
+typedef struct {N57GearScan scan;N57Gear gear;uint32_t wanted,next;unsigned on,fast,told;} Gearbox;
+static void read_gearbox(Gearbox *t,uint32_t now)
+{
+ unsigned char req[3];unsigned n,kind=t->scan.kind;CfwCarStep step;static CfwCarReply r;int rc;uint32_t took;char b[N57_WIRE_MAX];
+ if(!t->on || (uint32_t)(now-t->wanted)>1500u || (int32_t)(now-t->next)<0 || !(n=n57_gear_request(&t->scan,now,(int)t->fast,req)))return;
+ step.bytes=req;step.size=n;r.size=0;r.nrc=0;
+ rc=cfw_car_query(N57_GEAR_UNIT,&step,1,0,kind<2u?600u:300u,&r);
+ took=cfw_time_ms()-now;now+=took;t->next=now+3u*took;
+ if(n57_gear_reply(&t->scan,rc,r.bytes,r.size,now,&t->gear)){
+  const N57Gear *g=&t->gear;
+  snprintf(b,sizeof b,"N57/1 GEAR %u %u %u %u %u %u %.1f %lu",g->place,g->gear,g->mode,g->sport,g->converter,g->has_oil,(double)g->oil,(unsigned long)now);
+  n57_link_send(N57_TO_VIEW,b);
+ }
+ /* What the gearbox answers in P, R, N, D, D/S and M has not been seen in every car: the log shows it. */
+ if(kind!=t->scan.kind || t->scan.off || (rc && t->told<20u) || (t->scan.changed && t->told<400u)){
+  char hex[40]="";unsigned i;
+  n57_gear_text(&t->scan,b,sizeof b);
+  for(i=0;i<r.size && i<16u && rc==0;i++)sprintf(hex+i*2u,"%02X",r.bytes[i]);
+  cfw_log("gearbox: request %02X%02X rc=%d nrc=%02X %lu ms %s",req[0],n==3?req[2]:req[1],rc,r.nrc,(unsigned long)took,hex);
+  if(b[0])cfw_log("gearbox: %s -> %c gear %u mode %u sport %u",b,t->gear.place?(char)t->gear.place:'-',t->gear.gear,t->gear.mode,t->gear.sport);
+  t->told++;
+ }
+ if(t->scan.off)cfw_log("gearbox: nothing to read");
+}
 /* CFW_DATA has a profile the user installed; CFW_ASSET the ones of the app. */
 void n57_collect(void *unused)
 {
@@ -165,8 +191,8 @@ void n57_collect(void *unused)
  /* length: data bytes of each job's own reply, known after its first read. */
  unsigned char length[N57_PROFILE_READS];N57Group group;unsigned group_limit=N57_GROUP_JOBS,group_failures=0;
  N57Mask need=~(N57Mask)0,known_mask=0;unsigned silence=0;unsigned page=0,ready=0,valid_profile,next=0,cursor=0,failures=0,retry_ms=0;
- int automatic,loaded;Tyres tyres;static Sent sent[SLOTS_SENT];unsigned told_state=0;
- (void)unused;memset(&tyres,0,sizeof tyres);memset(sent,0,sizeof sent);
+ int automatic,loaded;Tyres tyres;Gearbox gearbox;static Sent sent[SLOTS_SENT];unsigned told_state=0;
+ (void)unused;memset(&tyres,0,sizeof tyres);memset(&gearbox,0,sizeof gearbox);memset(sent,0,sizeof sent);
  n57_init(&m,0);m.available=0;memset(&log,0,sizeof log);memset(due,0,sizeof due);memset(refused,0,sizeof refused);
  memset(switched,0,sizeof switched);memset(fault,0,sizeof fault);memset(length,0,sizeof length);
  memset(missed,0,sizeof missed);
@@ -211,6 +237,7 @@ void n57_collect(void *unused)
    if(sscanf(packet,"N57/1 PAGE %u %llx %n",&v,&wide,&used)==2 && used && !packet[used] && v<N57_PAGES){page=v;need=wide;continue;}
    if(n57_place_read(&m,packet,now))continue;
    if(!strcmp(packet,"N57/1 TYRES")){tyres.wanted=now;tyres.on=1;continue;}
+   if(!strncmp(packet,"N57/1 GEARBOX ",14)){gearbox.wanted=now;gearbox.on=1;gearbox.fast=packet[14]=='1';continue;}
   n=n57_command_accept(&control,packet,&id,&op,&arg);if(n<0)continue;
    if(n==1){
     if(op==N57_OP_LOG){
@@ -257,6 +284,7 @@ void n57_collect(void *unused)
      {unsigned j;for(j=0;j<profile.job_count;j++)if(refused[j]>=2u && optional_job(&profile,j))m.available&=~job_signals(&profile,j);}
      group.defined=0;
      if(tyres.scan.off)memset(&tyres.scan,0,sizeof tyres.scan); /* perhaps it was only asleep */
+     if(gearbox.scan.off)memset(&gearbox.scan,0,sizeof gearbox.scan);
      automatic=0;ready=1;strcpy(status,"ECU identificada / valores de solo lectura");
     }else {m.available=0;valid_profile=0;n57_session_close(&diag);strcpy(status,"ECU sin perfil de lectura compatible");}
    }
@@ -382,7 +410,7 @@ void n57_collect(void *unused)
     }
    }
   }
-  if(ready && diag.opened)read_tyres(&tyres,cfw_time_ms());
+  if(ready && diag.opened){read_tyres(&tyres,cfw_time_ms());read_gearbox(&gearbox,cfw_time_ms());}
   /* A new status, engine or log state goes out at once. */
   if(strcmp(shown,status)){strcpy(shown,status);cfw_log("status: %s",status);sent[N57_BOOST].once=0;}
   if(known_mask!=m.available || told_state!=(m.logging<<1|m.log_error)){

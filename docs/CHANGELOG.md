@@ -4,9 +4,22 @@ Versions follow `N57_VERSION` in `include/n57/core.h`.
 
 ## Next release
 
+**New**
+
+- **Sport** layout in black and red: round dials for power and torque, and between them the gear with D, D/S or M, RPM, boost, the temperature of
+  the gearbox oil and a note when the converter is locked. A short red line runs across the top when it opens.
+- It **opens by itself when the lever of an automatic gearbox goes to D/S**, and the layout before it comes back in D. Only on the Live tab; a layout
+  picked by hand stays until the lever moves again. **Settings > Sport layout in D/S** turns it off.
+- **Gearbox** values, read-only: GS19B and GS19D of the E series, and the eight-speed automatic of the F series without D/S. A gearbox that
+  does not answer is left alone. The answers are written to the plugin log (`gearbox:`), because D/S has not been seen in a car yet.
+- **G series** layout: two angular scales that fill from the bottom, RPM and boost, with power, torque, oil and coolant between them.
+
 **Changed**
 
-- The dials of the Gauges layout are a little lower, closer to **Power** and **Torque**.
+- The **Gauges** layout has the same round dials in the colours of the app. The highest power and torque stand in the gap at the bottom of
+  the dial, with a yellow mark on the scale.
+- The number of the scale beside the needle is larger.
+- The settings file has one line more. An earlier version of the app does not read it and starts with its usual settings.
 
 ## 0.9.7 Release 3 (0.9.7.3)
 

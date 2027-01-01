@@ -60,6 +60,13 @@ class CoreTests(unittest.TestCase):
                         '-lm','-o',str(exe)],cwd=ROOT,check=True)
         subprocess.run([str(exe)],cwd=ROOT,check=True)
 
+    def test_gear(self):
+        exe=ROOT/'out/host/test_gear.exe'
+        exe.parent.mkdir(parents=True,exist_ok=True)
+        subprocess.run(['gcc','-std=c99','-Wall','-Wextra','-Werror','-Iinclude','tests/test_gear.c','src/gear.c','src/core.c','src/check.c',
+                        '-lm','-o',str(exe)],cwd=ROOT,check=True)
+        subprocess.run([str(exe)],cwd=ROOT,check=True)
+
     def test_place(self):
         exe=ROOT/'out/host/test_place.exe'
         exe.parent.mkdir(parents=True,exist_ok=True)

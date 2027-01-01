@@ -189,7 +189,10 @@ static void ask(uint32_t now)
  if(page!=sent_page || (uint32_t)(now-page_ms)>=PAGE_MS){
   snprintf(packet,sizeof packet,"N57/1 PAGE %u %llx %u",page,need,m->secondary);
   if(!n57_link_send(N57_TO_COLLECTOR,packet)){page_ms=now;sent_page=page;}
-  if(shown && m->page==N57_DRIVE)n57_link_send(N57_TO_COLLECTOR,"N57/1 TYRES");
+  if(shown && m->page==N57_DRIVE){
+   n57_link_send(N57_TO_COLLECTOR,"N57/1 TYRES");
+   if(m->by_lever || m->layout==N57_SPORT)n57_link_send(N57_TO_COLLECTOR,m->layout==N57_SPORT?"N57/1 GEARBOX 1":"N57/1 GEARBOX 0");
+  }
  }
  if(client.pending.id && (uint32_t)(now-client.pending.sent)>=250u &&
     !n57_link_send(N57_TO_COLLECTOR,client.pending.packet))client.pending.sent=now;
@@ -287,7 +290,7 @@ static void visible(int on)
 }
 static int key(const CicFwKeyEventV1 *k)
 {
- N57Model *m=&model;unsigned bank=m->secondary,power=m->power,units=m->units,layout=m->layout,popups=m->popups;
+ N57Model *m=&model;unsigned bank=m->secondary,power=m->power,units=m->units,layout=n57_chosen_layout(m),popups=m->popups,lever=m->by_lever;
  unsigned favorites[3];double limits[3];int command;
  memcpy(favorites,m->favorites,sizeof favorites);memcpy(limits,m->limits,sizeof limits);
  if(m->page==N57_FAULTS && k->pressed){
@@ -314,7 +317,7 @@ static int key(const CicFwKeyEventV1 *k)
   apply_language();
  }
  else if(command!=N57_CMD_NONE)n57_client_command(m,&client,command);
- if(power!=m->power || units!=m->units || layout!=m->layout || popups!=m->popups || memcmp(favorites,m->favorites,sizeof favorites) ||
+ if(power!=m->power || units!=m->units || layout!=n57_chosen_layout(m) || popups!=m->popups || lever!=m->by_lever || memcmp(favorites,m->favorites,sizeof favorites) ||
     memcmp(limits,m->limits,sizeof limits))save();
  return 1;
 }
@@ -396,6 +399,7 @@ static void tick(uint32_t elapsed)
    times_mode();look(now);measure(now);
    n57_derive(&model,now);
    if(n57_learn(&model,now))engines_save();
+   if(shown)n57_follow_gear(&model,now);
   }
   if(in_use(now))closed_ms=now;
   else if((uint32_t)(now-closed_ms)>=(model.logging?LOG_KEEP_MS:KEEP_MS)){
