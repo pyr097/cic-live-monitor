@@ -27,8 +27,8 @@ The current build is **0.9.7 Release 3** (version 0.9.7.3). Compared with the or
 
 - New design in the style of BMW's Sport displays, with the same dark blue and red colours on every page.
 - **Gauges** layout: round power and torque dials with a glowing band behind the needle, with RPM, boost, oil and coolant around them.
-- **G series** layout: two angular scales for RPM and boost, with power, torque, oil and coolant between them.
-- **Sport** layout in black and red: power and torque dials with the gear, RPM, boost and gearbox oil between them. On automatic cars
+- **G series** layout: two angular scales for RPM and boost, with power and torque between them, and oil and coolant at the top.
+- **Sport** layout in black and red: the dials of Gauges with the gear, RPM, boost and gearbox oil between them, and oil and coolant at the top. On automatic cars
   it [comes by itself](#sport) when the lever goes to D/S.
 - **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
 - **Overview** layout: the car from above with the temperatures, oil or fuel pressure, boost, intake air and battery around it.
@@ -54,8 +54,8 @@ The current build is **0.9.7 Release 3** (version 0.9.7.3). Compared with the or
   started, finished or interrupted, coolant or oil over your limit, and engine oil warm.
 - On your own screens, a value your engine does not give is marked **Not available on this engine**.
 - **DPF history**: the last regenerations with distance, duration and soot, and the average distance between them.
-- **Warnings on the Live tab**: coolant or oil too hot, a tyre low on pressure, battery not charging, DPF cleaning itself.
-- **Tests** page on the Monitor tab, with the acceleration times, the engine check and the pull recorder.
+- **Warnings on the Live tab**: gearbox oil too hot, coolant or oil too hot, a tyre low on pressure, battery not charging, DPF cleaning itself.
+- **Tests** page on the Monitor tab, with the acceleration times, the engine check, the pull recorder and the gearbox.
 - **Acceleration times**: 0-100 and 100-200 km/h (0-60 and 60-130 mph with miles), with splits and your five best times.
 - **Tyre pressures and temperatures** on the Overview layout, on cars that measure them, E series included.
 - **Oil pressure** on 31 of the 88 engine control units, and many more values on petrol engines (see [what works](#what-works-on-which-engine)).
@@ -192,7 +192,19 @@ off with **Settings > Sport layout in D/S**. You can also pick Sport by hand lik
   when the converter of the gearbox no longer slips.
 - The gear and D/S need a six-speed automatic of the E series with a GS19B or GS19D control unit. Other E series automatics are left alone.
 - F series with the eight-speed automatic: gear and oil temperature, but D/S is not recognised, so choose Sport by hand.
+- After at least 20 seconds in D/S, the highest power, torque, boost and gearbox oil temperature of that drive are shown for six seconds
+  when you leave it. Any key closes them.
+- The gearbox oil is blue below 60 °C. Above 125 °C a warning appears on every Live layout. BMW gives 74 to 90 °C as usual for a warm gearbox and stores a
+  fault at 145; 125 is a guide value of this app.
 - Manual gearboxes, or a gearbox that does not answer: RPM stands in place of the gear.
+
+![What a drive in D/S reached](docs/images/sport-drive.png)
+
+**Monitor > Tests > Gearbox** shows the time in each gear, the number of gear changes, the slip of the converter, and the current and highest oil
+temperature. It counts while the Live tab or this page is open, and starts again when you open the monitor anew or press **Start over**. The gear is asked
+one to three times a second, so very quick changes can be missed, and on the E series the slip comes in steps of 32 rpm.
+
+![Gearbox page](docs/images/gearbox.png)
 
 The meaning of the answers comes from BMW's own files and was tested with a simulated gearbox. What a real gearbox answers in P, R, N, D, D/S and M
 is written to the plugin log, in lines that start with `gearbox:`.
@@ -220,7 +232,7 @@ A value your engine does not give is replaced by another one.
 
 ### Warnings
 
-They appear at the top left of the Live tab, on G series and Sport above the tabs, the most important first. **+1** means there is one more.
+They appear at the top left of the Live tab, the most important first. **+1** means there is one more.
 
 | Warning | When |
 | --- | --- |
@@ -262,7 +274,7 @@ follow regenerations while its screen is closed.
 
 ## Tests
 
-Turn to **Tests** on the Monitor tab and press. The page has three cards; what your engine cannot do is left out.
+Turn to **Tests** on the Monitor tab and press. The page has up to four cards; what your engine cannot do is left out.
 
 ![Tests page with acceleration, engine check and pull recorder](docs/images/tests.png)
 

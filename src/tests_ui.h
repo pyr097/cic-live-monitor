@@ -35,14 +35,14 @@ static void tests_page(N57Ui *u,const N57Model *m,int top,int bottom)
 {
  static const N57Timer no_times;static const N57Check no_check;static const N57Pull no_pull;
  const N57Timer *t=m->timer?m->timer:&no_times;const N57Check *c=m->check?m->check:&no_check;const N57Pull *q=m->pull?m->pull:&no_pull;
- unsigned views[3],n=n57_tests(m,views),i;int gap=10,w=(u->width-48-(int)(n-1)*gap)/(int)n,high=bottom-top-8,wide=u->width>=1100;
+ unsigned views[4],n=n57_tests(m,views),i;int gap=10,wide=u->width>=1100,two=n==4 && !wide,w=(u->width-48-(int)(two?1:n-1)*gap)/(int)(two?2:n),high=two?(bottom-top-8-gap)/2:bottom-top-8;
  wide_chip(u,say(m,"Back","Volver"),150,104,m->view_button>=n);
  if(n==1 && w>620)w=620;
  for(i=0;i<n;i++){
-  int on=m->view_button==i,k;lv_obj_t *p=panel(u->screen,24+(int)i*(w+gap),top,w,high),*o;
-  const char *title,*what,*small;char a[32],b[32],one[32],two[32],text[64];
+  int on=m->view_button==i,k;lv_obj_t *p=panel(u->screen,24+(int)(two?i%2:i)*(w+gap),top+(two?(int)(i/2)*(high+gap):0),w,high),*o;
+  const char *title,*what,*small;const int two_y=two?82:high/2-32;char a[64],b[64],one[32],second[32],text[64];
   const char *caption[2],*value[2];
-  caption[0]=a;caption[1]=b;value[0]=one;value[1]=two;
+  caption[0]=a;caption[1]=b;value[0]=one;value[1]=second;
   lv_obj_set_style_bg_color(p,lv_color_hex(on?SELECT:PANEL),0);lv_obj_set_style_border_color(p,lv_color_hex(on?0x7fd4ff:EDGE),0);
   o=bar(p,0,0,w,3,ACCENT);lv_obj_set_style_radius(o,0,0);
   if(on){o=bar(p,0,0,5,high-2,HOT);lv_obj_set_style_radius(o,0,0);}
@@ -50,8 +50,8 @@ static void tests_page(N57Ui *u,const N57Model *m,int top,int bottom)
    title=say(m,"Acceleration","Aceleracion");small=say(m,"Best times","Mejores tiempos");
    what=t->mph?say(m,"0-60 and 60-130 mph, with your best times","0-60 y 60-130 mph, con tus mejores tiempos"):
      say(m,"0-100 and 100-200 km/h, with your best times","0-100 y 100-200 km/h, con tus mejores tiempos");
-   for(k=0;k<2;k++){run_name(m,t,(unsigned)k,0,k?b:a);seconds(k?two:one,t->run[k].count?t->run[k].best[0]:0);}
-   card_pair(p,w,high/2-32,caption,value);
+   for(k=0;k<2;k++){run_name(m,t,(unsigned)k,0,k?b:a);seconds(k?second:one,t->run[k].count?t->run[k].best[0]:0);}
+   card_pair(p,w,two_y,caption,value);
   }else if(views[i]==N57_VIEW_CHECK){
    const N57CheckRecord *r=&c->record[0];unsigned looks=0;char date[16];
    title=say(m,"Engine check","Revisar motor");
@@ -63,19 +63,27 @@ static void tests_page(N57Ui *u,const N57Model *m,int top,int bottom)
     if(looks)snprintf(one,sizeof one,"%u %s",looks,say(m,"to look at","por revisar"));else snprintf(one,sizeof one,"%s",say(m,"All good","Todo bien"));
    }
    small=text;
-   fitted(p,tr(one),20,high/2-8,w-40,card_font+!wide,looks?RED:TEXT);
+   fitted(p,tr(one),20,two?two_y+20:high/2-8,w-40,card_font+!wide,looks?RED:TEXT);
+  }else if(views[i]==N57_VIEW_GEARBOX){
+   title=say(m,"Gearbox","Caja de cambios");small=say(m,"Since the monitor was opened","Desde que se abrio el monitor");
+   what=say(m,"Time in each gear, gear changes, slip and oil","Tiempo en cada marcha, cambios, patinaje y aceite");
+   snprintf(a,sizeof a,"%s",say(m,"Gear changes","Cambios"));snprintf(b,sizeof b,"%s",say(m,"Hottest oil","Aceite max."));
+   snprintf(one,sizeof one,"%u",m->book.changes);
+   if(m->book.has_oil)with_unit(m,N57_OIL,(double)m->book.oil,second,sizeof second);else strcpy(second,"--");
+   card_pair(p,w,two_y,caption,value);
   }else{
    title=say(m,"Pull recorder","Registro a fondo");small=say(m,"Highest of the last pull","Maximos del ultimo registro");
    what=say(m,"Ten seconds of hard acceleration as curves","Diez segundos a fondo en curvas");
-   snprintf(a,sizeof a,"%s",say(m,"Boost (abs.)","Turbo (abs.)"));strcpy(b,"Rail");strcpy(one,"--");strcpy(two,"--");
+   snprintf(a,sizeof a,"%s",say(m,"Boost (abs.)","Turbo (abs.)"));strcpy(b,"Rail");strcpy(one,"--");strcpy(second,"--");
    if(q->state==N57_PULL_DONE){
     if(q->n[N57_TRACE_BOOST])with_unit(m,N57_MAP,q->peak[N57_TRACE_BOOST],one,sizeof one);
-    if(q->n[N57_TRACE_RAIL])with_unit(m,N57_RAIL,q->peak[N57_TRACE_RAIL],two,sizeof two);
+    if(q->n[N57_TRACE_RAIL])with_unit(m,N57_RAIL,q->peak[N57_TRACE_RAIL],second,sizeof second);
    }
-   card_pair(p,w,high/2-32,caption,value);
+   card_pair(p,w,two_y,caption,value);
   }
   o=label(p,title,20,20,w-40,wide?&lv_font_montserrat_28:&lv_font_montserrat_20,TEXT);fit_caption(o);
-  o=label(p,small,20,high/2-64,w-40,&n57_font_16,MUTED);fit_caption(o);
+  o=label(p,small,20,two?54:high/2-64,w-40,&n57_font_16,MUTED);fit_caption(o);
+  if(two)continue;
   o=label(p,what,20,high-(wide?70:88),w-40,&n57_font_16,MUTED);
   lv_label_set_long_mode(o,LV_LABEL_LONG_WRAP);lv_obj_set_height(o,wide?46:68);
  }

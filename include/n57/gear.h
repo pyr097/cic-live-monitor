@@ -5,15 +5,15 @@
  * E series with GS19B or GS19D (six gears), and the F series with the eight gears of ZF. A car with a manual gearbox
  * has no such unit, and after four requests without an answer it is left alone. */
 #define N57_GEAR_UNIT 0x18u
-enum { N57_GEAR_RAWS=7 };
+enum { N57_GEAR_RAWS=9 };
 typedef struct {
  unsigned kind,tries,silent,off;
  unsigned raw[N57_GEAR_RAWS],refused; /* last answer of each request, 0x100 = none yet; one bit each */
  uint32_t at[N57_GEAR_RAWS],next;
  unsigned item,program,changed;       /* the request on its way; the program of the time before */
 } N57GearScan; /* all zero to begin */
-/* Bytes of the next request, 0 = nothing now. fast: the gear is on the screen. */
-unsigned n57_gear_request(N57GearScan *s,uint32_t now,int fast,unsigned char out[3]);
+/* Bytes of the next request, 0 = nothing now. mode 1: the gear is on the screen; 2: the Gearbox page is. */
+unsigned n57_gear_request(N57GearScan *s,uint32_t now,int mode,unsigned char out[3]);
 /* rc as cfw_car_query. 1 = *g was brought up to date. */
 int n57_gear_reply(N57GearScan *s,int rc,const unsigned char *bytes,unsigned size,uint32_t now,N57Gear *g);
 /* The raw answers as text, for the log. */

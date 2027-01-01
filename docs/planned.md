@@ -4,12 +4,9 @@ Ideas for later releases, with what was found in BMW's files so far. What is alr
 
 ## Gearbox
 
-The Sport layout, the switch by the lever, the gear, the converter and the oil temperature are in the app (see `docs/architecture.md`). Left to do:
+The Sport layout, the switch by the lever, the gear, the converter, the oil temperature with its warning, the Gearbox page and the highest values of a drive in D/S are in the app (see `docs/architecture.md`). Left to do:
 
 - Check with the log of a car what GS19B and GS19D answer in P, R, N, D, D/S and M.
-- The highest values of a drive in Sport, shown for a moment when leaving it.
-- Warnings for gearbox oil that is too hot or still cold.
-- A page with the time in each gear, shifts, slip and highest oil temperature.
 - Edges that flash at the shift point.
 - Dual-clutch gearboxes, GS19, GS19A, GS19C and GS1912, and D/S on the F series.
 - Petrol cars with a Sport button: many engine units report it (`B_pedsport`); the gearbox unit has a bit for it, which is used. No such

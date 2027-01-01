@@ -442,6 +442,7 @@ static void frame(N57Ui *u,const N57Model *m,const char *title)
 #include "notice.h"
 #include "check_ui.h"
 #include "tests_ui.h"
+#include "gearbox_ui.h"
 #include "overview_ui.h"
 #include "settings_ui.h"
 /* The largest size at which every tab of the bottom bar fits, so that all of them look the same. */
@@ -470,8 +471,9 @@ static void build_page(N57Ui *u,const N57Model *m,uint32_t now)
  memset(u->needle_glide,0,sizeof u->needle_glide);memset(u->bar_glide,0,sizeof u->bar_glide);memset(&u->seg_glide,0,sizeof u->seg_glide);
  u->speed=u->run_time=u->run_unit=u->run_speed=u->run_bar=u->run_every=u->run_note[0]=u->run_note[1]=NULL;
  u->overview=u->tails=0;u->notice=NULL;u->noticed=0;memset(u->drawn,0,sizeof u->drawn);memset(u->tyre,0,sizeof u->tyre);u->puff[0]=NULL;
- u->sport=u->slants=u->wings=u->pairs=u->marks[0]=u->marks[1]=0;u->dial_top[0]=u->dial_top[1]=NULL;u->dial_at[0]=u->dial_at[1]=u->dial_peak[0]=u->dial_peak[1]=-1;
- u->gear_label=u->gear_mode=u->gear_oil=u->lamp=u->sweep=NULL;
+ u->cornered=0;u->sport=u->slants=u->wings=u->pairs=u->marks[0]=u->marks[1]=0;u->dial_top[0]=u->dial_top[1]=NULL;u->dial_at[0]=u->dial_at[1]=u->dial_peak[0]=u->dial_peak[1]=-1;
+ memset(u->box_bar,0,sizeof u->box_bar);memset(u->box_time,0,sizeof u->box_time);
+ u->gear_label=u->gear_mode=u->gear_oil=u->box=u->lamp=u->sweep=NULL;
  skin=&skins[m->page==N57_DRIVE && m->layout==N57_SPORT];
  {lv_color_t back=lv_color_hex(skin->bg);if(lv_obj_get_style_bg_color(u->screen,0).full!=back.full)lv_obj_set_style_bg_color(u->screen,back,0);}
 u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
@@ -494,7 +496,7 @@ u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
  /* The user's own pages keep their whole grid; the Sport dials and Faults draw their own header. */
  if(m->page<N57_PAGES && m->page!=N57_FAULTS && !(m->page==N57_DRIVE && (m->layout==2 || m->layout>=N57_GSERIES || (m->layout==0 &&
     (m->available&(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))==(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))))){
-  static const char *const view[][2]={{NULL,NULL},{"Engine check","Revisar motor"},{"Pull recorder","Registro a fondo"},{"Acceleration","Aceleracion"},{"Tests","Pruebas"}};
+  static const char *const view[][2]={{NULL,NULL},{"Engine check","Revisar motor"},{"Pull recorder","Registro a fondo"},{"Acceleration","Aceleracion"},{"Tests","Pruebas"},{"Gearbox","Caja de cambios"}};
   if(m->page==N57_DRIVE && m->layout==N57_OVERVIEW){} /* its own header */
   else if(m->view_at==N57_VIEW_TIMES)fit_caption(label(u->screen,m->spanish?view[3][1]:view[3][0],24,10,w>=1100?180:162,&lv_font_montserrat_20,CAPTION));
   else frame(u,m,m->page==N57_DRIVE?NULL:m->view_at?view[m->view_at][m->spanish!=0]:page_name(m,m->page));
@@ -509,6 +511,7 @@ u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
  }else if(m->page==N57_ENGINE && m->view_at){
   if(m->view_at==N57_VIEW_CHECK)check_page(u,m,top,bottom);
   else if(m->view_at==N57_VIEW_PULL)pull_page(u,m,top,bottom);
+  else if(m->view_at==N57_VIEW_GEARBOX)gearbox_page(u,m,top,bottom,now);
   else if(m->view_at==N57_VIEW_TIMES)times_page(u,m,top,bottom);
   else tests_page(u,m,top,bottom);
  }else if(m->page==N57_ENGINE && !m->detail){
@@ -579,6 +582,7 @@ u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
 static void build(N57Ui *u,const N57Model *m,uint32_t now)
 {
  build_page(u,m,now);
+ if(m->run.show && m->page==N57_DRIVE && !m->detail)recap(u,m);
  /* Status pill above the tabs: only for alerts and missing data. */
  u->status=label(u->screen,m->status,u->width/2-320,u->height-84,640,&lv_font_montserrat_14,TEXT);
  lv_obj_set_style_text_align(u->status,LV_TEXT_ALIGN_CENTER,0);
@@ -611,6 +615,8 @@ static unsigned long build_key(const N57Model *m)
  h=mix(h,&m->popups,sizeof m->popups);h=mix(h,&m->dpf_at,sizeof m->dpf_at);h=mix(h,&m->dpf_history,sizeof m->dpf_history);
  h=mix(h,&m->times_armed,sizeof m->times_armed);
  h=mix(h,&m->view_at,sizeof m->view_at);h=mix(h,&m->view_button,sizeof m->view_button);
+ h=mix(h,&m->run.show,sizeof m->run.show);
+ if(m->view_at==N57_VIEW_TESTS)h=mix(h,&m->gear.known,sizeof m->gear.known);
  if(m->view_at==N57_VIEW_TESTS && m->check)h=mix(h,&m->check->count,sizeof m->check->count);
  if(m->view_at==N57_VIEW_CHECK && m->check){
   int coolant=(int)m->check->coolant;
@@ -669,7 +675,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
   /* The line above the tabs: what the Live tab says at its top left, for the other tabs; and what is missing. */
   int high=n57_boost_high(m,now),hot=m->page!=N57_DRIVE && (u->warnings&(N57_WARN_COOLANT|N57_WARN_OIL));
   int hide=!(high || hot || (!m->available && m->page!=N57_FAULTS));lv_color_t bg=lv_color_hex(high || hot?HOT:PANEL2);
-  set_text(u->status,hot?warning_text(m,u->warnings&(0u-u->warnings)):high?"AVISO PERSONAL / turbo":m->status);
+  set_text(u->status,hot?warning_text(m,n57_first_warning(u->warnings)):high?"AVISO PERSONAL / turbo":m->status);
   set_color(u->status,high || hot?TEXT:MUTED);
   if(lv_obj_get_style_bg_color(u->status,0).full!=bg.full)lv_obj_set_style_bg_color(u->status,bg,0);
   /* Clearing or setting the flag repaints even when it does not change. */
@@ -678,7 +684,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
   }
  }
  if(u->sport || u->slants)sport_update(u,m);
- gear_update(u,m);sweep_update(u,now);
+ gear_update(u,m);if(u->box)gearbox_update(u,m,now);sweep_update(u,now);
  if(u->speed)speed_update(u,m,now);
  if(u->run_time || u->run_note[0])times_update(u,m,now);
  if(u->overview){tyres_update(u,m,now);puffs_update(u,u->ease?now:0);}
@@ -689,7 +695,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
   if(u->drawn[i].color==color && u->drawn[i].value==value)continue;
   u->drawn[i].color=color;u->drawn[i].value=value;moved=1;
   if(valid){
-   value_text(m,i,(m->page==N57_ENGINE && !m->detail) || u->overview || u->pairs || slant_plain(u,i) || (u->gauge[0] && (u->sport?i==N57_POWER || i==N57_TORQUE || i==N57_RPM: i==N57_RPM || i==N57_BOOST)),b);
+   value_text(m,i,(m->page==N57_ENGINE && !m->detail) || u->overview || (u->pairs && !(u->cornered>>i&1u)) || slant_plain(u,i) || (u->gauge[0] && (u->sport?i==N57_POWER || i==N57_TORQUE || i==N57_RPM: i==N57_RPM || i==N57_BOOST)),b);
    /* The Sport dials start at zero: braking torque reads 0, as their needles do. */
    if((u->sport || u->slants || u->wings) && (i==N57_POWER || i==N57_TORQUE) && n57_display_value(m,i)<0.5)strcpy(b,"0");
    else if(b[0]=='-' && slant_bar(u,i))snprintf(b,sizeof b,"%.*f",n57_decimals(m,i),0.0); /* a bar ends at zero */

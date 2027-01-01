@@ -1,15 +1,15 @@
-/* The G series layout: two angular scales that fill from the bottom, and four values between them. Included by ui.c.
+/* The G series layout: two angular scales that fill from the bottom, as large as the dials of Gauges, and two values between them. Included by ui.c.
  * For each pixel of the left one it is known how much of it belongs to the scale and where on the scale it is; the right
  * one is its mirror image. */
 typedef struct {short x,y;} WingPoint;
 static WingPoint wing_path[5];static float wing_from[5]; /* where on the scale each corner is, 0..1 */
-static int wing_band,wing_wide;
+static int wing_band,wing_wide,wing_high;
 #define WING_ONE 4096
 static void wing_shape(int wide)
 {
- static const WingPoint large[]={{456,390},{186,390},{24,202},{186,14},{456,14}},small[]={{272,390},{112,390},{20,202},{112,14},{272,14}};
+ static const WingPoint large[]={{356,334},{138,334},{28,174},{138,14},{356,14}},small[]={{276,258},{108,258},{24,136},{108,14},{276,14}};
  const WingPoint *p=wide?large:small;float d[4][2],length[4],total=0,half;int i,x,y,w=p[0].x+4;
- wing_wide=w;wing_band=wide?24:20;half=(float)wing_band/2.0f;
+ wing_wide=w;wing_high=p[0].y+14;wing_band=wide?24:20;half=(float)wing_band/2.0f;
  memcpy(wing_path,p,sizeof wing_path);
  for(i=0;i<4;i++){
   float dx=(float)(p[i+1].x-p[i].x),dy=(float)(p[i+1].y-p[i].y);
@@ -17,7 +17,7 @@ static void wing_shape(int wide)
  }
  for(wing_from[0]=0,i=0;i<4;i++)wing_from[i+1]=wing_from[i]+length[i]/total;
  if(pool.kind==POOL_WING && pool.size==w)return;
- for(y=0;y<WING_H;y++)for(x=0;x<w;x++){
+ for(y=0;y<wing_high;y++)for(x=0;x<w;x++){
   float along,off,c;
   i=y>p[2].y?0:2; /* which side of the line through the corner */
   if(((float)(x-p[i+1].x))*(d[i][0]+d[i+1][0])+((float)(y-p[i+1].y))*(d[i][1]+d[i+1][1])>0)i++;
@@ -35,7 +35,7 @@ static void wing_paint(const N57Ui *u,unsigned g,int y,int rows,int x1,int x2,in
 {
  const lv_color_t back=lv_color_hex(BG);int row,x,e=u->dial_at[g],red=u->dial_red[g];
  for(row=0;row<rows;row++){
-  int up=WING_H-(y+row),k=up*256/WING_H; /* the lower part is darker */
+  int up=wing_high-(y+row),k=up*256/wing_high; /* the lower part is darker */
   lv_color_t lit=lv_color_hex(k<154?blend(0x6b1a14,0xc0453a,k*256/154):blend(0xc0453a,0xff7a66,(k-154)*256/102));
   const lv_color_t track=lv_color_hex(0x102636),end=lv_color_hex(0x5c1a16);lv_color_t *out=strip+row*w;
   const unsigned char *cover=art_pool.wing.cover+(y+row)*w;const short *at=art_pool.wing.at+(y+row)*w;
@@ -103,21 +103,21 @@ static void wing_turn(N57Ui *u,unsigned g,int at)
 }
 static void wing(N57Ui *u,const N57Model *m,unsigned g,unsigned id)
 {
- int w=u->width,wide=w>=1100,steps,i,top=12,left,cx;Dial d;char text[16];lv_obj_t *o;const char *unit=n57_display_unit(m,id);
- const lv_font_t *f=wide?&n57_font_100:&n57_font_72;
+ int w=u->width,wide=w>=1100,steps,i,top=wide?66:104,left,cx,cy=240;Dial d;char text[16];lv_obj_t *o;const char *unit=n57_display_unit(m,id);
+ const lv_font_t *f=wide?&n57_font_72:&lv_font_montserrat_48;
  dial_scale(m,id,&d);
  if(id==N57_RPM){steps=d.max/1000;if(steps>7)steps/=2;}
  else if(id==N57_BOOST){if(!strcmp(unit,"kPa"))d.max=300;steps=d.max<100?4:6;}
  else if(d.max==280){steps=4;}else steps=5;
  u->dial_min[g]=d.min;u->dial_max[g]=d.max;u->dial_scale[g]=d.scale;u->dial_at[g]=-1;u->gauge_id[g]=id;u->dial_steps[g]=(unsigned)steps;
  u->dial_red[g]=id==N57_RPM?WING_ONE*85/100:WING_ONE+1;
- left=g?w-10-wing_wide:10;
+ left=wide?27:4*w/800;cx=left+(wide?222:166);if(g){left=w-left-wing_wide;cx=w-cx;}
  o=lv_obj_create(u->screen);lv_obj_remove_style_all(o);art(o);u->gauge[g]=o;
- lv_obj_set_pos(o,left,top);lv_obj_set_size(o,wing_wide,WING_H);lv_obj_clear_flag(o,LV_OBJ_FLAG_SCROLLABLE);
+ lv_obj_set_pos(o,left,top);lv_obj_set_size(o,wing_wide,wing_high);lv_obj_clear_flag(o,LV_OBJ_FLAG_SCROLLABLE);
  lv_obj_add_event_cb(o,wing_draw,LV_EVENT_DRAW_MAIN,u);
  u->mark_font[0]=wide?&lv_font_montserrat_20:&n57_font_16;u->mark_font[1]=wide?&lv_font_montserrat_28:&n57_font_24;
  for(i=0;i<=steps;i++){
-  float x,y,nx,ny,v=((float)d.min+(float)(d.max-d.min)*(float)i/(float)steps)/d.scale;int at=i*WING_ONE/steps,far=wide?38:30;
+  float x,y,nx,ny,v=((float)d.min+(float)(d.max-d.min)*(float)i/(float)steps)/d.scale;int at=i*WING_ONE/steps,far=wide?34:28;
   if(id==N57_RPM)v/=1000.0f;
   wing_mark(g,at,&x,&y,&nx,&ny);
   snprintf(text,sizeof text,"%.*f",d.scale>1.0f && v!=0?1:0,(double)v);
@@ -127,10 +127,9 @@ static void wing(N57Ui *u,const N57Model *m,unsigned g,unsigned id)
   if(!i || i==steps)x+=g?10.0f:-10.0f;
   add_mark(u,g,text,at,left+(int)x,top+(int)y);
  }
- cx=wide?292:172*w/800;if(g)cx=w-cx;
- caps(centered(u->screen,live_name(id),cx,wide?132:140,wide?220:150,wide?&lv_font_montserrat_20:&n57_font_16,CAPTION));
- u->values[id]=centered(u->screen,"--",cx,(wide?214:210)-f->line_height/2,wide?270:188,f,TEXT);u->value_fonts[id]=f;
- centered(u->screen,unit,cx,wide?270:252,160,wide?&lv_font_montserrat_28:&lv_font_montserrat_20,MUTED);
+ caps(centered(u->screen,live_name(id),cx,cy-(wide?60:47),wide?160:130,wide?&n57_font_16:&lv_font_montserrat_14,CAPTION));
+ u->values[id]=centered(u->screen,"--",cx,cy-f->line_height/2+(wide?1:2),wide?200:142,f,TEXT);u->value_fonts[id]=f;
+ centered(u->screen,unit,cx,cy+(wide?34:23),120,wide?&lv_font_montserrat_20:&n57_font_16,MUTED);
 }
 static void drive_wings(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count)
 {
@@ -138,10 +137,15 @@ static void drive_wings(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned 
  int wide=u->width>=1100,y,step;unsigned i,j,n=0,left=0;N57Mask used=0;
  wing_shape(wide);u->wings=1;
  for(i=0;i<4 && n<2;i++)for(j=0;j<count;j++)if(ids[j]==first[i]){used|=N57_BIT(first[i]);wing(u,m,n++,first[i]);break;}
+ for(i=0;i<2;i++){ /* at the top right, as on the Gauges layout */
+  unsigned id=i?N57_COOLANT:N57_OIL;
+  for(j=0;j<count;j++)if(ids[j]==id && !(used&N57_BIT(id))){used|=N57_BIT(id);corner_signal(u,id,(int)i);}
+ }
  for(i=0;i<count;i++)left+=!(used&N57_BIT(ids[i]));
  if(left>4)left=4;
  if(!left)return;
- step=left<4?104:92;y=(left<4?40:24)+(int)(4-(left<4?4:left))*step/2;
+ step=left<3?(wide?116:100):84;y=240-((int)(left-1u)*step+(wide?74:62))/2;
  for(i=0;i<count && left;i++)if(!(used&N57_BIT(ids[i]))){
-  left--;pair_signal(u,m,ids[i],u->width/2,y,wide?300:200,wide?&lv_font_montserrat_40:&lv_font_montserrat_28);y+=step;}
+  const lv_font_t *f=left<3 || step>90?(wide?&lv_font_montserrat_48:&lv_font_montserrat_40):&lv_font_montserrat_28;
+  left--;pair_signal(u,m,ids[i],u->width/2,y,wide?300:210,f);y+=step;}
 }

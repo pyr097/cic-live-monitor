@@ -1,13 +1,13 @@
 /* The round dials of the Gauges and the Sport layout, and what both share with the G series layout. Included by ui.c.
  * A dial is painted once without its needle, and for each of its pixels where on the scale it is. Drawing copies the
  * picture and lights the band behind the needle, so a moving needle repaints only the band beside it. */
-#define ROUND_R 196
+#define ROUND_R 172
 #define ROUND_W (2*ROUND_R+8)
 #define ROUND_START 2160   /* the scale: from 135 degrees over 270, in sixteenths of a degree */
 #define ROUND_SPAN 4320
 #define ROUND_GLOW 320     /* brighter this far behind the needle */
-#define WING_W 460         /* of the G series layout (gseries.h) */
-#define WING_H 404
+#define WING_W 360         /* of the G series layout (gseries.h) */
+#define WING_H 348
 /* Only one of these layouts is on the screen. */
 static union {
  struct {lv_color_t face[ROUND_W*ROUND_W];short at[ROUND_W*ROUND_W];} round; /* at: -1 outside the band */
@@ -266,7 +266,7 @@ static N57Pair *add_pair(N57Ui *u,const char *caption,const char *unit,int cx,in
 {
  N57Pair *p=&u->pair[u->pairs++];int big=font->line_height>=40;const lv_font_t *small=big?&lv_font_montserrat_20:&n57_font_16;
  memset(p,0,sizeof *p);
- if(caption){caps(centered(u->screen,caption,cx,y,most,big?&n57_font_16:&lv_font_montserrat_14,skin->caption));y+=big?20:17;}
+ if(caption){caps(centered(u->screen,caption,cx,y,most,big?&n57_font_16:&lv_font_montserrat_14,skin->caption));y+=font==&n57_font_72?34:big?20:17;}
  p->cx=cx;p->most=most;p->font=font;p->shown=-1;
  p->value=raw_label(u->screen,"--",cx-most/2,y,most*7/10,font,skin->text);
  p->unit=raw_label(u->screen,unit,cx,y+(font->line_height-font->base_line)-(small->line_height-small->base_line),most*3/10,small,skin->unit);
@@ -312,7 +312,7 @@ static void drive_round(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned 
   if(right){lv_obj_set_style_text_align(name,LV_TEXT_ALIGN_RIGHT,0);lv_obj_set_style_text_align(value,LV_TEXT_ALIGN_RIGHT,0);}
  }
 }
-/* Sport: larger dials, and the gear between them. What stands there without a gearbox to read: the RPM. */
+/* Sport: the dials of the Gauges layout further apart, and the gear between them. What stands there without a gearbox to read: the RPM. */
 static unsigned gear_state(const N57Model *m,uint32_t now)
 {
  if(m->page!=N57_DRIVE || m->layout!=N57_SPORT)return 0;
@@ -330,7 +330,7 @@ static void gear_update(N57Ui *u,const N57Model *m)
   }
   snprintf(text,sizeof text,"%s",g->mode==N57_GEAR_M?"M":g->mode==N57_GEAR_S?"D/S":g->mode==N57_GEAR_D && digit?"D":"");
   if(strcmp(lv_label_get_text(u->gear_mode),text))lv_label_set_text(u->gear_mode,text);
-  {int hide=g->converter!=2u || u->notice;
+  {int hide=g->converter!=2u;
    if(hide!=(int)lv_obj_has_flag(u->lamp,LV_OBJ_FLAG_HIDDEN)){
     if(hide)lv_obj_add_flag(u->lamp,LV_OBJ_FLAG_HIDDEN);else lv_obj_clear_flag(u->lamp,LV_OBJ_FLAG_HIDDEN);
    }}
@@ -338,33 +338,41 @@ static void gear_update(N57Ui *u,const N57Model *m)
  if(u->gear_oil){
   snprintf(text,sizeof text,"%.0f",n57_convert(m,N57_OIL,(double)g->oil));
   if(strcmp(lv_label_get_text(u->gear_oil),text))lv_label_set_text(u->gear_oil,text);
+  {lv_color_t c=lv_color_hex(u->warnings&N57_WARN_GEARBOX?TOO_HOT:g->oil<N57_WARM_GEARBOX-0.5f?COLD:skin->text);
+   if(lv_obj_get_style_text_color(u->gear_oil,0).full!=c.full)lv_obj_set_style_text_color(u->gear_oil,c,0);}
  }
 }
 static void drive_race(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count,uint32_t now)
 {
- static const unsigned first[]={N57_POWER,N57_TORQUE,N57_RPM,N57_BOOST,N57_COOLANT,N57_OIL},rest[]={N57_BOOST,N57_OIL,N57_COOLANT,N57_TORQUE,N57_IAT,N57_MAF};
- int w=u->width,wide=w>=1100,r=wide?ROUND_R:150,cx=wide?250:162*w/800,cy=214,most=w-2*(cx+r)-16,mid=w/2,y;
+ static const unsigned first[]={N57_POWER,N57_TORQUE,N57_RPM,N57_BOOST,N57_COOLANT,N57_OIL},rest[]={N57_BOOST,N57_TORQUE,N57_IAT,N57_MAF,N57_MAP,N57_THROTTLE};
+ int w=u->width,wide=w>=1100,r=wide?ROUND_R:132,cx=wide?212:148*w/800,cy=240,most=w-2*(cx+r)-16,mid=w/2,y;
  unsigned i,j,n=0,left,state=gear_state(m,now);N57Mask used=0;
  const lv_font_t *f=wide?&lv_font_montserrat_40:&lv_font_montserrat_28;
  u->sport=1;round_face(r,POOL_SPORT);
  for(i=0;i<6 && n<2;i++)for(j=0;j<count;j++)if(ids[j]==first[i]){
   used|=N57_BIT(first[i]);round_dial(u,m,n,first[i],n?w-cx:cx,cy,r);n++;break;}
+ for(i=0;i<2;i++){ /* at the top right, as on the Gauges layout */
+  unsigned id=i?N57_COOLANT:N57_OIL;
+  if(!(m->available&N57_BIT(id)) || (used&N57_BIT(id)))continue;
+  used|=N57_BIT(id);corner_signal(u,id,(int)i);
+  lv_obj_set_style_text_color(lv_obj_get_child(u->screen,-2),lv_color_hex(skin->caption),0);
+ }
  if(state>=2){
   const lv_font_t *digit=wide?&n57_font_100:&n57_font_72;
-  caps(centered(u->screen,say(m,"Gear","Marcha"),mid,wide?20:22,most,wide?&n57_font_16:&lv_font_montserrat_14,skin->caption));
-  u->gear_y=wide?92:84;u->gear_label=centered(u->screen,"-",mid,u->gear_y-digit->line_height/2,wide?160:110,&lv_font_montserrat_48,skin->text);
+  caps(centered(u->screen,say(m,"Gear","Marcha"),mid,wide?52:56,most,wide?&n57_font_16:&lv_font_montserrat_14,skin->caption));
+  u->gear_y=wide?117:108;u->gear_label=centered(u->screen,"-",mid,u->gear_y-digit->line_height/2,wide?160:110,&lv_font_montserrat_48,skin->text);
   lv_obj_set_y(u->gear_label,(lv_coord_t)(u->gear_y-lv_font_montserrat_48.line_height/2));
-  u->gear_mode=centered(u->screen,"",mid,wide?144:120,80,wide?&lv_font_montserrat_20:&n57_font_16,skin->caption);
-  if((m->available&N57_BIT(N57_RPM)) && !(used&N57_BIT(N57_RPM))){used|=N57_BIT(N57_RPM);pair_signal(u,m,N57_RPM,mid,wide?168:142,most,&lv_font_montserrat_28);}
-  u->lamp=centered(u->screen,say(m,"Converter locked","Convertidor bloqueado"),mid,wide?382:384,most+(wide?0:60),wide?&n57_font_16:&lv_font_montserrat_14,skin->caption);
+  u->gear_mode=centered(u->screen,"",mid,wide?169:147,80,wide?&lv_font_montserrat_20:&n57_font_16,skin->caption);
+  if((m->available&N57_BIT(N57_RPM)) && !(used&N57_BIT(N57_RPM))){used|=N57_BIT(N57_RPM);pair_signal(u,m,N57_RPM,mid,wide?192:166,most,&lv_font_montserrat_28);}
+  u->lamp=centered(u->screen,say(m,"Converter locked","Convertidor bloqueado"),mid,wide?388:366,most,wide?&n57_font_16:&lv_font_montserrat_14,skin->caption);
   lv_obj_add_flag(u->lamp,LV_OBJ_FLAG_HIDDEN);
  }else if((m->available&N57_BIT(N57_RPM)) && !(used&N57_BIT(N57_RPM))){
-  used|=N57_BIT(N57_RPM);pair_signal(u,m,N57_RPM,mid,60,most,wide?&n57_font_72:&lv_font_montserrat_48);}
- y=wide?222:200;left=2;
+  used|=N57_BIT(N57_RPM);pair_signal(u,m,N57_RPM,mid,80,most,wide?&n57_font_72:&lv_font_montserrat_48);}
+ y=wide?240:216;left=2;
  for(i=0;i<6 && left>(state>=3?1u:0u);i++){
   unsigned id=rest[i];
   if((used&N57_BIT(id)) || !(m->available&N57_BIT(id)))continue;
-  used|=N57_BIT(id);pair_signal(u,m,id,mid,y,most,f);y+=wide?80:76;left--;
+  used|=N57_BIT(id);pair_signal(u,m,id,mid,y,most,f);y+=wide?72:70;left--;
  }
  if(state>=3)u->gear_oil=add_pair(u,say(m,"Gearbox oil","Aceite de caja"),n57_display_unit(m,N57_OIL),mid,y,most,f)->value;
 }

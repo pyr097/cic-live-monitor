@@ -6,24 +6,27 @@
  *  21 18 position  GS19D: 05 D, 06 N, 07 R, 08 P;   GS19B: 06 D, 07 N, 08 R, 09 P
  *  21 19 program   low half: 02 S, 03 XS, 08 by hand
  *  21 0A gear      1 to 6, 07 R          21 0B converter: 0 open, 1 regulating, 2 locked
+ *  21 05 turbine speed, 21 06 engine speed: 32 rpm each
  *  21 01 oil       C + 40                21 16 buttons, 10 = Sport
  * F series (requests from the Gearbox Monitor of robfenlon, seen on an F10 and an F30): 22 DA27 lever 1 P, 2 R, 3 N, 4 D;
- * 22 DA2E gear 1 to 8, both in the second byte; 22 DA12 oil, C + 48 in two bytes. Nothing there tells D/S. */
+ * 22 DA2E gear 1 to 8, both in the second byte; 22 DA12 oil, C + 48 in two bytes; 22 DA2A turbine speed in two bytes. Nothing there tells D/S. */
 enum { ASK_KWP, ASK_UDS, GS19D, GS19B, ZF8 };
-enum { LEVER, POSITION, PROGRAM, GEAR, CONVERTER, OIL, BUTTONS };
-static const unsigned char kwp[N57_GEAR_RAWS]={0x17,0x18,0x19,0x0a,0x0b,0x01,0x16};
-static const unsigned short uds[N57_GEAR_RAWS]={0xda27,0,0,0xda2e,0,0xda12,0};
-static const unsigned short rest[2][N57_GEAR_RAWS]={{500,1500,1000,4000,5000,10000,1500},{500,1500,1000,350,1000,5000,1500}};
+enum { LEVER, POSITION, PROGRAM, GEAR, CONVERTER, OIL, BUTTONS, TURBINE, ENGINE };
+static const unsigned char kwp[N57_GEAR_RAWS]={0x17,0x18,0x19,0x0a,0x0b,0x01,0x16,0x05,0x06};
+static const unsigned short uds[N57_GEAR_RAWS]={0xda27,0,0,0xda2e,0,0xda12,0,0xda2a,0};
+static const unsigned short rest[3][N57_GEAR_RAWS]={{500,1500,1000,1000,5000,10000,3000,0,0},
+ {500,1500,1000,350,1000,5000,1500,0,0},{1000,2000,2000,500,1000,3000,5000,450,450}}; /* ms; 0: not asked */;
 #define NONE 0x100u
 
-unsigned n57_gear_request(N57GearScan *s,uint32_t now,int fast,unsigned char out[3])
+unsigned n57_gear_request(N57GearScan *s,uint32_t now,int mode,unsigned char out[3])
 {
  unsigned i,best=N57_GEAR_RAWS;uint32_t most=0;
  if(s->off || (int32_t)(now-s->next)<0)return 0;
  if(s->kind==ASK_KWP){out[0]=0x1a;out[1]=0x80;return 2;}
  if(s->kind==ASK_UDS){out[0]=0x22;out[1]=0xf1;out[2]=0x50;return 3;}
  for(i=0;i<N57_GEAR_RAWS;i++){ /* the one that is late the most */
-  uint32_t gone=now-s->at[i],every=rest[fast!=0][i];
+  uint32_t gone=now-s->at[i],every=rest[mode<0 || mode>2?0:mode][i];
+  if(!every)continue;
   if((s->refused>>i&1u) || (s->kind==ZF8 && !uds[i]))continue;
   if(s->at[i] && gone<every)continue;
   gone=s->at[i]?gone-every+1u:0x7fffffffu;
@@ -96,6 +99,7 @@ int n57_gear_reply(N57GearScan *s,int rc,const unsigned char *b,unsigned size,ui
  if(s->kind==ZF8){
   if(size<5u || b[0]!=0x62 || ((unsigned)b[1]<<8|b[2])!=uds[s->item])return 0;
   if(s->item==OIL){unsigned t=(unsigned)b[3]<<8|b[4];value=t>=8u && t<=255u?t-8u:NONE;} /* as the others: C + 40 */
+  else if(s->item==TURBINE)value=((unsigned)b[3]<<8|b[4])/32u&0xffu;
   else value=b[4];
  }else {
   if(size<3u || b[0]!=0x61 || b[1]!=kwp[s->item])return 0;
@@ -108,11 +112,14 @@ int n57_gear_reply(N57GearScan *s,int rc,const unsigned char *b,unsigned size,ui
  if(s->item==OIL && value!=NONE && value>0 && value<=220u){
   g->oil=(float)value-40.0f;g->has_oil=1;
  }
+ g->turbine=s->raw[TURBINE]!=NONE && now-s->at[TURBINE]<2000u?s->raw[TURBINE]*32u:0;
+ g->engine=s->raw[ENGINE]!=NONE && now-s->at[ENGINE]<2000u?s->raw[ENGINE]*32u:0;
+ if(s->item==TURBINE || s->item==ENGINE)s->changed=0; /* not for the log */
  g->known=1;g->stamp=now;return 1;
 }
 void n57_gear_text(const N57GearScan *s,char *out,size_t cap)
 {
- static const char *const name[]={"lever","position","program","gear","converter","oil+40","buttons"};unsigned i,n=0;
+ static const char *const name[]={"lever","position","program","gear","converter","oil+40","buttons","turbine/32","engine/32"};unsigned i,n=0;
  if(!cap)return;
  out[0]=0;
  for(i=0;i<N57_GEAR_RAWS && n<cap;i++)if(s->raw[i]!=NONE && s->kind>ASK_UDS)n+=(unsigned)snprintf(out+n,cap-n,"%s%s=%02X",n?" ":"",name[i],s->raw[i]);

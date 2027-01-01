@@ -50,6 +50,7 @@ checks). Neither proves behaviour in a vehicle.
 | LVGL pages at 1280x480 and 800x480 | pass | n/a |
 | G series and Sport, with and without a gearbox, for every engine in nine languages at 800 and 1280; drawing code with ASan and UBSan | pass | n/a |
 | Gearbox: requests and answers of GS19B, GS19D and F series (synthetic, from BMW's files), lost answers, no gearbox | pass | n/a |
+| Gearbox page, its card, the values of a drive in D/S and the oil warning (synthetic), nine languages | pass | n/a |
 | Layout follows the lever, only on the Live tab, a choice by hand stays, never saved as the chosen layout | pass | n/a |
 | Every Live layout, Monitor and DPF after a simulated drive equal to the page painted anew, pixel by pixel | pass | n/a |
 | Power and torque scales: growth, wrong single values, units, file, same end on every layout and own page | pass | n/a |

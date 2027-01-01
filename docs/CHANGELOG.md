@@ -6,13 +6,16 @@ Versions follow `N57_VERSION` in `include/n57/core.h`.
 
 **New**
 
-- **Sport** layout in black and red: round dials for power and torque, and between them the gear with D, D/S or M, RPM, boost, the temperature of
+- **Sport** layout in black and red: the round dials of Gauges for power and torque, and between them the gear with D, D/S or M, RPM, boost, the temperature of
   the gearbox oil and a note when the converter is locked. A short red line runs across the top when it opens.
 - It **opens by itself when the lever of an automatic gearbox goes to D/S**, and the layout before it comes back in D. Only on the Live tab; a layout
   picked by hand stays until the lever moves again. **Settings > Sport layout in D/S** turns it off.
 - **Gearbox** values, read-only: GS19B and GS19D of the E series, and the eight-speed automatic of the F series without D/S. A gearbox that
   does not answer is left alone. The answers are written to the plugin log (`gearbox:`), because D/S has not been seen in a car yet.
-- **G series** layout: two angular scales that fill from the bottom, RPM and boost, with power, torque, oil and coolant between them.
+- **G series** layout: two angular scales that fill from the bottom, RPM and boost, with power and torque between them, and oil and coolant at the top.
+- **Gearbox page** under **Monitor > Tests**: time in each gear, gear changes, slip of the converter, current and highest oil temperature.
+- After a drive in D/S, its highest power, torque, boost and gearbox oil temperature are shown for six seconds.
+- **Gearbox oil**: blue while cold, and a warning on every Live layout above 125 °C.
 
 **Changed**
 

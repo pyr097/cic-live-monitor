@@ -149,7 +149,7 @@ static void read_tyres(Tyres *t,uint32_t now)
  if(t->scan.off)cfw_log("tyres: no tyre pressure monitor to read");
  t->next=now+(t->scan.found && !t->scan.at && t->scan.kind==kind && at?N57_TYRE_REST_MS:200u);
 }
-/* The gearbox, asked only while the Live tab is in front, and for no more than about a quarter of the time. */
+/* The gearbox, asked only while the Live tab or the Gearbox page is in front, and for no more than about a quarter of the time. */
 typedef struct {N57GearScan scan;N57Gear gear;uint32_t wanted,next;unsigned on,fast,told;} Gearbox;
 static void read_gearbox(Gearbox *t,uint32_t now)
 {
@@ -160,7 +160,7 @@ static void read_gearbox(Gearbox *t,uint32_t now)
  took=cfw_time_ms()-now;now+=took;t->next=now+3u*took;
  if(n57_gear_reply(&t->scan,rc,r.bytes,r.size,now,&t->gear)){
   const N57Gear *g=&t->gear;
-  snprintf(b,sizeof b,"N57/1 GEAR %u %u %u %u %u %u %.1f %lu",g->place,g->gear,g->mode,g->sport,g->converter,g->has_oil,(double)g->oil,(unsigned long)now);
+  snprintf(b,sizeof b,"N57/1 GEAR %u %u %u %u %u %u %.1f %lu %u %u",g->place,g->gear,g->mode,g->sport,g->converter,g->has_oil,(double)g->oil,(unsigned long)now,g->turbine,g->engine);
   n57_link_send(N57_TO_VIEW,b);
  }
  /* What the gearbox answers in P, R, N, D, D/S and M has not been seen in every car: the log shows it. */
@@ -237,7 +237,7 @@ void n57_collect(void *unused)
    if(sscanf(packet,"N57/1 PAGE %u %llx %n",&v,&wide,&used)==2 && used && !packet[used] && v<N57_PAGES){page=v;need=wide;continue;}
    if(n57_place_read(&m,packet,now))continue;
    if(!strcmp(packet,"N57/1 TYRES")){tyres.wanted=now;tyres.on=1;continue;}
-   if(!strncmp(packet,"N57/1 GEARBOX ",14)){gearbox.wanted=now;gearbox.on=1;gearbox.fast=packet[14]=='1';continue;}
+   if(!strncmp(packet,"N57/1 GEARBOX ",14)){gearbox.wanted=now;gearbox.on=1;gearbox.fast=packet[14]>='0' && packet[14]<='2'?(unsigned)(packet[14]-'0'):0;continue;}
   n=n57_command_accept(&control,packet,&id,&op,&arg);if(n<0)continue;
    if(n==1){
     if(op==N57_OP_LOG){

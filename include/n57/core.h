@@ -96,7 +96,17 @@ typedef struct {
  unsigned sport;         /* the lever is at D/S or M, or the Sport button is on */
  unsigned converter;     /* 0 open, 1 regulating, 2 locked, 3 not known */
  unsigned has_oil;float oil;uint32_t stamp; /* C */
+ unsigned turbine,engine; /* rpm, each side of the converter; 0 not known. Steps of 32 on the E series */
 } N57Gear;
+/* What the gearbox did since the monitor was opened, for the Gearbox page. */
+typedef struct { uint32_t ms[9],stamp; unsigned last,changes,has_oil; float oil; } N57GearBook;
+/* The highest values from D/S until the lever went back; then shown for a moment. */
+typedef struct { unsigned on,show; uint32_t since,ended; float power,torque,boost,oil; /* kW, Nm, bar, C; 0 none */ } N57SportRun;
+#define N57_RUN_LEAST_MS 20000u /* shorter ones are not worth it */
+#define N57_RUN_SHOW_MS 6000u
+/* BMW: 74 to 90 C is usual for the oil of a warm gearbox, and a fault is stored at 145. Hot is a guide value of this app. */
+#define N57_HOT_GEARBOX 125.0f
+#define N57_WARM_GEARBOX 60.0f
 #define N57_GEAR_MS 4000u /* older ones are not shown */
 /* What was learned about an engine while it ran, kept for each engine ECU: the tops of the power and torque scales follow
  * the highest values, and some values are only there in a part of the engines with the same ECU. */
@@ -112,7 +122,7 @@ typedef struct {
 typedef struct { unsigned box[6],corner[4]; } N57Overview;
 /* What the Live tab warns of, the most important first: one bit each. */
 enum { N57_WARN_COOLANT=1u, N57_WARN_OIL=2u, N57_WARN_TYRE=4u /* and the next three bits */, N57_WARN_BATTERY=64u,
-       N57_WARN_FILTER=128u /* cleaning itself */ };
+       N57_WARN_FILTER=128u /* cleaning itself */, N57_WARN_GEARBOX=256u /* oil */ };
 /* The last good temperatures, C, for whoever has set no limits of his own. BMW's training manuals start to protect the
  * petrol engines at 117 (coolant) and 148 to 150 (oil); no figure for the diesels was found. Below the others the engine
  * is still cold. */
@@ -121,7 +131,7 @@ enum { N57_WARN_COOLANT=1u, N57_WARN_OIL=2u, N57_WARN_TYRE=4u /* and the next th
 #define N57_WARM_COOLANT 80.0
 #define N57_WARM_OIL 75.0
 /* In front of the Monitor tab. The first three are the cards of the last one. */
-enum { N57_VIEW_NONE, N57_VIEW_CHECK, N57_VIEW_PULL, N57_VIEW_TIMES, N57_VIEW_TESTS };
+enum { N57_VIEW_NONE, N57_VIEW_CHECK, N57_VIEW_PULL, N57_VIEW_TIMES, N57_VIEW_TESTS, N57_VIEW_GEARBOX };
 typedef struct {
  N57Sample sample[N57_SIGNALS];
  N57Point history[N57_HISTORY];
@@ -150,7 +160,7 @@ typedef struct {
  const struct N57Dpf *dpf;const struct N57Timer *timer; /* or NULL */
  unsigned view_at,view_button; /* N57_VIEW_*; the highlighted button or card */
  N57Tyre tyre[N57_TYRES];
- N57Gear gear;
+ N57Gear gear;N57GearBook book;N57SportRun run;
  unsigned by_lever;              /* the lever brings the Sport layout */
  unsigned layout_back,sport_was; /* the layout to return to, plus 1; what the lever said the last time */
  const struct N57Check *check;const struct N57Pull *pull; /* or NULL */
@@ -176,7 +186,7 @@ unsigned n57_page_order(const N57Model *m,unsigned out[N57_TABS]);
 unsigned n57_first_page(const N57Model *m);
 unsigned n57_interval(unsigned id, unsigned page);
 /* The cards of the Tests page this engine can do. Returns how many. */
-unsigned n57_tests(const N57Model *m,unsigned views[3]);
+unsigned n57_tests(const N57Model *m,unsigned views[4]);
 void n57_overview(const N57Model *m,N57Overview *o);
 /* Follows the values; 1 = something new was learned, to be saved. */
 int n57_learn(N57Model *m,uint32_t now);
@@ -192,6 +202,12 @@ int n57_geared(const N57Model *m,uint32_t now);
 /* Sport layout when the lever goes to D/S, and back. Only on the Live tab; a layout chosen by hand stays until the lever
  * moves again. */
 void n57_follow_gear(N57Model *m,uint32_t now);
+/* Keeps the times in each gear and the highest values of a drive in D/S. Called all the time. */
+void n57_gear_keep(N57Model *m,uint32_t now);
+/* Engine speed minus turbine speed in rpm. 0 = not known. */
+int n57_slip(const N57Model *m,uint32_t now,double *slip);
+/* The warning to show first. */
+unsigned n57_first_warning(unsigned warnings);
 /* The layout that was chosen, without the one the lever brought. */
 unsigned n57_chosen_layout(const N57Model *m);
 /* Whether any tyre has a value, and whether one has too little pressure. */

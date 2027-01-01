@@ -27,7 +27,7 @@ int n57_client_packet(N57Model *m,N57Client *c,const char *packet,size_t bytes)
  else if(!strncmp(packet,"N57/1 GEAR ",11)){
   N57Gear g;unsigned long stamp;
   memset(&g,0,sizeof g);
-  if(sscanf(packet+11,"%u %u %u %u %u %u %f %lu",&g.place,&g.gear,&g.mode,&g.sport,&g.converter,&g.has_oil,&g.oil,&stamp)==8 &&
+  if(sscanf(packet+11,"%u %u %u %u %u %u %f %lu %u %u",&g.place,&g.gear,&g.mode,&g.sport,&g.converter,&g.has_oil,&g.oil,&stamp,&g.turbine,&g.engine)>=8 &&
      g.place<128u && g.gear<10u && g.mode<=N57_GEAR_M){g.known=1;g.stamp=(uint32_t)stamp;m->gear=g;}
  }
  else if(sscanf(packet,"N57/1 LOGSTATE %u %u",&a,&b)==2){m->logging=a!=0;m->log_error=b!=0;}

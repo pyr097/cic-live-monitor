@@ -13,5 +13,5 @@ static lv_obj_t *corner_value(N57Ui *u,const char *caption,int right)
 }
 static void corner_signal(N57Ui *u,unsigned id,int right)
 {
- u->values[id]=corner_value(u,live_name(id),right);u->value_fonts[id]=u->width>=1100?&lv_font_montserrat_28:&n57_font_24;
+ u->cornered|=N57_BIT(id);u->values[id]=corner_value(u,live_name(id),right);u->value_fonts[id]=u->width>=1100?&lv_font_montserrat_28:&n57_font_24;
 }

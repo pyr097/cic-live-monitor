@@ -83,7 +83,7 @@ int main(void) {
   m.units=N57_UNITS_CAR;m.car_units=N57_CAR_KPA;assert(!strcmp(n57_display_unit(&m,N57_RAIL),"bar") && !strcmp(n57_display_unit(&m,N57_MAP),"kPa"));
  }
  {/* The Tests page: three cards and Back; a petrol engine without a filter and corrections has fewer. */
-  unsigned v[3];N57Overview o;
+  unsigned v[4];N57Overview o;
   n57_init(&m,1);m.page=N57_ENGINE;m.mon_at=1;assert(n57_tests(&m,v)==3 && v[0]==N57_VIEW_TIMES);
   n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_TESTS && !n57_needed(&m));
   n57_key(&m,9,1,1);assert(m.view_button==3);n57_key(&m,8,1,1);assert(!m.view_at && m.page==N57_ENGINE);
@@ -92,7 +92,9 @@ int main(void) {
   n57_key(&m,10,1,1);n57_key(&m,8,1,1);assert(n57_key(&m,8,1,1)==N57_CMD_TIMES);
   n57_key(&m,2,1,1);assert(m.view_at==N57_VIEW_TESTS && !m.view_button);
   n57_key(&m,10,2,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_PULL && n57_key(&m,8,1,1)==N57_CMD_PULL);
-  n57_key(&m,13,1,1);assert(!m.view_at && m.page==N57_DPF);
+  n57_key(&m,2,1,1);m.gear.known=1;m.book.changes=9;n57_key(&m,10,1,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_GEARBOX && n57_needed(&m)==N57_BIT(N57_RPM));
+  n57_key(&m,10,1,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_GEARBOX && !m.book.changes);n57_key(&m,9,1,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_TESTS && m.view_button==3);
+  m.gear.known=0;n57_key(&m,13,1,1);assert(!m.view_at && m.page==N57_DPF);
   /* The Overview: tyres, and what stands in for a missing value. */
   n57_init(&m,1);m.layout=N57_OVERVIEW;n57_overview(&m,&o);
   assert(o.box[0]==N57_OIL && o.box[2]==N57_RAIL && o.box[5]==N57_BATTERY && o.corner[2]==N57_REGEN_DISTANCE && (n57_needed(&m)&N57_BIT(N57_SOOT)));

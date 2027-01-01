@@ -109,6 +109,7 @@ void n57_demo(N57Model *m,uint32_t now)
  if(!m->demo) return;
  m->gear.known=m->gear.sport=m->gear.has_oil=1;m->gear.place='D';m->gear.mode=N57_GEAR_S;m->gear.gear=2u+(unsigned)(load*3.9);
  m->gear.converter=load>0.3?2u:1u;m->gear.oil=(float)(86+4*load);m->gear.stamp=now;
+ m->gear.turbine=(unsigned)(780+3300*load);
  for(i=0;i<N57_SIGNALS;i++) {
   double v=0;
   switch(i) {
@@ -272,18 +273,19 @@ static int editor_key(N57Model *m,unsigned key,unsigned steps)
  }
  return N57_CMD_NONE;
 }
-unsigned n57_tests(const N57Model *m,unsigned views[3])
+unsigned n57_tests(const N57Model *m,unsigned views[4])
 {
  unsigned n=0;
  views[n++]=N57_VIEW_TIMES;
  if(n57_has_check(m))views[n++]=N57_VIEW_CHECK;
  if(n57_has_pull(m))views[n++]=N57_VIEW_PULL;
+ if(m->gear.known)views[n++]=N57_VIEW_GEARBOX;
  return n;
 }
-/* The Tests page (its cards, then Back) and the three pages behind it. */
+/* The Tests page (its cards, then Back) and the pages behind it. */
 static int view_key(N57Model *m,unsigned key,unsigned steps)
 {
- unsigned views[3],n=n57_tests(m,views),i;
+ unsigned views[4],n=n57_tests(m,views),i,first=m->view_at==N57_VIEW_TIMES || m->view_at==N57_VIEW_GEARBOX;
  if(m->view_at==N57_VIEW_TESTS){
   if(key==2 || (key==8 && m->view_button>=n)){m->view_at=0;return N57_CMD_NONE;}
   if(key==8){m->view_at=views[m->view_button];m->view_button=0;return N57_CMD_NONE;}
@@ -292,10 +294,11 @@ static int view_key(N57Model *m,unsigned key,unsigned steps)
  }
  if(key==9 || key==10){m->view_button^=steps&1u;return N57_CMD_NONE;}
  /* Back is the first button of the times, so that a press does not clear them, and the second one of the others. */
- if(key==2 || (m->view_button==0)==(m->view_at==N57_VIEW_TIMES)){
+ if(key==2 || (m->view_button==0)==(first!=0)){
   for(i=0;i<n && views[i]!=m->view_at;i++){}
   m->view_at=N57_VIEW_TESTS;m->view_button=i%n;return N57_CMD_NONE;
  }
+ if(m->view_at==N57_VIEW_GEARBOX){memset(&m->book,0,sizeof m->book);return N57_CMD_NONE;}
  if(m->view_at!=N57_VIEW_TIMES)return m->view_at==N57_VIEW_CHECK?N57_CMD_CHECK:N57_CMD_PULL;
  if(!m->times_armed){m->times_armed=1;return N57_CMD_NONE;}
  m->times_armed=0;return N57_CMD_TIMES;
@@ -306,7 +309,7 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
  if(!pressed) return N57_CMD_NONE;
  if(steps>24) steps=24;
  if(!steps) steps=1;
- m->moved=0;
+ m->moved=0;m->run.show=0;
  if(m->edit)return editor_key(m,key,steps);
  if(key!=8)m->times_armed=0;
  if(m->dpf_history){
@@ -355,7 +358,7 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
    else if(m->selected==9)return N57_CMD_IMPORT;
    else if(m->selected==10)return N57_CMD_STOCK;
    else if(m->selected==11){m->lang_choice=(m->lang_choice+1u)%6u;return N57_CMD_LANGUAGE;}
-   else if(m->selected==3){memset(m->peak_valid,0,sizeof m->peak_valid);}
+   else if(m->selected==3){memset(m->peak_valid,0,sizeof m->peak_valid);memset(&m->book,0,sizeof m->book);}
    else if(m->selected>=12)m->popups^=1u<<(m->selected-12u);
    return N57_CMD_NONE;
   }
@@ -447,8 +450,40 @@ void n57_follow_gear(N57Model *m,uint32_t now)
  sport=fresh && m->gear.sport;
  if(sport==m->sport_was)return;
  m->sport_was=sport;
- if(sport){if(m->layout!=N57_SPORT){m->layout_back=m->layout+1u;m->layout=N57_SPORT;}}
- else if(m->layout_back){m->layout=m->layout_back-1u;m->layout_back=0;}
+ if(sport){memset(&m->run,0,sizeof m->run);m->run.on=1;m->run.since=now;if(m->layout!=N57_SPORT){m->layout_back=m->layout+1u;m->layout=N57_SPORT;}}
+ else {
+  m->run.show=m->run.on && now-m->run.since>=N57_RUN_LEAST_MS && (m->run.power>0 || m->run.torque>0);m->run.on=0;m->run.ended=now;
+  if(m->layout_back){m->layout=m->layout_back-1u;m->layout_back=0;}
+ }
+}
+static void top_of(float *most,const N57Model *m,unsigned id,uint32_t now){if(n57_valid(m,id,now) && m->sample[id].value>*most)*most=(float)m->sample[id].value;}
+void n57_gear_keep(N57Model *m,uint32_t now)
+{
+ const N57Gear *g=&m->gear;N57GearBook *b=&m->book;
+ if(m->run.show && (uint32_t)(now-m->run.ended)>=N57_RUN_SHOW_MS)m->run.show=0;
+ if(m->run.on){
+  top_of(&m->run.power,m,N57_POWER,now);top_of(&m->run.torque,m,N57_TORQUE,now);top_of(&m->run.boost,m,N57_BOOST,now);
+  if(g->has_oil && g->oil>m->run.oil)m->run.oil=g->oil;
+ }
+ if(!g->known || g->stamp==b->stamp)return;
+ if(b->last && g->gear && (uint32_t)(g->stamp-b->stamp)<N57_GEAR_MS){ /* a longer silence counts for no gear */
+  if(g->gear==b->last)b->ms[g->gear]+=g->stamp-b->stamp;else b->changes++;
+ }
+ b->last=g->gear<9u?g->gear:0;b->stamp=g->stamp;
+ if(g->has_oil && (!b->has_oil || g->oil>b->oil)){b->oil=g->oil;b->has_oil=1;}
+}
+int n57_slip(const N57Model *m,uint32_t now,double *slip)
+{
+ const N57Gear *g=&m->gear;
+ if(!n57_geared(m,now) || !g->turbine || (!g->engine && !n57_valid(m,N57_RPM,now)))return 0;
+ *slip=(g->engine?(double)g->engine:m->sample[N57_RPM].value)-(double)g->turbine;return 1;
+}
+unsigned n57_first_warning(unsigned w)
+{
+ unsigned top=w&(N57_WARN_COOLANT|N57_WARN_OIL);
+ if(!top)top=w&N57_WARN_GEARBOX;
+ if(!top)top=w;
+ return top&(0u-top);
 }
 static int tyre_fresh(const N57Model *m,unsigned i,uint32_t now){return m->tyre[i].has && (uint32_t)(now-m->tyre[i].stamp)<N57_TYRE_MS;}
 int n57_tyres(const N57Model *m,uint32_t now)
@@ -488,6 +523,7 @@ unsigned n57_warnings(const N57Model *m,uint32_t now,unsigned before)
  if(above(m,N57_RPM,600,now) && n57_valid(m,N57_BATTERY,now) &&
     m->sample[N57_BATTERY].value<(before&N57_WARN_BATTERY?12.3:12.0))mask|=N57_WARN_BATTERY;
  if(above(m,N57_REGEN,0.5,now))mask|=N57_WARN_FILTER;
+ if(n57_geared(m,now) && m->gear.has_oil && m->gear.oil>N57_HOT_GEARBOX+(before&N57_WARN_GEARBOX?-2.5f:0.5f))mask|=N57_WARN_GEARBOX;
  return mask;
 }
 double n57_speed(const N57Model *m,uint32_t now)
@@ -536,7 +572,7 @@ N57Mask n57_needed(const N57Model *m)
  N57Mask mask=0;
 #define NEED(id) mask|=N57_BIT(id)
  if(m->view_at && m->page==N57_ENGINE)
-  mask=m->view_at==N57_VIEW_CHECK?n57_check_mask():m->view_at==N57_VIEW_PULL?n57_pull_mask():m->view_at==N57_VIEW_TIMES?N57_BIT(N57_RPM):0;
+  mask=m->view_at==N57_VIEW_CHECK?n57_check_mask():m->view_at==N57_VIEW_PULL?n57_pull_mask():m->view_at==N57_VIEW_TIMES || m->view_at==N57_VIEW_GEARBOX?N57_BIT(N57_RPM):0;
  else if(m->page==N57_DRIVE && m->layout==N57_OVERVIEW){
   N57Overview o;n57_overview(m,&o);NEED(N57_RPM);NEED(N57_SOOT);NEED(N57_OIL_BAR);
   for(i=0;i<6;i++)if(o.box[i]<N57_SIGNALS)NEED(o.box[i]);
