@@ -12,6 +12,9 @@ Ideas for later releases, with what was found in BMW's files so far. Nothing her
 - Still to look at: F series, dual-clutch gearboxes.
 - What was agreed: a Sport layout in black and red with the gear, a rev scale, power, torque, boost and gearbox oil; it can also be picked by hand, and a
   change by hand holds until the next move of the lever. Edges flash at the shift point. A short red sweep when it opens.
+- Look of Sport: two round dials (power; engine speed with the gear inside), torque, boost and gearbox oil between them.
+- Normal mode: the Gauges layout gets the same round dials in its own colours, and a new layout called **G series** has two angular scales (engine speed,
+  boost) with power, torque, oil and coolant between them. The highest value stands inside the dial, under the unit.
 - Highest values stay visible on every layout, not only on Sport. Extra for Sport: the highest values of this sport drive when leaving it.
 - Also: M1 to M6, converter lamp, warnings for gearbox oil too hot or still cold, and a page with time in each gear, shifts, slip and highest oil
   temperature.
