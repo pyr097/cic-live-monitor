@@ -11,6 +11,14 @@ Ideas for later releases, with what was found in BMW's files so far. Nothing her
   program (`02` S, `03` XS, `08` Steptronic), `21 0A` gear (1 to 6, `07` R), `21 01` oil temperature. What a car answers in D/S has not been seen.
 - Still to look at: F series, dual-clutch gearboxes.
 
+Two projects to look at when this starts:
+
+- [Gearbox Monitor](https://github.com/robfenlon/cic-gearbox-monitor) by robfenlon, for the ZF 8HP: time in each gear, count of gear changes,
+  converter slip (engine minus turbine speed), highest oil temperature. Its requests (`22 DAxx` at address `18`: `DA27` lever, `DA2E` gear, `DA2A`
+  speeds, `DA22` converter lock-up, `DA12` oil temperature) are a start for the F series; the 6-speed gearboxes of the E series need their own.
+- [BMW Sport Core xDrive](https://github.com/trayracord1-dotcom/BMW-Sport-Core-xDrive) by trayracord1-dotcom: a converter lamp (locked, regulating, open)
+  from the signal `WK` of the GS19D `0204/534C`. Packages only, no source.
+
 ## Fault codes
 
 - About 3,850 codes of BMW's newer files are not in the lists, most of them of DME_BX8, N73H, MEVD1724, S55, MSD80, MEVD172Y, S63TU and N63TU. D83BX7C0
