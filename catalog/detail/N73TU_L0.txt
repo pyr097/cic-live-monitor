@@ -1,0 +1,334 @@
+P	3	4	5	7	8
+U	3	1	0	0.390625	1	0	%	Relative air mass
+U	5	1	0	0.0078125	1	0	-	Regelfaktor Bank 1
+U	6	1	0	0.0078125	1	0	-	Adaptation factor bank 1
+U	A	1	0	40	1	0	1/min	Engine speed
+U	B	1	0	1	1	0	km/h	Vehicle speed
+U	11	1	0	4	1	0	kg/h	Luftmassenfluß
+U	12	1	0	0.75	1	-48	degC	Engine temperature
+U	13	1	0	0.75	1	-48	degC	Intake air temperature
+U	14	1	0	0.0942	1	0	V	Battery voltage
+U	15	1	0	0.3921569	1	0	%DK	Throttle valve angle for. to lower stop
+U	17	1	0	0.005215686	1	-0.2	V	Sensor voltage after catalytic converter bank 1
+U	1A	1	0	0.75	1	0	%	Relative air charge
+U	1B	1	0	0.01953125	1	0	V	Voltage pedal sensor potentiometer 1
+U	1C	1	0	0.01953125	1	0	V	Voltage pedal sensor potentiometer 2
+U	1D	1	0	0.01953125	1	0	V	Verdoppelte Spannung Pedalwertgeber Poti 2
+U	1F	1	0	1	1	0	-	Pfadidentifier EGAS-Überwachung
+U	20	1	0	1	1	0	-	Pfadidentifier Momenten-Überwachung
+U	21	1	0	0.390625	1	0	%	Actual torque at torque comparison
+U	22	1	0	1	1	0	-	Pfadidentifier Reset-Überwachung
+U	23	1	0	0.3921569	1	0	%PED	Normalised accelerator pedal angle
+U	24	1	0	0.75	1	-48	degC	Ambient temperature
+U	25	1	0	0.75	1	-48	degC	Engine temperature substitute value from model
+U	26	1	0	0.01953125	1	0	V	Spannung Drosselklappenpotenziometer 1
+U	27	1	0	0.01953125	1	0	V	Spannung Drosselklappenpotenziometer 2
+U	28	1	0	0.390625	1	0	%	Setpoint DK-angle for. to lower stop
+U	29	1	0	5	1	-50	degC	Exhaust gas temperature before catalytic converter from model
+U	2B	1	0	5	1	-50	degC	Catalytic converter temperature from model
+U	2F	1	0	0.01953125	1	0	V	Voltage at of heater output stage after catalytic converter
+U	33	1	0	64	1	0	Ohm	Internal resistance oxygen sensor after catalytic converter.
+U	35	1	0	5	1	0	hPa	Ambient pressure
+U	3C	1	0	1	1	0	l	Tankfüllstand 1L / Ink.
+U	3E	1	0	0.75	1	-48	degC	Motortemperatur, linearisiert und umgerechnet
+U	40	1	0	0.390625	1	0	%	Berechnetes Ist-Moment in der Funktionsüberwachung
+U	41	1	0	1	1	0	-	Actual gear
+U	43	1	0	0.390625	1	0	%	Indiziertes Sollmoment für ZW-Eingriff vor Momentenbegrenzung
+U	44	1	0	10	1	0	Ohm	Internal resistance wideband sensor
+U	64	1	0	0.390631	1	0	%	DK-Winkel der Notluftposition
+U	65	1	0	0.01953125	1	0	V	Spannung Drosselklappen-Poti 1 am unteren Anschlag
+U	6B	1	0	0.390625	1	0	%	Tastverhaltnis Elektrolufter
+U	71	1	0	0.01953125	1	0	V	ADC- voltage air mass
+U	72	1	0	0.01953125	1	0	V	ADC- voltage engine temperature
+U	73	1	0	0.01953125	1	0	V	ADC- voltage intake air temperature
+U	74	1	0	0.01953125	1	0	V	ADC- Spannung Temperaturkuehleraustritt
+U	75	1	0	0.01953125	1	0	V	ADC- voltage ambient pressure sensor
+U	76	1	0	0.390631	1	0	%	Dauer-RAM: Sollwert DK-Winkel in Notluftposition, bez. auf UMA
+U	7E	1	0	0.01	1	0	-	Normalised heating power of oxygen sensor after catalytic
+U	80	1	1	23.84187	1	0	V/s	Integratorgradient für Nulltest-Diagnose Klopfregelung
+U	81	1	0	0.01953125	1	0	V	Integratorwert Klopfregelung Meßfensteranfang
+U	82	1	0	0.0625	1	0	-	Lambda-Sollwert bez. auf Einbauort Lambdasonde
+U	85	1	0	0.0078125	1	0	-	Fast mean value of lambda control factor
+U	8C	1	0	25.6	1	0	s	Time counter ab end of start
+U	8D	1	0	0.078125	1	0	V	Normalised reference level KR SW- cylinder 0
+U	8E	1	0	0.078125	1	0	V	Normalised reference level KR SW- cylinder 1
+U	8F	1	0	0.078125	1	0	V	Normalised reference level KR SW- cylinder 2
+U	91	1	0	0.078125	1	0	V	Normalised reference level KR SW- cylinder 4
+U	92	1	0	0.078125	1	0	V	Normalised reference level KR SW- cylinder 5
+U	94	1	0	0.078125	1	0	V	Normalised reference level KR SW- cylinder 7
+U	9D	1	1	0.0004882812	1	0	-	I-Anteil der stetigen LRHK (Byte)
+U	9F	1	1	0.001953125	1	0	V	Correction value of wideband sensor-voltage before catalytic
+U	A3	1	0	4	1	0	kg/h	Abgasmassenfluß gefiltert, Bank 1
+U	A5	1	0	256	1	0	s	Off time (byte)
+U	A6	1	0	0.01953125	1	0	V	Wideband sensor-voltage before catalytic converter, corrected
+U	A8	1	0	0.01953125	1	0	V	Sensor voltage before catalytic converter a wideband oxygen
+U	AA	1	0	0.015625	1	0	-	Dynamics value of wideband sensor (byte)
+U	AC	1	0	0.0078125	1	0	-	multiplikativer Gemischadaptionsfaktor unterer mult. Bereich
+U	B0	1	1	0.0625	1	0	-	Lambdaamplitude nach Filterung (Byte)
+U	BA	1	0	0.1	1	10.6	V	Alternator voltage
+U	BB	1	0	0.390625	1	0	%	Of alternator received load signal
+U	BD	1	1	0.5	1	0	-	Beladung des Aktivkohlefilters
+U	BE	1	0	1536	1	0	min	Operating time
+U	BF	1	0	5	1	-50	degC	Exhaust gas temperature in catalytic converter from model
+U	C1	1	0	0.0625	1	0	-	Istwert Lambdasonde, korrigiert um Zusatzamplitude
+U	C3	1	0	0.3906251	1	0	%	VVT-Sollwert in Prozent bzgl Verstellbereich Bank1
+U	C5	1	0	0.3906251	1	0	%	VVT-Istwert in Prozent bzgl. Verstellbereich Bank1
+U	C7	1	0	1	1	0	-	Operating mode byte
+U	CB	1	0	1	1	0	km/h	Vehicle speed, CAN-signal
+U	D6	1	0	0.390625	1	0	%	Reference torque for misfire detection
+U	FF	1	0	1	1	0	-	Umweltbedingung unbekannt
+M	000000	FF,FF,FF,FF
+M	0029CC	A,D6,12,3C
+M	0029CD	A,D6,12,3C
+M	0029CE	A,D6,12,3C
+M	0029CF	A,D6,12,3C
+M	0029D0	A,D6,12,3C
+M	0029D1	A,D6,12,3C
+M	0029D2	A,D6,12,3C
+M	0029D3	A,D6,12,3C
+M	0029D4	A,D6,12,3C
+M	0029D5	A,D6,12,3C
+M	0029D6	A,D6,12,3C
+M	0029D7	A,D6,12,3C
+M	0029D8	A,D6,12,3C
+M	0029DD	A,1A,B,8C
+M	0029E2	A,12,14,3C
+M	0029E3	A,1A,3C,35
+M	0029E4	A,12,14,B
+M	0029E5	B,1A,6,5
+M	0029E7	A,13,3C,5
+M	0029ED	A,1A,AC,6
+M	0029EF	5,6,1A,A
+M	0029F0	5,6,1A,A
+M	0029F4	A3,1A,BF,C1
+M	002A12	A,12,14,B
+M	002A13	A,12,14,B
+M	002A14	3C,35,24,14
+M	002A15	3C,35,24,14
+M	002A16	3C,35,24,14
+M	002A17	3C,35,24,14
+M	002A18	A,14,24,B
+M	002A19	A,12,14,B
+M	002A1A	12,13,41,BD
+M	002A1D	A,3C,14,B
+M	002A1E	A,3C,14,B
+M	002A21	A,3C,14,B
+M	002A22	A,3C,14,B
+M	002A2A	A,12,14,B
+M	002A58	A,12,14,B
+M	002A59	A,14,12,C5
+M	002A5B	A,14,12,C5
+M	002A5D	A,14,12,C3
+M	002A5F	A,14,12,24
+M	002A61	A,14,12,24
+M	002A63	A,14,12,C5
+M	002A65	A,14,12,24
+M	002A67	A,14,12,C5
+M	002A69	A,14,12,24
+M	002A6B	A,14,12,C5
+M	002A6C	A,14,12,BE
+M	002A6D	A,8C,12,C5
+M	002A6F	12,BE,A,1A
+M	002A78	A,1A,FF,FF
+M	002A79	A,1A,FF,FF
+M	002A7A	A,1A,FF,FF
+M	002A7C	A,1A,FF,FF
+M	002A80	A,12,14,B
+M	002A83	A,1A,12,14
+M	002A85	A,12,14,B
+M	002A88	A,1A,12,C7
+M	002A8A	A,1A,12,C7
+M	002A8C	A,1A,12,C7
+M	002A8E	A,1A,12,C7
+M	002A90	A,1A,12,C7
+M	002AE2	A,3E,24,14
+M	002B2C	A,FF,FF,3E
+M	002B5C	A,12,24,14
+M	002B5D	A,12,24,14
+M	002B62	A,12,24,14
+M	002B63	A,12,24,14
+M	002B66	A,12,24,14
+M	002B7A	A,12,14,B
+M	002B7F	11,15,13,35
+M	002B81	A,1A,14,15
+M	002B82	A,1A,14,15
+M	002B84	A,12,14,B
+M	002B98	14,BE,12,24
+M	002B99	A,14,12,BE
+M	002B9A	A,1A,1F,22
+M	002B9B	A,1A,1F,22
+M	002B9C	A,1A,1F,22
+M	002BA7	A,23,1A,12
+M	002BAC	A,1A,14,B
+M	002BAD	14,13,A,12
+M	002BC0	12,13,24,14
+M	002BC1	12,13,24,14
+M	002C24	12,8C,A6,A8
+M	002C31	9D,A8,17,85
+M	002C37	82,A8,29,3C
+M	002C39	AA,B0,A8,85
+M	002C3B	8C,A8,17,44
+M	002C47	14,B,A8,9F
+M	002C49	9D,A8,17,85
+M	002C4B	9F,8C,14,A8
+M	002C4D	A8,82,44,9F
+M	002C4F	A8,82,44,8C
+M	002C51	A8,82,44,9F
+M	002C53	14,A8,82,9F
+M	002C61	29,44,A8,B
+M	002C6D	A,2B,33,17
+M	002C71	2B,8C,33,17
+M	002C84	2B,8C,33,17
+M	002C9C	B,8C,14,44
+M	002C9E	7E,2F,2B,33
+M	002CA0	B,8C,29,44
+M	002CA8	7E,17,2B,33
+M	002CEF	14,12,15,28
+M	002CF0	14,13,15,28
+M	002CF1	14,13,15,28
+M	002CF8	A,15,26,27
+M	002CF9	A,28,24,27
+M	002CFA	A,28,24,26
+M	002CFF	14,13,26,65
+M	002D00	14,13,15,64
+M	002D01	14,13,15,64
+M	002D02	14,13,64,76
+M	002D03	A,14,13,23
+M	002D04	14,13,26,65
+M	002D05	A,14,13,23
+M	002D0F	A,13,15,71
+M	002D13	A,13,15,71
+M	002D1A	A,23,1B,1D
+M	002D1B	A,23,1B,1D
+M	002D1C	A,23,1B,1D
+M	002D28	A,1A,12,14
+M	002D29	A,1A,12,C7
+M	002D36	A,1B,1C,14
+M	002D37	A,1B,1C,14
+M	002D6D	A,12,14,B
+M	002D6E	A,1A,20,21
+M	002D6F	A,1A,43,40
+M	002D70	14,13,A,12
+M	002D71	14,13,A,12
+M	002D72	14,13,A,12
+M	002D74	A,12,14,B
+M	002D75	A,15,1F,23
+M	002D76	1B,1C,23,1F
+M	002D77	A,1A,21,B
+M	002DBF	A,1A,14,8C
+M	002DC1	A,1A,14,8C
+M	002DCF	A,1A,14,8C
+M	002DD7	A,1A,14,8C
+M	002DD9	A,1A,14,8C
+M	002DDA	A,1A,14,8C
+M	002DDB	A,1A,14,8C
+M	002DDC	A,1A,14,8C
+M	002DDD	A,1A,14,8C
+M	002DDE	A,14,12,8C
+M	002DE6	A,1A,14,8C
+M	002E24	A,12,3,14
+M	002E25	A,12,3,14
+M	002E26	A,12,3,14
+M	002E27	A,12,3,14
+M	002E28	A,12,3,14
+M	002E29	A,12,3,14
+M	002E2A	A,12,3,14
+M	002E2B	A,12,3,14
+M	002E2C	A,12,3,14
+M	002E2D	A,12,3,14
+M	002E2E	A,12,3,14
+M	002E2F	A,12,3,14
+M	002E3C	A,12,14,B
+M	002E3D	A,12,14,B
+M	002E3E	A,12,14,B
+M	002E3F	A,12,14,B
+M	002E40	A,12,14,B
+M	002E41	A,12,14,B
+M	002E42	A,12,14,B
+M	002E43	A,12,14,B
+M	002E44	A,12,14,B
+M	002E45	A,12,14,B
+M	002E46	A,12,14,B
+M	002E47	A,12,14,B
+M	002E48	A,12,14,B
+M	002E49	A,12,14,B
+M	002E4A	A,12,14,B
+M	002E4B	A,12,14,B
+M	002E4C	A,12,14,B
+M	002E4D	A,12,14,B
+M	002E4E	A,12,14,B
+M	002E4F	A,12,14,B
+M	002E50	A,12,14,B
+M	002E51	A,12,14,B
+M	002E52	A,12,14,B
+M	002E53	A,12,14,B
+M	002E60	A,12,14,B
+M	002E68	A,1A,8D,94
+M	002E69	A,1A,92,8F
+M	002E6A	A,1A,8E,91
+M	002E6E	A,12,3,14
+M	002E6F	A,12,3,14
+M	002E72	A,1A,80,81
+M	002E73	A,1A,80,81
+M	002E7A	A,1A,FF,FF
+M	002E7B	A,1A,FF,FF
+M	002E97	14,BA,A,BB
+M	002E98	A,14,13,BB
+M	002E99	14,BA,A,BB
+M	002E9A	A,14,13,BB
+M	002E9F	A,14,12,3C
+M	002EE0	25,13,A,72
+M	002EE1	25,13,A,72
+M	002EE4	A5,13,3E,24
+M	002EEA	A,12,24,74
+M	002EF4	A,12,24,74
+M	002EF5	A,12,13,14
+M	002EFC	A,12,14,6B
+M	002EFE	A,12,14,6B
+M	002F08	A,12,24,73
+M	002F09	A,12,24,73
+M	002F0B	A,12,24,73
+M	002F17	A,12,13,14
+M	002F44	A,12,14,8C
+M	002F45	A,12,14,BE
+M	002F46	A,12,14,8C
+M	002F4E	A,1A,CB,14
+M	002F4F	A,1A,CB,14
+M	002F50	A,1A,14,CB
+M	002F59	A,14,12,8C
+M	002F5A	A,1A,14,B
+M	002F62	A,12,B,14
+M	002F6C	A,12,14,B
+M	002F71	A,12,14,B
+M	002F77	A,B,24,75
+M	002F78	A,B,24,75
+M	002F7B	A,12,1A,8C
+M	002F7E	A,24,12,A5
+M	002F7F	A,24,12,A5
+M	002F80	14,24,A5,8C
+M	002F87	A,24,12,A5
+M	002F88	A,24,12,A5
+M	002F8A	A,14,24,12
+M	002FA3	14,A,8C,BE
+M	0030AC	A,12,14,B
+M	0030AD	A,12,14,B
+M	0030AE	A,12,14,B
+M	0030AF	A,12,14,B
+M	0030B0	A,12,14,B
+M	0030B1	A,12,14,B
+M	0030B2	A,12,14,B
+M	0030B3	A,12,14,B
+M	0030B4	A,12,14,B
+M	0030B5	A,12,14,B
+M	0030B6	A,12,14,B
+M	0030B7	A,12,14,B
+M	0030D4	A,1A,14,8C
+M	0030E8	A,1A,11,23
+M	00CD87	A,1A,14,8C
+M	00CD8B	A,1A,14,8C
+M	00CDB7	A,1A,14,8C
+M	00CDC7	A,1A,14,8C
+M	00CDCB	A,1A,14,8C
+M	00CDDD	A,1A,14,8C
+M	00CDE0	A,1A,14,8C
+M	00FFFF	FF,FF,FF,FF

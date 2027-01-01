@@ -23,6 +23,6 @@ Two projects to look at:
 
 ## Fault codes
 
-- About 3,850 codes of BMW's newer files are not in the lists, most of them of DME_BX8, N73H, MEVD1724, S55, MSD80, MEVD172Y, S63TU and N63TU. D83BX7C0
-  and DME8FF have no list at all.
-- The data saved with a fault (distance, engine speed and so on) for the petrol engines and the F series.
+- Some names of stored values are still in German, where no translation was certain.
+- Values made of several bits are shown as they are (hex), without the text BMW has for them.
+- F series control units other than the engine: names and units of their stored values.

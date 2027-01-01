@@ -1,0 +1,640 @@
+S	1
+U	4201	2	0	0.0390625	1	0	hPa	Ambient pressure
+U	4205	2	0	0.078125	1	0	hPa	Pressure before throttle valve
+U	4206	2	0	0.03125	1	0	kg/h	[0] Mass flow via throttle valve bank 1
+U	4300	1	0	0.75	1	-48	degC	Engine-temperature
+U	4306	1	0	1	1	0	rpm	Quittung Solldrehzahl von BSS-Wasserpumpe
+U	4307	1	0	1	1	0	-	Received. Status of BSS-water pump
+U	4308	1	0	1	1	0	1/min	EWAPU Volumenstrom soll (gesamt)
+U	4310	2	1	0.01	1	0	-	Setpoint temperature coolant
+U	4402	2	0	0.75	1	-48	degC	Oil temperature after Filter
+U	4403	4	0	0.0001220703	1	0	-	Kraftstoffverbrauch seit letztem Ölwechsel
+U	4404	2	0	10	1	0	Km	Olkilometer
+U	4405	2	0	1	1	0	-	Sensor raw value oil level
+U	4406	2	0	1	1	0	-	Sensorrohwert Permittivität
+U	4407	2	0	1	1	0	-	Sensor raw value oil temperature
+U	4408	2	1	0.1	1	0	degC	Oil temperature unfiltered
+U	4409	1	0	0.2929688	1	0	-	Oil level unfiltered in [mm]
+U	440A	2	0	9.155273e-05	1	0	-	Permitivität für den Tester
+U	440B	1	0	0.01	1	0	-	CodingDataSet-ÖL-Länderfaktor1- EEPROM
+U	440C	1	0	0.01	1	0	-	CodingDataSet-ÖL-Länderfaktor2- EEPROM
+U	440D	1	0	0.01	1	0	-	Länderfaktor 1
+U	440E	1	0	0.01	1	0	-	Länderfaktor 2
+U	440F	1	0	0.2929688	1	0	-	Short-term-oil level-mean value for DIS-tester
+U	4411	2	1	10	1	0	-	Restweg aus Kraftstoffverbrauch abgeleitet
+U	4412	2	0	1	1	0	month	Öllaufzeit
+U	4418	2	0	1	1	0	-	Status Ölzustandssensor
+U	4420	2	1	0.1	1	0	degC	Input temperature oil pressure controller
+U	4421	2	1	3.051758e-05	1	0	-	Oil pressure controller P-component
+U	4422	2	1	3.051758e-05	1	0	-	Oil pressure controller I-component
+U	4423	2	1	3.051758e-05	1	0	-	Oil pressure controller D-component
+U	4424	1	0	1	1	0	-	Condition fault oil level sensor
+U	4425	2	1	0.1	1	0	degC	Temperatur Oelsumpf
+U	4426	1	0	1	1	0	-	Operating mode oil pressure control
+U	4427	1	0	1	1	0	-	Status request oil level measurement
+U	4428	1	2	1	1	0	0/1	Condition oil pressure function at
+U	4429	1	2	1	1	0	0/1	Anforderung Oelniveaudetailmessung
+U	442A	1	0	1	1	0	-	Oil temperature valid
+U	442B	1	0	1	1	0	-	Kodierung Antriebsart (Keine-Heck-Allrad-Front)
+U	442C	1	0	1	1	0	mm	Rohwert Oilniveau
+U	442D	2	0	0.2929688	1	0	mm	Korrigiertes Niveau aus TP in MinErk
+U	442E	2	0	0.2929688	1	0	mm	Niv-Mittelwert QntMssg
+U	442F	1	0	1	1	0	cl	ABK interface oil level
+U	4430	1	0	1	1	0	-	LSB Status for On_oelniveau
+U	4431	1	0	1	1	0	-	MSB Status for On_oelniveau
+U	4432	1	0	1	1	0	-	Status des ÖNS-Komponententreibes
+U	4433	1	0	1	1	0	-	Status of ÖNS-sensor
+U	4434	1	0	1	1	0	-	Bedingung Motorölsensorfehler im Niveauerfassungssystem
+U	4435	1	2	1	1	0	0/1	Condition oil pressure
+U	4436	2	0	1	1	0	hPa	Oil pressure actual value (absolute pressure)
+U	4500	1	2	1	1	0	0/1	Bedingung Kurbelwelle dreht
+U	4501	2	1	0.001	1	0	mm	Integrierter Offset Hubadaption
+U	4505	2	1	0.0078125	1	0	Grad KW	Setpoint angle intake-VANOS
+U	4506	2	0	0.1	1	0	Grad KW	Intake camshaft position
+U	4507	2	0	0.1	1	0	Grad KW	Exhaust camshaft position
+U	4508	1	2	1	1	0	0/1	Bedingung fuel-off Adaption im eingeschwungenen Bereich
+U	4509	1	2	1	1	0	0/1	Condition fuel-off adaptation for catalytic converter heating
+U	450C	1	2	1	1	0	0/1	Kurbelwellenadaption Einlass erfolgt
+U	450D	1	2	1	1	0	0/1	Kurbelwellenadaption Auslass erfolgt
+U	450E	2	1	0.02197266	1	0	deg CrS	[0] Crankshaft zero point shift in degrees for angle offset
+U	4510	1	2	1	1	0	0/1	VVT-position controller, permanent deviation detected
+U	4511	1	2	1	1	0	0/1	VVT-Lageregelung, Schwingung erkannt
+U	4512	1	2	1	1	0	0/1	VVT überlastet
+U	4513	1	2	1	1	0	0/1	VVT-Überlastung, klemmender Steller
+U	4514	1	2	1	1	0	0/1	VVT-Adaption möglich
+U	4515	1	0	1	1	0	-	Request, VVT-stop learning
+U	4516	1	0	1	1	0	-	Status VVT-stop learning
+U	4517	2	1	0.02197266	1	0	deg CrS	[0] Adapted reference position exhaust camshaft edge, value 0
+U	4518	2	1	0.02197266	1	0	deg CrS	[1] Adapted reference position exhaust camshaft edge, value 1
+U	4519	2	1	0.02197266	1	0	deg CrS	[2] Adapted reference position exhaust camshaft edge, value 2
+U	451A	2	1	0.02197266	1	0	deg CrS	[3] Adapted reference position exhaust camshaft edge, value 3
+U	451B	2	1	0.02197266	1	0	deg CrS	[4] Adapted reference position exhaust camshaft edge, value 4
+U	451C	2	1	0.02197266	1	0	deg CrS	[5] Adapted reference position exhaust camshaft edge, value 5
+U	451D	2	0	1	1	0	-	Gesamtzeit VVT-Performancetest
+U	451E	2	0	1	1	0	A	Stromsumme VVT-Performancetest
+U	4520	2	0	0.01525879	1	0	-	Motorleistung Effektiv
+U	4521	2	0	0.1	1	0	kg/h	Fuel mass flow
+U	4522	2	0	0.02119478	1	0	mg/Hub	[0] Sollkraftstoffmassen Zylinder 1 (SLave 5)
+U	4523	2	0	0.02119478	1	0	mg/Hub	[3] Sollkraftstoffmassen Zylinder 4 (SLave 8)
+U	4524	2	0	0.02119478	1	0	mg/Hub	[6] Sollkraftstoffmassen Zylinder 3 (SLave 6)
+U	4525	2	0	0.02119478	1	0	mg/Hub	[9] Sollkraftstoffmassen Zylinder 2 (SLave 7)
+U	452A	2	1	0.1	1	0	Grad KW	Sollwert Auslassspreizung variable NWS BMW
+U	452B	2	1	0.1	1	0	Grad KW	Sollwert Einlassspreizung variable NWS BMW
+U	452C	2	1	0.1	1	0	Grad KW	Istwert Auslaßspreizung BMW
+U	452E	2	1	0.1	1	0	Grad KW	Istwert Einlaßspreizung BMW
+U	4530	1	0	1	1	0	-	[0] Current injection mode cylinder 1 (SLave 5)
+U	4531	1	0	1	1	0	-	[1] Current injection mode cylinder 4 (SLave 8)
+U	4532	1	0	1	1	0	-	[2] Current injection mode cylinder 3 (SLave 6)
+U	4533	1	0	1	1	0	-	[3] Current injection mode cylinder 2 (SLave 7)
+U	4536	2	1	0.125	1	0	hPa	[0] Regeldifferenz Ladedruck - bankspezifisch Bank1
+U	4538	2	1	0.02197266	1	0	deg CrS	[0] Mittlerer Versatz der äquidistanten Flanken der
+U	4539	2	1	0.02197266	1	0	deg CrS	[1] Mittlerer Versatz der äquidistanten Flanken der
+U	4600	2	1	0.02441406	1	0	%DK	Throttle valve angle relative to lower stop
+U	4601	2	0	0.001525879	1	0	%	Setpoint throttle valve angle, relative to (lower) stop
+U	4602	2	0	0.001	1	0	mm	Einlassventilhub (aus Exzenterwinkel gerechnet, mit
+U	4603	2	0	0.001	1	0	mm	Setpoint intake valve lift filtered
+U	4604	2	1	0.125	1	0	A	Alternator current
+U	4605	1	0	1	1	0	-	Chipversion Generator
+U	460A	2	0	0.015	1	0	V	momentane Batteriespannung
+U	460C	2	0	0.023481	1	0	V	Batteriespannung; vom AD-Wandler erfaßter Wert
+U	460D	2	0	0.004	1	-100	%	Correction value shutdown
+U	460E	2	0	0.004	1	-100	%	Abstand zur Startfähigkeit
+U	460F	1	0	0.390625	1	0	%	DF-Monitor für Batterie-Ladezustand in %
+U	4613	1	0	0.1	1	10.6	V	vom Generator empfangene Generatorsollspannung (Kopie
+U	4615	2	0	0.00125	1	0	A	Limit excitation current
+U	4616	1	0	0.1	1	0	s	vom Generator empfangene Load response Zeit (Kopie gesendeter
+U	4617	2	1	0.1	1	0	Nm	Abgenommenes Generatormoment
+U	4618	1	2	1	1	0	0/1	Speed threshold for LR-function alternator 1 active
+U	4619	1	2	1	1	0	0/1	Bedingung BSD Protokollinhalt für BSD2 Regler
+U	461A	1	0	0.1	1	10.6	V	Nominalspannung Regler Generator 1
+U	461B	2	0	1	1	0	1/min	Speed threshold for LoadResponse-function
+U	4650	1	0	0.75	1	-48	degC	Transmission temperature
+U	4651	2	0	0.001525879	1	0	%	Tastverhältniss Wastgateansteuerung
+U	4652	1	0	1	1	-40	degC	Getriebetemperatur Handschalter vom Sensor
+U	4680	1	2	1	1	0	0/1	Nullgangposition gelernt
+U	4681	1	2	1	1	0	0/1	Bereitschaft Getriebe Neutralposition anlernen
+U	4682	2	1	0.5	1	0	rpm	Speed transmission speed sensor
+U	4700	1	2	1	1	0	0/1	Condition sensor ready before catalytic converter
+U	4702	2	0	0.0004882812	1	0	V	Offset corrected sensor voltage before catalytic converter a
+U	4704	2	0	0.0002441406	1	0	-	Lambdasoll Begrenzung
+U	4710	2	0	0.0390625	1	0	hPa	Ambient pressure at switch-off for leak diagnosis
+U	4711	1	0	1	1	0	-	Anzahl erkannte Feinstleck durch Diagnose
+U	4712	1	0	1	1	0	-	Anzahl dichtes EVAP-System erkannt durch Diagnose
+U	4713	1	0	1	1	0	-	Zähler Leckdiagnose nicht durchgeführt auf Grund
+U	4714	2	0	1	1	0	-	Anzahl Schalterdiagnose im Nachlauf abgeschlossen mit
+U	4715	2	0	1	1	0	-	Number switch diagnosis in after-run completed with result
+U	4716	2	0	1	1	0	-	Anzahl Schalterdiagnose im Nachlauf mit 5°C
+U	471B	2	0	1	1	0	-	Counter leak diagnosis not carried out to cause fuel tank
+U	4800	1	2	1	1	0	0/1	Condition clutch pedal operated
+U	4801	1	2	1	1	0	0/1	Switch clutch
+U	4802	1	2	1	1	0	0/1	Bedingung umschalten auf KFPEDS
+U	4803	1	2	1	1	0	0/1	Bedingung für Kompressoreinschalten
+U	4804	1	2	1	1	0	0/1	Motorhaubensignalin Ordnung
+U	4805	1	2	1	1	0	0/1	Switch terminal 50 of CAN
+U	4807	2	0	0.25	1	0	1/min	Engine speed
+U	4808	2	0	0.25	1	0	1/min	Idle setpoint speed
+U	4809	1	2	1	1	0	0/1	Condition idle control
+U	480B	2	0	0.001525902	1	0	%PED	Normalised accelerator pedal angle
+U	480C	2	0	0.0234375	1	0	%	Fuellungssollwert Motormanager
+U	480D	2	0	0.05	1	-64	deg	Fahrbahnlaengsneigung geschaetzt
+U	480E	1	0	1	1	0	-	Qualitaet Fahrbahnlaengsneigung
+U	480F	1	0	1	1	0	-	Qualitaet Fahrbahnquerneigung
+U	4810	2	0	0.05	1	-64	deg	Fahrbahnquerneigung geschaetzt
+U	4811	1	1	0.217	1	0	m/s^2	Vehicle acceleration
+U	4812	2	1	0.0015625	1	0	m/s^2	Lateral acceleration
+U	4813	1	2	1	1	0	0/1	Bedingung Powerfail
+U	4880	1	0	0.78125	1	0	%	Max. quotient ignition angle efficiency-fault integral in
+U	4881	1	0	0.78125	1	0	%	Max. quotient ignition angle efficiency-fault integral in
+U	4882	2	0	1	1	0	-	Zähler Startabbrüche oder Zähler Startabbrüche oder
+U	4883	2	0	1	1	0	-	Counter aborted starts or final drive total
+U	4890	1	0	1	1	0	-	Tprot-Status
+U	4891	1	0	1	1	0	-	OBDRADAR aktiv (Abschaltung wegen Schreibzyklen)
+U	4A02	1	2	1	1	0	0/1	ATL-Leckagediagnose läuft
+U	4A17	2	0	0.004882812	1	0	V	Voltage pump current fuel tank diagnosis
+U	4A1B	1	2	1	1	0	0/1	Electric fuel pump
+U	4A1D	2	0	0.004882812	1	0	V	Spannung Bremsenunterdruck
+U	4A21	1	0	0.75	1	-48	degC	Kühlmitteltemperatur (Sensorwert) nach Tiefpassfilterung
+U	4A2B	1	0	0.75	1	-48	degC	physikalischer Temperaturwert, der sich bei Wandlung der
+U	4A2D	2	0	0.078125	1	0	hPa	Intake manifold-absolute pressure measured
+U	4A30	2	1	0.007105452	1	0	(Umdr./sec)	[0] Rough running cylinder 1 (Slave 5)
+U	4A32	2	1	0.007105452	1	0	(Umdr./sec)	[2] Rough running cylinder 3 (Slave 6)
+U	4A34	2	1	0.007105452	1	0	(Umdr./sec)	[1] Rough running cylinder 4 (Slave 8)
+U	4A35	2	1	0.007105452	1	0	(Umdr./sec)	[3] Rough running cylinder 2 (Slave 7)
+U	4A36	1	2	1	1	0	0/1	Bedingung für erkannte Klopfer
+U	4A37	2	0	0.004882812	1	0	V	[0] normalised reference level knock control cylinder 1
+U	4A39	2	0	0.004882812	1	0	V	[2] normalised reference level knock control cylinder 3
+U	4A3B	2	0	0.004882812	1	0	V	[1] normalised reference level knock control cylinder 4
+U	4A3C	2	0	0.004882812	1	0	V	[3] normalised reference level knock control cylinder 2
+U	4A49	2	1	0.1	1	0	Grad KW	[0] Ignition angle cylinder 1 (Slave 5)
+U	4A4A	2	1	0.1	1	0	Grad KW	[1] Ignition angle cylinder 4 (Slave 8)
+U	4A4C	2	1	0.1	1	0	Grad KW	[2] Ignition angle cylinder 3 (Slave 6)
+U	4A4D	2	1	0.1	1	0	Grad KW	[3] Ignition angle cylinder 2 (Slave 7)
+U	4A52	1	2	1	1	0	0/1	Condition sensor ready after catalytic converter
+U	4A54	1	2	1	1	0	0/1	Condition sensor after catalytic converter sufficiently heated
+U	4A56	1	2	1	1	0	0/1	Bedingung: Heizerstatus A liegt vor, Sonde ist ausreichend
+U	4A60	1	2	1	1	0	0/1	Condition brake light switch operated
+U	4A61	1	2	1	1	0	0/1	Condition brake test switch operated
+U	4A65	1	2	1	1	0	0/1	Bedingung Abgasklappe mit Resonator
+U	4A66	1	2	1	1	0	0/1	Condition DMTL-pump engine at
+U	4A67	1	2	1	1	0	0/1	Bedingung DMTL-Magnetventil an
+U	4A68	1	2	1	1	0	0/1	Bedingung Heizung DM-TL Portansteuerung
+U	4A69	1	2	1	1	0	0/1	MIL-control
+U	4A6A	1	2	1	1	0	0/1	Lamp FGR a
+U	4A6B	1	2	1	1	0	0/1	Condition for control EGAS-fault lamp
+U	4A6C	1	1	0.001	1	0	%	Correction factor for fuel quantity
+U	4A74	2	1	0.1	1	0	-	Tastverhältnis Kennfeldthermostat
+U	4A77	2	0	0.001525879	1	0	%	ausgegebenes Tastverhältnis für Tankentlüftungsventil (16
+U	4A7A	2	0	0.001525879	1	0	%	Tastverhältnis Einlaßnockenwellenregelung Ansteuerung
+U	4A7B	2	0	0.001525879	1	0	%	Tastverhältnis Auslaßnockenwellenregelung Ansteuerung
+U	4A85	2	0	3.051758e-05	1	0	-	multiplikative Gemischkorrektur der Gemischadaption
+U	4A91	1	0	0.00390625	1	0	-	Amplitudenverhältnis laafh/laafv gefiltert
+U	4A93	1	0	1	1	0	-	Fehlerzähler für Lernen Nullgang
+U	4A94	2	1	0.0078125	1	0	Grad KW	gespeicherter Nockenwellensollwinkel Auslaß
+U	4A95	2	1	0.02197266	1	0	deg CrS	[0] Adaptation value camshaft exhaust bank 1
+U	4A96	2	1	0.02197266	1	0	deg CrS	[0] Adaptation value camshaft intake bank 1
+U	4A97	1	2	1	1	0	0/1	Bedi. Vanos Einlass im Anschlag
+U	4A99	1	0	1	1	0	-	Status of fuel-off adaptation in current operation range
+U	4A9D	2	0	3.051758e-05	1	0	-	Multiplicative mixture correction of mixture adaptation
+U	4AA1	1	0	1	1	0	-	Zyklusflag: Tankentlüftungsventil Endstufe
+U	4AA4	1	0	1	1	0	-	Funktionsstatus LLRNS bei Anforderung Systemcheck
+U	4AAA	2	0	0.001525879	1	0	%	Duty cycle PWM control oil pressure
+U	4AAB	2	0	0.001525879	1	0	%	Tastverhältnis an Endstufe des Ladedruckstellers
+U	4AB0	2	0	0.0390625	1	0	hPa	Boost pressure- setpoint
+U	4AB1	2	0	0.0078125	1	0	km/h	Vehicle speed
+U	4AB3	4	0	0.01	1	0	km	Zähler für gefahrene Kilometer mit MIL EIN
+U	4AB4	4	0	0.1	1	0	s	sekundengenauer Betriebsstundenzähler als 32 Bitwert
+U	4AB8	2	0	0.004882812	1	0	V	Spannung Drucksensor Saugrohrdruck
+U	4ABC	2	0	0.1	1	0	kg/h	Luftmassenfluss gefiltert
+U	4ABD	1	2	1	1	0	0/1	Bedingung automatischer Start
+U	4ABE	2	1	0.02119446	1	0	mg	I-controller quantity control fuel system
+U	4ABF	2	0	0.003891051	1	0	l/h	Consumption without controller
+U	4AC0	2	0	0.003891051	1	0	l/h	Consumption with controller
+U	4AC2	4	0	1	1	0	-	Reset information
+U	4AC6	1	2	1	1	0	-	Modus Kraftstoffsystem (Druck-, Mengen-, oder Maximumregelung)
+U	4ACC	2	0	1	1	0	-	Luftklappe - Sollposition in Schritten
+U	4ACD	2	0	1	1	0	-	Luftklappe - Istposition in Schritten
+U	4AD0	1	0	1	1	0	-	Luftklappe - Diagnosestatus allgemein
+U	4AD1	1	0	1	1	0	-	Air flap - diagnosis status upper air flap
+U	4AD2	1	0	1	1	0	-	Air flap - Status upper air flap
+U	4AD3	1	0	1	1	0	-	Air flap - Status lower air flap
+U	4AD4	1	0	1	1	0	-	Luftklappe - Varianteninfo vom Steller
+U	4AD5	1	0	0.75	1	-48	degC	Fuel temperature
+U	4AD6	1	2	1	1	0	0/1	Bedingung Schubabschalten
+U	4AE2	1	2	1	1	0	-	Reset Information - Reset-group-ID of the last reset reason
+U	4AE3	2	2	1	1	0	-	Reset information - Reset-ID of load reset
+U	4AE4	4	0	1	1	0	-	Reset Information - User defined value of the last reset
+U	4AEB	2	0	0.001525879	1	0	%	Coolant temperature < 98°C
+U	4AEC	2	0	0.001525879	1	0	%	98°C =< coolant temperature =< 112°C
+U	4AED	2	0	0.001525879	1	0	%	113°C =< coolant temperature =< 120°C
+U	4AEE	2	0	0.001525879	1	0	%	121°C =< coolant temperature =< 125°C
+U	4AEF	2	0	0.001525879	1	0	%	Coolant temperature > 125°C
+U	4AF0	2	0	0.001525879	1	0	%	Engine oil temperature < 80°C
+U	4AF1	2	0	0.001525879	1	0	%	80°C =< engine oil temperature =< 110°C
+U	4AF2	2	0	0.001525879	1	0	%	110°C =< engine oil temperature =< 135°C
+U	4AF3	2	0	0.001525879	1	0	%	135°C =< engine oil temperature =< 150°C
+U	4AF4	2	0	0.001525879	1	0	%	Engine oil temperature > 150°C
+U	4AF5	2	0	0.001525879	1	0	%	Transmission oil temperature < 80°C
+U	4AF6	2	0	0.001525879	1	0	%	80°C =< transmission oil temperature =< 109°C
+U	4AF7	2	0	0.001525879	1	0	%	110°C =< transmission oil temperature =< 124°C
+U	4AF8	2	0	0.001525879	1	0	%	125°C =< transmission oil temperature =< 129°C
+U	4AF9	2	0	0.001525879	1	0	%	Transmission oil temperature > 129°C
+U	4AFA	2	0	0.001525879	1	0	%	Ambient temperature < 3°C
+U	4AFB	2	0	0.001525879	1	0	%	3°C =< ambient temperature =< 19°C
+U	4AFC	2	0	0.001525879	1	0	%	20°C =< ambient temperature =< 29°C
+U	4AFD	2	0	0.001525879	1	0	%	30°C =< ambient temperature =< 39°C
+U	4AFE	2	0	0.001525879	1	0	%	Ambient temperature > 39°C
+U	4B10	2	0	1	1	0	-	Superklopfen 1_1
+U	4B11	2	0	1	1	0	-	Superklopfen 1_2
+U	4B12	2	0	1	1	0	-	Superklopfen 1_3
+U	4B13	2	0	1	1	0	-	Superklopfen 2_1
+U	4B14	2	0	1	1	0	-	Superklopfen 2_2
+U	4B15	2	0	1	1	0	-	Superklopfen 2_3
+U	4B20	2	0	1	1	0	-	Superklopfen 3_1
+U	4B21	2	0	1	1	0	-	Superklopfen 3_2
+U	4B22	2	0	1	1	0	-	Superklopfen 3_3
+U	4B23	2	0	1	1	0	-	[0] Counter misfire detection cylinder 1 (Slave 5)
+U	4B25	2	0	1	1	0	-	[2] Counter misfire detection cylinder 3 (Slave 6)
+U	4B31	2	0	1	1	0	-	[1] Counter misfire detection cylinder 4 (Slave 8)
+U	4B32	2	0	1	1	0	-	[3] Counter misfire detection cylinder 2 (Slave 7)
+U	5800	2	0	0.1	1	0	s	Time counter ab end of start (16bit)
+U	5801	1	0	5	1	0	hPa	Ambient pressure
+U	5802	1	0	1	1	0	-	CARB FREEZE FRAME byte, bank 1, for LR
+U	5804	1	0	0.390625	1	0	%	relative Luftmasse (calc. load value) nach SAE J1979
+U	5805	1	0	0.75	1	-48	degC	Motortemperatur, linearisiert und umgerechnet
+U	5806	2	0	3.051758e-05	1	0	-	Lambda-Regler-Ausgang
+U	5807	2	0	3.051758e-05	1	0	-	Factor from lambda control adaptation for bank 1
+U	580B	2	0	0.0390625	1	0	hPa	Intake manifold-absolute pressure
+U	580C	1	0	40	1	0	1/min	Engine speed
+U	580D	1	0	1.25	1	0	km/h	Vehicle speed
+U	580E	1	1	0.75	1	0	Grad KW	Ignition angle cylinder 1
+U	580F	1	0	0.75	1	-48	degC	Ansaugluft-Temperatur
+U	5810	1	2	1	1	0	0/1	Aktualität Minimumwarnung
+U	5811	1	0	1	1	0	-	Engine oil level
+U	5812	2	0	0.1	1	0	kg/h	Mass flow air mass meter
+U	5813	1	0	0.75	1	0	%	Relative air charge
+U	5814	1	0	0.3921569	1	0	%PED	Normalised accelerator pedal angle
+U	5815	1	0	0.0942	1	0	V	Battery voltage
+U	5816	2	0	0.0002441406	1	0	-	Lambda-Sollwert bezogen auf Einbauort Lambda-Sensor
+U	5817	1	0	0.75	1	-48	degC	Ambient temperature
+U	5818	1	0	4	1	0	kg/h	Luftmassenfluß
+U	5819	2	1	0.5	1	0	rpm	Engine speed [1/min.]
+U	581A	2	1	0.0078125	1	0	Grad KW	Winkel Einlassventil oeffnet bezogen auf LWOT
+U	581B	2	1	0.0078125	1	0	Grad KW	Sollwinkel Nockenwelle Einlass öffnet
+U	581C	2	1	0.0078125	1	0	Grad KW	Winkel Auslassventil schließt bezogen auf LWOT
+U	581D	2	1	0.0078125	1	0	Grad KW	Sollwinkel Nockenwelle Auslass schließt
+U	581E	1	0	0.75	1	-48	degC	Ansauglufttemperatur, linearisiert und umgerechnet
+U	581F	2	0	10	1	0	km	Mileage at of detection oil level at minimum
+U	5820	1	2	1	1	0	0/1	Status terminal 15
+U	5821	1	0	0.75	1	-48	degC	Steuergerätetemperatur
+U	5822	1	0	1	1	-60	degC	Oil temperature
+U	5823	2	0	1	1	0	s	Off time
+U	5824	2	0	1	1	0	-	Fault status E-machine
+U	5825	2	1	0.01	1	0	V	Voltage of BCU measured
+U	5826	1	0	0.3921569	1	0	%DK	Throttle valve angle from potentiometer 1
+U	5827	2	0	0.003051758	1	0	%	Duty cycle for oxygen sensor heater
+U	5829	1	0	0.01	1	0	-	Normalised heating power of oxygen sensor after catalytic
+U	582B	2	0	0.001525879	1	0	%	Drehmomentaufnahme des Wandlers über CAN
+U	582C	2	0	0.0002441406	1	0	-	Oxygen sensor-actual value
+U	582D	2	1	0.0004882812	1	0	V	Correction value of wideband sensor-voltage before KAT
+U	582E	2	1	0.01	1	0	degC	Getriebeoeltemperatur am Wandleraustritt modeliert (8HP)
+U	582F	1	0	5	1	-50	degC	Exhaust gas temperature after KAT from model
+U	5830	2	0	0.0002441406	1	0	-	Dynamics value of wideband sensor
+U	5832	1	2	1	1	0	-	Status engine-coordinator
+U	5833	1	0	1	1	0	-	Status byte ON_Oelniveau
+U	5834	2	0	0.0390625	1	0	hPa	Ambient pressure of Sensor
+U	5835	1	0	1	1	0	-	Kennung Generator Hersteller
+U	5836	1	1	100	1	0	1/min/s	Filtered speed gradient
+U	5837	2	0	0.0005	1	0	MPa	Setpoint pressure high pressure system
+U	5838	1	0	0.390625	1	0	%	Relative torque for misfire detection
+U	5839	1	2	1	1	0	0/1	Bedingung Sicherheitskraftstoffabschaltung (SKA)
+U	583A	1	0	0.75	1	-48	degC	Ansaugluft-Temperatur bei Start
+U	583B	1	0	1	1	0	L	Fill level fuel fuel tank
+U	583C	1	0	0.0942	1	0	V	Batteriespannung; vom AD-Wandler erfasster Wert
+U	583D	2	0	6	1	0	min	Operating hours counter
+U	583E	2	0	0.001525902	1	0	%DK	Setpoint throttle valve angle, for. to lower stop
+U	583F	1	0	0.3921569	1	0	%DK	Setpoint DK-angle, relative to lower stop
+U	5840	2	0	0.001525902	1	0	%DK	DK-Winkel der Notluftposition
+U	5841	1	0	0.01953125	1	0	V	Temperature control unit
+U	5842	1	0	1	1	0	-	Identifier alternator type
+U	5843	1	0	1	1	0	-	Condition start request
+U	5844	2	1	0.1	1	0	degC	Chip temperature alternator 1
+U	5845	2	0	0.004882812	1	0	V	Sensor voltage before catalytic converter a wideband oxygen
+U	5846	2	0	0.004882812	1	0	V	Spannung PWG-Poti 1
+U	5847	2	0	0.004882812	1	0	V	Spannung PWG-Poti 2
+U	5849	2	0	0.004882812	1	-1	V	ADC-Spannung Lambdasonde hinter Katalysator
+U	584A	2	0	1	1	0	-	Current alternator status
+U	584C	2	0	0.001220703	1	0	V	Voltage DK-potentiometer 2
+U	584D	2	0	0.000390625	1	0	kg/h	Mass flow tank ventilation in intake manifold
+U	584E	2	0	0.001220703	1	0	V	Voltage DK-potentiometer 1
+U	584F	1	0	1	1	0	-	Erkennung Bordnetzinstabilität
+U	5850	2	0	0.004882812	1	0	V	Signal voltage of coolant temperature sensor
+U	5852	2	0	0.02	1	-200	A	Battery current of IBS
+U	5853	2	0	0.001	1	0	V	Battery voltage of IBS
+U	5854	1	0	0.75	1	-48	deg C	Battery temperature of IBS
+U	5855	2	0	3.051758e-05	1	0	-	schneller Mittelwert des Lambdaregelfaktors
+U	5857	2	0	0.00125	1	0	A	Excitation current alternator 1
+U	5858	1	0	0.3921569	1	0	%DK	Throttle valve angle relative to lower stop
+U	585C	1	0	512	1	0	Ohm	Istwert Innenwiderstand Ri-Nernstzelle der Lambdasonde hinter
+U	585E	1	0	2	1	0	Ohm	Istwert Innenwiderstand Ri-Nernstzelle der Lambdasonde hinter
+U	5860	1	0	10	1	0	Ohm	Internal resistance of Nernst cell of wideband sensor
+U	5862	2	0	0.1	1	0	kPa	Setpoint oil pressure
+U	5863	1	0	0.0390625	1	0	Ohm	Internal resistance of Nernst cell of wideband sensor
+U	5865	1	0	0.2929688	1	0	-	Long-term-oil level-mean value for DIS-tester
+U	5866	1	0	1	1	0	-	Relativer Füllstand des Motoröls
+U	5867	2	0	10	1	0	Km	Driven distance of vehicle as information via CAN
+U	5868	1	0	1	1	0	-	Status Standverbraucher registriert Teil 1
+U	5869	1	0	1	1	0	-	Status Standverbraucher registriert Teil 2
+U	586A	2	0	0.00025	1	6	V	Current battery voltage
+U	586B	1	0	14.93333	1	0	min	Zeit, indem der Ruhestrom bei 80..200mA liegt
+U	586C	1	0	14.93333	1	0	min	Zeit, indem der Ruhestrom bei 200..1000mA liegt
+U	586E	1	0	14.93333	1	0	min	Zeit, indem der Ruhestrom größer als 1000mA liegt
+U	586F	2	1	1	1	0	hPa	Oil pressure
+U	5870	2	0	0.004882812	1	0	V	Spannung Umgebungsdrucksensor (word 10-Bit von ADC)
+U	5871	2	0	1	1	0	-	Zaehler VVT Endstufenpruefung
+U	5872	1	0	1	1	0	-	Reglerversion on Generator 1
+U	5874	2	0	0.001220703	1	0	V	ADC-voltage pump current fuel tank diagnosis
+U	5875	2	1	1	1	0	Nm	Setpoint-engine torque MSR for fast intervention
+U	5876	2	0	0.0005	1	0	MPa	Schnittstelle für Scan Tool Mode $01/$02 Raildruck Rohwert
+U	5877	2	0	1	1	0	°	Rotorposition VVT-Motor
+U	5878	2	1	3.051758e-05	1	0	-	I-Anteil der stetigen LRSHK Variante kontinuierlich
+U	587B	2	1	0.006103516	1	0	A	Soll-Bestromung VVT-Motor
+U	587C	2	0	0.0001	1	0	ms	Periodendauer des Nullgangsensorsignals
+U	587D	1	0	1	1	0	-	Status Nullgangsensor
+U	587E	1	0	0.75	1	-48	degC	Engine temperature-reference value from model
+U	587F	1	0	0.390625	1	0	%	Duty cycle E-fan
+U	5881	1	0	1	1	0	-	Actual-gear
+U	5882	1	0	0.75	1	-48	degC	Engine start temperature
+U	5883	2	0	7.629395e-05	1	0	V	[0] Spannung Klopfwert Zylinder 1 (Slave 5)
+U	5884	1	0	0.125	1	0	A	Limit excitation current E-machine 1
+U	5885	2	0	7.629395e-05	1	0	V	[2] Spannung Klopfwert Zylinder 3 (Slave 7)
+U	5887	2	0	0.005	1	0	-	Load degrees alternator 1
+U	5888	2	0	7.629395e-05	1	0	V	[1] Spannung Klopfwert Zylinder 4 (Slave 8)
+U	5889	2	0	0.0002441406	1	0	-	Lambda-actual value
+U	588B	2	0	0.01	1	0	s	Time after end of start
+U	588C	2	0	0.0234375	1	-273.15	degC	Ceramic temperature of wideband sensor
+U	5890	1	0	0.75	1	-48	degC	Radiator exhaust temperature read
+U	5891	2	1	0.5	1	0	Nm	Clutch engine torque actual value
+U	5892	2	1	0.0390625	1	0	hPa	Difference between ambient pressure and brake servo-pressure
+U	5893	2	0	0.001525879	1	0	%	Indiziertes Soll-Motormoment GS für schnellen Eingriff
+U	5894	2	0	7.629395e-05	1	0	V	[3] Spannung Klopfwerte Zylinder 2 (Slave 6)
+U	5896	2	0	0.0234375	1	-273.15	degC	Exhaust gas temperature after main catalytic converter from
+U	5898	2	0	0.001	1	0	V	Generatorsollspannung für Komponententreiber Generator
+U	5899	1	2	1	1	0	0/1	Bedingung Anforderung Motorrelais einschalten
+U	589A	2	0	0.01	1	0	%	Tastverhaltnis Nullgangsensor
+U	589B	1	2	1	1	0	0/1	Bedingung unzulässig hoher Motorstrom bei Kurzschluss erkannt
+U	589C	1	2	1	1	0	0/1	Condition release VVT-output stage
+U	589E	2	0	0.1	1	0	Grad	Setpoint eccentric shaft angle VVT
+U	589F	1	0	0.75	1	-48	degC	Battery temperature
+U	58A0	2	0	0.01820445	1	0	Ah	Entladung während Ruhestromverletzung
+U	58A1	4	0	1	1	0	-	Wegstrecke_km auf 1km genau
+U	58A2	2	0	0.1	1	0	Grad	Actual value eccentric shaft angle VVT
+U	58A3	2	1	0.1	1	0	Grad	Rel. eccentric shaft angle at upper mechanical. stop
+U	58A6	2	1	0.1	1	0	Grad	Rel. eccentric shaft angle
+U	58A7	2	0	1	1	0	min	Abstellzeit aus relativem Minutenzähler bis Motorstart
+U	58A8	2	1	0.1	1	0	Grad	Rel. eccentric shaft angle at lower mechanical. stop
+U	58A9	2	0	0.1	1	0	Grad	VVT Verstellbereich aus Urlernvorgang
+U	58AA	2	0	0.1	1	0	Grad	Verstellbereich des Exzenterwinkels
+U	58AB	2	0	0.001525879	1	0	%	DLR for DV-E: sum of PID-component
+U	58AC	2	0	0.01	1	0	V	Terminal voltage E-machine
+U	58AD	2	0	0.1	1	0	mg	Sauerstoffspeichervermögen KAT
+U	58AE	2	0	0.1	1	0	us	Peridendauer für Massenstrom aus HFM
+U	58AF	1	0	1	1	0	l	EKP-Sollvolumenstrom
+U	58B0	1	0	1	1	0	-	Zähler für Lerndauer eines Lernsteps
+U	58B1	2	0	0.001	1	0	ms	[0] Diagnose Zuendung: Brenndauer des Zuendfunkens aus dem
+U	58B2	2	0	0.001	1	0	ms	[1] Diagnose Zuendung: Brenndauer des Zuendfunkens aus dem
+U	58B3	2	0	0.001	1	0	ms	[2] Diagnose Zuendung: Brenndauer des Zuendfunkens aus dem
+U	58B4	2	0	0.001	1	0	ms	[3] Diagnose Zuendung: Brenndauer des Zuendfunkens aus dem
+U	58B7	1	0	1	1	0	hPa	Current brake pressure
+U	58B8	1	0	40	1	0	1/min	Motordrehzahl in der Funktionsuberwachung
+U	58B9	1	0	0.01953125	1	0	V	Pedal setpoint in of function monitoring
+U	58BA	2	0	0.046875	1	0	%	Bank mittel eingespritzte effektive relative Krafftstoffmasse
+U	58BB	2	1	0.006103516	1	0	A	Current for VVT-engine
+U	58BC	1	0	0.75	1	0	%	Relative air charge in of function monitoring
+U	58BD	1	0	1	1	0	-	Status Fehler Überlast VVT1
+U	58BE	1	0	1	1	0	-	DV-E-Adaption: Status Prüfbedingungen
+U	58BF	1	0	1	1	0	-	Bedingung Powerfail EEPROM
+U	58C0	2	0	0.75	1	-48	degC	VVT-output stage temperature from model
+U	58C1	4	0	0.05	1	0	us	Corrected segment duration
+U	58C2	1	0	1	1	0	-	Status control unit request wheel torque powertrain sum FAS
+U	58C3	1	0	1	1	0	-	Status STG Anforderung Drehmoment Kurbelwelle Fahrdynamik
+U	58C4	1	0	1	1	0	-	Status STG Anforderung Radmoment Antriebsstrang Summe
+U	58C5	1	0	1	1	0	-	Status control unit is brake torque sum
+U	58C6	1	0	1	1	0	-	Status STG ist Lenkwinkel Vorderachse
+U	58C7	1	0	1	1	0	-	Status STG Status Stabilisierung DSC
+U	58C8	2	1	0.003051758	1	0	%	geforderte Drehmomentänderung von der LLR (I-Anteil)
+U	58C9	1	0	1	1	0	-	vvtmode
+U	58CA	2	1	0.003051758	1	0	%	geforderte MD-Änderung von der LLR (PD-Zündungsanteil)
+U	58CB	2	0	1	1	0	-	PD-component fast idle control
+U	58CC	2	1	0.003051758	1	0	%	Verlustmoment Überwachung
+U	58CD	1	0	0.1	1	0	V	Voltage after VVT-relay
+U	58CE	2	0	1	1	0	-	Carrierbyte Schalterstati
+U	58CF	2	1	0.0625	1	0	Nm	Setpoint- engine torque from transmission monitoring in of
+U	58D0	1	0	0.390625	1	0	%	Berechnetes Ist-Moment in der Funktionsüberwachung
+U	58D1	1	0	0.75	1	-48	degC	Abkühlung des Motors im Vergleich zum letzten Abstellen
+U	58D2	1	0	0.5019608	1	0	-	Air flap - target position in degrees
+U	58D3	1	0	0.5019608	1	0	-	Air flap - actual position in degrees
+U	58D4	1	2	1	1	0	0/1	Startbedingung Kraftschluss erfüllt
+U	58D5	1	0	0.75	1	-48	degC	physikalischer Temperaturwert, der sich bei Wandlung der
+U	58D6	2	0	0.01	1	0	s	Transition Time O2Sensor Lean2Rich (Sensor2)
+U	58D7	2	0	0.004882812	1	0	V	Voltage value of intake air temperature sensor tfa1
+U	58D8	2	1	0.02441406	1	0	%DK	Difference-DK-angle setpoint - actual value
+U	58D9	1	0	1	1	0	-	Schrittzähler DK-Rückstellfeder-Prüfung
+U	58DA	2	0	0.001525879	1	0	%	koordiniertes Moment für Füllung
+U	58DB	2	0	1	1	0	-	Fehlerzähler abgasrelevante Aussetzer über alle Zylinder
+U	58DC	2	0	1	1	0	-	Intervallzähler für abgasrelevante Aussetzer
+U	58DD	2	0	0.078125	1	0	hPa	Pressure before throttle valve raw value
+U	58DE	2	0	0.004882812	1	0	V	Voltage pressure sensor before throttle valve
+U	58DF	2	0	0.01	1	0	s	Transition Time O2Sensor Rich2Lean (Sensor2)
+U	58E0	1	0	0.0078125	1	0	-	Adjustment DK-model (factor)
+U	58E1	1	1	8	1	0	kg/h	Adjustment DK-model (Offset)
+U	58E2	1	0	0.0078125	1	0	-	Adjustment EV-model (factor)
+U	58E3	1	1	8	1	0	kg/h	Adjustment EV-model (Offset)
+U	58E4	1	0	1	1	0	-	Actual-operating mode
+U	58E5	2	0	0.001	1	0	ms	[0] Filtered spark burn duration cylinder 1 (Slave 5)
+U	58E6	2	0	0.001	1	0	ms	[1] Filtered spark burn duration cylinder 4 (Slave 8)
+U	58E7	2	0	0.001	1	0	ms	[2] Filtered spark burn duration cylinder 3 (Slave 6)
+U	58E8	2	0	0.001	1	0	ms	[3] Filtered spark burn duration cylinder 2 (Slave 7)
+U	58E9	1	0	0.1	1	0	V	Received. voltage of BSS-water pump
+U	58EA	1	0	1	1	0	1/min	Received. actual speed of BSS-water pump
+U	58EB	1	0	0.75	1	-48	degC	überprüfte Umgebungstemp. vom CAN-Kombi
+U	58EC	1	0	1	1	-50	degC	Received. temperature of BSS-water pump
+U	58ED	1	0	0.5	1	0	A	Received. current of BSS-water pump
+U	58EE	1	0	0.75	1	-48	degC	Modelled ambient temperature
+U	58EF	2	0	0.0005	1	0	MPa	Filtered rail pressure-actual value (absolute pressure)
+U	58F0	2	0	0.0005	1	0	MPa	Unfiltered rail pressure actual value (abs.)
+U	58F1	1	0	1	1	0	-	Zähler für unplausible fsr_w Werte
+U	58F3	2	0	0.1	1	0	kPa	Unfiltered low pressure raw value
+U	58F4	2	0	0.004882812	1	0	V	Spannung Kraftstoffniederdrucksensor im 1 ms Raster
+U	58F5	1	0	0.01289062	1	0	V	Spannung Diagnose-Port VVT-Ansteuerung (3V ADC)
+U	58F6	2	1	0.00078125	1	0	V	Sollspannung des VVT Lagereglers
+U	58F7	1	0	1	1	0	-	VVT-current
+U	58F8	2	0	1	1	0	-	Zeitdauer anliegende Erregerstrombegrenzung
+U	58F9	1	0	1	1	0	-	Machine-type (BSD, LIN, SGR)
+U	58FA	1	1	0.5	1	0	-	gefilterter Faktor Tankentlüftungs-Adaption
+U	58FB	2	1	3.051758e-05	1	0	-	Delta Sondenoffset Führungsregelung
+U	58FC	1	0	1	1	0	-	Fertigungs-Werkstatt-,Transportmodus
+U	58FD	2	0	1	1	0	-	Untermodi des Fe Tra Fla Mode
+U	58FF	1	0	1	1	0	-	Umweltbedingung unbekannt
+U	5900	2	0	0.01	1	0	s	Gefiltertes zusätzlicher Sondendelay Mager-Fett, Sonde 2
+U	5901	2	0	0.01	1	0	s	Gefiltertes zusätzlicher Sondendelay Fett-Mager, Sonde 2
+U	5904	1	0	1	1	0	-	[1] IBS Status-/fault byte 1
+U	5905	1	0	1	1	0	-	[2] IBS Status-/fault byte 2
+U	5906	1	0	1	1	0	1/min	Setpoint speed water pump
+U	5916	1	0	0.5	1	0	%	Relative state of charge NV battery
+U	5917	1	0	1	1	0	-	Status DCDC-converter
+U	5918	1	0	0.5	1	0	%	Load DCDC-converter
+U	5919	4	0	1	1	0	-	Fault status E-machine
+U	591A	2	0	3.051758e-05	1	0	-	Fast mean value of lambda control factor coupling value
+U	591B	1	0	0.3921569	1	0	%PED	Normalised accelerator pedal angle coupling value Master Slave
+U	591C	2	0	0.0005	1	0	MPa	Filtered rail pressure-actual value of CAN coupling value
+U	591D	2	0	0.0005	1	0	MPa	Setpoint rail pressure control CAN coupling value Master Slave
+U	591E	1	0	0.390625	1	0	%	Reference torque for misfire detection coupling value Master
+U	591F	1	1	0.25	1	0	-	[0] Adjustment throttle valve model (Offset) LOW byte
+U	5920	1	1	0.25	1	0	-	[0] Adjustment intake valve model (Offset) LOW byte
+U	5922	2	0	0.0002441406	1	0	-	Lambda-actual value bank1 coupling value via CAN
+U	5923	2	0	0.001	1	0	mm	Istwert Einlassventilhub Koppelgröße üebr CAN
+U	592A	2	1	0.5	1	0	rpm	Motordrehzahl, hochaufgelöst
+U	592B	4	1	0.001	1	0	us	Pulsbreite DGI-Sensor min
+U	592C	4	1	0.001	1	0	us	Pulsbreite DGI-Sensor max
+U	592D	2	1	0.02197266	1	0	deg CrS	KW-angle offset in engine start
+U	592E	2	1	0.02197266	1	0	deg CrS	Motorabstellposition
+U	592F	1	2	1	1	0	-	Status Synchronisationsmodul
+U	5945	1	0	1	1	0	-	Anzahl der VVT Notläufe bis zum Tausch
+U	5946	1	0	1	1	0	-	Anzahl VVT Notläuf
+U	5953	2	0	1	1	0	-	Zähler 1 DMDZMS Preller
+U	5954	4	0	1	1	0	-	Zähler 2 DMDZMS Preller
+U	5960	2	0	0.001	1	0	mm	Intake valve lift
+U	F400	4	2	1	1	0	text	PID 00
+U	F401	4	2	1	1	0	text	PID 01
+U	F402	2	2	1	1	0	text	PID 02
+U	F403	2	2	1	1	0	text	PID 03
+U	F404	1	2	1	1	0	text	PID 04
+U	F405	1	2	1	1	0	text	PID 05
+U	F406	1	2	1	1	0	text	PID 06
+U	F407	1	2	1	1	0	text	PID 07
+U	F408	1	2	1	1	0	text	PID 08
+U	F409	1	2	1	1	0	text	PID 09
+U	F40A	1	2	1	1	0	text	PID 0A
+U	F40B	1	2	1	1	0	text	PID 0B
+U	F40C	2	2	1	1	0	text	PID 0C
+U	F40D	1	2	1	1	0	text	PID 0D
+U	F40E	1	2	1	1	0	text	PID 0E
+U	F40F	1	2	1	1	0	text	PID 0F
+U	F410	2	2	1	1	0	text	PID 10
+U	F411	1	2	1	1	0	text	PID 11
+U	F412	1	2	1	1	0	text	PID 12
+U	F413	1	2	1	1	0	text	PID 13
+U	F414	2	2	1	1	0	text	PID 14
+U	F415	2	2	1	1	0	text	PID 15
+U	F416	2	2	1	1	0	text	PID 16
+U	F417	2	2	1	1	0	text	PID 17
+U	F418	2	2	1	1	0	text	PID 18
+U	F419	2	2	1	1	0	text	PID 19
+U	F41A	2	2	1	1	0	text	PID 1A
+U	F41B	2	2	1	1	0	text	PID 1B
+U	F41C	1	2	1	1	0	text	PID 1C
+U	F41D	1	2	1	1	0	text	PID 1D
+U	F41E	1	2	1	1	0	text	PID 1E
+U	F41F	2	2	1	1	0	text	PID 1F
+U	F420	4	2	1	1	0	text	PID 20
+U	F421	2	2	1	1	0	text	PID 21
+U	F422	2	2	1	1	0	text	PID 22
+U	F423	2	2	1	1	0	text	PID 23
+U	F424	4	2	1	1	0	text	PID 24
+U	F425	4	2	1	1	0	text	PID 25
+U	F426	4	2	1	1	0	text	PID 26
+U	F427	4	2	1	1	0	text	PID 27
+U	F428	4	2	1	1	0	text	PID 28
+U	F429	4	2	1	1	0	text	PID 29
+U	F42A	4	2	1	1	0	text	PID 2A
+U	F42B	4	2	1	1	0	text	PID 2B
+U	F42C	1	2	1	1	0	text	PID 2C
+U	F42D	1	2	1	1	0	text	PID 2D
+U	F42E	1	2	1	1	0	text	PID 2E
+U	F42F	1	2	1	1	0	text	PID 2F
+U	F430	1	2	1	1	0	text	PID 30
+U	F431	2	2	1	1	0	text	PID 31
+U	F432	2	2	1	1	0	text	PID 32
+U	F433	1	2	1	1	0	text	PID 33
+U	F434	4	2	1	1	0	text	PID 34
+U	F435	4	2	1	1	0	text	PID 35
+U	F436	4	2	1	1	0	text	PID 36
+U	F437	4	2	1	1	0	text	PID 37
+U	F438	4	2	1	1	0	text	PID 38
+U	F439	4	2	1	1	0	text	PID 39
+U	F43A	4	2	1	1	0	text	PID 3A
+U	F43B	4	2	1	1	0	text	PID 3B
+U	F43C	2	2	1	1	0	text	PID 3C
+U	F43D	2	2	1	1	0	text	PID 3D
+U	F43E	2	2	1	1	0	text	PID 3E
+U	F43F	2	2	1	1	0	text	PID 3F
+U	F440	4	2	1	1	0	text	PID 40
+U	F441	4	2	1	1	0	text	PID 41
+U	F442	2	2	1	1	0	text	PID 42
+U	F443	2	2	1	1	0	text	PID 43
+U	F444	2	2	1	1	0	text	PID 44
+U	F445	1	2	1	1	0	text	PID 45
+U	F446	1	2	1	1	0	text	PID 46
+U	F447	1	2	1	1	0	text	PID 47
+U	F448	1	2	1	1	0	text	PID 48
+U	F449	1	2	1	1	0	text	PID 49
+U	F44A	1	2	1	1	0	text	PID 4A
+U	F44B	1	2	1	1	0	text	PID 4B
+U	F44C	1	2	1	1	0	text	PID 4C
+U	F44D	2	2	1	1	0	text	PID 4D
+U	F44E	2	2	1	1	0	text	PID 4E
+U	F44F	4	2	1	1	0	text	PID 4F
+U	F450	4	2	1	1	0	text	PID 50
+U	F451	1	2	1	1	0	text	PID 51
+U	F452	1	2	1	1	0	text	PID 52
+U	F453	2	2	1	1	0	text	PID 53
+U	F454	2	2	1	1	0	text	PID 54
+U	F455	1	2	1	1	0	text	PID 55
+U	F456	1	2	1	1	0	text	PID 56
+U	F457	1	2	1	1	0	text	PID 57
+U	F458	1	2	1	1	0	text	PID 58
+U	F459	2	2	1	1	0	text	PID 59
+U	F45A	1	2	1	1	0	text	PID 5A
+U	F45B	1	2	1	1	0	text	PID 5B
+U	F45C	1	2	1	1	0	text	PID 5C
+U	F45D	2	2	1	1	0	text	PID 5D
+U	F45E	2	2	1	1	0	text	PID 5E
+U	F45F	1	2	1	1	0	text	PID 5F
+U	F460	4	2	1	1	0	text	PID 60
+U	F461	1	2	1	1	0	text	PID 61
+U	F462	1	2	1	1	0	text	PID 62
+U	F463	2	2	1	1	0	text	PID 63
+U	F464	5	2	1	1	0	text	PID 64
+U	F465	2	2	1	1	0	text	PID 65
+U	F466	5	2	1	1	0	text	PID 66
+U	F467	3	2	1	1	0	text	PID 67
+U	F468	7	2	1	1	0	text	PID 68
+U	F469	7	2	1	1	0	text	PID 69
+U	F46A	5	2	1	1	0	text	PID 6A
+U	F46B	5	2	1	1	0	text	PID 6B
+U	F46C	5	2	1	1	0	text	PID 6C
+U	F46D	11	2	1	1	0	text	PID 6D
+U	F46E	9	2	1	1	0	text	PID 6E
+U	F46F	3	2	1	1	0	text	PID 6F
+U	F470	10	2	1	1	0	text	PID 70
+U	F471	6	2	1	1	0	text	PID 71
+U	F472	5	2	1	1	0	text	PID 72
+U	F473	5	2	1	1	0	text	PID 73
+U	F474	5	2	1	1	0	text	PID 74
+U	F475	7	2	1	1	0	text	PID 75
+U	F476	7	2	1	1	0	text	PID 76
+U	F477	5	2	1	1	0	text	PID 77
+U	F478	9	2	1	1	0	text	PID 78
+U	F479	9	2	1	1	0	text	PID 79
+U	F47A	7	2	1	1	0	text	PID 7A
+U	F47B	7	2	1	1	0	text	PID 7B
+U	F47C	9	2	1	1	0	text	PID 7C
+U	F47D	1	2	1	1	0	text	PID 7D
+U	F47E	1	2	1	1	0	text	PID 7E
+U	F47F	13	2	1	1	0	text	PID 7F
+U	F480	4	2	1	1	0	text	PID 80
+U	F483	5	2	1	1	0	text	PID 83
+U	F484	1	2	1	1	0	text	PID 84
+U	F485	10	2	1	1	0	text	PID 85
+U	F486	5	2	1	1	0	text	PID 86
+U	F487	5	2	1	1	0	text	PID 87

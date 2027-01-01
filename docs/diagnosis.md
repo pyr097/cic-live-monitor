@@ -170,3 +170,12 @@ HmiMain showed that the stock router instance does not forward local testers to 
 CIC's own diagnosis clients use, did reach the ECUs; that is the transport in use since 0.3.0. The collector
 picks the transport from the profile version: **v3 (KWP) uses MOIP**. Since 0.5.1 UDS identification
 (v2) also uses MOIP. Since 0.6.0 both go through CFW's shared service. The HSFZ/Tester Assistant path in `src/transport.c` is kept for host tests.
+
+## Data stored with a fault
+
+The Faults tab asks for it when a fault is opened. All requests only read. The layouts are in `catalog/detail`, one file for each control unit:
+
+- `P`: KWP `17 <code>`. Frequency, mileage (8 or 10 km a step) and the values that `M` names for this code.
+- `Q`: petrol engines of Siemens on the E series, `21 0A <code>`. The reply names its four values itself (`58xx`).
+- `S`: UDS `19 06 <code> FF` for the frequency and `19 04 <code> FF` for the records. Each value comes with its number; `17 00` is the mileage
+  in km. Without a file only these two are shown, because the length of a value is not in the reply.

@@ -473,7 +473,7 @@
 006F5E	- CAN message/EHC fault: air suspension - message EHC1 (ID 0x5DC) missing (RCV) (received from DSC-ECU).
 006F5F	- CAN message/VG fault: message DXC3 (ID 0x4FF) missing (RCV) (received from DSC-ECU).
 006F6E	EGS fault: message EGS2 missing or faulty
-006F6F	EGS fault: message EGS2 with wrong checksum or alive counter
+006F6F	EGS fault: message EGS2 with incorrect checksum or alive counter
 00D347	- CAN bus fault: CAN initialisation or bus off fault - CAN open circuit or short circuit?
 00D34C	- PT-CAN: General CAN fault. CAN1 passive.
 00D354	- CAN message/DME fault: Motronic - message DME1 (ID 0x316) missing (RCV) (received from DSC-ECU).

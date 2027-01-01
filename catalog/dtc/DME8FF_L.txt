@@ -449,10 +449,10 @@
 123702	Electric wastegate, position sensor, electrical: short circuit to ground
 123703	Electric wastegate 2, position sensor, electrical: short circuit to positive
 123704	Electric wastegate 2, position sensor, electrical: short circuit to ground
-124000	Charge air cooling system, shutoff valve: open circuit
-124001	Charge air cooling system shutoff valve: overtemperature detected
-124002	Charge air cooling system, shutoff valve: short circuit to positive
-124003	Charge air cooling system, shutoff valve: short circuit to ground
+124000	Charge air cooling system, shut-off valve: open circuit
+124001	Charge air cooling system shut-off valve: overtemperature detected
+124002	Charge air cooling system, shut-off valve: short circuit to positive
+124003	Charge air cooling system, shut-off valve: short circuit to ground
 128101	Oxygen sensor before catalytic converter, system check: signal stuck lean
 128201	Oxygen sensor before catalytic converter 2, system check: signal stuck lean
 128301	Oxygen sensor before catalytic converter, system check: signal stuck rich
@@ -983,7 +983,7 @@
 1D3650	Rear axle differential, plausibility: transmission ratio implausible
 1D3702	Power management: emergency recharging aborted
 1D3810	Clutch switch: positions to each other implausible
-1D3A01	EGS, signal monitoring (drivetrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
+1D3A01	EGS, signal monitoring (powertrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
 1D3C01	EGS, signal monitoring (transmission shift active status, Status_Schaltung_Aktiv_Getriebe): signal loss or invalid signal content
 1E0001	Idle speed control: speed too high
 1E0002	Idle speed control: speed too low
@@ -1083,7 +1083,7 @@
 1FB901	Check Control message: Engine speed! Shift down
 1FBB01	Check Control message: Fan defective!
 1FBC01	Check Control message: transport mode active
-1FBD02	Check Control message (ID 49): drivetrain. Have it checked soon
+1FBD02	Check Control message (ID 49): powertrain. Have it checked soon
 1FBD05	Check Control message (ID 807): disconnect the charging cable
 1FBD06	Check Control message (ID 808): check the charging cable
 1FBE02	Check Control message (ID 882): Secure vehicle against rolling away
@@ -1098,7 +1098,7 @@
 200D07	DME, safety function: bus signal target gear implausible
 200D09	DME, safety function: bus signal direction requested by driver implausible
 200D0A	DME, safety function: bus signal status feedback to driver assistance system implausible
-200D0B	DME, safety function: bus signal drivetrain engagement status implausible
+200D0B	DME, safety function: bus signal powertrain engagement status implausible
 200D0C	DME, safety function: bus signal speed reduction implausible
 200D0D	DME, safety function: bus signal clutch status implausible
 201004	CBS client: substitute value output
@@ -1135,10 +1135,10 @@
 20AD13	Main water pump: flap position faulty
 20BA20	Clutch switch, signal: signal missing
 20E120	Crankcase ventilation, vent hose: not connected/defective
-20F000	Main water pump shutoff valve, control: open circuit
+20F000	Main water pump shut-off valve, control: open circuit
 20F001	DME, internal error, driver, main water pump: temperature too high
-20F002	Main water pump shutoff valve, control: short circuit to positive
-20F003	Main water pump shutoff valve, control: short circuit to ground
+20F002	Main water pump shut-off valve, control: short circuit to positive
+20F003	Main water pump shut-off valve, control: short circuit to ground
 20F200	Heat management module: actuator sluggish
 20F201	Heat management module: closed stop outside tolerance
 20F202	Heat management module: open stop outside tolerance
@@ -1293,14 +1293,14 @@
 21A00F	Limp-home manager: combustion engine shutdown inhibit request from electric machine control unit
 21A010	Limp-home manager: standby request from electric machine control unit
 21A011	Limp-home manager: request from electric machine control unit to deactivate electric machine starting device
-21A012	Limp-home manager: gearbox fault during hybrid operation detected by EGS
-21A013	Limp-home manager: gearbox fault during electric driving detected by EGS
+21A012	Limp-home manager: transmission fault during hybrid operation detected by EGS
+21A013	Limp-home manager: transmission fault during electric driving detected by EGS
 21A014	Limp-home manager: mechanical limp-home, speed too low
 21A015	Limp-home manager: electrical limp-home, below speed threshold 2
 21A017	Limp-home manager: request EGS forced upshift stage 2 from electric machine control unit
 21A018	Limp-home manager: request EGS forced upshift stage 3 from electric machine control unit
 21A01C	Limp-home manager: request EGS forced upshift stage 1 from electric machine control unit
-21A01D	Limp-home manager: gearbox hybrid sequence control faulty
+21A01D	Limp-home manager: transmission hybrid sequence control faulty
 21A023	engine: false start or engine starting without a driver influence
 21A025	Combustion engine 2: false start or engine starting without a driver influence
 21A026	Engine: unusual key/MSA start detected
@@ -1315,7 +1315,7 @@
 21A11C	Limp-home manager: combustion engine switch-on inhibit request from electric machine control unit
 21A11D	Limp-home manager: combustion engine MSA shutdown request from electric machine control unit
 21A11F	Limp-home manager: request from electric machine control unit to deactivate combustion range display
-21A120	Limp-home manager: restart of combustion engine requested by automatic gearbox
+21A120	Limp-home manager: restart of combustion engine requested by automatic transmission
 21A122	Limp-home manager: request from electric machine control unit to deactivate auxiliary start device
 21A310	Emergency operation 1: collective fault for DME coupling
 21A311	Emergency operation 1, slave: collective fault for DME coupling
@@ -1357,31 +1357,31 @@
 21B008	Fuel tank pressure sensor/temperature sensor range or performance problem - overtemperature (reported by TFM)
 21B009	Fuel tank pressure sensor/temperature sensor - pressure signal stuck (reported by TFM)
 21B00A	Fuel tank pressure sensor/temperature sensor temperature implausible (reported by TFM)
-21B00B	Fuel tank ventilation system, tank function module timer - malfunction (reported by TFM)
+21B00B	Tank vent system, tank function module timer - malfunction (reported by TFM)
 21B00C	Tank vent system - very small leak detected (reported by TFM)
-21B00D	Fuel tank shutoff valve control circuit - malfunction or open circuit (reported by TFM)
-21B00E	Fuel tank shutoff valve control circuit - low (reported by TFM)
-21B00F	Fuel tank shutoff valve control circuit - high (reported by TFM)
-21B010	Fuel tank shut-off valve - sticks open (reported by TFM)
-21B011	Fuel tank shut-off valve - sticks closed (reported by TFM)
-21B012	Fuel tank shutoff valve control circuit - low (reported by TFM)
+21B00D	Fuel tank shut-off valve control circuit - malfunction or open circuit (reported by TFM)
+21B00E	Fuel tank shut-off valve control circuit - low (reported by TFM)
+21B00F	Fuel tank shut-off valve control circuit - high (reported by TFM)
+21B010	Fuel tank shut-off valve - stuck open (reported by TFM)
+21B011	Fuel tank shut-off valve - stuck closed (reported by TFM)
+21B012	Fuel tank shut-off valve control circuit - low (reported by TFM)
 21B013	Atmospheric isolation valve control circuit - malfunction or open circuit (reported by TFM)
 21B014	Atmospheric isolation valve control circuit - low (reported by TFM)
 21B015	Atmospheric isolation valve control circuit - high (reported by TFM)
-21B016	Atmospheric isolation valve - sticks open (reported by TFM)
-21B017	Atmospheric isolation valve - sticks closed (reported by TFM)
+21B016	Atmospheric isolation valve - stuck open (reported by TFM)
+21B017	Atmospheric isolation valve - stuck closed (reported by TFM)
 21B018	Atmospheric isolation valve control circuit - low (reported by TFM)
 21B019	Fuel filler flap position sensor/switch circuit - malfunction or open circuit (reported by TFM)
 21B01A	Fuel filler flap position sensor/switch circuit - low (reported by TFM)
 21B01B	Fuel filler flap position sensor/switch circuit - high (reported by TFM)
-21B01C	Fuel filler flap - sticks open (reported by TFM)
-21B01D	Fuel filler flap - sticks closed (reported by TFM)
+21B01C	Fuel filler flap - stuck open (reported by TFM)
+21B01D	Fuel filler flap - stuck closed (reported by TFM)
 21B01E	Fuel filler flap position sensor/switch circuit - high (reported by TFM)
 21B01F	Fuel filler flap opening request sensor/switch circuit - malfunction or open circuit (reported by TFM)
 21B020	Fuel filler flap opening request sensor/switch circuit - low (reported by TFM)
 21B021	Fuel filler flap opening request sensor/switch circuit - high (reported by TFM)
-21B022	Fuel filler flap opening request sensor/switch - performance problem or sticks open (reported by TFM)
-21B023	Fuel filler flap opening request sensor/switch - sticks closed (reported by TFM)
+21B022	Fuel filler flap opening request sensor/switch - performance problem or stuck open (reported by TFM)
+21B023	Fuel filler flap opening request sensor/switch - stuck closed (reported by TFM)
 21B024	Fuel filler flap lock control - malfunction or open circuit (reported by TFM)
 21B025	Fuel filler flap lock control circuit - low (reported by TFM)
 21B026	Fuel filler flap lock control circuit - high (reported by TFM)
@@ -1423,12 +1423,12 @@
 235410	Limp-home manager: idle speed increase request from electric machine control unit
 801230	Vehicle Security Client Security Module: internal error
 801330	Vehicle Security Client Security Module 2: internal error
-CD8401	FlexRay, message (request wheel torque drivetrain sum target limit driver assistance, 58.3.4): alive check
-CD8402	FlexRay, message (request wheel torque drivetrain sum target limit driver assistance, 58.3.4): checksum incorrect
-CD8403	FlexRay, message (request wheel torque drivetrain sum target limit driver assistance, 58.3.4): missing
-CD8405	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): alive check
-CD8406	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): checksum incorrect
-CD8407	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): missing
+CD8401	FlexRay, message (request wheel torque powertrain sum target limit driver assistance, 58.3.4): alive check
+CD8402	FlexRay, message (request wheel torque powertrain sum target limit driver assistance, 58.3.4): checksum incorrect
+CD8403	FlexRay, message (request wheel torque powertrain sum target limit driver assistance, 58.3.4): missing
+CD8405	FlexRay, message (target wheel torque powertrain stabilisation, 64.1.2): alive check
+CD8406	FlexRay, message (target wheel torque powertrain stabilisation, 64.1.2): checksum incorrect
+CD8407	FlexRay, message (target wheel torque powertrain stabilisation, 64.1.2): missing
 CD840A	FA-CAN Bus: communication error
 CD8410	LP-CAN Bus: communication error
 CD841F	FlexRay: physical bus error
@@ -1464,9 +1464,9 @@ CD8B1A	FlexRay, message (driving dynamics switch configuration, 272.4.8): missin
 CD8B1B	FlexRay, message (driving dynamics switch configuration 2, 272.4.8): alive check
 CD8B1C	FlexRay, message (driving dynamics switch configuration 2, 272.4.8): checksum incorrect
 CD8B1D	FlexRay, message (driving dynamics switch configuration 2, 272.4.8): missing
-CD8B1E	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): alive check
-CD8B1F	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): checksum incorrect
-CD8B20	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): missing
+CD8B1E	FlexRay, message (target wheel torque powertrain stabilisation, 64.1.2): alive check
+CD8B1F	FlexRay, message (target wheel torque powertrain stabilisation, 64.1.2): checksum incorrect
+CD8B20	FlexRay, message (target wheel torque powertrain stabilisation, 64.1.2): missing
 CD8B21	FlexRay, message (road gradient / effective front axle steering angle, 56.1.2): alive check
 CD8B22	FlexRay, message (road gradient / effective front axle steering angle, 56.1.2): checksum incorrect
 CD8B23	FlexRay, message (road gradient / effective front axle steering angle, 56.1.2): missing
@@ -1477,7 +1477,7 @@ CD8B27	FlexRay, message (vehicle speed, 55.3.4): alive check
 CD8B28	FlexRay, message (vehicle speed, 55.3.4): checksum incorrect
 CD8B29	FlexRay, message (vehicle speed, 55.3.4): missing
 CD8BFF	Network error: only to test
-CD8C04	LIN, communication (intelligent battery sensor), service (read checksum of IBS parameter data): missing or wrong checksum
+CD8C04	LIN, communication (intelligent battery sensor), service (read checksum of IBS parameter data): missing or checksum incorrect
 CD8D02	LIN, Communication (IBS), service (read cell voltages): invalid
 CD8D03	LIN, Communication (IBS), service (read checksum of IBS parameter data): invalid
 CD8D04	LIN, Communication (IBS), service (parameter download to IBS): invalid
@@ -1502,7 +1502,7 @@ CD8D21	LIN, communication (intelligent battery sensor), message (energy storage 
 CD8D22	LIN, Communication (GEN_LIN), message (identification alternator LIN, 0x12): missing
 CD8D23	LIN, Communication (RIS_LIN), message (RIS_Info LIN, 0x21): missing
 CD8D24	LIN, Communication (AKKS), message (status AKKS_LIN, 0x33): missing
-CD8D25	LIN, Communication (BCU150P), message (status diagnosis OBD_8_drivetrain LIN_BCU, 0x13): missing
+CD8D25	LIN, Communication (BCU150P), message (status diagnosis OBD_8_powertrain LIN_BCU, 0x13): missing
 CD8D26	LIN, Communication (BCU150P), message (status power generation vehicle electrical system_2_LIN, 0x5): missing
 CD8D27	LIN, Communication (BCU150P), message (status energy alternator vehicle electrical system_3_LIN, 0x6): missing
 CD8D28	LIN, Communication (FAN_1), message (status fan_1_LIN, 0x4): missing
@@ -1521,30 +1521,30 @@ CD9409	FlexRay, message (EPS electrical power request, 234.0.2): missing
 CD940A	FlexRay, message (driving dynamics crankshaft torque request, 58.1.4): alive check
 CD940B	FlexRay, message (driving dynamics crankshaft torque request, 58.1.4): checksum incorrect
 CD940C	FlexRay, message (driving dynamics crankshaft torque request, 58.1.4): missing
-CD940D	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): alive check
-CD940E	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): checksum incorrect
-CD940F	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): missing
-CD9410	FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4): alive check
-CD9411	FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4): checksum incorrect
-CD9412	FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4): missing
+CD940D	FlexRay, message (powertrain total wheel torque request, driver assistance, 33.1.4): alive check
+CD940E	FlexRay, message (powertrain total wheel torque request, driver assistance, 33.1.4): checksum incorrect
+CD940F	FlexRay, message (powertrain total wheel torque request, driver assistance, 33.1.4): missing
+CD9410	FlexRay, message (powertrain total wheel torque request, stabilisation, 43.1.4): alive check
+CD9411	FlexRay, message (powertrain total wheel torque request, stabilisation, 43.1.4): checksum incorrect
+CD9412	FlexRay, message (powertrain total wheel torque request, stabilisation, 43.1.4): missing
 CD9413	FlexRay, message (secured door sensor status, 256.3.4): alive check
 CD9414	FlexRay, message (secured door sensor status, 256.3.4): checksum incorrect
 CD9415	FlexRay, message (secured door sensor status, 256.3.4): missing
 CD9432	A-CAN, message (transmission control unit status, 0x39A) at undervoltage: missing
 CD9435	A-CAN, message (powertrain data, 0x1AF) at undervoltage: missing
-CD9437	FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4) at undervoltage: communication error
+CD9437	FlexRay, message (powertrain total wheel torque request, stabilisation, 43.1.4) at undervoltage: communication error
 CD944C	DME, safety function: bus signal longitudinal/lateral acceleration at centre of gravity invalid
 CD9462	FlexRay, message (torque of operating strategy, 94.1.2): missing
 CD9463	FlexRay, message (status electric traction motor, 238.1.2): missing
 CD9464	FlexRay, message (status electric traction motor operating mode, 94.0.2): missing
 CD9711	FlexRay, message (driving dynamics OBD diagnosis control, 247.0.2): missing
 CD9C12	A-CAN, message (long-term traction torque specification, 0x13E): missing, transmitter EME
-CDA002	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): alive check
-CDA004	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): missing
-CDA008	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): checksum incorrect
-CDA014	FlexRay, message (request wheel torque drivetrain sum recuperation, 64.0.2): alive check
-CDA015	FlexRay, message (request wheel torque drivetrain sum recuperation, 64.0.2): checksum incorrect
-CDA016	FlexRay, message (request wheel torque drivetrain sum recuperation, 64.0.2): missing
+CDA002	FlexRay, message (powertrain total wheel torque request, driver assistance, 33.1.4): alive check
+CDA004	FlexRay, message (powertrain total wheel torque request, driver assistance, 33.1.4): missing
+CDA008	FlexRay, message (powertrain total wheel torque request, driver assistance, 33.1.4): checksum incorrect
+CDA014	FlexRay, message (request wheel torque powertrain sum recuperation, 64.0.2): alive check
+CDA015	FlexRay, message (request wheel torque powertrain sum recuperation, 64.0.2): checksum incorrect
+CDA016	FlexRay, message (request wheel torque powertrain sum recuperation, 64.0.2): missing
 CDA025	FlexRay, message (actual rack force, 49.0.2): missing
 CDA026	FlexRay, message (actual wheel speed, 46.0.1): alive check
 CDA027	FlexRay, message (actual wheel speed, 46.0.1): checksum incorrect
@@ -1627,8 +1627,8 @@ CDA722	FA-CAN, message (status door sensors, secured, 0x1E1): missing
 CDA723	FA-CAN, message (status Crash, 0xAB): alive check
 CDA724	FA-CAN, message (status Crash, 0xAB): checksum incorrect
 CDA725	FA-CAN, message (status Crash, 0xAB): missing
-CDA726	FA-CAN, message (status diagnosis OBD 7 drivetrain, 0x3D7): alive check
-CDA727	FA-CAN, message (status diagnosis OBD 7 drivetrain, 0x3D7): missing
+CDA726	FA-CAN, message (status diagnosis OBD 7 powertrain, 0x3D7): alive check
+CDA727	FA-CAN, message (status diagnosis OBD 7 powertrain, 0x3D7): missing
 CDA728	FA-CAN, message (status instrument cluster display, 0x1B3): missing
 CDA729	FA-CAN, message (status ELV, 0x2C6): alive check
 CDA72A	FA-CAN, message (status ELV, 0x2C6): checksum incorrect
@@ -1670,7 +1670,7 @@ CDBB1E	A-CAN, message (transmission crankshaft torque request 2, 0xA0): alive ch
 CDBB1F	A-CAN, message (transmission crankshaft torque request 2, 0xA0): checksum incorrect
 CDBB20	A-CAN, message (transmission crankshaft torque request 2, 0xA0): missing
 CDBB21	A-CAN, message (transmission control unit status, 0x39A): missing
-CDBB24	EGS, signal monitoring (drivetrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
+CDBB24	EGS, signal monitoring (powertrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
 CDBB26	EGS, signal monitoring (transmission shift active status, Status_Schaltung_Aktiv_Getriebe): signal loss or invalid signal content
 CDBB27	A-CAN, message (actual data electric motor 1, 0x90): alive check
 CDBB28	A-CAN, message (actual data electric motor 1, 0x90): checksum incorrect
@@ -1720,9 +1720,9 @@ CDBB53	LE-CAN, message (electric drive data, 0x32F): missing
 CDBB54	LE-CAN, message (data Hybrid, 0x2DB): alive check
 CDBB55	LE-CAN, message (data Hybrid, 0x2DB): checksum incorrect
 CDBB56	LE-CAN, message (data Hybrid, 0x2DB): missing
-CDBB57	LE-CAN, message (data position gearbox line, 0x212): alive check
-CDBB58	LE-CAN, message (data position gearbox line, 0x212): checksum incorrect
-CDBB59	LE-CAN, message (data position gearbox line, 0x212): missing
+CDBB57	LE-CAN, message (data position powertrain, 0x212): alive check
+CDBB58	LE-CAN, message (data position powertrain, 0x212): checksum incorrect
+CDBB59	LE-CAN, message (data position powertrain, 0x212): missing
 CDBB5A	LE-CAN, message (energy storage unit 2 state of charge, 0x3DC): missing
 CDBB5B	LE-CAN, message (energy storage unit 2 predicted value, 0x3DA): missing
 CDBB5C	LE-CAN, message (energy storage unit 2 identification, 0x3E3): missing
@@ -1739,8 +1739,8 @@ CDBB66	LE-CAN, message (engine start/stop possibility. 0x3EC): missing
 CDBB67	LE-CAN, message (possibility of engine start and stop, 0xAD): missing
 CDBB68	LE-CAN, message (torque of operating strategy, 0x13E): missing
 CDBB69	LE-CAN, message (status DCDC, 0x13E): missing
-CDBB6A	LE-CAN, message (status diagnosis OBD 6 drivetrain, 0x3CD): alive check
-CDBB6B	LE-CAN, message (status diagnosis OBD 6 drivetrain, 0x3CD): missing
+CDBB6A	LE-CAN, message (status diagnosis OBD 6 powertrain, 0x3CD): alive check
+CDBB6B	LE-CAN, message (status diagnosis OBD 6 powertrain, 0x3CD): missing
 CDBB6C	LE-CAN, message (hybrid drive status, 0x3A4): alive check
 CDBB6D	LE-CAN, message (hybrid drive status, 0x3A4): checksum incorrect
 CDBB6E	LE-CAN, message (hybrid drive status, 0x3A4): missing
@@ -1748,9 +1748,9 @@ CDBB6F	LE-CAN, message (transmission control unit status, 0x39A): missing
 CDBB70	LE-CAN, message (hybrid transmission status, 0x409): alive check
 CDBB71	LE-CAN, message (hybrid transmission status, 0x409): checksum incorrect
 CDBB72	LE-CAN, message (hybrid transmission status, 0x409): missing
-CDBB73	LE-CAN, message (status gearbox line, 0x1AC): alive check
-CDBB74	LE-CAN, message (status gearbox line, 0x1AC): checksum incorrect
-CDBB75	LE-CAN, message (status gearbox line, 0x1AC): missing
+CDBB73	LE-CAN, message (status powertrain, 0x1AC): alive check
+CDBB74	LE-CAN, message (status powertrain, 0x1AC): checksum incorrect
+CDBB75	LE-CAN, message (status powertrain, 0x1AC): missing
 CDBB76	LE-CAN, message (status high-voltage battery unit 1, 0x1FA): missing
 CDBB77	LE-CAN, message (status high-voltage battery unit 4, 0x2A5): missing
 CDBB78	LE-CAN, message (status electric traction motor, 0x2B7): missing
@@ -1772,10 +1772,10 @@ CDBB87	FlexRay, message (wheel torque, electric driving, 38.1.4): alive check
 CDBB88	FlexRay, message (wheel torque, electric driving, 38.1.4): checksum incorrect
 CDBB89	FlexRay, message (wheel torque, electric driving, 38.1.4): missing
 CDBD0A	A-CAN, message (control of partial networks, 0x19E): missing
-CDC10A	Communication: signals (gearbox output speed) and (gearbox turbine speed) in A-CAN, message (powertrain data, 0x1AF): invalid
-CDC10B	Communication: signals (gearbox output speed) and (gearbox turbine speed) in LP-CAN, message (powertrain data, 0x1AF): invalid
-CDC10C	Communication: signals (gearbox gear selection status) and (gearbox shift active status) in A-CAN, message (transmission control unit status, 0x39A): invalid
-CDC10D	Communication: signals (gearbox gear selection status) and (gearbox shift active status) in LP-CAN, message (transmission control unit status, 0x39A): invalid
+CDC10A	Communication: signals (transmission output speed) and (transmission turbine speed) in A-CAN, message (powertrain data, 0x1AF): invalid
+CDC10B	Communication: signals (transmission output speed) and (transmission turbine speed) in LP-CAN, message (powertrain data, 0x1AF): invalid
+CDC10C	Communication: signals (transmission gear selection status) and (transmission shift active status) in A-CAN, message (transmission control unit status, 0x39A): invalid
+CDC10D	Communication: signals (transmission gear selection status) and (transmission shift active status) in LP-CAN, message (transmission control unit status, 0x39A): invalid
 CDC124	LP-CAN, message (transmission OBD diagnosis, 0x396): missing
 CDC125	LP-CAN, message (engine speed display dynamics, 0xF8): alive check
 CDC126	LP-CAN, message (engine speed display dynamics, 0xF8): missing
@@ -1792,11 +1792,11 @@ CDC130	LP-CAN, message (transmission crankshaft torque request 2, 0xA0): alive c
 CDC131	LP-CAN, message (transmission crankshaft torque request 2, 0xA0): checksum incorrect
 CDC132	LP-CAN, message (transmission crankshaft torque request 2, 0xA0): missing
 CDC134	LP-CAN, message (transmission control unit status, 0x39A): missing
-CDC135	LP-CAN, message (status gearbox line, 0x1AC): missing
+CDC135	LP-CAN, message (status powertrain, 0x1AC): missing
 CDC136	LP-CAN, message (status gear selector switch, 0x197): missing
 CDC137	LP-CAN, message (status current voltage vehicle electrical system, 0x2DA): missing
-CDC138	LP-CAN, message (status gearbox line, 0x1AC): alive check
-CDC139	LP-CAN, message (status gearbox line, 0x1AC): checksum incorrect
+CDC138	LP-CAN, message (status powertrain, 0x1AC): alive check
+CDC139	LP-CAN, message (status powertrain, 0x1AC): checksum incorrect
 CDC403	FA-CAN, message (vehicle condition, 0x3A0): missing
 CDC40A	FA-CAN Bus: communication error
 CDC410	LP-CAN Bus: communication error

@@ -434,7 +434,7 @@
 003324	USENS_HFM - mass air flow sensor, power supply
 003327	DKPOT12 - throttle potentiometer, plausibility
 003328	DKAD_OMA - throttle actuator, check of upper stop
-00332A	KGEA - crankcase ventilation, shutoff valve: control
+00332A	KGEA - crankcase ventilation, shut-off valve: control
 00CD87	FI_CAN_PT - PT-CAN transmit error
 00CD8B	FI_CAN_LO - LO-CAN transmit error
 00CDDD	EGS - message (transmission data, BA)

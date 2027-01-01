@@ -1136,7 +1136,7 @@ CD9508	0xCD9508 FlexRay, message (drivetrain total wheel torque request, stabili
 CD9602	0xCD9602 FlexRay, message (drivetrain total wheel torque request, recuperation, 47.0.2): alive check
 CD9604	0xCD9604 FlexRay, message (drivetrain total wheel torque request, recuperation, 47.0.2): missing
 CD9608	0xCD9608 FlexRay, message (drivetrain total wheel torque request, recuperation, 47.0.2): checksum incorrect
-CD9610	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): signal error
+CD9610	FlexRay, message (powertrain total wheel torque request, driver assistance, 33.1.4): signal error
 CD9702	0xCD9702 FlexRay, message (driving dynamics switch configuration, 272.4.8): alive check
 CD9704	0xCD9704 FlexRay, message (driving dynamics switch configuration, 272.4.8): missing
 CD9708	0xCD9708 FlexRay, message (driving dynamics switch configuration, 272.4.8): checksum incorrect
@@ -1253,8 +1253,8 @@ CDBB09	A-CAN, message (transmission crankshaft torque request 2, 0xA0): signal e
 CDBB10	0xCDBB10 A-CAN, message (hybrid transmission status, 0x409): alive check
 CDBB11	0xCDBB11 A-CAN, message (hybrid transmission status, 0x409): checksum incorrect
 CDBB12	0xCDBB12 A-CAN, message (hybrid transmission status, 0x409): missing
-CDBB23	communication: Signal (drivetrain turbine speed, Drehzahl_Getriebestrang_Turbine) in A-CAN, message (data transmission path, 0x1AF): void
-CDBB24	EGS, signal monitoring (drivetrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
+CDBB23	communication: Signal (powertrain turbine speed, Drehzahl_Getriebestrang_Turbine) in A-CAN, message (data transmission path, 0x1AF): void
+CDBB24	EGS, signal monitoring (powertrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
 CDBB25	communication: Signal (transmission gear selection status, Status_Gangwahl_Getriebe) in A / FA CAN message (status transmission control, 0x39A): void
 CDBB26	EGS, signal monitoring (transmission shift active status, Status_Schaltung_Aktiv_Getriebe): signal loss or invalid signal content
 CDBC10	0xCDBC10 A-CAN, message (electric drive data, 0x32F): missing

@@ -553,7 +553,7 @@
 284C00	Exhaust temperature sensor 6, plausibility: difference between measured and calculated exhaust temperature 6 too high
 286300	DDE control unit internal (IVDiaChp_0): injectors bank 1, driver module fault
 286400	Oxygen sensors, plausibility: difference in oxygen concentrations between oxygen sensor and oxygen sensor after catalytic converter too high
-288700	Clutch switch, plausibility: clutch signals drivetrain open and light actuation implausible relative to each other
+288700	Clutch switch, plausibility: clutch signals powertrain open and light actuation implausible relative to each other
 288800	Powermanagement (Layer_AEPBATTDEF): battery damaged during transport
 288900	Powermanagement (Layer_AEPBATTENTL): battery discharged during transport
 288A00	Powermanagement (Layer_AEPBNS): operation without battery
@@ -2011,8 +2011,8 @@ CD9584	Message (ST_BLT_CT_SOCCU, 0x297, FA), timeout: message (status seat belt 
 CD9585	Message (ST_CR, 0xAB, FA), alive counter: message (status Crash) from ACSM not current
 CD9586	Message (ST_CR, 0xAB, FA), checksum: error in message (status Crash) from ACSM
 CD9587	Message (ST_CR, 0xAB, FA), timeout: message (status Crash) from ACSM failed
-CD9588	Message (ST_DIAG_OBD_7_PT, 0x3D7, FA), alive counter: message (status diagnosis OBD 7 drivetrain) from BDC not current
-CD9589	Message (ST_DIAG_OBD_7_PT, 0x3D7, FA), timeout: message (status diagnosis OBD 7 drivetrain) from BDC failed
+CD9588	Message (ST_DIAG_OBD_7_PT, 0x3D7, FA), alive counter: message (status diagnosis OBD 7 powertrain) from BDC not current
+CD9589	Message (ST_DIAG_OBD_7_PT, 0x3D7, FA), timeout: message (status diagnosis OBD 7 powertrain) from BDC failed
 CD958A	Message (ST_DISP_KI, 0x1B3, FA), timeout: message (status instrument cluster display) from Kombi failed
 CD958B	Message (ST_ELV, 0x2C6, FA), alive counter: message (status ELV) from ELV not current
 CD958C	Message (ST_ELV, 0x2C6, FA), checksum: error in message (status ELV) from ELV
@@ -2040,24 +2040,24 @@ CD95A5	Message (V_VEH, 0x1A1, FA), timeout: message (vehicle speed) from DSC fai
 CD95A6	Message (VYAW_VEH, 0x19F, FA), alive counter: message (vehicle yaw rate) from DSC not current
 CD95A7	Message (VYAW_VEH, 0x19F, FA), checksum: error in message (vehicle yaw rate) from DSC
 CD95A8	Message (VYAW_VEH, 0x19F, FA), timeout: message (vehicle yaw rate) from DSC failed
-CD95A9	Message (DIAG_OBD_GRB, 0x396, LP), timeout: message (diagnosis OBD gearbox) from EGS failed
+CD95A9	Message (DIAG_OBD_GRB, 0x396, LP), timeout: message (diagnosis OBD transmission) from EGS failed
 CD95AA	Message (DISP_RPM_ENG_DYNS, 0xF8, LP), alive counter: message (engine speed display, dynamic) from EGS not current
 CD95AB	Message (DISP_RPM_ENG_DYNS, 0xF8, LP), timeout: message (engine speed display, dynamic) from EGS failed
-CD95AC	Message (DT_DISP_GRDT, 0x3FD, LP), alive counter: message (data display gearbox line) from EGS not current
-CD95AD	Message (DT_DISP_GRDT, 0x3FD, LP), checksum: error in message (data display gearbox line) from EGS
-CD95AE	Message (DT_DISP_GRDT, 0x3FD, LP), timeout: message (data display gearbox line) from EGS failed
-CD95AF	Message (DT_GRDT, 0x1AF, LP), alive counter: message (data gearbox line) from EGS not current
-CD95B0	Message (DT_GRDT, 0x1AF, LP), checksum: error in message (data gearbox line) from EGS
-CD95B1	Message (DT_GRDT, 0x1AF, LP), timeout: message (data gearbox line) from EGS failed
-CD95B2	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), alive counter: message (request torque crankshaft gearbox 2) from EGS not current
-CD95B3	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), checksum: error in message (request torque crankshaft gearbox 2) from EGS
-CD95B4	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), timeout: message (request torque crankshaft gearbox 2) from EGS failed
-CD95B5	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), alive counter: message (request torque crankshaft gearbox) from EGS not current
-CD95B6	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), checksum: error in message (request torque crankshaft gearbox) from EGS
-CD95B7	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), timeout: message (request torque crankshaft gearbox) from EGS failed
+CD95AC	Message (DT_DISP_GRDT, 0x3FD, LP), alive counter: message (data display powertrain) from EGS not current
+CD95AD	Message (DT_DISP_GRDT, 0x3FD, LP), checksum: error in message (data display powertrain) from EGS
+CD95AE	Message (DT_DISP_GRDT, 0x3FD, LP), timeout: message (data display powertrain) from EGS failed
+CD95AF	Message (DT_GRDT, 0x1AF, LP), alive counter: message (data powertrain) from EGS not current
+CD95B0	Message (DT_GRDT, 0x1AF, LP), checksum: error in message (data powertrain) from EGS
+CD95B1	Message (DT_GRDT, 0x1AF, LP), timeout: message (data powertrain) from EGS failed
+CD95B2	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), alive counter: message (request torque crankshaft transmission 2) from EGS not current
+CD95B3	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), checksum: error in message (request torque crankshaft transmission 2) from EGS
+CD95B4	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), timeout: message (request torque crankshaft transmission 2) from EGS failed
+CD95B5	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), alive counter: message (request torque crankshaft transmission) from EGS not current
+CD95B6	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), checksum: error in message (request torque crankshaft transmission) from EGS
+CD95B7	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), timeout: message (request torque crankshaft transmission) from EGS failed
 CD95B8	Message (ST_ENBN, 0x43E, LP), timeout: message (status vehicle electrical system) from PCU500 failed
-CD95B9	Message (ST_GRB_ECU, 0x39A, LP), timeout: message (status gearbox control unit) from EGS failed
-CD95BA	Message (ST_GRDT, 0x1AC, LP), timeout: message (status gearbox line) from EGS failed
+CD95B9	Message (ST_GRB_ECU, 0x39A, LP), timeout: message (status transmission control unit) from EGS failed
+CD95BA	Message (ST_GRDT, 0x1AC, LP), timeout: message (status powertrain) from EGS failed
 CD95BB	Message ( ST_GWS, 0x197, LP), timeout: message (status gear selector switch) from GWS failed
 CD95BC	Message (ST_I_U_ENBN, 0x2DA, LP), timeout: message (status current voltage vehicle electrical system) from PCU500 failed
 CD95BD	Message (AVL_FORC_GRD, 49.0.2, FX), timeout: message (actual rack force) from EPS failed
@@ -2081,9 +2081,9 @@ CD95CE	Message (NAV_GRAPH_V, 258.1.4, FX), timeout: message (navigation graph sp
 CD95CF	Message (NAV_GRAPH, 253.3.4, FX), timeout: message (navigation graph) from EntryNav, NBT failed
 CD95D0	Message (NAVGRPH_2_PRES_SEG, 252.2.4, FX), timeout: message (Nav-Graph 2 current segment) from EntryNav, NBT failed
 CD95D1	Message (NAVGRPH_2_RT_OFFS, 261.2.4, FX), timeout: message (Nav-Graph 2 Route Offset) from EntryNav, NBT failed
-CD95D3	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), alive counter: message (request wheel torque drivetrain sum target limit driver assistance) from DSC, SAS not current
-CD95D4	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), checksum: error in message (request wheel torque drivetrain sum target limit driver assistance) from DSC, SAS
-CD95D5	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), timeout: message (request wheel torque drivetrain sum target limit driver assistance) from DSC, SAS failed
+CD95D3	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), alive counter: message (request wheel torque powertrain sum target limit driver assistance) from DSC, SAS not current
+CD95D4	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), checksum: error in message (request wheel torque powertrain sum target limit driver assistance) from DSC, SAS
+CD95D5	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), timeout: message (request wheel torque powertrain sum target limit driver assistance) from DSC, SAS failed
 CD95D7	Message (SPEC_ADPT_MOD_DXP, 53.3.8, FX), timeout: message (adaptation mode of driving experience) from DSC failed
 CD95D8	Message (ST_MUE_DRDY, 63.1.4, FX), alive counter: message (status friction coefficient, driving dynamics) from DSC not current
 CD95D9	Message (ST_MUE_DRDY, 63.1.4, FX), checksum: error in message (status friction coefficient, driving dynamics) from DSC
@@ -2096,16 +2096,16 @@ CD95DF	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX), checksum: error in message 
 CD95E0	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX), timeout: message (status distribution of longitudinal torque front axle rear axle) from LMV failed
 CD95E1	Message (ST_RQ_MNG_PWR_EL_CHAS, 39.0.8, FX), timeout: message (status request management electric power chassis) from DSC failed
 CD95E2	Message (ST_RQ_MNG_PWR_EL_EXT_CHAS, 39.4.8, FX), timeout: message (status request management electric power chassis, extended) from DSC failed
-CD95E3	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), alive counter: message (target wheel torque drivetrain stabilisation) from DSC not current
-CD95E4	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), checksum: error in message (target wheel torque drivetrain stabilisation) from DSC
-CD95E5	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), timeout: message (target wheel torque drivetrain stabilisation) from DSC failed
+CD95E3	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), alive counter: message (target wheel torque powertrain stabilisation) from DSC not current
+CD95E4	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), checksum: error in message (target wheel torque powertrain stabilisation) from DSC
+CD95E5	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), timeout: message (target wheel torque powertrain stabilisation) from DSC failed
 CD95E6	Message (outside temperature, A_TEMP, 0x2CA, FA), timeout: message (outside temperature) from Kombi failed
 CD95F0	Message (TEMP_BRK, 281.4.8, FX), signal error: signal(s) in message (Temperatur Bremse) from DSC invalid
 CD95FC	Message (CON_VEH, 0x3C, FA), signal error: signal(s) in message (vehicle condition) from BDC invalid
-CD95FD	Message (ST_GRDT, 0x1AC, LP), signal error: signal(s) in message (status gearbox line) from EGS invalid
+CD95FD	Message (ST_GRDT, 0x1AC, LP), signal error: signal(s) in message (status powertrain) from EGS invalid
 CD95FE	Message ( ST_GWS, 0x197, LP), signal error: signal(s) in message (status gear selector switch) from GWS invalid
 CD95FF	Message (DXP_MOD, 257.3.8, FX), signal error: signal(s) in message (driving experience mode) from BDC invalid
-CD9600	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), signal error: signal(s) in message (request wheel torque drivetrain sum target limit driver assistance) from DSC, SAS invalid
+CD9600	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), signal error: signal(s) in message (request wheel torque powertrain sum target limit driver assistance) from DSC, SAS invalid
 CD9605	Message (SERVICES ID2=19, 0x598, FA), timeout: message (request MSA function) from EGS failed
 CD9606	Message (SERVICES ID2=19, 0x5F8, FA), timeout: message (request MSA function) from IHKA failed
 CD9607	Message (SERVICES ID2=19, 0x580-0x5FF, FA), signal error: signal(s) in message (request MSA function) from various transmitting control units (IHKA, ...) invalid
@@ -2137,26 +2137,26 @@ CD962F	Message (SERVICES ID2=19 BRAKEFN, 0x580-0x5FF, FA), timeout: message (req
 CD9630	Message (SERVICES ID2=19 CLIMATESYS, 0x5F8, FA), timeout: message (request MSA function (climate request, window fogging)) from IHKA failed
 CD9631	Message (SERVICES ID2=19 DRIVASSIST, 0x580-0x5FF, FA), timeout: message (request MSA function (driver assistance)) from various transmitting control units failed
 CD9632	Message (SERVICES ID2=19 HEIGHTADJ, 0x580-0x5FF, FA), timeout: message (request MSA function (ride height control)) from various transmitting control units failed
-CD9633	Message (DIAG_OBD_GRB, 0x396, A), timeout: message (diagnosis OBD gearbox) from EGS failed
+CD9633	Message (DIAG_OBD_GRB, 0x396, A), timeout: message (diagnosis OBD transmission) from EGS failed
 CD9634	Message (DISP_RPM_ENG_DYNS, 0xF8, A), alive counter: message (engine speed display, dynamic) from EGS not current
 CD9635	Message (DISP_RPM_ENG_DYNS, 0xF8, A), timeout: message (engine speed display, dynamic) from EGS failed
-CD9636	Message (DT_GRDT, 0x1AF, A), alive counter: message (data gearbox line) from EGS not current
-CD9637	Message (DT_GRDT, 0x1AF, A), checksum: error in message (data gearbox line) from EGS
-CD9638	Message (DT_GRDT, 0x1AF, A), timeout: message (data gearbox line) from EGS failed
-CD9639	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), alive counter: message (request torque crankshaft gearbox 2) from EGS not current
-CD963A	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), checksum: error in message (request torque crankshaft gearbox 2) from EGS
-CD963B	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), timeout: message (request torque crankshaft gearbox 2) from EGS failed
-CD963C	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), alive counter: message (request torque crankshaft gearbox) from EGS not current
-CD963D	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), checksum: error in message (request torque crankshaft gearbox) from EGS
-CD963E	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), timeout: message (request torque crankshaft gearbox) from EGS failed
-CD963F	Message (ST_GRB_ECU, 0x39A, A), timeout: message (status gearbox control unit) from EGS failed
+CD9636	Message (DT_GRDT, 0x1AF, A), alive counter: message (data powertrain) from EGS not current
+CD9637	Message (DT_GRDT, 0x1AF, A), checksum: error in message (data powertrain) from EGS
+CD9638	Message (DT_GRDT, 0x1AF, A), timeout: message (data powertrain) from EGS failed
+CD9639	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), alive counter: message (request torque crankshaft transmission 2) from EGS not current
+CD963A	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), checksum: error in message (request torque crankshaft transmission 2) from EGS
+CD963B	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), timeout: message (request torque crankshaft transmission 2) from EGS failed
+CD963C	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), alive counter: message (request torque crankshaft transmission) from EGS not current
+CD963D	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), checksum: error in message (request torque crankshaft transmission) from EGS
+CD963E	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), timeout: message (request torque crankshaft transmission) from EGS failed
+CD963F	Message (ST_GRB_ECU, 0x39A, A), timeout: message (status transmission control unit) from EGS failed
 CD9640	Message (CTR_CR, 0x19B, FA), timeout: message (control Crash) from ACSM failed
 CD9641	xDFC_Com_CanFA_CtrCrashSwoEkp_To: DFC for PDU CTR_CRASH_SWO_EKP_FA - Timeout error
 CD9642	xDFC_Com_CanFA_DiagObdGrb_To: DFC for PDU DIAG_OBD_GRB_FA - Timeout error
-CD9643	Message (DT_DISP_GRDT, 0x3FD, FA), alive counter: message (data display gearbox line) from EGS not current
-CD9644	Message (DT_DISP_GRDT, 0x3FD, FA), checksum: error in message (data display gearbox line) from EGS
-CD9645	Message (DT_DISP_GRDT, 0x3FD, FA), timeout: message (data display gearbox line) from EGS failed
-CD9646	Message (ST_GRB_ECU, 0x39A, FA), timeout: message (status gearbox control unit) from EGS failed
+CD9643	Message (DT_DISP_GRDT, 0x3FD, FA), alive counter: message (data display powertrain) from EGS not current
+CD9644	Message (DT_DISP_GRDT, 0x3FD, FA), checksum: error in message (data display powertrain) from EGS
+CD9645	Message (DT_DISP_GRDT, 0x3FD, FA), timeout: message (data display powertrain) from EGS failed
+CD9646	Message (ST_GRB_ECU, 0x39A, FA), timeout: message (status transmission control unit) from EGS failed
 CD9647	Message (ACLNX_MASSCNTR, 55.0.2, FX), alive counter: message (longitudinal acceleration at centre of gravity) from DSC not current
 CD9648	Message (ACLNX_MASSCNTR, 55.0.2, FX), checksum: error in message (longitudinal acceleration at centre of gravity) from DSC
 CD9649	Message (ACLNX_MASSCNTR, 55.0.2, FX), timeout: message (longitudinal acceleration at centre of gravity) from DSC failed
@@ -2175,9 +2175,9 @@ CD9655	xDFC_Com_FX_RqTorqCrshDrdy_To: DFC for PDU RQ_TORQ_CRSH_DRDY_FX - Timeout
 CD9656	xDFC_Com_FX_RqWmomPtSumDrs_Alv: DFC for PDU RQ_WMOM_PT_SUM_DRS_FX - AliveCounter error
 CD9657	xDFC_Com_FX_RqWmomPtSumDrs_Crc: DFC for PDU RQ_WMOM_PT_SUM_DRS_FX - Checksum error
 CD9658	xDFC_Com_FX_RqWmomPtSumDrs_To: DFC for PDU RQ_WMOM_PT_SUM_DRS_FX - Timeout error
-CD9659	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), alive counter: message (request wheel torque drivetrain sum stabilisation) from DSC not current
-CD965A	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), checksum: error in message (request wheel torque drivetrain sum stabilisation) from DSC
-CD965B	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), timeout: message (request wheel torque drivetrain sum stabilisation) from DSC failed
+CD9659	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), alive counter: message (request wheel torque powertrain sum stabilisation) from DSC not current
+CD965A	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), checksum: error in message (request wheel torque powertrain sum stabilisation) from DSC
+CD965B	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), timeout: message (request wheel torque powertrain sum stabilisation) from DSC failed
 CD965C	Message (ST_STAB_DSC_2, 47.1.2, FX), alive counter: message (status stabilisation DSC 2) from DSC not current
 CD965D	Message (ST_STAB_DSC_2, 47.1.2, FX), checksum: error in message (status stabilisation DSC 2) from DSC
 CD965E	Message (ST_STAB_DSC, 47.1.2, FX), alive counter: message (status stabilisation DSC) from DSC not current
@@ -2214,14 +2214,14 @@ CD967C	Message (SERVICES ID2=19 SECACTIVE, 0x580-0x5FF, FA), timeout: message (r
 CD967D	Message (SERVICES ID2=19 STABTN, 0x580-0x5FF, FA), timeout: message (request MSA function (traction stabilisation)) from various transmitting control units failed
 CD967E	Message (SERVICES ID2=19 STEERSYS, 0x580-0x5FF, FA), timeout: message (request MSA function (steering)) from various transmitting control units failed
 CD967F	Message (SERVICES ID2=19 TRAILER, 0x580-0x5FF, FA), timeout: message (request MSA function (trailer)) from various transmitting control units failed
-CD9680	Message (SERVICES ID2=19 TRANSFN, 0x580-0x5FF, FA), timeout: message (request MSA function (gearbox functions)) from various transmitting control units failed
+CD9680	Message (SERVICES ID2=19 TRANSFN, 0x580-0x5FF, FA), timeout: message (request MSA function (transmission functions)) from various transmitting control units failed
 CD9681	Message (SERVICES ID2=19 VEHCOND, 0x580-0x5FF, FA), timeout: message (request MSA function (vehicle condition)) from various transmitting control units failed
 CD9682	Message (STAT_FUNKSCHLUESSEL, 100.0.2, FX), timeout: message (status remote control key) from BDC failed
 CD9683	Message (SERVICES ID2=19 CLIMATECOOLSYS, 0x580-0x5FF, FA), timeout: message (request MSA function (climate, cooling request)) from various transmitting control units failed
 CD9684	Message (SERVICES ID2=19 CLIMATEHEATSYS, 0x580-0x5FF, FA), timeout: message (request MSA function (climate, heating request)) from various transmitting control units failed
 CD9685	Message (SERVICES ID2=19 REMOTECTLPARK, 0x580-0x5FF, FA), timeout: message (request MSA function (RC Parking)) from various transmitting control units failed
-CD9687	Message (ST_GRDT, 0x1AC, LP), alive counter: message (status gearbox line) from EGS not current
-CD9688	Message (ST_GRDT, 0x1AC, LP), checksum: error in message (status gearbox line) from EGS
+CD9687	Message (ST_GRDT, 0x1AC, LP), alive counter: message (status powertrain) from EGS not current
+CD9688	Message (ST_GRDT, 0x1AC, LP), checksum: error in message (status powertrain) from EGS
 CD968B	Message (NAV_GRAPH_MATCH, 250.0.2, FX), timeout: message (match navigation graph) from EntryNav, NBT failed
 CD968C	Message (STCOU_UU_BNEX_DRDY, 278.0.16, FX), timeout: message (statistics counter undervoltage extension of vehicle electrical system driving dynamics) from VDP failed
 CD968D	Message (TAR_DISP_VIB_WARN_LNCH, 237.2.4, FX), timeout: message (target display of vibration warning, lane change) from HC2 failed
@@ -2229,16 +2229,16 @@ CD968E	Message (ST_BLT_CT_SOCCU, 275.6.8, FX), alive counter: message (status se
 CD968F	Message (ST_BLT_CT_SOCCU, 275.6.8, FX), checksum: error in message (status seat belt contact and seat occupancy) from ACSM
 CD9690	Message (ST_BLT_CT_SOCCU, 275.6.8, FX), timeout: message (status seat belt contact and seat occupancy) from ACSM failed
 CD9691	Message (DIAG_OBD_SCR, 0x3EE, FA), timeout: message (diagnosis OBD SCR) from SCR failed
-CD9692	Message (ST_GRDT, 0x1AC, FA), alive counter: message (status gearbox line) from EGS not current
-CD9693	Message (ST_GRDT, 0x1AC, FA), checksum: error in message (status gearbox line) from EGS
-CD9694	Message (ST_GRDT, 0x1AC, FA), timeout: message (status gearbox line) from EGS failed
+CD9692	Message (ST_GRDT, 0x1AC, FA), alive counter: message (status powertrain) from EGS not current
+CD9693	Message (ST_GRDT, 0x1AC, FA), checksum: error in message (status powertrain) from EGS
+CD9694	Message (ST_GRDT, 0x1AC, FA), timeout: message (status powertrain) from EGS failed
 CD9695	Message (ST_RESO_SCRA, 0x8A, FA), timeout: message (status SCR additive supply) from SCR failed
 CD9696	Message (ST_SCRA, 0x40B, FA), timeout: message (status SCR additive) from SCR failed
 CD9697	Message (STEA_FTAX_EFFV, 0x302, FA), timeout: message (effective front axle steering angle) from DSC failed
 CD9698	Message (DIAG_OBD_HYB_1, 263.3.4, FX): message from transmitting control unit not current (alive counter)
-CD9699	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), alive counter: message (request 2 wheel torque drivetrain sum driver assistance) from DSC not current
-CD969A	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), checksum: error in message (request 2 wheel torque drivetrain sum driver assistance) from DSC
-CD969B	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), timeout: message (request 2 wheel torque drivetrain sum driver assistance) from DSC failed
+CD9699	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), alive counter: message (request 2 wheel torque powertrain sum driver assistance) from DSC not current
+CD969A	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), checksum: error in message (request 2 wheel torque powertrain sum driver assistance) from DSC
+CD969B	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), timeout: message (request 2 wheel torque powertrain sum driver assistance) from DSC failed
 CD969C	Message (TEMP_BRK, 281.4.8, FX), alive counter: message (Temperatur Bremse) from DSC not current
 CD969D	Message (TEMP_BRK, 281.4.8, FX), timeout: message (Temperatur Bremse) from DSC failed
 CD969E	Message (outside temperature, A_TEMP, 0x2CA, FA), signal error: signal(s) in message (outside temperature) from Kombi invalid
@@ -2265,7 +2265,7 @@ CD96B2	Message (RQ_AIC, 0x2F9, FA), signal error: signal(s) in message (request 
 CD96B3	Message (global sleep readiness FZM, SLRDI_GLB_FZM, 0x3A5, FA), signal error: signal(s) in message (global readiness for sleep FZM) from ZGW invalid
 CD96B4	Message (ST_BLT_CT_SOCCU, 0x297, FA), signal error: signal(s) in message (status seat belt contact and seat occupancy) from ACSM invalid
 CD96B5	Message (ST_CR, 0xAB, FA), signal error: signal(s) in message (status Crash) from ACSM invalid
-CD96B6	Message (ST_DIAG_OBD_7_PT, 0x3D7, FA), signal error: signal(s) in message (status diagnosis OBD 7 drivetrain) from BDC invalid
+CD96B6	Message (ST_DIAG_OBD_7_PT, 0x3D7, FA), signal error: signal(s) in message (status diagnosis OBD 7 powertrain) from BDC invalid
 CD96B7	Message (ST_DISP_KI, 0x1B3, FA), signal error: signal(s) in message (status instrument cluster display) from Kombi invalid
 CD96B8	Message (ST_ELV, 0x2C6, FA), signal error: signal(s) in message (status ELV) from ELV invalid
 CD96B9	Message (ST_STAB_DSC, 0x173, FA), signal error: signal(s) in message (status stabilisation DSC) from DSC invalid
@@ -2278,15 +2278,15 @@ CD96BF	Message (TLT_RW, 0x163, FA), signal error: signal(s) in message (road gra
 CD96C0	Message (time/date, UHRZEIT_DATUM, 0x2F8, FA), signal error: signal(s) in message (time/date) from Kombi invalid
 CD96C1	Message (V_VEH, 0x1A1, FA), signal error: signal(s) in message (vehicle speed) from DSC invalid
 CD96C2	Message (VYAW_VEH, 0x19F, FA), signal error: signal(s) in message (vehicle yaw rate) from DSC invalid
-CD96C3	Message (DIAG_OBD_GRB, 0x396, LP), signal error: signal(s) in message (diagnosis OBD gearbox) from EGS invalid
+CD96C3	Message (DIAG_OBD_GRB, 0x396, LP), signal error: signal(s) in message (diagnosis OBD transmission) from EGS invalid
 CD96C4	Message (DIAG_OBD_SCR, 0x3EE, LP), signal error: signal(s) in message (diagnosis OBD SCR) from SCR invalid
 CD96C5	Message (DISP_RPM_ENG_DYNS, 0xF8, LP), signal error: signal(s) in message (engine speed display, dynamic) from EGS invalid
-CD96C6	Message (DT_DISP_GRDT, 0x3FD, LP), signal error: signal(s) in message (data display gearbox line) from EGS invalid
-CD96C7	Message (DT_GRDT, 0x1AF, LP), signal error: signal(s) in message (data gearbox line) from EGS invalid
-CD96C8	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), signal error: signal(s) in message (request torque crankshaft gearbox 2) from EGS invalid
-CD96C9	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), signal error: signal(s) in message (request torque crankshaft gearbox) from EGS invalid
+CD96C6	Message (DT_DISP_GRDT, 0x3FD, LP), signal error: signal(s) in message (data display powertrain) from EGS invalid
+CD96C7	Message (DT_GRDT, 0x1AF, LP), signal error: signal(s) in message (data powertrain) from EGS invalid
+CD96C8	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), signal error: signal(s) in message (request torque crankshaft transmission 2) from EGS invalid
+CD96C9	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), signal error: signal(s) in message (request torque crankshaft transmission) from EGS invalid
 CD96CA	Message (ST_ENBN, 0x43E, LP), signal error: signal(s) in message (status vehicle electrical system) from PCU500 invalid
-CD96CB	Message (ST_GRB_ECU, 0x39A, LP), signal error: signal(s) in message (status gearbox control unit) from EGS invalid
+CD96CB	Message (ST_GRB_ECU, 0x39A, LP), signal error: signal(s) in message (status transmission control unit) from EGS invalid
 CD96CC	Message (ST_I_U_ENBN, 0x2DA, LP), signal error: signal(s) in message (status current voltage vehicle electrical system) from PCU500 invalid
 CD96CD	Message (ST_RESO_SCRA, 0x8A, LP), signal error: signal(s) in message (status SCR additive supply) from SCR invalid
 CD96CE	Message (ST_SCRA, 0x40B, LP), signal error: signal(s) in message (status SCR additive) from SCR invalid
@@ -2324,21 +2324,21 @@ CD96F9	Message (ST_SSFN_DSC, 43.4.8, FX), signal error: signal(s) in message (st
 CD96FA	Message (STAT_FUNKSCHLUESSEL, 100.0.2, FX), signal error: signal(s) in message (status remote control key) from BDC invalid
 CD96FB	Message (STCOU_UU_BNEX_DRDY, 278.0.16, FX), signal error: signal(s) in message (statistics counter undervoltage extension of vehicle electrical system driving dynamics) from VDP invalid
 CD96FC	Message (TAR_DISP_VIB_WARN_LNCH, 237.2.4, FX), signal error: signal(s) in message (target display of vibration warning, lane change) from HC2 invalid
-CD96FD	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), signal error: signal(s) in message (target wheel torque drivetrain stabilisation) from DSC invalid
-CD96FE	Message (DIAG_OBD_GRB, 0x396, A), signal error: signal(s) in message (diagnosis OBD gearbox) from EGS invalid
+CD96FD	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), signal error: signal(s) in message (target wheel torque powertrain stabilisation) from DSC invalid
+CD96FE	Message (DIAG_OBD_GRB, 0x396, A), signal error: signal(s) in message (diagnosis OBD transmission) from EGS invalid
 CD96FF	Message (DISP_RPM_ENG_DYNS, 0xF8, A), signal error: signal(s) in message (engine speed display, dynamic) from EGS invalid
-CD9700	Message (DT_GRDT, 0x1AF, A), signal error: signal(s) in message (data gearbox line) from EGS invalid
-CD9701	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), signal error: signal(s) in message (request torque crankshaft gearbox 2) from EGS invalid
-CD9702	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), signal error: signal(s) in message (request torque crankshaft gearbox) from EGS invalid
-CD9703	Message (ST_GRB_ECU, 0x39A, A), signal error: signal(s) in message (status gearbox control unit) from EGS invalid
+CD9700	Message (DT_GRDT, 0x1AF, A), signal error: signal(s) in message (data powertrain) from EGS invalid
+CD9701	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), signal error: signal(s) in message (request torque crankshaft transmission 2) from EGS invalid
+CD9702	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), signal error: signal(s) in message (request torque crankshaft transmission) from EGS invalid
+CD9703	Message (ST_GRB_ECU, 0x39A, A), signal error: signal(s) in message (status transmission control unit) from EGS invalid
 CD9704	Message (power management coding, CODIERUNG_PM, 0x395, FA), signal error: signal(s) in message (Codierung Powermanagement) from BDC invalid
 CD9705	Message (CTR_CR, 0x19B, FA), signal error: signal(s) in message (control Crash) from ACSM invalid
 CD9706	xDFC_Com_CanFA_CtrCrashSwoEkp_Sig
 CD9707	xDFC_Com_CanFA_DiagObdGrb_Sig
 CD9708	Message (DIAG_OBD_SCR, 0x3EE, FA), signal error: signal(s) in message (diagnosis OBD SCR) from SCR invalid
-CD9709	Message (DT_DISP_GRDT, 0x3FD, FA), signal error: signal(s) in message (data display gearbox line) from EGS invalid
-CD970A	Message (ST_GRB_ECU, 0x39A, FA), signal error: signal(s) in message (status gearbox control unit) from EGS invalid
-CD970B	Message (ST_GRDT, 0x1AC, FA), signal error: signal(s) in message (status gearbox line) from EGS invalid
+CD9709	Message (DT_DISP_GRDT, 0x3FD, FA), signal error: signal(s) in message (data display powertrain) from EGS invalid
+CD970A	Message (ST_GRB_ECU, 0x39A, FA), signal error: signal(s) in message (status transmission control unit) from EGS invalid
+CD970B	Message (ST_GRDT, 0x1AC, FA), signal error: signal(s) in message (status powertrain) from EGS invalid
 CD970C	Message (ST_RESO_SCRA, 0x8A, FA), signal error: signal(s) in message (status SCR additive supply) from SCR invalid
 CD970D	Message (ST_SCRA, 0x40B, FA), signal error: signal(s) in message (status SCR additive) from SCR invalid
 CD970E	Message (ST_VEHSS_PBRK, 0x2DC, FA), signal error: signal(s) in message (status vehicle standstill parking brake) from DSC invalid
@@ -2348,11 +2348,11 @@ CD9711	Message (AVL_BRTORQ_SUM, 43.3.4, FX), signal error: signal(s) in message 
 CD9712	Message (special function operation, BEDIENUNG_SONDERFUNKTION, 257.4.8, FX), signal error: signal(s) in message (special function operation) from Radio_UKL invalid
 CD9713	Message (BRTORQ_SUM_COOTD, 63.1.4, FX), signal error: signal(s) in message (target braking torque sum coordinated) from DSC invalid
 CD9714	Message (NAV_SYS_INF, 277.6.8, FX), signal error: signal(s) in message (Navigation System Information) from EntryNav, NBT invalid
-CD9715	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), signal error: signal(s) in message (request 2 wheel torque drivetrain sum driver assistance) from DSC invalid
+CD9715	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), signal error: signal(s) in message (request 2 wheel torque powertrain sum driver assistance) from DSC invalid
 CD9716	Message (RQ_PWR_EL_EPS, 234.0.2, FX), signal error: signal(s) in message (request electric power EPS) from DSC invalid
 CD9717	xDFC_Com_FX_RqTorqCrshDrdy_Sig
 CD9718	xDFC_Com_FX_RqWmomPtSumDrs_Sig
-CD9719	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), signal error: signal(s) in message (request wheel torque drivetrain sum stabilisation) from DSC invalid
+CD9719	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), signal error: signal(s) in message (request wheel torque powertrain sum stabilisation) from DSC invalid
 CD971A	Message (ST_BLT_CT_SOCCU, 275.6.8, FX), signal error: signal(s) in message (status seat belt contact and seat occupancy) from ACSM invalid
 CD971B	Message (ST_STAB_DSC, 47.1.2, FX), signal error: signal(s) in message (status stabilisation DSC) from DSC invalid
 CD971C	Message (ST_VHSS, 263.1.4, FX), signal error: signal(s) in message (status vehicle standstill) from DSC invalid

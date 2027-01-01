@@ -54,16 +54,16 @@ CF441F	LMV, FlexRay: line fault
 CF4420	LMV, FlexRay: logical bus fault
 CF4BFF	DM_TEST_COM
 CF5401	Message (target torque, Sollmoment, 43.1.4) missing, receiver LMV (A-FlexRay), transmitter DSC (A-FlexRay)
-CF5402	Message (data drivetrain_2, 230.0.2) missing, receiver LMV (A-FlexRay), transmitter DME1 (A-FlexRay)
+CF5402	Message (data powertrain_2, 230.0.2) missing, receiver LMV (A-FlexRay), transmitter DME1 (A-FlexRay)
 CF5408	Message (mileage, Kilometerstand, 276.4.8) missing, receiver LMV (A-FlexRay), transmitter instrument cluster (FA-CAN)
 CF5409	Message (terminals, 116.0.2) missing, receiver LMV (A-FlexRay), transmitter CAS (Body-CAN)
 CF5412	Message (vehicle speed, Geschwindigkeit_Fahrgzeug, 55.3.4) missing, receiver LMV (A-FlexRay), transmitter ICM_QL (A-FlexRay)
 CF5440	Message (target torque, Sollmoment, 43.1.4) faulty, receiver LMV (A-FlexRay), transmitter DSC (A-FlexRay)
-CF5441	Message (data drivetrain_2, 230.0.2) faulty, receiver LMV (A-FlexRay), transmitter DME1 (A-FlexRay)
+CF5441	Message (data powertrain_2, 230.0.2) faulty, receiver LMV (A-FlexRay), transmitter DME1 (A-FlexRay)
 CF5449	Message (terminals, Klemmen, 116.0.2) faulty, receiver LMV (A-FlexRay), transmitter CAS (Body-CAN)
 CF5453	Message (vehicle speed, Geschwindigkeit_Fahrzeug, 55.3.4) faulty, receiver LMV (A-FlexRay), transmitter ICM_QL (A-FlexRay)
 CF5480	Interface DSC (torque setpoint specification, Sollwertvorgabe Drehmoment, 43.1.4): signal invalid
-CF5481	Interface DME1 (gearbox gear status, 230.0.2): signal invalid
+CF5481	Interface DME1 (transmission gear status, 230.0.2): signal invalid
 CF5488	Interface instrument cluster (mileage, Kilometerstand, 276.4.8): signal invalid
 CF5489	Interface CAS (terminals, Klemmen, 116.0.2): signal invalid
 CF5493	Interface ICM_QL(vehicle speed, Geschwindigkeit_Fahrzeug, 55.3.4) signal invalid

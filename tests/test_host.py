@@ -1,3 +1,4 @@
+import sys
 import os
 from pathlib import Path
 import shutil
@@ -58,6 +59,17 @@ class CoreTests(unittest.TestCase):
         exe.parent.mkdir(parents=True,exist_ok=True)
         subprocess.run(['gcc','-std=c99','-Wall','-Wextra','-Werror','-Iinclude','tests/test_tyres.c','src/tyres.c',
                         '-lm','-o',str(exe)],cwd=ROOT,check=True)
+        subprocess.run([str(exe)],cwd=ROOT,check=True)
+
+    def test_fault_detail(self):
+        sys.path.insert(0,str(ROOT/'tools'))
+        from verify_package import catalog_files
+        (ROOT/'out/assets').mkdir(parents=True,exist_ok=True);(ROOT/'out/host').mkdir(parents=True,exist_ok=True)
+        for name,path in catalog_files().items():
+            if name.startswith('detail-'):(ROOT/'out/assets'/name).write_bytes(path.read_bytes())
+        exe=ROOT/'out/host/test_fault_detail.exe'
+        subprocess.run(['gcc','-std=gnu99','-Wall','-Wextra','-Werror','-Iinclude',*CFW,'tests/test_fault_detail.c','src/faults/catalog.c',
+                        'src/faults/proto.c','tests/fake_cfw.c',*([] if os.name=='nt' else ['-lpthread']),'-o',str(exe)],cwd=ROOT,check=True)
         subprocess.run([str(exe)],cwd=ROOT,check=True)
 
     def test_gear(self):

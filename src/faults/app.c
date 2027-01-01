@@ -229,8 +229,7 @@ static void rows_fault(BdApp *a, Out *o)
                              : ((d->status >> 5) & 1u ? T(a, "guardada", "saved") : T(a, "no guardada", "not saved")));
     put(o, A_NONE, 0, b);
     if (a->dstate == D_LOADING) put(o, A_NONE, 0, T(a, "Leyendo datos ampliados...", "Reading extended data..."));
-    else if (a->dstate == D_NA) put(o, A_NONE, 0, e->proto == 'U' ? T(a, "Datos ampliados UDS: pendiente", "UDS extended data: pending")
-                                                                  : T(a, "Datos ampliados: formato sin verificar", "Extended data: format not verified"));
+    else if (a->dstate == D_NA) put(o, A_NONE, 0, T(a, "Datos ampliados: formato sin verificar", "Extended data: format not verified"));
     else if (a->dstate == D_ERR) put(o, A_NONE, 0, T(a, "Datos ampliados no disponibles", "Extended data not available"));
     else if (a->dstate == D_OK) {
         int room = o->max - o->n;
@@ -564,6 +563,10 @@ static void do_detail(BdApp *a, int idx)
     char proto, sgbd[20] = "";
     BdDetail d;
     BdDetailOut out;
+    BdUnits all = {NULL, 0};
+    unsigned long km[BD_RECORDS];
+    unsigned records = 0;
+    char format;
     int spanish, r, state = D_NA;
     char lines[BD_DETAIL_UW + 4][BD_ROW_MAX];
     cfw_lock();
@@ -571,17 +574,45 @@ static void do_detail(BdApp *a, int idx)
     code = a->ecu[idx].dtc[fault].code; spanish = a->spanish;
     if (a->ecu[idx].def) cpy(sgbd, sizeof sgbd, a->ecu[idx].def->sgbd);
     cfw_unlock();
-    if (proto == 'K' && sgbd[0] && bd_catalog_detail(sgbd, code, &d) == 0) {
-        q[1] = (unsigned char)(code >> 8); q[2] = (unsigned char)code;
+    format = proto == 'U' ? 'S' : bd_catalog_format(sgbd);
+    if (format == 'S' || format == 'Q' || (format == 'P' && bd_catalog_detail(sgbd, code, &d) == 0)) {
         state = D_ERR;
         if (!open_transport(a, 0)) {
-            r = bd_query(a, addr, q, 3, resp, &rn, &nrc, 3000u);
+            r = -1;
+            if (format == 'P') {
+                q[1] = (unsigned char)(code >> 8); q[2] = (unsigned char)code;
+                if (bd_query(a, addr, q, 3, resp, &rn, &nrc, 3000u) == 0 && resp[0] == 0x57 && rn >= 5 &&
+                    ((unsigned)resp[2] << 8 | resp[3]) == (code & 0xffffu)) r = bd_detail_decode(resp, rn, &d, &out);
+            } else if (format == 'Q') {
+                unsigned char m[4] = {0x21, 0x0a, 0, 0};
+                m[2] = (unsigned char)(code >> 8); m[3] = (unsigned char)code;
+                if (bd_query(a, addr, m, 4, resp, &rn, &nrc, 3000u) == 0 && rn >= 6 &&
+                    ((unsigned)resp[3] << 8 | resp[4]) == (code & 0xffffu)) {
+                    bd_catalog_units(sgbd, &all);
+                    r = bd_detail_msx(resp, rn, &all, &d, &out);
+                }
+            } else {
+                unsigned char m[6] = {0x19, 0x06, 0, 0, 0, 0xff};
+                static unsigned char ext[512];
+                unsigned en = 0;
+                m[2] = (unsigned char)(code >> 16); m[3] = (unsigned char)(code >> 8); m[4] = (unsigned char)code;
+                if (bd_query(a, addr, m, 6, ext, &en, &nrc, 3000u) != 0) en = 0;
+                m[1] = 0x04;
+                if (bd_query(a, addr, m, 6, resp, &rn, &nrc, 3000u) != 0) rn = 0;
+                if ((en < 5 || !memcmp(ext + 2, m + 2, 3)) && (rn < 5 || !memcmp(resp + 2, m + 2, 3))) {
+                    if (sgbd[0]) bd_catalog_units(sgbd, &all);
+                    r = bd_detail_uds(ext, en, resp, rn, &all, &d, &out, km, &records);
+                }
+            }
+            free(all.row);
             a->cfg.transport.close(a->cfg.transport.ctx);
-            if (r == 0 && resp[0] == 0x57 && rn >= 5 && ((unsigned)resp[2] << 8 | resp[3]) == (code & 0xffffu) &&
-                bd_detail_decode(resp, rn, &d, &out) == 0) {
+            if (r == 0) {
                 char b[100];
                 if (out.has_hfk) { snprintf(b, sizeof b, spanish ? "Frecuencia: %u veces" : "Frequency: %u times", out.hfk); cpy(lines[n++], BD_ROW_MAX, b); }
                 if (out.has_km) { snprintf(b, sizeof b, spanish ? "Kilometraje: %lu km" : "Mileage: %lu km", out.km); cpy(lines[n++], BD_ROW_MAX, b); }
+                for (i = 1; i < records; i++) if (km[i] != ~0UL) {
+                    snprintf(b, sizeof b, spanish ? "Kilometraje: %lu km" : "Mileage: %lu km", km[i]); cpy(lines[n++], BD_ROW_MAX, b);
+                }
                 if (out.has_lz) { snprintf(b, sizeof b, spanish ? "Contador LZ: %u" : "LZ counter: %u", out.lz); cpy(lines[n++], BD_ROW_MAX, b); }
                 for (i = 0; i < out.n && n < BD_DETAIL_UW + 4; i++) {
                     const char *unit = d.u[i].unit;

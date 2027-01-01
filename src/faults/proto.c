@@ -61,6 +61,96 @@ int bd_dtc_uds(const unsigned char *r, unsigned n, BdDtc *out, unsigned max, uns
     return (int)(faults < max ? faults : max);
 }
 
+void bd_uw_text(const BdUw *u, const unsigned char *p, char out[48])
+{
+    unsigned long raw = 0;
+    unsigned k;
+    double v;
+    for (k = 0; k < u->width; k++) raw = (raw << 8 | p[k]) & 0xffffffffUL;
+    if (u->kind == 2) {
+        for (k = 0; k < u->width && k < 20u; k++) out += sprintf(out, "%02X", p[k]);
+        return;
+    }
+    if (u->kind != 1) v = (double)raw;
+    else v = u->width == 1 ? (double)(signed char)raw : u->width == 2 ? (double)(short)raw : (double)(int)(unsigned)raw;
+    v = v * u->mul / u->div + u->add;
+    sprintf(out, v > 99999.0 || v < -99999.0 ? "%.0f" : "%.2f", v);
+}
+
+static const BdUw *named(const BdUnits *all, unsigned long id)
+{
+    unsigned a = 0, b = all->n;
+    while (a < b) {
+        unsigned m = (a + b) / 2u;
+        if (all->row[m].id == id) return &all->row[m].u;
+        if (all->row[m].id < id) a = m + 1u; else b = m;
+    }
+    return NULL;
+}
+
+static void keep(BdDetail *d, BdDetailOut *out, const BdUw *u, const unsigned char *p)
+{
+    if (out->n >= BD_DETAIL_UW) return;
+    d->u[out->n] = *u;
+    bd_uw_text(u, p, out->text[out->n++]);
+    d->n = out->n;
+}
+
+int bd_detail_msx(const unsigned char *r, unsigned n, const BdUnits *all, BdDetail *d, BdDetailOut *out)
+{
+    const unsigned char *b = r + 6;
+    unsigned i;
+    memset(d, 0, sizeof *d);
+    memset(out, 0, sizeof *out);
+    if (!r || n < 35u || r[0] != 0x61 || r[1] != 0x0a || r[2] != 1) return -1;
+    out->has_hfk = out->has_lz = out->has_km = 1;
+    out->hfk = b[1]; out->lz = b[28];
+    out->km = ((unsigned long)b[3] << 8 | b[4]) * 8UL;
+    for (i = 0; i < 4u; i++) {
+        const BdUw *u = named(all, 0x5800UL | b[6u + 2u * i]);
+        if (u && u->width == 1) keep(d, out, u, b + 5u + 2u * i);
+    }
+    return 0;
+}
+
+int bd_detail_uds(const unsigned char *ext, unsigned en, const unsigned char *r, unsigned n, const BdUnits *all,
+                  BdDetail *d, BdDetailOut *out, unsigned long km[BD_RECORDS], unsigned *records)
+{
+    unsigned p = 6, count;
+    memset(d, 0, sizeof *d);
+    memset(out, 0, sizeof *out);
+    *records = 0;
+    if (en >= 10u && ext[0] == 0x59 && ext[1] == 0x06 && ext[6] == 1 && ext[8] == 2) { out->has_hfk = 1; out->hfk = ext[9]; }
+    if (!r || n < 6u || r[0] != 0x59 || r[1] != 0x04) return out->has_hfk ? 0 : -1;
+    while (p + 2u <= n && *records < BD_RECORDS) {
+        int first = !*records;
+        count = r[p + 1u]; p += 2u;
+        (*records)++; km[*records - 1u] = ~0UL;
+        while (count--) {
+            unsigned long id;
+            unsigned width;
+            const BdUw *u = NULL;
+            if (p + 2u > n) return 0;
+            id = (unsigned long)r[p] << 8 | r[p + 1u]; p += 2u;
+            if (id == 0x1700 || id == 0x1702) width = 3;
+            else if (id == 0x1701) width = 4;
+            else if (id == 0x1731) width = 1;
+            else {
+                u = named(all, id);
+                if (!u) return 0;                       /* its length is not known: nothing after it either */
+                width = u->width;
+            }
+            if (p + width > n) return 0;
+            if (id == 0x1700) {
+                km[*records - 1u] = (unsigned long)r[p] << 16 | (unsigned long)r[p + 1u] << 8 | r[p + 2u];
+                if (first) { out->has_km = 1; out->km = km[0]; }
+            } else if (u && first) keep(d, out, u, r + p);
+            p += width;
+        }
+    }
+    return 0;
+}
+
 int bd_detail_decode(const unsigned char *r, unsigned n, const BdDetail *d, BdDetailOut *out)
 {
     const unsigned char *b;
@@ -73,23 +163,11 @@ int bd_detail_decode(const unsigned char *r, unsigned n, const BdDetail *d, BdDe
     if (d->uw < 0 || body != need) return -1;
     if (d->hfk >= 0) { out->has_hfk = 1; out->hfk = b[d->hfk]; }
     if (d->lz >= 0) { out->has_lz = 1; out->lz = b[d->lz]; }
-    if (d->km >= 0) { out->has_km = 1; out->km = ((unsigned long)b[d->km] << 8 | b[d->km + 1]) * 8UL; }
+    if (d->km >= 0) { out->has_km = 1; out->km = ((unsigned long)b[d->km] << 8 | b[d->km + 1]) * d->scale; }
     p = (unsigned)d->uw;
     for (i = 0; i < d->n; i++) {
         const BdUw *u = &d->u[i];
-        unsigned long raw = 0;
-        unsigned k;
-        for (k = 0; k < u->width; k++) raw = raw << 8 | b[p + k];
-        if (u->kind == 2) {
-            char *t = out->text[i];
-            for (k = 0; k < u->width; k++) t += sprintf(t, "%02X", b[p + k]);
-        } else {
-            double v = u->kind == 1 ? (u->width == 1 ? (double)(signed char)raw : u->width == 2 ? (double)(short)raw : (double)(long)raw)
-                                    : (double)raw;
-            v = v * u->mul / u->div + u->add;
-            if (v > 99999.0 || v < -99999.0) sprintf(out->text[i], "%.0f", v);
-            else sprintf(out->text[i], "%.2f", v);
-        }
+        bd_uw_text(u, b + p, out->text[i]);
         p += u->width;
     }
     out->n = d->n;

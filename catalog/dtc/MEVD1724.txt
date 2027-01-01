@@ -878,22 +878,22 @@
 21A00F	0x21A00F Limp-home manager: combustion engine shutdown inhibit request from electric machine control unit
 21A010	0x21A010 Limp-home manager: standby request from electric machine control unit
 21A011	0x21A011 Limp-home manager: request from electric machine control unit to deactivate electric machine starting device
-21A012	Limp-home manager: gearbox fault during hybrid operation detected by EGS
-21A013	Limp-home manager: gearbox fault during electric driving detected by EGS
+21A012	Limp-home manager: transmission fault during hybrid operation detected by EGS
+21A013	Limp-home manager: transmission fault during electric driving detected by EGS
 21A014	Limp-home manager: mechanical limp-home, speed too low
 21A015	Limp-home manager: electrical limp-home, below speed threshold 2
 21A016	Limp-home manager: electrical limp-home, below speed threshold 1
 21A017	Limp-home manager: request EGS forced upshift stage 2 from electric machine control unit
 21A018	Limp-home manager: request EGS forced upshift stage 3 from electric machine control unit
 21A01C	Limp-home manager: request EGS forced upshift stage 1 from electric machine control unit
-21A01D	Limp-home manager: gearbox hybrid sequence control faulty
+21A01D	Limp-home manager: transmission hybrid sequence control faulty
 21A01E	Limp-home manager: AE failure detected
 21A01F	Limp-home manager: combustion engine not detected after attempted start
 21A020	Limp-home manager: EGS failure detected
 21A021	Limp-home manager: overtemperature of high-voltage battery, threshold 2
 21A022	Limp-home manager: overtemperature of high-voltage battery, threshold 1
 21A023	engine: false start or engine starting without a driver influence
-21A024	Limp-home manager: gearbox limited to gear 1
+21A024	Limp-home manager: transmission limited to gear 1
 21A110	Engine torque limitation: due to limp-home request from EME limp-home manager
 21A111	0x21A111 Engine speed limitation, stage 1: due to limp-home request from EME limp-home manager
 21A112	0x21A112 Engine speed limitation, stage 2: due to limp-home request from EME limp-home manager
@@ -953,31 +953,31 @@
 21B008	Fuel tank pressure sensor/temperature sensor range or performance problem - overtemperature (reported by TFM)
 21B009	Fuel tank pressure sensor/temperature sensor - pressure signal stuck (reported by TFM)
 21B00A	Fuel tank pressure sensor/temperature sensor temperature implausible (reported by TFM)
-21B00B	Fuel tank ventilation system, tank function module timer - malfunction (reported by TFM)
+21B00B	Tank vent system, tank function module timer - malfunction (reported by TFM)
 21B00C	Tank vent system - very small leak detected (reported by TFM)
-21B00D	Fuel tank shutoff valve control circuit - malfunction or open circuit (reported by TFM)
-21B00E	Fuel tank shutoff valve control circuit - low (reported by TFM)
-21B00F	Fuel tank shutoff valve control circuit - high (reported by TFM)
-21B010	Fuel tank shut-off valve - sticks open (reported by TFM)
-21B011	Fuel tank shut-off valve - sticks closed (reported by TFM)
-21B012	Fuel tank shutoff valve control circuit - low (reported by TFM)
+21B00D	Fuel tank shut-off valve control circuit - malfunction or open circuit (reported by TFM)
+21B00E	Fuel tank shut-off valve control circuit - low (reported by TFM)
+21B00F	Fuel tank shut-off valve control circuit - high (reported by TFM)
+21B010	Fuel tank shut-off valve - stuck open (reported by TFM)
+21B011	Fuel tank shut-off valve - stuck closed (reported by TFM)
+21B012	Fuel tank shut-off valve control circuit - low (reported by TFM)
 21B013	Atmospheric isolation valve control circuit - malfunction or open circuit (reported by TFM)
 21B014	Atmospheric isolation valve control circuit - low (reported by TFM)
 21B015	Atmospheric isolation valve control circuit - high (reported by TFM)
-21B016	Atmospheric isolation valve - sticks open (reported by TFM)
-21B017	Atmospheric isolation valve - sticks closed (reported by TFM)
+21B016	Atmospheric isolation valve - stuck open (reported by TFM)
+21B017	Atmospheric isolation valve - stuck closed (reported by TFM)
 21B018	Atmospheric isolation valve control circuit - low (reported by TFM)
 21B019	Fuel filler flap position sensor/switch circuit - malfunction or open circuit (reported by TFM)
 21B01A	Fuel filler flap position sensor/switch circuit - low (reported by TFM)
 21B01B	Fuel filler flap position sensor/switch circuit - high (reported by TFM)
-21B01C	Fuel filler flap - sticks open (reported by TFM)
-21B01D	Fuel filler flap - sticks closed (reported by TFM)
+21B01C	Fuel filler flap - stuck open (reported by TFM)
+21B01D	Fuel filler flap - stuck closed (reported by TFM)
 21B01E	Fuel filler flap position sensor/switch circuit - high (reported by TFM)
 21B01F	Fuel filler flap opening request sensor/switch circuit - malfunction or open circuit (reported by TFM)
 21B020	Fuel filler flap opening request sensor/switch circuit - low (reported by TFM)
 21B021	Fuel filler flap opening request sensor/switch circuit - high (reported by TFM)
-21B022	Fuel filler flap opening request sensor/switch - performance problem or sticks open (reported by TFM)
-21B023	Fuel filler flap opening request sensor/switch - sticks closed (reported by TFM)
+21B022	Fuel filler flap opening request sensor/switch - performance problem or stuck open (reported by TFM)
+21B023	Fuel filler flap opening request sensor/switch - stuck closed (reported by TFM)
 21B024	Fuel filler flap lock control - malfunction or open circuit (reported by TFM)
 21B025	Fuel filler flap lock control circuit - low (reported by TFM)
 21B026	Fuel filler flap lock control circuit - high (reported by TFM)
@@ -1047,7 +1047,7 @@ CD9508	0xCD9508 FlexRay, message (drivetrain total wheel torque request, stabili
 CD9602	0xCD9602 FlexRay, message (drivetrain total wheel torque request, recuperation, 47.0.2): alive check
 CD9604	0xCD9604 FlexRay, message (drivetrain total wheel torque request, recuperation, 47.0.2): missing
 CD9608	0xCD9608 FlexRay, message (drivetrain total wheel torque request, recuperation, 47.0.2): checksum incorrect
-CD9610	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): signal error
+CD9610	FlexRay, message (powertrain total wheel torque request, driver assistance, 33.1.4): signal error
 CD9702	0xCD9702 FlexRay, message (driving dynamics switch configuration, 272.4.8): alive check
 CD9704	0xCD9704 FlexRay, message (driving dynamics switch configuration, 272.4.8): missing
 CD9708	0xCD9708 FlexRay, message (driving dynamics switch configuration, 272.4.8): checksum incorrect
@@ -1126,24 +1126,24 @@ CDA520	0xCDA520 FA-CAN, message (pressure tank status, 0x2E7): missing
 CDA521	0xCDA521 FlexRay,message (operating strategy torque specification / torque specification
 CDA524	0xCDA524 FA-CAN, message (electric fuel pump status, 0x335): missing
 CDA525	0xCDA525 FA-CAN, message (electric fuel pump status, 0x335): signal error
-CDA56F	A-CAN, signal (TAR_RPM_ENG_CRSH_GRB, request torque crankshaft gearbox, 0xB0): invalid, substitute value calculation of internal signal (target speed of combustion engine): failed
+CDA56F	A-CAN, signal (TAR_RPM_ENG_CRSH_GRB, request torque crankshaft transmission, 0xB0): invalid, substitute value calculation of internal signal (target speed of combustion engine): failed
 CDA643	FA-CAN, message (pressure tank status, 0x2E7): checksum incorrect
 CDA644	FA-CAN, message (pressure tank status, 0x2E7): alive check
-CDA665	A and FA CAN, signal (ST_GRSEL_GRB, status gearbox control unit, 0x39A): invalid, substitute value calculation of internal signal (actual drive position): failed
-CDA666	A and FA CAN, signal (ST_GRSEL_GRB, status gearbox control unit, 0x39A): invalid, substitute value calculation of internal signal (gearbox gear 1): failed
-CDA667	A and FA CAN, signal (ST_GRSEL_GRB, status gearbox control unit, 0x39A): invalid, substitute value calculation of internal signal (overall ratio of hybrid axle, electric machine to
-CDA668	A and FA CAN, signal (ST_GRSEL_GRB, status gearbox control unit, 0x39A): invalid, substitute value calculation of internal signal (gearbox ratio of combustion engine axle): failed
-CDA669	A and FA CAN, signal (ST_GRSEL_GRB, status gearbox control unit, 0x39A): invalid, substitute value calculation of internal signal (gearbox ratio, combustion engine to wheel): failed
-CDA66D	FA-CAN, message (status diagnosis OBD 6 drivetrain, 0x3CD): missing
-CDA66F	A-CAN, signal (REIN_GRDT, data gearbox line, 0x1AF): invalid, substitute value calculation of internal signal (overall ratio of rear axle): failed
+CDA665	A and FA CAN, signal (ST_GRSEL_GRB, status transmission control unit, 0x39A): invalid, substitute value calculation of internal signal (actual drive position): failed
+CDA666	A and FA CAN, signal (ST_GRSEL_GRB, status transmission control unit, 0x39A): invalid, substitute value calculation of internal signal (transmission gear 1): failed
+CDA667	A and FA CAN, signal (ST_GRSEL_GRB, status transmission control unit, 0x39A): invalid, substitute value calculation of internal signal (overall ratio of hybrid axle, electric machine to
+CDA668	A and FA CAN, signal (ST_GRSEL_GRB, status transmission control unit, 0x39A): invalid, substitute value calculation of internal signal (transmission ratio of combustion engine axle): failed
+CDA669	A and FA CAN, signal (ST_GRSEL_GRB, status transmission control unit, 0x39A): invalid, substitute value calculation of internal signal (transmission ratio, combustion engine to wheel): failed
+CDA66D	FA-CAN, message (status diagnosis OBD 6 powertrain, 0x3CD): missing
+CDA66F	A-CAN, signal (REIN_GRDT, data powertrain, 0x1AF): invalid, substitute value calculation of internal signal (overall ratio of rear axle): failed
 CDA670	A-CAN, signal (VRFD_TORQ_AVL_MOT_1, secured actual short-term data of electric motor 1, 0xCD): invalid, constant substitute value used (actual torque of the electric drive motor)
 CDA672	Communication, signals: invalid, substitute value calculation of internal signal (speed of electric drive motor): failed
-CDA677	FA-CAN, signal (ST_PENG_GRB, status gearbox line, 0x1AC): invalid, constant substitute value used (gearbox engagement of combustion engine axle)
+CDA677	FA-CAN, signal (ST_PENG_GRB, status powertrain, 0x1AC): invalid, constant substitute value used (transmission engagement of combustion engine axle)
 CDA679	Communication, signals: invalid, substitute value calculation of internal signal (vehicle speed): failed
 CDA67B	A-CAN, signal (PCN_TORQ_MAX_MOT_1_STAT_OSTR, 0x13E): invalid, substitute value used (short-term maximum torque limit of drive strategy, electric machine on the axle driven by the
 CDA67C	A-CAN, signal (PCN_TORQ_MIN_MOT_1_STAT_OSTR, 0x13E), invalid, substitute value used (short-term minimum torque limit of drive strategy, electric machine on the axle driven by the
 CDA67F	Jump start terminal, signal monitoring (ripple status, Status_Welligkeit_FSSP): signal content invalid
-CDA682	FA-CAN, message (status diagnosis OBD 6 drivetrain, 0x3CD): checksum incorrect
+CDA682	FA-CAN, message (status diagnosis OBD 6 powertrain, 0x3CD): checksum incorrect
 CDA702	0xCDA702 FA-CAN, message (parking brake vehicle standstill status, 0x2DC): alive check
 CDA704	0xCDA704 FA-CAN, message (parking brake vehicle standstill status, 0x2DC): missing
 CDA708	0xCDA708 FA-CAN, message (parking brake vehicle standstill status, 0x2DC): checksum incorrect
@@ -1186,8 +1186,8 @@ CDBB12	0xCDBB12 A-CAN, message (hybrid transmission status, 0x409): missing
 CDBB13	A-CAN, message (target data, transmission electric motor 1, 0x91): alive check
 CDBB14	A-CAN, message (target data, transmission electric motor 1, 0x91): checksum incorrect
 CDBB15	A-CAN, message (target data, transmission electric motor 1, 0x91): missing
-CDBB23	communication: Signal (drivetrain turbine speed, Drehzahl_Getriebestrang_Turbine) in A-CAN, message (data transmission path, 0x1AF): void
-CDBB24	EGS, signal monitoring (drivetrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
+CDBB23	communication: Signal (powertrain turbine speed, Drehzahl_Getriebestrang_Turbine) in A-CAN, message (data transmission path, 0x1AF): void
+CDBB24	EGS, signal monitoring (powertrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
 CDBB25	communication: Signal (transmission gear selection status, Status_Gangwahl_Getriebe) in A / FA CAN message (status transmission control, 0x39A): void
 CDBB26	EGS, signal monitoring (transmission shift active status, Status_Schaltung_Aktiv_Getriebe): signal loss or invalid signal content
 CDBC10	0xCDBC10 A-CAN, message (electric drive data, 0x32F): missing

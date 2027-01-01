@@ -1,0 +1,240 @@
+Q	1
+U	5800	1	0	1	1	0	s	Time after start
+U	5801	1	0	1	1	0	kPa	Ambient pressure
+U	5802	1	2	1	1	0	-	Status lambda control bank 1
+U	5803	1	2	1	1	0	-	Status lambda control bank 2
+U	5804	1	0	0.390625	1	0	%	Calculated load value
+U	5805	1	0	1	1	-40	degC	Coolant temperature OBD
+U	5806	1	0	0.78125	1	-100	%	Lambda Integrator Gruppe 1
+U	5807	1	0	0.78125	1	-100	%	Lambda adaptation sum mul. and add. group 1
+U	5808	1	0	0.78125	1	-100	%	Lambda Integrator Gruppe 2
+U	5809	1	0	0.78125	1	-100	%	Lambda adaptation sum mul. and add. group 2
+U	580A	1	0	0.1	1	0	V	Water pump voltage CWP_2_2
+U	580B	1	0	1	1	0	kPa	Intake manifold pressure
+U	580C	1	0	64	1	0	rpm	Speed
+U	580D	1	0	1	1	0	km/h	Speed
+U	580E	1	0	0.5	1	-64	°CRK	Zündzeitpunkt Zylinder 1
+U	580F	1	0	1	1	-40	degC	Intake air temperature
+U	5810	1	0	2.56	1	0	g/s	Luftdurchsatz OBD
+U	5811	1	0	32	1	0	rpm	Engine speed
+U	5812	1	0	8	1	0	kg/h	Air mass measured bank 1
+U	5813	1	1	2.56	1	0	%	Relative load
+U	5814	1	0	0.390625	1	0	%	Accelerator pedal value
+U	5815	1	0	0.256	1	0	V	Battery voltage
+U	5816	1	0	0.0078125	1	0	-	Lambda Setpoint
+U	5817	1	0	1	1	-40	degC	Ambient temperature
+U	5818	1	0	5.447059	1	0	mg/stk	Luftmasse gerechnet
+U	5819	1	0	64	1	0	rpm	Speed OBD byte
+U	581A	1	1	0.03905882	1	-0.0004705882	V	Rohwert Drosselklapenpoti 1 Bank 1
+U	581B	1	1	0.03905882	1	-0.0004705882	V	Rohwert Drosselklapenpoti 2 Bank 1
+U	581C	1	1	0.03905882	1	-0.0004705882	V	Rohwert Drosselklapenpoti 1 Bank 2
+U	581D	1	0	0.2	1	0	A	Water pump current CWP_2_1
+U	581E	1	1	0.03905882	1	-0.0004705882	V	DK Adaptionsschritt Bank 2
+U	581F	1	0	0.75	1	-48	degC	Engine temperature
+U	5820	1	0	0.75	1	-48	degC	Coolant temperature radiator output
+U	5821	1	0	0.75	1	-48	degC	Steuergeräte-Innentemperatur
+U	5822	1	0	1	1	-40	degC	(Engine)-oil temperature
+U	5823	1	0	4	1	0	min	Zeit Motor steht
+U	5824	1	0	0.75	1	-48	degC	Ambient temperature
+U	5825	1	0	4	1	0	min	Off time
+U	5826	1	0	1.867301	1	0	°TPS	Throttle valve 2 setpoint
+U	5827	1	0	0.390625	1	0	%	Oxygen sensor heater before catalytic converter bank 1
+U	5828	1	0	0.390625	1	0	%	Oxygen sensor heater before catalytic converter bank 2
+U	5829	1	0	0.390625	1	0	%	Oxygen sensor heater after catalytic converter bank 1
+U	582A	1	0	0.390625	1	0	%	Oxygen sensor heater after catalytic converter bank 2
+U	582B	1	0	1	1	0	-	Torque intervention via CAN
+U	582C	1	0	1	1	0	-	Anzahl ungültiger Schreibüberprüfungszyklen am
+U	582D	1	0	1	1	0	-	Anzahl ungültiger Schreibüberprüfungszyklen am
+U	582E	1	0	0.25	1	0	-	Adaptionsfaktor Sensor Zeitkonstante vor Katalysator Bank 1
+U	582F	1	0	0.25	1	0	-	Adaptionsfaktor Sensor Zeitkonstante vor Katalysator Bank 2
+U	5830	1	0	0.004	1	0	-	Mittelwert der normierten Signalamplitude der Lambdasonde vor
+U	5831	1	0	0.004	1	0	-	Mittelwert der normierten Signalamplitude der Lambdasonde vor
+U	5832	1	2	1	1	0	-	Engine Status
+U	5833	1	0	0.75	1	-48	degC	Ambient temperature at start
+U	5834	1	0	5.306641	1	0	hPa	Ambient pressure
+U	5835	1	0	1	1	0	-	Herstellercode Generator 1
+U	5836	1	1	32	1	0	rpm/s	Speed gradient
+U	5837	1	2	1	1	0	-	Status OBD-I fault before catalytic converter bank 1
+U	5838	1	2	1	1	0	-	Status OBD-I fault before catalytic converter bank 2
+U	583A	1	0	0.75	1	-48	degC	Intake air temperature at start
+U	583B	1	0	1	1	0	l	Fuel fuel tank fill level
+U	583C	1	0	0.1015625	1	0	V	Spannung Kl. 87
+U	583D	1	2	1	1	0	-	Reset type
+U	583E	1	0	32	1	0	rpm	Engine speed at Reset
+U	583F	1	0	1.867301	1	0	°TPS	Throttle valve setpoint
+U	5840	1	0	0.390625	1	0	%	CPU load at Reset
+U	5841	1	0	0.01953125	1	0	V	SG-internal temperature raw value
+U	5842	1	0	1	1	0	-	Identifier alternator type alternator 1
+U	5843	1	0	0.0390625	1	0	V	Versorgung Fahrtwertgeber 1
+U	5844	1	0	1	1	-48	degC	Chip temperature alternator 1
+U	5845	1	0	0.01953125	1	0	V	Voltage oxygen sensor before catalytic converter bank 1
+U	5846	1	0	0.01953125	1	0	V	Voltage pedal sensor 1
+U	5847	1	0	0.01953125	1	0	V	Voltage pedal sensor 2
+U	5848	1	0	0.01953125	1	0	V	Voltage oxygen sensor before catalytic converter bank 2
+U	5849	1	0	0.01953125	1	0	V	Voltage oxygen sensor after catalytic converter bank 1
+U	584A	1	0	0.1129412	1	0	V	Spannung Kl. 15 Rohwert
+U	584B	1	0	0.01953125	1	0	V	Voltage oxygen sensor after catalytic converter bank 2
+U	584C	1	0	1	1	0	-	Drosselklappe Adaptionsschritte Drosselklappe 2
+U	584D	1	0	0.03125	1	0	kg/h	korrigierter Sollwert Durchfluss Tankentlüftung
+U	584E	1	0	0.01953125	1	0	V	Throttle valve setpoint bank2
+U	584F	1	0	0.0196	1	0	V	Voltage intake air temperature Sensor 2
+U	5850	1	0	0.01953125	1	0	V	Voltage engine temperature
+U	5851	1	0	0.0196	1	0	V	Voltage intake air temperature Sensor 1
+U	5852	1	0	0.01953125	1	0	V	Coolant temperature radiator output raw value
+U	5853	1	0	0.1129412	1	0	V	Spannung Kl.87 Rohwert
+U	5854	1	0	0.0390625	1	0	V	Versorgung Fahrtwertgeber 2
+U	5855	1	1	0.390625	1	2.220446e-14	%	Mean value bank 1
+U	5856	1	1	0.390625	1	2.220446e-14	%	Mean value bank 2
+U	5857	1	0	0.125	1	0	A	Excitation current alternator 1
+U	5858	1	0	1.867301	1	0	°TPS	Throttle valve current value bank1
+U	5859	1	0	0.1953125	1	0	mA	DMTL Strom Referenzleck
+U	585A	1	0	0.1953125	1	0	mA	DMTL Strom Grobleck
+U	585B	1	0	0.1953125	1	0	mA	DMTL current diagnosis end
+U	585C	1	0	256	1	0	ohm	Resistance oxygen sensor after catalytic converter bank 1High
+U	585D	1	0	256	1	0	ohm	Resistance oxygen sensor after catalytic converter bank 2
+U	585E	1	0	1	1	0	ohm	Resistance oxygen sensor after catalytic converter bank 1 Low
+U	585F	1	0	1	1	0	ohm	Resistance oxygen sensor after catalytic converter bank 2 Low
+U	5860	1	0	64	1	0	ohm	Resistance oxygen sensor before catalytic converter bank 1
+U	5861	1	0	64	1	0	ohm	Resistance oxygen sensor before catalytic converter bank 2
+U	5862	1	1	2.56	1	0	° C	Temperature transmission oil temperature model
+U	5863	1	0	0.25	1	0	ohm	Resistance oxygen sensor before catalytic converter bank 1
+U	5864	1	0	0.25	1	0	ohm	Lower byte resistance oxygen sensor before catalytic
+U	5865	1	0	0.2929688	1	0	mm	Ölstand Mittelwert Langzeit
+U	5866	1	0	1	1	0	-	Füllstand Motoröl
+U	5867	1	0	2560	1	0	km	Mileage
+U	5868	1	0	1	1	0	-	Status Standverbraucher registriert Teil 1
+U	5869	1	0	1	1	0	-	Status Standverbraucher registriert Teil 2
+U	586A	1	0	0.064	1	6	-	Battery voltage of IBS measured
+U	586B	1	0	14.93333	1	0	min	Zeit mit Ruhestrom 80 - 200 mA
+U	586C	1	0	14.93333	1	0	min	Zeit mit Ruhestrom 200 - 1000 mA
+U	586D	1	0	1	1	0	-	Zähler Erkennung schlechte Strasse
+U	586E	1	0	14.93333	1	0	min	Zeit mit Ruhestrom größer 1000 mA
+U	586F	1	0	32	1	0	hPa	Actual-oil pressure
+U	5870	1	0	0.01953125	1	0	V	Voltage DME ambient pressure
+U	5871	1	0	0.0078125	1	0	-	Lambda-setpoint group 1
+U	5872	1	0	1	1	0	-	Reglerversion Generator 1
+U	5873	1	0	0.0078125	1	0	-	Lambda-setpoint group 2
+U	5874	1	0	0.01953125	1	0	V	Voltage current measurement DMTL
+U	5875	1	1	2	1	0	Nm	Setpoint engine torque
+U	5876	1	0	2560	1	0	kPa	OBD Kraftstoffdruck Hochdruckseite High Byte
+U	5877	1	0	10	1	0	kPa	OBD Kraftstoffdruck Hochdruckseite Low Byte
+U	5878	1	1	0.0009765625	1	0	-	Lambdaverschiebung Rückführregler 1
+U	5879	1	1	0.0009765625	1	0	-	Lambdaverschiebung Rückführregler 2
+U	587B	1	0	0.390625	1	0	%	Relative water pump power
+U	587C	1	2	1	1	0	-	Status engine control
+U	587D	1	2	1	1	0	-	Symptom bei Schubabschaltung Sonde vor Katalysator Bank 1
+U	587E	1	2	1	1	0	-	Symptom bei Schubabschaltung Sonde vor Katalysator Bank 2
+U	587F	1	0	0.390625	1	0	%	Duty cycle E-fan
+U	5880	1	0	1	1	0	-	Ansteuerung Luftklappe unten
+U	5881	1	0	1	1	0	-	Calculated gear
+U	5882	1	0	0.75	1	-48	degC	Engine temperature at start
+U	5883	1	0	0.01953125	1	0	V	Spannung Klopfwerte Zylinder 1
+U	5884	1	0	0.125	1	0	A	Rückgelesener Erregergrenzstrom Generator 1
+U	5885	1	0	0.01953125	1	0	V	Spannung Klopfwerte Zylinder 3
+U	5886	1	0	0.01953125	1	0	V	Spannung Klopfwerte Zylinder 6
+U	5887	1	0	0.390625	1	0	%	Load degrees alternator 1
+U	5888	1	0	0.01953125	1	0	V	Spannung Klopfwerte Zylinder 4
+U	5889	1	0	0.0078125	1	0	-	Lambda-actual value group 1
+U	588A	1	0	0.0078125	1	0	-	Lambda-actual value group 2
+U	588B	1	0	25.6	1	0	s	Time since end of start
+U	588C	1	1	16	1	0	degC	Ceramic temperature oxygen sensor before catalytic converter
+U	588D	1	0	25.6	1	0	s	aktuelle Zeit DMTL Leckmessung
+U	588E	1	0	1.562524	1	0	mA	Pump current at DMTL pump check
+U	588F	1	1	16	1	0	degC	Ceramic temperature oxygen sensor before catalytic converter
+U	5890	1	0	1	1	-50	degC	Water pump electronics temperature
+U	5891	1	1	8	1	0	Nm	Torque request at of clutch
+U	5892	1	0	0.2	1	0	A	Water pump current consumption, CWP_2_2
+U	5893	1	1	8	1	0	Nm	Drehmomentabfall schnell bei Gangwechsel
+U	5894	1	2	1	1	0	-	Symptom Lambdasondenheizung vor Katalysator Bank 1
+U	5895	1	2	1	1	0	-	Symptom Lambdasondenheizung vor Katalysator Bank 2
+U	5896	1	0	16	1	0	degC	Exhaust gas temperature after catalytic converter bank 1
+U	5897	1	0	16	1	0	degC	Exhaust gas temperature after catalytic converter bank 2
+U	5898	1	0	0.1	1	0	V	Alternator setpoint voltage
+U	5899	1	0	1	1	0	-	Water pump actual-speed, CWP_2_2
+U	589A	1	0	1	1	0	-	Water pump setpoint-speed, CWP_2_1/2
+U	589B	1	1	0.004882785	1	-3.607843e-06	V	Spannungsoffset Signalpfad CJ120 1
+U	589C	1	1	0.004882785	1	-3.607843e-06	V	Spannungsoffset Signalpfad CJ120 2
+U	589D	1	1	0.01562498	1	-2.509804e-06	-	Deviation oxygen sensor to lambda model value monitoring
+U	589E	1	2	1	1	0	-	Status_Drosselklapendiagnose bank1
+U	589F	1	2	1	1	0	-	Status throttle valve diagnosis bank2
+U	58A0	1	1	0.78125	1	0	%	Signal control throttle valve bank1
+U	58A1	1	1	0.78125	1	0	%	Signal control throttle valve bank2
+U	58A2	1	0	0.2	1	0	A	Water pump current consumption
+U	58A3	1	0	0.390625	1	0	%	Wasserpumpe leistungsreduziert
+U	58A8	1	0	4	1	0	min	Engine off time
+U	58A9	1	0	1	1	0	-	Resetzähler Rechnerüberwachung: alter Wert
+U	58AA	1	0	1	1	0	-	Fehlercode Rechnerüberwachung: alter Wert
+U	58AB	1	0	32	1	0	rpm	Motordrehzahl Auflosung 32 Umdrehungen
+U	58AC	1	1	1	1	0	degC	Battery temperature
+U	58AD	1	0	0.390625	1	0	%	Pedal sensor 1
+U	58AE	1	0	32	1	0	us	Period air mass bank 1
+U	58AF	1	0	1	1	0	l/h	Fuel request at pump
+U	58B0	1	0	1	1	0	-	DK-Adaptionsschritt Drosselklappe Bank 1
+U	58B1	1	0	1.024	1	0	ms	Spark burn duration cylinder 1
+U	58B2	1	0	1.024	1	0	ms	Spark burn duration cylinder 5
+U	58B3	1	0	1.024	1	0	ms	Spark burn duration cylinder 4
+U	58B4	1	0	1.024	1	0	ms	Spark burn duration cylinder 8
+U	58B5	1	0	1.024	1	0	ms	Spark burn duration cylinder 6
+U	58B6	1	0	1.024	1	0	ms	Spark burn duration cylinder 3
+U	58B7	1	0	1	1	0	bar	Brake pressure
+U	58B8	1	0	32	1	0	rpm	Speed monitoring
+U	58B9	1	0	0.390625	1	0	%	Pedal value monitoring
+U	58BA	1	0	1	1	0	l/h	eingespritze Kraftstoffmasse
+U	58BB	1	0	0.390625	1	0	%	PWM fuel pump
+U	58BC	1	0	5.447059	1	0	mg/stk	Air mass monitoring
+U	58BD	1	0	1.024	1	0	ms	Spark burn duration cylinder 7
+U	58BE	1	0	1.024	1	0	ms	Spark burn duration cylinder 2
+U	58C0	1	0	32	1	0	rpm	Engine speed substitute value monitoring
+U	58C1	1	0	7812.218	1	0	µs	Rough running segment time high byte
+U	58C2	1	0	1	1	0	-	Status byte MFF-Monitoring
+U	58C3	1	0	1	1	0	-	Status byte ISC-Monitoring
+U	58C4	1	0	1	1	0	-	Status byte CRU-Monitoring
+U	58C5	1	0	32	1	0	rpm	Drehzahl Überwachung (resetsicher)
+U	58C6	1	0	1	1	0	-	Status Einspritzventile (resetsicher)
+U	58C7	1	1	32	1	0	rpm	LL-setpoint speed deviation monitoring
+U	58C8	1	1	8	1	0	Nm	I-component torque difference monitoring and model
+U	58CA	1	1	8	1	0	Nm	PD-Anteil langsam Leerlaufregelung
+U	58CB	1	1	8	1	0	Nm	PD-component fast idle control
+U	58CC	1	1	8	1	0	Nm	Verlustmoment Überwachung
+U	58CE	1	0	1	1	0	-	Carrierbyte Schalterstati
+U	58CF	1	0	4	1	0	Nm	Engine torque setpoint monitoring
+U	58D0	1	0	4	1	0	Nm	Engine torque actual value monitoring
+U	58D1	1	1	8	1	0	Nm	Torque current value
+U	58D4	1	1	8	1	0	Nm	Abweichung maximales Moment an Kupplung Überwachung
+U	58D6	1	1	8	1	0	Nm	Abweichung minimales Moment an Kupplung Überwachung
+U	58D7	1	0	1	1	0	kPa	Pressure before throttle valve bank 2
+U	58D8	1	0	0.01953122	1	0	V	Sensor voltage Sensor pressure before throttle valve bank 2
+U	58D9	1	0	1	1	0	-	Fehlercode Rechnerüberwachung: aktueller Wert
+U	58DA	1	0	1	1	0	-	Resetzähler Rechnerüberwachung: aktueller Wert
+U	58DB	1	0	1	1	0	-	Inhalt Statusbyte 1 Drehzahlüberwachung (resetsicher)
+U	58DC	1	0	1	1	0	-	Inhalt Statusbyte 2 Drehzahlüberwachung (resetsicher)
+U	58DD	1	0	1	1	0	kPa	Druck vor Drosselklappe Bank 1(Turbo)
+U	58DE	1	0	0.01953122	1	0	V	Sensorspannung Sensor Druck vor Drosselkappe Bank 1
+U	58DF	1	0	0.390625	1	0	%	Relative water pump power, CWP_2_1
+U	58E0	1	0	0.0078125	1	0	-	Adjustment throttle valve model (factor)
+U	58E1	1	1	8	1	0	kg/h	Adjustment throttle valve model (Offset)
+U	58E2	1	0	0.0078125	1	0	-	Adjustment intake valve model (factor)
+U	58E3	1	1	8	1	0	kg/h	Adjustment intake valve model (Offset)
+U	58E4	1	2	1	1	0	-	Operating mode actual value
+U	58E5	1	0	0.390625	1	0	%	Load value for misfire detection
+U	58E6	1	0	0.390625	1	0	%	Nulllastwert für Aussetzererkennung
+U	58E7	1	0	0.01953125	1	0	V	Voltage pedal sensor 1 monitoring
+U	58E8	1	0	0.01953125	1	0	V	Voltage pedal sensor 2 monitoring
+U	58E9	1	0	0.1	1	0	V	Water pump voltage
+U	58EA	1	0	1	1	0	-	Water pump speed
+U	58EB	1	0	1	1	0	-	Water pump setpoint -Ist_Differenz
+U	58EC	1	0	1	1	-50	degC	Water pump temperature electronics
+U	58EF	1	0	1358.518	1	0	hPa	Averaged rail pressure bank 2
+U	58F0	1	0	1358.518	1	0	hPa	Averaged rail pressure bank 1
+U	58F1	1	2	1	1	0	-	DME - Losnummer
+U	58F2	1	0	1	1	0	-	Water pump speed setpoint-actual-comparison, CWP_2_2
+U	58F3	1	0	42.45376	1	0	hPa	Fuel pressure EFP
+U	58F4	1	0	0.01953122	1	0	V	Voltage for fuel pressure sensor before quantity control valve
+U	58F5	1	1	0.004882785	1	-3.607843e-06	V	Eingangssignal Rückführregler 1
+U	58F6	1	1	0.004882785	1	-3.607843e-06	V	Eingangssignal Rückführregler 2
+U	58F7	1	0	30.51648	1	0	µs	Rough running segment time Low byte
+U	58F8	1	1	0.06103531	1	1.920958e-05	%.	Segment adaptation rough running cylinder. 5
+U	58F9	1	1	0.06103531	1	1.920958e-05	%.	Segment adaptation rough running cylinder. 3
+U	58FA	1	0	0.0078125	1	0	-	Beladungsgrad Aktivkohlefilter TEV- Funktionstest
+U	58FB	1	0	1	1	0	cyc	Zähler Drehzahlerhöhungen TEV- Funktionstest
+U	58FF	1	0	1	1	0	-	Umweltbedingung unbekannt

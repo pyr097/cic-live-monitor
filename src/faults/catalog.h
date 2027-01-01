@@ -36,6 +36,10 @@ int bd_catalog_text(const char *sgbd, unsigned long code, char *out, unsigned ca
 /* Extended-data layout and environment list for one fault (KWP). 0 found,
  * -1 when the SGBD has no verified detail file or the fault has no entry. */
 int bd_catalog_detail(const char *sgbd, unsigned long code, BdDetail *d);
+/* 'P' as above, 'Q' = bd_detail_msx, 'S' = bd_detail_uds, 0 = no file. */
+char bd_catalog_format(const char *sgbd);
+/* All values of a file, to be freed. 0 found. */
+int bd_catalog_units(const char *sgbd, BdUnits *out);
 /* Series list helpers: `list` is "E90\0E91\0\0". */
 int bd_series_has(const char *list, const char *series);
 #endif

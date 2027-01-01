@@ -150,6 +150,46 @@ static unsigned split(char *line, char **f, unsigned max)
     return n;
 }
 
+static void unit_line(BdUw *u, char **f)
+{
+    memset(u, 0, sizeof *u);
+    u->width = (unsigned)atoi(f[2]); u->kind = atoi(f[3]);
+    u->mul = strtod(f[4], 0); u->div = strtod(f[5], 0); u->add = strtod(f[6], 0);
+    strncpy(u->unit, f[7], sizeof u->unit - 1u);
+    strncpy(u->name, f[8], sizeof u->name - 1u);
+}
+
+char bd_catalog_format(const char *sgbd)
+{
+    char name[32], line[300];
+    BdFile fp;
+    if (!sgbd || !*sgbd || strlen(sgbd) > 16u) return 0;
+    sprintf(name, "detail-%s.txt", sgbd);
+    if (bd_open(&fp, name) || !bd_line(&fp, line, sizeof line)) return 0;
+    return line[0] == 'Q' || line[0] == 'S' ? line[0] : 'P';
+}
+
+int bd_catalog_units(const char *sgbd, BdUnits *out)
+{
+    char name[32], line[300], *f[10];
+    unsigned cap = 0;
+    BdFile fp;
+    memset(out, 0, sizeof *out);
+    sprintf(name, "detail-%.16s.txt", sgbd);
+    if (bd_open(&fp, name)) return -1;
+    while (bd_line(&fp, line, sizeof line)) {
+        if (split(line, f, 10) < 9 || f[0][0] != 'U') continue;
+        if (out->n == cap) {
+            BdNamed *grown = (BdNamed *)realloc(out->row, (cap = cap ? cap * 2u : 256u) * sizeof *grown);
+            if (!grown) { free(out->row); memset(out, 0, sizeof *out); return -1; }
+            out->row = grown;
+        }
+        out->row[out->n].id = strtoul(f[1], NULL, 16);
+        unit_line(&out->row[out->n++].u, f);
+    }
+    return 0;
+}
+
 int bd_catalog_detail(const char *sgbd, unsigned long code, BdDetail *d)
 {
     char name[32], line[300], key[8], *f[10];
@@ -167,6 +207,7 @@ int bd_catalog_detail(const char *sgbd, unsigned long code, BdDetail *d)
             unsigned nf = split(line, f, 10);
             if (pass == 0 && f[0][0] == 'P' && nf >= 5) {
                 d->hfk = atoi(f[1]); d->lz = atoi(f[2]); d->km = atoi(f[3]); d->uw = atoi(f[4]);
+                d->scale = nf >= 6 ? (unsigned)atoi(f[5]) : 8u;
                 have_p = 1;
             } else if (pass == 0 && f[0][0] == 'M' && nf >= 3 && (!strcmp(f[1], key) || (!have_m && !strcmp(f[1], "default")))) {
                 char *p = f[2];
@@ -182,10 +223,7 @@ int bd_catalog_detail(const char *sgbd, unsigned long code, BdDetail *d)
                     BdUw *u;
                     if (ids[i] != id) continue;
                     u = &d->u[i];
-                    u->width = (unsigned)atoi(f[2]); u->kind = atoi(f[3]);
-                    u->mul = strtod(f[4], 0); u->div = strtod(f[5], 0); u->add = strtod(f[6], 0);
-                    strncpy(u->unit, f[7], sizeof u->unit - 1u);
-                    strncpy(u->name, f[8], sizeof u->name - 1u);
+                    unit_line(u, f);
                     got++;
                 }
             }

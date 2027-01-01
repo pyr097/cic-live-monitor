@@ -16,9 +16,15 @@ Versions follow `N57_VERSION` in `include/n57/core.h`.
 - **Gearbox page** under **Monitor > Tests**: time in each gear, gear changes, slip of the converter, current and highest oil temperature.
 - After a drive in D/S, its highest power, torque, boost and gearbox oil temperature are shown for six seconds.
 - **Gearbox oil**: blue while cold, and a warning on every Live layout above 125 °C.
+- **9,885 more fault descriptions** for 37 control units, mostly newer engines: DME_BX8, MEVD1724, S55, MEVD172Y, S63TU, N63TU, MSD80 and N73H. The
+  D83BX7C0 (DDE 8) and DME8FF (DME 8) had none at all before. They are translated from BMW's German texts in the wording of the other lists.
+- **Data stored with a fault** on petrol engines of the E series and on the engines of the F series: how often, at what mileage, and
+  the values the engine kept, such as speed, temperatures and pressures. Other F series control units show frequency and mileage.
 
 **Changed**
 
+- The mileage stored with a fault of the ME9N45 and MEV9N46L was 20 % too low: these count in steps of 10 km, not 8.
+- The stored data of the N73H (V12 with hydrogen) used the values of another variant.
 - The **Gauges** layout has the same round dials in the colours of the app. The highest power and torque stand in the gap at the bottom of
   the dial, with a yellow mark on the scale.
 - The number of the scale beside the needle is larger.

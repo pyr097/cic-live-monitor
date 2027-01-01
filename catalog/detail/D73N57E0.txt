@@ -1,0 +1,467 @@
+S	1
+U	4202	1	0	100	1	0	mV	Erfasste Batteriespannung
+U	4231	1	0	0.156863	1	0	V	Vehicle electrical system voltage (of BCU measured)
+U	4233	2	0	0.076295	1	0	mV	Pedal sensor signal 1 - voltage raw value
+U	4234	2	0	0.076295	1	0	mV	Pedal sensor signal 2 - voltage raw value
+U	4235	1	0	0.392157	1	0	%	Filtered pedal sensor signal
+U	4236	2	0	0.012207	1	0	%	Pedal sensor position
+U	4237	1	0	1	1	0	-	Status des Fuhrungssignals zur weiteren Berechnung des
+U	4267	1	0	1	1	0	-	Status - Zwangsrückschaltung
+U	4273	1	0	1	1	0	-	Statuswort fur Olniveaucheck
+U	4274	1	0	0.854902	1	-48	degC	Ausgabewert Motoroltemperatur fur LoCAN
+U	4275	1	0	1	1	0	-	Status - vehicle electrical system fault
+U	427C	2	0	1	1	0	min	Abstellzeit in Minuten
+U	427D	2	0	0.0182	1	0	Ah	Entlademenge wahrend Zeit mit erhohtem Ruhestrom
+U	4280	1	0	0.1	1	0	V	Voltage fuel pump
+U	4281	1	0	0.1	1	0	V	Vehicle electrical system voltage - setpoint
+U	4282	2	0	1	1	0	s	Off time
+U	4283	2	0	0.1	1	0	V	Setpoint alternator-setpoint voltage (output value)
+U	4284	2	0	0.001526	1	0	-	Correction value shutdown
+U	4285	2	0	0.003052	1	0	-	Abstand zur Startfahigkeitsgrenze
+U	4286	2	0	0.08	1	-200	A	Battery current of IBS measured
+U	4288	1	0	1	1	0	-	Status Standverbraucher 2 registriert
+U	4289	1	0	14.93333	1	0	min	Ruhestromzeit - History 2
+U	428A	1	0	14.93333	1	0	min	Ruhestromzeit - History 3
+U	428B	1	0	14.93333	1	0	min	Ruhestromzeit - History 4
+U	428C	2	0	0.009237	1	-50	degC	Battery temperature
+U	428D	2	0	0.00025	1	6	V	Battery voltage of IBS measured
+U	4290	1	0	1	1	0	A	Alternator current
+U	4292	1	0	1	1	0	-	Status - Entladung
+U	4294	1	0	7.843137	1	0	mA	Mengenregelventil - Sollwert des Ansteuerstromes
+U	4295	1	0	7.843137	1	0	mA	Mengenregelventil - Stromsollwert von der Raildruckregelung
+U	4296	2	0	0.1	1	0	mA	Mengenregelventil - Stromsollwert von der Raildruckregelung
+U	4299	2	0	0.003052	1	-100	mm3/s	Mengenregelventil - Volumenstromsollwert der Raildruckregelung
+U	429C	1	0	1	1	0	-	Mengenregelventil - Zustand der Stellwertsteuerung
+U	429E	2	0	0.1	1	0	mA	Mengenregelventil - Strom-Istwert
+U	429F	1	0	7.843137	1	0	mA	Mengenregelventil - Strom-Istwert
+U	42C8	2	0	0.091554	1	0	hPa	Boost pressure-setpoint
+U	42C9	1	0	15.68628	1	0	hPa	Boost pressure-setpoint
+U	42CA	2	0	1	1	0	hPa	Boost pressure-setpoint (low pressure stage)
+U	42CB	2	0	1	1	0	hPa	Basis-Ladedruck-Sollwert
+U	42CC	2	0	1	1	0	hPa	Basis-Ladedruck-Sollwert (Niederdruckstufe)
+U	42CD	2	0	0.999985	1	-32767	hPa	Regelabweichung des Ladedruckreglers
+U	42CE	2	0	0.999985	1	-32767	hPa	Regelabweichung des Ladedruckreglers (Niederdruckstufe)
+U	432D	2	0	0.061036	1	0	mA	Raildruckregelventil - Strom-Istwert gefiltert
+U	4331	2	0	0.045777	1	0	bar	Raildruckregelventil - Drucksollwert von der Raildruckregelung
+U	4333	1	0	0.003922	1	0.5	-	Raildruckregelventil - Adaptionsfaktor fur die Kennlinie
+U	4334	1	0	7.843137	1	0	mA	Raildruckregelventil - Strom-Istwert gefiltert
+U	4335	1	0	7.843137	1	0	mA	Raildruckregelventil - Sollwert des Ansteuerstromes
+U	4336	1	0	1	1	0	-	Raildruckregelventil - Zustand der Stellwertsteuerung
+U	4338	2	0	0.061036	1	0	mA	Raildruckregelventil - Strom-Istwert
+U	4339	1	0	7.843137	1	0	mA	Raildruckregelventil - Strom-Istwert
+U	4398	2	0	45.77707	1	0	g	Harnstoffverbrauch seit letztem Umpumpvorgang
+U	439A	1	0	0.392157	1	0	%	Dosierventil - Ausgangstastverhaltnis
+U	439C	1	0	0.392157	1	0	%	Sollwert fur das Tastverhaltnis der Dosierventilendstufe
+U	439D	2	0	0.5	1	0	g	Resttankmenge Aktivtank
+U	43AD	1	0	23.52941	1	0	hPa	Kraftstoffvorforderdruck - gefiltert
+U	43B2	1	0	13.72549	1	0	mV	Kraftstoffvorforderdruck - Spannungsrohwert vom Sensor
+U	43CA	2	0	0.500008	1	0	mA	aktueller Stromspiegel der Druckleitung bzw.
+U	43CB	2	0	0.500008	1	0	mA	aktueller Stromspiegel der Tankheizung
+U	43CC	1	0	1	1	0	-	Status der Dieselfilterheizung
+U	43D0	1	0	1	1	0	-	Status der Tanktemperatur und Auftauen der Druckleitung
+U	43D4	2	0	1	1	0	-	Status der Endstufe fur die Druckleitungsheizung
+U	43D6	2	0	1	1	0	-	Status - Sollwert fur die Tankheizung
+U	43DA	1	0	0.392157	1	0	%	Reduktionsmittel-Forderpumpe - Ausgangstastverhaltnis
+U	43DD	1	0	1	1	0	-	Status - digitaler Ausgangs zum 4/2 Wegeventil (Sollwert)
+U	43E5	1	0	1	1	0	l/h	Vorfordermenge
+U	43F5	2	0	1	1	0	-	Zahler fur die Lernfunktion Dieselfilterheizung
+U	43F6	2	0	0.1	1	0	W	gelernte Leistung der EKP zur Ansteuerung der
+U	43F7	1	0	1	1	0	W	Power fuel pump (U*I) filtered
+U	43FA	2	0	0.030518	1	-1000	%	Ansteuerwert von FPC fuer EKP
+U	43FC	2	0	1	1	0	-	Zaehler fuer die Lernfunktion Dieselfilter-Heizung
+U	43FD	2	0	0.1	1	0	W	gelernte Leistung der EKP zur Ansteuerung der
+U	4458	2	0	0.001907	1	0	l	Tankfullstand - Kraftstoff
+U	445B	1	0	0.490196	1	0	l	Tankfullstand - Kraftstoff
+U	445C	1	0	1	1	-50	degC	Fuel temperature
+U	447D	2	0	0.012207	1	-400	%	Gemittelter Wert der letzten drei gespeicherten
+U	447E	2	0	0.012207	1	-400	%	Maximaler Eigendiagnosewert aller gelaufenen Diangnosezyklen
+U	447F	2	0	0.012207	1	-400	%	Minimaler Eigendiagnosewert aller gelaufenen Diangnosezyklen
+U	4480	2	0	0.012207	1	-400	%	Gespeicherter Eigendiagnosewert vom NOx-Sensor vor SCR -
+U	4481	2	0	0.012207	1	-400	%	Gespeicherter Eigendiagnosewert vom NOx-Sensor vor SCR -
+U	4482	2	0	0.012207	1	-400	%	Gespeicherter Eigendiagnosewert vom NOx-Sensor vor SCR -
+U	4484	2	0	0.012207	1	-400	%	Gemittelter Wert der letzten drei gespeicherten
+U	4485	2	0	0.012207	1	-400	%	Maximaler Eigendiagnosewert aller gelaufenen Diangnosezyklen
+U	4486	2	0	0.012207	1	-400	%	Minimaler Eigendiagnosewert aller gelaufenen Diangnosezyklen
+U	4487	2	0	0.012207	1	-400	%	Erster gespeicherter Eigendiagnosewert vom NOx-Sensor nach
+U	4488	2	0	0.012207	1	-400	%	Erster gespeicherter Eigendiagnosewert vom NOx-Sensor nach
+U	4489	2	0	0.012207	1	-400	%	Erster gespeicherter Eigendiagnosewert vom NOx-Sensor nach
+U	449A	2	0	0.011444	1	-50	degC	Abgastemperatur am bauort
+U	449D	1	0	0.078431	1	0	V	Versorgungsspannung am Sensorsteuergeraet
+U	449E	2	0	0.001526	1	0	uA	Gemessenener und gefilterter Sensorstrom
+U	44A0	2	0	0.016022	1	-50	degC	Maeandertemperatur des Partikelsensors
+U	44A5	1	0	1	1	0	-	Zustand des Partikelsensor-Zustandsautomaten
+U	44AA	2	0	0.038148	1	500	hPa	Exhaust gas pressure before turbine - unfiltered
+U	44B9	2	0	0.01	1	0	g	Partikelmasse additiv korrigiert
+U	44BA	2	0	0.01	1	0	g	kontinuierlich simulierte Partikelmasse
+U	44BD	2	0	0.015259	1	0	g	Olaschemasse
+U	44BE	2	0	0.015259	1	0	g	Russmasse
+U	44BF	4	0	1	1	0	m	gefahrene Strecke seit der letzten erfolgreichen Regeneration
+U	44C3	1	0	1	1	0	-	Status - Betriebsbereich fur die
+U	44C4	2	0	1	1	0	hPa	Exhaust back pressure before particulate filter - corrected
+U	44C5	2	0	0.0001	1	0	hPa/(m^3/h)	Gefilterter Stromungswiderstand des Partikelfilters
+U	44C6	1	0	0.00549	1	-0.2	hPa/(m^3/h)	Gefilterter Stromungswiderstand des Partikelfilters
+U	44EA	2	0	0.076295	1	0	mV	Rohspannungswert fur Druck vor Verdichter (aus dem ADC)
+U	44ED	2	0	0.045777	1	-1000	hPa	Differential pressure at particulate filter
+U	44F0	2	0	0.076295	1	0	mV	Voltage raw value - exhaust gas pressure before particulate
+U	44F3	2	0	0.076295	1	0	mV	Exhaust gas temperature before catalytic converter - raw value
+U	44F4	2	0	0.091554	1	0	hPa	Exhaust gas pressure before particulate filter
+U	44F6	1	0	3.72549	1	-50	degC	Exhaust gas temperature before catalytic converter -
+U	44F7	1	0	3.333333	1	-50	degC	Exhaust gas temperature before particulate filter - corrected
+U	44F9	1	0	4.705882	1	-200	hPa	Corrected differential pressure
+U	44FA	2	0	0.045777	1	-1000	hPa	Filtered differential pressure of particulate filter
+U	44FB	1	0	4.705882	1	-200	hPa	Filtered differential pressure of particulate filter
+U	44FD	1	0	0.784314	1	-100	hPa	Offset fur Partikelfilter-Differenzdruck
+U	44FF	1	0	4.117647	1	-50	hPa	Rohwert des korrigierten Absolutgegendruckes
+U	4501	1	0	4.117647	1	-50	degC	Exhaust gas temperature before catalytic converter
+U	4503	1	0	4.117647	1	-50	degC	Exhaust gas temperature before particulate filter
+U	4508	2	0	0.032044	1	-100	ppm	Signal of NOx-Sensor 2 (Offset-corrected)
+U	450A	2	0	0.032044	1	-100	ppm	Signal of NOx-Sensor 1 (Offset-corrected)
+U	450C	2	0	0.032044	1	-100	ppm	Sensoroffset durch Schubkalibrierung (Downstream)
+U	4512	2	0	0.032044	1	-100	ppm	Durchschnittliches NOx-Offset-Signal (nach SCR-Kat)
+U	4514	2	0	1	1	0	hPa	Exhaust gas pressure before turbine - from sensor
+U	4520	2	0	10	1	0	km	Olkilometer
+U	4521	1	0	0.292969	1	0	mm	Langmittelwert-Niveau fur den Tester
+U	4522	1	0	0.292969	1	0	mm	OriMw corrected
+U	4523	1	0	0.292969	1	0	mm	Kurzmittelwert-Niveau fur den Tester
+U	4528	1	0	1	1	0	-	Status word (LSB) for oil level
+U	4529	1	0	1	1	0	-	Status word (MSB) for oil level
+U	452B	2	0	0.292969	1	0	mm	Sensor-raw signal of oil level
+U	4560	1	0	0.292969	1	0	mm	Niveauwert fur die Peilstabanzeige
+U	4561	1	0	0.292969	1	0	mm	alter Niveauwert vor Abstellen des Motors
+U	4562	1	0	0.292969	1	0	mm	Letzter angeforderter Wert fur die Peilstabanzeige
+U	4563	1	0	0.292969	1	0	mm	vorgezogener Niveaumittelwert
+U	456E	2	0	0.001946	1	0	mm	Mean value oil level for minimum-measurement
+U	456F	2	0	0.001946	1	0	mm	Mittelwert Ölniveau für quantitative Messung
+U	45D7	1	0	0.392157	1	0	mg/hub	Einspritzmenge - Sollwert ohne Mengenausgleichsregelung
+U	45EC	1	0	1	1	0	-	Current engine status
+U	45EE	2	0	0.1	1	0	s	aktuelle Zeitdauer im momentanen Systemzustand
+U	461F	1	0	0.784314	1	-50	degC	Coolant sensor temperature before NT-EGR-radiator
+U	4620	2	0	0.076295	1	0	mV	Sensor raw voltage - coolant temperature before
+U	467E	4	2	1	1	0	hex	Operating mode - Status
+U	46AF	4	0	1	1	0	s	Betriebsstundenzähler (für UW gerechnet ab 01.01.2000)
+U	46B1	4	0	1	1	0	km	Mileage
+U	46B7	1	0	1	1	0	-	Status Fehlerspeichersperre Netzwerkfehler
+U	46C5	2	0	1	1	0	-	Tag Zahler absolut
+U	46C9	1	0	1	1	0	-	Com_stnWhlRLQl_FX
+U	46CA	1	0	1	1	0	-	Com_stnWhlRLQl
+U	46CB	1	0	1	1	0	-	Com_stnWhlRRQl_FX
+U	46CC	1	0	1	1	0	-	Com_stnWhlRRQl
+U	46CD	1	0	1	1	0	-	Com_stnWhlFLQl_FX
+U	46CE	1	0	1	1	0	-	Com_stnWhlFLQl
+U	46CF	1	0	1	1	0	-	Com_stnWhlFRQl_FX
+U	46D0	1	0	1	1	0	-	Com_stnWhlFRQl
+U	46D1	1	0	1	1	0	-	Com_stvVehQl_FX
+U	46D2	1	0	1	1	0	-	Com_stvVehQl
+U	46D3	4	0	1	1	0	-	Status word signal fault LIN
+U	46D4	4	0	1	1	0	-	Status word signal fault CAN
+U	46D5	4	0	1	1	0	-	Status word signal fault FlexRay
+U	46D8	1	0	1	1	0	-	Turkontaktstatus - Fahrer vorne
+U	46DB	1	0	1	1	0	-	Zustandsautomat FZM - Status
+U	46DC	1	0	1	1	0	-	Netzwerkmanagement A-CAN - Busstatus
+U	46DD	1	0	1	1	0	-	Netzwerkmanagement FA-CAN - Busstatus
+U	46DE	1	0	1	1	0	-	Netzwerkmanagement FlexRay - Busstatus
+U	46DF	2	0	1	1	0	-	Bus diagnosis Node A - Status
+U	46E0	2	0	1	1	0	-	Bus diagnosis Node B - Status
+U	46E3	2	0	1	1	0	-	Busdiagnose Node A - Entprellzähler
+U	46E4	2	0	1	1	0	-	Busdiagnose Node B - Entprellzähler
+U	46E7	2	0	1	1	0	-	Busdiagnose Node A bis D - Entprellstatus
+U	46E8	4	0	1	1	0	-	Bus diagnosis FlexRay - Status
+U	46ED	2	0	0.5	1	0	rpm	Speed transmission turbine
+U	46EF	1	0	1	1	0	-	Status DSC
+U	46F0	1	0	1	1	-40	degC	Getriebeoltemperatur
+U	46F1	1	0	1	1	-40	degC	Getriebeoltemperatur-Layer
+U	46F2	1	0	1.529412	1	-40	degC	modellierte Temperatur am Getriebeausgang-Layer
+U	46F3	1	0	1	1	0	-	Status Anhanger
+U	46F5	4	0	1	1	0	km	DSMEnv_lSumEnv
+U	46F6	4	0	1	1	0	-	DSMEnv_ctrSecEnv
+U	46F7	1	0	1	1	0	-	DSMEnv_ctEntryEnv
+U	46F8	1	0	1	1	0	-	DSMEnv_stECUEnv
+U	46F9	1	0	1	1	0	-	DSMEnv_stEntryStateEnv
+U	46FA	2	0	0.1	1	0	rpm	modellierte Turbinendrehzahl (GOTM-Automatikgetriebe)
+U	4714	1	0	1	1	0	-	Status - Raildruckregelmodus
+U	4715	2	0	0.045777	1	0	bar	Rail pressure - setpoint
+U	4717	1	0	7.843137	1	0	bar	Rail pressure - setpoint
+U	4719	1	0	1	1	0	-	Raildruckregelung-Status des Zustandsautomaten
+U	4749	2	0	0.1	1	0	bar	linearisierter Wert des Kraftstoffdrucksensors
+U	474A	1	0	7.843137	1	0	bar	Max. rail pressure of last 10ms
+U	476C	1	0	1	1	0	-	Statuswort Niedertemperatur AGR
+U	477D	4	0	1	1	0	-	Status word - AV
+U	4782	1	0	1	1	0	-	Status Nullgangerkennung
+U	4784	1	0	1	1	0	-	Alternator status
+U	4786	1	0	1	1	0	-	Statusbyte Generator allgemein
+U	4787	1	0	1	1	0	-	Alternator map number
+U	4788	2	0	1	1	0	-	Current Status alternator (starter generator)
+U	47A1	2	0	0.114443	1	-2500	Nm	Inneres Moment fur den Set-Pfad nach der
+U	47A3	1	0	1	1	0	-	Fault byte 2 for IBS Status
+U	47DC	2	0	0.1	1	0	kg/h	Total air mass meter-air mass flow
+U	47DE	2	0	0.000122	1	0	-	Normiertes Luftstromverhaltnis
+U	47E2	1	0	6.27451	1	0	mg/hub	Air mass per cylinder
+U	47E3	4	0	0.05	1	0	us	Rohwert der Luftmassenperiode
+U	47E8	2	0	0.05	1	0	us	Rohwert der Luftmassenperiode
+U	483C	2	0	0.00061	1	-20	V	Spannungsrohwert des Druckes nach Ladeluftzwischenkuehler
+U	483D	2	0	0.1	1	0	hPa	Rohwert des Druckes nach Ladeluftzwischenkuehler
+U	4843	2	0	0.01	1	-100	degC	Temperatur nach dem Ladeluftkuhler
+U	4846	2	0	0.1	1	-273.14	degC	Air temperature at of air mass meter-position
+U	4847	1	0	15.68628	1	0	hPa	Boost pressure - actual value
+U	4848	1	0	1	1	-50	degC	Air temperature air mass meter - from sensor characteristic
+U	484D	2	0	0.016022	1	-50	degC	Erfasster Wert der Abgastemperatur nach dem AGR-Kuhler
+U	4850	1	0	1	1	-40	degC	Lufttemperatur nach Ladeluftkuhler
+U	4873	1	0	6.27451	1	0	mg/hub	Air mass - setpoint
+U	487E	2	0	0.01	1	0	-	AGR-Rate - Sollwert
+U	4889	2	0	0.1	1	0	mg/hub	Dynamic adapted air mass
+U	489A	1	0	1	1	0	-	Status der Klimaanlage (ein/aus)
+U	48A6	2	0	0.114443	1	-2500	Nm	Current clutch torque
+U	48D8	1	0	0.392157	1	0	%	Drallklappe - Ausgangstastverhaltnis
+U	48D9	2	0	0.001526	1	0	%	Swirl flap - target position
+U	48DB	1	0	0.392157	1	0	%	Swirl flap - actual position from sensor characteristic
+U	490D	2	0	0.007782	1	-255	degC	SG-internal temperature (signal-raw value)
+U	4942	2	0	0.005	1	0	-	Dynamofeld vom Regler (BSD, LIN, SGR)
+U	4944	2	0	0.125	1	0	A	Alternator current (starter generator)
+U	4945	2	0	0.00125	1	0	A	Excitation current (starter generator)
+U	494A	1	0	1	1	0	-	Machine identifier (after USM)
+U	494C	1	0	1	1	-50	degC	Chiptemperatur vom Regler (BSD, LIN, SGR - Auflosung 1 C)
+U	494D	1	0	1	1	0	-	Detection type (BSD, LIN, SGR)
+U	494E	1	0	0.1	1	0	s	Setpoint Load- Response- time alternator
+U	49EC	1	0	1	1	0	V	Aktorspannung Up-Niveau 0
+U	49ED	1	0	1	1	0	V	Aktorspannung Up-Niveau 1
+U	49EE	1	0	1	1	0	V	Aktorspannung Up-Niveau 2
+U	49EF	1	0	1	1	0	V	Aktorspannung Up-Niveau 3
+U	49F0	1	0	1	1	0	V	Aktorspannung Up-Niveau 4
+U	49F1	1	0	1	1	0	V	Aktorspannung Up-Niveau 5
+U	4A2D	1	0	47.05882	1	0	mA	Ladestrom-Grenze 0
+U	4A2E	1	0	47.05882	1	0	mA	Ladestrom-Grenze 1
+U	4A2F	1	0	47.05882	1	0	mA	Ladestrom-Grenze 2
+U	4A30	1	0	47.05882	1	0	mA	Ladestrom-Grenze 3
+U	4A31	1	0	47.05882	1	0	mA	Ladestrom-Grenze 4
+U	4A32	1	0	47.05882	1	0	mA	Ladestrom-Grenze 5
+U	4A4E	1	0	1	1	0	-	Zylinderspezifische Diagnoseinformation 0
+U	4A4F	1	0	1	1	0	-	Zylinderspezifische Diagnoseinformation 1
+U	4A50	1	0	1	1	0	-	Zylinderspezifische Diagnoseinformation 2
+U	4A51	1	0	1	1	0	-	Zylinderspezifische Diagnoseinformation 3
+U	4A52	1	0	1	1	0	-	Zylinderspezifische Diagnoseinformation 4
+U	4A53	1	0	1	1	0	-	Zylinderspezifische Diagnoseinformation 5
+U	4A56	1	0	1	1	0	-	Chipfehler (Sammelbyte) 0
+U	4A57	1	0	1	1	0	-	Einspritzfreigabestatus
+U	4A92	2	0	0.15259	1	-5000	rpm	Drehzahl des E-Luefters
+U	4A99	1	0	0.392157	1	0	%	Elektrolufter - Ausgangstastverhaltnis
+U	4ACA	1	0	1	1	0	-	Current gear internal
+U	4AF4	2	0	0.001	1	0	-	The from wideband sensor measured lambda value 0
+U	4AF6	1	0	0.098039	1	0	-	The from wideband sensor measured lambda value 0
+U	4B62	1	0	1	1	0	-	Status des Oldrucks
+U	4B63	2	0	1	1	0	-	Status der Plausibilisierung des Oldruckschalters
+U	4BC2	1	0	1	1	0	-	Status des Rücksetzens der Engine-Off-Time falls eine
+U	4BC6	4	0	1	1	0	s	Realdifferenzzeit von AF-Timer und Relativtimer
+U	4BCA	2	0	10	1	0	s	Current engine off time
+U	4BF5	1	0	0.392157	1	0	%	Throttle valve - actual position from sensor characteristic
+U	4BF7	1	0	0.392157	1	0	%	Drosselklappe - Ausgangstastverhaltnis
+U	4BFC	1	0	0.784314	1	-100	%	Throttle valve - target position
+U	4C14	2	0	0.004578	1	0	km/h	Vehicle speed
+U	4C6D	1	0	0.392157	1	0	%	Low pressure-EGR-valve - actual position corrected
+U	4C8E	1	0	0.392157	1	0	%	AGR-Ventil - Ausgangstastverhaltnis
+U	4C94	1	0	0.784314	1	-100	%	EGR-valve - target position
+U	4C98	1	0	0.392157	1	0	%	EGR-valve - actual position from sensor characteristic
+U	4CB6	1	0	1	1	0	-	Status vom Verdichterumgehungsventil der ND-Stufe (Endstufe)
+U	4CBE	2	0	0.003052	1	0	%	Ladedrucksteller - Solltastverhaltnis
+U	4CC1	1	0	0.392157	1	0	%	Ladedrucksteller - Ausgangstastverhaltnis
+U	4CC5	1	0	0.392157	1	0	%	Boost pressure actuator - actual position corrected
+U	4CC7	1	0	0.392157	1	0	%	Boost pressure actuator - actual position from sensor
+U	4CDE	1	0	0.392157	1	0	%	Niederdruck-Ladedrucksteller - Ausgangstastverhaltnis
+U	4CDF	1	0	0.392157	1	0	%	High pressure-VNT-actuator - setpoint duty cycle
+U	4CE0	1	0	0.392157	1	0	%	Hochdruck-VNT-Steller - Ausgangstastverhaltnis
+U	4CE1	1	0	0.392157	1	0	%	High pressure-VNT-actuator - actual position raw value
+U	4CE2	1	0	0.392157	1	0	%	High pressure-VNT-actuator - actual position from sensor
+U	4CE6	1	0	0.784314	1	-100	%	High pressure-VNT-actuator - actual position corrected
+U	4CF2	1	0	2.352941	1	600	hPa	Ambient pressure
+U	4CFA	1	0	0.784314	1	-100	%	tatsaechliches Tastverhaeltnis der Endstufe HD-VNT2-Steller
+U	4D12	1	0	0.392157	1	0	%	Duty cycle control additional water pump NT-EGR
+U	4D13	1	0	0.392157	1	0	%	Tastverhaeltnis Ansteuerung Umschaltventil NT-AGR
+U	4D54	2	0	0.048829	1	-1600	kg/h	Referenzgasmassenstrom in den Motor
+U	4D58	1	0	7.843137	1	0	m^3/h	berechneter Abgasvolumenstrom im Partikelfilter
+U	4D5A	2	0	0.022889	1	0	kg/h	Feld der Abgasmassenstrome 0
+U	4D6B	1	0	0.588235	1	-50	kg/h	EGR-mass flow
+U	4D75	2	0	1	1	0	hPa	Exhaust gas pressure before turbine
+U	4D88	2	0	0.01	1	0	-	AGR-Rate - Istwert
+U	4DEA	2	0	0.01	1	0	l	Tankfullstand
+U	4E1C	1	0	1	1	0	-	High pressure compressor-bypass - Status
+U	4E1D	1	0	1	1	0	-	Verdichterbypass - Digitalausgang zum Steller
+U	4E51	2	0	1	1	0	-	Status Schrittmotor Ist Position
+U	4E52	1	0	1	1	0	-	Status Schrittmotor Modus
+U	4E53	1	0	1	1	0	-	Status Blockierung
+U	4E54	1	0	1	1	0	-	Anforderungsstatus fuer den Digitalausgang
+U	4E55	2	0	1	1	0	-	Status der Zuluftklappenlogik
+U	4E56	1	0	1	1	0	-	Status stop test OFFEN
+U	4E57	2	0	1	1	0	-	Target position AKKS
+U	4E58	1	0	1	1	0	-	Status Klappenpositionen (Bit0 Offen, Bit1 Zu, Bit2 Ubatt OK)
+U	4F16	1	0	0.390625	1	0	%	Generatorregelung - Ableitung des Signals Dffgen
+U	4F7A	1	0	1	1	0	-	Current gear
+U	4FAC	1	0	1	1	0	-	entprellter Wert der Klemme 15
+U	4FDE	1	0	1	1	0	-	Clutch status information
+U	50A7	1	0	1	1	-40	degC	Ambient temperature
+U	513D	2	0	1	1	0	bar	Bremsunterdruck
+U	513E	2	0	0.2	1	0	mV	Bremsunterdruck - Spannungsrohwert des Sensors
+U	513F	1	0	1	1	0	-	Meldung Bremse betatigt
+U	5140	1	0	1	1	0	-	Status des Bremslichtschalters
+U	5205	1	0	1	1	-40	degC	Kuhlmitteltemperatur (Sensorwert vor der Korrektur)
+U	520D	1	0	1	1	0	km/h	Vehicle speed
+U	521F	2	0	1	1	0	s	Operation duration since last engine start
+U	526C	1	0	1	1	0	-	Status - ACC ist nicht aktiv (fur Uberwachung)
+U	526D	1	0	1	1	0	-	Status des Reglereingriffs - inaktiv/aktiv
+U	526E	4	0	1.5e-05	1	0	Nm	Zulassiges Sollmoment der Ebene-1 Beschleunigungsuberwachung
+U	5270	4	0	1.5e-05	1	0	Nm	Vortriebssollmoment nach Koordination mit ESP-Eingriffen
+U	5271	1	0	1	1	0	-	Cruise Control ist aktiv
+U	5272	1	0	1	1	0	-	Status Kurbelwellensignalauswertung
+U	5273	1	0	1	1	0	-	Zustand der Nockenwellenauswertung
+U	5274	2	0	0.003891	1	0	mg/Hub	Wunschmenge Haupteinspritzung
+U	5275	2	0	0.003891	1	0	mg/Hub	Wunschmenge Voreinspritzung 1
+U	5276	2	0	0.003891	1	0	mg/Hub	Wunschmenge Voreinspritzung 2
+U	5278	2	0	0.003891	1	0	mg/Hub	Sollmenge Nacheinspritzung 2
+U	527B	1	0	1	1	0	-	Einspritzmengenbegrenzungs-Anforderung der Steuergerate
+U	527D	1	0	1	1	0	-	Statusbit fur Anfrage einer Fehlerreaktion der
+U	527E	1	0	1	1	0	-	Statusbit fur Anfrage einer Fehlerreaktion der
+U	527F	1	0	1	1	0	-	Irreversibles Fehlerbit aus Prufung mit
+U	5280	1	0	1	1	0	-	Irreversibles Fehlerbit aus Prufung der Testspannung in der
+U	5281	2	0	1	1	0	mV	Spannung am ADC fur Fahrpedalsignal 2
+U	5282	2	0	1	1	0	mV	Spannung am ADC Testspannungs-Eingang
+U	5285	1	0	1	1	0	-	Zahler, um die Anzahl der Korrekturen des Antwortzahlers zu
+U	5286	1	0	1	1	0	-	Info an Ebene 1: Watchdogabschaltung aktiv
+U	529C	4	0	1	1	0	us	Diagnosezahler fur die Zeit des ROM-Checks uber die Bereiche
+U	529D	1	0	1	1	0	-	Variable zur Deaktivierung des kompletten ROM-Checks uber Code
+U	529E	1	0	1	1	0	-	Variable zur Deaktivierung des kompletten ROM-Checks uber
+U	529F	1	0	1	1	0	-	Anforderung fur die Erkennung einer Verlangerung des Nachlaufs
+U	52A0	2	0	1	1	0	-	Anzahl der Wiederholungen bis die Hardware bereit ist um den
+U	52A1	1	0	1	1	0	-	Anzahl von Versuchen um eine Einspritzung abzusetzen
+U	52A2	2	0	1	1	0	-	Bytezahler fur die Antwort zum Uberwachungsmodul
+U	52A3	2	0	1	1	0	-	Fehlerzahler beim Setzen der Antwortzeit (response time)
+U	52A4	1	0	1	1	0	-	Anzahl der ausgelosten Resets im Abschaltpfadtest
+U	52A5	1	0	1	1	0	-	Ruckgabewert von IVHSOPTst als Array
+U	52A6	1	0	1	1	0	-	Statusvariable des CJ945 Uberspannung-Erkennungs-latch
+U	52A7	4	0	1	1	0	-	Uberwachungsmodul-Antwortzeit (response time)
+U	52A8	1	0	1	1	0	-	Unplausibilitat bei Vergleich der beiden Fahrpedalsignale
+U	52A9	1	0	1	1	0	-	Info fur Ebene 1: Fehlerreaktion aus Ebene 2 angefordert
+U	52AA	1	0	19.53125	1	0	mV	Aktueller Wert fur Fahrpedalsignal 1
+U	52AB	1	0	9.765625	1	0	mV	Aktueller Wert fur Fahrpedalsignal 2
+U	52AC	1	0	1	1	0	-	Clutch status
+U	52AD	1	0	1	1	0	-	Status der temporaren Defekterkennung der DSC-Botschaft
+U	52AE	1	0	1	1	0	-	Status des ASR-Eingriffes in der Funktionsuberwachung
+U	52AF	2	0	1	1	0	Nm	angefordertes Motormoment von MSR-Steuerung
+U	52B0	4	0	1.5e-05	1	0	Nm	Rohwert der Momentenanforderung der DCS CAN Botschaft
+U	52B1	1	0	40	1	0	rpm	In Funktionsuberwachung berechnete Motordrehzahl
+U	52B2	1	0	1	1	0	-	Kennung 1 fur Synchronisation in der Funktionsuberwachung
+U	52B3	1	0	1	1	0	-	Kennung 2 fur Synchronisation in der Funktionsuberwachung
+U	52B4	1	0	1	1	0	-	Status der Zulassigkeit des MSR-Eingriffs aus der Ebene 2 an
+U	52B5	1	0	1	1	0	-	Zylindernummer einspritzplatzspezifisch
+U	52B6	1	0	1	1	0	-	Einspritztyp einspritzplatzspezifisch
+U	52B7	1	0	1	1	0	-	Status allgemeiner Drehzahlanforderungen
+U	52B8	1	0	1	1	0	-	Status der Zulassigkeit des Getriebeeingriffs in der
+U	52B9	1	0	1	1	0	-	Bitcodierter Status der Beschleunigungsuberwachung in der
+U	52BA	2	0	0.001	1	0	m/s^2	Fahrzeugbeschleunigung fur die Funktionsuberwachung
+U	52BB	1	0	1	1	0	-	MoFVSS_stErrVSS
+U	52BC	2	0	0.01	1	0	km/h	Fahrzeuggeschwindigkeit mit berechnetem Ersatzwert bei Fehler
+U	52BE	2	0	1	1	0	-	Ringspeicher mit den letzten 8 Reset-IDs 1
+U	52BF	2	0	1	1	0	-	Ringspeicher mit den letzten 8 Reset-IDs 2
+U	52C0	2	0	1	1	0	-	Ringspeicher mit den letzten 8 Reset-IDs 3
+U	52C1	2	0	1	1	0	-	Ringspeicher mit den letzten 8 Reset-IDs 4
+U	52C5	1	0	1	1	0	-	Freigabe fur Momentenanforderungen aus der
+U	52C6	1	0	1	1	0	-	Neutralwert fur Momentenanforderungen aus der
+U	52C7	4	0	1.5e-05	1	0	Nm	MSR-intervention torque (transmission output torque)
+U	52C8	2	0	1	1	0	-	Status MSR intervention
+U	52C9	1	0	1	1	0	-	Erhohender Stabilitatseingriff von Ebene 1 verboten
+U	52CA	1	0	1	1	0	-	MoFVSS_stFrzVSS
+U	52CB	1	0	1	1	0	-	Info zum Envram Check
+U	52CD	1	0	0.392157	1	0	%	Maximaler Fuellstand des ERCOSEK User Stack (im EEPROM
+U	52CE	1	0	0.392157	1	0	%	Maximaler Fuellstand der Context Save Area (CSA) (im EEPROM
+U	52D8	2	0	0.000153	1	-5	-	Regelfaktor NOx-Regler
+U	5300	2	0	0.122072	1	0	hPa	Pump pressure of SCR-Systems
+U	5301	1	0	31.37255	1	0	hPa	Pump pressure of SCR-Systems
+U	5303	1	0	0.392157	1	0	%	Tankfullstand - Passivtank
+U	5307	1	0	0.392157	1	0	%	Tankfüllstand unten
+U	5309	1	0	4.117647	1	-50	degC	Temperature before SCR-catalytic converter
+U	530A	2	0	0.031281	1	-50	degC	Temperatur der Harnstoff-Wasser-Losung
+U	530B	1	0	4.117647	1	-50	degC	Temperatur der Harnstoff-Wasser-Losung
+U	530D	2	0	0.076295	1	0	mV	Sensor raw voltage of pressure sensor of HWL-pump
+U	530E	2	0	0.076295	1	0	mV	Sensorrohspannung des Temperatursensors der
+U	5316	2	0	0.003052	1	0	-	Long-term adaptation factor
+U	5317	2	0	0.000763	1	0	-	letzter gespeicherter Quotient aus OBD-SCR-Kat (Verhaltnis
+U	532E	2	0	0.031281	1	-50	degC	Gewichtete mittlere Temperatur des SCR Katalysators
+U	532F	1	0	4.117647	1	-50	degC	Gewichtete mittlere Temperatur des SCR Katalysators
+U	5330	2	0	0.001526	1	0	%	Tastverhaltnis fur den PWM-Ausgang (fur zweipoligen Sensor)
+U	5331	2	0	0.001526	1	0	%	Tastverhaltnis fur den PWM-Ausgang Passivtank (fur
+U	542A	1	0	1	1	0	-	Aktueller System/ECU-Unterzustand
+U	542B	4	0	0.1	1	0	Nm	MSR intervention torque (wheel torque)
+U	542C	1	0	1	1	0	-	Current System/ECU-status
+U	542D	1	0	1	1	0	-	Status of PostDrive-control
+U	542E	1	0	1	1	0	-	Status of PreDrive-control
+U	5430	4	0	10	1	0	ms	Zeit seit Erreichen des Zustands SYC_PREDRIVE
+U	5598	2	0	0.001526	1	-50	mg/hub	I-Anteil der aktuellen zylinderindividuellen Korrekturmenge
+U	5599	2	0	0.001526	1	-50	mg/hub	I-Anteil der aktuellen zylinderindividuellen Korrekturmenge
+U	559A	2	0	0.001526	1	-50	mg/hub	I-Anteil der aktuellen zylinderindividuellen Korrekturmenge
+U	559B	2	0	0.001526	1	-50	mg/hub	I-Anteil der aktuellen zylinderindividuellen Korrekturmenge
+U	559C	2	0	0.001526	1	-50	mg/hub	I-Anteil der aktuellen zylinderindividuellen Korrekturmenge
+U	559D	2	0	0.001526	1	-50	mg/hub	I-Anteil der aktuellen zylinderindividuellen Korrekturmenge
+U	55A5	2	0	0.01	1	0	mg/Hub	Korrekturmenge der FMO fur abgasrelevante Regelkreise
+U	56B6	1	0	1	1	0	-	Status synchronisation
+U	56B7	1	0	1	1	0	-	Status operation mode
+U	56BA	1	0	1	1	0	-	Auswahl der Motordrehzahl
+U	5719	4	0	1	1	0	-	Zahler Tuningwahrscheinlichkeit Nicht-AGR-Fall gesamt
+U	571B	2	0	0.001526	1	0	-	Tuningwahrscheinlichkeit Nicht-AGR-Fall
+U	571D	2	0	1	1	0	-	max. Tuningwahrscheinlichkeit im Nicht-AGR-Fall
+U	571F	2	0	3.1e-05	1	-1	-	Mean deviation of oxygen concentration
+U	5720	1	0	0.392157	1	0	%	Ringspeicher der Manipulationswahrscheinlichkeit 0
+U	5721	1	0	0.392157	1	0	%	Ringspeicher der Manipulationswahrscheinlichkeit 1
+U	5722	1	0	0.392157	1	0	%	Ringspeicher der Manipulationswahrscheinlichkeit 2
+U	5723	1	0	0.392157	1	0	%	Ringspeicher der Manipulationswahrscheinlichkeit 3
+U	5724	1	0	0.392157	1	0	%	Ringspeicher der Manipulationswahrscheinlichkeit 4
+U	5734	2	0	10	1	0	km	Ringspeicher Kilometerstand 0
+U	5735	2	0	10	1	0	km	Ringspeicher Kilometerstand 1
+U	5736	2	0	10	1	0	km	Ringspeicher Kilometerstand 2
+U	5737	2	0	10	1	0	km	Ringspeicher Kilometerstand 3
+U	5738	2	0	10	1	0	km	Ringspeicher Kilometerstand 4
+U	5776	1	0	1	1	-50	degC	Motortemperatur (Recovery - Messgrosse)
+U	5778	1	0	7.843137	1	0	bar	maximaler Raildruck (Recovery - Messgrosse)
+U	5779	2	0	0.091554	1	0	rpm	Motordrehzahl (Recovery - Messgrosse)
+U	577A	1	0	6.27451	1	0	mg/Hub	Luftmasse pro Zylinder (Recovery - Messgrosse)
+U	577B	2	0	8	1	0	km	Kilometerstand (Auflosung 8 km) (Recovery - Messgrosse)
+U	577C	2	0	1	1	0	-	ID der letzten Resetursache (Recovery - Messgrosse)
+U	577D	4	2	1	1	0	hex	Adresse an der der letzte Reset ausgelost wurde (Recovery -
+U	577E	1	0	100	1	0	mV	Batteriespannung (Recovery - Messgrosse)
+U	577F	4	0	1	1	0	-	Benutzerspezifischer Wert der letzten Resetursache (Recovery
+U	5799	1	0	1	1	0	-	Aktueller System/ECU-Unterzustand (Recovery - Messgröße)
+U	57E1	1	0	19.53125	1	0	mV	Position des Fahrpedals fur die Funktionsuberwachung
+U	57E2	1	0	1	1	0	-	Kennung fur Freigabebedingung der Fehlerprufung fur die
+U	57E4	1	0	40	1	0	rpm	Motordrehzahl in der Funktionsuberwachung
+U	57E5	1	0	1	1	0	-	Synchronisationsstatus der Drehzahluberwachung
+U	57E6	4	0	1	1	0	-	Winkeluhrstand aus vorhergehendem Aufruf der
+U	57EC	1	0	1	1	0	-	Statusinformation uber laufende Einspritzungen
+U	57EE	1	0	1	1	0	-	Plausibilisierter Motorteststatus der Funktionsuberwachung
+U	57F6	2	0	1	1	0	-	Status aller Freigabe Bits fur die Schububerwachung
+U	57FE	1	0	0.390625	1	0	%	Fahrpedalwert der Uberwachungsfunktionen
+U	5808	2	0	0.4	1	0	us	Mittelwert der durchschnittlichen momentenwirksamen
+U	580D	2	0	0.114443	1	-2500	Nm	zulassiges Moment der externen Eingriffe in der
+U	5812	2	0	0.114443	1	-2500	Nm	zulassiges Moment der Fahrzeugfunktionen
+U	5816	1	0	1	1	0	-	Statusinfo der MSR-Eingriffuberwachung
+U	5817	1	0	1	1	0	-	Status - Fehler redundanter DSC-Eingriff
+U	5824	1	0	8	1	0	-	Anzahl der Wiederholungen des Abschaltpfadtests (Realisierung
+U	5825	1	0	20	1	0	-	Zahler fur die Anzahl der Aufrufe an aktiven Abschaltpfad-Test
+U	5826	1	0	1	1	0	-	Informationen fur Ebene 1, 2 zum Status der Synchronisation
+U	582C	1	0	1	1	0	-	Status Info der ADC-Uberwachung
+U	582E	2	0	0.000977	1	0	1/1	Ratiometriekorrekturfaktor in der Funktionsuberwachung
+U	582F	1	0	1	1	0	-	Fehlerzahlerruckmeldung von Uberwachungsmodul
+U	5830	1	0	1	1	0	-	Fehlerzahler im Funktionsrechner fur Fehler vom
+U	5831	1	0	1	1	0	-	Status Bitleiste fur Kommunikation mit Uberwachungsmodul
+U	5832	1	0	1	1	0	-	Fehlerzahler fur SPI-Ubertragungen in Kommunikation mit
+U	5833	4	0	1	1	0	-	Erweiterte Frage von Uberwachungsmodul
+U	5834	4	0	1	1	0	-	Antwort auf Frage vom Uberwachungsmodul
+U	5836	1	0	1	1	0	-	Fehlerhafte ROM-Page fur Einfachfehler im kompletten ROM-Check
+U	5837	1	0	1	1	0	-	Pointer fur aktuell zu prufende Page des kompletten ROM-Checks
+U	5838	1	0	1	1	0	-	Statusvariable zur Synchronisation von Abschaltpfadtest und
+U	583B	1	0	1	1	0	-	Status der Kommunikation via SPI-Bus zum Uberwachungsmodul
+U	583D	2	0	1	1	0	-	Statusvariable des Abschaltpfad-Tests
+U	5846	2	0	1	1	0	-	Fehlerzahler fur SPI-Ubertragungen zum Uberwachungsmodul oder
+U	5848	1	0	1	1	0	-	Debuginfo des Abschaltpfad-Tests 0
+U	58B0	4	0	1	1	0	-	Counter total start
+U	58B1	4	0	1	1	0	-	Status MSA-Deaktivierer (MSA2)
+U	58B5	4	0	1	1	0	-	Status MSA-System-Abschaltverhinderer (MSA2)
+U	58BC	1	0	0.392157	1	0	%	Tastverhaltnis Nullgangsensor
+U	58BE	2	0	0.001526	1	0	%	Nullgangposition - Layer
+U	58BF	2	0	0.001526	1	0	%	Nullgangwert vom Tester (Layer)
+U	5955	2	0	0.5	1	0	rpm	Engine speed

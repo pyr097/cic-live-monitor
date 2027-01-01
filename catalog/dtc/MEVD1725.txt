@@ -740,7 +740,7 @@ CDBA09	0xCDBA09 FA-CAN, message (global sleep readiness FZM, 0x3A5): signal erro
 CDBB02	0xCDBB02 A-CAN, message (transmission crankshaft torque request 2, 0xA0): alive check
 CDBB04	0xCDBB04 A-CAN, message (transmission crankshaft torque request 2, 0xA0): missing
 CDBB08	0xCDBB08 A-CAN, message (transmission crankshaft torque request 2, 0xA0): checksum incorrect
-CDBB24	EGS, signal monitoring (drivetrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
+CDBB24	EGS, signal monitoring (powertrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
 CDBB26	EGS, signal monitoring (transmission shift active status, Status_Schaltung_Aktiv_Getriebe): signal loss or invalid signal content
 CDBE02	0xCDBE02 A-CAN, message (engine speed display dynamics, 0xF8): alive check
 CDBE04	0xCDBE04 A-CAN, message (engine speed display dynamics, 0xF8): missing

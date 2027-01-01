@@ -45,7 +45,7 @@ The current build is **0.9.7 Release 3** (version 0.9.7.3). Compared with the or
 
 - New **Faults** tab, built on [BMW Diagnostics](https://github.com/josemalm32/cic-bmw-diagnostics) by the same author: scans
   every control unit, shows its faults with their stored data, and clears one unit or all of them after a confirmation.
-- Fault descriptions in **English** for all control units. The names of the units are in German, as BMW writes them.
+- Fault descriptions in **English** for all control units, 118,860 in 569 lists. The names of the units are in German, as BMW writes them.
 - The **Monitor** tab (Engine in the original) can be customised: choose which values it shows and in what order.
 - **German, French, Italian, Dutch, Portuguese, Polish and Russian** as well as English and Spanish, following the CIC or chosen in Settings.
 - The menu entry is called **Live Monitor** and opens the monitor directly, without a menu of views first.
@@ -81,7 +81,7 @@ The current build is **0.9.7 Release 3** (version 0.9.7.3). Compared with the or
 - **88 built-in engine profiles** for E and F series: diesel N47, N57, M57, B37/B47 and petrol N54, N55,
   N20, N63, S55, S63 and more. The ECU is identified automatically and the matching profile is loaded.
 - **Six layouts for the Live tab**: gauges, digital with shift lights, slanted bars, an overview of the car, G series and Sport.
-- **Fault codes** of every control unit, with their stored data, and clearing after a confirmation.
+- **Fault codes** of every control unit, with their stored data on diesel and petrol engines of the E and F series, and clearing after a confirmation.
 - **Lean rendering**: only what changes is redrawn, needles and bars glide between samples.
 - **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels, with lambda before the filter on 26 diesel
   control units; ignition advance, lambda, throttle, wastegate, rail and low-pressure fuel on petrol engines.
