@@ -74,7 +74,11 @@ int main(void){
   for(k=log.first;k<=log.index;k++){sprintf(name,"session-%08u.csv",k);size=cfw_file_size(CFW_DATA,name);assert(size>0 && size<=512);total+=(unsigned)size;}
   assert(total<=2048);
   assert(n57_log_export()==0 && cfw_file_size(CFW_USB,name)==size);
-  k=log.index;assert(n57_log_open(&log,512,2048)==0 && log.index==k+1);n57_log_close(&log);}
+  k=log.index;assert(n57_log_open(&log,512,2048)==0 && log.index==k+1);
+  /* An export with the log still on has the rows in memory too. */
+  assert(!n57_log_error(&log,21000u,"no reply","22F303") && log.used && !n57_log_flush(&log) && !log.used && log.open && !n57_log_export());
+  sprintf(name,"session-%08u.csv",log.index);size=cfw_file_read(CFW_USB,name,0,text,sizeof text-1);assert(size>0);text[size]=0;
+  assert(strstr(text,"\n21000,error,no reply,22F303,0,0\n"));n57_log_close(&log);assert(n57_log_flush(&log)<0);}
  strcpy(fake_folder[CFW_USB],"out/host/missing");assert(n57_log_export()<0);
  strcpy(fake_folder[CFW_DATA],"out/host/missing");assert(n57_log_open(&log,512,2048)<0 && log.failed);
  puts("profile/storage: bounds, signed scales, read-only gate, settings, rotation, export OK");return 0;
