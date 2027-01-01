@@ -22,7 +22,7 @@ class RuntimeTests(unittest.TestCase):
         cls.out=Path(cls.temp.name)
         sdk=Path(os.environ.get('CFW_SDK','/cfw'))
         subprocess.run(['gcc','-std=gnu99','-I'+str(ROOT/'include'),'-DLV_CONF_INCLUDE_SIMPLE','-isystem',str(sdk/'include'),
-                        *[str(ROOT/'src'/s) for s in ('core.c','check.c','control.c','link.c','profile.c','transport.c','car.c','tyres.c','gear.c','place.c','screens.c','storage.c','collector.c')],
+                        *[str(ROOT/'src'/s) for s in ('core.c','check.c','control.c','link.c','profile.c','transport.c','car.c','tyres.c','gear.c','dyn.c','place.c','screens.c','storage.c','collector.c')],
                         str(ROOT/'tests/collector_driver.c'),str(ROOT/'tests/fake_cfw.c'),
                         '-I'+str(LIB),str(LIB/'client.c'),str(LIB/'moip.c'),'-lm','-lpthread','-o',str(cls.out/'n57-collect')],check=True)
         # The real shared service of CFW, in front of each simulated car.
@@ -48,14 +48,15 @@ class RuntimeTests(unittest.TestCase):
         process=subprocess.Popen([str(self.out/'n57-collect'),str(session),str(data),str(data)],stderr=subprocess.DEVNULL)
         try:
             masks=[];coolant=0;deadline=time.monotonic()+20
-            while time.monotonic()<deadline and not (masks and not masks[-1]>>37 and coolant>5):
+            while time.monotonic()<deadline and not (masks and not masks[-1]>>37&7 and coolant>5):
                 try:parts=ui.recv(192).decode().split()
                 except socket.timeout:continue
                 if parts[1]=='CAP':masks.append(int(parts[2],16))
-                if parts[1]=='S' and parts[2]=='1' and masks and not masks[-1]>>37:coolant+=1
-            self.assertEqual(masks[0]>>36,0xf)            # offered at first
-            self.assertEqual(masks[-1]>>36,1)             # hidden after the refusals; the voltage stays
-            self.assertEqual(masks[-1],masks[0]&((1<<37)-1))  # and only them
+                if parts[1]=='S' and parts[2]=='1' and masks and not masks[-1]>>37&7:coolant+=1
+            air=((1<<54)-(1<<43))>>36                     # what this diesel also gives
+            self.assertEqual(masks[0]>>36&~air,0xf)       # offered at first
+            self.assertEqual(masks[-1]>>36&~air,1)           # hidden after the refusals; the voltage stays
+            self.assertEqual(masks[-1],masks[0]&((1<<37)-1|((1<<54)-(1<<43))))  # and only them
             self.assertGreater(coolant,5)                 # the others go on
         finally:
             process.kill();process.wait();ui.close()
@@ -69,13 +70,13 @@ class RuntimeTests(unittest.TestCase):
         try:
             time.sleep(3)  # Deliberately fill the receiver queue.
             seen=set();kinds=set();deadline=time.monotonic()+6
-            while time.monotonic()<deadline and (seen!=set(range(32))|set(range(36,41)) or not {'T','CAP','LOGSTATE','P'}<=kinds):
+            while time.monotonic()<deadline and (seen!=set(range(32))|set(range(36,41))|set(range(43,54)) or not {'T','CAP','LOGSTATE','P'}<=kinds):
                 try:parts=ui.recv(192).decode().split()
                 except socket.timeout:continue
                 kinds.add(parts[1])
                 if parts[1] in ('S','X'):seen.add(int(parts[2]))
                 if parts[1]=='P':seen.update((0,5))
-            self.assertEqual(seen,set(range(32))|set(range(36,41)))
+            self.assertEqual(seen,set(range(32))|set(range(36,41))|set(range(43,54)))
             self.assertLessEqual({'T','CAP','LOGSTATE'},kinds)
             self.assertIn('P',kinds,'paired acquisition was split by publication/backpressure')
             for command in (b'N57/1 C 1 LOG 1',b'N57/1 C 2 EXPORT'):
@@ -89,8 +90,8 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(len(list(data.glob('session-*.csv'))),1)
         finally:process.terminate();process.wait(timeout=4);ui.close()
 
-    def simulated_car(self,answer):
-        """MOIP server that offers 06/FA. answer(request) -> reply as hex, None for silence, or 'close'."""
+    def simulated_car(self,answer,others=None):
+        """MOIP server that offers 06/FA. answer(request) -> reply as hex, None for silence, or 'close'. others(unit,request): the units beside the engine."""
         requests=[];done=threading.Event();server=socket.socket()
         server.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
         server.bind(('127.0.0.1',10200));server.listen(4);server.settimeout(.1);self.start_service()
@@ -112,13 +113,49 @@ class RuntimeTests(unittest.TestCase):
                         while True:
                             body=exact(c,struct.unpack('>H',exact(c,2))[0]-2)
                             if body[:2]!=b'\x02\xdb':continue
-                            q=body[12:].hex();requests.append(q);h=answer(q)
+                            q=body[12:].hex();unit=body[11];h=others(unit,q) if others and unit!=0x12 else answer(q)
+                            if not others or unit==0x12:requests.append(q)
                             if h=='close':break
-                            if h:c.sendall(packet(bytes([2,0xdb,0,0,6,0xfa,0,0x50,0x0c,0,0x12,0xfa])+bytes.fromhex(h)))
+                            if h:c.sendall(packet(bytes([2,0xdb,0,0,6,0xfa,0,0x50,0x0c,0,unit if others else 0x12,0xfa])+bytes.fromhex(h)))
                     except (EOFError,ConnectionError):pass
         thread=threading.Thread(target=serve,daemon=True);thread.start()
         self.addCleanup(lambda:(done.set(),thread.join(2),server.close()))
         return requests
+
+    def test_stability_control_of_the_e_series(self):self.dynamics('e')
+    def test_chassis_management_of_the_f_series(self):self.dynamics('f')
+    def test_car_without_dynamics(self):self.dynamics('none')
+    def dynamics(self,kind):
+        """The accelerations are read beside the engine, and a car without them only loses these."""
+        session=self.out/('dyn-'+kind);session.mkdir();data=self.out/('dyn-data-'+kind);data.mkdir();asked=[]
+        ui=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);ui.bind(str(session/'ui'));ui.settimeout(.1)
+        def other(unit,q):
+            asked.append((unit,q))
+            if kind=='e':return {'1a80':'5a80'+'00'*8+'0bc1'+'00'*6,'2102':'6102f000000098047700'+'00'*11+'68ff'+'00'*6,
+                                 '2101':'6101'+'fb05'*4+'00'*12}.get(q,'7f%s12'%q[:2])
+            if kind=='f':return {'22dbda':'62dbda404f1e1e0001','22dbdb':'62dbdbc08000000001','22dbe4':'62dbe4'+'21fc'*5,'22dbe5':'62dbe500b400b2'+'0000'*4}.get(q,'7f%s31'%q[:2])
+            return '7f%s31'%q[:2]
+        self.simulated_car(lambda q:'5a80'+'00'*8+'001057440000'+'00'*44 if q=='1a80' else
+                           '6c10'+''.join('6400' if q[i:i+4]=='07d1' else '2000' for i in range(4,len(q),4)) if q[:4]=='2c10' else '7f%s11'%q[:2],other)
+        process=subprocess.Popen([str(self.out/'n57-collect'),str(session),str(data),str(data)],stderr=subprocess.DEVNULL)
+        try:
+            got=[];engine=0;deadline=time.monotonic()+12;sent=0
+            while time.monotonic()<deadline and not(got and (kind=='none' or len(got)>20) and engine>20):
+                if time.monotonic()-sent>.3:
+                    try:ui.sendto(b'N57/1 DYNAMICS',str(session/'ctl'));sent=time.monotonic()
+                    except OSError:time.sleep(.05)
+                try:parts=ui.recv(192).decode().split()
+                except socket.timeout:continue
+                if parts[1]=='DYN':got.append([float(x) for x in parts[2:]])
+                if parts[1] in 'SP':engine+=1
+            self.assertGreater(engine,20,kind)
+            last=got[-1]
+            if kind=='none':self.assertEqual(last[0],32);return
+            self.assertEqual(int(last[0]),31 if kind=='e' else 27,(kind,last,asked[:12]))
+            self.assertAlmostEqual(last[1],.33,delta=.01);self.assertAlmostEqual(last[2],-.42 if kind=='e' else -.408,delta=.01)
+            self.assertAlmostEqual(last[4],18,delta=.1);self.assertAlmostEqual(last[5],86.1 if kind=='e' else 87,delta=.1)
+            self.assertLessEqual({u for u,_ in asked},{0x29,0x1c});self.assertTrue(all(q[:2] in('1a','21','22') for _,q in asked),'read-only')
+        finally:process.kill();process.wait();ui.close()
 
     def test_real_jobs_reidentify_and_prepare_after_disconnect(self):
         from test_jobs import PROFILE
@@ -325,7 +362,7 @@ class RuntimeTests(unittest.TestCase):
 
     def test_refused_block_is_read_directly(self):
         requests,text,csv=self.petrol_f303('direct','7f2c31')
-        self.assertEqual(sum(q.startswith('2c01f303') for q in requests),17,'one refusal per value is enough\n'+text)
+        self.assertEqual(sum(q.startswith('2c01f303') for q in requests),18,'one refusal per value is enough\n'+text)
         self.assertEqual(requests.count('22f150'),1,'the session was dropped\n'+text)
         self.assertEqual(csv.count(',error,NRC 31,2C01F303'),17,csv[:600])
 

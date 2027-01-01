@@ -111,16 +111,16 @@ static void engines_drive(lv_disp_t *display,N57Ui *ui){
     snprintf(name,sizeof name,"out/preview/partial-%s-%u-%u.ppm",e->name,l,width);image(name);
    }
   }
-  for(l=N57_GSERIES;l<N57_LAYOUTS+1u;l++){ /* Sport also with a gearbox to read */
+  for(l=N57_GSERIES;l<N57_GFORCE+1u;l++){ /* Sport also with a gearbox to read */
    unsigned lang,was=n57_language;
    m.layout=l<N57_SPORT?l:N57_SPORT;memset(&m.gear,0,sizeof m.gear);
-   if(l==N57_LAYOUTS){m.gear.known=m.gear.sport=m.gear.has_oil=1;m.gear.place='D';m.gear.gear=6;m.gear.mode=N57_GEAR_M;m.gear.converter=2;m.gear.oil=104;m.gear.stamp=1000;}
+   if(l==N57_GFORCE){m.gear.known=m.gear.sport=m.gear.has_oil=1;m.gear.place='D';m.gear.gear=6;m.gear.mode=N57_GEAR_M;m.gear.converter=2;m.gear.oil=104;m.gear.stamp=1000;}
    for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){
     n57_language=lang;m.spanish=lang==N57_LANG_ES;m.screens_serial++;n57_ui_update(ui,&m,1000);lv_refr_now(display);opaque();fits(ui->screen);
     if(i%9==0 || lang==N57_LANG_EN){snprintf(name,sizeof name,"out/preview/%s-%u-%s-%u-%u.ppm",l==N57_GSERIES?"gs":l==N57_SPORT?"race":"gear",i,"l",lang,width);image(name);}
    }
    n57_language=was;m.spanish=0;
-   assert((ui->gear_label!=NULL)==(l==N57_LAYOUTS));
+   assert((ui->gear_label!=NULL)==(l==N57_GFORCE));
   }
   if(i%9==0){ /* The Gearbox page and its card. */
    unsigned lang,was=n57_language,v;
@@ -246,18 +246,18 @@ int main(int argc,char **argv){
    snprintf(name,sizeof name,"out/preview/drive-%s-%u.ppm",lname[l],width);image(name);
   }
   m.layout=0;assert(n57_key(&m,10,1,1)==N57_CMD_NONE && m.layout==1 && m.page==N57_DRIVE);
-  n57_key(&m,9,1,1);n57_key(&m,9,1,1);assert(m.layout==N57_SPORT);m.layout=0;
-  for(l=N57_GSERIES;l<N57_LAYOUTS;l++){m.layout=l;n57_ui_update(&ui,&m,149000);lv_refr_now(display);assert(l==N57_SPORT?ui.sport && ui.gear_label!=NULL:ui.wings);
+  n57_key(&m,9,1,1);n57_key(&m,9,1,1);assert(m.layout==N57_GFORCE);n57_key(&m,9,1,1);assert(m.layout==N57_SPORT);m.layout=0;
+  for(l=N57_GSERIES;l<N57_GFORCE;l++){m.layout=l;n57_ui_update(&ui,&m,149000);lv_refr_now(display);assert(l==N57_SPORT?ui.sport && ui.gear_label!=NULL:ui.wings);
    snprintf(name,sizeof name,"out/preview/drive-%s-%u.ppm",l==N57_SPORT?"sport":"gseries",width);image(name);}
   m.layout=0;
  }
  {/* Oil pressure in the middle of G series and Sport, only once there has been some. */
   unsigned l,lang,was=n57_language;N57Gear gear=m.gear;
   m.available|=N57_BIT(N57_OIL_BAR);m.peak_valid[N57_OIL_BAR]=0;n57_sample(&m,N57_OIL_BAR,0,149000,N57_DEMO);m.page=N57_DRIVE;
-  for(l=N57_GSERIES;l<N57_LAYOUTS;l++){m.layout=l;n57_ui_update(&ui,&m,149000);assert(!ui.values[N57_OIL_BAR] && ui.values[N57_RPM] && ui.values[N57_BOOST] && ui.gauge_id[0]==N57_POWER && ui.gauge_id[1]==N57_TORQUE);if(l==N57_GSERIES){char max[24];snprintf(max,sizeof max,"max %.0f",m.peaks[N57_TORQUE]);assert(m.peak_valid[N57_TORQUE] && !strcmp(lv_label_get_text(ui.peak[1]),max) && !strncmp(lv_label_get_text(ui.peak[0]),"max ",4) && ui.dial_peak[1]<0);}}
+  for(l=N57_GSERIES;l<N57_GFORCE;l++){m.layout=l;n57_ui_update(&ui,&m,149000);assert(!ui.values[N57_OIL_BAR] && ui.values[N57_RPM] && ui.values[N57_BOOST] && ui.gauge_id[0]==N57_POWER && ui.gauge_id[1]==N57_TORQUE);if(l==N57_GSERIES){char max[24];snprintf(max,sizeof max,"max %.0f",m.peaks[N57_TORQUE]);assert(m.peak_valid[N57_TORQUE] && !strcmp(lv_label_get_text(ui.peak[1]),max) && !strncmp(lv_label_get_text(ui.peak[0]),"max ",4) && ui.dial_peak[1]<0);}}
   n57_sample(&m,N57_OIL_BAR,3.4,149000,N57_DEMO);
-  for(l=N57_GSERIES;l<N57_LAYOUTS+1u;l++)for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){
-   m.layout=l<N57_SPORT?l:N57_SPORT;if(l==N57_LAYOUTS)memset(&m.gear,0,sizeof m.gear);
+  for(l=N57_GSERIES;l<N57_GFORCE+1u;l++)for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){
+   m.layout=l<N57_SPORT?l:N57_SPORT;if(l==N57_GFORCE)memset(&m.gear,0,sizeof m.gear);
    n57_language=lang;m.spanish=lang==N57_LANG_ES;n57_ui_update(&ui,&m,149000);lv_refr_now(display);opaque();fits(ui.screen);
    assert(has_text(ui.screen,"3.4") && !has_part(ui.screen,"..."));
    snprintf(name,sizeof name,"out/preview/oil-%u-%u-%u.ppm",l,lang,width);image(name);
@@ -295,7 +295,8 @@ int main(int argc,char **argv){
    if(!l)assert(has_text(ui.screen,"18.9 psi") && has_text(ui.screen,"lb-ft") && ui.dial_max[1]==440);
    snprintf(name,sizeof name,"out/preview/us-%u-%u.ppm",l,width);image(name);}
   m.layout=0;m.page=N57_SETTINGS;m.selected=5;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
-  assert(has_text(ui.screen,"Units") && has_text(ui.screen,"\xc2\xb0""F, psi, mi") && has_part(ui.screen,"248.0 \xc2\xb0""F") && has_text(ui.screen,"hp"));
+  assert(has_part(ui.screen,"248.0 \xc2\xb0""F"));m.selected=15;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
+  assert(has_text(ui.screen,"Units") && has_text(ui.screen,"\xc2\xb0""F, psi, mi") && has_text(ui.screen,"hp"));m.selected=5;n57_ui_update(&ui,&m,149000);lv_refr_now(display);
   snprintf(name,sizeof name,"out/preview/us-settings-%u.ppm",width);image(name);
   m.units=0;m.power=N57_POWER_CV;m.limits[1]=0;
  }
@@ -434,12 +435,12 @@ int main(int argc,char **argv){
   x.dpf=&d;x.timer=&t;n57_dpf_clear(&d);
   assert(!n57_ui_init(&xu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
   x.page=N57_DPF;SHOT("dpf-chip");assert(has_text(xu.screen,"History"));
-  n57_key(&x,8,1,1);assert(x.dpf_history);SHOT("dpf-history-empty");
-  n57_key(&x,2,1,1);assert(!x.dpf_history && x.page==N57_DPF);
+  n57_key(&x,8,1,1);assert(x.dpf_view);SHOT("dpf-history-empty");
+  n57_key(&x,2,1,1);assert(!x.dpf_view && x.page==N57_DPF);
   memcpy(d.regen,regens,sizeof regens);d.count=4;d.km=212;d.soots=5;d.serial++;
   for(k=0;k<5;k++)d.soot[k]=(float)(21-3*k);
   n57_key(&x,8,1,1);SHOT("dpf-history");assert(has_text(xu.screen,"Interrupted"));
-  n57_key(&x,2,1,1);n57_key(&x,10,1,1);assert(x.dpf_at==1);SHOT("dpf-selected");
+  n57_key(&x,2,1,1);n57_key(&x,10,1,1);assert(x.dpf_at==1);n57_key(&x,10,1,1);assert(x.dpf_at==2);SHOT("dpf-selected");
   n57_key(&x,8,1,1);assert(x.detail);n57_key(&x,2,1,1);assert(!x.detail && x.page==N57_DPF);
   /* The Tests page and the times behind it. */
 #define PRESS(k) n57_key(&x,k,1,1)
@@ -476,7 +477,7 @@ int main(int argc,char **argv){
 #undef GO
   x.page=N57_SETTINGS;x.selected=0;SHOT("settings-top");
   for(k=0;k<N57_SETTINGS_ITEMS;k++)n57_key(&x,10,1,1);
-  x.selected=14;SHOT("settings-end");assert(has_text(xu.screen,"Engine oil warm"));assert(has_text(xu.screen,"Usual (109 °C)"));
+  x.selected=14;SHOT("settings-end");assert(has_text(xu.screen,"Engine oil warm"));x.selected=4;n57_ui_update(&xu,&x,at);assert(has_part(xu.screen,"Usual (109 °C)"));x.selected=14;
   k=x.popups;n57_key(&x,8,1,1);assert(x.popups==(k^N57_POP_WARM));
   x.spanish=0;n57_language=N57_LANG_DE;x.selected=14;SHOT("settings-de");
   x.page=N57_DPF;x.dpf_at=0;n57_key(&x,8,1,1);SHOT("dpf-history-de");n57_key(&x,2,1,1);
@@ -632,6 +633,57 @@ o.layout=N57_OVERVIEW;
 #undef PUT
 #undef SHOT
 #undef RED_IS
+ }
+{ /* The G-force layout, the Intake and EGR page, and every page in the red colours. */
+  static N57Ui fu;static N57Model f;char name[96];unsigned k,lang,was=n57_language;uint32_t at=20000;N57Dyn d;
+#define SHOT(what) do{n57_ui_update(&fu,&f,at);lv_obj_update_layout(fu.screen);lv_refr_now(display);opaque();fits(fu.screen);snprintf(name,sizeof name,"out/preview/%s-%u.ppm",what,width);image(name);}while(0)
+#define PUT(id,v) assert(!n57_sample(&f,id,v,at,N57_DEMO))
+  n57_init(&f,1);n57_demo(&f,at);n57_tick(&f,at);strcpy(f.identity,"DDE / D73N57B0 N57");f.page=N57_DRIVE;f.layout=N57_GFORCE;
+  PUT(N57_RPM,2147);PUT(N57_OIL,96);PUT(N57_COOLANT,90);f.place.speed=87;f.place.speed_known=1;f.place.speed_stamp=at;
+  assert(!n57_ui_init(&fu,(int)lv_disp_get_hor_res(display),(int)lv_disp_get_ver_res(display)));
+  memset(&f.dyn,0,sizeof f.dyn);memset(f.g_top,0,sizeof f.g_top);memset(&d,0,sizeof d);d.has=31;d.stamp=at-100;
+  d.lat=-0.58f;d.lon=0.38f;n57_dyn_take(&f,&d);n57_dyn_take(&f,&d);assert(f.g_top[N57_TOP_RIGHT]==0.58f && f.g_top[N57_TOP_ACCEL]==0.38f && f.g_top[N57_TOP_LEFT]==0);
+  d.lat=0.67f;d.lon=-0.66f;n57_dyn_take(&f,&d);assert(f.g_top[N57_TOP_LEFT]==0);d.lat=0.33f;d.lon=-0.42f; /* once is not enough */
+  d.steer=24;d.brake=18;d.wheel[0]=86;d.wheel[1]=88;d.wheel[2]=87;d.wheel[3]=88;d.stamp=at;n57_dyn_take(&f,&d);assert(f.g_top[N57_TOP_LEFT]==0.33f);
+  SHOT("gforce");assert(has_text(fu.screen,"0.53") && has_part(fu.screen,"left") && has_text(fu.screen,"18 bar") && has_text(fu.screen,"0.42") && has_text(fu.screen,"2147"));
+  assert(fu.force.dot && lv_obj_get_style_x(fu.force.dot,0)>fu.force.cx-9 && lv_obj_get_style_y(fu.force.dot,0)<fu.force.cy-9); /* braking in a left bend: up and to the right */
+  assert(n57_needed(&f)&N57_BIT(N57_RPM) && !(n57_needed(&f)&N57_BIT(N57_TORQUE)));
+  f.units=N57_UNITS_US;SHOT("gforce-us");assert(has_text(fu.screen,"261 psi") && has_text(fu.screen,"55"));f.units=0;
+  PUT(N57_COOLANT,118);SHOT("gforce-hot");PUT(N57_COOLANT,90);
+  f.colours=N57_COLOURS_RED;SHOT("gforce-red");f.colours=0;
+  for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){n57_language=lang;f.spanish=lang==N57_LANG_ES;{char w[32];snprintf(w,sizeof w,"gforce-lang-%u",lang);SHOT(w);}if(width>=1100)assert(!has_part(fu.screen,"..."));}
+  n57_language=was;f.spanish=0;
+  f.dyn.stamp=at-5000;SHOT("gforce-late");assert(has_text(fu.screen,"--") && lv_obj_has_flag(fu.force.dot,LV_OBJ_FLAG_HIDDEN));
+  f.dyn.has=N57_DYN_NONE;f.dyn.stamp=at;SHOT("gforce-none");assert(has_part(fu.screen,"stability control"));
+  /* The buttons of the DPF tab and the way through them. */
+  f.page=N57_DPF;f.dpf_at=0;SHOT("dpf-buttons");assert(has_text(fu.screen,"History") && has_text(fu.screen,"Intake and EGR"));
+  n57_key(&f,10,1,1);assert(f.dpf_at==1);SHOT("dpf-buttons-air");n57_key(&f,10,1,1);assert(f.dpf_at==2);n57_key(&f,9,2,1);assert(!f.dpf_at);n57_key(&f,9,1,1);assert(f.dpf_at==8);n57_key(&f,10,1,1);assert(!f.dpf_at);
+  n57_key(&f,10,1,1);n57_key(&f,8,1,1);assert(f.dpf_view==N57_DPF_AIR && n57_needed(&f)&N57_BIT(N57_EGR));
+  PUT(N57_MAF,41);PUT(N57_EGR,26);PUT(N57_EGR_TARGET,25);PUT(N57_FLAP,94);PUT(N57_FLAP_TARGET,95);PUT(N57_SWIRL,63);PUT(N57_SWIRL_TARGET,64);PUT(N57_VANES,53);PUT(N57_VANES_TARGET,54);PUT(N57_EGR_T,128);
+  PUT(N57_MAP,1635);PUT(N57_BARO,1005);PUT(N57_BOOST_TARGET,1655);PUT(N57_IAT,35);PUT(N57_EGT,346);n57_derive(&f,at);
+  SHOT("air");assert(has_text(fu.screen,"Target 95 %") && has_text(fu.screen,"Target 0.65 bar") && has_text(fu.screen,"Coolant 90 \xc2\xb0""C") && fu.values[N57_EGR]);
+  f.units=N57_UNITS_US;SHOT("air-us");f.units=0;
+  f.colours=N57_COLOURS_RED;SHOT("air-red");f.colours=0;
+  for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){char w[32];n57_language=lang;f.spanish=lang==N57_LANG_ES;snprintf(w,sizeof w,"air-lang-%u",lang);SHOT(w);assert(!has_part(fu.screen,"..."));}
+  n57_language=was;f.spanish=0;
+  n57_key(&f,9,1,1);assert(f.dpf_view==N57_DPF_AIR);n57_key(&f,2,1,1);assert(!f.dpf_view && f.page==N57_DPF && f.dpf_at==1);
+  n57_key(&f,8,1,1);n57_key(&f,8,1,1);assert(!f.dpf_view);n57_key(&f,8,1,1);n57_key(&f,12,1,1);assert(!f.dpf_view && f.page==N57_CHARTS);
+  /* Without the sensor behind the cooler its card is not there; without the valve the button is not. */
+  f.page=N57_DPF;f.available&=~N57_BIT(N57_EGR_T);f.dpf_view=N57_DPF_AIR;SHOT("air-no-sensor");assert(!has_text(fu.screen,"AFTER EGR COOLER") && has_text(fu.screen,"EGR VALVE"));
+  f.available|=N57_BIT(N57_EGR_T);f.dpf_view=f.dpf_at=0;
+  {N57Mask all=f.available;f.available&=~N57_BIT(N57_EGR);SHOT("dpf-one-button");assert(!has_text(fu.screen,"Intake and EGR"));f.available=all;}
+  /* Red everywhere: chosen in Settings, or with the Sport layout. */
+  assert(!n57_red(&f));f.layout=N57_SPORT;assert(n57_red(&f));f.colours=N57_COLOURS_BLUE;assert(!n57_red(&f));f.page=N57_DRIVE;SHOT("sport-blue");
+  f.colours=0;SHOT("sport-again");
+  f.colours=N57_COLOURS_RED;
+  for(k=0;k<N57_LAYOUTS;k++){char w[32];f.layout=k;snprintf(w,sizeof w,"red-layout-%u",k);SHOT(w);PUT(N57_COOLANT,118);snprintf(w,sizeof w,"red-hot-%u",k);SHOT(w);assert(has_text(fu.screen,"Coolant too hot"));PUT(N57_COOLANT,90);}
+  f.layout=N57_OVERVIEW;PUT(N57_REGEN,1);SHOT("red-regen");PUT(N57_REGEN,0);PUT(N57_OIL,41);SHOT("red-cold");PUT(N57_OIL,96);
+  for(k=N57_ENGINE;k<=N57_FAULTS;k++){char w[32];f.page=k;f.detail=0;f.selected=k==N57_SETTINGS?17:0;snprintf(w,sizeof w,"red-page-%u",k);SHOT(w);}
+  f.page=N57_SETTINGS;f.selected=17;SHOT("red-settings");assert(has_text(fu.screen,"Colours") && has_text(fu.screen,"Red"));
+  n57_key(&f,8,1,1);assert(f.colours==N57_COLOURS_AUTO);n57_key(&f,8,1,1);assert(f.colours==N57_COLOURS_BLUE);SHOT("blue-settings");
+  n57_ui_finish(&fu);
+#undef SHOT
+#undef PUT
  }
  user_pages(display);
  { /* Faults tab: scan, open a unit, ask to clear, cancel, then clear all of it. */

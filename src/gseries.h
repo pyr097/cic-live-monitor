@@ -37,7 +37,7 @@ static void wing_paint(const N57Ui *u,unsigned g,int y,int rows,int x1,int x2,in
  for(row=0;row<rows;row++){
   int up=wing_high-(y+row),k=up*256/wing_high; /* the lower part is darker */
   lv_color_t lit=lv_color_hex(k<154?blend(0x6b1a14,0xc0453a,k*256/154):blend(0xc0453a,0xff7a66,(k-154)*256/102));
-  const lv_color_t track=lv_color_hex(0x102636),end=lv_color_hex(0x5c1a16);lv_color_t *out=strip+row*w;
+  const lv_color_t track=lv_color_hex(pal->track),end=lv_color_hex(0x5c1a16);lv_color_t *out=strip+row*w;
   const unsigned char *cover=art_pool.wing.cover+(y+row)*w;const short *at=art_pool.wing.at+(y+row)*w;
   for(x=x1;x<=x2;x++){
    int q=g?w-1-x:x,c=cover[q];lv_color_t v;

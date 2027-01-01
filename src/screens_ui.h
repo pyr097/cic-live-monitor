@@ -13,6 +13,9 @@ static void usual_range(const N57Model *m,const N57Widget *w,float *min,float *m
  else if(id==N57_COOLANT || id==N57_OIL){*min=40;*max=w->kind==N57_W_GAUGE?140.0f:130.0f;}
  else if(id==N57_BATTERY){*min=10;*max=16;}
  else if(id==N57_OIL_BAR){*min=0;*max=8;}
+ else if(id>=N57_EGR && id<=N57_VANES_TARGET)*max=100;
+ else if(id==N57_ALT_A)*max=200;
+ else if(id==N57_EGR_T)*max=500;
  else if((id==N57_RAIL || id==N57_RAIL_TARGET) && !strncmp(m->identity,"DME / ",6))*max=250;
  else if(id==N57_LAMBDA1 || id==N57_LAMBDA2)*max=2;
 }
@@ -84,7 +87,7 @@ static void user_gauge(N57Ui *u,const N57Model *m,const N57Widget *w,N57UserUi *
 }
 static void user_chart(N57Ui *u,const N57Model *m,const N57Widget *w,N57UserUi *s,int x,int y,int width,int height)
 {
- static const unsigned colors[]={RED,CAPTION,TEXT};unsigned i;
+ unsigned i;
  lv_obj_t *p=panel(u->screen,x,y,width,height),*c=lv_chart_create(p);
  lv_obj_set_pos(c,8,30);lv_obj_set_size(c,width-18,height-40);
  lv_obj_set_style_bg_color(c,lv_color_hex(PANEL),0);lv_obj_set_style_bg_opa(c,LV_OPA_COVER,LV_PART_MAIN);
@@ -97,7 +100,7 @@ static void user_chart(N57Ui *u,const N57Model *m,const N57Widget *w,N57UserUi *
  lv_chart_set_point_count(c,(uint16_t)((N57_HISTORY+s->every-1u)/s->every));lv_chart_set_range(c,LV_CHART_AXIS_PRIMARY_Y,0,1000);
  lv_chart_set_div_line_count(c,5,6);
  for(i=0;i<w->count;i++){
-  unsigned color=!i && w->colored?w->color:colors[i];char name[96];
+  unsigned color=!i && w->colored?w->color:chart_color(i);char name[96];
   int none=m->available && !(m->available&N57_BIT(w->signal[i]));
   if(none)snprintf(name,sizeof name,"%s: %s",n57_definition[w->signal[i]].name,say(m,"Not available","No disponible"));
   fit_caption(label(p,none?name:n57_definition[w->signal[i]].name,10+(int)i*(width-20)/w->count,8,(width-20)/w->count-4,&lv_font_montserrat_14,none?MUTED:color));

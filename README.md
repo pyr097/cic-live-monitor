@@ -21,17 +21,18 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.7.
-The current build is **0.9.7 Release 7** (version 0.9.7.7). Compared with the original:
+The current build is **0.9.7 Release 8** (version 0.9.7.8). Compared with the original:
 
 **Look**
 
-- New design in the style of BMW's Sport displays, with the same dark blue and red colours on every page.
+- New design in the style of BMW's Sport displays, with the same dark blue and red colours on every page, or [black and red](#colours) on all of them.
 - **Gauges** layout: round power and torque dials with a glowing band behind the needle, with RPM, boost, oil and coolant around them.
 - **G series** layout: two angular scales for power and torque, with RPM, boost and oil pressure between them, and oil and coolant at the top.
 - **Sport** layout in black and red: the dials of Gauges with the gear, RPM, boost, oil pressure and gearbox oil between them, and oil and coolant at the top. On automatic cars
   it [comes by itself](#sport) when the lever goes to D/S.
 - **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
 - **Overview** layout: the car from above with the temperatures, oil or fuel pressure, boost, intake air and battery around it.
+- **[G-force](#g-force)** layout: a g-meter, the speed of each wheel, steering, brake pressure and the highest values.
 - Power in **kW** by default, the official unit in Germany (the original shows PS). hp and PS are in **Settings**; in
   Spanish and Italian PS is written CV, in French ch, in Dutch pk, in Polish KM, in Russian л.с.
 - Power and torque never go below zero on the Gauges and Bars layouts, and no bar does.
@@ -54,6 +55,8 @@ The current build is **0.9.7 Release 7** (version 0.9.7.7). Compared with the or
   started, finished or interrupted, coolant or oil over your limit, and engine oil warm.
 - On your own screens, a value your engine does not give is marked **Not available on this engine**.
 - **DPF history**: the last regenerations with distance, duration and soot, and the average distance between them.
+- **[Intake and EGR](#intake-and-egr)** page on diesels: EGR valve, throttle, swirl flaps and turbo vanes against what the engine asks for.
+- DPF regeneration, the distance since the last one and injector corrections on more of the older diesels.
 - **Warnings on the Live tab**: gearbox oil too hot, coolant or oil too hot, a tyre low on pressure, battery not charging, DPF cleaning itself.
 - **Tests** page on the Monitor tab, with the acceleration times, the engine check, the pull recorder and the gearbox.
 - **Acceleration times**: 0-100 and 100-200 km/h (0-60 and 60-130 mph with miles), with splits and your five best times.
@@ -68,7 +71,7 @@ The current build is **0.9.7 Release 7** (version 0.9.7.7). Compared with the or
   **Good** or **Take a look**, with earlier results kept.
 - **Pull recorder**: ten seconds of hard acceleration drawn as curves of boost and rail pressure against their targets.
 - **Settings** in sections, with an on/off switch for each pop-up.
-- **Battery and charging**: current, temperature and charging target beside the battery voltage, on the Monitor tab and on
+- **Battery and charging**: current, temperature, charging target and alternator current beside the battery voltage, on the Monitor tab and on
   your own screens, on engines that give them.
 - The [screen editor](https://pyr097.github.io/cic-live-monitor/editor.html) knows which engines give the battery values.
 
@@ -80,7 +83,7 @@ The current build is **0.9.7 Release 7** (version 0.9.7.7). Compared with the or
 
 - **88 built-in engine profiles** for E and F series: diesel N47, N57, M57, B37/B47 and petrol N54, N55,
   N20, N63, S55, S63 and more. The ECU is identified automatically and the matching profile is loaded.
-- **Six layouts for the Live tab**: gauges, digital with shift lights, slanted bars, an overview of the car, G series and Sport.
+- **Seven layouts for the Live tab**: gauges, digital with shift lights, slanted bars, an overview of the car, G series, Sport and G-force.
 - **Fault codes** of every control unit, with their stored data on diesel and petrol engines of the E and F series, and clearing after a confirmation.
 - **Lean rendering**: only what changes is redrawn, needles and bars glide between samples.
 - **Diesel and petrol pages**: DPF soot, ash and regeneration on diesels, with lambda before the filter on 26 diesel
@@ -114,10 +117,11 @@ The engine control unit found is shown at the top right of the screen and in **S
 | --- | --- | --- | --- | --- | --- |
 | Live, Monitor, Charts, Faults, acceleration times | yes | yes | yes | yes | yes |
 | DPF tab | yes | yes | most | no (Petrol tab) | no (Petrol tab) |
-| DPF history and DPF pop-up | yes | yes | **no** | no | no |
+| DPF history and DPF pop-up | yes | yes | 8 of 19 | no | no |
+| Intake and EGR page | 8 of 11 | yes | no | no | no |
 | Engine check | yes | yes | 7 of 19 | **no** | **no** |
 | Pull recorder | yes | yes | **no** | turbo engines | turbo engines |
-| Cylinder corrections | yes | yes | 7 of 19 | no | no |
+| Cylinder corrections | yes | yes | 16 of 19 | no | no |
 | Oil temperature and oil pop-ups | yes | yes | 7 of 19 | yes | 18 of 33 |
 | Oil pressure | 3 of 11 | 5 of 6 | no | 15 of 19 | 8 of 33 |
 | Torque and power | yes | yes | 11 of 19 | yes | 18 of 33 |
@@ -127,6 +131,8 @@ The engine control unit found is shown at the top right of the screen and in **S
 | Battery current | yes | yes | 8 of 19 | 13 of 19 | 9 of 33 |
 | Battery temperature | yes | yes | 8 of 19 | yes | 11 of 33 |
 | Charging target | yes | yes | no | 10 of 19 | 8 of 33 |
+| Alternator current | yes | yes | 7 of 19 | 18 of 19 | 15 of 33 |
+| Alternator load (own screens) | yes | yes | 17 of 19 | 5 of 19 | 9 of 33 |
 | Fault descriptions in English | yes | yes | yes | yes | yes |
 
 The app is tested in a **BMW E92 330d from 2010** with CIC HIGH: N57 engine, control unit `D73N57B0` (group A). For the other groups the values were taken from BMW's own
@@ -136,7 +142,7 @@ working values on the N52, N54, N55, N62, M57 and N57.
 ## Battery and charging
 
 On the Monitor tab: **Battery** (voltage), **Battery current**, **Battery temperature** and **Charging target** (the voltage the
-engine control unit asks of the alternator).
+engine control unit asks of the alternator) and **Alternator current**.
 
 | Value | Engine control units |
 | --- | --- |
@@ -230,6 +236,23 @@ A value your engine does not give is replaced by another one.
 | --- | --- |
 | ![The filter and the exhaust drawn on the car](docs/images/overview-cleaning.png) | ![Red bonnet and red coolant temperature](docs/images/overview-hot.png) |
 
+### G-force
+
+![G-force layout](docs/images/g-force.png)
+
+The dot goes where the car pushes you: up when braking, to the right in a left bend. The rings are 0.8 and 1.2 g. Beside the car is the speed of each
+wheel, and on the right the steering angle, the brake pressure and the highest value of the session in each direction. A value counts as the highest
+once two in a row reach it, so a pothole does not. **Settings > Reset session peaks** clears them.
+
+- **E series**: everything comes from the stability control (DSC). The first E60, E53 and E83 have no sensor for braking and accelerating: there it is worked
+  out from the wheel speeds.
+- **F series**: the accelerations and the steering come from the chassis management (ICM), the wheel speeds and the brake pressure from the DSC. A car
+  without a value shows `--` in its place.
+- The car is only asked while this layout is in front, and only read.
+
+The requests come from BMW's own files and were tested with simulated answers. What a real car answers is written to the plugin log, in lines
+that start with `dynamics:`.
+
 ### Warnings
 
 They appear at the top left of the Live tab, the most important first. **+1** means there is one more.
@@ -271,6 +294,19 @@ follow regenerations while its screen is closed.
 | History button | History |
 | --- | --- |
 | ![History button on the DPF tab](docs/images/dpf-history-chip.png) | ![Past regenerations](docs/images/dpf-history.png) |
+
+## Intake and EGR
+
+On the **DPF** tab, go to **Intake and EGR**, next to **History**, and press. Press again or Back returns.
+
+![Intake and EGR page](docs/images/intake-egr.png)
+
+It follows the air through the engine: air flow, throttle, swirl flaps, turbo and exhaust, and below the way back through the EGR cooler and the EGR valve.
+Under each flap is the value the engine asks for, and the white mark on its bar shows the same. It is there on most N47 and N57 and on the B37, B47 and B57 diesels ([table](#what-works-on-which-engine)).
+
+- The page shows what the engine control unit reads. It does not judge whether the EGR is healthy: the valve and the swirl flaps move all the time, and how
+  much depends on load and temperature.
+- The temperature after the cooler is only there on engines with that sensor.
 
 ## Tests
 
@@ -497,6 +533,9 @@ which therefore sees the area of the route.
 | 17 | Regeneration active | 38, 39 | Battery temperature, charging target |
 | | | 40 | Oil pressure |
 | | | 41 | Engine friction (CSV only) |
+| 43, 44 | Alternator current, load | 45, 46 | EGR valve, target |
+| 47, 48 | Intake throttle, target | 49, 50 | Swirl flaps, target |
+| 51, 52 | Turbo vanes, target | 53 | Temperature after the EGR cooler |
 
 Values 34, 35 and 41 never appear on screen; 34 and 35 are read only while logging. The torque (5) is without the friction (41). Pressures are in hPa
 (1 hPa = 1 mbar).
@@ -540,7 +579,7 @@ To remove only Live Monitor, use **Settings > CFW** in the car. The **Uninstall*
 2. Extract the ZIP of the [latest release](https://github.com/pyr097/cic-live-monitor/releases/latest) to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.7 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.8 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 
@@ -554,7 +593,7 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 | --- | --- |
 | Change page | Move left or right, or turn. On the Monitor tab, moving right goes to **Tests** first |
 | Change the Live layout | Move up or down on the Live tab |
-| Open the DPF history | Press on **History** on the DPF tab |
+| Open the DPF history, or Intake and EGR | Press on **History** or **Intake and EGR** on the DPF tab |
 | Open acceleration times, engine check, pull recorder or gearbox | On the Monitor tab move right to **Tests** and press; turn or move to a card and press |
 | Browse values | Move up or down on the other pages |
 | Arrange the Monitor tab | Press on **Edit** |
@@ -564,11 +603,22 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 | Assign a value to a chart slot | In detail: left picks the slot, right assigns |
 | Close a detail or exit | Back |
 
+## Colours
+
+**Settings > Colours** has three choices:
+
+- **Auto**: blue, and black and red on every page while the Sport layout is on, also when the lever brought it.
+- **Blue** or **Red**: always that one, on every layout and page.
+
+![Overview layout in red](docs/images/overview-red.png)
+
+Temperatures that are too high stay red and cold ones blue in both. The pop-ups on the BMW screens are drawn by the CIC and keep its look.
+
 ## Settings
 
 | Section | Settings |
 | --- | --- |
-| Display | Power in kW, PS or hp, units, Live layout, Sport layout in D/S, language |
+| Display | Power in kW, PS or hp, units, Live layout, colours, Sport layout in D/S, language |
 | Pop-ups | DPF regeneration, engine oil warm, coolant or oil too hot: each on or off |
 | Warning limits | Coolant, oil and boost: left or right to change. All the way down: **Usual** (diesel: 109 °C coolant, 124 °C oil; petrol: 116 and 147 °C), for boost **Off** |
 | Logging | CSV log, export logs to USB, reset session peaks |

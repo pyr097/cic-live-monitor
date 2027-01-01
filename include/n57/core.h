@@ -2,14 +2,15 @@
 #define N57_CORE_H
 #include <stddef.h>
 #include <stdint.h>
-#define N57_VERSION "0.9.7.7"
+#define N57_VERSION "0.9.7.8"
 #define N57_HISTORY 301
 #define N57_PAGES 6
-#define N57_LAYOUTS 6 /* Driving page: gauges, digital, bars, overview, G series, Sport */
+#define N57_LAYOUTS 7 /* Driving page: gauges, digital, bars, overview, G series, Sport, G-force */
 #define N57_OVERVIEW 3
 #define N57_GSERIES 4
 #define N57_SPORT 5
-#define N57_SETTINGS_ITEMS 17 /* 12, 13, 14: the pop-ups; 15: units; 16: the Sport layout by the lever */
+#define N57_GFORCE 6
+#define N57_SETTINGS_ITEMS 18 /* 12, 13, 14: the pop-ups; 15: units; 16: the Sport layout by the lever; 17: colours */
 /* The order on the screen: five sections. */
 #define N57_SETTINGS_SECTIONS 5
 extern const unsigned char n57_settings_order[N57_SETTINGS_ITEMS];
@@ -34,9 +35,12 @@ enum N57Signal {
  /* Never on screen: the reader uses them to put the others right. The friction of the engine, taken off the torque of the
   * petrol ECUs that give it without; and the number of cylinders. */
  N57_TORQUE_LOSS, N57_CYLINDERS,
+ /* The alternator, and the intake of a diesel: what each flap does and what the ECU wants of it. */
+ N57_ALT_A, N57_ALT_LOAD,
+ N57_EGR, N57_EGR_TARGET, N57_FLAP, N57_FLAP_TARGET, N57_SWIRL, N57_SWIRL_TARGET, N57_VANES, N57_VANES_TARGET,
+ N57_EGR_T, /* behind the cooler */
  N57_SIGNALS
 };
-#define N57_CARDS N57_TORQUE_LOSS /* the signals before this one can be on screen */
 typedef unsigned long long N57Mask; /* one bit per signal: more than 32 signals */
 #define N57_BIT(id) ((N57Mask)1<<(id))
 #define N57_RANGE(first,end) (N57_BIT(end)-N57_BIT(first))
@@ -45,16 +49,18 @@ typedef unsigned long long N57Mask; /* one bit per signal: more than 32 signals 
 #define N57_DRIVE_SLOTS 6
 #define N57_PAGE_SLOTS 20 /* most values on one page */
 #define N57_TABS 10       /* most pages of the graphic view: 8 of the user and Settings */
-#define N57_BATT_MASK N57_RANGE(N57_BATTERY,N57_CARDS)
-#define N57_HELP_MASK N57_RANGE(N57_CARDS,N57_SIGNALS)
+#define N57_HELP_MASK (N57_BIT(N57_TORQUE_LOSS)|N57_BIT(N57_CYLINDERS))
+#define N57_BATT_MASK (N57_RANGE(N57_BATTERY,N57_TORQUE_LOSS)|N57_BIT(N57_ALT_A)|N57_BIT(N57_ALT_LOAD))
+#define N57_AIR_MASK N57_RANGE(N57_EGR,N57_SIGNALS)
 #define N57_ENGINE_MASK (N57_BATT_MASK|N57_BIT(N57_MAP)|N57_RANGE(N57_BOOST_TARGET,N57_EGT)|N57_RANGE(N57_PEDAL,N57_IGNITION))
 #define N57_EXPORT_MASK N57_RANGE(N57_DPF_DIFF_FLT,N57_BATTERY)
 /* Signals a profile may read: measured values and export-only channels, not derived ones. */
 #define N57_READABLE(id) ((id)<N57_BOOST || ((id)>=N57_DPF_DIFF_FLT && (id)<N57_SIGNALS))
 #define N57_PETROL_MASK N57_RANGE(N57_IGNITION,N57_BOOST) /* shown on the DPF page slot */
-#define N57_LIVE(id) ((id)<N57_BOOST || ((id)>=N57_BATTERY && (id)<N57_CARDS)) /* read from the ECU for the screen */
-#define N57_CARD(id) ((id)<N57_DPF_DIFF_FLT || ((id)>=N57_BATTERY && (id)<N57_CARDS)) /* can be shown */
-#define N57_READ_MASK ((N57_BIT(N57_BOOST)-1u)|N57_BATT_MASK) /* derived signals are never read */
+#define N57_LATE(id) ((id)>=N57_BATTERY && (id)<N57_SIGNALS && (id)!=N57_TORQUE_LOSS && (id)!=N57_CYLINDERS)
+#define N57_LIVE(id) ((id)<N57_BOOST || N57_LATE(id)) /* read from the ECU for the screen */
+#define N57_CARD(id) ((id)<N57_DPF_DIFF_FLT || N57_LATE(id)) /* can be shown */
+#define N57_READ_MASK ((N57_BIT(N57_BOOST)-1u)|N57_BATT_MASK|N57_AIR_MASK) /* derived signals are never read */
 /* Units on screen. Samples, limits, the CSV log and the screens file are always in those of n57_definition. */
 enum N57Units { N57_UNITS_CAR, N57_UNITS_METRIC, N57_UNITS_US, N57_UNITS_MODES };
 enum N57PowerUnit { N57_POWER_KW, N57_POWER_CV, N57_POWER_HP, N57_POWER_UNITS };
@@ -62,6 +68,7 @@ enum N57PowerUnit { N57_POWER_KW, N57_POWER_CV, N57_POWER_HP, N57_POWER_UNITS };
 #define N57_CAR_KPA 2u
 #define N57_CAR_PSI 4u
 #define N57_CAR_MILES 8u
+enum { N57_COLOURS_AUTO /* red with the Sport layout */, N57_COLOURS_BLUE, N57_COLOURS_RED, N57_COLOURS };
 enum N57Quality { N57_MISSING, N57_VALID, N57_REJECTED };
 enum N57Source { N57_DIAG=1, N57_CIC=2, N57_DEMO=3 };
 enum N57Page { N57_DRIVE, N57_ENGINE, N57_DPF, N57_CHARTS, N57_SETTINGS, N57_FAULTS };
@@ -104,6 +111,15 @@ typedef struct { uint32_t ms[9],stamp; unsigned last,changes,has_oil; float oil;
 #define N57_HOT_GEARBOX 125.0f
 #define N57_WARM_GEARBOX 60.0f
 #define N57_GEAR_MS 4000u /* older ones are not shown */
+/* How the car moves, from the stability control; asked only while the G-force layout is in front. */
+enum { N57_DYN_LAT=1u, N57_DYN_LON=2u, N57_DYN_STEER=4u, N57_DYN_BRAKE=8u, N57_DYN_WHEELS=16u, N57_DYN_NONE=32u /* this car does not tell */ };
+typedef struct {
+ unsigned has;float lat,lon;     /* g: positive in a left bend, positive when accelerating */
+ float steer,brake,wheel[4];     /* degrees, positive to the left; bar; km/h, front left first */
+ uint32_t stamp;
+} N57Dyn;
+#define N57_DYN_MS 1500u /* older ones are not shown */
+enum { N57_TOP_ALL, N57_TOP_BRAKE, N57_TOP_ACCEL, N57_TOP_LEFT, N57_TOP_RIGHT, N57_TOPS };
 /* What was learned about an engine while it ran, kept for each engine ECU: the tops of the power and torque scales follow
  * the highest values, and some values are only there in a part of the engines with the same ECU. */
 #define N57_ENGINES 6u
@@ -131,6 +147,8 @@ enum { N57_WARN_COOLANT=1u, N57_WARN_OIL=2u, N57_WARN_TYRE=4u /* and the next th
 #define N57_WARM_OIL 75.0
 /* In front of the Monitor tab. The first three are the cards of the last one. */
 enum { N57_VIEW_NONE, N57_VIEW_CHECK, N57_VIEW_PULL, N57_VIEW_TIMES, N57_VIEW_TESTS, N57_VIEW_GEARBOX };
+/* Behind the DPF tab. */
+enum { N57_DPF_VALUES, N57_DPF_HISTORY, N57_DPF_AIR };
 typedef struct {
  N57Sample sample[N57_SIGNALS];
  N57Point history[N57_HISTORY];
@@ -155,11 +173,13 @@ typedef struct {
  char screens_note[64];                                   /* what came of the last import */
  unsigned spanish;
  unsigned popups;                    /* N57_POP_* */
- unsigned dpf_at,dpf_history,times_armed; /* DPF page: 0 = History button; times_armed: clearing asked once */
+ unsigned dpf_at,dpf_view,times_armed; /* DPF page: its buttons, then the values; N57_DPF_*; times_armed: clearing asked once */
  const struct N57Dpf *dpf;const struct N57Timer *timer; /* or NULL */
  unsigned view_at,view_button; /* N57_VIEW_*; the highlighted button or card */
  N57Tyre tyre[N57_TYRES];
  N57Gear gear;N57GearBook book;
+ N57Dyn dyn;float g_top[N57_TOPS]; /* the highest ones, g */
+ unsigned colours;               /* N57_COLOURS_* */
  unsigned by_lever;              /* the lever brings the Sport layout */
  unsigned layout_back,sport_was; /* the layout to return to, plus 1; what the lever said the last time */
  const struct N57Check *check;const struct N57Pull *pull; /* or NULL */
@@ -184,6 +204,13 @@ unsigned n57_page_order(const N57Model *m,unsigned out[N57_TABS]);
 /* The page the graphic view opens with. */
 unsigned n57_first_page(const N57Model *m);
 unsigned n57_interval(unsigned id, unsigned page);
+/* The buttons of the DPF tab, N57_DPF_*. Returns how many. */
+unsigned n57_dpf_buttons(const N57Model *m,unsigned views[2]);
+/* 1 = the red colours. */
+int n57_red(const N57Model *m);
+/* New values of the stability control. */
+void n57_dyn_take(N57Model *m,const N57Dyn *d);
+int n57_dyn_fresh(const N57Model *m,unsigned what,uint32_t now);
 /* The cards of the Tests page this engine can do. Returns how many. */
 unsigned n57_tests(const N57Model *m,unsigned views[4]);
 int n57_oil_pressure(const N57Model *m); /* there has been some */

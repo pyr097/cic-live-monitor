@@ -6,7 +6,7 @@ import subprocess
 import zipfile
 from series_ef import BASE, ROOT, catalog
 
-LABELS='RPM Refrigerante Aceite MAP Atmosferica Par ObjetivoTurbo Rail ObjetivoRail Admision Caudal Inyeccion Escape EntradaDPF DiferencialDPF Hollin Ceniza Regeneracion DesdeRegeneracion Acelerador Cil1 Cil2 Cil3 Cil4 Cil5 Cil6 Encendido Lambda1 Lambda2 Mariposa Wastegate BajaPresion - - FiltradoDPF SinCorregirDPF Bateria CorrienteBateria TemperaturaBateria CargaObjetivo PresionAceite ParFriccion Cilindros'.split()
+LABELS='RPM Refrigerante Aceite MAP Atmosferica Par ObjetivoTurbo Rail ObjetivoRail Admision Caudal Inyeccion Escape EntradaDPF DiferencialDPF Hollin Ceniza Regeneracion DesdeRegeneracion Acelerador Cil1 Cil2 Cil3 Cil4 Cil5 Cil6 Encendido Lambda1 Lambda2 Mariposa Wastegate BajaPresion - - FiltradoDPF SinCorregirDPF Bateria CorrienteBateria TemperaturaBateria CargaObjetivo PresionAceite ParFriccion Cilindros CorrienteAlternador CargaAlternador EGR EGRObjetivo MariposaAdmision MariposaAdmisionObjetivo Turbulencia TurbulenciaObjetivo GeometriaTurbo GeometriaTurboObjetivo TrasEnfriadorEGR'.split()
 exe=ROOT/'out/ef-decode.exe'
 subprocess.run(['gcc','-std=c99','-Wall','-Wextra','-Werror','-Iinclude','src/core.c','src/check.c','src/profile.c',
                 'tests/ef_decode.c','-lm','-o',str(exe)],cwd=ROOT,check=True)
@@ -31,7 +31,8 @@ with (BASE/'inventario.csv').open('w',encoding='utf-8-sig',newline='') as stream
                 assert signal['line'] in text
                 if signal['line'].startswith('bit '):
                     mask=int(signal['line'].split()[-1],16)
-                    pairs=[(0,0),(mask,1),(255-mask,0),(255,1)]
+                    full=255 if mask<256 else 65535
+                    pairs=[(0,0),(mask,1),(full-mask,0),(full,1)]
                 else:pairs=[(raw,value*signal['factor']) for raw,value in signal['samples']]
                 data.extend(f'{key} {raw} {value:.17g}\n' for raw,value in pairs)
             result=subprocess.run([str(exe),str(file)],input=''.join(data),text=True,capture_output=True,check=True)

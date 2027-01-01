@@ -4,6 +4,7 @@
 #include "n57/place.h"
 #include "n57/storage.h"
 #include "n57/control.h"
+#include "n57/dyn.h"
 #include "n57/gear.h"
 #include "n57/tyres.h"
 #include <cicfw/app.h>
@@ -62,7 +63,7 @@ static int identify(N57Session *s,const N57Profile *p,int automatic,N57Response 
  cfw_log("identify ECU=%02X rc=%d nrc=%02X %s bytes=%u",p->target,rc,r->nrc,rc?"-":(*kwp?"KWP":"UDS"),r->size);
  return rc;
 }
-#define SLOTS_SENT (N57_BOOST+3u+(N57_CARDS-N57_BATTERY))
+#define SLOTS_SENT (N57_BOOST+3u+(N57_SIGNALS-N57_BATTERY))
 /* A job that only gives battery current, temperature or charging target: not every engine ECU has them. */
 static int optional_job(const N57Profile *p,unsigned job)
 {
@@ -114,7 +115,7 @@ static void publish(const N57Model *m,const char *status,const char *identity,un
   int pair=rpm->quality==N57_VALID && torque->quality==N57_VALID &&
            rpm->stamp==torque->stamp && rpm->source==torque->source;
   *cursor=(slot+1u)%SLOTS_SENT;
-  if(slot==N57_TORQUE && pair)continue; /* goes with the RPM */
+  if((slot==N57_TORQUE && pair) || (is_value && !N57_LIVE(id)))continue; /* goes with the RPM; never shown */
   if(last->once && (uint32_t)(now-last->at)<1000u && (!s || (s->stamp==last->stamp && s->quality==last->quality && s->value==last->value)))continue;
   if(slot==N57_RPM && pair)snprintf(b,sizeof b,"N57/1 P %.9g %.9g %lu %u",rpm->value,torque->value,(unsigned long)rpm->stamp,rpm->source);
   else if(is_value)n57_wire_sample(b,sizeof b,id,s);
@@ -176,6 +177,32 @@ static void read_gearbox(Gearbox *t,uint32_t now)
  }
  if(t->scan.off)cfw_log("gearbox: nothing to read");
 }
+/* The stability control, asked only while the G-force layout is in front: one request, then the engine goes on. */
+typedef struct {N57DynScan scan;N57Dyn dyn;uint32_t wanted;unsigned on,told;} Dynamics;
+static void read_dynamics(Dynamics *t,uint32_t now)
+{
+ unsigned char req[3];unsigned n,unit,kind=t->scan.kind,turn;CfwCarStep step;static CfwCarReply r;int rc;char b[N57_WIRE_MAX];
+ if(!t->on || (uint32_t)(now-t->wanted)>1500u)return;
+ for(turn=0;turn<2u;turn++){ /* both accelerations together, also where each has its own request */
+  if(!(n=n57_dyn_request(&t->scan,now,&unit,req)))return;
+  step.bytes=req;step.size=n;r.size=0;r.nrc=0;
+  rc=cfw_car_query((uint8_t)unit,&step,1,0,kind?300u:600u,&r);now=cfw_time_ms();
+  if(t->told<14u || t->scan.kind!=kind){
+   char hex[68]="";unsigned i;
+   for(i=0;i<r.size && i<33u && rc==0;i++)sprintf(hex+i*2u,"%02X",r.bytes[i]);
+   cfw_log("dynamics: %02X request %02X%02X%02X rc=%d nrc=%02X %s",unit,req[0],req[1],n==3?req[2]:0u,rc,r.nrc,hex);t->told++;
+  }
+  if(n57_dyn_reply(&t->scan,rc,r.bytes,r.size,now,&t->dyn) || t->scan.off){
+   const N57Dyn *d=&t->dyn;if(t->scan.off)t->dyn.has=N57_DYN_NONE;
+   snprintf(b,sizeof b,"N57/1 DYN %u %.3f %.3f %.1f %.1f %.1f %.1f %.1f %.1f %lu",d->has,(double)d->lat,(double)d->lon,(double)d->steer,(double)d->brake,
+            (double)d->wheel[0],(double)d->wheel[1],(double)d->wheel[2],(double)d->wheel[3],(unsigned long)now);
+   n57_link_send(N57_TO_VIEW,b);
+   if(t->scan.off)cfw_log("dynamics: this car does not give them");
+   return;
+  }
+  if(rc)return;
+ }
+}
 /* CFW_DATA has a profile the user installed; CFW_ASSET the ones of the app. */
 void n57_collect(void *unused)
 {
@@ -193,8 +220,8 @@ void n57_collect(void *unused)
  /* length: data bytes of each job's own reply, known after its first read. */
  unsigned char length[N57_PROFILE_READS];N57Group group;unsigned group_limit=N57_GROUP_JOBS,group_failures=0;
  N57Mask need=~(N57Mask)0,known_mask=0;unsigned silence=0;unsigned page=0,ready=0,valid_profile,next=0,cursor=0,failures=0,retry_ms=0;
- int automatic,loaded;Tyres tyres;Gearbox gearbox;static Sent sent[SLOTS_SENT];unsigned told_state=0;
- (void)unused;memset(&tyres,0,sizeof tyres);memset(&gearbox,0,sizeof gearbox);memset(sent,0,sizeof sent);
+ int automatic,loaded;Tyres tyres;Gearbox gearbox;static Dynamics dynamics;static Sent sent[SLOTS_SENT];unsigned told_state=0;
+ (void)unused;memset(&tyres,0,sizeof tyres);memset(&gearbox,0,sizeof gearbox);memset(&dynamics,0,sizeof dynamics);memset(sent,0,sizeof sent);
  n57_init(&m,0);m.available=0;memset(&log,0,sizeof log);memset(due,0,sizeof due);memset(refused,0,sizeof refused);
  memset(switched,0,sizeof switched);memset(fault,0,sizeof fault);memset(length,0,sizeof length);
  memset(missed,0,sizeof missed);
@@ -239,6 +266,7 @@ void n57_collect(void *unused)
    if(sscanf(packet,"N57/1 PAGE %u %llx %n",&v,&wide,&used)==2 && used && !packet[used] && v<N57_PAGES){page=v;need=wide;continue;}
    if(n57_place_read(&m,packet,now))continue;
    if(!strcmp(packet,"N57/1 TYRES")){tyres.wanted=now;tyres.on=1;continue;}
+   if(!strcmp(packet,"N57/1 DYNAMICS")){dynamics.wanted=now;dynamics.on=1;continue;}
    if(!strncmp(packet,"N57/1 GEARBOX ",14)){gearbox.wanted=now;gearbox.on=1;gearbox.fast=packet[14]>='0' && packet[14]<='2'?(unsigned)(packet[14]-'0'):0;continue;}
   n=n57_command_accept(&control,packet,&id,&op,&arg);if(n<0)continue;
    if(n==1){
@@ -287,6 +315,7 @@ void n57_collect(void *unused)
      group.defined=0;
      if(tyres.scan.off)memset(&tyres.scan,0,sizeof tyres.scan); /* perhaps it was only asleep */
      if(gearbox.scan.off)memset(&gearbox.scan,0,sizeof gearbox.scan);
+     if(dynamics.scan.off)memset(&dynamics.scan,0,sizeof dynamics.scan);
      automatic=0;ready=1;strcpy(status,"ECU identificada / valores de solo lectura");
     }else {m.available=0;valid_profile=0;n57_session_close(&diag);strcpy(status,"ECU sin perfil de lectura compatible");}
    }
@@ -412,7 +441,7 @@ void n57_collect(void *unused)
     }
    }
   }
-  if(ready && diag.opened){read_tyres(&tyres,cfw_time_ms());read_gearbox(&gearbox,cfw_time_ms());}
+  if(ready && diag.opened){read_tyres(&tyres,cfw_time_ms());read_gearbox(&gearbox,cfw_time_ms());read_dynamics(&dynamics,cfw_time_ms());}
   /* A new status, engine or log state goes out at once. */
   if(strcmp(shown,status)){strcpy(shown,status);cfw_log("status: %s",status);sent[N57_BOOST].once=0;}
   if(known_mask!=m.available || told_state!=(m.logging<<1|m.log_error)){

@@ -54,7 +54,7 @@ static lv_obj_t *choice(N57Ui *u,int x,int y,int w,int h,int on,unsigned fill)
 {
  lv_obj_t *p=panel(u->screen,x,y,w,h);
  lv_obj_set_style_bg_color(p,lv_color_hex(on?SELECT:fill),0);
- lv_obj_set_style_border_color(p,lv_color_hex(on?0x7fd4ff:EDGE),0);
+ lv_obj_set_style_border_color(p,lv_color_hex(on?LIGHT:EDGE),0);
  if(on){lv_obj_t *mark=bar(p,0,0,5,h-2,HOT);lv_obj_set_style_radius(mark,0,0);}
  return p;
 }
@@ -84,7 +84,7 @@ static void fault_row(N57Ui *u,const N57Model *m,const FaultRow *r,int page,int 
   }else raw_label(card,text,18,7,width-36,&lv_font_montserrat_20,TEXT);
   return;
  }
- bar(u->screen,x,y+h+1,width,1,0x132b3f); /* a line under each row of text */
+ bar(u->screen,x,y+h+1,width,1,ROW_LINE); /* a line under each row of text */
  if(page==2 && (p=strstr(text,": "))){ /* label and value in two columns */
   *p=0;p+=2;
   raw_label(u->screen,n57_translate_exact(text),x+18,y+10,width*2/3,&n57_font_16,MUTED);
@@ -125,7 +125,7 @@ static void faults_page(N57Ui *u,const N57Model *m)
     w/2,230,width,&lv_font_montserrat_20,MUTED);
  if(s.total>FAULTS_VISIBLE){
   int track=FAULTS_VISIBLE*42-4,thumb=track*FAULTS_VISIBLE/(int)s.total;
-  art(bar(u->screen,w-16,126,4,track,0x172f42));
-  art(bar(u->screen,w-16,126+(track-thumb)*(int)s.top/((int)s.total-FAULTS_VISIBLE),4,thumb,0x7fd4ff));
+  art(bar(u->screen,w-16,126,4,track,SEG_OFF));
+  art(bar(u->screen,w-16,126+(track-thumb)*(int)s.top/((int)s.total-FAULTS_VISIBLE),4,thumb,LIGHT));
  }
 }

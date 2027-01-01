@@ -30,6 +30,13 @@ int n57_client_packet(N57Model *m,N57Client *c,const char *packet,size_t bytes)
   if(sscanf(packet+11,"%u %u %u %u %u %u %f %lu %u %u",&g.place,&g.gear,&g.mode,&g.sport,&g.converter,&g.has_oil,&g.oil,&stamp,&g.turbine,&g.engine)>=8 &&
      g.place<128u && g.gear<10u && g.mode<=N57_GEAR_M){g.known=1;g.stamp=(uint32_t)stamp;m->gear=g;}
  }
+ else if(!strncmp(packet,"N57/1 DYN ",10)){
+  N57Dyn d;unsigned long stamp;
+  memset(&d,0,sizeof d);
+  if(sscanf(packet+10,"%u %f %f %f %f %f %f %f %f %lu",&d.has,&d.lat,&d.lon,&d.steer,&d.brake,d.wheel,d.wheel+1,d.wheel+2,d.wheel+3,&stamp)==10 && d.has<64u){
+   d.stamp=(uint32_t)stamp;n57_dyn_take(m,&d);
+  }
+ }
  else if(sscanf(packet,"N57/1 LOGSTATE %u %u",&a,&b)==2){m->logging=a!=0;m->log_error=b!=0;}
  return 0;
 }

@@ -29,7 +29,13 @@ const N57Definition n57_definition[N57_SIGNALS] = {
  {"Corriente bateria","A",-1000,200,5000},
  {"Temperatura bateria","C",-49,150,5000}, {"Carga objetivo","V",5,30,5000},
  {"Presion aceite","bar",-1,15,5000},
- {"Par de friccion","Nm",-400,400,5000}, {"Cilindros","",0,16,60000}
+ {"Par de friccion","Nm",-400,400,5000}, {"Cilindros","",0,16,60000},
+ {"Corriente alternador","A",0,400,5000}, {"Carga alternador","%",0,100,5000},
+ {"Valvula EGR","%",-100,200,2000}, {"Valvula EGR objetivo","%",-100,200,2000},
+ {"Mariposa de admision","%",-100,200,2000}, {"Mariposa de admision objetivo","%",-100,200,2000},
+ {"Mariposas de turbulencia","%",-100,200,2000}, {"Mariposas de turbulencia objetivo","%",-100,200,2000},
+ {"Geometria turbo","%",-100,200,2000}, {"Geometria turbo objetivo","%",-100,200,2000},
+ {"Tras enfriador EGR","C",-50,1000,5000}
 };
 
 void n57_init(N57Model *m, int demo)
@@ -38,7 +44,7 @@ void n57_init(N57Model *m, int demo)
  demo=0;
 #endif
  memset(m,0,sizeof *m);
- m->available=(N57_BIT(N57_CARDS)-1u)&~N57_PETROL_MASK&~N57_EXPORT_MASK&~N57_BIT(N57_OIL_BAR); /* the demo is an N57 diesel */
+ m->available=(N57_BIT(N57_SIGNALS)-1u)&~N57_HELP_MASK&~N57_PETROL_MASK&~N57_EXPORT_MASK&~N57_BIT(N57_OIL_BAR); /* the demo is an N57 diesel */
  m->demo=demo!=0; m->power=N57_POWER_KW; m->popups=7;m->by_lever=1;
  m->favorites[0]=N57_RPM; m->favorites[1]=N57_BOOST; m->favorites[2]=N57_OIL;
  strcpy(m->status,demo?"DEMO - sin conexion al vehiculo":"ECU sin identificar");
@@ -110,6 +116,11 @@ void n57_demo(N57Model *m,uint32_t now)
  m->gear.known=m->gear.sport=m->gear.has_oil=1;m->gear.place='D';m->gear.mode=N57_GEAR_S;m->gear.gear=2u+(unsigned)(load*3.9);
  m->gear.converter=load>0.3?2u:1u;m->gear.oil=(float)(86+4*load);m->gear.stamp=now;
  m->gear.turbine=(unsigned)(780+3300*load);
+ {N57Dyn d;double a=(double)(now%12000u)/12000.0*6.2831853,v=m->place.speed_known?m->place.speed:60;
+  memset(&d,0,sizeof d);d.has=31u;d.stamp=now;d.lat=(float)(0.62*sin(a));d.lon=(float)(0.45*sin(2*a+1.9));d.steer=(float)(58*sin(a));
+  d.brake=d.lon<0?-60.0f*d.lon:0.0f;
+  for(i=0;i<4;i++)d.wheel[i]=(float)(v*(1+(i&1u?0.013:-0.013)*sin(a)));
+  n57_dyn_take(m,&d);}
  for(i=0;i<N57_SIGNALS;i++) {
   double v=0;
   switch(i) {
@@ -142,6 +153,17 @@ void n57_demo(N57Model *m,uint32_t now)
   case N57_BATT_T:v=31;break;
   case N57_CHARGE:v=14.6;break;
   case N57_OIL_BAR:v=1.8+2.6*load;break;
+  case N57_ALT_A:v=62+40*load;break;
+  case N57_ALT_LOAD:v=38+20*load;break;
+  case N57_EGR:v=26-26*load;break;
+  case N57_EGR_TARGET:v=25-25*load;break;
+  case N57_FLAP:v=94;break;
+  case N57_FLAP_TARGET:v=95;break;
+  case N57_SWIRL:v=63-60*load;break;
+  case N57_SWIRL_TARGET:v=64-60*load;break;
+  case N57_VANES:v=53+30*load;break;
+  case N57_VANES_TARGET:v=54+30*load;break;
+  case N57_EGR_T:v=128+30*load;break;
   default:if(i>=N57_CORR1 && i<=N57_CORR6)v=((int)i-22)*0.12;break;
   }
   if(N57_LIVE(i)) n57_sample(m,i,v,now,N57_DEMO);
@@ -175,16 +197,16 @@ unsigned n57_first_page(const N57Model *m)
 unsigned n57_setting_visible(const N57Model *m,unsigned index)
 {
  static const unsigned alert[]={N57_COOLANT,N57_OIL,N57_BOOST};
- if((index>=7 && index<=9) || index==11 || index==13 || index==15 || index==16)return 1;
+ if((index>=7 && index<=9) || index==11 || index==13 || index>=15)return 1;
  if(index==12)return !m->available || !!(m->available & N57_BIT(N57_REGEN));
  if(index==14)return !m->available || !!(m->available & N57_BIT(N57_OIL));
  if(index==10)return m->screens && (m->screens->pages || m->screens->lists);
  if(index==0)return !!(m->available & N57_BIT(N57_POWER));
  return index<4 || (index<7 && (m->available & N57_BIT(alert[index-4])));
 }
-const unsigned char n57_settings_group[N57_SETTINGS_SECTIONS]={5,3,3,3,3};
+const unsigned char n57_settings_group[N57_SETTINGS_SECTIONS]={6,3,3,3,3};
 const unsigned char n57_settings_order[N57_SETTINGS_ITEMS]={
- 0,15,8,16,11, /* display: power, units, layout, Sport by the lever, language */
+ 0,15,8,17,16,11, /* display: power, units, layout, colours, Sport by the lever, language */
  12,14,13, /* pop-ups: filter, warm oil, too hot */
  4,5,6,    /* warning limits: coolant, oil, boost */
  1,2,3,    /* logging: CSV, export, peaks */
@@ -219,7 +241,7 @@ void n57_available(N57Model *m,N57Mask mask)
  if(HAS(N57_MAP) && HAS(N57_BARO))mask|=N57_BIT(N57_BOOST);
  if(HAS(N57_RPM) && HAS(N57_TORQUE))mask|=N57_BIT(N57_POWER);
  if(m->available==mask)return;
- m->dpf_at=m->dpf_history=0;m->view_at=0;
+ m->dpf_at=m->dpf_view=0;m->view_at=0;
  m->available=mask;m->history_count=m->history_head=m->detail=0;
  if(!n57_visible(m,m->page) || (mask && m->moved)){
   m->page=mask?n57_first_page(m):N57_SETTINGS;m->moved=!mask;m->selected=0;
@@ -273,6 +295,30 @@ static int editor_key(N57Model *m,unsigned key,unsigned steps)
  }
  return N57_CMD_NONE;
 }
+unsigned n57_dpf_buttons(const N57Model *m,unsigned views[2])
+{
+ unsigned n=0;
+ if(m->available&N57_BIT(N57_REGEN))views[n++]=N57_DPF_HISTORY;
+ if(m->available&N57_BIT(N57_EGR))views[n++]=N57_DPF_AIR;
+ return n;
+}
+int n57_red(const N57Model *m){return m->colours==N57_COLOURS_RED || (m->colours==N57_COLOURS_AUTO && m->layout==N57_SPORT);}
+int n57_dyn_fresh(const N57Model *m,unsigned what,uint32_t now){return (m->dyn.has&what) && (uint32_t)(now-m->dyn.stamp)<N57_DYN_MS;}
+/* A value counts as the highest once two in a row reached it: a pothole does not. */
+void n57_dyn_take(N57Model *m,const N57Dyn *d)
+{
+ const N57Dyn *was=&m->dyn;unsigned i,both=was->has&d->has;float now[N57_TOPS],old[N57_TOPS];const N57Dyn *of[2];float *out[2];
+ of[0]=d;of[1]=was;out[0]=now;out[1]=old;
+ for(i=0;i<2;i++){
+  float lat=both&N57_DYN_LAT?of[i]->lat:0,lon=both&N57_DYN_LON?of[i]->lon:0;
+  out[i][N57_TOP_ALL]=(float)sqrt((double)(lat*lat+lon*lon));out[i][N57_TOP_BRAKE]=-lon;out[i][N57_TOP_ACCEL]=lon;
+  out[i][N57_TOP_LEFT]=lat;out[i][N57_TOP_RIGHT]=-lat;
+ }
+ if((uint32_t)(d->stamp-was->stamp)<N57_DYN_MS)for(i=0;i<N57_TOPS;i++){
+  float v=now[i]<old[i]?now[i]:old[i];if(v>m->g_top[i])m->g_top[i]=v;
+ }
+ m->dyn=*d;
+}
 unsigned n57_tests(const N57Model *m,unsigned views[4])
 {
  unsigned n=0;
@@ -313,25 +359,27 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
  m->moved=0;
  if(m->edit)return editor_key(m,key,steps);
  if(key!=8)m->times_armed=0;
- if(m->dpf_history){
-  if(m->page!=N57_DPF)m->dpf_history=0;
-  else if(key==2 || key==8){m->dpf_history=0;return N57_CMD_NONE;}
+ if(m->dpf_view){
+  if(m->page!=N57_DPF)m->dpf_view=0;
+  else if(key==2 || key==8){m->dpf_view=0;return N57_CMD_NONE;}
   else if(key==9 || key==10)return N57_CMD_NONE;
-  else m->dpf_history=0; /* changing tab also leaves it */
+  else m->dpf_view=0; /* changing tab also leaves it */
  }
  if(m->view_at){
   if(m->page!=N57_ENGINE)m->view_at=0;
   else if(key==2 || (key>=8 && key<=14))return view_key(m,key,steps);
  }
  if(m->page==N57_CHARTS && !m->detail && !user_page(m,m->page) && (key==9 || key==10))return N57_CMD_NONE; /* one button */
- if(m->page==N57_DPF && !m->detail && (m->available&N57_BIT(N57_REGEN)) && !user_page(m,m->page) && (key==8 || key==9 || key==10)){
-  unsigned list[N57_PAGE_SLOTS],all=n57_page_signals(m,N57_DPF,list),ids[N57_PAGE_SLOTS],i,n=0;
-  for(i=0;i<all;i++)if(m->available>>list[i]&1u)ids[n++]=list[i];
-  if(m->dpf_at>n)m->dpf_at=0;
-  if(key!=8){while(steps--)m->dpf_at=(m->dpf_at+(key==10?1u:n))%(n+1u);}
-  else if(!m->dpf_at)m->dpf_history=1;
-  else {m->selected=ids[m->dpf_at-1u];m->detail=1;}
-  return N57_CMD_NONE;
+ if(m->page==N57_DPF && !m->detail && !user_page(m,m->page) && (key==8 || key==9 || key==10)){
+  unsigned list[N57_PAGE_SLOTS],all=n57_page_signals(m,N57_DPF,list),ids[N57_PAGE_SLOTS],views[2],b=n57_dpf_buttons(m,views),i,n=0;
+  if(b){ /* the buttons, then the values */
+   for(i=0;i<all;i++)if(m->available>>list[i]&1u)ids[n++]=list[i];
+   if(m->dpf_at>=n+b)m->dpf_at=0;
+   if(key!=8){while(steps--)m->dpf_at=(m->dpf_at+(key==10?1u:n+b-1u))%(n+b);}
+   else if(m->dpf_at<b)m->dpf_view=views[m->dpf_at];
+   else {m->selected=ids[m->dpf_at-b];m->detail=1;}
+   return N57_CMD_NONE;
+  }
  }
  /* Edit and Tests stand side by side: right and left go from one to the other, and only then to the next tab. */
  if(m->page==N57_ENGINE && !m->detail && ((key==12 && !m->mon_at) || (key==11 && m->mon_at==1))){m->mon_at=key==12;m->edit_serial++;return N57_CMD_NONE;}
@@ -360,7 +408,8 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
    else if(m->selected==9)return N57_CMD_IMPORT;
    else if(m->selected==10)return N57_CMD_STOCK;
    else if(m->selected==11){m->lang_choice=(m->lang_choice+1u)%6u;return N57_CMD_LANGUAGE;}
-   else if(m->selected==3){memset(m->peak_valid,0,sizeof m->peak_valid);memset(&m->book,0,sizeof m->book);}
+   else if(m->selected==3){memset(m->peak_valid,0,sizeof m->peak_valid);memset(&m->book,0,sizeof m->book);memset(m->g_top,0,sizeof m->g_top);}
+   else if(m->selected==17)m->colours=(m->colours+1u)%N57_COLOURS;
    else if(m->selected>=12)m->popups^=1u<<(m->selected-12u);
    return N57_CMD_NONE;
   }
@@ -531,7 +580,7 @@ unsigned n57_page_signals(const N57Model *m,unsigned page,unsigned ids[N57_PAGE_
 {
  static const unsigned engine[]={N57_MAP,N57_BOOST_TARGET,N57_OIL_BAR,N57_RAIL,N57_RAIL_TARGET,N57_IAT,N57_MAF,N57_INJECTION,N57_PEDAL,
   N57_CORR1,N57_CORR2,N57_CORR3,N57_CORR4,N57_CORR5,N57_CORR6,
-  N57_BATTERY,N57_BATT_A,N57_BATT_T,N57_CHARGE};
+  N57_BATTERY,N57_BATT_A,N57_BATT_T,N57_CHARGE,N57_ALT_A};
  static const unsigned dpf[]={N57_REGEN,N57_SOOT,N57_ASH,N57_DPF_DIFF,N57_EGT,N57_EGT_DPF,N57_REGEN_DISTANCE,
   N57_IGNITION,N57_LAMBDA1,N57_LAMBDA2,N57_THROTTLE,N57_WASTEGATE,N57_FUEL_LOW};
  const unsigned *list;unsigned i,count;const N57UserPage *p=user_page(m,page);
@@ -574,6 +623,9 @@ N57Mask n57_needed(const N57Model *m)
   for(i=0;i<6;i++)if(o.box[i]<N57_SIGNALS)NEED(o.box[i]);
   for(i=0;i<4;i++)if(o.corner[i]<N57_SIGNALS)NEED(o.corner[i]);
  }
+ else if(m->page==N57_DPF && m->dpf_view==N57_DPF_AIR)
+  mask=N57_AIR_MASK|N57_BIT(N57_MAF)|N57_BIT(N57_BOOST)|N57_BIT(N57_BOOST_TARGET)|N57_BIT(N57_EGT)|N57_BIT(N57_IAT)|N57_BIT(N57_COOLANT);
+ else if(m->page==N57_DRIVE && m->layout==N57_GFORCE)NEED(N57_RPM);
  else for(i=0;i<count;i++)if(ids[i]<N57_SIGNALS)NEED(ids[i]);
  if(m->page==N57_DRIVE){NEED(N57_COOLANT);NEED(N57_OIL);NEED(N57_BATTERY);NEED(N57_REGEN);NEED(N57_RPM); /* its warnings */
   if(m->layout==N57_GSERIES || m->layout==N57_SPORT)NEED(N57_OIL_BAR);}

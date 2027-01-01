@@ -1,6 +1,17 @@
 /* Display only. Preserve wire values, numeric fields, units and unknown PRG text. */
 #include <string.h>
 static const struct {const char *es,*en;} translations[]={
+    {"Mariposas de turbulencia objetivo","Swirl flaps target"},
+    {"Mariposas de turbulencia","Swirl flaps"},
+    {"Mariposa de admision objetivo","Intake throttle target"},
+    {"Mariposa de admision","Intake throttle"},
+    {"Geometria turbo objetivo","Turbo vanes target"},
+    {"Geometria turbo","Turbo vanes"},
+    {"Valvula EGR objetivo","EGR valve target"},
+    {"Valvula EGR","EGR valve"},
+    {"Tras enfriador EGR","After EGR cooler"},
+    {"Corriente alternador","Alternator current"},
+    {"Carga alternador","Alternator load"},
     {"Volver a las pantallas de serie","Back to the standard screens"},
     {"mg/ciclo","mg/cycle"},
     {"Temperatura bateria","Battery temperature"},

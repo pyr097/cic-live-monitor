@@ -60,6 +60,8 @@ overlap. A page takes up to 12.
 `rpm` `coolant` `oil` `map` `baro` `torque` `boost_target` `rail` `rail_target` `iat` `maf` `injection` `egt` `egt_dpf`
 `dpf_diff` `soot` `ash` `regen` `regen_distance` `pedal` `corr1` to `corr6` `ignition` `lambda1` `lambda2` `throttle`
 `wastegate` `fuel_low` `boost` `power` `battery` `battery_current` `battery_temp` `charge_target` `oil_pressure`
+`alternator_current` `alternator_load` `egr` `egr_target` `egr_temp` `intake_flap` `intake_flap_target` `swirl` `swirl_target`
+`turbo_vanes` `turbo_vanes_target`
 
 Not every engine gives all of them: the editor shows those of the engine you choose.
 

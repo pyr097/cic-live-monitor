@@ -2,10 +2,10 @@
  * tyres, or something of the engine). RPM and speed stand at the top right. Included by ui.c. */
 #include "car_art.h"
 static uint8_t car_pixels[1024+CAR_LARGE_W*CAR_LARGE_H];static lv_img_dsc_t car_image;
-enum { CAR_WARM, CAR_COLD, CAR_HOT, CAR_CLEAN }; /* the sets of colours of car_art.h */
+enum { CAR_WARM, CAR_COLD, CAR_HOT, CAR_CLEAN }; /* the sets of colours of car_art.h; the same again in red */
 static void car_draw(int large,unsigned kind)
 {
- const uint32_t *color=large?car_large_color[kind]:car_small_color[kind];
+ const uint32_t *color=large?car_large_color[kind+(IS_RED?4u:0u)]:car_small_color[kind+(IS_RED?4u:0u)];
  const unsigned char *run=large?car_large:car_small;uint8_t *out=car_pixels;
  unsigned colors=large?CAR_LARGE_COLORS:CAR_SMALL_COLORS,runs=large?sizeof car_large:sizeof car_small,i,n;
  memset(car_pixels,0,1024);

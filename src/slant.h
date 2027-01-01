@@ -11,7 +11,7 @@
 #define SLANT_ALL (SLANT_H+2*SLANT_TOP)
 static lv_color_t slant_pixels[4][SLANT_W*SLANT_ALL]; /* red empty, red full, blue empty, blue full */
 static lv_img_dsc_t slant_image[4];
-static int slant_done[2];  /* bar width each pair was painted for */
+static int slant_done[2];  /* bar width each pair was painted for; negative: in the red colours */
 
 static float slant_edge(float d){return d<=-0.5f?0.0f:(d>=0.5f?1.0f:d+0.5f);}
 static void slant_mix(float c[3],unsigned rgb,float a)
@@ -28,11 +28,11 @@ static float slant_in(float x,float y,float a,float b,float y0,float y1)
 static void slant_paint(int blue,int bw)
 {
  int k,x,y,w=SLANT_WIDTH(bw);float b=(float)SLANT_LEFT(bw),e=b+(float)bw,out=e+10.0f,y0=SLANT_TOP,y1=SLANT_TOP+SLANT_H,foot=bw>50?34.0f:20.0f;
- if(slant_done[blue]==bw)return;
+ if(slant_done[blue]==(IS_RED?-bw:bw))return;
  for(k=0;k<2;k++){
   lv_color_t *p=slant_pixels[blue*2+k];lv_img_dsc_t *d=&slant_image[blue*2+k];
   for(y=0;y<SLANT_ALL;y++)for(x=0;x<w;x++){
-   float c[3]={(BG>>16)&255,(BG>>8)&255,BG&255},f[3],px=(float)x+0.5f,py=(float)y+0.5f,up=(y1-py)/(float)SLANT_H,a;
+   float c[3]={(float)((BG>>16)&255),(float)((BG>>8)&255),(float)(BG&255)},f[3],px=(float)x+0.5f,py=(float)y+0.5f,up=(y1-py)/(float)SLANT_H,a;
    unsigned line=blue?COLD:0xff7a68;
    a=slant_in(px,py,b,e,y0,y1);
    if(a>0.0f){
@@ -52,7 +52,7 @@ static void slant_paint(int blue,int bw)
   d->header.always_zero=0;d->header.cf=bw<=50?LV_IMG_CF_TRUE_COLOR_CHROMA_KEYED:LV_IMG_CF_TRUE_COLOR; /* narrow ones overlap: see through */d->header.w=(uint32_t)w;d->header.h=SLANT_ALL;
   d->data_size=(uint32_t)(w*SLANT_ALL)*sizeof *p;d->data=(const uint8_t *)p;
  }
- slant_done[blue]=bw;
+ slant_done[blue]=IS_RED?-bw:bw;
 }
 static void slant_part(lv_draw_ctx_t *ctx,const lv_area_t *box,int y1,int y2,const lv_img_dsc_t *image)
 {

@@ -32,7 +32,8 @@ static void notice_update(N57Ui *u,const N57Model *m)
  }
  if(size.x>most)size.x=(lv_coord_t)most;
  u->notice=panel(u->screen,24,6,size.x+40,34);
+ if(IS_RED && color==TOO_HOT){lv_obj_set_style_bg_color(u->notice,lv_color_hex(0xd81e1e),0);rest=1;} /* red on red would not stand out */
  lv_obj_set_style_border_color(u->notice,lv_color_hex(color),0);
  o=bar(u->notice,0,0,6,32,color);lv_obj_set_style_radius(o,0,0);
- raw_label(u->notice,b,22,(32-font[f]->line_height)/2+1,size.x+2,font[f],color);
+ raw_label(u->notice,b,22,(32-font[f]->line_height)/2+1,size.x+2,font[f],rest?0xffffff:color);
 }

@@ -59,7 +59,7 @@ static const CfwApp *a;static char asked[N57_WIRE_MAX];
 static void run(unsigned ms)
 {
  char p[N57_WIRE_MAX];
- while(ms>=20){now+=20;ms-=20;a->tick(20);while(n57_link_recv(N57_TO_COLLECTOR,p))if(strcmp(p,"N57/1 TYRES") && strncmp(p,"N57/1 GEARBOX",13))strcpy(asked,p);}
+ while(ms>=20){now+=20;ms-=20;a->tick(20);while(n57_link_recv(N57_TO_COLLECTOR,p))if(strcmp(p,"N57/1 TYRES") && strcmp(p,"N57/1 DYNAMICS") && strncmp(p,"N57/1 GEARBOX",13))strcpy(asked,p);}
 }
 static void end_job(void){assert(!n57_collect_wanted());done(0);}
 static int press(unsigned k){CicFwKeyEventV1 e;e.struct_size=sizeof e;e.key=k;e.steps=1;e.pressed=1;return a->key(&e);}
@@ -126,18 +126,18 @@ int main(void)
   DRIVE();assert(!seen.timer->run[0].count && seen.timer->state==N57_TIMER_NO_SPEED && seen.place.speed_known);
   for(k=0;k<N57_LAYOUTS;k++){
    while(n57_link_recv(N57_TO_COLLECTOR,p)){}
-   now+=400;a->tick(20);for(tyres=0;n57_link_recv(N57_TO_COLLECTOR,p);)tyres|=!strcmp(p,"N57/1 TYRES");
+   now+=400;a->tick(20);for(tyres=0;n57_link_recv(N57_TO_COLLECTOR,p);)tyres|=!strcmp(p,seen.layout==N57_GFORCE?"N57/1 DYNAMICS":"N57/1 TYRES");
    assert(tyres);press(10);run(40);
   }
   press(12);run(40);assert(seen.page==N57_ENGINE);while(n57_link_recv(N57_TO_COLLECTOR,p)){}
-  now+=400;a->tick(20);while(n57_link_recv(N57_TO_COLLECTOR,p))assert(strcmp(p,"N57/1 TYRES") && strncmp(p,"N57/1 GEARBOX",13));
+  now+=400;a->tick(20);while(n57_link_recv(N57_TO_COLLECTOR,p))assert(strcmp(p,"N57/1 TYRES") && strcmp(p,"N57/1 DYNAMICS") && strncmp(p,"N57/1 GEARBOX",13));
   /* The lever: D/S brings the Sport layout, D the one before; only on the Live tab, and never into the settings file. */
   {char gear[N57_WIRE_MAX];
 #define LEVER(sport) do{sprintf(gear,"N57/1 GEAR 68 3 %u %u 2 1 88.0 %lu",sport?2u:1u,sport,(unsigned long)now);n57_link_send(N57_TO_VIEW,gear);run(40);}while(0)
    LEVER(1u);assert(seen.layout==0);press(11);run(40);assert(seen.page==N57_DRIVE);LEVER(1u);assert(seen.layout==N57_SPORT && seen.gear.gear==3);
    {n=saves;press(12);run(40);assert(saves==n);press(11);run(40);assert(saves==n);}
    LEVER(0u);assert(seen.layout==0);
-   LEVER(1u);press(10);run(40);assert(seen.layout==0 && strstr(settings,"layout 0"));LEVER(0u);assert(seen.layout==0);
+   LEVER(1u);press(10);run(40);assert(seen.layout==N57_GFORCE && strstr(settings,"layout 7"));press(10);run(40);assert(seen.layout==0 && strstr(settings,"layout 0"));LEVER(0u);assert(seen.layout==0);
    press(12);run(40);assert(seen.page==N57_ENGINE);while(n57_link_recv(N57_TO_COLLECTOR,p)){}}
   press(10);press(8);press(8);run(40);assert(seen.view_at==N57_VIEW_TIMES);
   DRIVE();assert(seen.timer->run[0].count==1);n=(unsigned)(seen.timer->run[0].best[0]*10+.5f);assert(n>=45 && n<=55);

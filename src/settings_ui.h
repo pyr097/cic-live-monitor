@@ -37,7 +37,7 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
   *name=say(m,"Layout","Presentacion");
   switch(n57_chosen_layout(m)%N57_LAYOUTS){
   case 0:return say(m,"Gauges","Relojes");case 1:return say(m,"Digital","Digital");case 2:return say(m,"Bars","Barras");
-  case N57_GSERIES:return "G series";case N57_SPORT:return "Sport";
+  case N57_GSERIES:return "G series";case N57_SPORT:return "Sport";case N57_GFORCE:return say(m,"G-force","Fuerza G");
   default:return say(m,"Overview","Resumen");}
  case 9:*name=say(m,"Import screens from USB","Importar pantallas del USB");return m->screens_note[0]?m->screens_note:NULL;
  case 10:*name=say(m,"Back to the standard screens","Volver a las pantallas de serie");return NULL;
@@ -46,6 +46,7 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
  case 13:*name=say(m,"Coolant or oil too hot","Refrigerante o aceite muy caliente");*on=!!(m->popups&N57_POP_WARN);return NULL;
  case 14:*name=say(m,"Engine oil warm","Aceite del motor caliente");*on=!!(m->popups&N57_POP_WARM);return NULL;
  case 16:*name=say(m,"Sport layout in D/S","Vista Sport en D/S");*on=!!m->by_lever;return NULL;
+ case 17:*name=say(m,"Colours","Colores");return m->colours==N57_COLOURS_RED?say(m,"Red","Rojo"):m->colours==N57_COLOURS_BLUE?say(m,"Blue","Azul"):say(m,"Auto: red with Sport","Auto: rojo con Sport");
  default:*name=say(m,"Units","Unidades");
   return m->units==N57_UNITS_US?"\xc2\xb0""F, psi, mi":m->units==N57_UNITS_METRIC?"\xc2\xb0""C, bar, km":say(m,"As set in the car","Las del coche");
  }
@@ -67,7 +68,7 @@ static void settings_page(N57Ui *u,const N57Model *m,int top,int bottom)
  first=n>N57_SETTINGS_ROWS && at>=N57_SETTINGS_ROWS?at-N57_SETTINGS_ROWS+1u:0u;
  if(n>N57_SETTINGS_ROWS){ /* where in the list the window is */
   int high=(int)N57_SETTINGS_ROWS*row-3,thumb=high*(int)N57_SETTINGS_ROWS/(int)n;
-  bar(bar(u->screen,w-16,top,5,high,EDGE),0,(high-thumb)*(int)first/(int)(n-N57_SETTINGS_ROWS),5,thumb,0x7fd4ff);
+  bar(bar(u->screen,w-16,top,5,high,EDGE),0,(high-thumb)*(int)first/(int)(n-N57_SETTINGS_ROWS),5,thumb,LIGHT);
  }
  for(k=first;k<n && k<first+N57_SETTINGS_ROWS;k++){
   int y=top+(int)(k-first)*row,on,mid=(row-3-22)/2;const char *name,*value;char b[128];lv_obj_t *p,*o;

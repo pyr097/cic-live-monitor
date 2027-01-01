@@ -3,6 +3,7 @@
 #include "n57/ui.h"
 #include "n57/check.h"
 #include "n57/watch.h"
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -31,23 +32,32 @@ static unsigned spanish;
 #endif
 /* Racing: carbon black, white figures, red highlights. Flat fills only: gradients are
    recomputed for every repainted line on the CIC CPU. */
-#define BG 0x071119
-#define BG2 0x0c1c2b
-#define PANEL 0x0e2233
-#define PANEL2 0x0a1824
-#define EDGE 0x1d4a66
-#define LINE 0x2a5470
+/* Two sets of colours: the usual blue one, and the red one of the Sport layout (Settings > Colours). */
+typedef struct {unsigned bg,bg2,panel,panel2,edge,line,seg_off,text,muted,red,select,caption,light,row,track,pipe;} Palette;
+static const Palette palettes[2]={
+ {0x071119,0x0c1c2b,0x0e2233,0x0a1824,0x1d4a66,0x2a5470,0x172f42,0xeafaff,0x8fb4c8,0xff5a3c,0x14384f,0x5fc8f5,0x7fd4ff,0x132b3f,0x102636,0x2f86b5},
+ {0x050304,0x070302,0x0b0504,0x070302,0x5a150d,0x5a150d,0x241412,0xfff4f0,0xb98a84,0xff3a18,0x3a0d0a,0xff5a48,0xff7a5c,0x2c120e,0x2e0f0b,0xff5a48}};
+static const Palette *pal=palettes;
+#define IS_RED (pal!=palettes)
+#define BG (pal->bg)
+#define BG2 (pal->bg2)
+#define PANEL (pal->panel)
+#define PANEL2 (pal->panel2)
+#define EDGE (pal->edge)
+#define LINE (pal->line)
+#define SEG_OFF (pal->seg_off)
+#define TEXT (pal->text)
+#define MUTED (pal->muted)
+#define RED (pal->red)
+#define SELECT (pal->select)
+#define CAPTION (pal->caption)
+#define LIGHT (pal->light) /* the border of what is chosen */
+#define ROW_LINE (pal->row)
+/* The same in both. */
 #define HOT 0xff2a2a
-#define SEG_OFF 0x172f42
-#define TEXT 0xeafaff
-#define MUTED 0x8fb4c8
 #define AMBER 0xc0453a
 #define CYAN 0x8a2219
 #define GREEN 0x8a2219
-#define RED 0xff5a3c
-#define SELECT 0x14384f
-/* The Sport displays look, shared by every page. */
-#define CAPTION 0x5fc8f5
 #define ACCENT 0xc0453a
 #define NEEDLE 0xfff3ea
 #define TICK 0xff9a8a
@@ -55,6 +65,8 @@ static unsigned spanish;
 #define RUN_BEST 0xffc04d
 #define COLD 0x3da5ff /* coolant and oil that are not warm yet */
 #define TOO_HOT 0xff4040
+/* The three lines of a chart. */
+static unsigned chart_color(unsigned i){return i==0?RED:i==1?(IS_RED?RUN_BEST:CAPTION):TEXT;}
 static const char *pages[]={"Conduccion","Motor","DPF","Graficas","Ajustes"};
 /* Petrol engines have no particulate filter: the DPF slot shows mixture, ignition and boost control. */
 static const char *page_name(const N57Model *m,unsigned i)
@@ -166,6 +178,10 @@ static void fit_caption(lv_obj_t *o)
   {"Powietrze","Pow."},{"Prąd akumulatora","Prąd akum."},{"Temperatura akumulatora","Temp. akum."},{"Temperatura płynu","Temp. płynu"},
   {"Różnica ciśnień DPF","Różnica DPF"},{"Przepustnica","Przep."},{"Kąt zapłonu","Zapłon"},{"Ciśnienie atmosferyczne","Atmosfera"},
   {"Atmosfera","Atmosf."},{"Ciśnienie szyny","Szyna"},{"Moc szacowana","Moc"},{"Regeneracja","Regen."},
+  {"Давление тормозов","Тормоза"},{"После охладителя EGR","После EGR"},{"Вихревые заслонки","Вихрь"},{"Drosselklappe","Drossel"},{"Drallklappen","Drall"},
+  {"Volets de turbulence","Turbulence"},{"Farfalle turbolenza","Turbolenza"},{"Wervelkleppen","Wervel"},{"Borboletas admissão","Turbulência"},{"Klapy wirowe","Klapy"},
+  {"Mariposas de turbulencia","Turbulencia"},{"Turbulencia","Turbul."},{"Caudal aire","Caudal"},{"Portata aria","Portata"},{"Turbulência","Turbul."},{"Turbulence","Turbul."},{"Turbolenza","Turbol."},{"Apres refroid. EGR","Apres EGR"},{"Dopo radiatore EGR","Dopo EGR"},{"Após radiador EGR","Após EGR"},{"Za chłodnicą EGR","Za EGR"},
+  {"Ciśnienie hamulców","Hamulce"},{"Pressão de travagem","Travagem"},{"Przepustnica","Przep."},
   {"Od regeneracji","Od reg."},{"Przeciwciśnienie DPF na jałowym","Przeciwciśnienie DPF"},{"Niskie ciśnienie paliwa","Paliwo NC"},{"Мощность","Мощн."}};
  unsigned i;char text[64],big[96];const char *now=lv_label_get_text(o);
  if(!too_wide(o,now))return;
@@ -261,9 +277,9 @@ static void bar_card(N57Ui *u,const N57Model *m,unsigned id,int x,int y,int w,in
 typedef struct {int min,max,edge[2];unsigned zone[3];float scale;} Dial;
 static void dial_scale(const N57Model *m,unsigned id,Dial *d)
 {
- static const Dial boost={0,300,{180,255},{CYAN,AMBER,RED},100.0f};
- static const Dial boost_psi={0,40,{26,37},{CYAN,AMBER,RED},1.0f},boost_kpa={0,320,{180,255},{CYAN,AMBER,RED},1.0f};
- static const Dial temperature={40,140,{70,120},{CYAN,GREEN,RED},1.0f},fahrenheit={120,280,{158,248},{CYAN,GREEN,RED},1.0f};
+ const Dial boost={0,300,{180,255},{CYAN,AMBER,RED},100.0f};
+ const Dial boost_psi={0,40,{26,37},{CYAN,AMBER,RED},1.0f},boost_kpa={0,320,{180,255},{CYAN,AMBER,RED},1.0f};
+ const Dial temperature={40,140,{70,120},{CYAN,GREEN,RED},1.0f},fahrenheit={120,280,{158,248},{CYAN,GREEN,RED},1.0f};
  const char *unit=n57_display_unit(m,id);
  if(id==N57_RPM){
   d->min=0;d->max=n57_top_rpm(m,1);
@@ -405,11 +421,10 @@ static unsigned temperature_color(const N57Ui *u,const N57Model *m,unsigned id,u
  return n57_cold(m,id,now)?COLD:0;
 }
 /* The largest font up to the given one that fits. Unchanged: no repaint, no refit. */
-static void put_value(lv_obj_t *o,const lv_font_t *font,const char *b)
+static void put_raw(lv_obj_t *o,const lv_font_t *font,const char *b)
 {
  static const lv_font_t *const smaller[]={&lv_font_montserrat_40,&lv_font_montserrat_28,&lv_font_montserrat_20,&lv_font_montserrat_14};
  lv_point_t size;unsigned f;int most=(int)(intptr_t)lv_obj_get_user_data(o); /* the room there is */
- b=tr(b);
  if(!strcmp(lv_label_get_text(o),b))return;
  if(!most){most=lv_obj_get_style_width(o,0);lv_obj_set_user_data(o,(void *)(intptr_t)most);}
  lv_label_set_text(o,b);
@@ -425,6 +440,7 @@ static void put_value(lv_obj_t *o,const lv_font_t *font,const char *b)
   if(wide!=(int)lv_obj_get_style_width(o,0))lv_obj_set_width(o,(lv_coord_t)wide);
  }
 }
+static void put_value(lv_obj_t *o,const lv_font_t *font,const char *b){put_raw(o,font,tr(b));}
 #define PAGE_TOP 8              /* above it nothing, below it the tabs */
 #define PAGE_BOTTOM(height) ((height)-50)
 #include "screens_ui.h"
@@ -444,6 +460,8 @@ static void frame(N57Ui *u,const N57Model *m,const char *title)
 #include "tests_ui.h"
 #include "gearbox_ui.h"
 #include "overview_ui.h"
+#include "force_ui.h"
+#include "air_ui.h"
 #include "settings_ui.h"
 /* The largest size at which every tab of the bottom bar fits, so that all of them look the same. */
 static const lv_font_t *tab_font(const N57Model *m,const unsigned *order,unsigned count,int wide)
@@ -472,9 +490,10 @@ static void build_page(N57Ui *u,const N57Model *m,uint32_t now)
  u->speed=u->run_time=u->run_unit=u->run_speed=u->run_bar=u->run_every=u->run_note[0]=u->run_note[1]=NULL;
  u->overview=u->tails=0;u->notice=NULL;u->noticed=0;memset(u->drawn,0,sizeof u->drawn);memset(u->tyre,0,sizeof u->tyre);u->puff[0]=NULL;
  u->cornered=0;u->sport=u->slants=u->wings=u->pairs=u->marks[0]=u->marks[1]=0;u->dial_top[0]=u->dial_top[1]=NULL;u->dial_at[0]=u->dial_at[1]=u->dial_peak[0]=u->dial_peak[1]=-1;
+ memset(&u->force,0,sizeof u->force);memset(u->flow,0,sizeof u->flow);u->air=0;
  memset(u->box_bar,0,sizeof u->box_bar);memset(u->box_time,0,sizeof u->box_time);
  u->gear_label=u->gear_mode=u->gear_oil=u->box=u->lamp=u->sweep=NULL;
- skin=&skins[m->page==N57_DRIVE && m->layout==N57_SPORT];
+ skin=&skins[IS_RED];
  {lv_color_t back=lv_color_hex(skin->bg);if(lv_obj_get_style_bg_color(u->screen,0).full!=back.full)lv_obj_set_style_bg_color(u->screen,back,0);}
 u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
  memset(u->series,0,sizeof u->series);u->chart=NULL;u->fps=NULL;u->detail=NULL;u->page=m->page;u->detail_id=m->detail;
@@ -494,12 +513,12 @@ u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
  }
 
  /* The user's own pages keep their whole grid; the Sport dials and Faults draw their own header. */
- if(m->page<N57_PAGES && m->page!=N57_FAULTS && !(m->page==N57_DRIVE && (m->layout==2 || m->layout>=N57_GSERIES || (m->layout==0 &&
+ if(m->page<N57_PAGES && m->page!=N57_FAULTS && !(m->page==N57_DRIVE && (m->layout==2 || (m->layout>=N57_GSERIES && m->layout!=N57_GFORCE) || (m->layout==0 &&
     (m->available&(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))==(N57_BIT(N57_POWER)|N57_BIT(N57_TORQUE)))))){
   static const char *const view[][2]={{NULL,NULL},{"Engine check","Revisar motor"},{"Pull recorder","Registro a fondo"},{"Acceleration","Aceleracion"},{"Tests","Pruebas"},{"Gearbox","Caja de cambios"}};
-  if(m->page==N57_DRIVE && m->layout==N57_OVERVIEW){} /* its own header */
+  if(m->page==N57_DRIVE && (m->layout==N57_OVERVIEW || m->layout==N57_GFORCE)){} /* its own header */
   else if(m->view_at==N57_VIEW_TIMES)fit_caption(label(u->screen,m->spanish?view[3][1]:view[3][0],24,10,w>=1100?180:162,&lv_font_montserrat_20,CAPTION));
-  else frame(u,m,m->page==N57_DRIVE?NULL:m->view_at?view[m->view_at][m->spanish!=0]:page_name(m,m->page));
+  else frame(u,m,m->page==N57_DRIVE?NULL:m->page==N57_DPF && m->dpf_view==N57_DPF_AIR?say(m,"Intake and EGR","Admision y EGR"):m->view_at?view[m->view_at][m->spanish!=0]:page_name(m,m->page));
   top=48;
  }
  if(m->page>=N57_PAGES)user_build(u,m);
@@ -507,6 +526,7 @@ u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
  else if(m->page==N57_DRIVE){
   unsigned ids[N57_DRIVE_SLOTS],count=n57_drive_signals(m,ids);
   if(m->layout==N57_OVERVIEW)overview_page(u,m,now,top,bottom);
+  else if(m->layout==N57_GFORCE)force_page(u,m,now,top,bottom);
   else if(count)drive_layout(u,m,ids,count,top,bottom,now);
  }else if(m->page==N57_ENGINE && m->view_at){
   if(m->view_at==N57_VIEW_CHECK)check_page(u,m,top,bottom);
@@ -516,7 +536,9 @@ u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
   else tests_page(u,m,top,bottom);
  }else if(m->page==N57_ENGINE && !m->detail){
   if(m->edit)monitor_editor(u,m,top,bottom);else monitor_cards(u,m,top,bottom);
- }else if(m->page==N57_DPF && m->dpf_history){
+ }else if(m->page==N57_DPF && m->dpf_view==N57_DPF_AIR){
+  air_page(u,m,top,bottom);
+ }else if(m->page==N57_DPF && m->dpf_view){
   history_page(u,m,top,bottom);
  }else if(m->page<=N57_DPF){
   static const unsigned engine[]={N57_MAP,N57_BOOST_TARGET,N57_RAIL,N57_RAIL_TARGET,N57_IAT,N57_MAF,N57_INJECTION,N57_PEDAL,N57_CORR1,N57_CORR2,N57_CORR3,N57_CORR4,N57_CORR5,N57_CORR6};
@@ -527,22 +549,24 @@ u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
   for(i=0;i<n && count<14u;i++)if(m->available>>list[i]&1u)ids[count++]=list[i];
   if(!count)return;
   {
+   unsigned views[2],buttons=m->page==N57_DPF?n57_dpf_buttons(m,views):0;int x=150;
    unsigned cols=count<=6?3u:(w>=1100?5u:4u),rows=(count+cols-1)/cols;
    int ch=(bottom-top)/(int)rows;
    for(i=0;i<count;i++){
     unsigned left=count-(i/cols)*cols;
     int cw=(w-40)/(int)(left<cols?left:cols);
     card(u,ids[i],24+(int)(i%cols)*cw,top+(int)(i/cols)*ch,cw-8,ch-8);
-    if(m->page==N57_DPF && (m->available&N57_BIT(N57_REGEN)) && m->dpf_at==i+1){
+    if(buttons && m->dpf_at==i+buttons){
      lv_obj_t *p=lv_obj_get_child(u->screen,-1);
-     lv_obj_set_style_bg_color(p,lv_color_hex(SELECT),0);lv_obj_set_style_border_color(p,lv_color_hex(0x7fd4ff),0);
+     lv_obj_set_style_bg_color(p,lv_color_hex(SELECT),0);lv_obj_set_style_border_color(p,lv_color_hex(LIGHT),0);
     }
    }
-   if(m->page==N57_DPF && (m->available&N57_BIT(N57_REGEN)))
-    monitor_chip(u,m->spanish?"Historial":"History",150,m->dpf_at==0);
+   for(i=0;i<buttons;i++){
+    int wide=views[i]==N57_DPF_AIR?170:104;
+    wide_chip(u,views[i]==N57_DPF_AIR?say(m,"Intake and EGR","Admision y EGR"):m->spanish?"Historial":"History",x,wide,m->dpf_at==i);x+=wide+10;
+   }
   }
  }else if(m->page==N57_CHARTS){
-  static const unsigned colors[]={RED,CAPTION,TEXT};
   if(!m->detail)wide_chip(u,m->spanish?"Elegir lineas":"Change lines",150,170,1);
   u->chart=lv_chart_create(u->screen);lv_obj_set_pos(u->chart,26,top+45);lv_obj_set_size(u->chart,w-52,bottom-top-55);
   lv_obj_set_style_bg_color(u->chart,lv_color_hex(PANEL),0);lv_obj_set_style_border_width(u->chart,0,0);
@@ -558,8 +582,8 @@ u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
   lv_chart_set_div_line_count(u->chart,5,6);
   for(i=0;i<3;i++){
    if((i && m->favorites[i]==m->favorites[0]) || (i==2 && m->favorites[i]==m->favorites[1]))continue;
-   label(u->screen,n57_definition[m->favorites[i]].name,26+(int)i*(w-52)/3,top,(w-52)/3,&lv_font_montserrat_14,colors[i]);
-   u->series[i]=lv_chart_add_series(u->chart,lv_color_hex(colors[i]),LV_CHART_AXIS_PRIMARY_Y);
+   label(u->screen,n57_definition[m->favorites[i]].name,26+(int)i*(w-52)/3,top,(w-52)/3,&lv_font_montserrat_14,chart_color(i));
+   u->series[i]=lv_chart_add_series(u->chart,lv_color_hex(chart_color(i)),LV_CHART_AXIS_PRIMARY_Y);
   }
   label(u->screen,"Escala normalizada 0-100%  /  ventana de 5 minutos",26,top+23,w-52,&lv_font_montserrat_14,MUTED);
  }else settings_page(u,m,top,bottom);
@@ -611,7 +635,7 @@ static unsigned long build_key(const N57Model *m)
  h=mix(h,&m->available,sizeof m->available);
  h=mix(h,&m->spanish,sizeof m->spanish);
  h=mix(h,&m->page,sizeof m->page);h=mix(h,&m->detail,sizeof m->detail);
- h=mix(h,&m->popups,sizeof m->popups);h=mix(h,&m->dpf_at,sizeof m->dpf_at);h=mix(h,&m->dpf_history,sizeof m->dpf_history);
+ h=mix(h,&m->popups,sizeof m->popups);h=mix(h,&m->dpf_at,sizeof m->dpf_at);h=mix(h,&m->dpf_view,sizeof m->dpf_view);h=mix(h,&m->colours,sizeof m->colours);
  h=mix(h,&m->times_armed,sizeof m->times_armed);
  h=mix(h,&m->view_at,sizeof m->view_at);h=mix(h,&m->view_button,sizeof m->view_button);
  {int oil=m->page==N57_DRIVE && (m->layout==N57_GSERIES || m->layout==N57_SPORT) && n57_oil_pressure(m);h=mix(h,&oil,sizeof oil);}
@@ -622,7 +646,7 @@ static unsigned long build_key(const N57Model *m)
   h=mix(h,&m->check->serial,sizeof m->check->serial);h=mix(h,&coolant,sizeof coolant);
  }
  if((m->view_at==N57_VIEW_PULL || m->view_at==N57_VIEW_TESTS) && m->pull)h=mix(h,&m->pull->serial,sizeof m->pull->serial);
- if(m->dpf_history && m->dpf)h=mix(h,&m->dpf->serial,sizeof m->dpf->serial);
+ if(m->dpf_view==N57_DPF_HISTORY && m->dpf)h=mix(h,&m->dpf->serial,sizeof m->dpf->serial);
  if((m->view_at==N57_VIEW_TIMES || m->view_at==N57_VIEW_TESTS) && m->timer)h=mix(h,&m->timer->serial,sizeof m->timer->serial);
  h=mix(h,&m->selected,sizeof m->selected);h=mix(h,&m->demo,sizeof m->demo);
  h=mix(h,m->favorites,sizeof m->favorites);h=mix(h,&m->favorite_slot,sizeof m->favorite_slot);
@@ -655,15 +679,15 @@ static int slant_plain(const N57Ui *u,unsigned id){return u->slants && (id==N57_
 void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
 {
  unsigned i,moved=0;char b[128];
- spanish=m->spanish;u->warnings=n57_warnings(m,now,u->warnings);
+ pal=&palettes[n57_red(m)];spanish=m->spanish;u->warnings=n57_warnings(m,now,u->warnings);
  /* Settings and detail contain selection/identity text: rebuild on update. */
  {
   /* Rebuilding repaints the whole 1280x480 overlay: only when its content changed. */
-  unsigned long key=build_key(m)^(n57_language*97003UL)^(m->lang_choice*7919UL)^(m->edit_serial*40503UL)^(m->page==N57_FAULTS?faults_serial()*2654435761UL:0)^((overview_state(u,m,now)+gear_state(m,now))*2246822519UL);
+  unsigned long key=build_key(m)^(n57_language*97003UL)^(m->lang_choice*7919UL)^(m->edit_serial*40503UL)^(m->page==N57_FAULTS?faults_serial()*2654435761UL:0)^((overview_state(u,m,now)+gear_state(m,now)+force_state(u,m,now))*2246822519UL);
   if(u->page!=m->page || u->detail_id!=m->detail || u->key!=key){
    {int race=m->page==N57_DRIVE && m->layout==N57_SPORT,came=race && u->layout!=N57_SPORT && u->page==N57_DRIVE;
     build(u,m,now);u->layout=race?N57_SPORT:0;
-    if(came && u->ease){u->sweep=bar(u->screen,0,0,u->width/4,4,skin->hot);art(u->sweep);u->sweep_at=now;}}
+    if(came && u->ease && IS_RED){u->sweep=bar(u->screen,0,0,u->width/4,4,skin->hot);art(u->sweep);u->sweep_at=now;}}
    u->key=key;u->chart_key=0;u->needle_value[0]=u->needle_value[1]=-1;
    /* Resolve newly built geometry before fitting text or updating chart points. */
    lv_obj_update_layout(u->screen);
@@ -671,7 +695,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
  }
  if(m->page==N57_DRIVE){
   notice_update(u,m);
-  if(m->by_lever && m->gear.known && m->layout!=N57_SPORT)sport_ready(u->width,6);
+  if(m->by_lever && m->gear.known && m->layout!=N57_SPORT)sport_ready(u->width,6,m->colours!=N57_COLOURS_BLUE);
  }
  {
   /* The line above the tabs: what the Live tab says at its top left, for the other tabs; and what is missing. */
@@ -697,7 +721,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
   if(u->drawn[i].color==color && u->drawn[i].value==value)continue;
   u->drawn[i].color=color;u->drawn[i].value=value;moved=1;
   if(valid){
-   value_text(m,i,(m->page==N57_ENGINE && !m->detail) || u->overview || (u->pairs && !(u->cornered>>i&1u)) || slant_plain(u,i) || (u->gauge[0] && (u->sport?i==N57_POWER || i==N57_TORQUE || i==N57_RPM: i==N57_RPM || i==N57_BOOST)),b);
+   value_text(m,i,(m->page==N57_ENGINE && !m->detail) || u->overview || u->air || u->force.ring || (u->pairs && !(u->cornered>>i&1u)) || slant_plain(u,i) || (u->gauge[0] && (u->sport?i==N57_POWER || i==N57_TORQUE || i==N57_RPM: i==N57_RPM || i==N57_BOOST)),b);
    /* The Sport dials start at zero: braking torque reads 0, as their needles do. */
    if((u->sport || u->slants || u->wings) && (i==N57_POWER || i==N57_TORQUE) && n57_display_value(m,i)<0.5)strcpy(b,"0");
    else if(b[0]=='-' && slant_bar(u,i))snprintf(b,sizeof b,"%.*f",n57_decimals(m,i),0.0); /* a bar ends at zero */
@@ -705,6 +729,8 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
   set_color(u->values[i],color);put_value(u->values[i],u->value_fonts[i],b);
  }
  if(u->tails && moved)tails_update(u);
+ if(u->force.ring)force_update(u,m,now);
+ if(u->air)air_update(u,m,now);
  if(u->pairs)pairs_update(u);
  if(u->slants)slant_update(u,m,now);
  user_trace(u,m,now);

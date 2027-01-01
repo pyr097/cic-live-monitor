@@ -9,7 +9,7 @@ Published profiles use `verified 1`. Built-ins require a matching ECU selector. 
 
 The host suite selects 88 profiles across 193 ECU identifiers and checks the address,
 protocol and signal masks. The LVGL host test draws the Driving page of every profile in
-its six layouts at 800 and 1280 pixels. Both SH4 packages include the same live-data definitions.
+six of its layouts at 800 and 1280 pixels. Both SH4 packages include the same live-data definitions.
 
 To rebuild the catalog, prepare the pinned EdiabasLib reference and place the
 BMW Diagnostics checkout next to this repository. The generator reads local PRGs
@@ -23,7 +23,7 @@ python tools/install_ef.py
 python -m unittest discover -s tests
 ```
 
-The offline replay exercises 1,758 signal mappings with 13,934 inputs, including
+The offline replay exercises 2,064 signal mappings with 16,350 inputs, including
 out-of-range values. The exported catalog contains the selector and read definitions.
 Vehicle identities and PRGs remain local. On another computer `N57_PRG` names the folder with the PRG files and `N57_ORACLE` the built
 `Batch.dll`. The profiles of 0.9.7 Release 3 are from the ECU folder of Rheingold 3.47.10.
@@ -49,6 +49,9 @@ checks). Neither proves behaviour in a vehicle.
 | Several values per request: `2C F0`, `F303` and `2C 10`, smaller groups when refused | pass | n/a |
 | LVGL pages at 1280x480 and 800x480 | pass | n/a |
 | G series and Sport, with and without a gearbox and oil pressure, for every engine in nine languages at 800 and 1280; drawing code with ASan and UBSan | pass | n/a |
+| G-force: requests and answers of each stability control and of the F series chassis management (synthetic, positions and factors compared with BMW's files in the EDIABAS simulator) | pass | n/a |
+| Intake and EGR page and G-force layout, nine languages, both colours, 800 and 1280; buttons of the DPF tab by turning and moving | pass | n/a |
+| Blue pages pixel by pixel equal to 0.9.7.7 except for the new button, setting and alternator card; Sport except the message for a hot temperature and missing values | pass | n/a |
 | Gearbox: requests and answers of GS19B, GS19D and F series (synthetic, from BMW's files), lost answers, no gearbox | pass | n/a |
 | Monitor and Tests pages: every card and button reached by turning and by moving in each direction, Back leaves (simulated keys) | pass | n/a |
 | Gearbox page, its card and the oil warning (synthetic), nine languages | pass | n/a |

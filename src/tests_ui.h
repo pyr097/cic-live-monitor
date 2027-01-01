@@ -43,7 +43,7 @@ static void tests_page(N57Ui *u,const N57Model *m,int top,int bottom)
   const char *title,*what,*small;const int two_y=two?82:high/2-32;char a[64],b[64],one[32],second[32],text[64];
   const char *caption[2],*value[2];
   caption[0]=a;caption[1]=b;value[0]=one;value[1]=second;
-  lv_obj_set_style_bg_color(p,lv_color_hex(on?SELECT:PANEL),0);lv_obj_set_style_border_color(p,lv_color_hex(on?0x7fd4ff:EDGE),0);
+  lv_obj_set_style_bg_color(p,lv_color_hex(on?SELECT:PANEL),0);lv_obj_set_style_border_color(p,lv_color_hex(on?LIGHT:EDGE),0);
   o=bar(p,0,0,w,3,ACCENT);lv_obj_set_style_radius(o,0,0);
   if(on){o=bar(p,0,0,5,high-2,HOT);lv_obj_set_style_radius(o,0,0);}
   if(views[i]==N57_VIEW_TIMES){
@@ -185,7 +185,7 @@ static void times_update(N57Ui *u,const N57Model *m,uint32_t now)
   const char *none=say(m,"No speed from the car yet","El coche aun no da velocidad");
   char start[96];
   set_text(u->run_note[0],!fresh?none:t->state==N57_TIMER_READY?say(m,"Ready: drive off","Listo: arranca"):say(m,"Stop to start a new run","Para el coche para empezar"));
-  set_color(u->run_note[0],fresh && t->state==N57_TIMER_READY?0x7fd4ff:TEXT);
+  set_color(u->run_note[0],fresh && t->state==N57_TIMER_READY?LIGHT:TEXT);
   i=t?(int)n57_timer_mark(t->mph,N57_RUN_ROLLING,0):100;
   if(!fresh)strcpy(start,none);
   else snprintf(start,sizeof start,"%s %d %s",(double)t->speed/(t->mph?N57_KM_PER_MILE:1.0)<i?say(m,"Starts by itself at","Empieza solo a"):

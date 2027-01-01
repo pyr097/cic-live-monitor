@@ -2,6 +2,26 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.7 Release 8 (0.9.7.8)
+
+**New**
+
+- **G-force** layout on the Live tab: a g-meter in the middle, the car with the speed of each wheel, steering angle, brake pressure, and the highest
+  values for braking, accelerating and left and right bends. The values come from the stability control of the E series (E6x, E7x, E8x, E9x), and
+  on the F series from the chassis management and the stability control.
+- **Intake and EGR** page on the DPF tab of most N47 and N57 and of the B37, B47 and B57 diesels: EGR valve, throttle, swirl flaps and turbo vanes with the value the engine
+  asks for, air flow, boost, intake air, exhaust, and the temperature after the EGR cooler on cars with that sensor.
+- **Settings > Colours**: **Auto** makes every page black and red while the Sport layout is on, **Blue** and **Red** keep one of them.
+- **DPF regeneration and the distance since the last one** on eight older diesel control units (M47, M57 and M67), and **injector corrections** on nine
+  of the oldest.
+- **Alternator current** on the Monitor tab and **alternator load** for your own screens, on engines that give them.
+- The screen editor knows the eleven new values.
+
+**Changed**
+
+- In red, a temperature that is too high is announced in a filled red box.
+- **Reset session peaks** also clears the highest g values.
+
 ## 0.9.7 Release 7 (0.9.7.7)
 
 **Changed**

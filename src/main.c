@@ -140,10 +140,10 @@ static void begin(void)
 {
  uint32_t next=client.pending.next; /* the collector ignores a command it has already seen */
  N57Model *m=&model;
- static double peaks[N57_SIGNALS];static unsigned char valid[sizeof m->peak_valid];static N57Engine engine[N57_ENGINES];unsigned engines=m->engines;N57GearBook book=m->book;
+ static double peaks[N57_SIGNALS];static unsigned char valid[sizeof m->peak_valid];static N57Engine engine[N57_ENGINES];unsigned engines=m->engines;N57GearBook book=m->book;float g_top[N57_TOPS];
  /* A new session after a long parking manoeuvre is still the same drive: the maxima stay. */
  memcpy(peaks,m->peaks,sizeof peaks);memcpy(valid,m->peak_valid,sizeof valid);memcpy(engine,m->engine,sizeof engine);
- reset();client.pending.next=next;
+ memcpy(g_top,m->g_top,sizeof g_top);reset();client.pending.next=next;memcpy(m->g_top,g_top,sizeof g_top);
  memcpy(m->peaks,peaks,sizeof peaks);memcpy(m->peak_valid,valid,sizeof valid);memcpy(m->engine,engine,sizeof engine);m->engines=engines;m->book=book;
  m->popups=N57_POP_ALL;n57_settings_load(m);monitor_load(m);language_load(m);history_load();engines_load();loaded=1;
  strcpy(m->status,"Identificando ECU");
@@ -190,7 +190,7 @@ static void ask(uint32_t now)
   snprintf(packet,sizeof packet,"N57/1 PAGE %u %llx %u",page,need,m->secondary);
   if(!n57_link_send(N57_TO_COLLECTOR,packet)){page_ms=now;sent_page=page;}
   if(shown && m->page==N57_DRIVE){
-   n57_link_send(N57_TO_COLLECTOR,"N57/1 TYRES");
+   n57_link_send(N57_TO_COLLECTOR,m->layout==N57_GFORCE?"N57/1 DYNAMICS":"N57/1 TYRES");
    n57_link_send(N57_TO_COLLECTOR,m->layout==N57_SPORT?"N57/1 GEARBOX 1":"N57/1 GEARBOX 0");
   }else if(shown && m->page==N57_ENGINE && m->view_at==N57_VIEW_GEARBOX)n57_link_send(N57_TO_COLLECTOR,"N57/1 GEARBOX 2");
  }
@@ -282,7 +282,7 @@ static void visible(int on)
 {
  uint32_t now=cfw_time_ms();
  if(on){
-  if(quit)memset(model.peak_valid,0,sizeof model.peak_valid),memset(&model.book,0,sizeof model.book); /* opened anew: new maxima */
+  if(quit)memset(model.peak_valid,0,sizeof model.peak_valid),memset(&model.book,0,sizeof model.book),memset(model.g_top,0,sizeof model.g_top); /* opened anew: new maxima */
   launching=quit=away=0;
   shown=1;read_engine();
   memset(&perf,0,sizeof perf);perf.since=now;frame_ms=now-FRAME_MS;
@@ -290,7 +290,7 @@ static void visible(int on)
 }
 static int key(const CicFwKeyEventV1 *k)
 {
- N57Model *m=&model;unsigned bank=m->secondary,power=m->power,units=m->units,layout=n57_chosen_layout(m),popups=m->popups,lever=m->by_lever;
+ N57Model *m=&model;unsigned bank=m->secondary,power=m->power,units=m->units,layout=n57_chosen_layout(m),popups=m->popups,lever=m->by_lever,colours=m->colours;
  unsigned favorites[3];double limits[3];int command;
  memcpy(favorites,m->favorites,sizeof favorites);memcpy(limits,m->limits,sizeof limits);
  if(m->page==N57_FAULTS && k->pressed){
@@ -317,7 +317,7 @@ static int key(const CicFwKeyEventV1 *k)
   apply_language();
  }
  else if(command!=N57_CMD_NONE)n57_client_command(m,&client,command);
- if(power!=m->power || units!=m->units || layout!=n57_chosen_layout(m) || popups!=m->popups || lever!=m->by_lever || memcmp(favorites,m->favorites,sizeof favorites) ||
+ if(power!=m->power || units!=m->units || layout!=n57_chosen_layout(m) || popups!=m->popups || lever!=m->by_lever || colours!=m->colours || memcmp(favorites,m->favorites,sizeof favorites) ||
     memcmp(limits,m->limits,sizeof limits))save();
  return 1;
 }

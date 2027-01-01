@@ -47,6 +47,15 @@ LABEL_MAP={l.upper():i for i,l in enumerate(LABELS) if i!=17}
 LABEL_MAP.update({'FBC_QDVTCYLPHYS_01_'+str(i):20+i for i in range(6)})
 # EDC16 (DDE6, M57N2): smooth-running (FBC) quantity correction per physical cylinder.
 LABEL_MAP.update({'INJVLV_QFBCCYL[%d]'%i:20+i for i in range(6)})
+LABEL_MAP.update({'INJVLV_QFBCCYL%d'%(i+1):20+i for i in range(6)}) # DDE5 (M47, M57)
+# 43 current and 44 load of the alternator. 45 to 53: where the valves of a diesel are and where they should be, as the DDE
+# names them: EGR, throttle, swirl flaps, turbo; and the exhaust gas after the EGR cooler.
+VALVES={'EGRVLV_RSENS':45,'EGRVLV_R':46,'THRVLV_RSENS':47,'THRVLV_R':48,'VSWVLV_RSENS':49,'VSWVLV_R':50,'TRBCH_RACT':51,'TRBCH_R':52,
+        'AIR_TEGRCLRDS':53}
+LABEL_MAP.update(VALVES)
+LABEL_MAP.update({'PFLT_LSNCERGNU16_MP':18}) # DDE6
+RESULTS.update({'STAT_'+k+'_WERT':43 for k in ('GENERATOR_STROM','GENERATORSTROM','GENERATORSTROM_IBS')})
+RESULTS.update({'STAT_'+k+'_WERT':44 for k in ('GENERATORLAST','AUSLASTUNGSGRAD_GENERATOR')})
 # CSV export only (34, 35): filtered and uncorrected DPF pressure drop, to compare with ISTA.
 # Values taken by their number in BMW's table, whatever the names above would find: {signal: number}. The first rule that
 # has the signal counts. 3 intake pressure, 5 torque, 6 target boost, 7/8 rail, 26 ignition, 27/28 lambda, 29 throttle,
@@ -140,6 +149,9 @@ def factor(sig,unit):
     if sig==39 and u=='v':return 1
     if sig==41 and u=='nm':return 1
     if sig==42 and u in ('','-'):return 1
+    if sig==43:return {'a':1,'0':1,'-':1,'':1}.get(u)
+    if 44<=sig<=52 and u=='%':return 1
+    if sig==53 and u in ('degc','c','gradc'):return 1
     if sig==40:return {'hpa':.001,'kpa':.01}.get(u)
     if sig==31:return {'hpa':.001,'mbar':.001,'bar':1,'kpa':.01}.get(u)
 
@@ -161,7 +173,7 @@ def prefix(q):
     return '6C10'
 
 # Choose physically plausible test inputs in the monitor's display units.
-TYPICAL=[1800,85,90,1200,1000,150,1300,400,450,35,25,20,350,300,30,12,10,1,70,25]+[0.5]*6+[12,1.0,1.0,20,40,5]+[0,0,30,30,14,-10,30,14,4,-40,4]  # 32,33 derived; 34,35 export-only DPF
+TYPICAL=[1800,85,90,1200,1000,150,1300,400,450,35,25,20,350,300,30,12,10,1,70,25]+[0.5]*6+[12,1.0,1.0,20,40,5]+[0,0,30,30,14,-10,30,14,4,-40,4]+[60,45]+[30]*8+[120]  # 32,33 derived; 34,35 export-only DPF
 
 def fit(call,key,n,sig,factor):
     def get(data):
@@ -304,6 +316,19 @@ def generate(item):
             if sig is None or sig==BATTERY or sig in signals or (not diesel and 12<=sig<=18) or (diesel and sig in PETROL):continue
             if four and sig in (24,25):continue
             table_read(r,sig)
+        flag=next((r for r in rows_of if diesel and r.get('LABEL','').upper()=='EGT_ST'),None)
+        if flag and 17 not in signals and 'STATUS_REGENERATION_CSF' in available:
+            # DDE6: one number tells the kind of operation, and for BMW's job anything above 1 is a regeneration. The sign
+            # bit is not one of the bits. The job gets the same bytes here for each of the things it asks for.
+            def running(raw):
+                rec={k.upper():v for r in b.run('STATUS_REGENERATION_CSF','',raw.to_bytes(2,'big')+bytes(14))['results'] for k,v in r.items()}
+                assert rec['STAT_REGENERATION_LAEUFT_INFO']=='EGT_st' and rec['JOB_STATUS']=='OKAY'
+                return int(rec['STAT_REGENERATION_LAEUFT_WERT'])
+            bits=sum(1<<i for i in range(16) if running(1<<i));number=flag['ID'][2:].upper();seq=('2C10'+number,)
+            assert bits==0x7ffe and all(running(v)==(v>1) for v in (0,1,2,3,0x100,0x4001,0x7fff))
+            assert seq[0] in [x['request'] for x in b.run('STATUS_REGENERATION_CSF')['exchanges']]
+            idx=jobs.setdefault(seq,(len(jobs),'STATUS_REGENERATION_CSF'))[0]
+            signals[17]=dict(job=idx,key='STAT_REGENERATION_LAEUFT_WERT',unit='boolean',argument='',samples=[0,1],line=f'bit 17 {idx} 2 2 {bits:04x}')
         for name in BATTERY_RESULTS:
             for r in rows_of:
                 if BATTERY not in signals and r.get('RESULTNAME','').upper()==name:table_read(r,BATTERY)

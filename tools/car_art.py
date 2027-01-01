@@ -3,7 +3,8 @@
   python tools/car_art.py
 
 Two sizes (screens 1280 and 800 wide). Every point is an index into 256 colours with their opacity, and there are four
-sets of colours: the car, with a cold (blue) engine, with a hot (red) one, and with the particle filter at work. The wheels are not in it: the app draws them underneath.
+sets of colours: the car, with a cold (blue) engine, with a hot (red) one, and with the particle filter at work; and the
+same four for the red colours of the app. The wheels are not in it: the app draws them underneath.
 """
 import io
 from pathlib import Path
@@ -27,10 +28,13 @@ BONNET='<path d="M168 50 C176 30 200 20 230 20 C260 20 284 30 292 50 L295 116 C2
 # The filter under the floor and the exhaust to the tail; its end is where the app lets the dots run out.
 FILTER='''<path d="M230 100 L230 186 M230 250 L230 318 C230 340 206 336 206 364" fill="none" stroke="#ffc04d" stroke-width="5" stroke-linecap="round"/>
 <path d="M215 186 L245 186 L253 198 L253 238 L245 250 L215 250 L207 238 L207 198 Z" fill="#5c4620" stroke="#ffc04d" stroke-width="3" stroke-linejoin="round"/>'''
+# The same drawing in the red colours of the app, with the same points: only the colours differ.
+IN_RED=(('#5fc8f5','#ffc04d'),('#0e2233','#140807'),('#071119','#050304'),('#2a5470','#6b2a20'),('#eafaff','#fff4f0'))
 KINDS=(('warm',''),('cold',BONNET%('#3da5ff','0.35')),('hot',BONNET%('#ff2a2a','0.45')),('clean',FILTER))
 
-def draw(w,h,extra):
+def draw(w,h,extra,red=False):
     svg=CAR%(X,Y,W,H,w,h,extra)
+    for a,b in IN_RED if red else ():svg=svg.replace(a,b)
     png=subprocess.run(['rsvg-convert'],input=svg.encode(),stdout=subprocess.PIPE,check=True).stdout
     return Image.open(io.BytesIO(png)).convert('RGBA')
 
@@ -71,19 +75,23 @@ def array(kind,name,values,per=24):
     return 'static const %s %s[]={\n %s};\n'%(kind,name,',\n '.join(rows))
 
 def table(name,rows):
-    return 'static const uint32_t %s[%d][%d]={ /* %s */\n %s};\n'%(name,len(rows),len(rows[0]),', '.join(k for k,_ in KINDS),
+    return 'static const uint32_t %s[%d][%d]={ /* %s */\n %s};\n'%(name,len(rows),len(rows[0]),', '.join(k for k,_ in KINDS)+', the same in red',
       ',\n '.join('{'+',\n  '.join(','.join(r[i:i+10]) for i in range(0,len(r),10))+'}' for r in rows))
 
 def main():
     text='/* The car of the Overview layout, drawn by tools/car_art.py. Runs of (how many, colour); colours are 0xAARRGGBB. */\n'
     for name,w,h in (('large',W,H),('small',122,243)):
         sets=[[coarse(p) for p in draw(w,h,extra).getdata()] for _,extra in KINDS]
-        palette,index=quantize(list(zip(*sets)));runs=rle(index)
+        points=list(zip(*sets));palette,index=quantize(points);runs=rle(index)
+        red=[[coarse(p) for p in draw(w,h,extra,True).getdata()] for _,extra in KINDS];first={}
+        for i,p in enumerate(points):first.setdefault(p,i)
         text+='#define CAR_%s_W %d\n#define CAR_%s_H %d\n'%(name.upper(),w,name.upper(),h)
         text+='#define CAR_%s_COLORS %d\n'%(name.upper(),len(palette))
         rows=[]
         for k in range(len(KINDS)):
             rows.append(['0x%08x'%(p[k][3]<<24|p[k][0]<<16|p[k][1]<<8|p[k][2]) for p in palette])
+        for k in range(len(KINDS)):
+            rows.append(['0x%08x'%(c[3]<<24|c[0]<<16|c[1]<<8|c[2]) for c in (red[k][first[p]] for p in palette)])
         text+=table('car_%s_color'%name,rows)
         text+=array('unsigned char','car_%s'%name,runs,32)
         print(name,len(palette),'colours',len(runs),'bytes')

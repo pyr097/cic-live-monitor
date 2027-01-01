@@ -146,7 +146,7 @@ bit 17 0 3 4 00000002
             self.assertEqual(r.stdout.strip(),f'value 17 {int(bool(raw&2))}')
         r=subprocess.run([str(self.exe),'decode',str(path),'0','621234000002'],cwd=ROOT,capture_output=True,text=True)
         self.assertEqual(r.stdout.strip(),'reject 17')
-        for bad in ['00000000','00000003','100000000']:
+        for bad in ['00000000','100000000']:
             p=self.profile(text.replace('00000002',bad))
             r=subprocess.run([str(self.exe),'validate',str(p)],cwd=ROOT,capture_output=True,text=True)
             self.assertEqual(r.returncode,3,r.stdout)

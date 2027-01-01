@@ -61,6 +61,13 @@ class CoreTests(unittest.TestCase):
                         '-lm','-o',str(exe)],cwd=ROOT,check=True)
         subprocess.run([str(exe)],cwd=ROOT,check=True)
 
+    def test_dyn(self):
+        exe=ROOT/'out/host/test_dyn.exe'
+        exe.parent.mkdir(parents=True,exist_ok=True)
+        subprocess.run(['gcc','-std=c99','-Wall','-Wextra','-Werror','-Iinclude','tests/test_dyn.c','src/dyn.c',
+                        '-lm','-o',str(exe)],cwd=ROOT,check=True)
+        subprocess.run([str(exe)],cwd=ROOT,check=True)
+
     def test_fault_detail(self):
         sys.path.insert(0,str(ROOT/'tools'))
         from verify_package import catalog_files

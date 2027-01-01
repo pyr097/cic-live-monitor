@@ -27,7 +27,7 @@ OUT=ROOT/'web/wasm'
 APP=['src/ui.c','src/core.c','src/check.c','src/screens.c','src/timer.c','src/i18n.c','src/fonts/font16.c','src/fonts/font24.c','src/fonts/letters.c','src/fonts/font72.c','src/fonts/font100.c',
      'web/wasm/live.c']
 HEADERS=['src/screens_ui.h','src/text.h','src/i18n_table.h','src/sport.h','src/gseries.h','src/gearbox_ui.h','src/slant.h','src/monitor_ui.h',
-         'src/settings_ui.h','src/faults_ui.h','src/check_ui.h','src/extra_ui.h','src/tests_ui.h','src/overview_ui.h','src/corner.h','src/notice.h','src/car_art.h','include/n57/timer.h','include/n57/check.h','include/n57/faults.h','include/n57/ui.h','include/n57/i18n.h','include/n57/core.h','include/n57/screens.h']
+         'src/settings_ui.h','src/faults_ui.h','src/check_ui.h','src/extra_ui.h','src/tests_ui.h','src/overview_ui.h','src/force_ui.h','src/air_ui.h','src/corner.h','src/notice.h','src/car_art.h','include/n57/timer.h','include/n57/check.h','include/n57/faults.h','include/n57/ui.h','include/n57/i18n.h','include/n57/core.h','include/n57/screens.h']
 EXPORTS=['open','text','text_size','load','line','reason','signals','key','unit','min','max','engine','language','page',
          'shown','first','drive','draw','pixels','grid']
 

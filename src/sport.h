@@ -15,18 +15,18 @@ static union {
  struct {short at[WING_W*WING_H];unsigned char cover[WING_W*WING_H];} wing;
 } art_pool;
 enum { POOL_EMPTY, POOL_ROUND, POOL_WING };
-static struct {int kind,size;} pool;
+static struct {int kind,size,red;} pool;
 /* The Sport dial has a picture of its own, painted little by little while another layout is on the screen (sport_ready),
  * so that the lever does not have to wait for it. */
-static RoundArt sport_art;static int sport_size,sport_row;
+static RoundArt sport_art;static int sport_size,sport_row,sport_red;
 static const RoundArt *round_art=&art_pool.round; /* the one on the screen */
 #define STRIP_ROWS 16
 static lv_color_t strip[WING_W*STRIP_ROWS];
 static lv_img_dsc_t strip_image;
-/* The colours of the page: the usual ones, or black and red in the Sport layout. */
+/* The colours of the dials and of the tabs, for both sets of colours. */
 typedef struct {unsigned bg,disc,ring,rim,inner,hole,hot,tick,number,caption,unit,select,edge,text;} Skin;
 static const Skin skins[2]={
- {BG,0x0a1824,0x4d7c98,0x12283a,0x2a5470,BG,0xe0483a,0x6f9bb3,0xb7d3e2,CAPTION,MUTED,SELECT,EDGE,TEXT},
+ {0x071119,0x0a1824,0x4d7c98,0x12283a,0x2a5470,0x071119,0xe0483a,0x6f9bb3,0xb7d3e2,0x5fc8f5,0x8fb4c8,0x14384f,0x1d4a66,0xeafaff},
  {0x050304,0x0b0504,0x6b5a56,0x241412,0x5a150d,0x070302,0xff3a18,0xc98d84,0xd9aca4,0xff5a48,0xb98a84,0x3a0d0a,0x5a150d,0xfff4f0}};
 static const Skin *skin=skins;
 
@@ -99,15 +99,15 @@ static void round_rows(RoundArt *art,const Skin *skin,int r,int first,int last)
 static void round_face(int r)
 {
  round_art=&art_pool.round;
- if(pool.kind==POOL_ROUND && pool.size==r)return;
- round_rows(&art_pool.round,&skins[0],r,0,2*r+8);pool.kind=POOL_ROUND;pool.size=r;
+ if(pool.kind==POOL_ROUND && pool.size==r && pool.red==IS_RED)return;
+ round_rows(&art_pool.round,skin,r,0,2*r+8);pool.kind=POOL_ROUND;pool.size=r;pool.red=IS_RED;
 }
 /* Paints that many more rows of the Sport dial. 1 = it is complete. */
-static int sport_ready(int width,int rows)
+static int sport_ready(int width,int rows,int red)
 {
  int r=width>=1100?ROUND_R:132,w=2*r+8;
- if(sport_size!=r){sport_size=r;sport_row=0;}
- if(sport_row<w){round_rows(&sport_art,&skins[1],r,sport_row,sport_row+rows);sport_row+=rows;}
+ if(sport_size!=r || sport_red!=red){sport_size=r;sport_red=red;sport_row=0;}
+ if(sport_row<w){round_rows(&sport_art,&skins[red],r,sport_row,sport_row+rows);sport_row+=rows;}
  return sport_row>=w;
 }
 /* The rows of a picture that is made while it is drawn: paint() fills one strip of 16 rows, of which the columns x1 to x2
@@ -365,7 +365,7 @@ static void drive_race(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned c
  int w=u->width,wide=w>=1100,r=wide?ROUND_R:132,cx=wide?212:148*w/800,cy=240,most=w-2*(cx+r)-16,mid=w/2,y;
  unsigned i,j,n=0,left,state=gear_state(m,now);N57Mask used=0;int oil=n57_oil_pressure(m),three=oil && state>=3,off=three && wide?most/4:0,down=wide?72:three?53:70;
  const lv_font_t *f=wide?&lv_font_montserrat_40:&lv_font_montserrat_28;
- u->sport=1;sport_ready(w,2*r+8);round_art=&sport_art;
+ u->sport=1;sport_ready(w,2*r+8,IS_RED);round_art=&sport_art;
  for(i=0;i<6 && n<2;i++)for(j=0;j<count;j++)if(ids[j]==first[i]){
   used|=N57_BIT(first[i]);round_dial(u,m,n,first[i],n?w-cx:cx,cy,r);n++;break;}
  for(i=0;i<2;i++){ /* at the top right, as on the Gauges layout */

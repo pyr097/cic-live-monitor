@@ -31,6 +31,10 @@ typedef struct {
  struct { double value; unsigned color; } drawn[N57_SIGNALS]; /* what the numbers show; color 0: nothing yet */
  struct { lv_obj_t *value,*unit; int x; } tail[10]; unsigned tails; /* units that follow their number */
  lv_obj_t *tyre[4][2]; /* pressure or temperature, and the line below */
+ struct { /* the G-force layout */
+  lv_obj_t *ring,*dot,*value,*max,*wheel[4],*steer,*steer_bar,*brake,*brake_bar,*top[4];int cx,cy,r,steer_x,steer_w,brake_w;N57Glide x,y;
+ } force;
+ struct { lv_obj_t *bar,*mark,*text; unsigned id,target; int x,w; } flow[6]; unsigned air; /* Intake and EGR: value and target */
  lv_obj_t *puff[3]; /* what leaves the exhaust while the filter cleans itself */
  lv_obj_t *screen,*status,*values[N57_SIGNALS],*gauge[2],*chart,*detail,*fps;
  lv_meter_indicator_t *needle[2];

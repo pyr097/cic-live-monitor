@@ -113,7 +113,7 @@ static int parse(const char *text,int external,N57Profile *p,char *error,size_t 
      if(sscanf(line,"bit %u %u %u %u %8s %n",&r->signal,&r->job,&r->offset,&r->width,mask,&used)!=5){bad=1;break;}
      n=n57_hex(mask,mb,sizeof mb);if(n<1){bad=1;break;}
      for(k=0;k<n;k++)r->bit_mask=(r->bit_mask<<8)|mb[k];
-     if(!r->bit_mask || (r->bit_mask&(r->bit_mask-1u)) ||
+     if(!r->bit_mask || /* one of several is enough */
         (r->width>0 && r->width<4 && r->bit_mask>=(1u<<(r->width*8)))){bad=1;break;}
      r->scale=1;
     }else if(sscanf(line,"value %u %u %u %u %u %u %lf %lf %n",&r->signal,&r->job,
