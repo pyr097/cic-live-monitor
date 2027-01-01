@@ -2,7 +2,7 @@
 #define N57_CORE_H
 #include <stddef.h>
 #include <stdint.h>
-#define N57_VERSION "0.9.7.6"
+#define N57_VERSION "0.9.7.7"
 #define N57_HISTORY 301
 #define N57_PAGES 6
 #define N57_LAYOUTS 6 /* Driving page: gauges, digital, bars, overview, G series, Sport */
@@ -119,11 +119,14 @@ typedef struct { unsigned box[6],corner[4]; } N57Overview;
 /* What the Live tab warns of, the most important first: one bit each. */
 enum { N57_WARN_COOLANT=1u, N57_WARN_OIL=2u, N57_WARN_TYRE=4u /* and the next three bits */, N57_WARN_BATTERY=64u,
        N57_WARN_FILTER=128u /* cleaning itself */, N57_WARN_GEARBOX=256u /* oil */ };
-/* The last good temperatures, C, for whoever has set no limits of his own. BMW's training manuals start to protect the
- * petrol engines at 117 (coolant) and 148 to 150 (oil); no figure for the diesels was found. Below the others the engine
- * is still cold. */
+/* The last good temperatures, C, for whoever has set no limits of his own. Petrol: BMW's training manuals start to protect
+ * the engines at 117 (coolant) and 148 to 150 (oil). Diesel: guide limits, not BMW's. Owners report 88 to 92 as usual and about
+ * 100 under load or while the DPF cleans itself, and a 330d that cuts its power at 115; oil about 100, and 120 to 125 only on
+ * mountain roads and race tracks. Below the others the engine is still cold. */
 #define N57_MAX_COOLANT 116.0
 #define N57_MAX_OIL 147.0
+#define N57_MAX_COOLANT_DIESEL 109.0
+#define N57_MAX_OIL_DIESEL 124.0
 #define N57_WARM_COOLANT 80.0
 #define N57_WARM_OIL 75.0
 /* In front of the Monitor tab. The first three are the cards of the last one. */

@@ -21,7 +21,7 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.7.
-The current build is **0.9.7 Release 6** (version 0.9.7.6). Compared with the original:
+The current build is **0.9.7 Release 7** (version 0.9.7.7). Compared with the original:
 
 **Look**
 
@@ -173,12 +173,15 @@ The temperatures of oil and coolant have the same colours on every page:
 
 | | Blue: still cold | White | Red: too hot |
 | --- | --- | --- | --- |
-| Coolant | up to 79 °C | 80 to 116 °C | from 117 °C |
-| Oil | up to 74 °C | 75 to 147 °C | from 148 °C |
+| Coolant, diesel | up to 79 °C | 80 to 109 °C | from 110 °C |
+| Oil, diesel | up to 74 °C | 75 to 124 °C | from 125 °C |
+| Coolant, petrol | up to 79 °C | 80 to 116 °C | from 117 °C |
+| Oil, petrol | up to 74 °C | 75 to 147 °C | from 148 °C |
 
-The upper limits are those at which BMW's training manuals say the petrol engines begin to protect themselves (coolant 117 °C, oil
-148 to 150 °C). No figure was found for the diesels, which normally run cooler, so the same ones are used. A limit of your own under
-**Settings > Warning limits** takes their place.
+The petrol limits are those at which BMW's training manuals say these engines begin to protect themselves (coolant 117 °C, oil 148 to
+150 °C). The diesels run cooler. No BMW figure was found for them, so theirs are guide values from what owners report: coolant 88 to
+92 °C as usual, about 100 °C under load or while the DPF cleans itself, and reduced power at 115 °C; oil about 100 °C, and 120 to 125 °C
+only on mountain roads and race tracks. A limit of your own under **Settings > Warning limits** takes their place.
 
 ![Bars layout with a cold engine](docs/images/cold-oil.png)
 
@@ -537,7 +540,7 @@ To remove only Live Monitor, use **Settings > CFW** in the car. The **Uninstall*
 2. Extract the ZIP of the [latest release](https://github.com/pyr097/cic-live-monitor/releases/latest) to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.6 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.7 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 
@@ -567,7 +570,7 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 | --- | --- |
 | Display | Power in kW, PS or hp, units, Live layout, Sport layout in D/S, language |
 | Pop-ups | DPF regeneration, engine oil warm, coolant or oil too hot: each on or off |
-| Warning limits | Coolant, oil and boost: left or right to change. All the way down: **Usual** (116 °C coolant, 147 °C oil), for boost **Off** |
+| Warning limits | Coolant, oil and boost: left or right to change. All the way down: **Usual** (diesel: 109 °C coolant, 124 °C oil; petrol: 116 and 147 °C), for boost **Off** |
 | Logging | CSV log, export logs to USB, reset session peaks |
 | Engine and screens | Primary or secondary ECU on dual-controller engines, import screens from USB, back to the standard screens |
 

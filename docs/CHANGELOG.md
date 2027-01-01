@@ -2,6 +2,14 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.7 Release 7 (0.9.7.7)
+
+**Changed**
+
+- **Lower temperature limits for diesels**: coolant is red and warns from 110 °C instead of 117, oil from 125 °C instead of 148. Petrol engines
+  keep 117 and 148. This counts for the colours, the warnings on the Live tab and the pop-ups. **Settings > Warning limits** shows the limit for the engine
+  in the car, and a limit of your own still takes its place. The diesel ones are guide values from what owners report, not BMW's.
+
 ## 0.9.7 Release 6 (0.9.7.6)
 
 **Changed**

@@ -23,7 +23,7 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
   if(i==6 && !m->spanish)*name="Boost";
   if(m->limits[i-4]<=0){
    if(i==6)return say(m,"Off","No");
-   snprintf(b,128,"%s (%.0f %s)",say(m,"Usual","Habitual"),n57_convert(m,i==4?N57_COOLANT:N57_OIL,i==4?N57_MAX_COOLANT:N57_MAX_OIL),n57_display_unit(m,N57_OIL));
+   snprintf(b,128,"%s (%.0f %s)",say(m,"Usual","Habitual"),n57_convert(m,i==4?N57_COOLANT:N57_OIL,n57_hottest(m,i==4?N57_COOLANT:N57_OIL)),n57_display_unit(m,N57_OIL));
    return b;
   }
   {static const unsigned of[]={N57_COOLANT,N57_OIL,N57_BOOST};unsigned id=of[i-4];

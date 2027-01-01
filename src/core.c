@@ -499,8 +499,9 @@ int n57_tyre_low(const N57Model *m,unsigned i,uint32_t now)
 static int above(const N57Model *m,unsigned id,double limit,uint32_t now){return n57_valid(m,id,now) && m->sample[id].value>limit;}
 double n57_hottest(const N57Model *m,unsigned id)
 {
- double own=m->limits[id==N57_OIL];
- return own>0?own:id==N57_OIL?N57_MAX_OIL:N57_MAX_COOLANT;
+ double own=m->limits[id==N57_OIL];int petrol=!strncmp(m->identity,"DME",3); /* anything else: the lower ones */
+ if(own>0)return own;
+ return id==N57_OIL?(petrol?N57_MAX_OIL:N57_MAX_OIL_DIESEL):petrol?N57_MAX_COOLANT:N57_MAX_COOLANT_DIESEL;
 }
 int n57_cold(const N57Model *m,unsigned id,uint32_t now)
 {

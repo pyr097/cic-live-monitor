@@ -161,6 +161,12 @@ int main(void) {
   m.tyre[2].target=2.5f;assert(!n57_tyre_low(&m,2,1000));m.tyre[2].bar=2.2f;assert(n57_tyre_low(&m,2,1000));m.tyre[3].target=1.9f;m.tyre[3].bar=1.75f;assert(!n57_tyre_low(&m,3,1000));
   m.tyre[2].bar=m.tyre[3].bar=2.3f;m.tyre[2].target=m.tyre[3].target=0;
 #define PUT(id,v) n57_sample(&m,id,v,1000,N57_DEMO)
+  /* A diesel, or an engine not known yet: red from 110 and 125. Petrol: from 117 and 148. Limits of one's own count for both. */
+  strcpy(m.identity,"DDE / D73N57B0 N57");PUT(N57_COOLANT,109.4);PUT(N57_OIL,124.4);assert(!(n57_warnings(&m,1000,0)&3u));
+  PUT(N57_COOLANT,109.6);PUT(N57_OIL,124.6);assert((n57_warnings(&m,1000,0)&3u)==(N57_WARN_COOLANT|N57_WARN_OIL));
+  strcpy(m.identity,"ECU");assert(n57_hottest(&m,N57_COOLANT)==109 && n57_hottest(&m,N57_OIL)==124);
+  m.limits[0]=120;m.limits[1]=130;assert(!(n57_warnings(&m,1000,0)&3u));m.limits[0]=m.limits[1]=0;
+  strcpy(m.identity,"DME / MSD80 N53/N54");assert(!(n57_warnings(&m,1000,0)&3u) && n57_hottest(&m,N57_COOLANT)==116 && n57_hottest(&m,N57_OIL)==147);
   PUT(N57_COOLANT,116.4);PUT(N57_OIL,147.4);PUT(N57_BATTERY,11.5);assert(n57_warnings(&m,1000,0)==(N57_WARN_TYRE|N57_WARN_TYRE<<1)); /* engine off */
   PUT(N57_RPM,800);PUT(N57_COOLANT,116.6);PUT(N57_REGEN,1);assert(n57_warnings(&m,1000,0)==(N57_WARN_COOLANT|N57_WARN_TYRE|N57_WARN_TYRE<<1|N57_WARN_BATTERY|N57_WARN_FILTER));
   /* At its limit a value does not blink: the warning ends two degrees lower. */
