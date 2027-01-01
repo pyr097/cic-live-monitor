@@ -1,4 +1,8 @@
 000000	0000 fault location not dated
+00273E	CDKATVV 273E - exhaust temperature sensor before catalytic converter
+00273F	CDKATVV2 273F - exhaust temperature sensor before catalytic converter (Bank2)
+0028D3	CDKDSL 28D3 - boost pressure sensor
+0028D4	CDKLDSTM 28D4 - boost pressure actuator
 0029CC	CDKMD - misfire, several cylinder
 0029CD	CDKMD00 - misfire, cylinder 1
 0029CE	CDKMD07 - misfire, cylinder 2
@@ -99,6 +103,12 @@
 002BBF	CDKGLFE - Oil control lamp Control
 002BC0	CDKTUMP - Environment temperature sensor, Plausibility
 002BC1	CDKTUME - ambient temperature sensor, signal
+002BD4	CDKLDO 2BD4 - boost pressure, limit value exceeded
+002BD8	CDKLDRA 2BD8 - boost pressure control, plausibility
+002BDC	CDKLKVDK 2BDC - unmetered air before throttle valve
+002BE0	CDKLDE 2BE0 - boost pressure actuator, electrical
+002BE4	CDKPVDR 2BE4 - pressure sensor before throttle valve
+002BE8	CDKPVDE pressure sensor before throttle valve, electrical
 002C24	CDKLSVV - oxygen sensor front catalyst, exchanged
 002C31	CDKFTDLA - oxygen sensor front catalyst, adjustment control
 002C32	CDKFTDLA2 - oxygen sensor front catalyst 2, adjustment control

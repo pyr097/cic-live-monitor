@@ -1,5 +1,10 @@
 000000	000000 fault location not defined
 021200	0x021200 Energy saving mode active
+021208	DME, coding: missing
+021209	DME, coding: write error
+02120A	DME, coding: signature check faulty
+02120B	DME, coding: vehicle identification number incorrect
+02120C	DME, coding: data implausible
 02FF12	0x02FF12 Fault memory entry: only to test
 100001	0x100001 Throttle valve, function: sticks briefly
 100101	0x100101 Throttle valve, function: sticks permanently
@@ -331,6 +336,7 @@
 191004	0x191004 Tank vent valve, control: open circuit
 193001	0x193001 Fuel level sender, left, signal: short circuit to positive
 193101	0x193101 Fuel level sender, right, signal: short circuit to positive
+193208	Fuel level, plausibility: deviation between consumption and fill level change
 1A2001	0x1A2001 Electric fan, control: short circuit to positive
 1A2002	0x1A2002 Electric fan, control: short circuit to ground
 1A2004	0x1A2004 Electric fan, control: open circuit
@@ -343,6 +349,7 @@
 1A2604	0x1A2604 Electric fan fuse relay, control: open circuit
 1A2804	0x1A2804 Electric fan, operational readiness: restricted
 1A2904	0x1A2904 Electric fan, operational readiness: not given
+1B0808	Vehicle speed, plausibility: speed signal implausible
 1B0A20	0x1B0A20 Rough road detection: wheel speed too high
 1B0A21	0x1B0A21 Rough road detection: no wheel speed signal received
 1B0A40	0x1B0A40 Vehicle speed, plausibility: speed too high
@@ -604,6 +611,11 @@
 21A112	0x21A112 Engine speed limitation, stage 2: due to limp-home request from EME limp-home manager
 21A113	0x21A113 Engine speed limitation, stage 3: due to limp-home request from EME limp-home manager
 21A210	0x21A210 Jump start terminal, signal monitoring (ripple status, Status_Welligkeit_FSSP): signal content invalid
+21A310	Emergency operation 1: collective fault for DME coupling
+21A330	Emergency operation 2: collective fault for DME coupling
+21A350	Emergency operation 3: collective fault for DME coupling
+21A370	Emergency operation 4: collective fault for DME coupling
+21A372	Emergency operation 5: collective fault for DME coupling
 21A411	0x21A411 Breakdown data memory, measured value: address invalid
 21A412	0x21A412 Breakdown data memory: application parameters invalid
 21A413	0x21A413 Breakdown data memory: application changed during runtime
@@ -611,6 +623,9 @@
 21A415	0x21A415 Breakdown data memory, measured value: application invalid
 21A416	0x21A416 Breakdown data memory: malfunction memory access
 21A417	0x21A417 Breakdown data memory: maximum sector change reached
+21A418	Breakdown data memory, Header: address invalid
+21A419	Breakdown data memory, Header: Pointer invalid
+21A41A	Breakdown data memory, Header: application invalid
 230008	0x230008 Sleep coordinator communication: message implausible
 231501	0x231501 Fault memory entry: transmit buffer full
 231502	0x231502 Fault memory entry: transmission failed
@@ -698,6 +713,7 @@ CDA514	0xCDA514 FA-CAN, message (seat belt contact and seat occupancy status, 0x
 CDA518	0xCDA518 FA-CAN, message (seat belt contact and seat occupancy status, 0x297): checksum incorrect
 CDA524	0xCDA524 FA-CAN, message (electric fuel pump status, 0x335): missing
 CDA525	0xCDA525 FA-CAN, message (electric fuel pump status, 0x335): signal error
+CDA67F	Jump start terminal, signal monitoring (ripple status, Status_Welligkeit_FSSP): signal content invalid
 CDA702	0xCDA702 FA-CAN, message (parking brake vehicle standstill status, 0x2DC): alive check
 CDA704	0xCDA704 FA-CAN, message (parking brake vehicle standstill status, 0x2DC): missing
 CDA708	0xCDA708 FA-CAN, message (parking brake vehicle standstill status, 0x2DC): checksum incorrect
@@ -709,7 +725,9 @@ CDAD04	0xCDAD04 FA-CAN, message (crash shutoff control, electric fuel pump, 0x13
 CDAE04	0xCDAE04 FA-CAN, message (time/date, 0x2F8): missing
 CDAF04	0xCDAF04 FA-CAN, message (central locking and door/flap status, 0x2FC): missing
 CDB204	0xCDB204 FA-CAN, message (outside temperature, 0x2CA): missing
+CDB302	FA-CAN, message (powertrain display data, 0x3FD): alive check
 CDB304	0xCDB304 FA-CAN, message (powertrain display data, 0x3FD): missing
+CDB308	FA-CAN, message (powertrain display data, 0x3FD): checksum incorrect
 CDB404	0xCDB404 FA-CAN, message (vehicle condition, 0x3A0): missing
 CDB504	0xCDB504 FA-CAN, message (mileage/range, 0x330): missing
 CDB602	0xCDB602 FA-CAN, message (terminals, 0x12F): alive check
@@ -722,6 +740,8 @@ CDBA09	0xCDBA09 FA-CAN, message (global sleep readiness FZM, 0x3A5): signal erro
 CDBB02	0xCDBB02 A-CAN, message (transmission crankshaft torque request 2, 0xA0): alive check
 CDBB04	0xCDBB04 A-CAN, message (transmission crankshaft torque request 2, 0xA0): missing
 CDBB08	0xCDBB08 A-CAN, message (transmission crankshaft torque request 2, 0xA0): checksum incorrect
+CDBB24	EGS, signal monitoring (drivetrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
+CDBB26	EGS, signal monitoring (transmission shift active status, Status_Schaltung_Aktiv_Getriebe): signal loss or invalid signal content
 CDBE02	0xCDBE02 A-CAN, message (engine speed display dynamics, 0xF8): alive check
 CDBE04	0xCDBE04 A-CAN, message (engine speed display dynamics, 0xF8): missing
 CDBF04	0xCDBF04 A-CAN, message (transmission control unit status, 0x39A): missing

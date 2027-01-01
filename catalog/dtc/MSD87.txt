@@ -294,8 +294,10 @@
 128401	0x128401 Oxygen sensor before catalytic converter 2, system check: signal constantly rich
 128501	0x128501 Oxygen sensor before catalytic converter, during overrun: signal outside limit value
 128601	0x128601 Oxygen sensor before catalytic converter 2, during overrun: signal outside limit value
+128900	oxygen sensor upstream of the catalyst, dynamics
 128901	0x128901 Oxygen sensor before catalytic converter, dynamics: slow response
 128902	0x128902 Oxygen sensor before catalytic converter, dynamics: slow response
+128A00	oxygen sensor upstream of the catalyst 2, dynamics
 128A01	0x128A01 Oxygen sensor before catalytic converter 2, dynamics: slow response
 128A02	0x128A02 Oxygen sensor before catalytic converter 2, dynamics: slow response
 128B01	0x128B01 Oxygen sensor before catalytic converter, installation: sensor not correctly fitted in exhaust system
@@ -809,6 +811,7 @@
 231502	0x231502 Fault memory entry: transmission failed
 231F04	0x231F04 EGS via A and FA CAN: communication error
 233004	0x233004 service (0x5E0, OBD sensor diagnosis status): missing
+29F200	High fuel pressure, plausibility: pressure too low
 CD8408	0xCD8408 FlexRay Bus: controller reset performed
 CD840A	0xCD840A FA-CAN Bus: communication error
 CD841F	0xCD841F FlexRay physical bus error on BUS 1: communication error

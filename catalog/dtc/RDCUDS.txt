@@ -1,4 +1,9 @@
 022000	Energy saving mode active
+022008	Coding: control unit is not coded
+022009	Coding: error occurred during coding data transaction
+02200A	Coding: coding data signature invalid
+02200B	Coding: coding data do not match the vehicle
+02200C	Coding: implausible data during coding data transaction
 02FF20	Dummy fault memory entry in component fault range, for test purposes only
 481F80	RDC control unit in line-end mode
 481F81	Control unit defective - EEPROM fault

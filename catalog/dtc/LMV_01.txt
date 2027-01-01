@@ -6,6 +6,10 @@
 02190C	Coding: implausible data during coding data transaction
 02190D	Coding: coding data not qualified
 02FF19	DM_TEST_APPL
+440000	Electric machine active in a vehicle that is not a hybrid
+440001	Temperature sensor, electronic fault
+440002	Temperature sensor, temperature outside value range
+440003	Temperature sensor, temperature implausibly different
 44003C	Terminal 30: undervoltage
 44003D	Terminal 30: overvoltage
 44003E	Terminal 30: open circuit
@@ -16,6 +20,7 @@
 44007E	Electrical load circuit: faulty
 44007F	Control unit: internal fault (Watchdog)
 440080	Control unit: overtemperature
+440081	Dummy DTC, is not entered
 440083	Control unit: EEPROM write/read error
 440084	Control unit: EEPROM End of Life
 4400FA	Control unit: not coded
@@ -30,6 +35,7 @@
 440103	Classification: missing
 440104	Initial calibration: missing
 440105	Calibration: faulty
+440107	Control unit: internal error
 440108	Control unit: internal fault (Watchdog, unexpected reset)
 440109	Control unit: internal fault (Watchdog, deactivated)
 44010F	Control unit: internal error
@@ -48,13 +54,16 @@ CF441F	LMV, FlexRay: line fault
 CF4420	LMV, FlexRay: logical bus fault
 CF4BFF	DM_TEST_COM
 CF5401	Message (target torque, Sollmoment, 43.1.4) missing, receiver LMV (A-FlexRay), transmitter DSC (A-FlexRay)
+CF5402	Message (data drivetrain_2, 230.0.2) missing, receiver LMV (A-FlexRay), transmitter DME1 (A-FlexRay)
 CF5408	Message (mileage, Kilometerstand, 276.4.8) missing, receiver LMV (A-FlexRay), transmitter instrument cluster (FA-CAN)
 CF5409	Message (terminals, 116.0.2) missing, receiver LMV (A-FlexRay), transmitter CAS (Body-CAN)
 CF5412	Message (vehicle speed, Geschwindigkeit_Fahrgzeug, 55.3.4) missing, receiver LMV (A-FlexRay), transmitter ICM_QL (A-FlexRay)
 CF5440	Message (target torque, Sollmoment, 43.1.4) faulty, receiver LMV (A-FlexRay), transmitter DSC (A-FlexRay)
+CF5441	Message (data drivetrain_2, 230.0.2) faulty, receiver LMV (A-FlexRay), transmitter DME1 (A-FlexRay)
 CF5449	Message (terminals, Klemmen, 116.0.2) faulty, receiver LMV (A-FlexRay), transmitter CAS (Body-CAN)
 CF5453	Message (vehicle speed, Geschwindigkeit_Fahrzeug, 55.3.4) faulty, receiver LMV (A-FlexRay), transmitter ICM_QL (A-FlexRay)
 CF5480	Interface DSC (torque setpoint specification, Sollwertvorgabe Drehmoment, 43.1.4): signal invalid
+CF5481	Interface DME1 (gearbox gear status, 230.0.2): signal invalid
 CF5488	Interface instrument cluster (mileage, Kilometerstand, 276.4.8): signal invalid
 CF5489	Interface CAS (terminals, Klemmen, 116.0.2): signal invalid
 CF5493	Interface ICM_QL(vehicle speed, Geschwindigkeit_Fahrzeug, 55.3.4) signal invalid

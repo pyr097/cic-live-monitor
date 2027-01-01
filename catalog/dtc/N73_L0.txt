@@ -14,6 +14,7 @@
 002730	CDKFMAS - Mixture adaptation total fault
 002731	CDKENWS - camshaft controller inlet
 002733	CDKFMAS - Mixture adaptation total fault Bank2
+002736	CDKLSVE - Oxygen sensor before catalytic converter, electrical error
 002737	CDKWFS - EWS3.3 manipulation guard
 002738	CDKKAT - Catalytic conversion
 002742	CDKMD00 - Failure recognition cyl.1

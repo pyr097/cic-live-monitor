@@ -225,6 +225,7 @@
 002F85	0x2F85 DME, internal fault: internal temperature sensor signal
 002F8F	0x2F8F accelerator and brake pedal module, plausibility
 002F91	0x2F91 speed limitation when the vehicle
+002F94	fuel pump relay, control
 002F9A	0x2F9A outside temperature sensor, communication
 002F9E	0x2F9E Thermal oil level sensor
 002FA3	0x2FA3 coding missing

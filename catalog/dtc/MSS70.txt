@@ -31,6 +31,8 @@
 002A1A	Tank vent system, function
 002A1B	Fuel filler cap
 002A1C	Fuel level, plausibility
+002A2E	mixture control
+002A2F	mixture control 2
 002A30	Valvetronic, eccentric shaft sensor: power supply
 002A31	Valvetronic, eccentric shaft sensor: control
 002A32	Valvetronic, eccentric shaft sensor: reference
@@ -56,9 +58,15 @@
 002A46	Valvetronic, adaptation
 002A47	Valvetronic, eccentric shaft sensor: plausibility
 002A80	Intake VANOS, control
+002A81	intake VANOS, control 2
 002A82	Intake VANOS
 002A85	Exhaust VANOS, control
+002A86	exhaust VANOS, control 2
 002A87	Exhaust VANOS, mechanics
+002A8A	Intake VANOS, adaptation stop
+002A8C	Outlet-VANOS, adaptation stop
+002A92	Exhaust VANOS 1, control
+002A93	inlet VANOS control
 002A94	Crankshaft sensor, signal
 002A95	Crankshaft sensor, synchronisation
 002A96	Crankshaft sensor, tooth error
@@ -67,12 +75,15 @@
 002A99	Crankshaft - exhaust camshaft, correlation
 002A9A	Camshaft sensor inlet, signal
 002A9B	Camshaft sensor outlet, signal
+002A9C	Crankshaft sensor, electrical
 002A9E	Camshaft sensor inlet, Synchronisation
 002A9F	Camshaft sensor outlet, synchronisation
 002AA0	Camshaft sensor inlet, signal
 002AA1	Camshaft sensor outlet, signal
 002AA2	Camshaft sensor inlet, gap loss
 002AA3	Exhaust camshaft sensor, gap loss
+002AA4	Intake camshaft sensor, tooth error
+002AA5	Camshaft sensor outlet, tooth error
 002AA8	Variable intake system actuator motor: control
 002AA9	Variable intake system actuator motor 2: control
 002AAA	Variable intake system, plausibility
@@ -87,11 +98,15 @@
 002AB6	Control unit, internal error: multiple output stage module
 002AC1	Sound flap, control
 002AC6	Button driving dynamics control (SPORT button), signal
+002AC7	Sport switch illumination, electrical
 002ACB	DME main relay, control
 002ACC	DME main relay, shift delay
 002AD0	Transmission control
 002ADF	Idle speed control, speed
+002AE0	idling control at cold start, plausibility
 002AE4	Crankcase breather heater relay, control
+002AE5	Idle actuator position OPEN
+002AE6	Idle actuator position CLOSED
 002C24	Oxygen sensors before catalytic converter, swapped
 002C27	Oxygen sensor before catalytic converter, system check
 002C28	Oxygen sensor before catalytic converter 2, system check
@@ -132,6 +147,8 @@
 002C7C	Oxygen sensor after catalytic converter 2, signal
 002C7E	Oxygen sensor after catalytic converter, trim control
 002C7F	Oxygen sensor after catalytic converter 2, trim control
+002C92	Exhaust temperature sensor, electrical
+002C93	Exhaust temperature sensor, plausibility
 002C9C	Oxygen sensor heater before catalytic converter, control
 002C9D	Oxygen sensor heater before catalytic converter 2, control
 002C9E	Oxygen sensor heater after catalytic converter, control
@@ -199,6 +216,9 @@
 002DD4	Message (TxU) missing
 002DD5	Message from EKP missing
 002DE0	Message from electronic fuel pump missing, EKP
+002DE1	Fuel level sensor, left: signal
+002DE2	Fuel level sensor, right: signal
+002DE3	ing 2DE3 message of the instrument cluster, I-combi 7
 002DEB	Power management, vehicle electrical system monitoring
 002DEC	Power management, battery monitoring
 002DED	Power management, closed-circuit current monitoring
@@ -222,6 +242,7 @@
 002E35	Injection valve cylinder 6, control
 002E68	Knock sensor signal 1
 002E69	Knock sensor signal 2
+002E6A	knock sensor signal 3
 002E77	Ignition power supply
 002E7C	Bit-serial data interface, signal
 002E81	Electric water pump, speed deviation
@@ -263,6 +284,8 @@
 002F58	Automatic start, control
 002F63	Brake light switch, plausibility
 002F64	Brake light test switch, plausibility
+002F65	Brake booster, system Check
+002F66	Brake booster, electrical ATIC39
 002F67	Clutch switch, signal
 002F6C	Exhaust flap, control
 002F71	E-box fan, control
@@ -279,6 +302,8 @@
 002FA3	Coding missing
 002FA4	Wrong data record
 002FC6	Energy saving mode (production, transport, workshop mode) active
+002FDA	Crankcase ventilation, system Check
+002FDB	Crankcase ventilation, electrical ATIC39
 00CD87	PT-CAN communication error
 00CD8B	Local CAN communication error
 00CD8F	PT-CAN communication error

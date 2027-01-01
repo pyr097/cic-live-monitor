@@ -142,6 +142,156 @@
 002942	FI_ESVLB2 - injection valve low side petrol 2
 002943	FI_ESVLB4 - injection valve low side petrol 4
 002944	FI_CAN_DME_K - CAN DME coupling error
+0029CC	MD - misfire, several cylinders
+0029CD	MD00 - misfire, cylinder 1
+0029CE	MD08 - misfire, cylinder 2
+0029CF	MD04 - misfire, cylinder 3
+0029D0	MD10 - misfire, cylinder 4
+0029D1	MD02 - misfire, cylinder 5
+0029D2	MD06 - misfire, cylinder 6
+0029D3	MD01 - misfire, cylinder 7
+0029D4	MD09 - misfire, cylinder 8
+0029D5	MD05 - misfire, cylinder 9
+0029D6	MD11 - misfire, cylinder 10
+0029D7	MD03 - misfire, cylinder 11
+0029D8	MD07 - misfire, cylinder 12
+0029DD	CAN_SWE - rough road detection
+0029E2	DSKV - fuel rail, pressure sensor signal
+0029E3	HDR - fuel pressure control, plausibility
+0029E4	MSVE - volume control valve, control
+0029E5	FRAO - mixture adaptation, upper speed range
+0029ED	FRAU - mixture adaptation, lower speed range
+0029F4	KAT - catalyst conversion
+002A19	TEVE - tank vent valve, control
+002A1C	FST - fuel level, plausibility
+002A2A	RBVE - return vent valve, control
+002A58	VVTE - Valvetronic, power supply
+002A59	VVTFFS - Valvetronic, eccentric shaft sensor: control
+002A5B	VVTFRS - Valvetronic, eccentric shaft sensor: reference
+002A5D	VVTPLA - Valvetronic, eccentric shaft sensor: plausibility
+002A5F	VVTUSE - Valvetronic, eccentric shaft sensor: power supply
+002A61	VVTLRN - Valvetronic, adjustment range
+002A63	VVTSTE - Valvetronic, actuator motor: leak monitoring, direction of rotation
+002A65	VVTFSG - Valvetronic, internal error
+002A67	VVTEST - Valvetronic, actuator motor: control
+002A69	VVTULV - Valvetronic, actuator motor: power supply
+002A6B	VVTPMN - Valvetronic, power limitation
+002A6C	VVTAN - Valvetronic, position at restart: plausibility
+002A6D	VVTOVL - Valvetronic, electrical overload protection
+002A80	ENWSE - intake VANOS, control
+002A83	ENWS - intake VANOS
+002A85	ANWSE - outlet-VANOS, control
+002A88	ANWS - outlet-VANOS
+002B5C	NKW - crankshaft sensor, signal
+002B5D	BM - crankshaft sensor, plausibility
+002B62	PH - camshaft sensor, intake
+002B63	PH2 - camshaft sensor, exhaust
+002B7A	RAV - return shut-off valve, control
+002B81	LLRB - idle speed control in homogeneous operation
+002B8A	KRNT - control unit, internal error: knock control, zero test
+002B8B	KROF - control unit, internal error: knock control, offset
+002B8C	KRTP - control unit, internal error: knock control, test pulse
+002B98	NVRMON - control unit, internal error: RAM backup, plausibility
+002B99	NVRBUP - control unit, internal error: RAM backup
+002B9A	URRAM - control unit, internal error: RAM
+002B9B	URROM - control unit, internal error: ROM
+002B9C	URRST - control unit, internal error: reset
+002BAC	SGAPL - DME, DME2: program version difference
+002BAD	SGA - DME,DME2: hardware, plausibility
+002C24	LSVV - oxygen sensors before catalytic converter, swapped
+002C37	HELSU - oxygen sensor before catalytic converter, heater interconnection
+002C39	DYLSU - oxygen sensor before catalytic converter, dynamics
+002C3B	ULSU - oxygen sensor before catalytic converter, not plugged in
+002C45	LSV - oxygen sensor before catalytic converter
+002C47	LSUKS - oxygen sensor before catalytic converter, sensor line
+002C49	PLLSU - oxygen sensor before catalytic converter, plausibility
+002C4B	ICLSU - control unit, internal error: oxygen sensor module
+002C4D	LSUIP - oxygen sensor before catalytic converter, pump current line
+002C4F	LSUIA - oxygen sensor before catalytic converter, alignment line
+002C51	LSUUN - oxygen sensor before catalytic converter, nernst line
+002C53	LSUVM - oxygen sensor before catalytic converter, virtual ground
+002C71	LSH - oxygen sensor after catalytic converter
+002C87	TABG - exhaust temperature sensor, signal
+002C8A	TABGPL - exhaust temperature sensor, plausibility
+002C9C	HSVE - oxygen sensor heater before catalytic converter, control
+002C9E	HSHE - oxygen sensor heater after catalytic converter, control
+002CA0	HSV - oxygen sensor heater before catalytic converter
+002CA8	HSH - oxygen sensor heater after catalytic converter, function
+002CEF	DKE - throttle actuator, control
+002CF1	DVEL - throttle actuator, position monitoring
+002CF9	DKPOT1 - throttle potentiometer 1
+002CFA	DKPOT2 - throttle potentiometer 2
+002CFF	DKAD_GAIN - throttle actuator, amplifier calibration
+002D00	DKAD_FS - throttle actuator, spring check closing spring
+002D01	DKAD_FOE - throttle actuator, spring check opening spring
+002D02	DKAD_NLP - throttle actuator, limp-home air point
+002D03	DKAD_UWBD - throttle actuator, abort alignment because of environmental condition
+002D04	DKAD_UMA - throttle actuator, checking lower block
+002D0F	HFM - mass air flow sensor, signal
+002D1A	PWG12 - accelerator pedal module, pedal position sensor
+002D1B	PWG1 - accelerator pedal module, accelerator sensor signal 1
+002D1C	PWG2 - accelerator pedal module, pedal sensor 2 signal
+002D28	DPSR - differential pressure sensor, intake manifold: signal
+002D29	PDPSR - differential pressure sensor, intake manifold: plausibility
+002D6D	UF2SG - DME, internal error: DME/DME2 monitoring
+002D6E	UFMV - DME, internal error: actual torque monitoring
+002D6F	UFRFC - DME, internal error: air path monitoring
+002D70	UFSGA - DME, internal error: monitoring engine functions
+002D71	UFSGB - DME, internal error: monitoring input variable
+002D75	UFNC - DME, internal error: monitoring engine speed
+002D76	UFSPSC - DME, internal error: accelerator pedal module monitoring
+002D77	MBV - DME, DME2: torque comparison
+002DC1	CAN_PM - message from power module missing
+002DCF	CAN_KOMBI - CAN, control panel: signal error
+002DD7	CAN_DSC - message from DSC missing, timeout
+002DD9	CAN_ARS - CAN, ARS: signal error
+002DDA	CAN_CAS - CAN, CAS: signal error
+002DDB	INS - CAN, IHKA: signal error
+002DDC	CAN_SZL - message from SZL is missing
+002DDD	CAN_VVT - Valvetronic message missing
+002DDE	VVTCAN - local-CAN communication
+002DE6	CAN_DME - local-CAN, DME/DME2: communication
+002E24	ZKU1 - ignition coil cylinder 1
+002E25	ZKU2 - ignition coil cylinder 2
+002E26	ZKU3 - ignition coil cylinder 3
+002E27	ZKU4 - ignition coil cylinder 4
+002E28	ZKU5 - ignition coil cylinder 5
+002E29	ZKU6 - ignition coil cylinder 6
+002E2A	ZKU7 - ignition coil cylinder 7
+002E2B	ZKU8 - ignition coil cylinder 8
+002E2C	ZKU9 - ignition coil cylinder 9
+002E2D	ZKU10 - ignition coil cylinder 10
+002E2E	ZKU11 - ignition coil cylinder 11
+002E2F	ZKU12 - ignition coil cylinder 12
+002E68	KS1 - knock sensor signal 1
+002E69	KS2 - knock sensor signal 2
+002E6A	KS3 - knocking sensor signal 3
+002E6E	DZKUB - ignition, monitoring: burn duration
+002E97	GEN - alternator
+002E98	BSD - alternator, communication
+002E9F	TOENS - oil condition sensor
+002EA0	QLT - oil condition sensor
+002EE0	TMOT - coolant temperature sensor, signal
+002EEA	TKASIG - radiator outlet temperature sensor, signal
+002EEC	TKAPL - radiator outlet temperature sensor, plausibility
+002EF4	THS - map-controlled thermostat, mechanics
+002EF5	KFKE - map-controlled thermostat, control
+002EFE	ELUEE - electric fan, control
+002F08	TANSSIG - intake air temperature sensor, signal
+002F44	EWS - EWS manipulation protection
+002F45	DWA - EWS-DME interface
+002F46	WCA - EWS rolling code storage
+002F4E	VFZG - vehicle speed, signal
+002F50	VAT - vehicle speed, plausibility
+002F59	STS - Automatic start, start signal
+002F5A	STA - Automatic start
+002F62	BREMSE - brake light switch
+002F6C	AKR - exhaust flap, control
+002F71	EBOXL - E-box fan, control
+002F76	PUS - ambient pressure sensor, signal
+002F7B	OELD - oil pressure switch, plausibility
+002F8A	UB - battery voltage
+002F99	TUMG - outside temperature sensor, plausibility
 003001	FI_H2RT_NOT - temperature H2 rail emergency changeover
 003002	FI_H2RT - temperature H2-Rail
 003003	FI_H2RP_NOT - pressure H2 rail emergency changeover
@@ -190,6 +340,103 @@
 003053	FI_DKAD - sum error, throttle adaptation
 003054	FI_TKASIG - signal error TKA
 003055	FI_TKAPL - plausibility error TKA
+0030E8	RKAT - cylinder charge limitation
+0032C8	CAN_H2BOX - H2 and HDEV control unit, CAN communication
+0032C9	H2BBOOST - H2 and HDEV control unit, control of booster: timeout
+0032CA	H2BUB - H2 and HDEV control unit, power supply
+0032CB	H2BSEG - H2 and HDEV control unit, segment time signal: plausibility
+0032CC	H2BSYS - H2 and HDEV control unit, internal error
+0032CD	H2BMODE - H2 and HDEV control unit, fuel mode: plausibility
+0032CE	H2BUSENS1 - H2 rail pressure sensor, power supply
+0032D0	BH2E - H2 and HDEV control unit, change of fuel mode: control
+0032D1	H2BSEGE - H2 and HDEV control unit, control: segment time
+0032D2	EVZ1 - H2 and HDEV control unit, valve control cyl. 1
+0032D3	EVZ2 - H2 and HDEV control unit, valve control cyl. 2
+0032D4	EVZ3 - H2 and HDEV control unit, valve control cyl. 3
+0032D5	EVZ4 - H2 and HDEV control unit, valve control cyl. 4
+0032D6	EVZ5 - H2 and HDEV control unit, valve control cyl. 5
+0032D7	EVZ6 - H2 and HDEV control unit, valve control cyl. 6
+0032D8	EVZ7 - H2 and HDEV control unit, valve control cyl. 7
+0032D9	EVZ8 - H2 and HDEV control unit, valve control cyl. 8
+0032DA	EVZ9 - H2 and HDEV control unit, valve control cyl. 9
+0032DB	EVZ10 - H2 and HDEV control unit, valve control cyl. 10
+0032DC	EVZ11 - H2 and HDEV control unit, valve control cyl. 11
+0032DD	EVZ12 - H2 and HDEV control unit, valve control cyl. 12
+0032DE	EBVLH1 - H2 injection valve, low side cyl. 1
+0032DF	EBVLH2 - H2 injection valve, low side cyl. 2
+0032E0	EBVLH3 - H2 injection valve, low side cyl. 3
+0032E1	EBVLH4 - H2 injection valve, low side cyl. 4
+0032E2	EBVLH5 - H2 injection valve, low side cyl. 5
+0032E3	EBVLH6 - H2 injection valve, low side cyl. 6
+0032E4	EBVLH7 - H2 injection valve, low side cyl. 7
+0032E5	EBVLH8 - H2 injection valve, low side cyl. 8
+0032E6	EBVLH9 - H2 injection valve, low side cyl. 9
+0032E7	EBVLH10 - H2 injection valve, low side cyl. 10
+0032E8	EBVLH11 - H2 injection valve, low side cyl. 11
+0032E9	EBVLH12 - H2 injection valve, low side cyl. 12
+0032EA	ESVLB1 - injector, low side cyl. 1
+0032EB	ESVLB2 - injector, low side cyl. 2
+0032EC	ESVLB3 - injector, low side cyl. 3
+0032ED	ESVLB4 - injector, low side cyl. 4
+0032EE	ESVLB5 - injector, low side cyl. 5
+0032EF	ESVLB6 - injector, low side cyl. 6
+0032F0	ESVLB7 - injector, low side cyl. 7
+0032F1	ESVLB8 - injector, low side cyl. 8
+0032F2	ESVLB9 - injector, low side cyl. 9
+0032F3	ESVLB10 - injector, low side cyl. 10
+0032F4	ESVLB11 - injector, low side cyl. 11
+0032F5	ESVLB12 - injector, low side cyl. 12
+0032F6	EVHKS1 - injector or gas injection valve, high side: short circuit cyl. 1
+0032F7	EVHKS2 - injector or gas injection valve, high side: short circuit cyl. 2
+0032F8	EVHKS3 - injector or gas injection valve, high side: short circuit cyl. 3
+0032F9	EVHKS4 - injector or gas injection valve, high side: short circuit cyl. 4
+0032FA	EVHKS5 - injector or gas injection valve, high side: short circuit cyl. 5
+0032FB	EVHKS6 - injector or gas injection valve, high side: short circuit cyl. 6
+0032FC	EVHKS7 - injector or gas injection valve, high side: short circuit cyl. 7
+0032FD	EVHKS8 - injector or gas injection valve, high side: short circuit cyl. 8
+0032FE	EVHKS9 - injector or gas injection valve, high side: short circuit cyl. 9
+0032FF	EVHKS10 - injector or gas injection valve, high side: short circuit cyl. 10
+003300	EVHKS11 - injector or gas injection valve, high side: short circuit cyl. 11
+003301	EVHKS12 - injector or gas injection valve, high side: short circuit cyl. 12
+003302	EVHS1 - injector or gas injection valve, high side cyl. 1
+003303	EVHS2 - injector or gas injection valve, high side cyl. 2
+003304	EVHS3 - injector or gas injection valve, high side cyl. 3
+003305	EVHS4 - injector or gas injection valve, high side cyl. 4
+003306	EVHS5 - injector or gas injection valve, high side cyl. 5
+003307	EVHS6 - injector or gas injection valve, high side cyl. 6
+003308	EVHS7 - injector or gas injection valve, high side cyl. 7
+003309	EVHS8 - injector or gas injection valve, high side cyl. 8
+00330A	EVHS9 - injector or gas injection valve, high side cyl. 9
+00330B	EVHS10 - injector or gas injection valve, high side cyl. 10
+00330C	EVHS11 - injector or gas injection valve, high side cyl. 11
+00330D	EVHS12 - injector or gas injection valve, high side cyl. 12
+00330E	H2RT_NOT - H2 rail temperature, signal: H2 emergency shutoff
+00330F	H2RT - H2 rail temperature, signal
+003310	H2RTPL - H2 rail temperature, plausibility
+003311	H2RP_NOT - H2 rail pressure sensor, signal: H2 emergency shutoff
+003312	H2RP - H2 rail pressure sensor, signal
+003313	H2RPPL - H2 rail pressure sensor, plausibility
+003314	H2DRE - H2 pressure control, control
+003315	HDRH2 - H2 pressure control, plausibility
+003316	DH2RAIL - H2 rail pressure, pressure loss
+003317	UFBA - DME, internal error: operating mode monitoring
+003318	LLRH2 - idle speed control, H2 operation
+003319	KVSH2 - mixture adaptation, H2 operation
+00331B	H2_AGA - lambda control in H2 operation
+00331C	UFRKH2 - DME, internal error: H2 fuel quantity
+00331D	CAN_CESG - message from CEM missing
+00331E	T_SYS - message from KOMBI, system time: timeout
+00331F	H2STA - start duration in H2 operation, timeout
+003320	RZDET - backfiring
+003321	H2BANOT - Valvetronic: emergency changeover to petrol
+003322	USENS_DK - throttle potentiometer, power supply
+003323	USENS_PWG - pedal position sensor, power supply
+003324	USENS_HFM - mass air flow sensor, power supply
+003327	DKPOT12 - throttle potentiometer, plausibility
+003328	DKAD_OMA - throttle actuator, check of upper stop
+00332A	KGEA - crankcase ventilation, shutoff valve: control
 00CD87	FI_CAN_PT - PT-CAN transmit error
 00CD8B	FI_CAN_LO - LO-CAN transmit error
+00CDDD	EGS - message (transmission data, BA)
+00EA60	UFKOOR - INFO acceleration monitoring
 00FFFF	Unknown fault location

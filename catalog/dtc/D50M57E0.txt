@@ -238,10 +238,12 @@
 0043EA	Quantity mean value adaptation
 0043EB	Quantity mean value adaptation
 0043ED	Quantity mean value adaptation
+0043EF	Pre-supply pressure sensor, Offsetest
 0043F0	Electric coolant temperature heater, control
 0043F1	Electric coolant temperature heater, control
 0043F2	Electric coolant temperature heater, control
 0043F3	Electric coolant temperature heater, control
+0043FF	Fuel temperature sensor, plausibility
 004403	internal ECU 17
 004410	Injector cylinder 1, control
 004411	Injector cylinder 1, control
@@ -453,7 +455,10 @@
 004711	internal ECU 8
 004712	internal ECU 8
 004713	internal ECU 8
+00471A	Critical engine oil mass
+00471B	Critical engine oil mass
 004723	internal ECU 9
+00472B	Motor oil, oil viscosity critical
 004730	amount control valve current control
 004731	amount control valve current control
 004732	amount control valve current control

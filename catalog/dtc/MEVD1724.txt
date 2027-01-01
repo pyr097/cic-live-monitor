@@ -1,5 +1,10 @@
 000000	000000 fault location not defined
 021200	0x021200 Energy saving mode active
+021208	DME, coding: missing
+021209	DME, coding: write error
+02120A	DME, coding: signature check faulty
+02120B	DME, coding: vehicle identification number incorrect
+02120C	DME, coding: data implausible
 02FF12	0x02FF12 Fault memory entry: only to test
 100001	0x100001 Throttle valve, function: sticks briefly
 100101	0x100101 Throttle valve, function: sticks permanently
@@ -134,9 +139,13 @@
 113025	0x113025 Ignition and injector relay, injection supply voltage: short circuit to positive
 113026	0x113026 Ignition and injector relay, injection supply voltage: short circuit to ground
 113027	0x113027 Ignition and injector relay, injection supply voltage: open circuit
+114101	Cylinder-selective mixture monitoring via rough running, cylinder 1: mixture too lean
 114102	0x114102 Cylinder-selective mixture monitoring via rough running, cylinder 1: mixture too rich
+114201	Cylinder-selective mixture monitoring via rough running, cylinder 2: mixture too lean
 114202	0x114202 Cylinder-selective mixture monitoring via rough running, cylinder 2: mixture too rich
+114301	Cylinder-selective mixture monitoring via rough running, cylinder 3: mixture too lean
 114302	0x114302 Cylinder-selective mixture monitoring via rough running, cylinder 3: mixture too rich
+114401	Cylinder-selective mixture monitoring via rough running, cylinder 4: mixture too lean
 114402	0x114402 Cylinder-selective mixture monitoring via rough running, cylinder 4: mixture too rich
 117120	0x117120 Minimal quantity adaptation, injector cylinder 1: adaptation value outside valid range
 117121	0x117121 Minimal quantity adaptation, injector cylinder 1: controller value outside valid range
@@ -184,11 +193,22 @@
 119404	0x119404 Rail pressure sensor, signal: stuck
 11A001	0x11A001 High fuel pressure, plausibility: pressure too high
 11A002	0x11A002 High fuel pressure, plausibility: pressure too low
+11A031	Low-pressure fuel system, electric fuel pump: pressure too low
+11A032	fuel low pressure system, electric fuel pump: pressure too low at low tank level
 11A401	0x11A401 High fuel pressure at injection enable: pressure too low
 11A701	0x11A701 Rail pressure sensor, plausibility: pressure too high
 11A702	0x11A702 Rail pressure sensor, plausibility: pressure too low
 11AC01	0x11AC01 High fuel pressure, plausibility, cold start: pressure too high
 11AC02	0x11AC02 High fuel pressure, plausibility, cold start: pressure too low
+11B120	ethanol sensor, electrical: Short circuit to positive
+11B121	ethanol sensor, electrical: short circuit to ground
+11B122	ethanol sensor, working range: ethanol content is too high
+11B123	ethanol sensor, working range: ethanol content is too low
+11B124	ethanol sensor self-diagnosis: ethanol content implausible
+11B125	ethanol sensor, Working range: temperature too high
+11B126	ethanol sensor, Working range: temperature too low
+11B127	ethanol sensor self-diagnosis: temperature implausible
+11B128	ethanol sensor, plausibility: ethanol content implausible
 11B401	0x11B401 High fuel pressure at or after injection enable (ambient condition set 2. after time delay): pressure too low
 11B501	0x11B501 High fuel pressure after injection enable: pressure too low
 11B510	0x11B510 Injection, emergency operation: cylinder failed
@@ -259,6 +279,9 @@
 12AE01	0x12AE01 Oxygen sensor after catalytic converter: signal stuck rich
 12AF01	0x12AF01 Oxygen sensor after catalytic converter, from lean to rich: delayed response
 12AF08	0x12AF08 Oxygen sensor after catalytic converter, during overrun, from rich to lean: delayed response
+12AF10	Oxygen sensor after catalytic converter, from lean to rich: delayed response
+12AF11	Oxygen sensor after catalytic converter, from rich to lean: delayed response
+12AF20	Oxygen sensor after catalytic converter: signal stuck rich
 12B001	0x12B001 Oxygen sensor after catalytic converter, from rich to lean: delayed response
 12B101	0x12B101 Oxygen sensor heater before catalytic converter, control: short circuit to positive
 12B102	0x12B102 Oxygen sensor heater before catalytic converter, control: short circuit to ground
@@ -268,6 +291,7 @@
 12B304	0x12B304 Oxygen sensor heater after catalytic converter, control: open circuit
 12B505	0x12B505 Oxygen sensor heater before catalytic converter, function: heating element faulty
 12B701	0x12B701 Oxygen sensor heater after catalytic converter, function: internal resistance too high
+12BB01	Oxygen sensor after catalytic converter, from lean to rich: delayed response
 12BD52	0x12BD52 Oxygen sensor before catalytic converter, electrical: signal line open circuit
 12BD60	0x12BD60 Oxygen sensor before catalytic converter, electrical: open circuit, virtual ground
 12BD80	0x12BD80 Oxygen sensor before catalytic converter: collective fault
@@ -344,6 +368,7 @@
 138904	0x138904 Radiator shutter, lower, control: open circuit
 138A11	0x138A11 Exhaust flap, plausibility: adjustment time implausible
 138A12	0x138A12 Exhaust flap: no feedback
+139001	Oxygen sensor after catalytic converter, from rich to lean: delayed response
 140001	0x140001 Misfire, several cylinders: injection is switched off
 140002	0x140002 Misfire, several cylinders: emissions-damaging after starting
 140004	0x140004 Misfire, several cylinders: emissions-damaging
@@ -365,6 +390,8 @@
 140402	0x140402 Misfire, cylinder 4: emissions-damaging after starting
 140404	0x140404 Misfire, cylinder 4: emissions-damaging
 140410	0x140410 Misfire, cylinder 4: detected
+144053	Cylinder-selective mixture monitoring via rough running, mixture too lean: Group error
+144055	Cylinder-selective mixture monitoring via rough running, mixture too rich: Group error
 150102	0x150102 Ignition, cylinder 1: burn duration too short
 150202	0x150202 Ignition, cylinder 2: burn duration too short
 150302	0x150302 Ignition, cylinder 3: burn duration too short
@@ -389,6 +416,7 @@
 152418	0x152418 Super knock cylinder 4: permanent injection shutdown
 152D08	0x152D08 Super knock: injection shutdown
 160001	0x160001 Crankshaft sensor, signal: missing
+160003	Crankshaft sensor, signal: invalid, substitute value calculation of internal signal (crankshaft speed): failed
 160020	0x160020 Crankshaft sensor, signal: implausible
 160021	0x160021 Crankshaft sensor: general loss of synchronisation
 160510	0x160510 Crankshaft sensor, plausibility: direction of rotation implausible
@@ -416,6 +444,7 @@
 168A80	0x168A80 Knock sensor 2, signal: engine noise above limit
 168A81	0x168A81 Knock sensor 2, signal: engine noise below limit or open circuit
 180001	0x180001 Catalytic converter: efficiency below limit
+180110	catalyst plausibility: exhaust back pressure is too high
 190001	0x190001 DMTL solenoid valve, control: short circuit to positive
 190002	0x190002 DMTL solenoid valve, control: short circuit to ground
 190004	0x190004 DMTL solenoid valve, control: open circuit
@@ -487,6 +516,7 @@
 1A2604	0x1A2604 Electric fan fuse relay, control: open circuit
 1A2804	0x1A2804 Electric fan, operational readiness: restricted
 1A2904	0x1A2904 Electric fan, operational readiness: not given
+1B0808	Vehicle speed, plausibility: speed signal implausible
 1B0A20	0x1B0A20 Rough road detection: wheel speed too high
 1B0A21	0x1B0A21 Rough road detection: no wheel speed signal received
 1B0A40	0x1B0A40 Vehicle speed, plausibility: speed too high
@@ -513,6 +543,7 @@
 1B2302	0x1B2302 EWS-DME message faulty: frame error
 1B2304	0x1B2304 EWS-DME message faulty: timeout
 1B2305	0x1B2305 FlexRay, message (DSC stabilisation status 2, 47.1.2): missing
+1B2904	Function enabling, speed limitation: code invalid
 1B5101	0x1B5101 Terminal 15_3, line from CAS, electrical: short circuit to positive
 1B5102	0x1B5102 Terminal 15_3, line from CAS, electrical: short circuit to ground
 1B5202	0x1B5202 Terminal 15N_1, supply switched by CAS, electrical: short circuit to ground
@@ -608,6 +639,7 @@
 1D3212	0x1D3212 Clutch temperature: warning threshold 2 exceeded without damage
 1D3650	0x1D3650 Rear axle differential, plausibility: transmission ratio implausible
 1D3701	0x1D3701 Power management, battery: speed increase due to low state of charge
+1D3702	Power management: emergency recharging aborted
 1D3810	0x1D3810 Clutch switch: positions to each other implausible
 1D3901	0x1D3901 EGS, signal monitoring (drivetrain turbine speed, Drehzahl_Getriebestrang_Turbine): signal loss or invalid signal content
 1D3A01	0x1D3A01 EGS, signal monitoring (drivetrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
@@ -622,6 +654,8 @@
 1E0102	0x1E0102 Idle speed control, cold start: speed too low
 1E0108	0x1E0108 Idle speed control, plausibility, cold start: speed implausible
 1E0308	0x1E0308 Idle speed control, plausibility, cold start: speed implausible
+1E2000	ethanol content exceeded warning level 1: 0x3539 engine oil, cold start
+1E2001	engine oil, cold start: ethanol content warning threshold exceeded 2
 1E5201	0x1E5201 Speed limitation with vehicle stationary: idle speed too high for too long
 1E5301	0x1E5301 Tamper protection: engine power too high
 1E5A20	0x1E5A20 Engine torque limitation: maximum target torque permanently exceeded
@@ -650,6 +684,7 @@
 1F0539	0x1F0539 DME, internal error, safety function: below minimum total torque
 1F053A	0x1F053A DME, internal error, safety function: separating clutch torque implausible compared with inertia torque
 1F053B	0x1F053B DME, internal error, safety function: torque request implausible
+1F053E	DME, internal fault, safety function: plausibility ethanol content
 1F0904	0x1F0904 DME, internal error, Valvetronic control: oxygen sensor
 1F0905	0x1F0905 DME, internal error, Valvetronic: current implausible
 1F0906	0x1F0906 DME, internal error, Valvetronic: voltage outside valid range
@@ -686,6 +721,10 @@
 1F2701	0x1F2701 DME, coding: write error
 1F2702	0x1F2702 DME, coding: signature check faulty
 1F2704	0x1F2704 DME, coding: data implausible
+1F2801	DME, software: program invalid
+1F2802	DME, software: data invalid
+1F4005	Power management: emergency start relay permanently closed
+1F4006	Power management: emergency start relay permanently open
 1F4A01	0x1F4A01 Ignition and injector relay, control: short circuit to positive
 1F4A02	0x1F4A02 Ignition and injector relay, control: short circuit to ground
 1F4A10	0x1F4A10 Ignition and injector relay, control: open circuit
@@ -708,6 +747,10 @@
 1FBC01	0x1FBC01 Check Control message: transport mode active
 1FBD00	0x1FBD00 Check Control message: Drive system! Stop carefully
 1FBD01	0x1FBD01 Check Control message: Drive system! Continued driving not possible
+1FBD05	Check Control message (ID 807): disconnect the charging cable
+1FBD06	Check Control message (ID 808): check the charging cable
+1FBD10	Limp-home manager: continuous gong request due to transmission fault
+1FBE06	Check Control message (ID 908): fuel tank empty. Reduced power
 200D04	0x200D04 DME, internal error, transmit signal monitoring: accelerator pedal implausible
 200F11	0x200F11 DME, internal error, transmit signal monitoring: actual wheel torque implausible
 200F12	0x200F12 DME, internal error, transmit signal monitoring: coordinated wheel torque implausible
@@ -738,6 +781,7 @@
 201020	0x201020 FlexRay Hardware: defective
 201101	0x201101 DME, tamper protection: program or data tampering detected
 20A701	0x20A701 Engine cooling system: coolant pump speed out of tolerance
+20A703	engine cooling system: component protection Temporary engine power reduction
 20A801	0x20A801 Engine cooling system: coolant pump shutdown due to overtemperature
 20A802	0x20A802 Engine cooling system: coolant pump shutdown due to overvoltage
 20A804	0x20A804 Engine cooling system: coolant pump shutdown due to blockage
@@ -774,6 +818,7 @@
 213C01	0x213C01 Power management, battery condition detection: deep discharge
 213C08	0x213C08 Power management, battery condition detection: deep discharge
 215001	0x215001 extended communication, intelligent battery sensor: malfunction
+21501D	Voltage of intelligent battery sensor 2, voltage of battery charging unit for restart: voltage difference too large
 215101	0x215101 Intelligent battery sensor, plausibility: temperature implausible
 215104	0x215104 Intelligent battery sensor, plausibility: voltage implausible
 215108	0x215108 Intelligent battery sensor, plausibility: current implausible
@@ -782,6 +827,12 @@
 215901	0x215901 Intelligent battery sensor, compatibility: version implausible
 215A01	0x215A01 Intelligent battery sensor, wake-up line, electrical: open circuit
 215C01	0x215C01 Intelligent battery sensor, self-diagnosis: system error
+215F40	Intelligent battery sensor, operating range: current too high
+215F41	Intelligent battery sensor, operating range: current too low
+215F42	Intelligent battery sensor, operating range: temperature too high
+215F43	Intelligent battery sensor, operating range: temperature too low
+215F44	Intelligent battery sensor, operating range: voltage too high
+215F45	Intelligent battery sensor, operating range: voltage too low
 216002	0x216002 MSA, monitoring: timeout
 216104	0x216104 MSA, monitoring: start delay
 216110	0x216110 Pinion starter: number of MSA reflex starts exceeded
@@ -789,6 +840,27 @@
 218001	0x218001 Battery charging unit: internal error
 218101	0x218101 Battery charging unit: line monitoring faulty
 218201	0x218201 Battery charging unit: auxiliary battery defective
+218202	Battery charging unit for restart, current sensor, plausibility: current implausible
+218203	Battery charging unit for restart, voltage sensor: short circuit to positive
+218204	Battery charging unit for restart, voltage sensor: short circuit to ground
+218205	Battery charging unit for restart, voltage sensor, plausibility: voltage implausible
+218206	Battery charging unit for restart, voltage sensor, operating range: voltage too high
+218207	Battery charging unit for restart, voltage sensor, operating range: voltage too low
+218208	Battery charging unit for restart, temperature sensor: short circuit to positive
+218209	Battery charging unit for restart, temperature sensor, plausibility: temperature implausible
+21820A	Battery charging unit for restart, temperature sensor, operating range: temperature too high
+21820B	Battery charging unit for restart, temperature sensor 2: short circuit to positive
+21820C	Battery charging unit for restart, temperature sensor 2, plausibility: implausible
+21820D	Battery charging unit for restart, temperature sensor 2, operating range: temperature too high
+21820E	Battery charging unit for restart, voltage sensor 2: short circuit to positive
+21820F	Battery charging unit for restart, voltage sensor 2: short circuit to ground
+218210	Battery charging unit for restart, voltage sensor 2, plausibility: voltage implausible
+218211	Battery charging unit for restart, voltage sensor 2, operating range: voltage too high
+218212	Battery charging unit for restart, voltage sensor 2, operating range: voltage too low
+218214	Battery charging unit for restart: internal error
+218215	Battery charging unit for restart: charging interrupted because of overtemperature/overvoltage/undervoltage
+218216	Battery charging unit for restart, control: short circuit to positive
+218217	Battery charging unit for restart, secondary battery: defective
 218301	0x218301 Battery charging unit: fault in isolating relay or wiring harness, or auxiliary battery deeply discharged
 218401	0x218401 Starting voltage converter/starter-generator, control: short circuit to positive
 218402	0x218402 Starting voltage converter/starter-generator, control: short circuit to ground
@@ -806,9 +878,27 @@
 21A00F	0x21A00F Limp-home manager: combustion engine shutdown inhibit request from electric machine control unit
 21A010	0x21A010 Limp-home manager: standby request from electric machine control unit
 21A011	0x21A011 Limp-home manager: request from electric machine control unit to deactivate electric machine starting device
+21A012	Limp-home manager: gearbox fault during hybrid operation detected by EGS
+21A013	Limp-home manager: gearbox fault during electric driving detected by EGS
+21A014	Limp-home manager: mechanical limp-home, speed too low
+21A015	Limp-home manager: electrical limp-home, below speed threshold 2
+21A016	Limp-home manager: electrical limp-home, below speed threshold 1
+21A017	Limp-home manager: request EGS forced upshift stage 2 from electric machine control unit
+21A018	Limp-home manager: request EGS forced upshift stage 3 from electric machine control unit
+21A01C	Limp-home manager: request EGS forced upshift stage 1 from electric machine control unit
+21A01D	Limp-home manager: gearbox hybrid sequence control faulty
+21A01E	Limp-home manager: AE failure detected
+21A01F	Limp-home manager: combustion engine not detected after attempted start
+21A020	Limp-home manager: EGS failure detected
+21A021	Limp-home manager: overtemperature of high-voltage battery, threshold 2
+21A022	Limp-home manager: overtemperature of high-voltage battery, threshold 1
+21A023	engine: false start or engine starting without a driver influence
+21A024	Limp-home manager: gearbox limited to gear 1
+21A110	Engine torque limitation: due to limp-home request from EME limp-home manager
 21A111	0x21A111 Engine speed limitation, stage 1: due to limp-home request from EME limp-home manager
 21A112	0x21A112 Engine speed limitation, stage 2: due to limp-home request from EME limp-home manager
 21A113	0x21A113 Engine speed limitation, stage 3: due to limp-home request from EME limp-home manager
+21A114	Limp-home manager: freewheeling and deactivation of electric machine starting system
 21A117	0x21A117 Limp-home manager: combustion engine switch-on request from electric machine control unit
 21A118	0x21A118 Limp-home manager: MSA deactivation request from electric machine control unit
 21A119	0x21A119 Limp-home manager: MSA deactivation request with Check Control message from electric machine control unit
@@ -821,6 +911,11 @@
 21A121	0x21A121 Limp-home manager: neutral shift request from EGS
 21A122	0x21A122 Limp-home manager: request from electric machine control unit to deactivate auxiliary start device
 21A210	0x21A210 Jump start terminal, signal monitoring (ripple status, Status_Welligkeit_FSSP): signal content invalid
+21A310	Emergency operation 1: collective fault for DME coupling
+21A330	Emergency operation 2: collective fault for DME coupling
+21A350	Emergency operation 3: collective fault for DME coupling
+21A370	Emergency operation 4: collective fault for DME coupling
+21A372	Emergency operation 5: collective fault for DME coupling
 21A411	0x21A411 Breakdown data memory, measured value: address invalid
 21A412	0x21A412 Breakdown data memory: application parameters invalid
 21A413	0x21A413 Breakdown data memory: application changed during runtime
@@ -836,6 +931,7 @@
 21A432	0x21A432 Long-term quality memory, measured value: address invalid
 21A433	0x21A433 Long-term quality memory: application changed during runtime
 21A434	0x21A434 Long-term quality memory, measured value: application invalid
+21A500	Limp-home manager: separating clutch component protection request, combustion engine shutdown
 21A501	0x21A501 Integrated launch clutch: stuck closed
 21A502	0x21A502 Integrated electric transmission oil pump: oxygen sensor
 21A503	0x21A503 Separating clutch: stuck closed
@@ -844,11 +940,76 @@
 21A506	0x21A506 EGS: mechanical limp home mode active
 21A507	0x21A507 EGS: reset
 21A510	0x21A510 Starting system, electric machine: timeout
+21A514	Starting system, belt starter, second start: timeout
+21A515	Starting system, belt starter: timeout
+21B000	Fuel tank pressure sensor/temperature sensor circuit - malfunction or open circuit (reported by TFM)
+21B001	Fuel tank pressure sensor/temperature sensor circuit - low (reported by TFM)
+21B002	Fuel tank pressure sensor/temperature sensor circuit - high (reported by TFM)
+21B003	Fuel tank pressure sensor/temperature sensor - pressure implausible (reported by TFM)
+21B004	Fuel tank pressure sensor/temperature sensor range or performance problem - pressure too high (reported by TFM)
+21B005	Fuel tank pressure sensor/temperature sensor range or performance problem - pressure too low (reported by TFM)
+21B006	Fuel tank pressure sensor/temperature sensor temperature implausible (reported by TFM)
+21B007	Fuel tank pressure sensor/temperature sensor range or performance problem - undertemperature (reported by TFM)
+21B008	Fuel tank pressure sensor/temperature sensor range or performance problem - overtemperature (reported by TFM)
+21B009	Fuel tank pressure sensor/temperature sensor - pressure signal stuck (reported by TFM)
+21B00A	Fuel tank pressure sensor/temperature sensor temperature implausible (reported by TFM)
+21B00B	Fuel tank ventilation system, tank function module timer - malfunction (reported by TFM)
+21B00C	Tank vent system - very small leak detected (reported by TFM)
+21B00D	Fuel tank shutoff valve control circuit - malfunction or open circuit (reported by TFM)
+21B00E	Fuel tank shutoff valve control circuit - low (reported by TFM)
+21B00F	Fuel tank shutoff valve control circuit - high (reported by TFM)
+21B010	Fuel tank shut-off valve - sticks open (reported by TFM)
+21B011	Fuel tank shut-off valve - sticks closed (reported by TFM)
+21B012	Fuel tank shutoff valve control circuit - low (reported by TFM)
+21B013	Atmospheric isolation valve control circuit - malfunction or open circuit (reported by TFM)
+21B014	Atmospheric isolation valve control circuit - low (reported by TFM)
+21B015	Atmospheric isolation valve control circuit - high (reported by TFM)
+21B016	Atmospheric isolation valve - sticks open (reported by TFM)
+21B017	Atmospheric isolation valve - sticks closed (reported by TFM)
+21B018	Atmospheric isolation valve control circuit - low (reported by TFM)
+21B019	Fuel filler flap position sensor/switch circuit - malfunction or open circuit (reported by TFM)
+21B01A	Fuel filler flap position sensor/switch circuit - low (reported by TFM)
+21B01B	Fuel filler flap position sensor/switch circuit - high (reported by TFM)
+21B01C	Fuel filler flap - sticks open (reported by TFM)
+21B01D	Fuel filler flap - sticks closed (reported by TFM)
+21B01E	Fuel filler flap position sensor/switch circuit - high (reported by TFM)
+21B01F	Fuel filler flap opening request sensor/switch circuit - malfunction or open circuit (reported by TFM)
+21B020	Fuel filler flap opening request sensor/switch circuit - low (reported by TFM)
+21B021	Fuel filler flap opening request sensor/switch circuit - high (reported by TFM)
+21B022	Fuel filler flap opening request sensor/switch - performance problem or sticks open (reported by TFM)
+21B023	Fuel filler flap opening request sensor/switch - sticks closed (reported by TFM)
+21B024	Fuel filler flap lock control - malfunction or open circuit (reported by TFM)
+21B025	Fuel filler flap lock control circuit - low (reported by TFM)
+21B026	Fuel filler flap lock control circuit - high (reported by TFM)
+21B029	Fuel filler flap lock control circuit - low (reported by TFM)
+21B02A	Automatic air flap control (AKKS), driver: oxygen sensor
+21B02B	Automatic air flap control (AKKS), driver, electrical: open circuit
+21B02C	Automatic air flap control (AKKS), driver, electrical: short circuit to positive
+21B02D	Automatic air flap control (AKKS), driver, electrical: short circuit to ground
+21B02E	Automatic air flap control (AKKS), supply voltage: outside OBD diagnosis range
+21B02F	Automatic air flap control (AKKS): failsafe active
+21B030	Automatic air flap control (AKKS), failsafe: oxygen sensor
+21B031	Automatic air flap control (AKKS), holding magnet, failsafe: oxygen sensor
+21B032	Automatic air flap control (AKKS), microprocessor, temperature signal: missing
+21B033	Automatic air flap control (AKKS), microprocessor, plausibility: temperature implausible
+21B034	Automatic air flap control (AKKS), microprocessor, plausibility: temperature outside valid range
+21B035	Automatic air flap control (AKKS), microprocessor, operating range: temperature too high
+21B036	Automatic air flap control (AKKS), microprocessor, operating range: temperature too low
+21B038	Automatic air flap control (AKKS), engine, operating range: temperature too high
+21B03A	Automatic air flap control (AKKS), engine: temperature warning threshold exceeded
+21B03B	Automatic air flap control (AKKS), supply voltage, plausibility: voltage implausible
+21B03C	Automatic air flap control (AKKS), supply voltage, operating range: voltage too high
+21B03D	Automatic air flap control (AKKS), position sensor: oxygen sensor
+21B03E	Automatic air flap control (AKKS), position sensor, electrical: open circuit
+21B03F	Automatic air flap control (AKKS), position sensor, electrical: short circuit to positive
+21B040	Automatic air flap control (AKKS), position sensor, electrical: short circuit to ground
+21B041	Automatic air flap control (AKKS), supply voltage, operating range: voltage too low
 230008	0x230008 Sleep coordinator communication: message implausible
 231501	0x231501 Fault memory entry: transmit buffer full
 231502	0x231502 Fault memory entry: transmission failed
 231F04	0x231F04 A and FA CAN, messages (transmission): missing
 233004	0x233004 FA-CAN, message (services, 0x5E0): missing, transmitter instrument cluster
+234A05	A-CAN, message (voltage-controlled mode, 0x432): missing
 235410	0x235410 Limp-home manager: idle speed increase request from electric machine control unit
 CD840A	0xCD840A FA-CAN Bus: communication error
 CD841F	0xCD841F FlexRay Bus: communication error after FlexRay wake-up
@@ -875,12 +1036,18 @@ CD9408	0xCD9408 FlexRay, message (driving dynamics crankshaft torque request, 58
 CD9432	0xCD9432 A-CAN, message (transmission control unit status, 0x39A) at undervoltage: missing
 CD9435	0xCD9435 A-CAN, message (powertrain data, 0x1AF) at undervoltage: missing
 CD9437	0xCD9437 FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4) at undervoltage: communication error
+CD944D	FlexRay, message (actual wheel speed, 46.0.1): signal error
+CD9462	FlexRay, message (torque of operating strategy, 94.1.2): missing
+CD9463	FlexRay, message (status electric traction motor, 238.1.2): missing
+CD9464	FlexRay, message (status electric traction motor operating mode, 94.0.2): missing
+CD9465	FlexRay, message (longitudinal acceleration at centre of gravity, 55.0.2): signal error
 CD9502	0xCD9502 FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4): alive check
 CD9504	0xCD9504 FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4): missing
 CD9508	0xCD9508 FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4): checksum incorrect
 CD9602	0xCD9602 FlexRay, message (drivetrain total wheel torque request, recuperation, 47.0.2): alive check
 CD9604	0xCD9604 FlexRay, message (drivetrain total wheel torque request, recuperation, 47.0.2): missing
 CD9608	0xCD9608 FlexRay, message (drivetrain total wheel torque request, recuperation, 47.0.2): checksum incorrect
+CD9610	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): signal error
 CD9702	0xCD9702 FlexRay, message (driving dynamics switch configuration, 272.4.8): alive check
 CD9704	0xCD9704 FlexRay, message (driving dynamics switch configuration, 272.4.8): missing
 CD9708	0xCD9708 FlexRay, message (driving dynamics switch configuration, 272.4.8): checksum incorrect
@@ -911,6 +1078,9 @@ CD9F02	0xCD9F02 FlexRay, message (DSC stabilisation status, 47.1.2): alive check
 CD9F04	0xCD9F04 FlexRay, message (DSC stabilisation status, 47.1.2): missing
 CD9F08	0xCD9F08 FlexRay, message (DSC stabilisation status, 47.1.2): checksum incorrect
 CD9F10	0xCD9F10 FlexRay, message (electric motor 1 data status, 238.0.2): missing
+CD9F11	FlexRay, message (DSC stabilisation status, 47.1.2): signal error
+CD9F12	FlexRay, message (driving dynamics switch configuration, 272.4.8): signal error
+CD9F13	FlexRay, message (vehicle speed, 55.3.4): signal error
 CDA002	0xCDA002 FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): alive check
 CDA004	0xCDA004 FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): missing
 CDA008	0xCDA008 FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): checksum incorrect
@@ -945,13 +1115,35 @@ CDA491	0xCDA491 FlexRay, message (front/rear axle target torque distribution, 43
 CDA492	0xCDA492 FlexRay, message (front/rear axle target torque distribution, 43.1.4): checksum incorrect
 CDA493	0xCDA493 FlexRay, message (front/rear axle target torque distribution, 43.1.4): missing
 CDA494	0xCDA494 FlexRay, message (coordinated total target brake torque, 63.1.4): missing
+CDA498	FlexRay, message (status electric traction motor, 238.1.2): signal error
+CDA509	FA-CAN, message (control Crash, 0x19B): missing
 CDA512	0xCDA512 FA-CAN, message (seat belt contact and seat occupancy status, 0x297): alive check
 CDA514	0xCDA514 FA-CAN, message (seat belt contact and seat occupancy status, 0x297): missing
+CDA515	FA-CAN, message (powertrain display data, 0x3FD): signal error
+CDA516	FA-CAN, signal (ST_CT_BON, central locking and flap status, 0x2FC), substitute value: invalid
 CDA518	0xCDA518 FA-CAN, message (seat belt contact and seat occupancy status, 0x297): checksum incorrect
 CDA520	0xCDA520 FA-CAN, message (pressure tank status, 0x2E7): missing
 CDA521	0xCDA521 FlexRay,message (operating strategy torque specification / torque specification
 CDA524	0xCDA524 FA-CAN, message (electric fuel pump status, 0x335): missing
 CDA525	0xCDA525 FA-CAN, message (electric fuel pump status, 0x335): signal error
+CDA56F	A-CAN, signal (TAR_RPM_ENG_CRSH_GRB, request torque crankshaft gearbox, 0xB0): invalid, substitute value calculation of internal signal (target speed of combustion engine): failed
+CDA643	FA-CAN, message (pressure tank status, 0x2E7): checksum incorrect
+CDA644	FA-CAN, message (pressure tank status, 0x2E7): alive check
+CDA665	A and FA CAN, signal (ST_GRSEL_GRB, status gearbox control unit, 0x39A): invalid, substitute value calculation of internal signal (actual drive position): failed
+CDA666	A and FA CAN, signal (ST_GRSEL_GRB, status gearbox control unit, 0x39A): invalid, substitute value calculation of internal signal (gearbox gear 1): failed
+CDA667	A and FA CAN, signal (ST_GRSEL_GRB, status gearbox control unit, 0x39A): invalid, substitute value calculation of internal signal (overall ratio of hybrid axle, electric machine to
+CDA668	A and FA CAN, signal (ST_GRSEL_GRB, status gearbox control unit, 0x39A): invalid, substitute value calculation of internal signal (gearbox ratio of combustion engine axle): failed
+CDA669	A and FA CAN, signal (ST_GRSEL_GRB, status gearbox control unit, 0x39A): invalid, substitute value calculation of internal signal (gearbox ratio, combustion engine to wheel): failed
+CDA66D	FA-CAN, message (status diagnosis OBD 6 drivetrain, 0x3CD): missing
+CDA66F	A-CAN, signal (REIN_GRDT, data gearbox line, 0x1AF): invalid, substitute value calculation of internal signal (overall ratio of rear axle): failed
+CDA670	A-CAN, signal (VRFD_TORQ_AVL_MOT_1, secured actual short-term data of electric motor 1, 0xCD): invalid, constant substitute value used (actual torque of the electric drive motor)
+CDA672	Communication, signals: invalid, substitute value calculation of internal signal (speed of electric drive motor): failed
+CDA677	FA-CAN, signal (ST_PENG_GRB, status gearbox line, 0x1AC): invalid, constant substitute value used (gearbox engagement of combustion engine axle)
+CDA679	Communication, signals: invalid, substitute value calculation of internal signal (vehicle speed): failed
+CDA67B	A-CAN, signal (PCN_TORQ_MAX_MOT_1_STAT_OSTR, 0x13E): invalid, substitute value used (short-term maximum torque limit of drive strategy, electric machine on the axle driven by the
+CDA67C	A-CAN, signal (PCN_TORQ_MIN_MOT_1_STAT_OSTR, 0x13E), invalid, substitute value used (short-term minimum torque limit of drive strategy, electric machine on the axle driven by the
+CDA67F	Jump start terminal, signal monitoring (ripple status, Status_Welligkeit_FSSP): signal content invalid
+CDA682	FA-CAN, message (status diagnosis OBD 6 drivetrain, 0x3CD): checksum incorrect
 CDA702	0xCDA702 FA-CAN, message (parking brake vehicle standstill status, 0x2DC): alive check
 CDA704	0xCDA704 FA-CAN, message (parking brake vehicle standstill status, 0x2DC): missing
 CDA708	0xCDA708 FA-CAN, message (parking brake vehicle standstill status, 0x2DC): checksum incorrect
@@ -981,14 +1173,23 @@ CDBA12	0xCDBA12 FA-CAN, message (hybrid transmission torque, 0x8D): missing
 CDBA13	0xCDBA13 FA-CAN, message (target data, transmission electric motor 1, 0x91): alive check
 CDBA14	0xCDBA14 FA-CAN, message (target data, transmission electric motor 1, 0x91): checksum incorrect
 CDBA15	0xCDBA15 FA-CAN, message (target data, transmission electric motor 1, 0x91): missing
+CDBA17	FA-CAN, message (high-voltage battery cooling enable, 0x37B): missing
 CDBA25	0xCDBA25 FA-CAN, message (electric engine control OBD diagnosis, 0x3E8): missing, transmitter EME
 CDBA27	0xCDBA27 FA-CAN, message (actual charging electronics data, 0x108): missing, transmitter EME
 CDBB02	0xCDBB02 A-CAN, message (transmission crankshaft torque request 2, 0xA0): alive check
 CDBB04	0xCDBB04 A-CAN, message (transmission crankshaft torque request 2, 0xA0): missing
 CDBB08	0xCDBB08 A-CAN, message (transmission crankshaft torque request 2, 0xA0): checksum incorrect
+CDBB09	A-CAN, message (transmission crankshaft torque request 2, 0xA0): signal error
 CDBB10	0xCDBB10 A-CAN, message (hybrid transmission status, 0x409): alive check
 CDBB11	0xCDBB11 A-CAN, message (hybrid transmission status, 0x409): checksum incorrect
 CDBB12	0xCDBB12 A-CAN, message (hybrid transmission status, 0x409): missing
+CDBB13	A-CAN, message (target data, transmission electric motor 1, 0x91): alive check
+CDBB14	A-CAN, message (target data, transmission electric motor 1, 0x91): checksum incorrect
+CDBB15	A-CAN, message (target data, transmission electric motor 1, 0x91): missing
+CDBB23	communication: Signal (drivetrain turbine speed, Drehzahl_Getriebestrang_Turbine) in A-CAN, message (data transmission path, 0x1AF): void
+CDBB24	EGS, signal monitoring (drivetrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
+CDBB25	communication: Signal (transmission gear selection status, Status_Gangwahl_Getriebe) in A / FA CAN message (status transmission control, 0x39A): void
+CDBB26	EGS, signal monitoring (transmission shift active status, Status_Schaltung_Aktiv_Getriebe): signal loss or invalid signal content
 CDBC10	0xCDBC10 A-CAN, message (electric drive data, 0x32F): missing
 CDBC11	0xCDBC11 A-CAN, message (electric drive data, 0x32F): signal error
 CDBC20	0xCDBC20 A-CAN, message (hybrid drive status, 0x3A4): alive check
@@ -996,6 +1197,8 @@ CDBC21	0xCDBC21 A-CAN, message (hybrid drive status, 0x3A4): checksum incorrect
 CDBC22	0xCDBC22 A-CAN, message (hybrid drive status, 0x3A4): missing
 CDBC23	0xCDBC23 A-CAN, message (electric engine control OBD diagnosis, 0x3E8): missing, transmitter EME
 CDBC24	0xCDBC24 A-CAN, message (hybrid drive status, 0x3A4): signal error
+CDBD09	A-CAN, message (status high-voltage battery unit 1, 0x1FA): missing
+CDBD0A	A-CAN, message (control of partial networks, 0x19E): missing
 CDBE02	0xCDBE02 A-CAN, message (engine speed display dynamics, 0xF8): alive check
 CDBE04	0xCDBE04 A-CAN, message (engine speed display dynamics, 0xF8): missing
 CDBE20	0xCDBE20 A-CAN, message (engine start/stop possibility. 0x3EC): alive check
@@ -1007,13 +1210,18 @@ CDC004	0xCDC004 A-CAN, message (transmission OBD diagnosis, 0x396): missing
 CDC102	0xCDC102 A-CAN, message (powertrain data, 0x1AF): alive check
 CDC104	0xCDC104 A-CAN, message (powertrain data, 0x1AF): missing
 CDC108	0xCDC108 A-CAN, message (powertrain data, 0x1AF): checksum incorrect
+CDC109	A-CAN, message (powertrain data, 0x1AF): signal error
 CDC120	0xCDC120 A-CAN, message (actual data electric motor 1, 0x90): alive check
 CDC121	0xCDC121 A-CAN, message (actual data electric motor 1, 0x90): checksum incorrect
 CDC122	0xCDC122 A-CAN, message (actual data electric motor 1, 0x90): missing
 CDC123	0xCDC123 A-CAN, message (actual data electric motor 1, 0x90): signal error
 CDC202	0xCDC202 A-CAN, message (transmission crankshaft torque request, 0xB0): alive check
+CDC203	A-CAN, message (status high-voltage battery unit 2, 0x112): missing
 CDC204	0xCDC204 A-CAN, message (transmission crankshaft torque request, 0xB0): missing
 CDC208	0xCDC208 A-CAN, message (transmission crankshaft torque request, 0xB0): checksum incorrect
+CDC209	A-CAN, message (transmission crankshaft torque request, 0xB0): signal error
 CDC304	0xCDC304 A-CAN, message (electric fuel pump status, 0x335): missing
 CDC310	0xCDC310 A-CAN, message (electric fuel pump status, 0x335): signal error
+CDDB09	FlexRay, message (actual wheel speed, 46.0.1): signal error
+CDF209	FA-CAN, message (powertrain display data, 0x3FD): signal error
 FFFFFF	Unknown fault location

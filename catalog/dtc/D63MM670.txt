@@ -411,8 +411,11 @@
 0043F1	electric coolant temperature heater, control
 0043F2	electric coolant temperature heater, control
 0043F3	electric coolant temperature heater, control
+0043FD	Oxygen sensor bank 1
 004403	internal ECU 17
 004405	monitoring Master/Slave fault path for EGS error (torque switch off)
+00440A	Oxygen sensor bank 1
+00440B	Oxygen sensor bank 1
 004410	injector cylinder 1, control
 004411	injector cylinder 1, control
 004412	injector cylinder 1, control
@@ -473,7 +476,11 @@
 00446C	(0206) injector cylinder 6, control
 00446D	injector cylinder 6, control
 004473	internal ECU 18
+00447A	Oxygen sensor bank 1
+00447B	Oxygen sensor bank 1
 004480	internal ECU 19
+00448A	Oxygen sensor bank 1
+00448B	Oxygen sensor bank 1
 004491	internal ECU 20
 0044A5	zero quantity adaptation injector cylinder 1
 0044A6	zero quantity adaptation injector cylinder 1
@@ -869,18 +876,25 @@
 004A86	Layer_TUMG
 004A87	Layer_TUMG
 004A88	Layer_TUMG
+004A8A	Dummy fault (Layer_FltMngTst)
+004A8B	Dummy fault (Layer_FltMngTst)
+004A8C	Dummy fault (Layer_FltMngTst)
+004A8D	Dummy fault (Layer_FltMngTst)
 004A92	message (ASC3)
 004A93	message (ASC3)
 004A97	message (CBS_RESET_2, 0x580)
 004A98	message (CBS_RESET_2, 0x580)
+004A9C	Alternator
 004AA2	message (EGS2)
 004AA3	message (EGS2)
 004AA7	message (trailer status, STAT_ANHAENGER, 0x2E4)
 004AA8	message (trailer status, STAT_ANHAENGER, 0x2E4)
+004AAC	glow control unit
 004AB0	electric coolant temperature heater
 004AB2	electric coolant temperature heater
 004AB7	message (time/date, UHRZEIT_DATUM, 0x2F8)
 004AB8	message (time/date, UHRZEIT_DATUM, 0x2F8)
+004ABC	Oil quality sensor
 004AC0	electric coolant temperature heater 2 (nv)
 004AC2	electric coolant temperature heater 2 (nv)
 004AC5	oil quality sensor QLTCD
@@ -931,18 +945,26 @@
 004B65	Injector cylinder 3, energy consumption measurement
 004B66	Injector cylinder 3, energy consumption measurement
 004B68	Injector cylinder 3, energy consumption measurement
+004B6D	Oxygen sensor bank 2
 004B75	Injector cylinder 4, energy consumption measurement
 004B76	Injector cylinder 4, energy consumption measurement
 004B78	Injector cylinder 4, energy consumption measurement
+004B7A	Oxygen sensor bank 2
+004B7B	Oxygen sensor bank 2
 004B85	Injector cylinder 5, energy consumption measurement
 004B86	Injector cylinder 5, energy consumption measurement
 004B88	Injector cylinder 5, energy consumption measurement
+004B8A	Oxygen sensor bank 2
+004B8B	Oxygen sensor bank 2
 004B90	rail pressure monitoring at engine-start
 004B95	Injector cylinder 6, energy consumption measurement
 004B96	Injector cylinder 6, energy consumption measurement
 004B98	Injector cylinder 6, energy consumption measurement
+004B9A	Oxygen sensor bank 2
+004B9B	Oxygen sensor bank 2
 004BA0	(0113) input-air temperature sensor, signal
 004BA1	(0112) input-air temperature sensor, signal
+004BAA	swirl flap actuator
 004BB0	(3269) Supply voltage air mass sensor
 004BB1	(3270) Supply voltage air mass sensor
 004BB5	(3273) air mass sensor

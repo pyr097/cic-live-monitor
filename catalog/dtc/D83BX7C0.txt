@@ -1,0 +1,2381 @@
+021200	Energy saving mode active: Vehicle is set to production, transport or flash mode
+021203	SWT tamper protection: external VIN check failed
+021204	SWT tamper protection: internal VIN check failed
+021208	Coding: control unit is not coded
+021209	Coding: error occurred during coding data transaction
+02120A	Coding: coding data signature invalid
+02120B	Coding: coding data do not match the vehicle
+02120C	Coding: implausible data during coding data transaction
+02120D	Coding: coding data not qualified
+02FF12	Diagnosis master test, I14229_ROETst_Appl: application dummy fault memory entry created by diagnostic job
+030E00	Battery, transport: battery damaged during transport
+030E01	Battery, transport, monitoring: battery discharged during transport
+030E02	Check Control message: battery OK
+030E03	Power management, overvoltage: overvoltage detected
+030E04	Power management, undervoltage: undervoltage detected
+030E05	Power management: central undervoltage MSA
+030E06	Power management: energy availability, load reduction active
+030E07	Power management: power availability, load reduction active
+030E08	Check Control message: Charge battery
+030E09	Vehicle system voltage: voltage too low (fault in high-voltage system)
+030E0A	Power management: failure of power source (alternator, DC/DC converter)
+030E0B	Power management: emergency recharging aborted
+030E0C	Power management: voltage request implausible
+030E40	Battery condition detection: operation without battery
+030E41	Battery condition detection: battery defective
+030E42	Battery condition detection: BUM reduced
+030E43	Battery condition detection: closed-circuit current violation
+030E44	Battery condition detection: battery fully discharged
+030E45	Battery condition detection: battery voltage low
+030E50	Battery sensor IBS 1: wrong hardware version
+030E51	Battery sensor IBS 1: wrong software version
+030E52	Battery sensor IBS 1: wrong parameter data
+030E53	Battery sensor IBS 1: communication error - service read battery change counter
+030E54	Battery sensor IBS 1: communication error - service read checksum of parameter data
+030E55	Battery sensor IBS 1: communication error - service read fault counter
+030E56	Battery sensor IBS 1: communication error - service read HW version
+030E57	Battery sensor IBS 1: communication error - service read closed-circuit current histograms
+030E58	Battery sensor IBS 1: communication error - service parameter download
+030E59	Battery sensor IBS 1: communication error - service read serial number
+030E5A	Battery sensor IBS 1: communication error - service read SW version
+030E5B	Battery sensor IBS 1: communication error - service read cell voltage
+030E5C	Battery sensor IBS 1: communication error - service read ZUSBAU
+030E5D	Battery sensor IBS 1: battery voltage above upper threshold
+030E5E	Battery sensor IBS 1: battery voltage below lower threshold
+030E5F	Battery sensor IBS 1: battery voltage measurement implausible
+030E60	Battery sensor IBS 1: battery current above upper threshold
+030E61	Battery sensor IBS 1: battery current below lower threshold
+030E62	Battery sensor IBS 1: battery current measurement implausible
+030E63	Battery sensor IBS 1: battery temperature above upper threshold
+030E64	Battery sensor IBS 1: battery temperature below lower threshold
+030E65	Battery sensor IBS 1: battery temperature measurement implausible
+030E66	Battery sensor IBS 1: internal system fault
+240000	DCC torque monitoring: torque request implausible
+240100	DCC torque monitoring: impermissible torque request with brake applied
+240400	EGR control, control deviation: air mass too low/positive control deviation
+240500	EGR control, control deviation: air mass too high/negative control deviation
+240600	Alternator: no communication via BSD interface
+240700	Alternator: communication via BSD interface faulty (wrong register)
+240900	DDE control unit internal (CoVMErrL2): continuous torque monitoring, target drive torque too high
+240F00	Engine off time: engine off time determination faulty
+241200	Injection quantity monitoring (FMO): quantity error correction above permitted range (lambda and air mass values implausible compared with injection quantity)
+241300	Injection quantity monitoring (FMO): quantity error correction below permitted range (lambda and air mass values implausible compared with injection quantity)
+241400	Electric fan, diagnostic feedback 1: fan slightly sluggish (target speed not reached)
+241500	Electric fan, diagnostic feedback 2: fan very sluggish (target speed not reached)
+241600	Electric fan, diagnostic feedback 3: fan fault with function restriction (fan not turning)
+241700	Electric fan, diagnostic feedback 4: fan defective (no fan operation possible)
+241800	Electric fan, control: short circuit to ground
+243D00	Idle speed, plausibility: actual idle speed too high
+243E00	Idle speed, plausibility: actual idle speed too low
+243F00	Intelligent battery sensor: no communication via BSD interface
+244800	Info - particulate filter system: limited remaining distance of particulate filter available
+244900	Particulate filter system: maximum particulate filter mileage exceeded
+244A00	Boost pressure control, low-pressure stage, control deviation: boost pressure too low/positive control deviation
+244B00	Boost pressure control, low-pressure stage, control deviation: boost pressure too high/negative control deviation
+244C00	Boost pressure control, control deviation: boost pressure too low/positive control deviation
+244D00	Boost pressure control, control deviation: boost pressure too high/negative control deviation
+245000	Particulate filter system: ash volume in particulate filter above maximum
+245300	Particulate filter differential pressure sensor, plausibility: hose to differential pressure sensor disconnected
+245400	Particulate filter system: below minimum differential pressure
+245500	Particulate filter system: below minimum differential pressure after regeneration
+245600	Particulate filter system: loading regeneration was activated
+245700	Particulate filter system: particulate filter heavily loaded (exhaust back pressure high)
+245800	Particulate filter system: particulate filter heavily loaded (exhaust back pressure above maximum)
+245B00	Particulate filter system: maximum regeneration duration exceeded
+245C00	Particulate filter system: flow resistance too high (filter blocked)
+245D00	Particulate filter system: flow resistance too low (filter defective or not fitted)
+245E00	Particulate filter system, plausibility: difference between simulated and correlated soot mass too high
+245F00	Particulate filter system, plausibility: difference between simulated and correlated soot mass too low
+246000	Particulate filter system: calculated soot mass in particulate filter above maximum
+246100	Exhaust back pressure after turbine, plausibility: exhaust back pressure implausible
+246200	Exhaust temperature before catalytic converter, plausibility: permitted temperature exceeded
+246300	Exhaust temperature before catalytic converter during regeneration, plausibility: permitted temperature exceeded
+246400	Exhaust temperature before catalytic converter, plausibility: temperature implausible high
+246500	Exhaust temperature before particulate filter, plausibility: permitted temperature exceeded
+246600	Exhaust temperature before particulate filter during regeneration, plausibility: permitted temperature exceeded
+246700	Exhaust temperature before particulate filter, plausibility: temperature implausible high
+246800	Particulate filter system: filter can still be regenerated
+246900	Particulate filter system: filter can no longer be regenerated
+246A00	Particulate filter system: regenerations too frequent
+246B00	Boost pressure sensor, signal: plausibility with ambient pressure sensor at idle
+246F00	Rail pressure plausibility CPC (coupled pressure/volume control): pressure control valve actuating value implausible
+247000	Rail pressure plausibility CPC (coupled pressure/volume control): below minimum pressure
+247100	Rail pressure plausibility CPC (coupled pressure/volume control): maximum pressure exceeded
+247500	Rail pressure plausibility, volume controlled: rail pressure too low/positive control deviation
+247600	Rail pressure plausibility, volume controlled: rail pressure too low/positive control deviation and actuating value too high
+247700	Rail pressure plausibility, volume controlled: rail pressure too high at maximum volume control valve activation (RA negative)
+247900	Rail pressure plausibility, volume controlled: below minimum pressure
+247A00	Rail pressure plausibility, volume controlled: maximum pressure exceeded
+248500	Rail pressure plausibility, pressure controlled: rail pressure too low/positive control deviation
+248600	Rail pressure plausibility, pressure controlled: rail pressure too low/positive control deviation and pressure control valve activation too high
+248700	Rail pressure plausibility, pressure controlled: rail pressure too high/negative control deviation at minimum pressure control valve activation
+248900	Rail pressure plausibility, pressure controlled: below minimum pressure
+248A00	Rail pressure plausibility, pressure controlled: maximum pressure exceeded
+249300	Rail pressure monitoring at engine start: rail pressure too low at engine start
+24BB00	Zero quantity adaptation injector cylinder 1: permitted filtered activation time correction too high
+24BC00	Zero quantity adaptation injector cylinder 5: permitted filtered activation time correction too high
+24BD00	Zero quantity adaptation injector cylinder 3: permitted filtered activation time correction too high
+24BE00	Zero quantity adaptation injector cylinder 6: permitted filtered activation time correction too high
+24BF00	Zero quantity adaptation injector cylinder 2: permitted filtered activation time correction too high
+24C000	Zero quantity adaptation injector cylinder 4: permitted filtered activation time correction too high
+24C100	Zero quantity adaptation injector cylinder 1: permitted filtered activation time correction too low
+24C200	Zero quantity adaptation injector cylinder 5: permitted filtered activation time correction too low
+24C300	Zero quantity adaptation injector cylinder 3: permitted filtered activation time correction too low
+24C400	Zero quantity adaptation injector cylinder 6: permitted filtered activation time correction too low
+24C500	Zero quantity adaptation injector cylinder 2: permitted filtered activation time correction too low
+24C600	Zero quantity adaptation injector cylinder 4: permitted filtered activation time correction too low
+24C700	Number of requested injections limited: by charge balance of the booster capacitor
+24C800	Number of requested injections limited: by volume balance of high-pressure pump
+24C900	Number of requested injections limited: by control unit software
+24CA00	Number of requested injections limited: by runtime
+24CE00	Mass air flow sensor: ratio of measured to calculated air mass too high
+24CF00	Mass air flow sensor: ratio of measured to calculated air mass too low
+24D400	A/C power output, control: open circuit
+24D500	A/C power output, control: output stage overtemperature
+24D600	A/C power output, control: short circuit to positive
+24D700	A/C power output, control: short circuit to ground
+24E200	Coolant thermostat, plausibility: measured temperature too low compared with modelled temperature
+24E400	E-box fan, control: open circuit
+24E500	E-box fan, control: output stage overtemperature
+24E600	E-box fan, control: short circuit to positive
+24E700	E-box fan, control: short circuit to ground
+24E800	EGR cooler bypass flap, control: open circuit
+24E900	EGR cooler bypass flap, control: output stage overtemperature
+24EA00	EGR cooler bypass flap, control: short circuit to positive
+24EB00	EGR cooler bypass flap, control: short circuit to ground
+24EC00	Engine mount, control: open circuit
+24ED00	Engine mount, control: output stage overtemperature
+24EE00	Engine mount, control: short circuit to positive
+24EF00	Engine mount, control: short circuit to ground
+24F000	Enable line to CAS, control: open circuit
+24F100	Enable line to CAS, control: output stage overtemperature
+24F200	Enable line to CAS, control: short circuit to positive
+24F300	Enable line to CAS, control: short circuit to ground
+24F400	Electric fan, control: open circuit
+24F500	Electric fan, control: output stage overtemperature
+24F600	Electric fan, control: short circuit to positive
+24F700	Fuel filter heater, control: open circuit
+24F800	Fuel filter heater, control: output stage overtemperature
+24F900	Fuel filter heater, control: short circuit to positive
+24FA00	Fuel filter heater, control: short circuit to ground
+250100	Volume control valve, control: open circuit
+250200	Volume control valve, control: short circuit to positive
+250300	Volume control valve current control: ADC signal range check high error of metering unit AD-channel
+250400	Volume control valve current control: ADC signal range check low error of metering unit AD-channel
+250500	Rail pressure control valve, control: open circuit
+250600	Rail pressure control valve, control: short circuit to positive
+250700	Current control for rail pressure control valve (SRCmax): not used
+250800	Current control for rail pressure control valve (SRCmin): not used
+250900	Rail pressure sensor, signal: open circuit or short circuit to positive
+250A00	Rail pressure sensor, signal: short circuit to ground
+251300	Throttle actuator, control: open circuit
+251400	Throttle actuator, control: maximum current exceeded
+251500	Throttle actuator, control: output stage overtemperature
+251600	Throttle actuator output 1 (DC+), control: short circuit to positive
+251700	Throttle actuator output 2 (DC+), control: short circuit to positive
+251800	Throttle actuator output 1 (DC-), control: short circuit to ground
+251900	Throttle actuator output 2 (DC-), control: short circuit to ground
+251A00	Throttle actuator, control: overload
+251B00	Throttle actuator, control: temperature-dependent maximum current exceeded
+251C00	Throttle actuator, control: supply voltage too low
+253400	Swirl flap actuator, position control: swirl flaps open too far/positive control deviation
+253600	Swirl flap actuator, position control: swirl flaps closed too far/negative control deviation
+253D00	Injectors, voltage measurement: raw value of actuator voltage measurement too high
+253E00	Injectors, voltage measurement: raw value of actuator voltage measurement too low
+254D00	Supply voltage: DDE supply voltage exceeded
+254E00	Supply voltage: DDE supply voltage below limit
+255200	Coolant temperature sensor, range: upper physical limit exceeded
+255300	Coolant temperature sensor, range: below lower physical limit
+255400	Coolant temperature sensor, signal: open circuit or short circuit to positive
+255500	Coolant temperature sensor, signal: short circuit to ground
+255B00	EGR actuator, position control: valve closed too far/positive control deviation
+255C00	EGR actuator, position control: valve open too far/negative control deviation
+255D00	EGR actuator, control: open circuit
+255E00	EGR actuator, control: maximum current exceeded
+255F00	EGR actuator, control: output stage overtemperature
+256000	EGR actuator output 1 (DC+), control: short circuit to positive
+256100	EGR actuator output 2 (DC-), control: short circuit to positive
+256200	EGR actuator output 1 (DC+), control: short circuit to ground
+256300	EGR actuator output 2 (DC-), control: short circuit to ground
+256400	EGR actuator, control: overload
+256500	EGR actuator, control: temperature-dependent maximum current exceeded
+256600	EGR actuator, control: supply voltage too low
+256700	Low-pressure EGR actuator position control: valve closed too far/positive control deviation
+256800	Low-pressure EGR actuator position control: valve open too far/negative control deviation
+256900	Low-pressure EGR actuator, control: open circuit
+256A00	Low-pressure EGR actuator, control: maximum current exceeded
+256B00	Low-pressure EGR actuator, control: output stage overtemperature
+256C00	Low-pressure EGR actuator output 1 (DC+), control: short circuit to positive
+256D00	Low-pressure EGR actuator output 2 (DC-), control: short circuit to positive
+256E00	Low-pressure EGR actuator output 1 (DC+), control: short circuit to ground
+256F00	Low-pressure EGR actuator output 2 (DC-), control: short circuit to ground
+257000	Low-pressure EGR actuator, control: overload
+257100	Low-pressure EGR actuator, control: temperature-dependent maximum current exceeded
+257200	Low-pressure EGR actuator, control: supply voltage too low
+257700	Low-pressure EGR actuator position sensor, signal: short circuit to positive
+257800	Low-pressure EGR actuator position sensor, signal: open circuit or short circuit to ground
+257D00	EGR actuator position sensor, signal: short circuit to positive
+257E00	EGR actuator position sensor, signal: open circuit or short circuit to ground
+257F00	Overspeed detection: engine speed mechanically too high
+258300	Exhaust back pressure sensor, signal: signal too high
+258400	Exhaust temperature sensor before catalytic converter, signal: signal too high
+258500	Exhaust temperature sensor before particulate filter, signal: signal too high
+258600	xDFC_EnhSRCMaxT3ExhTMon: Diagnostic Fault Check for enhanced SRC-Max of third exhaust gas temperature
+258700	Exhaust back pressure sensor: signal too low
+258800	Exhaust temperature sensor before catalytic converter, signal: signal too low
+258900	Exhaust temperature sensor before particulate filter, signal: signal too low
+258A00	xDFC_EnhSRCMinT3ExhTMon: Diagnostic Fault Check for enhanced SRC-Min of third exhaust gas temperature
+258F00	Outside temperature sensor, plausibility: outside temperature not plausible with intake air temperature
+259100	Exhaust temperature sensor before catalytic converter, plausibility: difference between measured and calculated exhaust temperature before catalytic converter too high
+259200	Exhaust temperature sensor before particulate filter, plausibility: difference between measured and calculated exhaust temperature before particulate filter too high
+259300	Exhaust temperature sensor before SCR cat, plausibility: difference between measured and calculated exhaust temperature before SCR cat too high
+259700	Pre-supply pressure sensor, signal: open circuit or short circuit to positive
+259800	Pre-supply pressure sensor, signal: short circuit to ground
+259C00	Fuel temperature sensor, range: upper physical limit exceeded
+259D00	Fuel temperature sensor, range: below lower physical limit
+259E00	Fuel temperature sensor, signal: open circuit or short circuit to positive
+259F00	Fuel temperature sensor, signal: short circuit to ground
+25A000	Neutral gear sensor, signal: period too long
+25A100	Neutral gear sensor, signal: period too short
+25A200	Neutral gear sensor, signal: duty cycle too high
+25A300	Neutral gear sensor, signal: duty cycle too low
+25A400	Rail pressure, plausibility: rail pressure too low during rail pressure control for injector activation
+25AD00	Volume control valve, control: short circuit to ground
+25AF00	NOx sensor before DeNOx catalytic converter, binary lambda range: upper physical limit exceeded
+25B000	NOx sensor before DeNOx catalytic converter, binary lambda range: below lower physical limit
+25B100	NOx sensor before DeNOx catalytic converter, linear lambda range: upper physical limit exceeded
+25B200	NOx sensor before DeNOx catalytic converter, linear lambda range: below lower physical limit
+25B300	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration too high during overrun
+25B400	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration too low during overrun
+25B500	NOx sensor before DeNOx catalytic converter, NOx range: upper physical limit exceeded
+25B600	NOx sensor before DeNOx catalytic converter, NOx range: below lower physical limit
+25B700	NOx sensor before DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: open circuit
+25B800	NOx sensor before DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: short circuit
+25BE00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration too high during overrun
+25BF00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration too low during overrun
+25C000	NOx sensor after DeNOx catalytic converter, NOx range: upper physical limit exceeded
+25C100	NOx sensor after DeNOx catalytic converter, NOx range: below lower physical limit
+25C200	NOx sensor after DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: open circuit
+25C300	NOx sensor after DeNOx catalytic converter, NOx signal, binary lambda, linear lambda or heater: short circuit
+25C400	Exhaust back pressure sensor, signal: dynamically implausible
+25C500	Ambient pressure sensor (built into control unit): ambient pressure implausible compared with pressure before particulate filter
+25C600	Particulate filter differential pressure sensor, plausibility: hose lines connected the wrong way round
+25C700	Particulate filter system: hose line to exhaust back pressure sensor before particulate filter has come off
+25C800	Exhaust back pressure sensor: sensor drift out of tolerance
+25CB00	Oil pressure sensor, signal: short circuit to positive
+25CC00	Oil pressure sensor, signal: short circuit to ground
+25CD00	Rail pressure control valve, control: short circuit to ground
+25CE00	Boost pressure sensor, range: upper physical limit exceeded
+25CF00	Boost pressure sensor, range: below lower physical limit
+25D000	Boost pressure sensor, signal: short circuit to positive
+25D100	Boost pressure sensor, signal: open circuit or short circuit to ground
+25D200	Exhaust back pressure sensor before particulate filter, range: upper physical limit exceeded
+25D300	Exhaust back pressure sensor before particulate filter, range: below lower physical limit
+25D400	Exhaust pressure sensor before turbine, range: upper physical limit exceeded
+25D500	Exhaust pressure sensor before turbine, range: below lower physical limit
+25D600	Accelerator pedal module sensor 1, signal: short circuit to positive
+25D700	Accelerator pedal module sensor 2, signal: short circuit to positive
+25D800	Accelerator pedal module sensor 1, signal: open circuit or short circuit to ground
+25D900	Accelerator pedal module sensor 2, signal: open circuit or short circuit to ground
+25DA00	Particulate filter exhaust differential pressure sensor, signal: short circuit to positive
+25DB00	Exhaust back pressure sensor before particulate filter, signal: short circuit to positive
+25DC00	Exhaust pressure sensor before turbine, signal: short circuit to positive
+25E200	Particulate filter exhaust differential pressure sensor, signal: open circuit or short circuit to ground
+25E300	Exhaust back pressure sensor before particulate filter, signal: open circuit or short circuit to ground
+25E400	Exhaust pressure sensor before turbine, signal: open circuit or short circuit to ground
+25EC00	Particulate filter exhaust differential pressure sensor, plausibility: hose line before particulate filter to exhaust differential pressure sensor blocked
+25ED00	Accelerator pedal module, plausibility: plausibility between sensor 1 and 2 violated
+25EF00	Intake air temperature sensor: temperature too high (duty cycle too high)
+25F000	Intake air temperature sensor: temperature too low (duty cycle too low)
+25F100	Intake air temperature sensor (reference signal for mass air flow sensor): frequency too low
+25F200	Intake air temperature sensor (reference signal for mass air flow sensor): frequency too high
+25F300	Intake air temperature sensor, signal: open circuit or short circuit to positive/ground, or temperature too high
+25F400	Intake air temperature sensor, signal: temperature too low
+25F500	Intake air temperature sensor, signal: open circuit or short circuit to positive
+25F600	Intake air temperature sensor, signal: short circuit to ground
+25FB00	Control unit temperature sensor, range: upper physical limit exceeded
+25FC00	Control unit temperature sensor, range: below lower physical limit
+25FF00	Exhaust temperature sensor after EGR cooler, range: upper physical limit exceeded
+260000	Exhaust temperature sensor after EGR cooler, range: below lower physical limit
+260100	Exhaust temperature sensor after EGR cooler, signal: open circuit or short circuit to positive
+260200	Exhaust temperature sensor after EGR cooler, signal: short circuit to ground
+260300	Exhaust temperature sensor after low-pressure EGR cooler, signal: open circuit or short circuit to positive
+260400	Exhaust temperature sensor after low-pressure EGR cooler, signal: short circuit to ground
+260900	Exhaust temperature sensor before catalytic converter, range: upper physical limit exceeded
+260A00	Exhaust temperature sensor before catalytic converter, range: below lower physical limit
+260B00	Exhaust temperature sensor before particulate filter, range: upper physical limit exceeded
+260C00	Exhaust temperature sensor before particulate filter, range: below lower physical limit
+260F00	Throttle actuator position sensor, signal: short circuit to positive
+261000	Throttle actuator position sensor, signal: open circuit or short circuit to ground
+261100	Exhaust temperature sensor before SCR cat, range: upper physical limit exceeded
+261200	Exhaust temperature sensor before SCR cat, range: below lower physical limit
+263200	Swirl flap actuator, control: open circuit
+263300	Swirl flap actuator, control: maximum current exceeded
+263400	Swirl flap actuator, control: output stage overtemperature
+263500	Swirl flap actuator output 1 (DC+), control: short circuit to positive
+263600	Swirl flap actuator output 2 (DC+), control: short circuit to positive
+263700	Swirl flap actuator output 1 (DC-), control: short circuit to ground
+263800	Swirl flap actuator output 2 (DC-), control: short circuit to ground
+263900	Swirl flap actuator, control: overload
+263A00	Swirl flap actuator, control: temperature-dependent maximum current exceeded
+263B00	Swirl flap actuator, control: supply voltage too low
+264000	Swirl flap actuator position sensor, signal: short circuit to positive
+264100	Swirl flap actuator position sensor, signal: open circuit or short circuit to ground
+264200	Vehicle speed signal: speed signal too high
+264300	Vehicle speed signal: plausibility with injection quantity and engine speed
+264400	Vehicle speed signal via CAN: signal faulty
+264500	Clutch switch, signal: implausible with gear change
+266000	DDE control unit internal (injector cylinder 1, discharge time control): discharge time deviation too high
+266100	DDE control unit internal (injector cylinder 5, discharge time control): discharge time deviation too high
+266200	DDE control unit internal (injector cylinder 3, discharge time control): discharge time deviation too high
+266300	DDE control unit internal (injector cylinder 6, discharge time control): discharge time deviation too high
+266400	DDE control unit internal (injector cylinder 2, discharge time control): discharge time deviation too high
+266500	DDE control unit internal (injector cylinder 4, discharge time control): discharge time deviation too high
+266600	DDE control unit internal (injector cylinder 1, voltage control): controller input implausible
+266700	DDE control unit internal (injector cylinder 5, voltage control): controller input implausible
+266800	DDE control unit internal (injector cylinder 3, voltage control): controller input implausible
+266900	DDE control unit internal (injector cylinder 6, voltage control): controller input implausible
+266A00	DDE control unit internal (injector cylinder 2, voltage control): controller input implausible
+266B00	DDE control unit internal (injector cylinder 4, voltage control): controller input implausible
+267200	Injectors bank 1, control: short circuit
+267300	Injectors bank 2, control: short circuit
+267400	Injectors bank 1, charging switch: short circuit
+267500	Injectors bank 2, charging switch: short circuit
+267800	Injector cylinder 1, control: unclassifiable fault
+267900	Injector cylinder 5, control: unclassifiable fault
+267A00	Injector cylinder 3, control: unclassifiable fault
+267B00	Injector cylinder 6, control: unclassifiable fault
+267C00	Injector cylinder 2, control: unclassifiable fault
+267D00	Injector cylinder 4, control: unclassifiable fault
+267E00	Injector cylinder 1, control: negative side open circuit
+267F00	Injector cylinder 5, control: negative side open circuit
+268000	Injector cylinder 3, control: negative side open circuit
+268100	Injector cylinder 6, control: negative side open circuit
+268200	Injector cylinder 2, control: negative side open circuit
+268300	Injector cylinder 4, control: negative side open circuit
+268400	Injector cylinder 1, control: short circuit
+268500	Injector cylinder 5, control: short circuit
+268600	Injector cylinder 3, control: short circuit
+268700	Injector cylinder 6, control: short circuit
+268800	Injector cylinder 2, control: short circuit
+268900	Injector cylinder 4, control: short circuit
+268A00	Injector cylinder 1, control: negative side short circuit to positive side
+268B00	Injector cylinder 5, control: negative side short circuit to positive side
+268C00	Injector cylinder 3, control: negative side short circuit to positive side
+268D00	Injector cylinder 6, control: negative side short circuit to positive side
+268E00	Injector cylinder 2, control: negative side short circuit to positive side
+268F00	Injector cylinder 4, control: negative side short circuit to positive side
+269000	Injector cylinder 1, control: negative side high-resistance short circuit to positive side
+269100	Injector cylinder 5, control: negative side high-resistance short circuit to positive side
+269200	Injector cylinder 3, control: negative side high-resistance short circuit to positive side
+269300	Injector cylinder 6, control: negative side high-resistance short circuit to positive side
+269400	Injector cylinder 2, control: negative side high-resistance short circuit to positive side
+269500	Injector cylinder 4, control: negative side high-resistance short circuit to positive side
+26CF00	Low-pressure fuel supply control (Layer_NDR1): fuel pre-supply pressure too low/positive control deviation
+26D000	Low-pressure fuel supply control (Layer_NDR1): fuel pre-supply pressure too high/negative control deviation
+26D100	Low-pressure fuel supply control (Layer_NDR1): fuel pump power consumption too low for current pre-supply pressure
+26D200	Low-pressure fuel supply control (Layer_NDR1): fuel pump power consumption too high for current pre-supply pressure
+26D400	Low-pressure fuel supply control (Layer_NDR2): fuel filter heater activated too often/heating power too low
+26D500	Low-pressure fuel supply control (Layer_NDR2): fuel pressure too high for current fuel pump activation
+26EC00	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx signal offset too high during overrun
+26ED00	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx signal offset too low
+26EE00	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx status invalid too long during operating mode changeover from rich to lean
+26EF00	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx signal offset too high during overrun
+26F000	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx signal offset too low
+26F100	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx status invalid too long during operating mode changeover from rich to lean
+26F200	Rail pressure control valve, control: current increase on delayed start active
+26F300	Rail pressure sensor, plausibility: rail pressure signal gradient too high
+26F400	DeNOx system, efficiency: efficiency too low
+26F500	DeNOx system, efficiency: efficiency too low in range 1 (level control)
+26F600	DeNOx system, efficiency: efficiency too low in range 2 (online dosing)
+26FD00	Reductant dosing, long-term adaptation: adaptation value too high
+26FE00	Reductant dosing, long-term adaptation: adaptation value too low
+270500	Reset quantity drift compensation: quantity drift compensation not reset after injector replacement
+270700	Neutral gear sensor, plausibility: zero gear sensor defective
+270A00	Diagnosis master test, I14229_ROE_BufFull: fault memory transfer to diagnosis master incomplete (send queue full)
+270C00	Injector cylinder 1, injector quantity calibration: EEPROM value is 0 or checksum faulty
+270D00	Injector cylinder 5, injector quantity calibration: EEPROM value is 0 or checksum faulty
+270E00	Injector cylinder 3, injector quantity calibration: EEPROM value is 0 or checksum faulty
+270F00	Injector cylinder 6, injector quantity calibration: EEPROM value is 0 or checksum faulty
+271000	Injector cylinder 2, injector quantity calibration: EEPROM value is 0 or checksum faulty
+271100	Injector cylinder 4, injector quantity calibration: EEPROM value is 0 or checksum faulty
+271200	DDE control unit internal (IVPSplyDCDCOff_0): DC/DC converter defective, buffer capacitor 1 cannot be charged
+271300	DDE control unit internal (IVPSplyDCDCOff_1): DC/DC converter defective, buffer capacitor 2 cannot be charged
+271600	DDE control unit internal (quantity adjustment): checksum incorrect
+271700	DDE control unit internal (quantity drift compensation): checksum incorrect
+271900	Dummy fault 1: not used
+271C00	Rail pressure control valve, adaptation: adaptation value too high
+271D00	Rail pressure control valve, adaptation: adaptation value too low
+272000	Reductant tank level, shutdown scenario: maximum remaining range reached (no engine start possible)
+272100	Particulate filter system: hose line or exhaust back pressure sensor before particulate filter frozen
+272800	Coolant temperature sensor, plausibility: Absolute plausibility test
+272900	Coolant temperature sensor, plausibility: no temperature rise
+272A00	Coolant temperature sensor, plausibility: temperature permanently too high
+272E00	EGR valve, plausibility: mechanically defective near closed position
+272F00	EGR valve, plausibility: mechanically defective near open position
+273000	Low-pressure EGR valve, plausibility: mechanically defective near closed position
+273100	Low-pressure EGR valve, plausibility: mechanically defective near open position
+273A00	DDE control unit internal (EngICO): injector shutoff at high speed during torque limitation from level2
+273B00	Camshaft sensor, signal: incorrect signal
+273C00	Camshaft sensor, signal: no signal
+273D00	Speed monitoring: difference between crankshaft and camshaft position too high
+273E00	Crankshaft sensor, signal: incorrect signal
+273F00	Crankshaft sensor, signal: no signal
+274000	Fuel temperature sensor, plausibility: fuel temperature deviates too far from reference temperature
+274C00	Misfire detection cylinder 1: too many misfires detected
+274D00	Misfire detection cylinder 5: too many misfires detected
+274E00	Misfire detection cylinder 3: too many misfires detected
+274F00	Misfire detection cylinder 6: too many misfires detected
+275000	Misfire detection cylinder 2: too many misfires detected
+275100	Misfire detection cylinder 4: too many misfires detected
+275200	Misfire detection in several cylinders: too many misfires detected
+275300	DDE control unit internal (MoCADCNTP): hardware error, analogue/digital converter NTP faulty
+275400	DDE control unit internal (MoCADCTst): hardware error, analogue/digital converter voltage too high
+275600	DDE control unit internal (MoCComErrCnt): hardware error, plausibility check between function computer and monitoring module
+275700	DDE control unit internal (MoCComSPI): hardware error, SPI communication faulty
+275E00	Functional control unit monitoring, accelerator pedal module: plausibility between sensor 1 and 2 violated
+275F00	DDE control unit internal (MoFESpd): continuous torque monitoring, engine speed error
+276900	Maps PhyMod_trq2qBasX_MAP incorrectly calibrated: map values implausible
+276B00	Rail pressure sensor offset test: offset maximum exceeded
+276C00	Rail pressure sensor offset test: offset minimum below limit
+276D00	EWS tamper protection: Check of maximum for DFP_SIA_E1
+276E00	EWS tamper protection: no secret key programmed yet
+276F00	EWS tamper protection: no authentic response received
+277000	EWS tamper protection: Signal check for DFP_SIA_E1
+277100	EWS-DDE interface: CAS bus HW error
+277200	EWS-DDE interface: CAS interface reception error, frame error
+277300	EWS-DDE interface: CAS interface reception error, CRC error
+277400	EWS-DDE interface: timeout EWS4 telegram
+277500	DDE control unit internal (EWS data): EWS data, no free secret key available
+277600	DDE control unit internal (EWS data): EWS data, FSC write error
+277700	DDE control unit internal (EWS data): EWS data, checksum error
+277800	DDE control unit internal (EWS data): EWS data, secret key write error
+277900	EWS-DDE message faulty: FlexRay reception error
+277A00	EWS-DDE message faulty: CAN bus reception error
+277B00	EWS-DDE message faulty: plausibility check for DFP_SIA_E4
+277C00	EWS-DDE message faulty: timeout EWS4 telegram
+278500	Engine off time, plausibility: engine off time determination implausible
+278600	Intake air temperature sensor, plausibility: start value deviates too far from reference temperature
+278A00	Throttle actuator: electrically or mechanically defective
+279700	Active cooling air flap, diagnostic feedback: closed end stop not detected
+279800	Active cooling air flap, diagnostic feedback: open end stop detected too early
+279900	Active cooling air flap, diagnostic feedback: open end stop not detected
+279A00	Active cooling air flap, diagnostic feedback: communication error (DDE to LIN node)
+279B00	Active cooling air flap, diagnostic feedback: electrical fault
+279C00	Active cooling air flap, diagnostic feedback: temperature error
+279D00	Active cooling air flap, diagnostic feedback: voltage error
+27AB00	DDE control unit internal (cyclic authentication): data record check not OK
+27AC00	DDE control unit internal (cyclic authentication): program version check not OK
+27B200	Low-pressure EGR cooler, plausibility: cooler efficiency too low
+27B300	xDFC_ASModPIndVolDvtMax: Dfc for TwinTrbn observer
+27B400	xDFC_ASModPIndVolDvtMaxLP: Dfc for TwinTrbn observer
+27B500	xDFC_ASModPIndVolDvtMin: Dfc for TwinTrbn observer
+27B600	xDFC_ASModPIndVolDvtMinLP: Dfc for TwinTrbn observer
+27B700	Exhaust pressure before turbine, plausibility: difference between measured and calculated exhaust pressure too high
+27B800	Exhaust pressure before turbine, plausibility: difference between measured and calculated exhaust pressure too high during low-pressure stage boost control
+27B900	Exhaust pressure before turbine, plausibility: difference between measured and calculated exhaust pressure too low
+27BA00	Exhaust pressure before turbine, plausibility: difference between measured and calculated exhaust pressure too low during low-pressure stage boost control
+27BB00	Message (boost pressure actuator diagnostic feedback, 0xXX): signal(s) in message invalid
+27BC00	Message (boost pressure actuator diagnostic feedback, 0xXX): message from boost pressure actuator failed
+27BD00	Bit-serial data interface BSD: short circuit
+27BE00	Exhaust temperature controller, control deviation: deviation from temperature setpoint too high (inner control loop actuating value at maximum)
+27BF00	Exhaust temperature controller, control deviation: deviation from temperature setpoint too low (inner control loop actuating value at minimum)
+27C000	Exhaust temperature controller, control deviation: deviation from temperature setpoint too high (outer control loop actuating value at maximum)
+27C100	Exhaust temperature controller, control deviation: deviation from temperature setpoint too low (outer control loop actuating value at minimum)
+27C200	Particulate filter system: loading regenerations too frequent
+27C700	Outside temperature sensor, plausibility: outside temperature implausible compared with other temperature signals
+27C800	Charge air temperature sensor, plausibility: charge air temperature implausible compared with other temperature signals
+27C900	Exhaust temperature sensor after EGR cooler, plausibility: temperature after EGR cooler implausible compared with other temperature signals
+27CA00	Exhaust temperature sensor after low-pressure EGR cooler, plausibility: temperature after low-pressure EGR cooler implausible compared with other temperature signals
+27CB00	Intake air temperature sensor, plausibility: intake air temperature implausible compared with other temperature signals
+27CC00	Temperature sensors, plausibility: several temperature signals implausible relative to each other
+27DA00	Outside temperature sensor, range: upper physical limit exceeded
+27DB00	Outside temperature sensor, range: below lower physical limit
+27DC00	xDFC_ExhFlpLPGovDvtMax: DFC for Governor deviation crossing max threshold
+27DD00	xDFC_ExhFlpLPGovDvtMin: DFC for Governor deviation crossing min threshold
+27DE00	Exhaust back pressure flap, control: open circuit
+27DF00	Exhaust back pressure flap, control: short circuit to positive
+27E000	Exhaust back pressure flap, control: short circuit to ground
+27E100	xDFC_ExhFlpLPSRCMax: DFC for signal range check high error
+27E200	xDFC_ExhFlpLPSRCMin: DFC for signal range check low error
+27E300	Pre-supply pressure sensor, Offset-Test: offset outside the permissible range
+27E400	Exhaust temperature sensor after low-pressure EGR cooler, range: upper physical limit exceeded
+27E500	Exhaust temperature sensor after low-pressure EGR cooler, range: below lower physical limit
+27ED00	Exhaust temperature controller, plausibility: inner control loop response time too long
+27EE00	Exhaust temperature controller, plausibility: outer control loop response time too long
+27EF00	Particulate filter system: increased regeneration duration
+27F000	Charge air hose monitoring at idle: charge air hose has come off
+27F100	Charge air hose monitoring: charge air hose has come off
+27F200	Engine protection: engine shutdown at overspeed
+27F300	Fuel temperature sensor, plausibility: temperature signal gradient too high
+27F400	Injector cylinder 1, injector quantity calibration: IMA programming missing
+27F500	Injector cylinder 5, injector quantity calibration: IMA programming missing
+27F600	Injector cylinder 3, injector quantity calibration: IMA programming missing
+27F700	Injector cylinder 6, injector quantity calibration: IMA programming missing
+27F800	Injector cylinder 2, injector quantity calibration: IMA programming missing
+27F900	Injector cylinder 4, injector quantity calibration: IMA programming missing
+27FA00	Outside temperature sensor, signal: open circuit or short circuit to positive
+27FB00	Outside temperature sensor, signal: short circuit to ground
+280200	Particulate filter system, plausibility: particulate filter efficiency too low
+280300	Particulate filter system: regeneration incomplete
+280500	EGR cooler, plausibility: cooler efficiency too low
+280C00	NOx sensor before DeNOx catalytic converter, supply voltage: supply voltage at NOx sensor too low
+280D00	NOx sensor before DeNOx catalytic converter, NOx signal: NOx signal invalid for too long
+280E00	NOx sensor after DeNOx catalytic converter, supply voltage: supply voltage at NOx sensor too low
+280F00	NOx sensor after DeNOx catalytic converter, NOx signal: NOx signal invalid for too long
+281200	NOx sensor before DeNOx catalytic converter, NOx plausibility: difference between measured and calculated NOx signal too high
+281300	NOx sensor before DeNOx catalytic converter, NOx plausibility: difference between measured and calculated NOx signal too low
+281900	Particulate filter system: implausible exhaust back pressure jump (ResFlow jump) detected
+282600	xDFC_NSCNOxDyn: Fault check Path for the dynamic NOx signal
+282800	xDFC_NSCNOxStkRM: Fault check Path for the static NOx signal during rich-mixture operation
+282900	NOx storage cat, plausibility: NOx regeneration efficiency too low
+282A00	NOx storage cat, plausibility: NSC storage capacity too low (reductant slip too high)
+282B00	EGR rate control, control deviation: EGR rate too low/positive control deviation
+282C00	EGR rate control, control deviation: EGR rate too high/negative control deviation
+283900	Volume control valve, control: output stage overtemperature
+283A00	Rail pressure control valve, control: output stage overtemperature
+283C00	Coolant temperature sensor, signal: CAN value implausible
+283D00	xDFC_EnhSRCMaxT4ExhTMon: Diagnostic Fault Check for enhanced SRC-Max of Fourth exhaust gas temperature
+283E00	xDFC_EnhSRCMaxT5ExhTMon: Diagnostic Fault Check for enhanced SRC-Max of fifth exhaust gas temperature
+283F00	xDFC_EnhSRCMaxT6ExhTMon: Diagnostic Fault Check for enhanced SRC-Max of sixth exhaust gas temperature
+284000	xDFC_EnhSRCMinT4ExhTMon: Diagnostic Fault Check for enhanced SRC-Min of Fourth exhaust gas temperature
+284100	xDFC_EnhSRCMinT5ExhTMon: Diagnostic Fault Check for enhanced SRC-Min of fifth exhaust gas temperature
+284200	xDFC_EnhSRCMinT6ExhTMon: Diagnostic Fault Check for enhanced SRC-Min of sixth exhaust gas temperature
+284300	Exhaust temperature sensor before catalytic converter, plausibility: exhaust temperature before catalytic converter implausible compared with other exhaust temperature signals
+284400	Exhaust temperature sensor before particulate filter, plausibility: exhaust temperature before particulate filter implausible compared with other exhaust temperature signals
+284500	Exhaust temperature sensor before SCR cat, plausibility: exhaust temperature before SCR cat implausible compared with other exhaust temperature signals
+284600	Exhaust temperature sensor 4, plausibility: exhaust temperature 4 implausible compared with other exhaust temperature signals
+284700	Exhaust temperature sensor 5, plausibility: exhaust temperature 5 implausible compared with other exhaust temperature signals
+284800	Exhaust temperature sensor 6, plausibility: exhaust temperature 6 implausible compared with other exhaust temperature signals
+284900	Exhaust temperature sensors, plausibility: several exhaust temperature signals implausible relative to each other
+284A00	Exhaust temperature sensor before SCR cat, plausibility: difference between measured and calculated exhaust temperature before SCR cat too high (sensorless model)
+284B00	Exhaust temperature sensor 5, plausibility: difference between measured and calculated exhaust temperature 5 too high
+284C00	Exhaust temperature sensor 6, plausibility: difference between measured and calculated exhaust temperature 6 too high
+286300	DDE control unit internal (IVDiaChp_0): injectors bank 1, driver module fault
+286400	Oxygen sensors, plausibility: difference in oxygen concentrations between oxygen sensor and oxygen sensor after catalytic converter too high
+288700	Clutch switch, plausibility: clutch signals drivetrain open and light actuation implausible relative to each other
+288800	Powermanagement (Layer_AEPBATTDEF): battery damaged during transport
+288900	Powermanagement (Layer_AEPBATTENTL): battery discharged during transport
+288A00	Powermanagement (Layer_AEPBNS): operation without battery
+288B00	Power management, closed-circuit current monitoring (Layer_AEPRUHVERL): closed-circuit current violation
+288C00	Power management, battery monitoring (Layer_AEPTIEFENTL): deep discharge
+288D00	Power management (Layer_AEPUESPG): overvoltage
+288E00	Power management (Layer_AEPUSPG): undervoltage
+288F00	Power management (Layer_AEPVERBRED): consumer load reduction
+289000	Intelligent battery sensor (Layer_IBSELIN): communication extended IBS protocol faulty
+289100	Intelligent battery sensor (Layer_IBSI): internal current measurement defective
+289200	Intelligent battery sensor (Layer_IBSSYS): system error
+289300	Intelligent battery sensor (Layer_IBST): internal temperature measurement defective
+289400	Intelligent battery sensor (Layer_IBSU): internal voltage measurement defective
+289800	Engine process variables: deviation too high
+289900	Neutral position, calibration: position not yet taught in by diagnosis
+28A200	Speed limitation with vehicle stationary: idle speed too high for too long
+28A300	Diagnosis master test, I14229_ROE_TxFailed: detection of ResponseOnEvent transmission failed
+28A400	DDE control unit internal (IVPSplyStopDCDC_0): DC/DC converter bank 1 cannot be switched off
+28A500	DDE control unit internal (IVPSplyStopDCDC_1): DC/DC converter bank 2 cannot be switched off
+28B200	Intelligent battery sensor, diagnostic feedback: communication error (DDE to LIN node)
+28B900	Intelligent battery sensor, diagnostic feedback: node fault active
+28BA00	Intelligent battery sensor, diagnostic feedback: node fault status change
+28C900	Message (ST_AKKS_LIN, 0x33, LIN): message from active cooling air flap failed
+28CA00	Supply voltage: fault detections partly deactivated by overvoltage
+28CB00	Supply voltage: fault detections partly deactivated by undervoltage
+28CC00	LIN bus, communication: control unit disconnected itself from the bus (bus off)
+28CD00	LIN bus, communication: no messages received from active cooling air flap
+28CF00	LIN bus, communication: no messages received from IBS (intelligent battery sensor)
+28D100	Oxidation catalytic converter, plausibility: HC conversion during exothermic reaction too low
+28D700	Crankcase breather heater, control: open circuit
+28D800	Crankcase breather heater, control: output stage overtemperature
+28D900	Crankcase breather heater, control: short circuit to positive
+28DA00	Crankcase breather heater, control: short circuit to ground
+28DE00	Exhaust pressure sensor before turbine, plausibility: exhaust pressure before turbine dynamically implausible
+28E100	Exhaust temperature sensor before catalytic converter, plausibility: difference between measured and simulated exhaust temperature before catalytic converter too high
+28E200	Exhaust temperature sensor before catalytic converter, signal: open circuit or short circuit to positive
+28E300	Exhaust temperature sensor before catalytic converter, signal: short circuit to ground
+28E400	Electric fan, plausibility: fan does not respond to test request
+28E500	Electric fan, plausibility: fan fault with function restriction (fan blocked or electrically defective)
+28E600	Electric fan, plausibility: fan defective (no fan operation possible)
+28E700	NOx sensor after DeNOx catalytic converter, binary lambda signal: short circuit to positive
+28E800	NOx sensor after DeNOx catalytic converter, binary lambda signal: short circuit to ground
+28E900	NOx sensor after DeNOx catalytic converter, linear lambda signal: short circuit to positive
+28EA00	NOx sensor after DeNOx catalytic converter, linear lambda signal: short circuit to ground
+28EB00	NOx sensor before DeNOx catalytic converter, plausibility: NOx signal dynamically too slow at load-to-overrun transition
+28EC00	Exhaust pressure sensor before turbine, plausibility: exhaust pressure before turbine implausible compared with ambient pressure during after-run
+28ED00	Boost pressure sensor, plausibility: boost pressure implausible compared with exhaust pressure before turbine during after-run
+28EE00	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx signal offset learned value too high
+28EF00	NOx sensor before DeNOx catalytic converter, NOx plausibility: NOx signal offset learned value too low
+28F000	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx signal offset learned value too high
+28F100	NOx sensor after DeNOx catalytic converter, NOx plausibility: NOx signal offset learned value too low
+28F200	Clutch, plausibility (Layer_CLTPRTS1): transmittable torque too low, clutch slightly damaged
+28F300	Clutch, plausibility (Layer_CLTPRTS2): transmittable torque too low, clutch damaged
+28F400	Clutch, plausibility (Layer_CLTPRTS3): transmittable torque too low, clutch severely damaged
+28F900	DDE control unit internal (FlexRay): FlexRay controller defective
+28FA00	Oil level sensor, signal: electrically defective
+28FB00	Oil level sensor, plausibility: oil level
+28FC00	Oil level sensor, plausibility: oil temperature
+28FD00	Oil temperature sensor, signal: electrically defective
+28FE00	Oil temperature sensor, plausibility: oil temperature
+28FF00	Oil condition sensor, signal: oil level defective
+290000	Oil condition sensor, plausibility: oil level
+290100	Oil condition sensor, signal: oil quality defective
+290300	Oil condition sensor, signal: oil temperature defective
+290400	Oil condition sensor, plausibility: oil temperature
+290500	Terminal 15.3, signal: short circuit to positive (terminal 15.3 status on while terminal 15 off)
+290600	Terminal 15.3, signal: open circuit or short circuit to ground (terminal 15.3 status off while terminal 15 on)
+290800	Rail pressure control mode, plausibility: unwanted CPC changeover (coupled pressure/volume control) to volume control detected
+290900	Air system, air to EGR mass flow plausibility: measured air mass too high compared with calculated air mass
+290A00	Air system, air to EGR mass flow plausibility: measured air mass too high compared with calculated air mass and high boost pressure deviation
+290B00	Air system, air to EGR mass flow plausibility: measured air mass too low compared with calculated air mass
+290C00	Air system, air to EGR mass flow plausibility: measured air mass too low compared with calculated air mass and high boost pressure deviation
+291000	Charge controller for auxiliary battery: secondary battery defective
+291100	Charge controller for auxiliary battery: communication error (DDE to LIN node)
+291200	Charge controller for auxiliary battery: charging interrupted due to emergency operation
+291300	Charge controller for auxiliary battery: internal error
+291500	Charge controller for auxiliary battery, line monitoring: oxygen sensor
+291600	Charge controller for auxiliary battery: fault in isolating element/wiring harness, or secondary battery deeply discharged
+291700	Charge controller for auxiliary battery: fault on the second voltage level
+291800	LIN bus, communication: no messages received from auxiliary battery charge controller
+292D00	Fuel level sensor 1, range: upper physical limit exceeded
+292E00	Fuel level sensor 1, range: below lower physical limit
+292F00	Fuel level sensor 2, range: upper physical limit exceeded
+293000	Fuel level sensor 2, range: below lower physical limit
+294A00	NOx sensor before DeNOx catalytic converter, plausibility: NOx signal dynamically too slow at load-to-overrun transition (OBD-DIUMPR update)
+294B00	NOx sensor before DeNOx catalytic converter, heater plausibility: sensor temperature too low after heat-up phase
+294C00	NOx sensor after DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too high
+294D00	NOx sensor after DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too low
+294E00	NOx sensor after DeNOx catalytic converter, heater plausibility: sensor temperature too low after heat-up phase
+294F00	NOx sensor after DeNOx catalytic converter, NOx plausibility: mean NOx concentration implausible compared with NOx signal before DeNOx catalytic converter at load change
+295000	NOx sensor after DeNOx catalytic converter, NOx plausibility: required NOx signal change implausible compared with NOx signal before DeNOx catalytic converter at load change
+295400	Reductant dosing, enable: exhaust temperature sensor before SCR cat and after catalytic converter failed
+295D00	Fuel level sensor 1, signal: short circuit to positive
+295E00	Fuel level sensor 1, signal: open circuit or short circuit to ground
+295F00	Fuel level sensor 2, signal: short circuit to positive
+296000	Fuel level sensor 2, signal: open circuit or short circuit to ground
+296400	SWT tamper protection: speed limitation
+297200	Oil level (Layer_MOELNIV): engine oil level too low
+29A700	EGR cooler, plausibility: reduced cooler efficiency
+29AA00	Oxygen sensor after catalytic converter, plausibility: sensor signal dynamics at lean-to-rich transition implausible
+29AB00	Oxygen sensor, plausibility: sensor signal dynamics at lean-to-rich transition implausible
+29AC00	Pre-supply pump relay, control: open circuit
+29AD00	Pre-supply pump relay, control: output stage overtemperature
+29AE00	Pre-supply pump relay, control: short circuit to positive
+29AF00	Pre-supply pump relay, control: short circuit to ground
+29E700	Neutral gear sensor, plausibility (Layer_NGPLAUS): zero gear sensor defective
+29E800	NOx sensor before DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too high
+29E900	NOx sensor before DeNOx catalytic converter, NOx plausibility: corrected NOx signal offset too low
+29EA00	Charge air cooler, plausibility: cooler efficiency too low
+29EB00	EGR cooling, plausibility: EGR cooler bypass flap defective or cooler efficiency too low
+29FB00	DeNOx system, warning and shutdown scenario: warning stage 1
+29FC00	DeNOx system, warning and shutdown scenario: warning stage 2
+29FD00	DeNOx system, warning and shutdown scenario: warning stage 3 (maximum remaining range reached)
+2A0800	Dummy fault 2: not used
+2A0900	Intelligent battery sensor (Layer_IBSNPL): IBS implausible
+2A0A00	Intelligent battery sensor (Layer_IBSWUOP): terminal 15 wake-up line open circuit
+2A0B00	Intelligent battery sensor (Layer_IBSWUSC): terminal 15 wake-up line short circuit
+2A0C00	Intelligent starter-generator cluster: coding missing
+2A0E00	Alternator (Layer_ISGGENEL): electrical fault
+2A0F00	Alternator (Layer_ISGGENELB): vehicle system voltage too low compared with alternator target voltage
+2A1000	Alternator (Layer_ISGGENHT): overheating (reported by alternator regulator)
+2A1100	Alternator (Layer_ISGGENME): mechanical fault
+2A1200	Alternator (Layer_ISGGENSUL): SULEV criteria violated
+2A1300	Alternator (Layer_ISGGENUP): wrong alternator type or regulator fitted
+2A1400	Belt starter-generator (Layer_ISGSGRBUS): no communication
+2A1500	Belt starter-generator (Layer_ISGSGREL): electronic bridge circuit defective
+2A1600	Belt starter-generator (Layer_ISGSGRELB): vehicle system voltage too low compared with alternator target voltage
+2A1700	Belt starter-generator (Layer_ISGSGRHT): overtemperature
+2A1800	Belt starter-generator (Layer_ISGSGRME): mechanical fault
+2A1900	Belt starter-generator (Layer_ISGSGRMSAHWL): hardware line
+2A1A00	Belt starter-generator (Layer_ISGSGRMSAPD): permanent MSA deactivation
+2A1B00	Belt starter-generator (Layer_ISGSGRMSATD): temporary MSA deactivation
+2A1C00	Belt starter-generator (Layer_ISGSGRSENS): sensor error
+2A1D00	Belt starter-generator (Layer_ISGSGRSUL): SULEV criteria violated
+2A1E00	Belt starter-generator (Layer_ISGSGRUP): wrong alternator type or regulator fitted
+2A2B00	Post-injection quantity 1, plausibility: post-injection 1 switched off or activation deviates from setpoint
+2A2C00	Post-injection quantity 2, plausibility: post-injection 2 switched off or activation deviates from setpoint
+2A2D00	DeNOx system, function: maximum time exceeded until dosing active
+2A2E00	Dummy fault (DFC_INVALID): not used
+2A5600	Lambda control, plausibility: maximum setpoint cannot be reached
+2A5700	Lambda control, plausibility: minimum setpoint cannot be reached
+2A5800	Lambda control, plausibility: response time implausible
+2A5900	Coolant temperature sensor after low-pressure charge air cooler, range: upper physical limit exceeded
+2A5A00	Coolant temperature sensor after low-pressure charge air cooler, range: below lower physical limit
+2A6100	Coolant temperature sensor after low-pressure charge air cooler, signal: open circuit or short circuit to positive
+2A6200	Coolant temperature sensor after low-pressure charge air cooler, signal: short circuit to ground
+2A6400	Mass air flow sensor, drift compensation: signal deviation too high at idle
+2A6500	Mass air flow sensor, drift compensation: signal deviation too high at full load
+2A6800	Smooth running controller cylinder 1: correction quantity outside permitted range
+2A6900	Smooth running controller cylinder 5: correction quantity outside permitted range
+2A6A00	Smooth running controller cylinder 3: correction quantity outside permitted range
+2A6B00	Smooth running controller cylinder 6: correction quantity outside permitted range
+2A6C00	Smooth running controller cylinder 2: correction quantity outside permitted range
+2A6D00	Smooth running controller cylinder 4: correction quantity outside permitted range
+2A7200	NOx sensor before DeNOx catalytic converter, lambda plausibility: sensor signal dynamics implausible
+2A7300	NOx sensor after DeNOx catalytic converter, lambda plausibility: sensor signal dynamics implausible
+2A7400	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at full load)
+2A7500	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at full load)
+2A7600	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (during overrun)
+2A7700	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (during overrun)
+2A7800	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at part load)
+2A7900	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly high (at part load)
+2A7A00	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at full load)
+2A7B00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at full load)
+2A7C00	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (during overrun)
+2A7D00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (during overrun)
+2A7E00	NOx sensor before DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at part load)
+2A7F00	NOx sensor after DeNOx catalytic converter, lambda plausibility: oxygen concentration implausibly low (at part load)
+2A8300	EGR control, dynamics: slow response of air mass decrease on negative air mass gradient
+2A8400	EGR control, dynamics: slow response of air mass increase on positive air mass gradient
+2A8500	EGR rate control, dynamics: slow response of EGR rate decrease on negative EGR rate gradient
+2A8600	EGR rate control, dynamics: slow response of EGR rate increase on positive EGR rate gradient
+2A8700	Smooth running controller, function: maximum time exceeded until control active
+2A8800	Engine auto start/stop MSA (Layer_MSASTARTVERZ): speed build-up too slow on MSA start or driver absence detected during starting
+2A8900	Engine auto start/stop MSA (Layer_STARTTIMEOUT): starting system not activated or excessively long MSA start time
+2A8A00	Shift point: adjustment
+2A8C00	Vehicle configuration self-detection status, plausibility: BCU and PCU learned at the same time
+2A9100	LIN bus, communication: no messages received from alternator
+2A9B00	Oil pressure control valve, control: open circuit
+2A9C00	Oil pressure control valve, control: output stage overtemperature
+2A9D00	Oil pressure control valve, control: short circuit to positive
+2A9E00	Oil pressure control valve, control: short circuit to ground
+2A9F00	Thermal oil level sensor, plausibility: oil level
+2AA000	Thermal oil level sensor, signal: no signal
+2AA100	Thermal oil level sensor, signal: implausible signal
+2AA300	Rear axle ratio, plausibility: transmission ratio implausible compared with engine control unit configuration
+2AA400	Engine auto start/stop MSA (Layer_MSA_KUPP_PLAUS): clutch signals implausible
+2AA500	Alternator, diagnostic feedback: communication error (DDE to LIN node)
+2AA600	Message (IDENT_GEN_LIN, 0x12, LIN): signal(s) in message invalid
+2AA700	Message (ST_GEN_LIN, 0x15, LIN): signal(s) in message invalid
+2AAA00	Message (ERR_ST_IBS_LIN, 0xB, LIN): signal(s) in message invalid
+2AAB00	Message (VL_IBS_LIN, 0x9, LIN): signal(s) in message invalid
+2AAC00	Message (ST_ENERG_GEN_BN2_LIN, 0x5, LIN): signal(s) in message invalid
+2AAF00	Message (ST_AKKS_LIN, 0x33, LIN): signal(s) in message invalid
+2AB100	Transmission torque intervention, plausibility: torque increasing intervention implausible
+2AB200	Ambient pressure sensor (built into control unit), plausibility: ambient pressure too high (implausible compared with pressure before turbine and boost pressure)
+2AB300	Ambient pressure sensor (built into control unit), plausibility: ambient pressure too low (implausible compared with pressure before turbine and boost pressure)
+2AB400	Boost pressure sensor, plausibility: boost pressure too high (implausible compared with pressure before turbine and ambient pressure)
+2AB500	Boost pressure sensor, plausibility: boost pressure too low (implausible compared with pressure before turbine and ambient pressure)
+2AB600	Exhaust pressure sensor before turbine, plausibility: pressure before turbine too high (implausible compared with boost pressure and ambient pressure)
+2AB700	Exhaust pressure sensor before turbine, plausibility: pressure before turbine too low (implausible compared with boost pressure and ambient pressure)
+2AB800	Pressure sensors, plausibility: pressure before turbine, boost pressure and ambient pressure implausible relative to each other
+2ABF00	Clutch temperature, CC message (Layer_CLUTCH_TEMP1): warning threshold 1 exceeded without damage
+2AC000	Clutch temperature, CC message (Layer_CLUTCH_TEMP2): warning threshold 2 exceeded without damage
+2AC600	DeNOx system, efficiency: efficiency too low in range 3
+2AC900	EPS steering system, status message: voltage ripple at jump start terminal not OK
+2ACB00	CC message (ID 257): Engine too hot! Drive moderately
+2ACC00	CC message (ID 39): Engine overheated. Stop carefully
+2ACD00	CC message (ID 567): Engine fan! Drive moderately
+2ACE00	CC message (ID 212): Engine oil pressure. Stop carefully
+2AD000	CC message (ID 25): Preheating. Please wait
+2AD100	CC message (ID 484): battery OK (in transport mode)
+2AD200	CC message (ID 229): Charge battery
+2AD300	CC message (ID 27): Top up engine oil
+2AD400	CC message (ID 450): Auto Start Stop function deactivated
+2AD500	CC message (ID 397): Auto Start Stop function failed
+2AD700	CC message (ID 278): Select a lower gear
+2AD800	Automatic transmission oil cooler lines (Layer_GRBX_RP_OT): overtemperature
+2AD900	Automatic transmission oil cooler lines (Layer_GRBX_RP_OT_DMG): overheating and prior damage
+2ADA00	Intelligent starter-generator cluster (Layer_ISGCOMP): calibrated or coded machine type not compatible with program version
+2ADC00	Motor start stop-automatic MSA (Layer_MSASTARTERREFLEX), Starter: permissible maximum number of all reflex starts (MSA starts below, risk of engagement while engine is running) reached
+2ADD00	Motor start stop-automatic MSA (Layer_MSASTARTERTOTAL), Starter: permitted maximum number of all engine starts reached
+2ADE00	Rail pressure plausibility: rail pressure too low/positive control deviation during cat heating
+2ADF00	Rail pressure plausibility: rail pressure too high/negative control deviation during cat heating
+2AE000	Rail pressure plausibility, collective entry: rail pressure too high/negative control deviation during cat heating
+2AE100	Rail pressure plausibility, collective entry: rail pressure too low/positive control deviation during cat heating
+2AEB00	EGR rate control, control deviation: EGR rate too low/positive control deviation during cat heating
+2AEC00	EGR control, control deviation: air mass too low/positive control deviation during cat heating
+2AED00	EGR rate control, control deviation: EGR rate too high/negative control deviation during cat heating
+2AEE00	EGR control, control deviation: air mass too high/negative control deviation during cat heating
+2AF100	Assembly mode active: actuator controls disabled
+2AF600	Rail pressure sensor offset test: permitted rail pressure correction too high
+2AF700	Rail pressure sensor offset test: permitted rail pressure correction too low
+2AF800	Transmission control unit, status message: electrical or mechanical transmission emergency program active
+2AFC00	Combustion position control cylinder 1, control deviation: main combustion too early/positive control deviation
+2AFD00	Combustion position control cylinder 5, control deviation: main combustion too early/positive control deviation
+2AFE00	Combustion position control cylinder 3, control deviation: main combustion too early/positive control deviation
+2AFF00	Combustion position control cylinder 6, control deviation: main combustion too early/positive control deviation
+2B0000	Combustion position control cylinder 2, control deviation: main combustion too early/positive control deviation
+2B0100	Combustion position control cylinder 4, control deviation: main combustion too early/positive control deviation
+2B0200	Combustion position control cylinder 1, control deviation: main combustion too late/negative control deviation
+2B0300	Combustion position control cylinder 5, control deviation: main combustion too late/negative control deviation
+2B0400	Combustion position control cylinder 3, control deviation: main combustion too late/negative control deviation
+2B0500	Combustion position control cylinder 6, control deviation: main combustion too late/negative control deviation
+2B0600	Combustion position control cylinder 2, control deviation: main combustion too late/negative control deviation
+2B0700	Combustion position control cylinder 4, control deviation: main combustion too late/negative control deviation
+2B0800	Temperature sensor 6, plausibility: temperature 6 implausible compared with other temperature signals
+2B0C00	Combustion chamber pressure sensor cylinder 1, fault check: pressure gradient implausible
+2B0D00	Combustion chamber pressure sensor cylinder 5, fault check: pressure gradient implausible
+2B0E00	Combustion chamber pressure sensor cylinder 3, fault check: pressure gradient implausible
+2B0F00	Combustion chamber pressure sensor cylinder 6, fault check: pressure gradient implausible
+2B1000	Combustion chamber pressure sensor cylinder 2, fault check: pressure gradient implausible
+2B1100	Combustion chamber pressure sensor cylinder 4, fault check: pressure gradient implausible
+2B1200	Combustion chamber pressure sensor cylinder 1, hysteresis check: hysteresis difference during overrun outside permitted range
+2B1300	Combustion chamber pressure sensor cylinder 5, hysteresis check: hysteresis difference during overrun outside permitted range
+2B1400	Combustion chamber pressure sensor cylinder 3, hysteresis check: hysteresis difference during overrun outside permitted range
+2B1500	Combustion chamber pressure sensor cylinder 6, hysteresis check: hysteresis difference during overrun outside permitted range
+2B1600	Combustion chamber pressure sensor cylinder 2, hysteresis check: hysteresis difference during overrun outside permitted range
+2B1700	Combustion chamber pressure sensor cylinder 4, hysteresis check: hysteresis difference during overrun outside permitted range
+2B1900	Combustion chamber pressure sensor cylinder 1, signal: open circuit or short circuit to positive
+2B1A00	Combustion chamber pressure sensor cylinder 5, signal: open circuit or short circuit to positive
+2B1B00	Combustion chamber pressure sensor cylinder 3, signal: open circuit or short circuit to positive
+2B1C00	Combustion chamber pressure sensor cylinder 6, signal: open circuit or short circuit to positive
+2B1D00	Combustion chamber pressure sensor cylinder 2, signal: open circuit or short circuit to positive
+2B1E00	Combustion chamber pressure sensor cylinder 4, signal: open circuit or short circuit to positive
+2B1F00	Combustion chamber pressure sensor cylinder 1, signal: short circuit to ground
+2B2000	Combustion chamber pressure sensor cylinder 5, signal: short circuit to ground
+2B2100	Combustion chamber pressure sensor cylinder 3, signal: short circuit to ground
+2B2200	Combustion chamber pressure sensor cylinder 6, signal: short circuit to ground
+2B2300	Combustion chamber pressure sensor cylinder 2, signal: short circuit to ground
+2B2400	Combustion chamber pressure sensor cylinder 4, signal: short circuit to ground
+2B3D00	Combustion chamber pressure sensor cylinder 1, top dead centre check: position of pressure maximum during overrun outside permitted range
+2B3E00	Combustion chamber pressure sensor cylinder 5, top dead centre check: position of pressure maximum during overrun outside permitted range
+2B3F00	Combustion chamber pressure sensor cylinder 3, top dead centre check: position of pressure maximum during overrun outside permitted range
+2B4000	Combustion chamber pressure sensor cylinder 6, top dead centre check: position of pressure maximum during overrun outside permitted range
+2B4100	Combustion chamber pressure sensor cylinder 2, top dead centre check: position of pressure maximum during overrun outside permitted range
+2B4200	Combustion chamber pressure sensor cylinder 4, top dead centre check: position of pressure maximum during overrun outside permitted range
+2B4400	Combustion chamber pressure sensors, collective entry: several sensors defective or signal acquisition faulty
+2B4500	Combustion chamber pressure sensor cylinder 1, collective entry: sensor defective or signal acquisition faulty (while current cylinder active)
+2B4600	Combustion chamber pressure sensor cylinder 5, collective entry: sensor defective or signal acquisition faulty (while current cylinder active)
+2B4700	Combustion chamber pressure sensor cylinder 3, collective entry: sensor defective or signal acquisition faulty (while current cylinder active)
+2B4800	Combustion chamber pressure sensor cylinder 6, collective entry: sensor defective or signal acquisition faulty (while current cylinder active)
+2B4900	Combustion chamber pressure sensor cylinder 2, collective entry: sensor defective or signal acquisition faulty (while current cylinder active)
+2B4A00	Combustion chamber pressure sensor cylinder 4, collective entry: sensor defective or signal acquisition faulty (while current cylinder active)
+2B4D00	Crankshaft sensor, signal: direction of rotation detection faulty
+2B4E00	Coolant circuit changeover valve for low-temperature EGR, control: open circuit
+2B4F00	Coolant circuit changeover valve for low-temperature EGR, control: output stage overtemperature
+2B5000	Coolant circuit changeover valve for low-temperature EGR, control: short circuit to positive
+2B5100	Additional EGR cooler bypass flap, control: open circuit
+2B5200	Additional EGR cooler bypass flap, control: output stage overtemperature
+2B5300	Additional EGR cooler bypass flap, control: short circuit to positive
+2B5400	Auxiliary coolant pump for low-temperature EGR, control: open circuit
+2B5500	Auxiliary coolant pump for low-temperature EGR, control: output stage overtemperature
+2B5600	Auxiliary coolant pump for low-temperature EGR, control: short circuit to positive
+2B5700	Coolant temperature sensor before EGR cooler, signal: open circuit or short circuit to positive
+2B5800	Coolant temperature sensor before EGR cooler, signal: short circuit to ground
+2B5900	Coolant circuit changeover valve for low-temperature EGR, control: short circuit to ground
+2B5A00	Additional EGR cooler bypass flap, control: short circuit to ground
+2B5B00	Auxiliary coolant pump for low-temperature EGR, control: short circuit to ground
+2B5C00	Exhaust temperature sensor after additional EGR cooler, signal: open circuit or short circuit to positive
+2B5D00	Exhaust temperature sensor after additional EGR cooler, signal: short circuit to ground
+2B5E00	Zero quantity adaptation, function: maximum time exceeded until adaptation active
+2B5F00	Additional EGR cooler, plausibility: cooler efficiency too low
+2B6000	Additional EGR cooler, plausibility: reduced cooler efficiency
+2B6100	Low-pressure EGR cooler, plausibility: reduced cooler efficiency
+2B6200	NOx sensor before DeNOx catalytic converter, plausibility: sensor sensitivity self-diagnosis
+2B6300	NOx sensor after DeNOx catalytic converter, plausibility: sensor sensitivity self-diagnosis
+2B6400	Boost pressure after low-pressure compressor, control deviation: boost pressure too low/positive control deviation
+2B6500	Boost pressure after low-pressure compressor, control deviation: boost pressure too high/negative control deviation
+2B6600	Boost pressure sensor after low-pressure compressor, range: upper physical limit exceeded
+2B6700	Boost pressure sensor after low-pressure compressor, range: below lower physical limit
+2B6800	Boost pressure sensor after low-pressure compressor, signal: plausibility with ambient pressure sensor at idle
+2B6900	Boost pressure sensor after low-pressure compressor, signal: short circuit to positive
+2B6A00	Boost pressure sensor after low-pressure compressor, signal: open circuit or short circuit to ground
+2B6C00	Neutral gear sensor (SENT), diagnostic feedback: internal hardware error
+2B6D00	Neutral gear sensor (SENT), communication: message from neutral gear sensor failed
+2B6F00	Injection quantity monitoring (FMO), function: maximum time exceeded until quantity error correction active
+2B7000	Oxygen sensor, function: maximum time exceeded until dew point end detected
+2B7100	Oxygen sensor, function: maximum time exceeded until dew point end detected (OBD-DIUMPR update)
+2B7200	Additional EGR cooling, plausibility: additional EGR cooler bypass flap defective or cooler efficiency too low
+2B7300	Controlled oil pump, plausibility: mechanically defective (oil pressure too high)
+2B7400	Controlled oil pump, plausibility: mechanically defective (oil pressure too low)
+2B7500	Oil pressure control, dynamic control deviation: oil pressure fluctuations
+2B7600	CC message (ID 427): Engine oil pressure! Drive moderately
+2B7700	CC message (ID 212): Engine oil pressure! Stop carefully
+2B7800	Oil pressure control valve, plausibility: mechanically defective (oil pressure too low)
+2B7900	Oil pressure control valve, plausibility: mechanically defective (oil pressure too high)
+2B7A00	Oil pressure control valve, plausibility: mechanically defective (oil pressure implausible)
+2B7B00	Oil pressure control, static control deviation: oil pressure too high
+2B7C00	Oil pressure control, static control deviation: oil pressure too low
+2B7D00	Oil pressure sensor, plausibility: oil pressure too high (implausible compared with ambient pressure before start)
+2B7E00	Oil pressure sensor, plausibility: oil pressure too low (implausible compared with ambient pressure before start)
+2B7F00	Oil pressure sensor, plausibility: signal value change too low
+2B8000	Oil pressure system: oil pressure control unstable
+2B8100	NOx sensor before DeNOx catalytic converter, NOx plausibility: filtered difference between measured and calculated NOx signal too high
+2B8200	NOx sensor before DeNOx catalytic converter, NOx plausibility: filtered difference between measured and calculated NOx signal too low
+2B8300	Reductant dosing, long-term adaptation: adaptation value too high because NOx sensor signal before DeNOx catalytic converter too low
+2B8400	Reductant dosing, long-term adaptation: adaptation value too high because of poor reductant quality
+2B8500	EGR control, control deviation: air mass control deviation during cat heating (setpoint differs greatly from normal operation)
+2B8600	EGR rate control, control deviation: EGR rate control deviation during cat heating (setpoint differs greatly from normal operation)
+2B8700	Fuel injection quantity, plausibility: injection quantity at idle too high
+2B8800	Fuel injection quantity, plausibility: injection quantity at idle too low
+2B8B00	EGR control, function: maximum time exceeded until EGR control active again
+2B8C00	EGR control, function: maximum time exceeded until EGR control active for the first time
+2B8E00	Neutral gear sensor (SENT), plausibility: angle coordinates implausible compared with shift position
+2B9500	Injector cylinder 1, closing duration control: closing duration control deviation too high
+2B9600	Injector cylinder 5, closing duration control: closing duration control deviation too high
+2B9700	Injector cylinder 3, closing duration control: closing duration control deviation too high
+2B9800	Injector cylinder 6, closing duration control: closing duration control deviation too high
+2B9900	Injector cylinder 2, closing duration control: closing duration control deviation too high
+2B9A00	Injector cylinder 4, closing duration control: closing duration control deviation too high
+2B9B00	Particulate sensor, diagnostic feedback: voltage difference between particulate sensor and DDE supply voltage too high (sensor heating off)
+2B9C00	Message (EGSPM_Diag, 0x249, sensor CAN): signal(s) in message invalid
+2B9D00	Particulate sensor, diagnostic feedback: heater circuit, electrically defective (sensor heating off)
+2B9E00	Particulate sensor, diagnostic feedback: heater circuit, electrically defective (during sensor heating on)
+2B9F00	Particulate sensor, diagnostic feedback: measuring electrode, negative side electrically defective (during measurement off)
+2BA000	Message (EGSPM_Sig, 0x250, sensor CAN): signal(s) in message invalid
+2BA100	Particulate sensor, diagnostic feedback: meander temperature measurement, electrically defective
+2BA200	Particulate sensor, plausibility: measured meander temperature implausible compared with modelled temperature
+2BA700	Exhaust temperature sensor before SCR cat, plausibility: difference between measured and calculated exhaust temperature too high
+2BA800	Fuel pre-supply pump, control: open circuit
+2BA900	Fuel pre-supply pump, control: output stage overtemperature
+2BAA00	Fuel pre-supply pump, control: short circuit to positive
+2BAB00	Fuel pre-supply pump, control: short circuit to ground
+2BAC00	Exhaust temperature sensor before particulate filter, plausibility: difference between measured and calculated exhaust temperature too high
+2BAD00	Exhaust temperature sensor before particulate filter, signal: open circuit or short circuit to positive
+2BAE00	Exhaust temperature sensor before particulate filter, signal: short circuit to ground
+2BAF00	Exhaust temperature sensor before SCR cat, signal: open circuit or short circuit to positive
+2BB000	Exhaust temperature sensor before SCR cat, signal: short circuit to ground
+2BB100	Particulate filter system, plausibility with particulate sensor: particulate filter efficiency too low
+2BB200	Particulate sensor, diagnostic feedback: heater circuit, self-diagnosis
+2BB300	Particulate sensor, diagnostic feedback: measuring electrode, self-diagnosis
+2BB400	Particulate sensor, diagnostic feedback: measuring electrode, negative side electrically defective (during measurement on)
+2BB500	Particulate sensor, diagnostic feedback: measuring electrode, positive side electrically defective
+2BB600	Particulate sensor, diagnostic feedback: measuring electrode, shunt detection
+2BB700	Particulate sensor, plausibility: sensor protection tube blocked
+2BB900	Particulate sensor, plausibility: measuring electrode, correction factor outside the permissible range
+2BBA00	Particulate sensor, plausibility: meander temperature implausible compared with other exhaust temperature signals
+2BC900	NOx sensor after DeNOx catalytic converter, plausibility: wrong sensor fitted
+2BCA00	NOx sensor before DeNOx catalytic converter, plausibility: wrong sensor fitted
+2BCB00	NOx sensor after DeNOx catalytic converter, plausibility: characteristic correction factor in sensor (slope or offset) outside valid range
+2BCC00	NOx sensor before DeNOx catalytic converter, plausibility: characteristic correction factor in sensor (slope or offset) outside valid range
+2BCD00	Neutral gear sensor (SENT), temperature sensor: transmission temperature outside permitted range
+2BCE00	Neutral gear sensor (SENT), Slow-Channel: error in message (checksum error)
+2BD200	Neutral gear sensor (SENT), temperature sensor: transmission temperature signal gradient too high
+2BD300	Neutral gear sensor (SENT), signal: open circuit or short circuit to positive
+2BD400	Neutral gear sensor (SENT), signal: short circuit to ground
+2BD500	Neutral gear sensor (SENT), Fast-Channel: signal(s) in message invalid
+2BD600	Neutral gear sensor (SENT), Fast-Channel: error in message (checksum error)
+2BD800	Coolant circuit changeover valve for low-temperature EGR, plausibility: coolant temperature change (before EGR cooler) after changeover too low
+2BDF00	Fuel pre-supply pump FPC, diagnostic feedback: internal error
+2BE000	Fuel pre-supply pump FPC, diagnostic feedback: overtemperature threshold 2
+2BE100	Fuel pre-supply pump FPC, diagnostic feedback: overtemperature threshold 3
+2BE200	Fuel pre-supply pump FPC, diagnostic feedback: pre-supply pump short circuit
+2BE300	Fuel pre-supply pump FPC, diagnostic feedback: crash signal communication error (DDE to FPC)
+2BE400	Fuel pre-supply pump FPC, diagnostic feedback: no parameter set active
+2BE500	Fuel pre-supply pump FPC, diagnostic feedback: pre-supply pump current too high
+2BE600	Fuel pre-supply pump FPC, diagnostic feedback: pre-supply pump current too low
+2BE700	Fuel pre-supply pump FPC, diagnostic feedback: presupply pump blocked
+2BE800	Oil pressure system: torque reduction because of insufficient piston cooling (oil pressure too low)
+2C1900	DDE control unit internal (AccPedSailMOErr): coasting deactivated due to faulty overrun torque calculation
+2C1A00	DDE control unit internal (rMaxStackCons): User/CSA stack consumption too high
+2C1B00	DDE control unit internal (rMaxStackConsAppl): User/CSA stack consumption too high in application control unit
+2C1C00	Cat heating, plausibility: temperature rise before catalytic converter too low during cat heating
+2C1D00	Cat heating, plausibility: temperature rise after catalytic converter too low during cat heating
+2C1E00	Injection quantity monitoring (FMO), discrete: quantity error correction above permitted range (lambda and air mass values implausible compared with injection quantity)
+2C1F00	Injection quantity monitoring (FMO), discrete: quantity error correction below permitted range (lambda and air mass values implausible compared with injection quantity)
+2C2000	NOx sensor before DeNOx catalytic converter, plausibility: sensor without self-diagnosis fitted
+2C2100	NOx sensor after DeNOx catalytic converter, plausibility: sensor without self-diagnosis fitted
+2C2200	Coolant temperature sensor before EGR cooler, plausibility: coolant temperature before EGR cooler implausible compared with coolant temperature
+2C2900	Coolant temperature sensor before EGR cooler, range: upper physical limit exceeded
+2C2A00	Coolant temperature sensor before EGR cooler, range: below lower physical limit
+2C2B00	Exhaust temperature sensor after additional EGR cooler, range: upper physical limit exceeded
+2C2C00	Exhaust temperature sensor after additional EGR cooler, range: below lower physical limit
+2C2D00	NOx sensor before DeNOx catalytic converter, plausibility: sensor self-diagnosis aborted
+2C2E00	NOx sensor after DeNOx catalytic converter, plausibility: sensor self-diagnosis aborted
+2C2F00	DDE control unit internal (GbxPosLrnEepRdWrErr): EEPROM error reading/writing learned neutral gear sensor offset values
+2C3000	SCR control unit, diagnostic feedback: OBD system fault status
+2C3100	Auxiliary coolant pump for low-temperature EGR, plausibility: pump sends no alive signal
+2C4D00	Particulate sensor, diagnostic feedback: voltage difference between particulate sensor and DDE supply voltage too high (during sensor heating on)
+2C4E00	DeNOx system, plausibility: system error or poor reductant quality detected
+2C5000	Electric fan, active diagnostic feedback 1: fan sluggish (power consumption too high)
+2C5100	Electric fan, active diagnostic feedback 2: fan sluggish (current control threshold exceeded)
+2C5200	Electric fan, active diagnostic feedback 3: fan sluggish (temperature warning threshold exceeded)
+2C5300	Electric fan, active diagnostic feedback 4: fan blocked (current cut-off threshold exceeded)
+2C5400	Electric fan, active diagnostic feedback 5: overtemperature (temperature cut-off threshold exceeded)
+2C5500	Electric fan, active diagnostic feedback 6: internal error (electrically defective)
+2C5800	Zero quantity adaptation, function: activation duration correction (OBD-DIUMPR update)
+2C5900	EGR cooler and additional EGR cooler, plausibility: overall cooler efficiency too low
+2C5D00	Brake vacuum sensor, plausibility: vacuum reduction during braking too low
+2C5E00	CC message (ID 446): launch control active
+2C5F00	Brake vacuum sensor, signal: short circuit to positive
+2C6000	Brake vacuum sensor, signal: open circuit or short circuit to ground
+2C6100	NOx sensor before DeNOx catalytic converter, plausibility: sensor self-diagnosis not available
+2C6200	NOx sensor after DeNOx catalytic converter, plausibility: sensor self-diagnosis not available
+2C6300	Clutch, plausibility (Layer_KSU1): transmittable torque too low, clutch slightly damaged
+2C6400	Clutch, plausibility (Layer_KSU2): transmittable torque too low, clutch damaged
+2C6500	Clutch, plausibility (Layer_KSU3): transmittable torque too low, clutch severely damaged
+2C6600	EGR cooling, plausibility: EGR cooler bypass flap does not close
+2C6700	Additional EGR cooling, plausibility: additional EGR cooler bypass flap does not close
+2C6800	Additional EGR cooling, plausibility: additional EGR cooler bypass flap does not open
+2C6900	EGR cooling, plausibility: EGR cooler bypass flap does not open
+2C6C00	CC message (ID 400): engine oil level too high
+2C6E00	Wheel speed sensor front left, signal: short circuit to ground (reported by DSC_Modul)
+2C6F00	Wheel speed sensor front right, signal: short circuit to ground (reported by DSC_Modul)
+2C7000	Wheel speed sensor rear left, signal: short circuit to ground (reported by DSC_Modul)
+2C7100	Wheel speed sensor rear right, signal: short circuit to ground (reported by DSC_Modul)
+2C7200	Wheel speed sensor front left, signal: short circuit to positive (reported by DSC_Modul)
+2C7300	Wheel speed sensor front right, signal: short circuit to positive (reported by DSC_Modul)
+2C7400	Wheel speed sensor rear left, signal: short circuit to positive (reported by DSC_Modul)
+2C7500	Wheel speed sensor rear right, signal: short circuit to positive (reported by DSC_Modul)
+2C7600	Wheel speed sensor front left, signal: open circuit (reported by DSC_Modul)
+2C7700	Wheel speed sensor front right, signal: open circuit (reported by DSC_Modul)
+2C7800	Wheel speed sensor rear left, signal: open circuit (reported by DSC_Modul)
+2C7900	Wheel speed sensor rear right, signal: open circuit (reported by DSC_Modul)
+2C7A00	SCR control unit, locking information for DDE: transmission of substitute reaction 0
+2C7B00	SCR control unit, locking information for DDE: transmission of substitute reaction 1
+2C7C00	SCR control unit, locking information for DDE: transmission of substitute reaction 2
+2C7D00	SCR control unit, locking information for DDE: transmission of substitute reaction 3
+2C7E00	SCR control unit, locking information for DDE: transmission of substitute reaction 4
+2C8000	DFC_Layer_AEPHYSYSNIO: -
+2C8100	DFC_Layer_AEPHYUSPG: -
+2C8200	DFC_Layer_CCM_AUTEST_NOK: -
+2C8300	DFC_Layer_CCM_AUTEST_OK: -
+2C8A00	DFC_Layer_NGELRN: -
+2C8B00	DFC_Layer_RSSTARTTIMEOUT: -
+2C8C00	DFC_Layer_SGRSTARTTIMEOUT: -
+2C8D00	DFC_Layer_EMSTARTTIMEOUT: -
+2C8E00	DFC_Layer_EMSTARTTIMEOUTX: -
+2C8F00	DFC_Layer_BLS_DIAG: brake light switch error
+2C9000	Rail pressure plausibility, volume controlled: volume control valve actuating value below threshold (metering unit stuck open)
+2C9100	Rail pressure plausibility, volume controlled: volume control valve actuating value below threshold (metering unit defective)
+2C9200	CC message (ID 882): Secure vehicle against rolling away
+2C9A00	DFC_Layer_SPA_HS: Hochschaltaufforderung CCM ID276
+2C9B00	Starter, plausibility: starter temperature too high
+2C9C00	Starter engagement relay, plausibility: electrically defective (relay contact permanently closed)
+2C9D00	DFC_AppBrkImpy: Plausibility Check between APP and Brake
+2C9E00	DFC_TrqInrCtlDvtMax_0: High deviation error
+2C9F00	DFC_TrqInrCtlDvtMax_1: High deviation error
+2CA000	DFC_TrqInrCtlDvtMax_2: High deviation error
+2CA100	DFC_TrqInrCtlDvtMax_3: High deviation error
+2CA200	DFC_TrqInrCtlDvtMax_4: High deviation error
+2CA300	DFC_TrqInrCtlDvtMax_5: High deviation error
+2CA400	DFC_TrqInrCtlDvtMin_0: Low deviation error
+2CA500	DFC_TrqInrCtlDvtMin_1: Low deviation error
+2CA600	DFC_TrqInrCtlDvtMin_2: Low deviation error
+2CA700	DFC_TrqInrCtlDvtMin_3: Low deviation error
+2CA800	DFC_TrqInrCtlDvtMin_4: Low deviation error
+2CA900	DFC_TrqInrCtlDvtMin_5: Low deviation error
+2CB300	DFC_HPUnTqLimn: Positive Rail Pressure is exceeded
+2CB400	DFC_OilPMonURawErrLo: Stuck check error of oil pressure sensor
+2CB500	Oil pressure control valve, plausibility: control not plausible with oil pressure sensor value
+2CB700	DFC_SSpMon1OV: Overvoltage at Sensor supply 1
+2CB800	DFC_SSpMon1SCG: Short to GND at Sensor supply 1
+2CB900	DFC_SSpMon1UV: Undervoltage at Sensor supply 1
+2CBA00	DFC_SSpMon2OV: Overvoltage at Sensor supply 2
+2CBB00	DFC_SSpMon2SCG: Short to GND at Sensor supply 2
+2CBC00	DFC_SSpMon2UV: Undervoltage at Sensor supply 2
+2CBD00	DFC_SSpMon3OV: Overvoltage at Sensor supply 3
+2CBE00	DFC_SSpMon3SCG: Short to GND at Sensor supply 3
+2CBF00	DFC_SSpMon3UV: Undervoltage at Sensor supply 3
+2CC100	DFC_InjUnStrtPres: problems with rail pressure build up
+2CC200	DFC_InjUnStrtTst: problems during engine start
+2CC300	DFC_Layer_KP_SCHLAF_CC: clutch sleeper
+2CC400	DFC_Layer_KP_SCHLAF_INFO: clutch sleeper, info
+2CC500	DFC_Layer_SSA_AVLANGACPD: error in sent signal AvlAngAcpd
+2CC600	DFC_Layer_SSA_AVLRPMBAXRED: error in sent signal AvlRpmBaxRed
+2CC700	DFC_Layer_SSA_AVLRPMENGCRSH: error in sent signal AvlRpmEngCrsh
+2CC800	DFC_Layer_SSA_NMAXALLWD: error in sent signal NMaxAllwd
+2CC900	DFC_Layer_SSA_SPA_ACT: error in sent signal, SPA displayed gear
+2CCA00	DFC_Layer_SSA_SPA_TAR: error in sent signal, SPA target gear
+2CCB00	DFC_Layer_SSA_STDRVDIRDRVRWISH: error in sent signal StDrvDirDrvrWish
+2CCC00	DFC_Layer_SSA_STINTFDRASY: error in sent signal StIntfDrasy
+2CCD00	DFC_Layer_SSA_STPENGPT: error in sent signal StPengPt
+2CCE00	DFC_Layer_SSA_STREDSPD2: error in sent signal StRedSpd2
+2CCF00	DFC_Layer_SSA_STSWCLUDRV: error in sent signal StSwCluDrv
+2CD000	DFC_RailColl0Neg: Common DFC for negative rail pressure(pressure to high)
+2CD100	DFC_RailColl0Pos: Common DFC for positive rail pressure(pressure to low)
+2CD200	DFC_RailColl1Neg: Common DFC for MeUn negative rail pressure(pressure to high)
+2CD300	DFC_RailColl1Pos: Common DFC for MeUn positive rail pressure(pressure to high)
+2CD400	DFC_RailColl2Neg: Common DFC for PCV negative rail pressure(pressure to high)
+2CD500	DFC_RailColl2Pos: Common DFC for PCV positive rail pressure(pressure to high)
+2CD900	Rail pressure, plausibility: system pressure warning level exceeded
+2CDA00	Rail pressure, plausibility: critical system pressure exceeded (overpressure reaction activated)
+2CDB00	Rail pressure, plausibility: critical system pressure exceeded frequently (current driving cycle)
+2CDC00	Rail pressure, plausibility: critical system pressure exceeded frequently (total number)
+2CDD00	DFC_Battu2Ecu_comErr: Status_communication error
+2CDE00	Battery sensor IBS 1: wrong parameter data
+2CDF00	DFC_FanEcuBlkErr: fan 1 LIN, fault status: blocked
+2CE000	DFC_FanEcuBriErr: fan 1 LIN, fault status: bridge driver
+2CE100	DFC_FanEcuBriErrSC: fan 1 LIN, fault status: bridge driver short circuit
+2CE200	DFC_FanEcuComErr: fan 1 LIN, communication fault
+2CE300	DFC_FanEcuCurrOffsErr: fan 1 LIN, fault status: current offset
+2CE400	DFC_FanEcuCurrSwOErr: fan 1 LIN, fault status: overcurrent shutdown
+2CE500	DFC_FanEcuGndLos: fan 1 LIN, fault status: loss of ground
+2CE600	DFC_FanEcuSlufErr: fan 1 LIN, fault status: sluggish
+2CE700	DFC_FanEcuStErr: fan 1 LIN, fault status
+2CE800	DFC_FanEcuStFanLinSig: DSQ reported from any signal due to invalid value
+2CE900	DFC_FanEcuTempErr: fan 1 LIN, fault status: temperature
+2CEA00	DFC_FanEcuTempSwOErr: fan 1 LIN, fault status: temperature shutdown
+2CEB00	DFC_FanEcuVolIPlb: fan 1 LIN, fault status: voltage implausible
+2CEC00	Preheating system, Info: glow plug replacement detected
+2CF300	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 1 defective (permanently off)
+2CF400	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 2 defective (permanently off)
+2CF500	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 3 defective (permanently off)
+2CF600	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 4 defective (permanently off)
+2CF700	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 5 defective (permanently off)
+2CF800	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 6 defective (permanently off)
+2CF900	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 1 defective (permanently on)
+2CFA00	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 2 defective (permanently on)
+2CFB00	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 3 defective (permanently on)
+2CFC00	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 4 defective (permanently on)
+2CFD00	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 5 defective (permanently on)
+2CFE00	DDE control unit internal (GlwPlgFETOffErr): output stage of preheating system cylinder 6 defective (permanently on)
+2CFF00	xDFC_GlwPlgGlpErrUnknown_x: preheating system cylinder 1, unclassifiable fault detected
+2D0000	xDFC_GlwPlgGlpErrUnknown_x: preheating system cylinder 2, unclassifiable fault detected
+2D0100	xDFC_GlwPlgGlpErrUnknown_x: preheating system cylinder 3, unclassifiable fault detected
+2D0200	xDFC_GlwPlgGlpErrUnknown_x: preheating system cylinder 4, unclassifiable fault detected
+2D0300	xDFC_GlwPlgGlpErrUnknown_x: preheating system cylinder 5, unclassifiable fault detected
+2D0400	xDFC_GlwPlgGlpErrUnknown_x: preheating system cylinder 6, unclassifiable fault detected
+2D0500	Glow plug cylinder 1, control: open circuit
+2D0600	Glow plug cylinder 2, control: open circuit
+2D0700	Glow plug cylinder 3, control: open circuit
+2D0800	Glow plug cylinder 4, control: open circuit
+2D0900	Glow plug cylinder 5, control: open circuit
+2D0A00	Glow plug cylinder 5, control: open circuit
+2D0B00	Glow plug cylinder 1, control: overload
+2D0C00	Glow plug cylinder 2, control: overload
+2D0D00	Glow plug cylinder 3, control: overload
+2D0E00	Glow plug cylinder 4, control: overload
+2D0F00	Glow plug cylinder 5, control: overload
+2D1000	Glow plug cylinder 6, control: overload
+2D1100	Glow plug cylinder 1, control: short circuit to positive
+2D1200	Glow plug cylinder 2, control: short circuit to positive
+2D1300	Glow plug cylinder 3, control: short circuit to positive
+2D1400	Glow plug cylinder 4, control: short circuit to positive
+2D1500	Glow plug cylinder 5, control: short circuit to positive
+2D1600	Glow plug cylinder 6, control: short circuit to positive
+2D1700	Glow plug cylinder 1, control: short circuit to ground
+2D1800	Glow plug cylinder 2, control: short circuit to ground
+2D1900	Glow plug cylinder 3, control: short circuit to ground
+2D1A00	Glow plug cylinder 4, control: short circuit to ground
+2D1B00	Glow plug cylinder 5, control: short circuit to ground
+2D1C00	Glow plug cylinder 6, control: short circuit to ground
+2D1D00	Preheating system, ground offset measurement: ground offset too high
+2D1E00	Preheating system, ground offset measurement: fault in ground offset measurement
+2D1F00	Preheating system, ground offset measurement: ground offset too low
+2D2700	DFC_Ibs2015EcuChgcondLinSig: DSQ reported from any signal due to invalid value
+2D2800	DFC_Ibs2015EcuFrcVlLinSig: DSQ reported from any signal due to invalid value
+2D2900	DFC_Ibs2015EcuIdentLinSig: DSQ reported from any signal due to invalid value
+2D2A00	DFC_Ibs2015EcuLimLinSig: DSQ reported from any signal due to invalid value
+2D2B00	DFC_Ibs2015EcuMeaqFastLinSig: DSQ reported from any signal due to invalid value
+2D2C00	DFC_Ibs2015EcuMeaqSlowLinSig: DSQ reported from any signal due to invalid value
+2D2D00	DFC_Ibs2015EcuRcogConLinSig: DSQ reported from any signal due to invalid value
+2D2E00	DFC_Ibs2015EcuStErrLinSig: DSQ reported from any signal due to invalid value
+2D2F00	DFC_InmLINNodeFanEcuAbsnt: Storage of fault in LIN slave node FanEcu
+2D3000	DFC_InmLINNodeIBS2015EcuAbsnt: Storage of fault in LIN slave node IBS2015Ecu
+2D3100	DFC_PEGRLPDiffHslnMon: Hose Line Monitoring of the low pressure EGR difference pressure sensor for the minimum threshold
+2D3200	DFC_PEGRLPDiffPhysRngChkMax: Physical Range Check of the low pressure EGR difference pressure sensor for the maximum threshold
+2D3300	DFC_PEGRLPDiffPhysRngChkMin: Physical Range Check of the low pressure EGR difference pressure sensor for the minimum threshold
+2D3400	DFC_PEGRLPDiffPlausChkNeg: Plausibility Check negative error of the low pressure EGR difference pressure sensor
+2D3500	DFC_PEGRLPDiffPlausChkPos: Plausibility Check positive error of the low pressure EGR difference pressure sensor
+2D3600	DFC_PEGRLPDiffSRCMax: SRC High for low pressure EGR differential pressure
+2D3700	DFC_PEGRLPDiffSRCMin: SRC low for low pressure EGR differential pressure
+2D3800	DFC_PEGRLPDiffSigVariChk: Signal Variation check error of the low pressure EGR difference pressure sensor
+2D3900	DFC_PEnvSigRngMax: Electric Diagnosis ambient pressure sensor max. error
+2D3A00	DFC_PEnvSigRngMin: Electric diagnosis ambient pressure sensor min. error
+2D3B00	DFC_TECUSigRngMax
+2D3C00	DFC_TECUSigRngMin
+2D3D00	Battery sensor IBS 1: communication error - service read cell voltage
+2D3E00	DFC_stChkSumIBS2015Lesen2Err: checksum 2 error
+2D3F00	Battery sensor IBS 1: communication error - service read checksum of parameter data
+2D4000	Battery sensor IBS 1: communication error - service parameter download
+2D4100	Battery sensor IBS 1: communication error - service read battery change counter
+2D4200	Battery sensor IBS 1: communication error - service read fault counter
+2D4300	Battery sensor IBS 1: communication error - service read HW version
+2D4400	Battery sensor IBS 1: wrong hardware version
+2D4500	Battery sensor IBS 1: communication error - service read closed-circuit current histograms
+2D4600	Battery sensor IBS 1: communication error - service read SW version
+2D4700	Battery sensor IBS 1: wrong software version
+2D4800	Battery sensor IBS 1: communication error - service read ZUSBAU
+2D5100	DFC_UEGOASICS1B1
+2D5200	DFC_UEGOASICS2B1
+2D5300	DFC_UEGOOLAPES1B1
+2D5400	DFC_UEGOOLAPES2B1
+2D5500	DFC_UEGOOLIPES1B1
+2D5600	DFC_UEGOOLIPES2B1
+2D5700	DFC_UEGOOLMESS1B1
+2D5800	DFC_UEGOOLMESS2B1
+2D5900	DFC_UEGOOLRES1B1
+2D5A00	DFC_UEGOOLRES2B1
+2D5B00	DFC_UEGOSCBS1B1
+2D5C00	DFC_UEGOSCBS2B1
+2D5D00	DFC_UEGOSCGS1B1
+2D5E00	DFC_UEGOSCGS2B1
+2D5F00	DFC_UEGOSPIS1B1
+2D6000	DFC_UEGOSPIS2B1
+2D6100	DFC_AfsPhyRngHiB1
+2D6200	DFC_AfsPhyRngLoB1
+2D6300	DFC_EGRVlvLPGovDvtCld
+2D6400	DFC_ExhFlpLPGovDvtCld
+2D6500	DFC_TECUSnsrPlaus
+2D6700	DFC_CppGrpDly_0: Zyl. 1
+2D6800	DFC_CppGrpDly_1: Zyl. 5
+2D6900	DFC_CppGrpDly_2: Zyl. 3
+2D6A00	DFC_CppGrpDly_3: Zyl. 6
+2D6B00	DFC_CppGrpDly_4: Zyl. 2
+2D6C00	DFC_CppGrpDly_5: Zyl. 4
+2D6D00	DFC_CppTDCAdap_0: Zyl. 1
+2D6E00	DFC_CppTDCAdap_1: Zyl. 5
+2D6F00	DFC_CppTDCAdap_2: Zyl. 3
+2D7000	DFC_CppTDCAdap_3: Zyl. 6
+2D7100	DFC_CppTDCAdap_4: Zyl. 2
+2D7200	DFC_CppTDCAdap_5: Zyl. 4
+2D7300	DFC_AfsRawSigRngHiB1
+2D7400	DFC_AfsRawSigRngLoB1
+2D7500	DFC_AfsSigErrLineHiB1
+2D7600	DFC_AfsSigErrLineLoB1
+2D7700	DFC_AfsSnsrErrB1
+2D7800	DFC_CTEGRClrUsRngFltDetn
+2D7900	DFC_EGRVlvLPCurrLim
+2D7A00	DFC_EGRVlvLPPhysSRCMax
+2D7B00	DFC_EGRVlvLPPhysSRCMin
+2D7C00	DFC_ExhFlpLPCurrLim
+2D7D00	Exhaust back pressure flap, control: output stage overtemperature
+2D7E00	DFC_ExhFlpLPPhysSRCMax
+2D7F00	DFC_ExhFlpLPPhysSRCMin
+2D8000	DFC_TAFSComErr
+2D8100	DFC_TAFSInitErr
+2D8200	DFC_TAFSIntErr
+2D8300	DFC_TAFSLineHi
+2D8400	DFC_TAFSLineLo
+2D8500	DFC_TEGRClr2DsRngFltDetn
+2D9800	DFC_EGRVlvLPDrftClsd
+2D9900	DFC_EGRVlvLPDrftOpn
+2D9A00	DFC_EGRVlvLPLonTimeDrftClsd
+2D9B00	DFC_EGRVlvLPLonTimeDrftOpn
+2D9C00	DFC_EGRVlvLPSprgBrk
+2D9D00	DFC_ExhFlpLPDrftClsd
+2D9E00	DFC_ExhFlpLPDrftOpn
+2D9F00	DFC_ExhFlpLPLonTimeDrftClsd
+2DA000	DFC_ExhFlpLPLonTimeDrftOpn
+2DA100	DFC_ExhFlpLPSprgBrk
+2DB000	DFC_UEGOCoolgDetnS1B1
+2DB100	DFC_UEGOCoolgDetnS2B1
+2DB200	DFC_UEGODynChkL2AS1B1: Fault indicating insufficient lambda sensor dynamics (lean to air) for sensor 1, bank 1
+2DB300	DFC_UEGODynChkL2AS2B1: Fault indicating insufficient lambda sensor dynamics (lean to air) for sensor 2, bank 1
+2DB400	DFC_UEGOPlausChkMaxFullLdS1B1: Measured oxygen concentration implausibly high compared to model oxygen concentration for Sensor 1 Bank 1
+2DB500	DFC_UEGOPlausChkMaxFullLdS2B1: Measured oxygen concentration implausibly high compared to model oxygen concentration for Sensor 2 Bank 1
+2DB600	DFC_UEGOPlausChkMaxOverRunS1B1: Measured oxygen concentration implausibly high compared to model oxygen concentration for Sensor 1 Bank 1
+2DB700	DFC_UEGOPlausChkMaxOverRunS2B1: Measured oxygen concentration implausibly high compared to model oxygen concentration for Sensor 2 Bank 1
+2DB800	DFC_UEGOPlausChkMaxPartLdS1B1: Measured oxygen concentration implausibly high compared to model oxygen concentration for Sensor 1 Bank 1
+2DB900	DFC_UEGOPlausChkMaxPartLdS2B1: Measured oxygen concentration implausibly high compared to model oxygen concentration for Sensor 2 Bank 1
+2DBA00	DFC_UEGOPlausChkMinFullLdS1B1: Measured oxygen concentration implausibly low compared to model oxygen concentration for Sensor 1 Bank 1
+2DBB00	DFC_UEGOPlausChkMinFullLdS2B1: Measured oxygen concentration implausibly low compared to model oxygen concentration for Sensor 2 Bank 1
+2DBC00	DFC_UEGOPlausChkMinOverRunS1B1: Measured oxygen concentration implausibly low compared to model oxygen concentration for Sensor 1 Bank 1
+2DBD00	DFC_UEGOPlausChkMinOverRunS2B1: Measured oxygen concentration implausibly low compared to model oxygen concentration for Sensor 2 Bank 1
+2DBE00	DFC_UEGOPlausChkMinPartLdS1B1: Measured oxygen concentration implausibly low compared to model oxygen concentration for Sensor 1 Bank 1
+2DBF00	DFC_UEGOPlausChkMinPartLdS2B1: Measured oxygen concentration implausibly low compared to model oxygen concentration for Sensor 2 Bank 1
+2DC000	DFC_UEGOHeatrPsS1B1Max
+2DC100	DFC_UEGOHeatrPsS1B1Min
+2DC200	DFC_UEGOHeatrPsS1B1Sig
+2DC300	DFC_UEGOHeatrPsS2B1Max
+2DC400	DFC_UEGOHeatrPsS2B1Min
+2DC500	DFC_UEGOHeatrPsS2B1Sig
+2DC600	DFC_BSWM_E_ACTION_FAILED
+2DC700	DFC_ECUM_E_CONFIGURATION_DATA_INCONSISTENT
+2DC800	DFC_ECUM_E_IMPROPER_CALLER
+2DC900	DFC_ECUM_E_START_CORE_FAILED
+2DCA00	DFC_LIN_E_TIMEOUT
+2DCB00	DFC_Layer_PMALQ_SCHNITTSTELLE: interface to PMALQ works and has set no inline qualifier
+2DD700	DFC_rba_MRly_Diag_Stk_Event
+2DD800	DFC_rba_SyC_ErlyOpn_Event
+2DD900	DFC_rba_T15_Diag_ComInVld_Event
+2DDA00	DFC_rba_T15_Diag_ComOff_HwOn_Event
+2DDB00	DFC_rba_T15_Diag_ComOn_HwOff_Event
+2DDC00	DFC_ChrCtlFlowMon_0: DSM for AirCtl Flow Monitoring
+2DDD00	DFC_ChrCtlFlowMon_1: DSM for AirCtl Flow Monitoring
+2DDE00	DFC_ChrCtlFlowMon_2: DSM for AirCtl Flow Monitoring
+2DDF00	DFC_ChrCtlFlowMon_3: DSM for AirCtl Flow Monitoring
+2DE000	DFC_ChrCtlFlowMon_4: DSM for AirCtl Flow Monitoring
+2DE100	DFC_EGRVlvLPDrftRng
+2DE200	DFC_EGRVlvLPShrtTimeDrftClsd
+2DE300	DFC_EGRVlvLPShrtTimeDrftOpn
+2DE400	DFC_EGRVlvLPTmpErr
+2DE500	DFC_ExhFlpLPDrftRng
+2DE600	DFC_ExhFlpLPJamVlvClsd
+2DE700	DFC_ExhFlpLPJamVlvOpn
+2DE800	DFC_ExhFlpLPShrtTimeDrftClsd
+2DE900	DFC_ExhFlpLPShrtTimeDrftOpn
+2DEA00	Exhaust back pressure flap, plausibility: sporadic fault detected
+2DF300	DFC_UEGOHeatrCtlS1B1
+2DF400	DFC_UEGOHeatrCtlS2B1
+2DF500	DFC_UEGOIPmpAdpnS1B1Max
+2DF600	DFC_UEGOIPmpAdpnS1B1Min
+2DF700	DFC_UEGOIPmpAdpnS2B1Max
+2DF800	DFC_UEGOIPmpAdpnS2B1Min
+2DF900	Message (ENSTO_1_CHGCOND_LIN, 0x16, LIN), timeout: message (energy storage unit_1_state of charge LIN) from IBS failed
+2DFA00	Message (ENSTO_1_FRC_VL_LIN, 0x18, LIN), timeout: message (energy storage unit_1_predicted value LIN) from IBS failed
+2DFB00	Message (ENSTO_1_IDENT_LIN, 0x1B, LIN), timeout: message (energy storage unit_1_identification LIN) from IBS failed
+2DFC00	Message (ENSTO_1_LIM_LIN, 0x1F, LIN), timeout: message (energy storage unit_1_limit LIN) from IBS failed
+2DFD00	Message (ENSTO_1_MEAQ_FAST_LIN, 0x1E, LIN), timeout: message (energy storage unit_1_fast measured value LIN) from IBS failed
+2DFE00	Message (ENSTO_1_MEAQ_SLOW_LIN, 0x17, LIN), timeout: message (energy storage unit_1_slow measured value LIN) from IBS failed
+2DFF00	Message (ENSTO_1_RCOG_CON_LIN, 0x1C, LIN), timeout: message (energy storage unit_1_state detection LIN) from IBS failed
+2E0000	Message (ENSTO_1_ST_ERR_LIN, 0x1D, LIN), timeout: message (energy storage unit_1_fault status LIN) from IBS failed
+2E0100	Message (IDENT_GEN_LIN, 0x12, LIN), timeout: message (identification alternator LIN) from GEN_LIN failed
+2E0200	Message (ST_AKKS_LIN, 0x33, LIN), timeout: message (status AKKS_LIN) from AKKS failed
+2E0300	Message (ST_ENERG_GEN_BN2_LIN, 0x5, LIN), timeout: message (status power generation vehicle electrical system_2_LIN) from BCU150 failed
+2E0400	Message (ST_FAN_1_LIN, 0x4, LIN), timeout: message (status fan_1_LIN) from FAN_1 failed
+2E0500	Message (ST_GEN_LIN, 0x15, LIN), timeout: message (status alternator LIN) from GEN_LIN failed
+2E0600	DFC_Layer_LPCD_PHPPMIN: fuel presupply pressure too low at start
+2E0700	DFC_FanCtrlflgAftRunTrig: fan after run demand active
+2E0800	Electric fan, plausibility: fan sluggish (target speed not reached)
+2E0900	Auxiliary coolant pump for charge air cooling, plausibility: pump sends no alive signal
+2E0A00	Auxiliary coolant pump for charge air cooling, control: short circuit to ground
+2E0F00	DFC_Layer_PMBATmin: low-voltage battery voltage too low
+2E1000	DFC_Layer_PMRUHVnpl: Fehlerspeicher bzgl. hoher Entladung aufgrund Ruhe-Strom-Verletzung
+2E1100	DFC_InjPwrRlyOL
+2E1200	DFC_InjPwrRlyOvrTemp
+2E1300	DFC_InjPwrRlySCB
+2E1400	Switchable piston cooling, control: open circuit
+2E1500	Switchable piston cooling, control: output stage overtemperature
+2E1600	Switchable piston cooling, control: short circuit to positive
+2E1700	Switchable piston cooling, control: short circuit to ground
+2E1800	Auxiliary coolant pump for charge air cooling, control: open circuit
+2E1900	Auxiliary coolant pump for charge air cooling, control: output stage overtemperature
+2E1A00	Auxiliary coolant pump for charge air cooling, control: short circuit to positive
+2E1B00	DFC_InjPwrRlySCG
+2E1C00	Auxiliary coolant pump for low-temperature EGR, diagnostic feedback 1: dry running status
+2E1D00	Auxiliary coolant pump for low-temperature EGR, diagnostic feedback 2: status blockage or speed deviation
+2E1E00	Auxiliary coolant pump for low-temperature EGR, diagnostic feedback 3: overheating status
+2E1F00	Auxiliary coolant pump for low-temperature EGR, diagnostic feedback 4: overcurrent shutdown status
+2E2000	Auxiliary coolant pump for low-temperature EGR, diagnosis feedback 5: sign of life present
+2E2100	Auxiliary coolant pump for charge air cooling, diagnostic feedback 1: dry running status
+2E2200	Auxiliary coolant pump for charge air cooling, diagnostic feedback 2: status blocked or overcurrent shutdown
+2E2300	Auxiliary coolant pump for charge air cooling, diagnostic feedback 3: overheating status
+2E2400	Auxiliary coolant pump for charge air cooling, diagnostic feedback 4: status reduced pump speed
+2E2500	Auxiliary coolant pump for charge air cooling, diagnosis feedback 5: status limited by overtemperature
+2E2B00	DFC_PEnvRngChkMax
+2E2C00	DFC_PEnvRngChkMin
+2E2D00	DFC_PEnvSnsrPlaus
+2E2E00	DFC_WDG_6_JDPUC1CPU0_E_DISABLE_REJECTED
+2E2F00	DFC_WDG_6_JDPUC1CPU0_E_MODE_FAILED
+2E3000	DFC_WDG_6_JDPUC1CPU1_E_DISABLE_REJECTED
+2E3100	DFC_WDG_6_JDPUC1CPU1_E_MODE_FAILED
+2E3200	DFC_WDG_6_JDPUC1CPU2_E_DISABLE_REJECTED
+2E3300	DFC_WDG_6_JDPUC1CPU2_E_MODE_FAILED
+2E3400	Particulate sensor, plausibility: meander temperature too low during cold start
+2E3500	Glow plug cylinder 1, plausibility: mixed installation of different glow plug types detected
+2E3600	Glow plug cylinder 2, plausibility: mixed installation of different glow plug types detected
+2E3700	Glow plug cylinder 3, plausibility: mixed installation of different glow plug types detected
+2E3800	Glow plug cylinder 4, plausibility: mixed installation of different glow plug types detected
+2E3900	Glow plug cylinder 5, plausibility: mixed installation of different glow plug types detected
+2E3A00	Glow plug cylinder 6, plausibility: mixed installation of different glow plug types detected
+2E3B00	DFC_AuxPwrRlyOL
+2E3C00	DFC_AuxPwrRlyOvrTemp
+2E3D00	DFC_AuxPwrRlySCB
+2E3E00	DFC_AuxPwrRlySCG
+2E3F00	xDFC_GlwPlgMIL
+2E4000	DDE control unit internal (GlwPlgNvmRdFail): output stages of preheating system, adjustment values missing
+2E4100	Glow load relay, control: open circuit
+2E4200	Glow load relay, control: output stage overtemperature
+2E4300	Glow load relay, control: short circuit to positive
+2E4400	Glow load relay, control: short circuit to ground
+2E4500	Engine protection: torque reduction for overheating protection
+2E4B00	DFC_ExhFlpLPHBrgOpnLd: Open load error for powerstage
+2E4C00	DFC_ExhFlpLPHBrgOvrCurr: Over current error for H-bridge
+2E4D00	DFC_ExhFlpLPHBrgOvrTemp: Over temperature error for H-bridge
+2E4E00	DFC_ExhFlpLPHBrgShCirBatt1: Short circuit to battery on Out1 error for H-bridge
+2E4F00	DFC_ExhFlpLPHBrgShCirBatt2: Short circuit to battery on Out2 error for H-bridge
+2E5000	DFC_ExhFlpLPHBrgShCirGnd1: Short circuit to ground on Out1 error for H-bridge
+2E5100	DFC_ExhFlpLPHBrgShCirGnd2: Short circuit to ground on Out2 error for H-bridge
+2E5200	DFC_ExhFlpLPHBrgShCirOvrLd: Short circuit over load error for H-bridge
+2E5300	DFC_ExhFlpLPHBrgTempOvrCurr: Temperature dependent over current error for H-bridge
+2E5400	DFC_ExhFlpLPHBrgUndrVltg: Under voltage error for H-bridge
+2E5800	DFC_AfsLoSideSwtDiagB1
+2E5900	DFC_InvalidGlbSlpAck
+2E5A00	DFC_CmprHPBlwOffOL
+2E5B00	DFC_CmprHPBlwOffOvrTemp
+2E5C00	DFC_CmprHPBlwOffSCB
+2E5D00	DFC_CmprHPByp2OL
+2E5E00	DFC_CmprHPByp2OvrTemp
+2E5F00	DFC_CmprHPByp2SCB
+2E6000	DFC_CmprHPBypOL
+2E6100	DFC_CmprHPBypOvrTemp
+2E6200	DFC_CmprHPBypSCB
+2E6300	DFC_CmprLPBypOL
+2E6400	DFC_CmprLPBypOvrTemp
+2E6500	DFC_CmprLPBypSCB
+2E6600	DFC_TDevTMonPlaus_0
+2E6700	DFC_TDevTMonPlaus_1
+2E6800	DFC_TDevTMonPlaus_2
+2E6900	DFC_TDevTMonPlaus_3
+2E6A00	DFC_TDevTMonPlaus_4
+2E6B00	DFC_TDevTMonPlaus_5
+2E6C00	DFC_TDevTMonPlausTot
+2E6D00	DFC_TrbHP2GovDvtCld
+2E6E00	DFC_TrbHPBypOL
+2E6F00	DFC_TrbHPBypOvrTemp
+2E7000	DFC_TrbHPBypSCB
+2E7100	DFC_TrbHPGovDvtCld
+2E7200	DFC_TrbLPBypOL
+2E7300	DFC_TrbLPBypOvrTemp
+2E7400	DFC_TrbLPBypSCB
+2E7500	DFC_TrbLPGovDvtCld
+2E7600	DFC_CmprHPBlwOffSCG
+2E7700	DFC_CmprHPByp2SCG
+2E7800	DFC_CmprHPBypSCG
+2E7900	DFC_CmprLPBypSCG
+2E7A00	DFC_TrbHP2CurrLim
+2E7B00	DFC_TrbHP2HBrgOpnLd
+2E7C00	DFC_TrbHP2HBrgOvrCurr
+2E7D00	DFC_TrbHP2HBrgOvrTemp
+2E7E00	DFC_TrbHP2HBrgShCirBatt1
+2E7F00	DFC_TrbHP2HBrgShCirBatt2
+2E8000	DFC_TrbHP2HBrgShCirGnd1
+2E8100	DFC_TrbHP2HBrgShCirGnd2
+2E8200	DFC_TrbHP2HBrgShCirOvrLd
+2E8300	DFC_TrbHP2HBrgTempOvrCurr
+2E8400	DFC_TrbHP2HBrgUndrVltg
+2E8500	DFC_TrbHP2PhysSRCMax
+2E8600	DFC_TrbHP2PhysSRCMin
+2E8700	DFC_TrbHP2SRCMax
+2E8800	DFC_TrbHP2SRCMin
+2E8900	DFC_TrbHPBypSCG
+2E8A00	DFC_TrbHPCurrLim
+2E8B00	DFC_TrbHPHBrgOpnLd
+2E8C00	DFC_TrbHPHBrgOvrCurr
+2E8D00	DFC_TrbHPHBrgOvrTemp
+2E8E00	DFC_TrbHPHBrgShCirBatt1
+2E8F00	DFC_TrbHPHBrgShCirBatt2
+2E9000	DFC_TrbHPHBrgShCirGnd1
+2E9100	DFC_TrbHPHBrgShCirGnd2
+2E9200	DFC_TrbHPHBrgShCirOvrLd
+2E9300	DFC_TrbHPHBrgTempOvrCurr
+2E9400	DFC_TrbHPHBrgUndrVltg
+2E9500	DFC_TrbHPPhysSRCMax
+2E9600	DFC_TrbHPPhysSRCMin
+2E9700	DFC_TrbHPSRCMax
+2E9800	DFC_TrbHPSRCMin
+2E9900	DFC_TrbLPBypSCG
+2E9A00	DFC_TrbLPCurrLim
+2E9B00	DFC_TrbLPHBrgOpnLd
+2E9C00	DFC_TrbLPHBrgOvrCurr
+2E9D00	DFC_TrbLPHBrgOvrTemp
+2E9E00	DFC_TrbLPHBrgShCirBatt1
+2E9F00	DFC_TrbLPHBrgShCirBatt2
+2EA000	DFC_TrbLPHBrgShCirGnd1
+2EA100	DFC_TrbLPHBrgShCirGnd2
+2EA200	DFC_TrbLPHBrgShCirOvrLd
+2EA300	DFC_TrbLPHBrgTempOvrCurr
+2EA400	DFC_TrbLPHBrgUndrVltg
+2EA500	DFC_TrbLPOL
+2EA600	DFC_TrbLPOvrTemp
+2EA700	DFC_TrbLPPWMInSCB
+2EA800	DFC_TrbLPPWMInSCG
+2EA900	DFC_TrbLPPWMIntiPerdOutdRng
+2EAA00	DFC_TrbLPPhysSRCMax
+2EAB00	DFC_TrbLPPhysSRCMin
+2EAC00	DFC_TrbLPSCB
+2EAD00	DFC_TrbLPSCG
+2EAE00	DFC_TrbLPSRCMax
+2EAF00	DFC_TrbLPSRCMin
+2EB000	DFC_TrbHP2DrftClsd
+2EB100	DFC_TrbHP2DrftOpn
+2EB200	DFC_TrbHP2LonTimeDrftClsd
+2EB300	DFC_TrbHP2LonTimeDrftOpn
+2EB400	DFC_TrbHP2SprgBrk
+2EB500	DFC_TrbHPDrftClsd
+2EB600	DFC_TrbHPDrftOpn
+2EB700	DFC_TrbHPLonTimeDrftClsd
+2EB800	DFC_TrbHPLonTimeDrftOpn
+2EB900	DFC_TrbHPSprgBrk
+2EBA00	DFC_TrbLPDrftClsd
+2EBB00	DFC_TrbLPDrftOpn
+2EBC00	DFC_TrbLPLonTimeDrftClsd
+2EBD00	DFC_TrbLPLonTimeDrftOpn
+2EBE00	DFC_TrbLPPWMInErr1
+2EBF00	DFC_TrbLPPWMInErr2
+2EC000	DFC_TrbLPPWMInErr3
+2EC100	DFC_TrbLPPWMInErr4
+2EC200	DFC_TrbLPPWMInErr5
+2EC300	DFC_TrbLPPWMInErr6
+2EC400	DFC_TrbLPPWMInErr7
+2EC500	DFC_TrbLPPWMInErr8
+2EC600	DFC_TrbLPPWMInSRC
+2EC700	DFC_TrbLPSprgBrk
+2EC800	DFC_EMSInpl
+2EC900	SWT tamper protection: no valid release of the increased power
+2ECC00	DFC_TrbHP2DrftRng
+2ECD00	DFC_TrbHP2GovDvtMax
+2ECE00	DFC_TrbHP2GovDvtMin
+2ECF00	DFC_TrbHP2JamVlvClsd
+2ED000	DFC_TrbHP2JamVlvOpn
+2ED100	DFC_TrbHP2ShrtTimeDrftClsd
+2ED200	DFC_TrbHP2ShrtTimeDrftOpn
+2ED300	DFC_TrbHP2TmpErr
+2ED400	DFC_TrbHPDrftRng
+2ED500	DFC_TrbHPGovDvtMax
+2ED600	DFC_TrbHPGovDvtMin
+2ED700	DFC_TrbHPJamVlvClsd
+2ED800	DFC_TrbHPJamVlvOpn
+2ED900	DFC_TrbHPShrtTimeDrftClsd
+2EDA00	DFC_TrbHPShrtTimeDrftOpn
+2EDB00	DFC_TrbHPTmpErr
+2EDC00	DFC_TrbLPDrftRng
+2EDD00	DFC_TrbLPGovDvtMax
+2EDE00	DFC_TrbLPGovDvtMin
+2EDF00	DFC_TrbLPJamVlvClsd
+2EE000	DFC_TrbLPJamVlvOpn
+2EE100	DFC_TrbLPShrtTimeDrftClsd
+2EE200	DFC_TrbLPShrtTimeDrftOpn
+2EE300	DFC_TrbLPTmpErr
+2EE500	DFC_stnumSerIBS2015LesenErr: error reading serial number
+2EE900	xDFC_BMW_PWMG_BNS: Energieversorgung CCM ID305
+2EEB00	DFC_AirCtlMoXAMo
+2EEC00	DFC_CppSRCPhyMax_0: Zyl. 1
+2EED00	DFC_CppSRCPhyMax_1: Zyl. 5
+2EEE00	DFC_CppSRCPhyMax_2: Zyl. 3
+2EEF00	DFC_CppSRCPhyMax_3: Zyl. 6
+2EF000	DFC_CppSRCPhyMax_4: Zyl. 2
+2EF100	DFC_CppSRCPhyMax_5: Zyl. 4
+2EF200	DFC_CppSRCPhyMin_0: Zyl. 1
+2EF300	DFC_CppSRCPhyMin_1: Zyl. 5
+2EF400	DFC_CppSRCPhyMin_2: Zyl. 3
+2EF500	DFC_CppSRCPhyMin_3: Zyl. 6
+2EF600	DFC_CppSRCPhyMin_4: Zyl. 2
+2EF700	DFC_CppSRCPhyMin_5: Zyl. 4
+2EF800	DFC_CppSigPlausy_0: Zyl. 1
+2EF900	DFC_CppSigPlausy_1: Zyl. 5
+2EFA00	DFC_CppSigPlausy_2: Zyl. 3
+2EFB00	DFC_CppSigPlausy_3: Zyl. 6
+2EFC00	DFC_CppSigPlausy_4: Zyl. 2
+2EFD00	DFC_CppSigPlausy_5: Zyl. 4
+2EFE00	DFC_CppSnvty_0: Zyl. 1
+2EFF00	DFC_CppSnvty_1: Zyl. 5
+2F0000	DFC_CppSnvty_2: Zyl. 3
+2F0100	DFC_CppSnvty_3: Zyl. 6
+2F0200	DFC_CppSnvty_4: Zyl. 2
+2F0300	DFC_CppSnvty_5: Zyl. 4
+2F0400	DFC_CACDsTPhysRngHi
+2F0500	DFC_CACDsTPhysRngLo
+2F0600	DFC_CACDsTPlaus
+2F0700	DFC_CACDsTRngFltDetn
+2F0800	DFC_CACDsTSRCMax
+2F0900	DFC_CACDsTSRCMin
+2F0A00	DFC_CCACLpDsTPlaus
+2F0B00	DFC_CCACLpDsTRngFltDetn
+2F0F00	DFC_PEGRLPDiffRawSigRngHi
+2F1000	DFC_PEGRLPDiffRawSigRngLo
+2F1100	DFC_PEGRLPDiffSigErr
+2F1200	DFC_TEGRClrDsPlaus
+2F1300	DFC_TEGRClrDsRngFltDetn
+2F1400	DFC_TEGRClrLPDsPlaus
+2F1500	DFC_TEGRClrLPDsRngFltDetn
+2F1600	DFC_TEgrLoPDifSnsrHsngPhysRngHi
+2F1700	DFC_TEgrLoPDifSnsrHsngPhysRngLo
+2F1800	DFC_TEgrLoPDifSnsrHsngSigErr
+2F1900	DFC_FanRly1OL
+2F1A00	DFC_FanRly1OvrTemp
+2F1B00	DFC_FanRly1SCB
+2F1C00	DFC_FanRly1SCG
+2F1D00	DFC_PAirFltDsRawSigRngHi
+2F1E00	DFC_PAirFltDsRawSigRngLo
+2F1F00	DFC_PAirFltDsSRCMax
+2F2000	DFC_PAirFltDsSRCMin
+2F2100	DFC_PAirFltDsSigErr
+2F2200	DFC_UEGOPlausChkMaxFullLdS3B1
+2F2300	DFC_UEGOPlausChkMaxOverRunS3B1
+2F2400	DFC_UEGOPlausChkMaxPartLdS3B1
+2F2500	DFC_UEGOPlausChkMinFullLdS3B1
+2F2600	DFC_UEGOPlausChkMinOverRunS3B1
+2F2700	DFC_UEGOPlausChkMinPartLdS3B1
+2F2800	DFC_AfsVccLoB1
+2F2A00	Speed monitoring: difference between crankshaft and camshaft position during installation check too high
+2F2B00	Message (I_VL_COS_LIN, 0x14, LIN), timeout: message (consumer current value LIN) from IBS failed
+2F2C00	Particulate filter system, plausibility: below minimum differential pressure (particulate filter efficiency too low)
+2F2D00	Message (CHGCOND_ST_IBS_LIN, 0xA, LIN), timeout: message (state of charge status IBS_LIN) from IBS failed
+2F2E00	Message (DT_RD_IBS_LIN, 0xF, LIN), timeout: message (read data IBS_LIN) from IBS failed
+2F2F00	Message (ERR_ST_IBS_LIN, 0xB, LIN), timeout: message (fault status IBS_LIN) from IBS failed
+2F3000	Message (SFY_STOR_RSACC_IBS_LIN, 0x10, LIN), timeout: message (secure memory read access IBS_LIN) from IBS failed
+2F3100	Message (VL_IBS_LIN, 0x9, LIN), timeout: message (values IBS_LIN) from IBS failed
+2F3200	Exhaust back pressure flap, diagnostic feedback: unclassifiable fault detected
+2F3300	DFC_PAirFltDsPhysRngChkMax
+2F3400	DFC_PAirFltDsPhysRngChkMin
+2F3500	DFC_PAirFltDsPlausChkNeg
+2F3600	DFC_PAirFltDsPlausChkPos
+2F3700	DFC_PAirFltDsSigVariChk
+2F3800	xDFC_BMW_PWMG_EMGYSTRSWI_CLSD: Eintrag des Fehlerspeichers Notstartschalter klemmt geschlossen
+2F3900	xDFC_BMW_PWMG_EMGYSTRSWI_OPEN: Eintrag des Fehlerspeichers Notstartschalter klemmt offen
+2F3A00	DFC_UEGOSnsrS1B1
+2F3B00	DFC_UEGOSnsrS2B1
+2F3C00	Auxiliary coolant pump for low-temperature EGR, control: temporary interruption
+2F3D00	Auxiliary coolant pump for charge air cooling, control: temporary interruption
+2F3E00	Exhaust back pressure flap, diagnostic feedback 1: supply voltage invalid
+2F3F00	Exhaust back pressure flap, diagnostic feedback 2: overtemperature
+2F4000	Exhaust back pressure flap, diagnostic feedback 3: mechanically defective
+2F4500	DFC_BrkBstPPhysRngHi
+2F4600	DFC_BrkBstPPhysRngLo
+2F4700	DFC_BrkBstPRngFltDetn
+2F4900	DFC_MoFErrHdl
+2F4A00	DFC_MoFErrHdlAccExcdd
+2F4B00	DFC_MoFErrHdlGroup1
+2F4C00	DFC_MoFErrHdlVehJerk
+2F4D00	DFC_MoFICOL2
+2F4E00	DFC_MoFICOReqAEReMeNeut
+2F4F00	DFC_MoFInjDatET
+2F5000	DFC_MoFLAS
+2F5100	DFC_MoFTrqAct
+2F5200	DFC_MoFTrqActPlaus
+2F5300	Reductant, plausibility: poor quality of reducing agent received from SCR control unit
+2F5400	DFC_Stop_Counter
+2F5500	DFC_InjVlv_DI_NoLd_0: Zyl. 1
+2F5600	DFC_InjVlv_DI_NoLd_1: Zyl. 5
+2F5700	DFC_InjVlv_DI_NoLd_2: Zyl. 3
+2F5800	DFC_InjVlv_DI_NoLd_3: Zyl. 6
+2F5900	DFC_InjVlv_DI_NoLd_4: Zyl. 2
+2F5A00	DFC_InjVlv_DI_NoLd_5: Zyl. 4
+2F6100	DFC_InjVlv_DI_ScCyl_0: Zyl. 1
+2F6200	DFC_InjVlv_DI_ScCyl_1: Zyl. 5
+2F6300	DFC_InjVlv_DI_ScCyl_2: Zyl. 3
+2F6400	DFC_InjVlv_DI_ScCyl_3: Zyl. 6
+2F6500	DFC_InjVlv_DI_ScCyl_4: Zyl. 2
+2F6600	DFC_InjVlv_DI_ScCyl_5: Zyl. 4
+2F6700	DFC_InjVlv_DI_ScHsLs_0: Zyl. 1
+2F6800	DFC_InjVlv_DI_ScHsLs_1: Zyl. 5
+2F6900	DFC_InjVlv_DI_ScHsLs_2: Zyl. 3
+2F6A00	DFC_InjVlv_DI_ScHsLs_3: Zyl. 6
+2F6B00	DFC_InjVlv_DI_ScHsLs_4: Zyl. 2
+2F6C00	DFC_InjVlv_DI_ScHsLs_5: Zyl. 4
+2F6D00	DFC_AuxPwrCtrlUErr: Auxilary supply voltage missing
+2F6E00	Preheating system, plausibility: learning of glow plug resistance values not completed
+2F7100	DFC_Layer_MSA_ERSTSTRTKSGBNM: Erststart wird durch Kraftschluss im Getriebe verhindert
+2F7200	Switchable piston cooling, plausibility: mechanically defective (no piston cooling)
+2F7300	Switchable piston cooling, plausibility: control not plausible with oil pressure switch status
+2F7400	Switchable piston cooling, plausibility: mechanically defective (piston cooling always active)
+2F7500	Oil pressure switch, plausibility: no change of signal value detected
+2F7600	DFC_BattVltgStbOL
+2F7700	DFC_BattVltgStbOvrTemp
+2F7800	DFC_BattVltgStbSCB
+2F7900	DFC_EGRVlvGovDvtCld
+2F7A00	DFC_ThrVlvGovDvtCld
+2F7B00	DFC_VSwVlvGovDvtCld
+2F7C00	DFC_BattVltgStbSCG
+2F7D00	DFC_EGRVlvCurrLim
+2F7E00	DFC_EGRVlvPhysSRCMax
+2F7F00	DFC_EGRVlvPhysSRCMin
+2F8000	DFC_ThrVlvCurrLim
+2F8100	DFC_ThrVlvPhysSRCMax
+2F8200	DFC_ThrVlvPhysSRCMin
+2F8300	DFC_VSwVlvCurrLim
+2F8400	DFC_VSwVlvPhysSRCMax
+2F8500	DFC_VSwVlvPhysSRCMin
+2F8600	DFC_EGRVlvDrftClsd
+2F8700	DFC_EGRVlvDrftOpn
+2F8800	DFC_EGRVlvLonTimeDrftClsd
+2F8900	DFC_EGRVlvLonTimeDrftOpn
+2F8A00	DFC_EGRVlvSprgBrk
+2F8B00	DFC_ThrVlvDrftClsd
+2F8C00	DFC_ThrVlvDrftOpn
+2F8D00	DFC_ThrVlvLonTimeDrftClsd
+2F8E00	DFC_ThrVlvLonTimeDrftOpn
+2F8F00	DFC_ThrVlvSprgBrk
+2F9000	DFC_VSwVlvDrftClsd
+2F9100	DFC_VSwVlvDrftOpn
+2F9200	DFC_VSwVlvLonTimeDrftClsd
+2F9300	DFC_VSwVlvLonTimeDrftOpn
+2F9400	DFC_VSwVlvSprgBrk
+2F9500	Particulate sensor, diagnostic feedback: measuring electrode, regeneration incomplete
+2F9600	DFC_AFSDrftAdjVal_2: DFC for low idle correction exceeding the maximum drift limit
+2F9700	DFC_AFSDrftAdjVal_3: DFC for low idle correction exceeding the maximum drift limit
+2F9800	DFC_AFSDrftAdjVal_4: DFC for low idle correction exceeding the maximum drift limit
+2F9900	DFC_AFSDrftAdjVal_5: DFC for low idle correction exceeding the maximum drift limit
+2F9A00	DFC_AFSDrftAdjVal_6: DFC for low idle correction exceeding the maximum drift limit
+2F9B00	DFC_AFSDrftAdjVal_7: DFC for low idle correction exceeding the maximum drift limit
+2F9C00	DFC_EGRVlvDrftRng
+2F9D00	DFC_EGRVlvShrtTimeDrftClsd
+2F9E00	DFC_EGRVlvShrtTimeDrftOpn
+2F9F00	DFC_EGRVlvTmpErr
+2FA000	DFC_ThrVlvDrftRng
+2FA100	DFC_ThrVlvGovDvtMax
+2FA200	DFC_ThrVlvGovDvtMin
+2FA300	DFC_ThrVlvJamVlvClsd
+2FA400	DFC_ThrVlvJamVlvOpn
+2FA500	DFC_ThrVlvShrtTimeDrftClsd
+2FA600	DFC_ThrVlvShrtTimeDrftOpn
+2FA700	DFC_ThrVlvTmpErr
+2FA800	DFC_VSwVlvDrftRng
+2FA900	DFC_VSwVlvJamVlvClsd
+2FAA00	DFC_VSwVlvJamVlvOpn
+2FAB00	DFC_VSwVlvShrtTimeDrftClsd
+2FAC00	DFC_VSwVlvShrtTimeDrftOpn
+2FAD00	DFC_VSwVlvTmpErr
+2FAE00	xDFC_Com_LinM2_StDiagObd11PtLinFan1_To
+2FAF00	Message (VL_CAL_MEASMT_SEN_1, 0x130 mode 7, Sensor-CAN), timeout: message (value calibration measurement Sensor_1) from NOX1 failed
+2FB000	Message (VL_CAL_MEASMT_SEN_2, 0x135 mode 7, Sensor-CAN), timeout: message (value calibration measurement Sensor_2) from NOX2 failed
+2FB100	DFC_InjVlv_DI_ScBnk
+2FB200	Message (VL_CAL_MEASMT_SEN_1, 0x130 mode 0, Sensor-CAN), timeout: message (value calibration measurement Sensor_1) from NOX1 failed
+2FB300	Message (VL_CAL_MEASMT_SEN_2, 0x135 mode 0, Sensor-CAN), timeout: message (value calibration measurement Sensor_2) from NOX2 failed
+2FB400	Message (VL_CAL_MEASMT_SEN_1, 0x130 mode 1, Sensor-CAN), timeout: message (value calibration measurement Sensor_1) from NOX1 failed
+2FB500	Message (VL_CAL_MEASMT_SEN_2, 0x135 mode 1, Sensor-CAN), timeout: message (value calibration measurement Sensor_2) from NOX2 failed
+2FB600	Message (VL_CAL_MEASMT_SEN_1, 0x130 mode 2, Sensor-CAN), timeout: message (value calibration measurement Sensor_1) from NOX1 failed
+2FB700	Message (VL_CAL_MEASMT_SEN_2, 0x135 mode 2, Sensor-CAN), timeout: message (value calibration measurement Sensor_2) from NOX2 failed
+2FB800	Message (OBD_DT_SEN_1, 0x35B, Sensor-CAN), timeout: message (OBD_data Sensor_1) from NOX1 failed
+2FB900	Message (OBD_DT_SEN_2, 0x362, Sensor-CAN), timeout: message (OBD_data Sensor_2) from NOX2 failed
+2FBA00	Message (DT_PAFI_SEN, 0x250, Sensor-CAN), timeout: message (data particulate filter Sensor) from PM_SCU failed
+2FBB00	Message (MUX_DT_PAFI_SEN, 0x249, Sensor-CAN), timeout: message (MUX_data particulate filter Sensor) from PM_SCU failed
+2FBD00	DFC_SIA_E6max
+2FBE00	DFC_SIA_E6min
+2FBF00	DFC_SIA_E6sig
+2FC000	Changeover valve, coolant pump, control: open circuit
+2FC100	Changeover valve, coolant pump, control: output stage overtemperature
+2FC200	Changeover valve, coolant pump, control: short circuit to positive
+2FC300	Changeover valve, coolant pump, control: short circuit to ground
+2FC400	DFC_EngThermCooltVlv1Err: Diagnostic fault check for Coolant valve error
+2FC500	DFC_StSysFwOsc: Diagnostic fault check for protection of Two Mass FlyWheel by torque shut-off request during resonance when starter is engaged
+2FC700	DFC_EGRVlvFailSafeActv
+2FC800	DFC_EGRVlvLPFailSafeActv
+2FC900	Exhaust back pressure flap, safety position: supply voltage too low
+2FCA00	DFC_ThrVlvFailSafeActv
+2FCB00	DFC_TrbHP2FailSafeActv
+2FCC00	DFC_TrbHPFailSafeActv
+2FCD00	DFC_TrbLPFailSafeActv
+2FCE00	DFC_VSwVlvFailSafeActv
+2FCF00	DFC_CBS_REPLACEMENT_VALUE
+2FD000	DFC_MoCComctErrMM
+2FD100	DFC_MoCSOPICO
+2FD200	DFC_MoFETC
+2FD300	DFC_MoFErrHdlAccExcddSnsrOffsActvSso
+2FD400	DFC_MoFErrHdlAccExcddSso
+2FD500	DFC_MoFErrHdlEmReqSso
+2FD600	DFC_MoFErrHdlErrGroup1
+2FD700	DFC_MoFErrHdlFSDDSso
+2FD800	DFC_MoFErrHdlVehJerkSso
+2FD900	DFC_MoFICOReqEmSftyMod
+2FDA00	DFC_MoFVar
+2FDB00	DFC_TAAMon_0
+2FDC00	DFC_TAAMon_1
+2FDD00	DFC_TAAMon_2
+2FE000	DFC_NCCOutOpRange: Check whether NCC operates within its operation range
+2FE100	DFC_NCDNoSignal Zyl1: Measurement is rejected more than limits
+2FE200	DFC_NCDNoSignal Zyl5: Measurement is rejected more than limits
+2FE300	DFC_NCDNoSignal Zyl3: Measurement is rejected more than limits
+2FE400	DFC_NCDNoSignal Zyl6: Measurement is rejected more than limits
+2FE500	DFC_NCDNoSignal Zyl2: Measurement is rejected more than limits
+2FE600	DFC_NCDNoSignal Zyl4: Measurement is rejected more than limits
+2FE700	DFC_NCCGovMax Zyl1: Check to maintain NCC delta ET within defined maximum boundary
+2FE800	DFC_NCCGovMax Zyl5: Check to maintain NCC delta ET within defined maximum boundary
+2FE900	DFC_NCCGovMax Zyl3: Check to maintain NCC delta ET within defined maximum boundary
+2FEA00	DFC_NCCGovMax Zyl6: Check to maintain NCC delta ET within defined maximum boundary
+2FEB00	DFC_NCCGovMax Zyl2: Check to maintain NCC delta ET within defined maximum boundary
+2FEC00	DFC_NCCGovMax Zyl4: Check to maintain NCC delta ET within defined maximum boundary
+2FED00	DFC_NCCGovMin Zyl1: Check to maintain NCC delta ET beyond defined minimum boundary
+2FEE00	DFC_NCCGovMin Zyl5: Check to maintain NCC delta ET beyond defined minimum boundary
+2FEF00	DFC_NCCGovMin Zyl3: Check to maintain NCC delta ET beyond defined minimum boundary
+2FF000	DFC_NCCGovMin Zyl6: Check to maintain NCC delta ET beyond defined minimum boundary
+2FF100	DFC_NCCGovMin Zyl2: Check to maintain NCC delta ET beyond defined minimum boundary
+2FF200	DFC_NCCGovMin Zyl4: Check to maintain NCC delta ET beyond defined minimum boundary
+2FF300	DFC_RailHiZrDlv: Monitoring of zero delivery if the metering unit has reached its lower threshold Rail_dvolMeUnCtlLoLim_C
+2FF400	DFC_RailHiZrDlvAdapt: Monitoring of zero delivery if the metering unit has reached its lower threshold Rail_dvolMeUnCtlLoLimAdapt_C
+2FF500	Battery sensor IBS 1: battery voltage above upper threshold
+2FF600	Battery sensor IBS 1: battery current above upper threshold
+2FF700	Battery sensor IBS 1: battery temperature above upper threshold
+2FF800	Battery sensor IBS 1: battery voltage below lower threshold
+2FF900	Battery sensor IBS 1: battery current below lower threshold
+2FFA00	Battery sensor IBS 1: battery temperature below lower threshold
+2FFB00	Battery sensor IBS 1: battery voltage measurement implausible
+2FFC00	Battery sensor IBS 1: battery current measurement implausible
+2FFD00	Battery sensor IBS 1: internal system fault
+2FFE00	Battery sensor IBS 1: battery temperature measurement implausible
+2FFF00	DFC_UegoSnsrRichRdyS1B1
+300000	DFC_UegoSnsrRichRdyS2B1
+300100	DFC_UegoSnsrRpcAbortS1B1
+300200	DFC_UegoSnsrRpcAbortS2B1
+300300	DFC_UegoSnsrRpcBlacknS1B1
+300400	DFC_UegoSnsrRpcBlacknS2B1
+300500	DFC_CAN_E_TIMEOUT
+300600	DFC_EGSDO2LamDynCompNscDs
+300700	DFC_EGSDO2LamDynCompNscUs
+300800	DFC_MRlySCG
+300900	DFC_RBA_IOEXTLIB_KEEPALIVE_DRV
+300A00	DFC_RBA_IOEXTLIB_KEEPALIVE_INI
+300B00	DFC_StopCounter
+300C00	DFC_rba_SyC_IrrSwOffTrigEngRun_Event
+300D00	Crankcase breather heater, control: output stage overtemperature
+300E00	Switchable piston cooling, control: output stage overtemperature
+300F00	DFC_CppCylGrpDly_0: Zyl. 1 Cylinder specific group delay error
+301000	DFC_CppCylGrpDly_0: Zyl. 5 Cylinder specific group delay error
+301100	DFC_CppCylGrpDly_0: Zyl. 3 Cylinder specific group delay error
+301200	DFC_CppCylGrpDly_0: Zyl. 6 Cylinder specific group delay error
+301300	DFC_CppCylGrpDly_0: Zyl. 2 Cylinder specific group delay error
+301400	DFC_CppCylGrpDly_0: Zyl. 4 Cylinder specific group delay error
+301500	DFC_CppCylTDCAdap_0: Zyl. 1 Cylinder specific TDC adaptation error
+301600	DFC_CppCylTDCAdap_0: Zyl. 5 Cylinder specific TDC adaptation error
+301700	DFC_CppCylTDCAdap_0: Zyl. 3 Cylinder specific TDC adaptation error
+301800	DFC_CppCylTDCAdap_0: Zyl. 6 Cylinder specific TDC adaptation error
+301900	DFC_CppCylTDCAdap_0: Zyl. 2 Cylinder specific TDC adaptation error
+301A00	DFC_CppCylTDCAdap_0: Zyl. 4 Cylinder specific TDC adaptation error
+301B00	DFC_CppSigAcq: Signal acquisition error
+301C00	DFC_rba_MultiStackTrace_Threshold
+302300	DFC_PMBATmin: battery fully discharged
+302400	DFC_PMRUHVnpl: increased closed-circuit current
+302500	DFC_CodVarRecAfterPlaus: DFC to check delayed SelfRecognition
+302600	DFC_CodVarRecCodPlaus: DFC to report Plausibilisation of selfrecognition Error
+302700	DFC_Dobd_BodyDmcEngStrtRlyDfct
+302800	DFC_Dobd_BodyDmcEngStrtRlyScBatt
+302900	DFC_Dobd_BodyDmcOvldCrntKL50L
+302A00	DFC_Dobd_BodyDmcPSnsrDconnScBatt
+302B00	DFC_Dobd_BodyDmcPSnsrScg
+302C00	DFC_Dobd_BodyDmcTankSnsrLeDconnScBatt
+302D00	DFC_Dobd_BodyDmcTankSnsrLeInvld
+302E00	DFC_Dobd_BodyDmcTankSnsrLeRng
+302F00	DFC_Dobd_BodyDmcTankSnsrLeScg
+303000	DFC_Dobd_BodyDmcTankSnsrRiDconnScBatt
+303100	DFC_Dobd_BodyDmcTankSnsrRiInvld
+303200	DFC_Dobd_BodyDmcTankSnsrRiRng
+303300	DFC_Dobd_BodyDmcTankSnsrRiScg
+303400	DFC_Dobd_OBD_7_PT_MuxUnknown
+303500	CC message (ID 220): increased battery discharge!
+303600	DFC_WDGM_E_IMPROPER_CALLER
+303700	DFC_WDGM_E_MONITORING
+303800	DFC_WDGM_E_SET_MODE
+303900	DFC_EGSDNoxDlyHtlS3B1: fault status of NOx dynamic diagnosis for falling edges (dead time) (sensor 3, bank 1)
+303A00	DFC_EGSDNoxDlyHtlS4B1: fault status of NOx dynamic diagnosis for falling edges (dead time) (sensor 4, bank 1)
+303B00	DFC_EGSDNoxDlyLthS3B1: fault status of NOx dynamic diagnosis for rising edges (dead time) (sensor 3, bank 1)
+303C00	DFC_EGSDNoxDlyLthS4B1: fault status of NOx dynamic diagnosis for rising edges (dead time) (sensor 4, bank 1)
+303D00	DFC_EGSDNoxTranHtlS3B1: fault status of NOx dynamic diagnosis for falling edges (transition) (sensor 3, bank 1)
+303E00	DFC_EGSDNoxTranHtlS4B1: fault status of NOx dynamic diagnosis for falling edges (transition) (sensor 4, bank 1)
+303F00	DFC_EGSDNoxTranLthS3B1: fault status of NOx dynamic diagnosis for rising edges (transition) (sensor 3, bank 1)
+304000	DFC_EGSDNoxTranLthS4B1: fault status of NOx dynamic diagnosis for rising edges (transition) (sensor 4, bank 1)
+304100	DFC_EGSDO2DlyLtrS1B1: Dynamics fault (Delay) of O2-signal dynamics (lean to rich transitions; sensor 1, bank 1)
+304200	DFC_EGSDO2DlyLtrS2B1: Dynamics fault (Delay) of O2-signal dynamics (lean to rich transitions; sensor 2, bank 1)
+304300	DFC_EGSDO2DlyLtrS3B1: Dynamics fault (Delay) of O2-signal dynamics (lean to rich transitions; sensor 3, bank 1)
+304400	DFC_EGSDO2DlyLtrS4B1: Dynamics fault (Delay) of O2-signal dynamics (lean to rich transitions; sensor 4, bank 1)
+304500	DFC_EGSDO2DlyRtlS1B1: Dynamics fault (Delay) of O2-signal dynamics (rich to lean transitions; sensor 1, bank 1)
+304600	DFC_EGSDO2DlyRtlS2B1: Dynamics fault (Delay) of O2-signal dynamics (rich to lean transitions; sensor 2, bank 1)
+304700	DFC_EGSDO2DlyRtlS3B1: Dynamics fault (Delay) of O2-signal dynamics (rich to lean transitions; sensor 3, bank 1)
+304800	DFC_EGSDO2DlyRtlS4B1: Dynamics fault (Delay) of O2-signal dynamics (rich to lean transitions; sensor 4, bank 1)
+304900	DFC_EGSDO2PlausOP1CompSnsrS1B1: O2-plausibility check sensor 1 in comparison with other sensor, bank 1, OP1
+304A00	DFC_EGSDO2PlausOP1CompSnsrS2B1: O2-plausibility check sensor 2 in comparison with other sensor, bank 1, OP1
+304B00	DFC_EGSDO2PlausOP1CompSnsrS3B1: O2-plausibility check sensor 3 in comparison with other sensor, bank 1, OP1
+304C00	DFC_EGSDO2PlausOP1MaxCompMdlS1B1: O2-plausibility check sensor 1 in comparison with model, bank 1, OP1, max error
+304D00	DFC_EGSDO2PlausOP1MaxCompMdlS2B1: O2-plausibility check sensor 2 in comparison with model, bank 1, OP1, max error
+304E00	DFC_EGSDO2PlausOP1MaxCompMdlS3B1: O2-plausibility check sensor 3 in comparison with model, bank 1, OP1, max error
+304F00	DFC_EGSDO2PlausOP1MinCompMdlS1B1: O2-plausibility check sensor 1 in comparison with model, bank 1, OP1, min error
+305000	DFC_EGSDO2PlausOP1MinCompMdlS2B1: O2-plausibility check sensor 2 in comparison with model, bank 1, OP1, min error
+305100	DFC_EGSDO2PlausOP1MinCompMdlS3B1: O2-plausibility check sensor 3 in comparison with model, bank 1, OP1, min error
+305200	DFC_EGSDO2PlausOP2CompSnsrS1B1: O2-plausibility check sensor 1 in comparison with other sensor, bank 1, OP2
+305300	DFC_EGSDO2PlausOP2CompSnsrS2B1: O2-plausibility check sensor 2 in comparison with other sensor, bank 1, OP2
+305400	DFC_EGSDO2PlausOP2CompSnsrS3B1: O2-plausibility check sensor 3 in comparison with other sensor, bank 1, OP2
+305500	DFC_EGSDO2PlausOP2MaxCompMdlS1B1: O2-plausibility check sensor 1 in comparison with model, bank 1, OP2, max error
+305600	DFC_EGSDO2PlausOP2MaxCompMdlS2B1: O2-plausibility check sensor 2 in comparison with model, bank 1, OP2, max error
+305700	DFC_EGSDO2PlausOP2MaxCompMdlS3B1: O2-plausibility check sensor 3 in comparison with model, bank 1, OP2, max error
+305800	DFC_EGSDO2PlausOP2MinCompMdlS1B1: O2-plausibility check sensor 1 in comparison with model, bank 1, OP2, min error
+305900	DFC_EGSDO2PlausOP2MinCompMdlS2B1: O2-plausibility check sensor 2 in comparison with model, bank 1, OP, min errror
+305A00	DFC_EGSDO2PlausOP2MinCompMdlS3B1: O2-plausibility check sensor 3 in comparison with model, bank 1, OP2, min error
+305B00	DFC_EGSDO2TranLtrS1B1: Dynamics fault (Transition) of O2-signal dynamics (lean to rich transitions; sensor 1, bank 1)
+305C00	DFC_EGSDO2TranLtrS2B1: Dynamics fault (Transition) of O2-signal dynamics (lean to rich transitions; sensor 2, bank 1)
+305D00	DFC_EGSDO2TranLtrS3B1: Dynamics fault (Transition) of O2-signal dynamics (lean to rich transitions; sensor 3, bank 1)
+305E00	DFC_EGSDO2TranLtrS4B1: Dynamics fault (Transition) of O2-signal dynamics (lean to rich transitions; sensor 4, bank 1)
+305F00	DFC_EGSDO2TranRtlS1B1: Dynamics fault (Transition) of O2-signal dynamics (rich to lean transitions; sensor 1, bank 1)
+306000	DFC_EGSDO2TranRtlS2B1: Dynamics fault (Transition) of O2-signal dynamics (rich to lean transitions; sensor 2, bank 1)
+306100	DFC_EGSDO2TranRtlS3B1: Dynamics fault (Transition) of O2-signal dynamics (rich to lean transitions; sensor 3, bank 1)
+306200	DFC_EGSDO2TranRtlS4B1: Dynamics fault (Transition) of O2-signal dynamics (rich to lean transitions; sensor 4, bank 1)
+306300	Message (DT_PAFI_SEN, 0x250, Sensor-CAN), signal error: signal(s) in message (data particulate filter Sensor) from PM_SCU invalid
+306400	Message (VL_CAL_MEASMT_SEN_1, 0x130 mode 0, Sensor-CAN), signal error: signal(s) in message (value calibration measurement Sensor_1) from NOX1 invalid
+306500	Message (VL_CAL_MEASMT_SEN_2, 0x135 mode 0, Sensor-CAN), signal error: signal(s) in message (value calibration measurement Sensor_2) from NOX2 invalid
+306600	Message (VL_CAL_MEASMT_SEN_1, 0x130 mode 1, Sensor-CAN), signal error: signal(s) in message (value calibration measurement Sensor_1) from NOX1 invalid
+306700	Message (VL_CAL_MEASMT_SEN_2, 0x135 mode 1, Sensor-CAN), signal error: signal(s) in message (value calibration measurement Sensor_2) from NOX2 invalid
+306800	Message (VL_CAL_MEASMT_SEN_1, 0x130 mode 2, Sensor-CAN), signal error: signal(s) in message (value calibration measurement Sensor_1) from NOX1 invalid
+306900	Message (VL_CAL_MEASMT_SEN_2, 0x135 mode 2, Sensor-CAN), signal error: signal(s) in message (value calibration measurement Sensor_2) from NOX2 invalid
+306A00	Message (VL_CAL_MEASMT_SEN_1, 0x130 mode 7, Sensor-CAN), signal error: signal(s) in message (value calibration measurement Sensor_1) from NOX1 invalid
+306B00	Message (VL_CAL_MEASMT_SEN_2, 0x135 mode 7, Sensor-CAN), signal error: signal(s) in message (value calibration measurement Sensor_2) from NOX2 invalid
+306C00	Message (MUX_DT_PAFI_SEN, 0x249, Sensor-CAN), signal error: signal(s) in message (MUX_data particulate filter Sensor) from PM_SCU invalid
+306D00	Message (OBD_DT_SEN_1, 0x35B, Sensor-CAN), signal error: signal(s) in message (OBD_data Sensor_1) from NOX1 invalid
+306E00	Message (OBD_DT_SEN_2, 0x362, Sensor-CAN), signal error: signal(s) in message (OBD_data Sensor_2) from NOX2 invalid
+307000	Number of requested injections limited: by injector
+307100	DFC_rba_MemDiag_EnvramWrErr
+307200	DFC_rba_MemDiag_MemReadErr
+307300	DFC_rba_MemDiag_MemWrErr
+307400	DFC_FlFltHtUSRCMax
+307500	DFC_FlFltHtUSRCMin
+307600	DFC_MoFErrHdlRCPSso: safety shut-off due to RCP request
+307700	DFC_MoFTrqActInpSigErr: Fault path in input signal for monitoring of AVL_TORQ_CRSH
+307800	DFC_MoFVarPbs
+307900	DFC_OCWDAErrPin: function monitoring: fault of ECU, Error Pin active suspision of HW fault
+307A00	DFC_OCWDAOvrVltg: function monitoring: fault of ECU, WDA active by overvoltage detection
+307B00	DFC_OCWDA_ABEActv: function monitoring: fault of ECU, ABE active, powerstages are shut-off
+307C00	DFC_OCWDACom: function monitoring: fault of ECU, WDA active by inquiry/response communication
+307D00	SA-CAN-Bus: control unit disconnected itself from the bus (bus off)
+307E00	DFC_NCDSRC_x: Zyl. 1 FADC Measured values are out of range
+307F00	DFC_NCDSRC_x: Zyl. 5 FADC Measured values are out of range
+308000	DFC_NCDSRC_x: Zyl. 3 FADC Measured values are out of range
+308100	DFC_NCDSRC_x: Zyl. 6 FADC Measured values are out of range
+308200	DFC_NCDSRC_x: Zyl. 2 FADC Measured values are out of range
+308300	DFC_NCDSRC_x: Zyl. 4 FADC Measured values are out of range
+308400	DFC_NCCNoSig: This DFC is set if the NCD signal has been lost and finding the proper point in time for placing the NCD measuring window failed
+308600	DFC_InjVlv_DI_DcDc
+308700	DFC_InjVlvPrepFDVMon
+308800	Battery sensor IBS 1: communication error - service read serial number
+308900	DFC_UegoDummy: Dummy DFC for implementation
+308A00	Starter engagement relay, control: open circuit
+308B00	Starter engagement relay, control: output stage overtemperature
+308C00	Starter engagement relay, control: short circuit to positive
+308D00	Starter engagement relay, short circuit to ground
+308E00	Oil pressure sensor, plausibility: oil pressure value not plausible with engine operating state
+308F00	DFC_FanEcuLdSupyIplbErr: DFC for error active status of ST_ERR_LD_SUPY_IPLB_FAN_1_LIN
+309000	DFC_BusDiagOpenLoad_CanFA: Bus Open Load error FA-CAN
+309100	DFC_BusDiagOpenLoad_CanLE: Bus Open Load error LE-CAN
+309200	DFC_BusDiagOpenLoad_CanLP: Bus Open Load error LP-CAN
+309300	DFC_BusDiagOpenLoad_CanNOX: Bus Open Load error NOX-CAN
+309400	DFC_TEGRClr2DsPlaus
+309500	DFC_BusDiagOpenLoad_CanA: Bus Open Load error A-CAN
+309600	DFC_EngProtnFlywhOscn2: Resonance in Dual Mass Flywheel is monitored and engine shutoff is triggered once resonance is detected
+309800	Driver assistance system FAS, function: activation condition incorrect
+309900	DFC_AirCtlMoXAMoShdw: Shadow DFC to detect oil induction alone
+309A00	DFC_FlFltHtCtrlDeMax
+309B00	DFC_FlFltHtCtrlDeMin
+309C00	DFC_FlFltHtPyFbSigErr
+309D00	DFC_rba_IoSigRtc_StopCounter
+309E00	DFC_FlFltHtRngFltDetn
+309F00	DFC_FlFltHtSRCMax
+30A000	DFC_FlFltHtSRCMin
+30A100	DFC_EpmCrSDGIDirChg: Dynamical plausibility of rotation direction change of engine
+30A200	DFC_EpmCrSDGIDirDyn: Detection of two rotation direction changes in series
+30A300	DFC_EpmCrSDGIDirFrcd: Range check of DGI pulse width
+30A400	DFC_EpmCrSDGIPlsRng: Conformity of rotation direction with externally forced rotation
+30A500	DFC_MoFLAS_EepHndlg
+30A600	DFC_OCWDAABEActv
+30A700	DFC_RadShtObd: Coding does not match the built in flap system
+30A800	DFC_CmprHP2DsTPhysRngHi
+30A900	DFC_CmprHP2DsTPhysRngLo
+30AA00	DFC_CmprHP2DsTPlaus
+30AB00	DFC_CmprHP2DsTSRCMax
+30AC00	DFC_CmprHP2DsTSRCMin
+30AD00	Auxiliary coolant pump for charge air cooling, diagnosis feedback 6: status limited by overcurrent
+30AE00	Auxiliary coolant pump for charge air cooling, diagnosis feedback 7: not used
+30AF00	Auxiliary coolant pump for charge air cooling, diagnosis feedback 8: sign of life present
+30B000	DFC_CoVMDFIGATqDesGrad: DFC to indicate error in FIGA desired gradient torque
+30B100	DFC_CoVMDFIGATqDesMax: DFC to indicate error in FIGA desired maximum torque
+30B200	DFC_CoVMDFIGATqDesMin: DFC to indicate error in FIGA desired minimum torque
+30B300	Auxiliary coolant pump for SCR metering module, control: short circuit to ground
+30B400	Auxiliary coolant pump for SCR metering module, control: open circuit
+30B500	Auxiliary coolant pump for SCR metering module, control: temporary interruption
+30B600	Auxiliary coolant pump for SCR metering module, control: output stage overtemperature
+30B700	Auxiliary coolant pump for SCR metering module, control: short circuit to positive
+30B800	Auxiliary coolant pump for SCR metering module, diagnostic feedback 1: dry running status
+30B900	Auxiliary coolant pump for SCR metering module, diagnostic feedback 2: status blockage or speed deviation
+30BA00	Auxiliary coolant pump for SCR metering module, diagnostic feedback 3: overheating status
+30BB00	Auxiliary coolant pump for SCR metering module, diagnostic feedback 4: overcurrent shutdown status
+30BC00	Auxiliary coolant pump for SCR metering module, diagnosis feedback 5: sign of life present
+30BD00	Auxiliary coolant pump for SCR metering module, plausibility: pump sends no alive signal
+801230	DFC_Fscsm
+CD840A	FA-CAN-Bus: control unit disconnected itself from the bus (bus off)
+CD841F	FlexRay: physical bus error
+CD8420	FlexRay: control unit disconnected itself from the bus (bus off)
+CD8472	LP-CAN-Bus: control unit disconnected itself from the bus (bus off)
+CD847C	DFC_BusDiagBusOff_CanLE: BusOff error LE-CAN
+CD8486	A-CAN-Bus: control unit disconnected itself from the bus (bus off)
+CD8487	DDE control unit internal (FlexRay): start-up of FlexRay failed
+CD8BFF	Diagnosis master test, I14229_ROETst_Netw: network dummy fault memory entry created by diagnostic job
+CD9418	Control unit system time: message (relative time, RELATIVZEIT, 0x328, FA) not received from instrument cluster while bus active
+CD94C1	Message (V_VEH, 55.3.4, FX), signal quality: QU_V_VEH_COG (qualifier of vehicle speed at centre of gravity) from DSC insufficient
+CD94D9	Message (SERVICES ID2=68, 0x580-0x5FF, FA), signal error: signal(s) in message (electrical consumer request) from various transmitting control units (DSC, ...) invalid
+CD94DA	Message (SERVICES ID2=68, 0x580-0x5FF, FA), timeout: message (electrical consumer request) from various transmitting control units (DSC, ...) failed
+CD94DC	Transmission control unit, communication: transmission communication via A-CAN and FA-CAN faulty
+CD94DD	Message (SERVICES ID2=140, 0x580-0x5FF, FA), signal error: signal(s) in message (OBD Sensor Diagnosestatus) from various transmitting control units (Kombi, ...) invalid
+CD94DE	Message (SERVICES ID2=140, 0x580-0x5FF, FA), timeout: message (OBD Sensor Diagnosestatus) from various transmitting control units (Kombi, ...) failed
+CD94DF	Message (SERVICES ID2=8, 0x580-0x5FF, FA), signal error: signal(s) in message (Powermanagement Standverbraucher) from various transmitting control units (BDC, ...) invalid
+CD94E0	Message (SERVICES ID2=8, 0x580-0x5FF, FA), timeout: message (Powermanagement Standverbraucher) from various transmitting control units (BDC, ...) failed
+CD94E1	Message (SERVICES ID2=21, 0x580-0x5FF, FA), signal error: signal(s) in message (request heat management) from various transmitting control units (EPS, ...) invalid
+CD94E2	Message (SERVICES ID2=21, 0x580-0x5FF, FA), timeout: message (request heat management) from various transmitting control units (EPS, ...) failed
+CD94E5	Message (SERVICES ID2=110, 0x580-0x5FF, FA), signal error: signal(s) in message (Verbraucherstatus) from various transmitting control units (BDC, IHKA, ...) invalid
+CD94E6	Message (SERVICES ID2=110, 0x580-0x5FF, FA), timeout: message (Verbraucherstatus) from various transmitting control units (BDC, IHKA, ...) failed
+CD94EE	Message (AVL_RPM_WHL, 46.0.1, FX), signal quality: QU_AVL_RPM_WHL_FLH (qualifier of actual wheel speed, front left) from DSC insufficient
+CD94EF	Message (AVL_RPM_WHL, 46.0.1, FX), signal quality: QU_AVL_RPM_WHL_FRH (qualifier of actual wheel speed, front right) from DSC insufficient
+CD94F0	Message (AVL_RPM_WHL, 46.0.1, FX), signal quality: QU_AVL_RPM_WHL_RLH (qualifier of actual wheel speed, rear left) from DSC insufficient
+CD94F1	Message (AVL_RPM_WHL, 46.0.1, FX), signal quality: QU_AVL_RPM_WHL_RRH (qualifier of actual wheel speed, rear right) from DSC insufficient
+CD9515	Message (DT_GRDT, 0x1AF, A, FA): message or signal error from EGS during undervoltage
+CD951A	Message (ST_GRB_ECU, 0x39A, A, FA): message or signal error from EGS during undervoltage
+CD952B	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX), signal quality: QU_AVL_REPAT_XTRQ_FTAX_BAX (qualifier of actual longitudinal torque distribution) from LMV insufficient
+CD952C	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), signal quality: QU_TAR_REPAT_XTRQ_FTAX_BAX_ACT (qualifier of target longitudinal torque distribution, actuator) from DSC insufficient
+CD9557	Message (DIAG_OBD_HYB_1, 263.3.4, FX): signal(s) in message invalid
+CD9558	Message (DIAG_OBD_HYB_1, 263.3.4, FX): message from DSC failed
+CD9559	Message (ST_STAB_DSC_2, 47.1.2, FX), signal error: signal(s) in message (status stabilisation DSC 2) from DSC invalid
+CD955A	Message (ST_STAB_DSC_2, 47.1.2, FX), timeout: message (status stabilisation DSC 2) from DSC failed
+CD955B	Message (refrigerant pressure status, STAT_DRUCK_KAELTE, 131.0.2, FX), signal error: signal(s) in message (status refrigerant circuit pressure) from BDC invalid
+CD955C	Message (refrigerant pressure status, STAT_DRUCK_KAELTE, 131.0.2, FX), timeout: message (status refrigerant circuit pressure) from BDC failed
+CD955F	Message (MASS_VEH, 108.1.2, FX), signal error: signal(s) in message (vehicle mass/weight) from DSC invalid
+CD9560	Message (MASS_VEH, 108.1.2, FX), timeout: message (vehicle mass/weight) from DSC failed
+CD9565	Message (SERVICES ID2=30, 0x580-0x5FF, FA), timeout: message (PIA service) from various transmitting control units (Radio, EntryNav, ...) failed
+CD9569	Message (AVL_BRTORQ_SUM, 0xEF, FA), alive counter: message (actual braking torque sum) from DSC not current
+CD956A	Message (AVL_BRTORQ_SUM, 0xEF, FA), checksum: error in message (actual braking torque sum) from DSC
+CD956B	Message (AVL_BRTORQ_SUM, 0xEF, FA), timeout: message (actual braking torque sum) from DSC failed
+CD956D	Message (BLINKEN, 0x1F6, FA), timeout: message (turn indicators) from BDC failed
+CD956E	Message (CON_VEH, 0x3C, FA), alive counter: message (vehicle condition) from BDC not current
+CD956F	Message (CON_VEH, 0x3C, FA), checksum: error in message (vehicle condition) from BDC
+CD9570	Message (CON_VEH, 0x3C, FA), timeout: message (vehicle condition) from BDC failed
+CD9571	Message (CTR_SFYC_1, 0x280, FA), timeout: message (control of security vehicle 1) from SEC1 failed
+CD9572	Message (FLLUPT_GPWSUP, 0x3BE, FA), timeout: message (power supply after-run time BN2020) from BDC failed
+CD9573	Message (vehicle condition, FZZSTD, 0x3A0, FA), timeout: message (vehicle condition) from ZGW failed
+CD9577	Message (mileage, KILOMETERSTAND, 0x330, FA), timeout: message (mileage/range) from Kombi failed
+CD9578	Message (terminals, KLEMMEN, 0x12F, FA), alive counter: message (terminals) from BDC not current
+CD9579	Message (terminals, KLEMMEN, 0x12F, FA), checksum: error in message (terminals) from BDC
+CD957A	Message (terminals, KLEMMEN, 0x12F, FA), timeout: message (terminals) from BDC failed
+CD957B	Message (MASS_VEH, 0x2E0, FA), timeout: message (vehicle mass/weight) from DSC failed
+CD957D	Message (NAV_SYS_INF, 0x34E, FA), timeout: message (Navigation System Information) from EntryNav, NBT failed
+CD957E	Message (OP_CCTR, 0x189, FA), timeout: message (cruise control operation) from BDC failed
+CD957F	Message (relative time, RELATIVZEIT, 0x328, FA), timeout: message (relative time BN2020) from Kombi failed
+CD9580	Message (RQ_AIC, 0x2F9, FA), timeout: message (request air conditioning) from IHKA failed
+CD9581	Message (global sleep readiness FZM, SLRDI_GLB_FZM, 0x3A5, FA), timeout: message (global readiness for sleep FZM) from ZGW failed
+CD9582	Message (ST_BLT_CT_SOCCU, 0x297, FA), alive counter: message (status seat belt contact and seat occupancy) from ACSM not current
+CD9583	Message (ST_BLT_CT_SOCCU, 0x297, FA), checksum: error in message (status seat belt contact and seat occupancy) from ACSM
+CD9584	Message (ST_BLT_CT_SOCCU, 0x297, FA), timeout: message (status seat belt contact and seat occupancy) from ACSM failed
+CD9585	Message (ST_CR, 0xAB, FA), alive counter: message (status Crash) from ACSM not current
+CD9586	Message (ST_CR, 0xAB, FA), checksum: error in message (status Crash) from ACSM
+CD9587	Message (ST_CR, 0xAB, FA), timeout: message (status Crash) from ACSM failed
+CD9588	Message (ST_DIAG_OBD_7_PT, 0x3D7, FA), alive counter: message (status diagnosis OBD 7 drivetrain) from BDC not current
+CD9589	Message (ST_DIAG_OBD_7_PT, 0x3D7, FA), timeout: message (status diagnosis OBD 7 drivetrain) from BDC failed
+CD958A	Message (ST_DISP_KI, 0x1B3, FA), timeout: message (status instrument cluster display) from Kombi failed
+CD958B	Message (ST_ELV, 0x2C6, FA), alive counter: message (status ELV) from ELV not current
+CD958C	Message (ST_ELV, 0x2C6, FA), checksum: error in message (status ELV) from ELV
+CD958D	Message (ST_ELV, 0x2C6, FA), timeout: message (status ELV) from ELV failed
+CD958E	Message (ST_STAB_DSC, 0x173, FA), alive counter: message (status stabilisation DSC) from DSC not current
+CD958F	Message (ST_STAB_DSC, 0x173, FA), checksum: error in message (status stabilisation DSC) from DSC
+CD9590	Message (ST_STAB_DSC, 0x173, FA), timeout: message (status stabilisation DSC) from DSC failed
+CD9591	Message (ST_VEHSS_PBRK, 0x2DC, FA), alive counter: message (status vehicle standstill parking brake) from DSC not current
+CD9592	Message (ST_VEHSS_PBRK, 0x2DC, FA), checksum: error in message (status vehicle standstill parking brake) from DSC
+CD9593	Message (ST_VEHSS_PBRK, 0x2DC, FA), timeout: message (status vehicle standstill parking brake) from DSC failed
+CD9597	Message (trailer status, STAT_ANHAENGER, 0x2E4, FA), timeout: message (status trailer) from AAG failed
+CD9599	Message (STAT_DS_VRFD, 0x1E1, FA), alive counter: message (status door sensors, secured) from BDC not current
+CD959A	Message (STAT_DS_VRFD, 0x1E1, FA), checksum: error in message (status door sensors, secured) from BDC
+CD959B	Message (STAT_DS_VRFD, 0x1E1, FA), timeout: message (status door sensors, secured) from BDC failed
+CD959C	xDFC_Com_CanFA_StatEkp_To: DFC for PDU STAT_EKP_FA - Timeout error
+CD959D	Message (reverse gear status, STAT_GANG_RUECKWAERTS, 0x3B0, FA), timeout: message (status reverse gear) from BDC failed
+CD959E	Message (central locking and door/flap status, STAT_ZV_KLAPPEN, 0x2FC, FA), timeout: message (central locking and flap status) from BDC failed
+CD959F	Message (TLT_RW, 0x163, FA), alive counter: message (road gradient) from DSC not current
+CD95A0	Message (TLT_RW, 0x163, FA), checksum: error in message (road gradient) from DSC
+CD95A1	Message (TLT_RW, 0x163, FA), timeout: message (road gradient) from DSC failed
+CD95A2	Message (time/date, UHRZEIT_DATUM, 0x2F8, FA), timeout: message (time/date) from Kombi failed
+CD95A3	Message (V_VEH, 0x1A1, FA), alive counter: message (vehicle speed) from DSC not current
+CD95A4	Message (V_VEH, 0x1A1, FA), checksum: error in message (vehicle speed) from DSC
+CD95A5	Message (V_VEH, 0x1A1, FA), timeout: message (vehicle speed) from DSC failed
+CD95A6	Message (VYAW_VEH, 0x19F, FA), alive counter: message (vehicle yaw rate) from DSC not current
+CD95A7	Message (VYAW_VEH, 0x19F, FA), checksum: error in message (vehicle yaw rate) from DSC
+CD95A8	Message (VYAW_VEH, 0x19F, FA), timeout: message (vehicle yaw rate) from DSC failed
+CD95A9	Message (DIAG_OBD_GRB, 0x396, LP), timeout: message (diagnosis OBD gearbox) from EGS failed
+CD95AA	Message (DISP_RPM_ENG_DYNS, 0xF8, LP), alive counter: message (engine speed display, dynamic) from EGS not current
+CD95AB	Message (DISP_RPM_ENG_DYNS, 0xF8, LP), timeout: message (engine speed display, dynamic) from EGS failed
+CD95AC	Message (DT_DISP_GRDT, 0x3FD, LP), alive counter: message (data display gearbox line) from EGS not current
+CD95AD	Message (DT_DISP_GRDT, 0x3FD, LP), checksum: error in message (data display gearbox line) from EGS
+CD95AE	Message (DT_DISP_GRDT, 0x3FD, LP), timeout: message (data display gearbox line) from EGS failed
+CD95AF	Message (DT_GRDT, 0x1AF, LP), alive counter: message (data gearbox line) from EGS not current
+CD95B0	Message (DT_GRDT, 0x1AF, LP), checksum: error in message (data gearbox line) from EGS
+CD95B1	Message (DT_GRDT, 0x1AF, LP), timeout: message (data gearbox line) from EGS failed
+CD95B2	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), alive counter: message (request torque crankshaft gearbox 2) from EGS not current
+CD95B3	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), checksum: error in message (request torque crankshaft gearbox 2) from EGS
+CD95B4	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), timeout: message (request torque crankshaft gearbox 2) from EGS failed
+CD95B5	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), alive counter: message (request torque crankshaft gearbox) from EGS not current
+CD95B6	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), checksum: error in message (request torque crankshaft gearbox) from EGS
+CD95B7	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), timeout: message (request torque crankshaft gearbox) from EGS failed
+CD95B8	Message (ST_ENBN, 0x43E, LP), timeout: message (status vehicle electrical system) from PCU500 failed
+CD95B9	Message (ST_GRB_ECU, 0x39A, LP), timeout: message (status gearbox control unit) from EGS failed
+CD95BA	Message (ST_GRDT, 0x1AC, LP), timeout: message (status gearbox line) from EGS failed
+CD95BB	Message ( ST_GWS, 0x197, LP), timeout: message (status gear selector switch) from GWS failed
+CD95BC	Message (ST_I_U_ENBN, 0x2DA, LP), timeout: message (status current voltage vehicle electrical system) from PCU500 failed
+CD95BD	Message (AVL_FORC_GRD, 49.0.2, FX), timeout: message (actual rack force) from EPS failed
+CD95BE	Message (AVL_RPM_WHL, 46.0.1, FX), alive counter: message (actual wheel speed) from DSC not current
+CD95BF	Message (AVL_RPM_WHL, 46.0.1, FX), checksum: error in message (actual wheel speed) from DSC
+CD95C0	Message (AVL_RPM_WHL, 46.0.1, FX), timeout: message (actual wheel speed) from DSC failed
+CD95C1	Message (AVL_STEA_FTAX, 57.1.2, FX), alive counter: message (actual steering angle front axle) from DSC not current
+CD95C2	Message (AVL_STEA_FTAX, 57.1.2, FX), checksum: error in message (actual steering angle front axle) from DSC
+CD95C3	Message (AVL_STEA_FTAX, 57.1.2, FX), timeout: message (actual steering angle front axle) from DSC failed
+CD95C4	Message (AVL_STMOM_DV_ACT, 49.0.2, FX), timeout: message (actual driver steering torque, actuator) from EPS failed
+CD95C5	Message (special function operation, BEDIENUNG_SONDERFUNKTION, 257.4.8, FX), timeout: message (special function operation) from Radio_UKL failed
+CD95C6	Message (CTR_DIAG_OBD_DRDY, 247.0.2, FX), timeout: message (control diagnosis OBD driving dynamics) from DSC failed
+CD95C7	Message (DT_HYDM_BRKM_LPS, 43.1.4, FX), timeout: message (data hydraulic model, braking force model, vacuum sensor) from DSC failed
+CD95C8	Message (DXP_MOD, 257.3.8, FX), timeout: message (driving experience mode) from BDC failed
+CD95C9	Message (units BN2020, EINHEITEN_BN2020, 252.0.4, FX), timeout: message (units BN2020) from Kombi failed
+CD95CA	Message (INFO_DT_TARO_SLT, 71.7.32, FX), timeout: message (Information data target object cruise control) from SAS failed
+CD95CB	Message (NAV_GRAPH_LNE, 137.1.2, FX), timeout: message (navigation graph lane) from EntryNav, NBT failed
+CD95CC	Message (NAV_GRAPH_MAPDATA, 258.3.4, FX), timeout: message (navigation graph map data) from EntryNav, NBT failed
+CD95CD	Message (NAV_GRAPH_SYNC, 254.1.4, FX), timeout: message (synchronisation navigation graph) from EntryNav, NBT failed
+CD95CE	Message (NAV_GRAPH_V, 258.1.4, FX), timeout: message (navigation graph speed) from EntryNav, NBT failed
+CD95CF	Message (NAV_GRAPH, 253.3.4, FX), timeout: message (navigation graph) from EntryNav, NBT failed
+CD95D0	Message (NAVGRPH_2_PRES_SEG, 252.2.4, FX), timeout: message (Nav-Graph 2 current segment) from EntryNav, NBT failed
+CD95D1	Message (NAVGRPH_2_RT_OFFS, 261.2.4, FX), timeout: message (Nav-Graph 2 Route Offset) from EntryNav, NBT failed
+CD95D3	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), alive counter: message (request wheel torque drivetrain sum target limit driver assistance) from DSC, SAS not current
+CD95D4	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), checksum: error in message (request wheel torque drivetrain sum target limit driver assistance) from DSC, SAS
+CD95D5	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), timeout: message (request wheel torque drivetrain sum target limit driver assistance) from DSC, SAS failed
+CD95D7	Message (SPEC_ADPT_MOD_DXP, 53.3.8, FX), timeout: message (adaptation mode of driving experience) from DSC failed
+CD95D8	Message (ST_MUE_DRDY, 63.1.4, FX), alive counter: message (status friction coefficient, driving dynamics) from DSC not current
+CD95D9	Message (ST_MUE_DRDY, 63.1.4, FX), checksum: error in message (status friction coefficient, driving dynamics) from DSC
+CD95DA	Message (ST_MUE_DRDY, 63.1.4, FX), timeout: message (status friction coefficient, driving dynamics) from DSC failed
+CD95DB	Message (ST_RCP, 137.2.4, FX), alive counter: message (status RCP) from iCAM2 not current
+CD95DC	Message (ST_RCP, 137.2.4, FX), checksum: error in message (status RCP) from iCAM2
+CD95DD	Message (ST_RCP, 137.2.4, FX), timeout: message (status RCP) from iCAM2 failed
+CD95DE	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX), alive counter: message (status distribution of longitudinal torque front axle rear axle) from LMV not current
+CD95DF	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX), checksum: error in message (status distribution of longitudinal torque front axle rear axle) from LMV
+CD95E0	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX), timeout: message (status distribution of longitudinal torque front axle rear axle) from LMV failed
+CD95E1	Message (ST_RQ_MNG_PWR_EL_CHAS, 39.0.8, FX), timeout: message (status request management electric power chassis) from DSC failed
+CD95E2	Message (ST_RQ_MNG_PWR_EL_EXT_CHAS, 39.4.8, FX), timeout: message (status request management electric power chassis, extended) from DSC failed
+CD95E3	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), alive counter: message (target wheel torque drivetrain stabilisation) from DSC not current
+CD95E4	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), checksum: error in message (target wheel torque drivetrain stabilisation) from DSC
+CD95E5	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), timeout: message (target wheel torque drivetrain stabilisation) from DSC failed
+CD95E6	Message (outside temperature, A_TEMP, 0x2CA, FA), timeout: message (outside temperature) from Kombi failed
+CD95F0	Message (TEMP_BRK, 281.4.8, FX), signal error: signal(s) in message (Temperatur Bremse) from DSC invalid
+CD95FC	Message (CON_VEH, 0x3C, FA), signal error: signal(s) in message (vehicle condition) from BDC invalid
+CD95FD	Message (ST_GRDT, 0x1AC, LP), signal error: signal(s) in message (status gearbox line) from EGS invalid
+CD95FE	Message ( ST_GWS, 0x197, LP), signal error: signal(s) in message (status gear selector switch) from GWS invalid
+CD95FF	Message (DXP_MOD, 257.3.8, FX), signal error: signal(s) in message (driving experience mode) from BDC invalid
+CD9600	Message (RQ_WMOM_PT_SUM_TAR_LIM_DRS, 58.3.4, FX), signal error: signal(s) in message (request wheel torque drivetrain sum target limit driver assistance) from DSC, SAS invalid
+CD9605	Message (SERVICES ID2=19, 0x598, FA), timeout: message (request MSA function) from EGS failed
+CD9606	Message (SERVICES ID2=19, 0x5F8, FA), timeout: message (request MSA function) from IHKA failed
+CD9607	Message (SERVICES ID2=19, 0x580-0x5FF, FA), signal error: signal(s) in message (request MSA function) from various transmitting control units (IHKA, ...) invalid
+CD9608	Message (SERVICES ID2=19, 0x580-0x5FF, FA), timeout: message (request MSA function) from various transmitting control units (IHKA, ...) failed
+CD9609	Message (SERVICES ID2=246, 216.6.16, FA), timeout: message (request engagement, coasting function) from DSC failed
+CD960A	Message (SERVICES ID2=246, 216.15.16, FA), timeout: message (request engagement, coasting function) from SAS failed
+CD960B	Message (SERVICES ID2=246, 215.5.16, FA), timeout: message (request engagement, coasting function) from LMV failed
+CD960C	Message (SERVICES ID2=246, 0x580-0x5FF, FA), signal error: signal(s) in message (request engagement, coasting function) from various transmitting control units (DSC, LMV, ...) invalid
+CD960D	Message (SERVICES ID2=246, 0x580-0x5FF, FA), timeout: message (request engagement, coasting function) from various transmitting control units (DSC, LMV, ...) failed
+CD960E	Message (INFO_VEH_DRV, 0x65, FA), alive counter: message (information vehicle drive) from BDC not current
+CD960F	Message (INFO_VEH_DRV, 0x65, FA), checksum: error in message (information vehicle drive) from BDC
+CD9610	Message (INFO_VEH_DRV, 0x65, FA), timeout: message (information vehicle drive) from BDC failed
+CD9611	Message (DIAG_OBD_SCR, 0x3EE, LP), timeout: message (diagnosis OBD SCR) from SCR failed
+CD9612	Message (ST_RESO_SCRA, 0x8A, LP), timeout: message (status SCR additive supply) from SCR failed
+CD9613	Message (ST_SCRA, 0x40B, LP), timeout: message (status SCR additive) from SCR failed
+CD961D	Message (BEDIENUNG_SONDERFUNKTION, 0x228, FA), timeout: message (special function operation) from EntryNav, NBT failed
+CD9621	Message (OP_IDLV_COOD_DRV_DXP, 0x37C, FA), timeout: message (operation of individualisation, coordinator drive, driving experience) from EntryNav, NBT failed
+CD9622	xDFC_Com_CanFA_RcogTrsgCam_Alv: DFC for PDU RCOG_TRSG_CAM_FA - AliveCounter error
+CD9623	xDFC_Com_CanFA_RcogTrsgCam_Crc: DFC for PDU RCOG_TRSG_CAM_FA - Checksum error
+CD9624	xDFC_Com_CanFA_RcogTrsgCam_To: DFC for PDU RCOG_TRSG_CAM_FA - Timeout error
+CD9625	Message (STAT_DRUCK_KAELTE, 0x2D2, FA), timeout: message (status refrigerant circuit pressure) from BDC failed
+CD9628	Message (HGLV_VEH_1, 137.1.2, FX), timeout: message (vehicle ride height 1) from VDP failed
+CD9629	Message (ST_CABRF, 259.2.4, FX), timeout: message (status convertible top) from CTM, CVM failed
+CD962A	Message (ST_SSFN_DSC, 43.4.8, FX), alive counter: message (status standstill functions DSC) from DSC not current
+CD962B	Message (ST_SSFN_DSC, 43.4.8, FX), checksum: error in message (status standstill functions DSC) from DSC
+CD962C	Message (ST_SSFN_DSC, 43.4.8, FX), timeout: message (status standstill functions DSC) from DSC failed
+CD962E	Message (SERVICES ID2=19 BLIGHTFIRM, 0x580-0x5FF, FA), timeout: message (request MSA function (blue light operation)) from various transmitting control units failed
+CD962F	Message (SERVICES ID2=19 BRAKEFN, 0x580-0x5FF, FA), timeout: message (request MSA function (brake function)) from various transmitting control units failed
+CD9630	Message (SERVICES ID2=19 CLIMATESYS, 0x5F8, FA), timeout: message (request MSA function (climate request, window fogging)) from IHKA failed
+CD9631	Message (SERVICES ID2=19 DRIVASSIST, 0x580-0x5FF, FA), timeout: message (request MSA function (driver assistance)) from various transmitting control units failed
+CD9632	Message (SERVICES ID2=19 HEIGHTADJ, 0x580-0x5FF, FA), timeout: message (request MSA function (ride height control)) from various transmitting control units failed
+CD9633	Message (DIAG_OBD_GRB, 0x396, A), timeout: message (diagnosis OBD gearbox) from EGS failed
+CD9634	Message (DISP_RPM_ENG_DYNS, 0xF8, A), alive counter: message (engine speed display, dynamic) from EGS not current
+CD9635	Message (DISP_RPM_ENG_DYNS, 0xF8, A), timeout: message (engine speed display, dynamic) from EGS failed
+CD9636	Message (DT_GRDT, 0x1AF, A), alive counter: message (data gearbox line) from EGS not current
+CD9637	Message (DT_GRDT, 0x1AF, A), checksum: error in message (data gearbox line) from EGS
+CD9638	Message (DT_GRDT, 0x1AF, A), timeout: message (data gearbox line) from EGS failed
+CD9639	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), alive counter: message (request torque crankshaft gearbox 2) from EGS not current
+CD963A	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), checksum: error in message (request torque crankshaft gearbox 2) from EGS
+CD963B	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), timeout: message (request torque crankshaft gearbox 2) from EGS failed
+CD963C	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), alive counter: message (request torque crankshaft gearbox) from EGS not current
+CD963D	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), checksum: error in message (request torque crankshaft gearbox) from EGS
+CD963E	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), timeout: message (request torque crankshaft gearbox) from EGS failed
+CD963F	Message (ST_GRB_ECU, 0x39A, A), timeout: message (status gearbox control unit) from EGS failed
+CD9640	Message (CTR_CR, 0x19B, FA), timeout: message (control Crash) from ACSM failed
+CD9641	xDFC_Com_CanFA_CtrCrashSwoEkp_To: DFC for PDU CTR_CRASH_SWO_EKP_FA - Timeout error
+CD9642	xDFC_Com_CanFA_DiagObdGrb_To: DFC for PDU DIAG_OBD_GRB_FA - Timeout error
+CD9643	Message (DT_DISP_GRDT, 0x3FD, FA), alive counter: message (data display gearbox line) from EGS not current
+CD9644	Message (DT_DISP_GRDT, 0x3FD, FA), checksum: error in message (data display gearbox line) from EGS
+CD9645	Message (DT_DISP_GRDT, 0x3FD, FA), timeout: message (data display gearbox line) from EGS failed
+CD9646	Message (ST_GRB_ECU, 0x39A, FA), timeout: message (status gearbox control unit) from EGS failed
+CD9647	Message (ACLNX_MASSCNTR, 55.0.2, FX), alive counter: message (longitudinal acceleration at centre of gravity) from DSC not current
+CD9648	Message (ACLNX_MASSCNTR, 55.0.2, FX), checksum: error in message (longitudinal acceleration at centre of gravity) from DSC
+CD9649	Message (ACLNX_MASSCNTR, 55.0.2, FX), timeout: message (longitudinal acceleration at centre of gravity) from DSC failed
+CD964A	Message (ACLNY_MASSCNTR, 55.0.2, FX), alive counter: message (lateral acceleration at centre of gravity) from DSC not current
+CD964B	Message (ACLNY_MASSCNTR, 55.0.2, FX), checksum: error in message (lateral acceleration at centre of gravity) from DSC
+CD964C	Message (ACLNY_MASSCNTR, 55.0.2, FX), timeout: message (lateral acceleration at centre of gravity) from DSC failed
+CD964D	Message (AVL_BRTORQ_SUM, 43.3.4, FX), alive counter: message (actual braking torque sum) from DSC not current
+CD964E	Message (AVL_BRTORQ_SUM, 43.3.4, FX), checksum: error in message (actual braking torque sum) from DSC
+CD964F	Message (AVL_BRTORQ_SUM, 43.3.4, FX), timeout: message (actual braking torque sum) from DSC failed
+CD9650	Message (BRTORQ_SUM_COOTD, 63.1.4, FX), timeout: message (target braking torque sum coordinated) from DSC failed
+CD9651	Message (NAV_SYS_INF, 277.6.8, FX), timeout: message (Navigation System Information) from EntryNav, NBT failed
+CD9652	Message (RQ_PWR_EL_EPS, 234.0.2, FX), timeout: message (request electric power EPS) from DSC failed
+CD9653	xDFC_Com_FX_RqTorqCrshDrdy_Alv: DFC for PDU RQ_TORQ_CRSH_DRDY_FX - AliveCounter error
+CD9654	xDFC_Com_FX_RqTorqCrshDrdy_Crc: DFC for PDU RQ_TORQ_CRSH_DRDY_FX - Checksum error
+CD9655	xDFC_Com_FX_RqTorqCrshDrdy_To: DFC for PDU RQ_TORQ_CRSH_DRDY_FX - Timeout error
+CD9656	xDFC_Com_FX_RqWmomPtSumDrs_Alv: DFC for PDU RQ_WMOM_PT_SUM_DRS_FX - AliveCounter error
+CD9657	xDFC_Com_FX_RqWmomPtSumDrs_Crc: DFC for PDU RQ_WMOM_PT_SUM_DRS_FX - Checksum error
+CD9658	xDFC_Com_FX_RqWmomPtSumDrs_To: DFC for PDU RQ_WMOM_PT_SUM_DRS_FX - Timeout error
+CD9659	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), alive counter: message (request wheel torque drivetrain sum stabilisation) from DSC not current
+CD965A	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), checksum: error in message (request wheel torque drivetrain sum stabilisation) from DSC
+CD965B	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), timeout: message (request wheel torque drivetrain sum stabilisation) from DSC failed
+CD965C	Message (ST_STAB_DSC_2, 47.1.2, FX), alive counter: message (status stabilisation DSC 2) from DSC not current
+CD965D	Message (ST_STAB_DSC_2, 47.1.2, FX), checksum: error in message (status stabilisation DSC 2) from DSC
+CD965E	Message (ST_STAB_DSC, 47.1.2, FX), alive counter: message (status stabilisation DSC) from DSC not current
+CD965F	Message (ST_STAB_DSC, 47.1.2, FX), checksum: error in message (status stabilisation DSC) from DSC
+CD9660	Message (ST_STAB_DSC, 47.1.2, FX), timeout: message (status stabilisation DSC) from DSC failed
+CD9661	Message (ST_VHSS, 263.1.4, FX), alive counter: message (status vehicle standstill) from DSC not current
+CD9662	Message (ST_VHSS, 263.1.4, FX), checksum: error in message (status vehicle standstill) from DSC
+CD9663	Message (ST_VHSS, 263.1.4, FX), timeout: message (status vehicle standstill) from DSC failed
+CD9664	Message (STAT_CT_HABR, 243.1.2, FX), timeout: message (status handbrake contact) from BDC failed
+CD9665	Message (STAT_DS_VRFD, 256.3.4, FX), alive counter: message (status door sensors, secured) from BDC not current
+CD9666	Message (STAT_DS_VRFD, 256.3.4, FX), checksum: error in message (status door sensors, secured) from BDC
+CD9667	Message (STAT_DS_VRFD, 256.3.4, FX), timeout: message (status door sensors, secured) from BDC failed
+CD9668	Message (SU_SW_DRDY_2, 272.4.8, FX), alive counter: message (driving dynamics switch configuration 2) from DSC not current
+CD9669	Message (SU_SW_DRDY_2, 272.4.8, FX), checksum: error in message (driving dynamics switch configuration 2) from DSC
+CD966A	Message (SU_SW_DRDY_2, 272.4.8, FX), timeout: message (driving dynamics switch configuration 2) from DSC failed
+CD966B	Message (SU_SW_DRDY, 272.4.8, FX), alive counter: message (driving dynamics switch configuration) from DSC not current
+CD966C	Message (SU_SW_DRDY, 272.4.8, FX), checksum: error in message (driving dynamics switch configuration) from DSC
+CD966D	Message (SU_SW_DRDY, 272.4.8, FX), timeout: message (driving dynamics switch configuration) from DSC failed
+CD966E	Message (TAR_REPAT_XTRQ_FTAX_BAX, 43.1.4, FX), alive counter: message (target distribution longitudinal torque front axle rear axle) from DSC not current
+CD966F	Message (TAR_REPAT_XTRQ_FTAX_BAX, 43.1.4, FX), checksum: error in message (target distribution longitudinal torque front axle rear axle) from DSC
+CD9670	Message (TAR_REPAT_XTRQ_FTAX_BAX, 43.1.4, FX), timeout: message (target distribution longitudinal torque front axle rear axle) from DSC failed
+CD9671	Message (TLT_RW, 56.1.2, FX), alive counter: message (road gradient) from DSC not current
+CD9672	Message (TLT_RW, 56.1.2, FX), checksum: error in message (road gradient) from DSC
+CD9673	Message (TLT_RW, 56.1.2, FX), timeout: message (road gradient) from DSC failed
+CD9674	Message (V_VEH, 55.3.4, FX), alive counter: message (vehicle speed) from DSC not current
+CD9675	Message (V_VEH, 55.3.4, FX), checksum: error in message (vehicle speed) from DSC
+CD9676	Message (V_VEH, 55.3.4, FX), timeout: message (vehicle speed) from DSC failed
+CD9677	Message (VYAW_VEH, 56.0.2, FX), alive counter: message (vehicle yaw rate) from DSC not current
+CD9678	Message (VYAW_VEH, 56.0.2, FX), checksum: error in message (vehicle yaw rate) from DSC
+CD9679	Message (VYAW_VEH, 56.0.2, FX), timeout: message (vehicle yaw rate) from DSC failed
+CD967A	Message (SERVICES ID2=19 KEYABSENCE, 0x580-0x5FF, FA), timeout: message (request MSA function (key absence)) from various transmitting control units failed
+CD967B	Message (SERVICES ID2=19 PARKEN, 0x580-0x5FF, FA), timeout: message (request MSA function (parking assistant)) from various transmitting control units failed
+CD967C	Message (SERVICES ID2=19 SECACTIVE, 0x580-0x5FF, FA), timeout: message (request MSA function (active safety)) from various transmitting control units failed
+CD967D	Message (SERVICES ID2=19 STABTN, 0x580-0x5FF, FA), timeout: message (request MSA function (traction stabilisation)) from various transmitting control units failed
+CD967E	Message (SERVICES ID2=19 STEERSYS, 0x580-0x5FF, FA), timeout: message (request MSA function (steering)) from various transmitting control units failed
+CD967F	Message (SERVICES ID2=19 TRAILER, 0x580-0x5FF, FA), timeout: message (request MSA function (trailer)) from various transmitting control units failed
+CD9680	Message (SERVICES ID2=19 TRANSFN, 0x580-0x5FF, FA), timeout: message (request MSA function (gearbox functions)) from various transmitting control units failed
+CD9681	Message (SERVICES ID2=19 VEHCOND, 0x580-0x5FF, FA), timeout: message (request MSA function (vehicle condition)) from various transmitting control units failed
+CD9682	Message (STAT_FUNKSCHLUESSEL, 100.0.2, FX), timeout: message (status remote control key) from BDC failed
+CD9683	Message (SERVICES ID2=19 CLIMATECOOLSYS, 0x580-0x5FF, FA), timeout: message (request MSA function (climate, cooling request)) from various transmitting control units failed
+CD9684	Message (SERVICES ID2=19 CLIMATEHEATSYS, 0x580-0x5FF, FA), timeout: message (request MSA function (climate, heating request)) from various transmitting control units failed
+CD9685	Message (SERVICES ID2=19 REMOTECTLPARK, 0x580-0x5FF, FA), timeout: message (request MSA function (RC Parking)) from various transmitting control units failed
+CD9687	Message (ST_GRDT, 0x1AC, LP), alive counter: message (status gearbox line) from EGS not current
+CD9688	Message (ST_GRDT, 0x1AC, LP), checksum: error in message (status gearbox line) from EGS
+CD968B	Message (NAV_GRAPH_MATCH, 250.0.2, FX), timeout: message (match navigation graph) from EntryNav, NBT failed
+CD968C	Message (STCOU_UU_BNEX_DRDY, 278.0.16, FX), timeout: message (statistics counter undervoltage extension of vehicle electrical system driving dynamics) from VDP failed
+CD968D	Message (TAR_DISP_VIB_WARN_LNCH, 237.2.4, FX), timeout: message (target display of vibration warning, lane change) from HC2 failed
+CD968E	Message (ST_BLT_CT_SOCCU, 275.6.8, FX), alive counter: message (status seat belt contact and seat occupancy) from ACSM not current
+CD968F	Message (ST_BLT_CT_SOCCU, 275.6.8, FX), checksum: error in message (status seat belt contact and seat occupancy) from ACSM
+CD9690	Message (ST_BLT_CT_SOCCU, 275.6.8, FX), timeout: message (status seat belt contact and seat occupancy) from ACSM failed
+CD9691	Message (DIAG_OBD_SCR, 0x3EE, FA), timeout: message (diagnosis OBD SCR) from SCR failed
+CD9692	Message (ST_GRDT, 0x1AC, FA), alive counter: message (status gearbox line) from EGS not current
+CD9693	Message (ST_GRDT, 0x1AC, FA), checksum: error in message (status gearbox line) from EGS
+CD9694	Message (ST_GRDT, 0x1AC, FA), timeout: message (status gearbox line) from EGS failed
+CD9695	Message (ST_RESO_SCRA, 0x8A, FA), timeout: message (status SCR additive supply) from SCR failed
+CD9696	Message (ST_SCRA, 0x40B, FA), timeout: message (status SCR additive) from SCR failed
+CD9697	Message (STEA_FTAX_EFFV, 0x302, FA), timeout: message (effective front axle steering angle) from DSC failed
+CD9698	Message (DIAG_OBD_HYB_1, 263.3.4, FX): message from transmitting control unit not current (alive counter)
+CD9699	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), alive counter: message (request 2 wheel torque drivetrain sum driver assistance) from DSC not current
+CD969A	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), checksum: error in message (request 2 wheel torque drivetrain sum driver assistance) from DSC
+CD969B	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), timeout: message (request 2 wheel torque drivetrain sum driver assistance) from DSC failed
+CD969C	Message (TEMP_BRK, 281.4.8, FX), alive counter: message (Temperatur Bremse) from DSC not current
+CD969D	Message (TEMP_BRK, 281.4.8, FX), timeout: message (Temperatur Bremse) from DSC failed
+CD969E	Message (outside temperature, A_TEMP, 0x2CA, FA), signal error: signal(s) in message (outside temperature) from Kombi invalid
+CD969F	Message (AVL_BRTORQ_SUM, 0xEF, FA), signal error: signal(s) in message (actual braking torque sum) from DSC invalid
+CD96A0	Message (BEDIENUNG_SONDERFUNKTION, 0x228, FA), signal error: signal(s) in message (special function operation) from EntryNav, NBT invalid
+CD96A1	Message (BLINKEN, 0x1F6, FA), signal error: signal(s) in message (turn indicators) from BDC invalid
+CD96A2	Message (CTR_SFYC_1, 0x280, FA), signal error: signal(s) in message (control of security vehicle 1) from SEC1 invalid
+CD96A3	Message (vehicle identification number, FAHRGESTELLNUMMER, 0x380, FA), signal error: signal(s) in message (vehicle identification number) from BDC invalid
+CD96A4	Message (vehicle type, FAHRZEUGTYP, 0x388, FA), signal error: signal(s) in message (vehicle type) from BDC invalid
+CD96A5	Message (FLLUPT_GPWSUP, 0x3BE, FA), signal error: signal(s) in message (power supply after-run time BN2020) from BDC invalid
+CD96A6	Message (FRSG_STREET, 0xFA, FA), signal error: signal(s) in message (road preview) from KAFAS invalid
+CD96A7	Message (vehicle condition, FZZSTD, 0x3A0, FA), signal error: signal(s) in message (vehicle condition) from ZGW invalid
+CD96A8	Message (INFO_VEH_DRV, 0x65, FA), signal error: signal(s) in message (information vehicle drive) from BDC invalid
+CD96A9	Message (mileage, KILOMETERSTAND, 0x330, FA), signal error: signal(s) in message (mileage/range) from Kombi invalid
+CD96AA	Message (terminals, KLEMMEN, 0x12F, FA), signal error: signal(s) in message (terminals) from BDC invalid
+CD96AB	Message (MASS_VEH, 0x2E0, FA), signal error: signal(s) in message (vehicle mass/weight) from DSC invalid
+CD96AC	xDFC_Com_CanFA_MeasFepmRx_Sig
+CD96AD	Message (NAV_SYS_INF, 0x34E, FA), signal error: signal(s) in message (Navigation System Information) from EntryNav, NBT invalid
+CD96AE	Message (OP_CCTR, 0x189, FA), signal error: signal(s) in message (cruise control operation) from BDC invalid
+CD96AF	Message (OP_IDLV_COOD_DRV_DXP, 0x37C, FA), signal error: signal(s) in message (operation of individualisation, coordinator drive, driving experience) from EntryNav, NBT invalid
+CD96B0	Message (RCOG_TRSG_CAM, 0x25F, FA), signal error: signal(s) in message (road sign recognition, camera) from KAFAS invalid
+CD96B1	Message (relative time, RELATIVZEIT, 0x328, FA), signal error: signal(s) in message (relative time BN2020) from Kombi invalid
+CD96B2	Message (RQ_AIC, 0x2F9, FA), signal error: signal(s) in message (request air conditioning) from IHKA invalid
+CD96B3	Message (global sleep readiness FZM, SLRDI_GLB_FZM, 0x3A5, FA), signal error: signal(s) in message (global readiness for sleep FZM) from ZGW invalid
+CD96B4	Message (ST_BLT_CT_SOCCU, 0x297, FA), signal error: signal(s) in message (status seat belt contact and seat occupancy) from ACSM invalid
+CD96B5	Message (ST_CR, 0xAB, FA), signal error: signal(s) in message (status Crash) from ACSM invalid
+CD96B6	Message (ST_DIAG_OBD_7_PT, 0x3D7, FA), signal error: signal(s) in message (status diagnosis OBD 7 drivetrain) from BDC invalid
+CD96B7	Message (ST_DISP_KI, 0x1B3, FA), signal error: signal(s) in message (status instrument cluster display) from Kombi invalid
+CD96B8	Message (ST_ELV, 0x2C6, FA), signal error: signal(s) in message (status ELV) from ELV invalid
+CD96B9	Message (ST_STAB_DSC, 0x173, FA), signal error: signal(s) in message (status stabilisation DSC) from DSC invalid
+CD96BA	Message (trailer status, STAT_ANHAENGER, 0x2E4, FA), signal error: signal(s) in message (status trailer) from AAG invalid
+CD96BB	Message (STAT_DRUCK_KAELTE, 0x2D2, FA), signal error: signal(s) in message (status refrigerant circuit pressure) from BDC invalid
+CD96BC	Message (STAT_DS_VRFD, 0x1E1, FA), signal error: signal(s) in message (status door sensors, secured) from BDC invalid
+CD96BD	Message (reverse gear status, STAT_GANG_RUECKWAERTS, 0x3B0, FA), signal error: signal(s) in message (status reverse gear) from BDC invalid
+CD96BE	Message (central locking and door/flap status, STAT_ZV_KLAPPEN, 0x2FC, FA), signal error: signal(s) in message (central locking and flap status) from BDC invalid
+CD96BF	Message (TLT_RW, 0x163, FA), signal error: signal(s) in message (road gradient) from DSC invalid
+CD96C0	Message (time/date, UHRZEIT_DATUM, 0x2F8, FA), signal error: signal(s) in message (time/date) from Kombi invalid
+CD96C1	Message (V_VEH, 0x1A1, FA), signal error: signal(s) in message (vehicle speed) from DSC invalid
+CD96C2	Message (VYAW_VEH, 0x19F, FA), signal error: signal(s) in message (vehicle yaw rate) from DSC invalid
+CD96C3	Message (DIAG_OBD_GRB, 0x396, LP), signal error: signal(s) in message (diagnosis OBD gearbox) from EGS invalid
+CD96C4	Message (DIAG_OBD_SCR, 0x3EE, LP), signal error: signal(s) in message (diagnosis OBD SCR) from SCR invalid
+CD96C5	Message (DISP_RPM_ENG_DYNS, 0xF8, LP), signal error: signal(s) in message (engine speed display, dynamic) from EGS invalid
+CD96C6	Message (DT_DISP_GRDT, 0x3FD, LP), signal error: signal(s) in message (data display gearbox line) from EGS invalid
+CD96C7	Message (DT_GRDT, 0x1AF, LP), signal error: signal(s) in message (data gearbox line) from EGS invalid
+CD96C8	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, LP), signal error: signal(s) in message (request torque crankshaft gearbox 2) from EGS invalid
+CD96C9	Message (RQ_TORQ_CRSH_GRB, 0xB0, LP), signal error: signal(s) in message (request torque crankshaft gearbox) from EGS invalid
+CD96CA	Message (ST_ENBN, 0x43E, LP), signal error: signal(s) in message (status vehicle electrical system) from PCU500 invalid
+CD96CB	Message (ST_GRB_ECU, 0x39A, LP), signal error: signal(s) in message (status gearbox control unit) from EGS invalid
+CD96CC	Message (ST_I_U_ENBN, 0x2DA, LP), signal error: signal(s) in message (status current voltage vehicle electrical system) from PCU500 invalid
+CD96CD	Message (ST_RESO_SCRA, 0x8A, LP), signal error: signal(s) in message (status SCR additive supply) from SCR invalid
+CD96CE	Message (ST_SCRA, 0x40B, LP), signal error: signal(s) in message (status SCR additive) from SCR invalid
+CD96DB	Message (ACLNX_MASSCNTR, 55.0.2, FX), signal error: signal(s) in message (longitudinal acceleration at centre of gravity) from DSC invalid
+CD96DC	Message (ACLNY_MASSCNTR, 55.0.2, FX), signal error: signal(s) in message (lateral acceleration at centre of gravity) from DSC invalid
+CD96DD	Message (AVL_FORC_GRD, 49.0.2, FX), signal error: signal(s) in message (actual rack force) from EPS invalid
+CD96DE	Message (AVL_RPM_WHL, 46.0.1, FX), signal error: signal(s) in message (actual wheel speed) from DSC invalid
+CD96DF	Message (AVL_STEA_FTAX, 57.1.2, FX), signal error: signal(s) in message (actual steering angle front axle) from DSC invalid
+CD96E0	Message (AVL_STMOM_DV_ACT, 49.0.2, FX), signal error: signal(s) in message (actual driver steering torque, actuator) from EPS invalid
+CD96E1	Message (CTR_DIAG_OBD_DRDY, 247.0.2, FX), signal error: signal(s) in message (control diagnosis OBD driving dynamics) from DSC invalid
+CD96E2	Message (DT_HYDM_BRKM_LPS, 43.1.4, FX), signal error: signal(s) in message (data hydraulic model, braking force model, vacuum sensor) from DSC invalid
+CD96E3	Message (units BN2020, EINHEITEN_BN2020, 252.0.4, FX), signal error: signal(s) in message (units BN2020) from Kombi invalid
+CD96E4	Message (HGLV_VEH_1, 137.1.2, FX), signal error: signal(s) in message (vehicle ride height 1) from VDP invalid
+CD96E5	Message (INFO_DT_TARO_SLT, 71.7.32, FX), signal error: signal(s) in message (Information data target object cruise control) from SAS invalid
+CD96E6	Message (NAV_GRAPH_LNE, 137.1.2, FX), signal error: signal(s) in message (navigation graph lane) from EntryNav, NBT invalid
+CD96E7	Message (NAV_GRAPH_MAPDATA, 258.3.4, FX), signal error: signal(s) in message (navigation graph map data) from EntryNav, NBT invalid
+CD96E8	Message (NAV_GRAPH_MATCH, 250.0.2, FX), signal error: signal(s) in message (match navigation graph) from EntryNav, NBT invalid
+CD96E9	Message (NAV_GRAPH_SYNC, 254.1.4, FX), signal error: signal(s) in message (synchronisation navigation graph) from EntryNav, NBT invalid
+CD96EA	Message (NAV_GRAPH_V, 258.1.4, FX), signal error: signal(s) in message (navigation graph speed) from EntryNav, NBT invalid
+CD96EB	Message (NAV_GRAPH, 253.3.4, FX), signal error: signal(s) in message (navigation graph) from EntryNav, NBT invalid
+CD96EC	Message (NAVGRAPH_2_PROFIL, 239.0.2, FX), signal error: signal(s) in message (Nav-Graph 2 profile) from EntryNav, NBT invalid
+CD96ED	Message (NAVGRPH_2_EVT_PROFIL, 239.1.2, FX), signal error: signal(s) in message (Nav-Graph 2 event profile) from EntryNav, NBT invalid
+CD96EE	Message (NAVGRPH_2_PRES_SEG, 252.2.4, FX), signal error: signal(s) in message (Nav-Graph 2 current segment) from EntryNav, NBT invalid
+CD96EF	Message (NAVGRPH_2_RT_DESCR, 253.0.8, FX), signal error: signal(s) in message (Nav-Graph 2 route description) from EntryNav, NBT invalid
+CD96F0	Message (NAVGRPH_2_RT_OFFS, 261.2.4, FX), signal error: signal(s) in message (Nav-Graph 2 Route Offset) from EntryNav, NBT invalid
+CD96F1	Message (SECU_FAHRGESTELLNUMMER, 244.0.4, FX), signal error: signal(s) in message (secure vehicle identification number) from ZGW invalid
+CD96F2	Message (SPEC_ADPT_MOD_DXP, 53.3.8, FX), signal error: signal(s) in message (adaptation mode of driving experience) from DSC invalid
+CD96F3	Message (ST_CABRF, 259.2.4, FX), signal error: signal(s) in message (status convertible top) from CTM, CVM invalid
+CD96F4	Message (ST_MUE_DRDY, 63.1.4, FX), signal error: signal(s) in message (status friction coefficient, driving dynamics) from DSC invalid
+CD96F5	Message (ST_RCP, 137.2.4, FX), signal error: signal(s) in message (status RCP) from iCAM2 invalid
+CD96F6	Message (ST_REPAT_XTRQ_FTAX_BAX, 19.3.4, FX), signal error: signal(s) in message (status distribution of longitudinal torque front axle rear axle) from LMV invalid
+CD96F7	Message (ST_RQ_MNG_PWR_EL_CHAS, 39.0.8, FX), signal error: signal(s) in message (status request management electric power chassis) from DSC invalid
+CD96F8	Message (ST_RQ_MNG_PWR_EL_EXT_CHAS, 39.4.8, FX), signal error: signal(s) in message (status request management electric power chassis, extended) from DSC invalid
+CD96F9	Message (ST_SSFN_DSC, 43.4.8, FX), signal error: signal(s) in message (status standstill functions DSC) from DSC invalid
+CD96FA	Message (STAT_FUNKSCHLUESSEL, 100.0.2, FX), signal error: signal(s) in message (status remote control key) from BDC invalid
+CD96FB	Message (STCOU_UU_BNEX_DRDY, 278.0.16, FX), signal error: signal(s) in message (statistics counter undervoltage extension of vehicle electrical system driving dynamics) from VDP invalid
+CD96FC	Message (TAR_DISP_VIB_WARN_LNCH, 237.2.4, FX), signal error: signal(s) in message (target display of vibration warning, lane change) from HC2 invalid
+CD96FD	Message (TAR_WMOM_PT_STAB, 64.1.2, FX), signal error: signal(s) in message (target wheel torque drivetrain stabilisation) from DSC invalid
+CD96FE	Message (DIAG_OBD_GRB, 0x396, A), signal error: signal(s) in message (diagnosis OBD gearbox) from EGS invalid
+CD96FF	Message (DISP_RPM_ENG_DYNS, 0xF8, A), signal error: signal(s) in message (engine speed display, dynamic) from EGS invalid
+CD9700	Message (DT_GRDT, 0x1AF, A), signal error: signal(s) in message (data gearbox line) from EGS invalid
+CD9701	Message (RQ_TORQ_CRSH_GRB_2, 0xA0, A), signal error: signal(s) in message (request torque crankshaft gearbox 2) from EGS invalid
+CD9702	Message (RQ_TORQ_CRSH_GRB, 0xB0, A), signal error: signal(s) in message (request torque crankshaft gearbox) from EGS invalid
+CD9703	Message (ST_GRB_ECU, 0x39A, A), signal error: signal(s) in message (status gearbox control unit) from EGS invalid
+CD9704	Message (power management coding, CODIERUNG_PM, 0x395, FA), signal error: signal(s) in message (Codierung Powermanagement) from BDC invalid
+CD9705	Message (CTR_CR, 0x19B, FA), signal error: signal(s) in message (control Crash) from ACSM invalid
+CD9706	xDFC_Com_CanFA_CtrCrashSwoEkp_Sig
+CD9707	xDFC_Com_CanFA_DiagObdGrb_Sig
+CD9708	Message (DIAG_OBD_SCR, 0x3EE, FA), signal error: signal(s) in message (diagnosis OBD SCR) from SCR invalid
+CD9709	Message (DT_DISP_GRDT, 0x3FD, FA), signal error: signal(s) in message (data display gearbox line) from EGS invalid
+CD970A	Message (ST_GRB_ECU, 0x39A, FA), signal error: signal(s) in message (status gearbox control unit) from EGS invalid
+CD970B	Message (ST_GRDT, 0x1AC, FA), signal error: signal(s) in message (status gearbox line) from EGS invalid
+CD970C	Message (ST_RESO_SCRA, 0x8A, FA), signal error: signal(s) in message (status SCR additive supply) from SCR invalid
+CD970D	Message (ST_SCRA, 0x40B, FA), signal error: signal(s) in message (status SCR additive) from SCR invalid
+CD970E	Message (ST_VEHSS_PBRK, 0x2DC, FA), signal error: signal(s) in message (status vehicle standstill parking brake) from DSC invalid
+CD970F	xDFC_Com_CanFA_StatEkp_Sig
+CD9710	Message (STEA_FTAX_EFFV, 0x302, FA), signal error: signal(s) in message (effective front axle steering angle) from DSC invalid
+CD9711	Message (AVL_BRTORQ_SUM, 43.3.4, FX), signal error: signal(s) in message (actual braking torque sum) from DSC invalid
+CD9712	Message (special function operation, BEDIENUNG_SONDERFUNKTION, 257.4.8, FX), signal error: signal(s) in message (special function operation) from Radio_UKL invalid
+CD9713	Message (BRTORQ_SUM_COOTD, 63.1.4, FX), signal error: signal(s) in message (target braking torque sum coordinated) from DSC invalid
+CD9714	Message (NAV_SYS_INF, 277.6.8, FX), signal error: signal(s) in message (Navigation System Information) from EntryNav, NBT invalid
+CD9715	Message (RQ_2_WMOM_PT_SUM_DRS, 131.1.4, FX), signal error: signal(s) in message (request 2 wheel torque drivetrain sum driver assistance) from DSC invalid
+CD9716	Message (RQ_PWR_EL_EPS, 234.0.2, FX), signal error: signal(s) in message (request electric power EPS) from DSC invalid
+CD9717	xDFC_Com_FX_RqTorqCrshDrdy_Sig
+CD9718	xDFC_Com_FX_RqWmomPtSumDrs_Sig
+CD9719	Message (RQ_WMOM_PT_SUM_STAB, 43.1.4, FX), signal error: signal(s) in message (request wheel torque drivetrain sum stabilisation) from DSC invalid
+CD971A	Message (ST_BLT_CT_SOCCU, 275.6.8, FX), signal error: signal(s) in message (status seat belt contact and seat occupancy) from ACSM invalid
+CD971B	Message (ST_STAB_DSC, 47.1.2, FX), signal error: signal(s) in message (status stabilisation DSC) from DSC invalid
+CD971C	Message (ST_VHSS, 263.1.4, FX), signal error: signal(s) in message (status vehicle standstill) from DSC invalid
+CD971D	Message (STAT_CT_HABR, 243.1.2, FX), signal error: signal(s) in message (status handbrake contact) from BDC invalid
+CD971E	Message (STAT_DS_VRFD, 256.3.4, FX), signal error: signal(s) in message (status door sensors, secured) from BDC invalid
+CD971F	Message (SU_SW_DRDY_2, 272.4.8, FX), signal error: signal(s) in message (driving dynamics switch configuration 2) from DSC invalid
+CD9720	Message (SU_SW_DRDY, 272.4.8, FX), signal error: signal(s) in message (driving dynamics switch configuration) from DSC invalid
+CD9721	Message (TAR_REPAT_XTRQ_FTAX_BAX, 43.1.4, FX), signal error: signal(s) in message (target distribution longitudinal torque front axle rear axle) from DSC invalid
+CD9722	Message (TLT_RW, 56.1.2, FX), signal error: signal(s) in message (road gradient) from DSC invalid
+CD9723	Message (V_VEH, 55.3.4, FX), signal error: signal(s) in message (vehicle speed) from DSC invalid
+CD9724	Message (VYAW_VEH, 56.0.2, FX), signal error: signal(s) in message (vehicle yaw rate) from DSC invalid
+CD9725	Message (DT_FRVEH_EXT, 0x270, FA), signal error: signal(s) in message (data of vehicle ahead, extended) from KAFAS invalid
+CD9726	Message (DT_FRVEH_EXT, 0x270, FA), timeout: message (data of vehicle ahead, extended) from KAFAS failed
+CD9727	Message (DT_FRVEH, 0x26F, FA), signal error: signal(s) in message (data of vehicle ahead) from KAFAS invalid
+CD9728	Message (DT_FRVEH, 0x26F, FA), timeout: message (data of vehicle ahead) from KAFAS failed
+CD9729	Message (V_VEH_2, 55.3.4, FX), signal error: signal(s) in message (vehicle speed 2) from DSC invalid
+CD972A	Message (V_VEH_2, 55.3.4, FX), timeout: message (vehicle speed 2) from DSC failed
+CD972D	Message (MASS_VEH, 108.1.2, FX), alive counter: message (vehicle mass/weight) from DSC not current
+CD972E	Message (MASS_VEH, 108.1.2, FX), checksum: error in message (vehicle mass/weight) from DSC
+CD972F	Message (XDRV_ACT_INFO, 19.3.4, FX), alive counter: message (xDrive actuator information) from LMV not current
+CD9730	Message (XDRV_ACT_INFO, 19.3.4, FX), checksum: error in message (xDrive actuator information) from LMV
+CD9731	Message (XDRV_ACT_INFO, 19.3.4, FX), signal error: signal(s) in message (xDrive actuator information) from LMV invalid
+CD9732	Message (XDRV_ACT_INFO, 19.3.4, FX), timeout: message (xDrive actuator information) from LMV failed
+CD9733	Message (ST_LCS_VEH, 266.3.4, FX), signal error: signal(s) in message (status self-levelling suspension) from VDP invalid
+CD9734	Message (ST_LCS_VEH, 266.3.4, FX), timeout: message (status self-levelling suspension) from VDP failed
+CD9735	Message (AVL_STEA_FTAX, 57.1.2, FX), signal quality: QU_AVL_STEA_FTAX_WHL (qualifier of actual front axle wheel steering angle) from DSC insufficient

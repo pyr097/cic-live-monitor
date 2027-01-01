@@ -1,0 +1,1826 @@
+021200	Energy saving mode active
+021203	Function enabling, rpm limit, power level 2: oxygen sensor
+021204	Function enabling, rpm limit, power level 1: oxygen sensor
+021208	DME, coding: missing
+021209	DME, coding: write error
+02120A	DME, coding: signature check faulty
+02120B	DME, coding: vehicle identification number incorrect
+02120C	DME, coding: data implausible
+02120D	DME, coding: data not qualified
+021300	Energy saving mode active
+021303	External SWT check condition not met
+021304	Internal SWT check failed
+021308	Coding: control unit is not coded
+021309	Coding: error occurred during coding data transaction
+02130A	Coding: coding data signature invalid
+02130B	Coding: coding data do not match the vehicle
+02130C	Coding: implausible data during coding data transaction
+02130D	Coding: coding data not qualified
+021320	CAN error (collective fault)
+021321	EEPROM error (collective fault)
+021323	Flash memory error (collective fault)
+021324	FlexRay, external cause (collective fault)
+021325	FlexRay, internal cause (collective fault)
+021326	Hardware fault (collective fault)
+021328	LIN, internal cause (collective fault)
+021329	Software fault (collective fault)
+02FF12	Fault memory entry: only to test
+02FF13	Fault memory entry: only to test
+030E00	Battery, transport: battery damaged during transport
+030E01	Battery, transport, monitoring: battery discharged during transport
+030E02	Check Control message: battery OK
+030E03	Power management, overvoltage: overvoltage detected
+030E04	Power management, undervoltage: undervoltage detected
+030E05	Power management: central undervoltage MSA
+030E06	Power management: energy availability, load reduction active
+030E07	Power management: power availability, load reduction active
+030E08	Check Control message: Charge battery
+030E09	Vehicle system voltage: voltage too low (fault in high-voltage system)
+030E0A	Vehicle electrical system, power supply: malfunction (message from EME)
+030E0B	Power management: emergency recharging aborted
+030E0C	Power management: voltage request implausible
+030E41	Power management, battery condition detection: battery defective
+030E43	Power management, battery condition detection: closed-circuit current violation
+030E44	Power management, battery condition detection: deep discharge
+030E45	Power management, battery condition detection: voltage too low
+100211	Throttle valve, adaptation: initial adaptation, lower end stop not learned
+100212	Throttle valve 2, adaptation: initial adaptation, lower end stop not learned
+100213	Throttle valve, function: sluggish, too slow
+100214	Throttle valve 2, function: sluggish, too slow
+100215	DME, internal error, throttle valve control: open circuit
+100216	Throttle valve 2, control: open circuit
+100217	DME, internal error, throttle valve control: overtemperature or current too high
+100218	Throttle valve 2, control: overtemperature or current too high
+100219	Throttle valve, closing spring test: test aborted, spring does not close
+10021A	Throttle valve 2, closing spring test: test aborted, spring does not close
+10021B	Throttle valve, closing spring test: test aborted, spring does not close
+10021C	Throttle valve 2, closing spring test: test aborted, spring does not close
+10021D	Throttle valve, throttle potentiometer 1, electrical: short circuit to positive
+10021E	Throttle valve 2, throttle potentiometer 1, electrical: short circuit to positive
+10021F	Throttle valve, throttle potentiometer 1, electrical: short circuit to ground
+100220	Throttle valve 2, throttle potentiometer 1, electrical: short circuit to ground
+100221	Throttle valve, throttle potentiometer, plausibility: synchronisation error between potentiometer 1 and 2
+100222	Throttle valve 2, throttle potentiometer, plausibility: synchronisation error between potentiometer 1 and 2
+100223	Throttle valve, throttle potentiometer 2, electrical: short circuit to positive
+100224	Throttle valve 2, throttle potentiometer 2, electrical: short circuit to positive
+100225	Throttle valve, throttle potentiometer 2, electrical: short circuit to ground
+100226	Throttle valve 2, throttle potentiometer 2, electrical: short circuit to ground
+100227	DME, internal error, throttle valve control: short circuit
+100228	Throttle valve 2, control: short circuit
+100229	DME, internal error, throttle valve control: internal communication error
+100305	DME, internal error, after-run: writing of EnvRAM faulty
+100306	DME, internal error: EEPROM read faulty
+100307	DME, internal error: EEPROM write faulty
+100308	DME, internal error: stack memory use too high
+100309	DME, internal error: after-run not completed
+100A04	Throttle valve, throttle potentiometer 1 and 2: double fault
+100B04	Throttle valve 2, throttle potentiometer 1 and 2: double fault
+101001	Throttle valve, throttle potentiometer 1, electrical: short circuit to positive
+101002	Throttle valve, throttle potentiometer 1, electrical: short circuit to ground
+101201	Throttle valve, throttle potentiometer 2, electrical: short circuit to positive
+101202	Throttle valve, throttle potentiometer 2, electrical: short circuit to ground
+101709	Throttle valve, adaptation: relearning, lower end stop not learned
+10170A	Throttle valve, adaptation: relearning, lower stop, maximum learning threshold exceeded
+10170B	Throttle valve, adaptation: relearning, lower stop, minimum learning threshold exceeded
+10170C	Throttle valve, function: sticks briefly
+10170D	Throttle valve, adaptation: maximum deviation of emergency air position from first learned value exceeded
+10170E	Throttle valve, adaptation: maximum emergency air position exceeded
+10170F	Throttle valve, adaptation: maximum deviation of emergency air position from last learned value exceeded
+101710	Throttle valve, adaptation: minimum emergency air position exceeded
+101711	Throttle valve: emergency operation active
+101712	Throttle valve, opening spring test: test aborted, spring does not open
+101713	Throttle valve, opening spring test: oxygen sensor
+101714	Throttle valve 2, adaptation: relearning, lower end stop not learned
+101715	Throttle valve 2, adaptation: relearning, lower stop, maximum learning threshold exceeded
+101716	Throttle valve 2, adaptation: relearning, lower stop, minimum learning threshold exceeded
+101717	Throttle valve 2, function: sticks briefly
+101718	Throttle valve 2, adaptation: maximum deviation of emergency air position from first learned value exceeded
+101719	Throttle valve 2, adaptation: maximum emergency air position exceeded
+10171A	Throttle valve 2, adaptation: maximum deviation of emergency air position from last learned value exceeded
+10171B	Throttle valve 2, adaptation: minimum emergency air position exceeded
+10171C	Throttle valve 2: emergency operation active
+10171D	Throttle valve 2, opening spring test: test aborted, spring does not open
+10171E	Throttle valve 2, opening spring test: oxygen sensor
+101F01	Throttle angle - intake manifold absolute pressure, comparison: pressure too high
+101F02	Throttle angle - intake manifold absolute pressure, comparison: pressure too low
+102001	Air mass, plausibility: air mass too high
+102002	Air mass, plausibility: air mass too low
+102613	Mass air flow sensor, signal line: short circuit to positive
+102614	Mass air flow sensor, signal line: short circuit to ground
+102702	Mass air flow sensor: sensor defective
+102703	Mass air flow sensor 2: sensor defective
+102704	Mass air flow sensor: supply voltage too low or signal disturbed
+102705	Mass air flow sensor 2: supply voltage too low or signal disturbed
+102901	Air mass 2, plausibility: air mass too high
+102902	Air mass 2, plausibility: air mass too low
+102A22	Mass air flow sensor, operating range: air mass too high
+102A32	Mass air flow sensor, operating range: air mass too low
+102A54	Mass air flow sensor, signal line: signal disturbed
+102A55	Mass air flow sensor, plausibility, cold start: intake air temperature too high
+102A56	Mass air flow sensor, plausibility, cold start: intake air temperature too low
+102A57	Mass air flow sensor, plausibility: intake air temperature too high
+102A58	Mass air flow sensor, signal line for intake air temperature: short circuit to positive or open circuit
+102A59	Mass air flow sensor, signal line for intake air temperature: short circuit to ground
+102A5A	Mass air flow sensor, operating range: intake air temperature too high
+102A5B	Mass air flow sensor, operating range: intake air temperature too low
+102A5C	Mass air flow sensor, initialisation, intake air temperature outside valid range
+102A5D	Mass air flow sensor, intake air temperature: internal errors
+102A5E	Mass air flow sensor, intake air temperature, signal: stuck
+102E10	DME, internal error, mass air flow sensor: standby switch open circuit
+103001	Accelerator pedal module, pedal position sensor 1, electrical: short circuit to positive
+103002	Accelerator pedal module, pedal position sensor 1, electrical: short circuit to ground
+103004	Accelerator pedal module, pedal position sensor 1, operating range: voltage too high
+103008	Accelerator pedal module, pedal position sensor 1, operating range: voltage too low
+103101	Accelerator pedal module, pedal position sensor 2, electrical: short circuit to positive
+103102	Accelerator pedal module, pedal position sensor 2, electrical: short circuit to ground
+103104	Accelerator pedal module, pedal position sensor 2, operating range: voltage too high
+103108	Accelerator pedal module, pedal position sensor 2, operating range: voltage too low
+103308	Accelerator pedal module, pedal position sensor, plausibility: synchronisation error between pedal position sensor 1 and pedal position sensor 2
+10351C	Accelerator pedal module, pedal position sensor: collective fault
+104301	Absolute pressure sensor, intake manifold, plausibility, after-run: pressure too high
+104302	Absolute pressure sensor, intake manifold, plausibility, after-run: pressure too low
+104601	Absolute pressure sensor 2, intake manifold, plausibility, after-run: pressure too high
+104602	Absolute pressure sensor 2, intake manifold, plausibility, after-run: pressure too low
+104B01	Absolute pressure sensor, intake manifold: collective fault
+104B11	Absolute pressure sensor 2, intake manifold: collective fault
+105001	Ambient pressure sensor, electrical: short circuit to positive
+105002	Ambient pressure sensor, electrical: short circuit to ground
+105201	Ambient pressure sensor, plausibility, after-run: pressure too high
+105202	Ambient pressure sensor, plausibility, after-run: pressure too low
+105301	Ambient pressure sensor 2, electrical: short circuit to positive
+105302	Ambient pressure sensor 2, electrical: short circuit to ground
+105401	Ambient pressure 2, operating range: pressure too high
+105402	Ambient pressure 2, operating range: pressure too low
+105501	Ambient pressure sensor 2, plausibility, after-run: pressure too high
+105502	Ambient pressure sensor 2, plausibility, after-run: pressure too low
+105A30	Ambient pressure sensor: collective fault
+105A31	Ambient pressure sensor 2: collective fault
+105A40	Ambient pressure, operating range: pressure too high
+105A41	Ambient pressure, operating range: pressure too low
+105A42	Ambient pressure, operating range: pressure implausible
+105A43	Ambient pressure, operating range: pressure implausible
+105A44	Ambient pressure 2, operating range: pressure implausible
+105A45	Ambient pressure 2, operating range: pressure implausible
+107001	Throttle angle 2 - intake manifold absolute pressure 2, comparison: pressure too high
+107002	Throttle angle 2 - intake manifold absolute pressure 2, comparison: pressure too low
+107801	Tuning protection: air mass too high
+107901	Tuning protection: air mass 2 too high
+108004	Absolute pressure sensor, intake manifold, electrical: short circuit to positive
+108005	Absolute pressure sensor, intake manifold, electrical: short circuit to ground
+108909	Intake air temperature sensor, plausibility, cold start: temperature too high
+10890A	Intake air temperature sensor, plausibility, cold start: temperature too low
+10890B	Intake air temperature sensor, voltage change: too fast
+10890C	Intake air temperature sensor, electrical: short circuit to positive
+10890D	Intake air temperature sensor, electrical: short circuit to ground
+10890E	Intake air temperature, signal: stuck
+10890F	Intake air temperature, plausibility: temperature too high
+108B04	Charge air temperature sensor, plausibility, cold start: temperature too high
+108B05	Charge air temperature sensor, plausibility, cold start: temperature too low
+108B06	Charge air temperature, plausibility: temperature too high
+108B07	Charge air temperature sensor, voltage change: too fast
+108B09	Charge air temperature sensor, operating range: temperature too high
+108B0A	Charge air temperature sensor, electrical: short circuit to positive
+108B0B	Charge air temperature sensor, electrical: short circuit to ground
+108B24	Mass air flow sensor, signal line: signal disturbed
+108B25	Mass air flow sensor, signal line for intake air temperature: short circuit to positive or open circuit
+108B26	Mass air flow sensor, signal line for intake air temperature: short circuit to ground
+108B27	Mass air flow sensor, operating range: intake air temperature too high
+108B28	Mass air flow sensor, operating range: intake air temperature too low
+108B29	Mass air flow sensor, initialisation, intake air temperature outside valid range
+108B2A	Mass air flow sensor, intake air temperature: internal errors
+108B2B	Charge air temperature, plausibility: temperature too high
+108B2C	Charge air temperature sensor, voltage change: too fast
+108B2D	Charge air temperature sensor, electrical: short circuit to positive
+108B2E	Charge air temperature sensor, electrical: short circuit to ground
+108B2F	Intake air temperature sensor, voltage change: too fast
+108B30	Intake air temperature sensor, electrical: short circuit to positive
+108B31	Intake air temperature sensor, electrical: short circuit to ground
+108B32	Mass air flow sensor 2, signal line: signal disturbed
+108B33	Mass air flow sensor 2, signal line for intake air temperature: short circuit to positive or open circuit
+108B34	Mass air flow sensor 2, signal line for intake air temperature: short circuit to ground
+108B35	Mass air flow sensor 2, operating range: intake air temperature too high
+108B36	Mass air flow sensor 2, operating range: intake air temperature too low
+108B37	Mass air flow sensor 2, initialisation, intake air temperature outside valid range
+108B38	Mass air flow sensor 2, intake air temperature: internal errors
+108B39	Charge air temperature 2, plausibility: temperature too high
+108B3A	Charge air temperature sensor 2, voltage change: too fast
+108B3B	Charge air temperature sensor 2, electrical: short circuit to positive
+108B3C	Charge air temperature sensor 2, electrical: short circuit to ground
+108B3D	Intake air temperature sensor 2, voltage change: too fast
+108B3E	Intake air temperature sensor 2, electrical: short circuit to positive
+108B3F	Intake air temperature sensor 2, electrical: short circuit to ground
+108B40	Mass air flow sensor, plausibility, cold start: intake air temperature too high
+108B41	Mass air flow sensor, plausibility, cold start: intake air temperature too low
+108B42	Air mass flow, plausibility: intake air temperature too high
+108B43	Mass air flow sensor, intake air temperature, signal: stuck
+108B44	Charge air temperature sensor, plausibility, cold start: temperature too high
+108B45	Charge air temperature sensor, plausibility, cold start: temperature too low
+108B47	Intake air temperature sensor, plausibility, cold start: temperature too high
+108B48	Intake air temperature sensor, plausibility, cold start: temperature too low
+108B49	Mass air flow sensor 2, plausibility, cold start: intake air temperature too high
+108B4A	Mass air flow sensor 2, plausibility, cold start: intake air temperature too low
+108B4B	Air mass flow 2, plausibility: intake air temperature too high
+108B4C	Mass air flow sensor 2, intake air temperature, signal: stuck
+108B4D	Charge air temperature sensor 2, plausibility, cold start: temperature too high
+108B4E	Charge air temperature sensor 2, plausibility, cold start: temperature too low
+108B50	Intake air temperature sensor 2, plausibility, cold start: temperature too high
+108B51	Intake air temperature sensor 2, plausibility, cold start: temperature too low
+108F01	Intake air system: suspected leak between turbocharger and intake valves
+108F11	Intake air system 2: suspected leak between turbocharger and intake valves
+109001	Coolant temperature sensor, electrical: short circuit to positive
+109002	Coolant temperature sensor, electrical: short circuit to ground
+109109	Coolant temperature sensor, plausibility: temperature too low
+109308	Coolant temperature sensor, signal change: too fast
+10A001	Radiator outlet temperature sensor, electrical: short circuit to positive
+10A002	Radiator outlet temperature sensor, electrical: short circuit to ground
+10A108	Radiator outlet temperature sensor, signal change: too fast
+10A202	Radiator outlet temperature sensor: collective fault
+10A208	Radiator outlet temperature sensor: signal, stuck
+10AA20	Coolant temperature sensor, plausibility, cold start: temperature too high
+10AA21	Coolant temperature sensor, plausibility, cold start: temperature too low
+10AA40	FlexRay, message (coolant temperature sensor): missing
+10AA52	Coolant temperature sensor, signal: stuck
+10B103	Outside temperature sensor: defective
+10B105	Outside temperature sensor, signal: CAN message faulty
+10C151	Cylinder head temperature sensor: short circuit to positive
+10C152	Cylinder head temperature sensor: short circuit to ground
+10C153	Cylinder head temperature sensor, plausibility, cold start: temperature too high
+10C154	Cylinder head temperature sensor, plausibility, cold start: temperature too low
+10C155	Cylinder head temperature sensor, plausibility: signal stuck
+10FF01	Cylinder injection shutoff: pressure too low in high-pressure system 2
+110001	Cylinder injection shutoff: pressure too low in high-pressure system
+110103	Injector cylinder 1, control: high side, short circuit to positive and ground
+110105	Injector cylinder 1, control: low side, short circuit to positive and ground
+110203	Injector cylinder 2, control: high side, short circuit to positive and ground
+110205	Injector cylinder 2, control: low side, short circuit to positive and ground
+110303	Injector cylinder 3, control: high side, short circuit to positive and ground
+110305	Injector cylinder 3, control: low side, short circuit to positive and ground
+110403	Injector cylinder 4, control: high side, short circuit to positive and ground
+110405	Injector cylinder 4, control: low side, short circuit to positive and ground
+110503	Injector cylinder 5, control: high side, short circuit
+110505	Injector cylinder 5, control: low side, short circuit
+110603	Injector cylinder 6, control: high side, short circuit
+110605	Injector cylinder 6, control: low side, short circuit
+110703	Injector cylinder 7, control: high side, short circuit
+110705	Injector cylinder 7, control: low side, short circuit
+110803	Injector cylinder 8, control: high side, short circuit
+110805	Injector cylinder 8, control: low side, short circuit
+112101	Injector cylinder 1, control: open circuit
+112104	Injector cylinder 1, control: short circuit from high side to low side
+112201	Injector cylinder 2, control: open circuit
+112204	Injector cylinder 2, control: short circuit from high side to low side
+112301	Injector cylinder 3, control: open circuit
+112304	Injector cylinder 3, control: short circuit from high side to low side
+112401	Injector cylinder 4, control: open circuit
+112404	Injector cylinder 4, control: short circuit from high side to low side
+112501	Injector cylinder 5, control: open circuit
+112504	Injector cylinder 5, control: short circuit from high side to low side
+112601	Injector cylinder 6, control: open circuit
+112604	Injector cylinder 6, control: short circuit from high side to low side
+113025	Ignition and injector relay, injection supply voltage: short circuit to positive
+113026	Ignition and injector relay, injection supply voltage: short circuit to ground
+113027	Ignition and injector relay, injection supply voltage: open circuit
+113035	Ignition and injector relay, injection supply voltage 2: short circuit to positive
+113036	Ignition and injector relay, injection supply voltage 2: short circuit to ground
+113037	Ignition and injector relay, injection supply voltage 2: open circuit
+114101	Cylinder-selective mixture monitoring via rough running, cylinder 1: mixture too lean
+114102	Cylinder-selective mixture monitoring via rough running, cylinder 1: mixture too rich
+114201	Cylinder-selective mixture monitoring via rough running, cylinder 2: mixture too lean
+114202	Cylinder-selective mixture monitoring via rough running, cylinder 2: mixture too rich
+114301	Cylinder-selective mixture monitoring via rough running, cylinder 3: mixture too lean
+114302	Cylinder-selective mixture monitoring via rough running, cylinder 3: mixture too rich
+114401	Cylinder-selective mixture monitoring via rough running, cylinder 4: mixture too lean
+114402	Cylinder-selective mixture monitoring via rough running, cylinder 4: mixture too rich
+114501	Cylinder-selective mixture monitoring via rough running, cylinder 5: mixture too lean
+114502	Cylinder-selective mixture monitoring via rough running, cylinder 5: mixture too rich
+114601	Cylinder-selective mixture monitoring via rough running, cylinder 6: mixture too lean
+114602	Cylinder-selective mixture monitoring via rough running, cylinder 6: mixture too rich
+117128	Minimal quantity adaptation, injector cylinder 1, plausibility: signal implausible
+117228	Minimal quantity adaptation, injector cylinder 3, plausibility: signal implausible
+117328	Minimal quantity adaptation, injector cylinder 4, plausibility: signal implausible
+117329	Minimal quantity adaptation, injector cylinder 1, basic adaptation: collective fault
+11732A	Minimal quantity adaptation, injector cylinder 2, basic adaptation: collective fault
+11732B	Minimal quantity adaptation, injector cylinder 3, basic adaptation: collective fault
+11732C	Minimal quantity adaptation, injector cylinder 4, basic adaptation: collective fault
+11732D	Minimal quantity adaptation, injector cylinder 1, closed-loop operation: collective fault
+11732E	Minimal quantity adaptation, injector cylinder 2, closed-loop operation: collective fault
+11732F	Minimal quantity adaptation, injector cylinder 3, closed-loop operation: collective fault
+117330	Minimal quantity adaptation, injector cylinder 4, closed-loop operation: collective fault
+117331	Minimal quantity adaptation, injector cylinder 5, basic adaptation: collective fault
+117332	Minimal quantity adaptation, injector cylinder 6, basic adaptation: collective fault
+117333	Minimal quantity adaptation, injector cylinder 7, basic adaptation: collective fault
+117334	Minimal quantity adaptation, injector cylinder 8, basic adaptation: collective fault
+11733A	Minimal quantity adaptation, injector cylinder 5, closed-loop operation: collective fault
+11733B	Minimal quantity adaptation, injector cylinder 6, closed-loop operation: collective fault
+11733C	Minimal quantity adaptation, injector cylinder 7, closed-loop operation: collective fault
+11733D	Minimal quantity adaptation, injector cylinder 8, closed-loop operation: collective fault
+117344	Minimal quantity adaptation, injector cylinder 8, plausibility: signal implausible
+117360	Minimal quantity adaptation, injector cylinder 7, plausibility: signal implausible
+117428	Minimal quantity adaptation, injector cylinder 2, plausibility: signal implausible
+117528	Minimal quantity adaptation, injector cylinder 5, plausibility: signal implausible
+117628	Minimal quantity adaptation, injector cylinder 6, plausibility: signal implausible
+118001	Mixture control: mixture too lean
+118002	Mixture control: mixture too rich
+118401	Mixture control: mixture too lean, large deviation
+118402	Mixture control: mixture too rich, large deviation
+118601	Oxygen sensor before catalytic converter, mixture fine control: exhaust after catalytic converter too rich
+118602	Oxygen sensor before catalytic converter, mixture fine control: exhaust after catalytic converter too lean
+118701	Oxygen sensor before catalytic converter 2, mixture fine control: exhaust after catalytic converter too rich
+118702	Oxygen sensor before catalytic converter 2, mixture fine control: exhaust after catalytic converter too lean
+119001	Rail pressure sensor, electrical: short circuit to positive
+119002	Rail pressure sensor, electrical: short circuit to ground
+119101	Rail pressure sensor 2, electrical: short circuit to positive
+119102	Rail pressure sensor 2, electrical: short circuit to ground
+119304	Rail pressure sensor, plausibility: pressure too high before engine start
+119308	Rail pressure sensor, plausibility: pressure too low before engine start
+119404	Rail pressure sensor, signal: stuck
+119504	Rail pressure sensor 2, plausibility: pressure too high before engine start
+119508	Rail pressure sensor 2, plausibility: pressure too low before engine start
+119604	Rail pressure sensor 2, signal: stuck
+119F01	High fuel pressure 2 at injection enable: pressure too low
+11A001	High fuel pressure, plausibility: pressure too high
+11A002	High fuel pressure, plausibility: pressure too low
+11A030	Low-pressure fuel system, electric fuel pump, adaptation: adaptation value outside valid range
+11A031	Low-pressure fuel system, electric fuel pump: pressure too low
+11A032	fuel low pressure system, electric fuel pump: pressure too low at low tank level
+11A034	Low-pressure fuel system, transfer suction jet pump: oxygen sensor
+11A101	High fuel pressure 2, plausibility: pressure too high
+11A102	High fuel pressure 2, plausibility: pressure too low
+11A401	High fuel pressure at injection enable: pressure too low
+11AA08	High-pressure fuel system, plausibility: pressure drop too high
+11AB03	High-pressure fuel system 2, plausibility: pressure drop too high
+11AC01	High fuel pressure, plausibility, cold start: pressure too high
+11AC02	High fuel pressure, plausibility, cold start: pressure too low
+11AD01	High fuel pressure 2, plausibility, cold start: pressure too high
+11AD02	High fuel pressure 2, plausibility, cold start: pressure too low
+11B010	Fuel pump control (FPC): parameter set missing or assembly mode active
+11B011	Fuel pump control (FPC), internal error: oxygen sensor
+11B012	Fuel pump control (FPC), internal error: temperature threshold 2 exceeded
+11B013	Fuel pump control (FPC), internal error: temperature threshold 3 exceeded
+11B014	Electric fuel pump, control: short circuit
+11B015	Fuel pump control (FPC), after-run: communication with ACSM missing
+11B016	Electric fuel pump, operating range: current too high
+11B017	Electric fuel pump, operating range: current too low
+11B018	Electric fuel pump: blocked
+11B030	Fuel pump control (FPC), signal line: open circuit
+11B031	Fuel pump control (FPC), signal line: overtemperature detected
+11B032	Fuel pump control (FPC), signal line: short circuit to positive
+11B033	Fuel pump control (FPC), signal line: short circuit to ground
+11B209	Low-pressure fuel system, plausibility: delivery rate too low
+11B213	Fuel system, plausibility: pressure too low
+11B214	Fuel system, plausibility, coupling: pressure too low
+11B401	High fuel pressure at or after injection enable (ambient condition set 2. after time delay): pressure too low
+11B501	High fuel pressure after injection enable: pressure too low
+11B701	High fuel pressure 2 at or after injection enable (ambient condition set 2. after time delay): pressure too low
+11B801	High fuel pressure 2 after injection enable: pressure too low
+11C004	Volume control valve, control: open circuit
+11C303	Volume control valve 2, control: open circuit
+11C405	Volume control valve, control, high side: short circuit to positive and ground
+11C406	Volume control valve, control: short circuit from high side to low side
+11C407	Volume control valve, control, low side: short circuit to positive and ground
+11C409	Volume control valve 2, control: short circuit from high side to low side
+11C40B	Volume control valve 2, control, high side: short circuit to positive and ground
+11C40C	Volume control valve 2, control, low side: short circuit to positive and ground
+11CF30	Mixture control: collective fault
+11CF31	Mixture control 2: collective fault
+120208	Boost pressure control, plausibility: pressure too high
+120308	Boost pressure control, plausibility: pressure too low
+120408	Boost pressure control, shutdown: pressure build-up blocked
+120608	Boost pressure control 2, plausibility: pressure too high
+120708	Boost pressure control 2, plausibility: pressure too low
+120908	Boost pressure control 2, shutdown: pressure build-up blocked
+120F12	Exhaust camshaft sensor 2, plausibility: signal implausible
+121001	Boost pressure sensor, electrical: short circuit to positive
+121002	Boost pressure sensor, electrical: short circuit to ground
+121101	Boost pressure sensor 2, electrical: short circuit to positive
+121102	Boost pressure sensor 2, electrical: short circuit to ground
+121201	Boost pressure sensor, plausibility, after-run: pressure too high
+121202	Boost pressure sensor, plausibility, after-run: pressure too low
+121301	Boost pressure sensor 2, plausibility, after-run: pressure too high
+121302	Boost pressure sensor 2, plausibility, after-run: pressure too low
+121521	Boost pressure sensor: collective fault
+121522	Boost pressure sensor 2: collective fault
+121530	Boost pressure, plausibility: pressure too high
+121531	Boost pressure, operating range: pressure too low
+121532	Boost pressure - ambient pressure, comparison: boost pressure too high
+121533	Boost pressure - ambient pressure, comparison: boost pressure too low
+121540	Boost pressure 2, plausibility: pressure too high
+121541	Boost pressure 2, operating range: pressure too low
+121542	Boost pressure 2 - ambient pressure 2, comparison: boost pressure too high
+121543	Boost pressure 2 - ambient pressure 2, comparison: boost pressure too low
+122001	Overrun air recirculation valve, control: short circuit to positive
+122002	Overrun air recirculation valve, control: short circuit to ground
+122004	Overrun air recirculation valve, control: open circuit
+122201	Overrun air recirculation valve, mechanics: suspected overrun air recirculation valve stuck open
+123201	Wastegate, control: suspected fault in wastegate control
+123301	Wastegate 2, control: suspected fault in wastegate control
+123401	Electric wastegate, end stop learning, cold start: malfunction
+123402	Electric wastegate 2, end stop learning, cold start: oxygen sensor
+123411	Electric wastegate, end stop learning: end stop position (wastegate open) not found
+123412	Electric wastegate, end stop learning: end stop position (wastegate closed) not found
+123413	Electric wastegate 2, end stop learning: end stop position (wastegate open) not found
+123414	Electric wastegate 2, end stop learning: end stop position (wastegate closed) not found
+123421	Electric wastegate, end stop learning: start position (wastegate open) not found
+123422	Electric wastegate, end stop learning: start position (wastegate closed) not found
+123423	Electric wastegate 2, end stop learning: start position (wastegate open) not found
+123424	Electric wastegate 2, end stop learning: start position (wastegate closed) not found
+123425	Electric wastegate 2, position sensor, supply voltage, plausibility: voltage too low
+123426	Electric wastegate 2, control: open circuit
+123427	Electric wastegate 2, wastegate flap, cold start: sluggish
+123431	Electric wastegate, end stop learning: stop position (Wastegate open) outside tolerance
+123432	Electric wastegate, end stop learning: stop position (Wastegate closed) outside tolerance
+123433	Electric wastegate, end stop learning: adjustment range outside tolerance
+123434	Electric wastegate 2, end stop learning: stop position (Wastegate open) outside tolerance
+123435	Electric wastegate 2, end stop learning: adjustment range outside tolerance
+123436	Electric wastegate 2, end stop learning: stop position (Wastegate closed) outside tolerance
+123437	Electric wastegate: stuck closed
+123438	Electric wastegate 2: stuck closed
+123511	Electric wastegate, wastegate flap: sluggish
+123512	Electric wastegate, wastegate flap, cold start: sluggish
+123513	Electric wastegate, position sensor, supply voltage, plausibility: voltage too low
+123516	Electric wastegate, control: open circuit
+123518	Electric wastegate 2, wastegate flap: sluggish
+123601	Electric wastegate, control: short circuit
+123602	DME, internal error, electric wastegate: temperature too high
+123603	Electric wastegate 2, control: short circuit
+123607	DME, internal error, electric wastegate 2: temperature too high
+123608	DME, internal error, electric wastegate: SPI communication faulty
+123701	Electric wastegate, position sensor, electrical: short circuit to positive
+123702	Electric wastegate, position sensor, electrical: short circuit to ground
+123703	Electric wastegate 2, position sensor, electrical: short circuit to positive
+123704	Electric wastegate 2, position sensor, electrical: short circuit to ground
+124000	Charge air cooling system, shutoff valve: open circuit
+124001	Charge air cooling system shutoff valve: overtemperature detected
+124002	Charge air cooling system, shutoff valve: short circuit to positive
+124003	Charge air cooling system, shutoff valve: short circuit to ground
+128101	Oxygen sensor before catalytic converter, system check: signal stuck lean
+128201	Oxygen sensor before catalytic converter 2, system check: signal stuck lean
+128301	Oxygen sensor before catalytic converter, system check: signal stuck rich
+128401	Oxygen sensor before catalytic converter 2, system check: signal stuck rich
+128901	Oxygen sensor before catalytic converter, dynamics: slow response
+128A02	Oxygen sensor before catalytic converter 2, dynamics: slow response
+128B01	Oxygen sensor before catalytic converter: false air detected
+128C01	Oxygen sensor before catalytic converter 2: false air detected
+128E01	Oxygen sensor before catalytic converter, electrical: open circuit, Nernst line
+128E08	Oxygen sensor before catalytic converter, electrical: open circuit, calibration line
+128F01	Oxygen sensor before catalytic converter 2, electrical: open circuit, Nernst line
+128F08	Oxygen sensor before catalytic converter 2, electrical: open circuit, calibration line
+129001	Oxygen sensor before catalytic converter, signal lines: short circuit to positive
+129002	Oxygen sensor before catalytic converter, signal lines: short circuit to ground
+129101	Oxygen sensor before catalytic converter 2, signal lines: short circuit to positive
+129102	Oxygen sensor before catalytic converter 2, signal lines: short circuit to ground
+129202	DME, internal error: controller for oxygen sensor before catalytic converter defective
+129302	DME, internal error, oxygen sensor before catalytic converter 2: communication error
+129A32	DME, internal error, oxygen sensor before catalytic converter: oxygen sensor module, signal circuit adaptation values too high or initialisation error
+12A008	Oxygen sensors after catalytic converter, installation: swapped
+12A308	Oxygen sensor after catalytic converter, dynamics, from rich to lean: slow response
+12A408	Oxygen sensor after catalytic converter 2, dynamics, from rich to lean: slow response
+12A701	Oxygen sensor after catalytic converter, electrical: short circuit to positive
+12A801	Oxygen sensor after catalytic converter 2, electrical: short circuit to positive
+12A902	Oxygen sensor after catalytic converter, electrical: short circuit to ground
+12AA02	Oxygen sensor after catalytic converter 2, electrical: short circuit to ground
+12AB04	Oxygen sensor after catalytic converter, electrical: open circuit
+12AC04	Oxygen sensor after catalytic converter 2, electrical: open circuit
+12AD01	Oxygen sensor after catalytic converter: signal stuck lean
+12AF20	Oxygen sensor after catalytic converter: signal stuck rich
+12B011	Oxygen sensor after catalytic converter 2, from rich to lean: delayed response
+12B020	Oxygen sensor after catalytic converter 2: signal stuck rich
+12B021	Oxygen sensor after catalytic converter 2: signal stuck lean
+12B101	Oxygen sensor heater before catalytic converter, control: short circuit to positive
+12B102	Oxygen sensor heater before catalytic converter, control: short circuit to ground
+12B104	Oxygen sensor heater before catalytic converter, control: open circuit
+12B201	Oxygen sensor heater before catalytic converter 2, control: short circuit to positive
+12B202	Oxygen sensor heater before catalytic converter 2, control: short circuit to ground
+12B204	Oxygen sensor heater before catalytic converter 2, control: open circuit
+12B301	Oxygen sensor heater after catalytic converter, control: short circuit to positive
+12B302	Oxygen sensor heater after catalytic converter, control: short circuit to ground
+12B304	Oxygen sensor heater after catalytic converter, control: open circuit
+12B401	Oxygen sensor heater after catalytic converter 2, control: short circuit to positive
+12B402	Oxygen sensor heater after catalytic converter 2, control: short circuit to ground
+12B404	Oxygen sensor heater after catalytic converter 2, control: open circuit
+12B505	Oxygen sensor heater before catalytic converter, function: heating element faulty
+12B506	Oxygen sensor heater before catalytic converter 2, function: heater error
+12B701	Oxygen sensor heater after catalytic converter, function: internal resistance too high
+12B801	Oxygen sensor heater after catalytic converter 2, function: internal resistance too high
+12BB01	Oxygen sensor after catalytic converter, from lean to rich: delayed response
+12BC01	Oxygen sensor after catalytic converter 2, from lean to rich: delayed response
+12BD52	Oxygen sensor before catalytic converter, electrical: signal line open circuit
+12BD54	Oxygen sensor before catalytic converter 2, electrical: open circuit, pump current line
+12BD60	Oxygen sensor before catalytic converter, electrical: open circuit, virtual ground
+12BD61	Oxygen sensor before catalytic converter 2, electrical: open circuit, virtual ground
+12BE08	Oxygen sensor after catalytic converter, dynamics, from lean to rich: slow response
+12BF08	Oxygen sensor after catalytic converter 2, dynamics, from lean to rich: slow response
+130709	VANOS, intake, cold start: position not reached
+13070A	VANOS, exhaust, cold start: position not reached
+13070B	VANOS, intake, cold start: cannot be controlled
+13070C	VANOS, exhaust, cold start: cannot be controlled
+13070D	VANOS solenoid valve intake, control: open circuit
+13070E	VANOS solenoid valve exhaust, control: open circuit
+13070F	VANOS solenoid valve intake, control: short circuit to positive
+130710	VANOS solenoid valve exhaust, control: short circuit to positive
+130711	VANOS solenoid valve intake, control: short circuit to ground
+130712	VANOS solenoid valve exhaust, control: short circuit to ground
+130713	VANOS, intake: control error, position not reached
+130714	VANOS, exhaust: control error, position not reached
+130715	VANOS, intake: control error, camshaft stuck
+130716	VANOS, exhaust: control error, camshaft stuck
+130E11	Intake camshaft sensor, plausibility: signal implausible
+130E12	Intake camshaft sensor 2, plausibility: signal implausible
+130E20	Intake camshaft: angle offset to crankshaft out of tolerance
+130E21	Intake camshaft 2: angle offset to crankshaft out of tolerance
+130F11	Exhaust camshaft sensor, plausibility: signal implausible
+130F20	Exhaust camshaft: angle offset to crankshaft out of tolerance
+130F21	Exhaust camshaft 2: angle offset to crankshaft out of tolerance
+132101	VANOS, exhaust: collective fault
+132102	VANOS 2, exhaust: collective fault
+132201	VANOS, intake: collective fault
+132202	VANOS 2, intake: collective fault
+132301	VANOS: collective fault
+132302	VANOS 2: collective fault
+133010	Valvetronic actuator motor, control: oxygen sensor
+133011	Valvetronic, supply voltage: oxygen sensor
+133012	Valvetronic actuator motor 2, control: oxygen sensor
+133013	Valvetronic 2, supply voltage: oxygen sensor
+133101	Valvetronic relay, control: short circuit to positive
+133102	Valvetronic relay, control: short circuit to ground
+133104	Valvetronic relay, control: open circuit
+133105	DME, internal error, output stage, Valvetronic relay: temperature too high
+133201	Valvetronic actuator motor, control: short circuit to positive
+133202	Valvetronic actuator motor, control: short circuit to ground
+133206	Valvetronic actuator motor, control: shutdown while driving
+133304	DME, internal error, Valvetronic: component protection, system shutdown
+133305	Valvetronic 2: component protection, system shutdown
+133710	Valvetronic, eccentric shaft adaptation: lower end stop reached
+133711	Valvetronic 2, eccentric shaft adaptation: lower end stop reached
+133B04	Valvetronic system: no adjustment possible
+133E10	Valvetronic system: deactivated, adjustment error too frequent
+133E20	Valvetronic system 2: deactivated, adjustment error too frequent
+134A02	Valvetronic actuator motor: overload
+134F01	Valvetronic, adjustment range: relearning outside tolerances
+134F02	Valvetronic, adjustment range: end stop not learned
+134F04	Valvetronic, adjustment range: range check error
+134F08	Valvetronic, adjustment range: range check deviation from initial learning
+134F10	Valvetronic, adjustment range: end stop not learned due to ambient conditions
+135302	Valvetronic actuator motor: component protection, system shutdown
+135401	DME, internal error, Valvetronic: output stage overloaded
+135403	Valvetronic 2: output stage overloaded
+135501	DME, internal error, Valvetronic: overload protection warning threshold exceeded
+135502	Valvetronic actuator motor: overload protection warning threshold exceeded
+135605	Valvetronic 2: overload protection warning threshold exceeded
+135608	Valvetronic system: no movement detected
+135704	Valvetronic system: control deviation warning threshold exceeded
+135705	Valvetronic system: deactivated, control deviation warning threshold exceeded too often
+135706	Valvetronic system: lower end stop learned
+135715	Valvetronic system 2: deactivated, control deviation warning threshold exceeded too often
+135716	Valvetronic system 2: lower end stop learned
+135808	Valvetronic actuator motor, position sensors: short circuit or open circuit
+135908	Valvetronic actuator motor, position sensors: supply voltage faulty
+135A08	Valvetronic actuator motor, position sensors: signal implausible
+135A10	Valvetronic actuator motor, position sensors: eccentric angle incorrect
+135A11	Valvetronic actuator motor 2, position sensors: absolute eccentric angle value incorrect
+135B10	Valvetronic actuator motor, control phase U: open circuit
+135B11	Valvetronic actuator motor, control phase V: open circuit
+135B12	Valvetronic actuator motor, control phase W: open circuit
+135C10	Valvetronic actuator motor, position sensors: fault detected
+135C11	Valvetronic actuator motor, position sensors: signals implausible
+135D01	Valvetronic actuator motor 2, control: short circuit to positive
+135D02	Valvetronic actuator motor 2, control: short circuit to ground
+135D06	Valvetronic actuator motor 2, control: shutdown while driving
+135E01	Valvetronic 2, adjustment range: relearning outside tolerances
+135E02	Valvetronic 2, adjustment range: end stop not learned
+135E04	Valvetronic 2, adjustment range: range check error
+135E08	Valvetronic 2, adjustment range: range check deviation from initial learning
+135E10	Valvetronic 2, adjustment range: end stop not learned due to ambient conditions
+135F02	Valvetronic actuator motor 2: component protection, system shutdown
+136002	Valvetronic actuator motor 2: overload
+136102	Valvetronic actuator motor 2: overload protection warning threshold exceeded
+136204	Valvetronic system 2: no adjustment possible
+136208	Valvetronic system 2: no movement detected
+136304	Valvetronic system 2: control deviation warning threshold exceeded
+136408	Valvetronic actuator motor 2, position sensors: supply voltage malfunction
+136508	Valvetronic actuator motor 2, position sensors: supply voltage missing
+136608	Valvetronic actuator motor 2, position sensors, plausibility: signals implausible relative to each other
+136711	Valvetronic actuator motor 2, control phase U: open circuit
+136712	Valvetronic actuator motor 2, control phase V: open circuit
+136713	Valvetronic actuator motor 2, control phase W: open circuit
+136714	Valvetronic actuator motor 2, position sensors: overflow detected
+136715	Valvetronic actuator motor 2, position sensors, plausibility: fine Hall signals implausible relative to each other
+136805	Valvetronic relay, control: open circuit
+136806	DME, internal error, output stage, Valvetronic relay: temperature too high
+136807	Valvetronic relay, control: short circuit to positive
+136808	Valvetronic relay, control: short circuit to ground
+138101	Exhaust flap, control: short circuit to positive
+138102	Exhaust flap, control: short circuit to ground
+138104	Exhaust flap, control: open circuit
+138201	Radiator shutter, upper, supply voltage, self-diagnosis: oxygen sensor
+138301	Radiator shutter, upper, self-diagnosis: overtemperature detected
+138401	Radiator shutter, upper, self-diagnosis: electrical fault
+138501	Radiator shutter, upper: lower end stop not detected
+138601	Radiator shutter, upper: upper end stop not detected
+138701	Radiator shutter, upper: upper end stop detected too early
+138901	Radiator shutter, lower, control: short circuit to positive
+138902	Radiator shutter, lower, control: short circuit to ground
+138904	Radiator shutter, lower, control: open circuit
+138A01	Exhaust flap 2, control: short circuit to positive
+138A02	Exhaust flap 2, control: short circuit to ground
+138A04	Exhaust flap 2, control: open circuit
+138A11	Exhaust flap, plausibility: adjustment time implausible
+138A15	Electric exhaust flap: oxygen sensor
+138B01	Radiator shutter, lower, control: short circuit to positive
+138B02	Radiator shutter, lower, control: short circuit to ground
+138B04	Radiator shutter, lower, control: open circuit
+139001	Oxygen sensor after catalytic converter, from rich to lean: delayed response
+140001	Misfire, several cylinders: injection is switched off
+140002	Misfire, several cylinders: emissions-damaging after starting
+140004	Misfire, several cylinders: emissions-damaging
+140010	Misfire, several cylinders: detected
+140101	Misfire, cylinder 1: injection is switched off
+140102	Misfire, cylinder 1: emissions-damaging after starting
+140104	Misfire, cylinder 1: emissions-damaging
+140110	Misfire, cylinder 1: detected
+140201	Misfire, cylinder 2: injection is switched off
+140202	Misfire, cylinder 2: emissions-damaging after starting
+140204	Misfire, cylinder 2: emissions-damaging
+140210	Misfire, cylinder 2: detected
+140301	Misfire, cylinder 3: injection is switched off
+140302	Misfire, cylinder 3: emissions-damaging after starting
+140304	Misfire, cylinder 3: emissions-damaging
+140310	Misfire, cylinder 3: detected
+140401	Misfire, cylinder 4: injection is switched off
+140402	Misfire, cylinder 4: emissions-damaging after starting
+140404	Misfire, cylinder 4: emissions-damaging
+140410	Misfire, cylinder 4: detected
+140501	Misfire, cylinder 5: injection is switched off
+140502	Misfire, cylinder 5: emissions-damaging after starting
+140504	Misfire, cylinder 5: emissions-damaging
+140510	Misfire, cylinder 5: detected
+140601	Misfire, cylinder 6: injection is switched off
+140602	Misfire, cylinder 6: emissions-damaging after starting
+140604	Misfire, cylinder 6: emissions-damaging
+140610	Misfire, cylinder 6: detected
+140701	Misfire, cylinder 7: injection is switched off
+140702	Misfire, cylinder 7: emissions-damaging after starting
+140704	Misfire, cylinder 7: emissions-damaging
+140710	Misfire, cylinder 7: detected
+140801	Misfire, cylinder 8: injection is switched off
+140802	Misfire, cylinder 8: emissions-damaging after starting
+140804	Misfire, cylinder 8: emissions-damaging
+140810	Misfire, cylinder 8: detected
+144010	Ignition, cylinder 4: burn duration out of tolerance
+144011	Ignition, cylinder 8: burn duration out of tolerance
+144012	Ignition, cylinder 3: burn duration out of tolerance
+144013	Ignition, cylinder 6: burn duration out of tolerance
+144014	Ignition, cylinder 7: burn duration out of tolerance
+144015	Ignition, cylinder 4: burn duration too short
+144016	Ignition, cylinder 8: burn duration too short
+144017	Ignition, cylinder 3: burn duration too short
+144018	Ignition, cylinder 6: burn duration too short
+144019	Ignition, cylinder 7: burn duration too short
+14401A	Super knock cylinder 4: injection shutdown
+14401B	Super knock cylinder 8: injection shutoff
+14401C	Super knock cylinder 3: injection shutdown
+14401D	Super knock cylinder 6: injection shutoff
+14401E	Super knock cylinder 7: injection shutoff
+14401F	Super knock cylinder 4: permanent injection shutdown
+144020	Super knock cylinder 8: permanent injection shutdown
+144021	Super knock cylinder 3: permanent injection shutdown
+144022	Super knock cylinder 6: permanent injection shutdown
+144023	Super knock cylinder 7: permanent injection shutdown
+144024	Cylinder-selective mixture monitoring via rough running, cylinder 4: mixture too rich
+144025	Cylinder-selective mixture monitoring via rough running, cylinder 8: mixture too rich
+144026	Cylinder-selective mixture monitoring via rough running, cylinder 3: mixture too rich
+144027	Cylinder-selective mixture monitoring via rough running, cylinder 6: mixture too rich
+144028	Cylinder-selective mixture monitoring via rough running, cylinder 2: mixture too rich
+144029	Cylinder-selective mixture monitoring via rough running, cylinder 7: mixture too rich
+14402A	Cylinder-selective mixture monitoring via rough running, cylinder 4: mixture too lean
+14402B	Cylinder-selective mixture monitoring via rough running, cylinder 8: mixture too lean
+14402C	Cylinder-selective mixture monitoring via rough running, cylinder 3: mixture too lean
+14402D	Cylinder-selective mixture monitoring via rough running, cylinder 6: mixture too lean
+14402E	Cylinder-selective mixture monitoring via rough running, cylinder 2: mixture too lean
+14402F	Cylinder-selective mixture monitoring via rough running, cylinder 7: mixture too lean
+14403A	Injector cylinder 4, control: short circuit from high side to low side
+14403B	Injector cylinder 8, control: short circuit from high side to low side
+14403C	Injector cylinder 3, control: short circuit from high side to low side
+14403D	Injector cylinder 6, control: short circuit from high side to low side
+14403E	Injector cylinder 7, control: short circuit from high side to low side
+14404E	Injector cylinder 4, control: open circuit
+14404F	Injector cylinder 8, control: open circuit
+144050	Injector cylinder 3, control: open circuit
+144051	Injector cylinder 6, control: open circuit
+144052	Injector cylinder 7, control: open circuit
+150102	Ignition, cylinder 1: burn duration too short
+150202	Ignition, cylinder 2: burn duration too short
+150302	Ignition, cylinder 3: burn duration too short
+150402	Ignition, cylinder 4: burn duration too short
+150502	Ignition, cylinder 5: burn duration too short
+150C11	Ignition, cylinder 1: burn duration out of tolerance
+150C12	Ignition, cylinder 2: burn duration out of tolerance
+150C13	Ignition, cylinder 3: burn duration out of tolerance
+150C14	Ignition, cylinder 4: burn duration out of tolerance
+150C15	Ignition, cylinder 5: burn duration out of tolerance
+150C3F	Ignition, cylinder 1: contact fault between spark plug and ignition coil
+150C40	Ignition, cylinder 3: contact fault between spark plug and ignition coil
+150C41	Ignition, cylinder 5: contact fault between spark plug and ignition coil
+150C42	Ignition, cylinder 4: contact fault between spark plug and ignition coil
+150C43	Ignition, cylinder 8: contact fault between spark plug and ignition coil
+150C44	Ignition, cylinder 6: contact fault between spark plug and ignition coil
+150C45	Ignition, cylinder 2: contact fault between spark plug and ignition coil
+150C46	Ignition, cylinder 7: contact fault between spark plug and ignition coil
+151001	Ignition timing adjustment at idle, cold start: ignition angle too early
+151101	Ignition timing adjustment at part load, cold start: ignition angle too early
+151201	Ignition timing adjustment 2 at idle, cold start: ignition angle too early
+151301	Ignition timing adjustment 2 at part load, cold start: ignition angle too early
+152001	Ignition and injector relay, ignition supply voltage: short circuit to positive
+152007	Ignition and injector relay, ignition supply voltage: short circuit to ground
+152008	Ignition circuit, supply voltage: bank failure or engine failure
+152010	Ignition circuit, supply voltage: bank 2 failure or engine failure
+152021	Ignition and injector relay, ignition supply voltage 2: short circuit to positive
+152022	Ignition and injector relay, ignition supply voltage 2: short circuit to ground
+152108	Super knock cylinder 1: injection shutdown
+152118	Super knock cylinder 1: permanent injection shutdown
+152208	Super knock cylinder 2: injection shutdown
+152218	Super knock cylinder 2: permanent injection shutdown
+152308	Super knock cylinder 3: injection shutdown
+152318	Super knock cylinder 3: permanent injection shutdown
+152408	Super knock cylinder 4: injection shutdown
+152418	Super knock cylinder 4: permanent injection shutdown
+152508	Super knock cylinder 5: injection shutdown
+152518	Super knock cylinder 5: permanent injection shutdown
+152608	Super knock cylinder 6: injection shutdown
+152618	Super knock cylinder 6: permanent injection shutdown
+152D08	Super knock: injection shutdown
+160001	Crankshaft sensor, signal: missing
+160020	Crankshaft sensor, signal: implausible
+160021	Crankshaft sensor: general loss of synchronisation
+160501	Crankcase breather heater, control: short circuit to positive
+160502	Crankcase breather heater, control: short circuit to ground
+160504	Crankcase breather heater, control: open circuit
+160510	Crankshaft sensor, plausibility: direction of rotation implausible
+164020	Intake camshaft sensor, electrical: short circuit to positive
+164021	Intake camshaft sensor, electrical: short circuit to ground
+164022	Intake camshaft sensor 2, electrical: short circuit to positive
+164023	Intake camshaft sensor 2, electrical: short circuit to ground
+164030	Exhaust camshaft sensor, electrical: short circuit to positive
+164031	Exhaust camshaft sensor, electrical: short circuit to ground
+164032	Exhaust camshaft sensor 2, electrical: short circuit to positive
+164033	Exhaust camshaft sensor 2, electrical: short circuit to ground
+164040	Intake camshaft: incorrectly fitted
+164041	Exhaust camshaft: incorrectly fitted
+168001	Knock sensor 1, signal: engine noise above limit
+168002	Knock sensor 1, signal: engine noise below limit or open circuit
+168101	Knock sensor 2, signal: engine noise above limit
+168102	Knock sensor 2, signal: engine noise below limit or open circuit
+168201	Knock sensor 3, signal: engine noise above limit
+168202	Knock sensor 3, signal: engine noise below limit
+168301	Knock sensor 4, signal: engine noise above limit
+168302	Knock sensor 4, signal: engine noise below limit
+168A20	Knock control: system error
+168A21	Knock control 2: system error
+168A30	Knock sensor, electrical: signal input A, short circuit to positive
+168A31	Knock sensor, electrical: signal input A, short circuit to ground
+168A40	Knock sensor, electrical: signal input B, short circuit to positive
+168A41	Knock sensor, electrical: signal input B, short circuit to ground
+168A50	Knock sensor 2, electrical: signal input A, short circuit to positive
+168A51	Knock sensor 2, electrical: signal input A, short circuit to ground
+168A60	Knock sensor 2, electrical: signal input B, short circuit to positive
+168A61	Knock sensor 2, electrical: signal input B, short circuit to ground
+168A90	Knock sensor 3, electrical: signal input A, short circuit to positive
+168A91	Knock sensor 3, electrical: signal input A, short circuit to ground
+168B10	Knock sensor 3, electrical: signal input B, short circuit to positive
+168B11	Knock sensor 3, electrical: signal input B, short circuit to ground
+168B20	Knock sensor 4, electrical: signal input A, short circuit to positive
+168B21	Knock sensor 4, electrical: signal input A, short circuit to ground
+168B30	Knock sensor 4, electrical: signal input B, short circuit to positive
+168B31	Knock sensor 4, electrical: signal input B, short circuit to ground
+180001	Catalytic converter: efficiency below limit
+180101	Catalytic converter 2: efficiency below limit
+180110	catalyst plausibility: exhaust back pressure is too high
+180111	Catalytic converter 2, plausibility: exhaust back pressure too high
+190302	Tank vent and purge air system, very small leak: leak larger than 0.5 mm
+190F08	Tank vent system: malfunction
+191001	Tank vent valve, control: short circuit to positive
+191002	Tank vent valve, control: short circuit to ground
+191004	Tank vent valve, control: open circuit
+191401	Tank vent valve 2, control: short circuit to positive
+191402	Tank vent valve 2, control: short circuit to ground
+191404	Tank vent valve 2, control: open circuit
+191C02	Tank vent system, 2. injection point: malfunction
+191E08	Tank vent system 2: malfunction
+193001	Fuel level sender, left, electrical: short circuit to positive
+193002	Fuel level sensor, left, signal: short circuit to ground
+193008	Fuel level sensor, left, signal: CAN value implausible
+193208	Fuel level, plausibility: deviation between consumption and fill level change
+193221	tank level sensor: deviation between consumption and level change
+193A20	Fuel level, collective fault: signal and electrical
+194001	Fuel tank leak module, temperature sensor, electrical: voltage too low
+194002	Fuel tank leak module, temperature sensor, electrical: voltage too high
+194004	Fuel tank leak module, temperature, plausibility, cold start: temperature implausible
+194101	Fuel tank leak module, temperature sensor, signal change: too fast
+194201	Fuel tank leak module, timer: oxygen sensor
+194401	Fuel tank leak module, communication: faulty
+194501	Fuel tank leak module, communication: malfunction
+194601	Fuel tank leak module, electrical: short circuit to positive
+194602	Fuel tank leak module, electrical: short circuit to ground
+194604	Fuel tank leak module, electrical: open circuit
+194701	Fuel tank leak module, pressure switch: stuck
+194801	Fuel tank leak module, pressure switch, electrical: short circuit to positive
+194802	Fuel tank leak module, pressure switch, electrical: short circuit to ground
+194804	Fuel tank leak module, pressure switch, electrical: open circuit
+195001	Differential pressure sensor, tank vent valve, electrical: short circuit to positive
+195002	Differential pressure sensor, tank vent valve, electrical: short circuit to ground
+195013	Differential pressure sensor, tank vent valve, operating range: absolute pressure too low
+195014	Differential pressure sensor, tank vent valve, signal: stuck
+1A2001	Electric fan, control: short circuit to positive
+1A2002	Electric fan, control: short circuit to ground
+1A2004	Electric fan, control: open circuit
+1A2005	Electric fan: communication error
+1A2009	Electric fan, control: oxygen sensor
+1A200B	Check Control message: engine fan defective, stop the vehicle immediately
+1A200C	Electric fan fuse relay, control: oxygen sensor
+1A200D	Electric fan, self-diagnosis stage 1: minor fan fault
+1A200E	Electric fan, self-diagnosis stage 2: fan fault with potential risk to fan
+1A200F	Electric fan, self-diagnosis stage 3: fan fault with restricted engine function
+1A2010	Electric fan, self-diagnosis stage 4: severe fan fault
+1A2011	Electric fan, self-diagnosis stage 5: standstill 1
+1A2012	Electric fan, self-diagnosis stage 6: standstill 2
+1A2013	Electric fan: type implausible
+1A2014	Electric fan, self-diagnosis stage 1: minor fan fault
+1A2015	Electric fan, self-diagnosis stage 2: fan fault with potential risk to fan
+1A2016	Electric fan, self-diagnosis stage 3: fan fault with restricted engine function
+1A2017	Electric fan, self-diagnosis stage 4: severe fan fault
+1A2205	Electric fan: oxygen sensor
+1A2206	Electric fan, current sensor: short circuit to positive
+1A2207	Electric fan, current sensor: short circuit to ground
+1A2208	Electric fan, current sensor [operating range]: current too high
+1A2209	Electric fan, current sensor [operating range]: current too low
+1A220A	Electric fan, current sensor: collective fault
+1A220B	Electric fan, temperature sensor: short circuit to positive
+1A220C	Electric fan, temperature sensor: short circuit to ground
+1A220D	Electric fan, temperature sensor [operating range]: temperature too high
+1A220E	Electric fan, temperature sensor [operating range]: temperature too low
+1A2601	Electric fan fuse relay, control: short circuit to positive
+1A2602	Electric fan fuse relay, control: short circuit to ground
+1A2604	Electric fan fuse relay, control: open circuit
+1A2805	Electric fan, self-diagnosis: serious internal fault
+1A2806	Electric fan, self-diagnosis: minor internal fault
+1A4000	Electric fan, self-diagnosis: bridge driver disturbed
+1A4001	Electric fan, self-diagnosis: bridge driver, phase short circuit
+1A4002	Electric fan, communication: faulty
+1A4003	Electric fan: no ground connection at 48 V
+1A4004	Electric fan, self-diagnosis: overcurrent detected
+1A4005	Electric fan, self-diagnosis: current implausible
+1A4006	Electric fan, self-diagnosis: switched off because of overcurrent
+1A4007	Electric fan, self-diagnosis: operating mode implausible
+1A4008	Electric fan, self-diagnosis: META data implausible
+1A4009	Electric fan, relay, control: collective fault
+1A400A	Electric fan, self-diagnosis: sluggish
+1A400B	Electric fan: switched off
+1A400C	Electric fan, plausibility: temperature too high
+1A400D	Electric fan, self-diagnosis: temperature too high
+1A400E	Electric fan, self-diagnosis: voltage implausible
+1A400F	Electric fan, self-diagnosis: wrong fan installed
+1A4010	Electric fan, self-diagnosis: blocked
+1B0808	Vehicle speed, plausibility: speed signal implausible
+1B0A20	Rough road detection: wheel speed too high
+1B0A21	Rough road detection: no wheel speed signal received
+1B0A40	Vehicle speed, plausibility: speed too high
+1B0A60	Vehicle speed, plausibility: minimum speed below last implausible
+1B0A61	Vehicle speed, plausibility: minimum speed during overrun implausible
+1B0A62	Vehicle speed, plausibility: speed signal implausible
+1B0A64	Vehicle speed, wheel speed sensor rear left, signal change: implausible
+1B0A65	Vehicle speed, wheel speed sensor front left, signal change: implausible
+1B0A66	Vehicle speed, wheel speed sensor rear right, signal change: implausible
+1B0A67	Vehicle speed, wheel speed sensor front right, signal change: implausible
+1B2001	EWS tamper protection: engine running blocked by EWS
+1B2002	EWS tamper protection: no start value programmed
+1B2008	EWS tamper protection: response implausible
+1B2101	EWS-DME interface: hardware error
+1B2102	EWS-DME interface: frame error
+1B2104	EWS-DME interface: timeout
+1B2109	EWS-DME interface: CAS interface reception error
+1B2201	DME, internal error, EWS data: no storage option available
+1B2202	DME, internal error, EWS data: fault enable code storage
+1B2208	DME, internal error, EWS data: checksum error
+1B2209	DME, internal error, EWS data: secret key write error
+1B2301	EWS-DME message: missing
+1B2302	EWS-DME message faulty: frame error
+1B2304	EWS-DME message faulty: timeout
+1B2305	FlexRay, message (DSC stabilisation status 2, 47.1.2): missing
+1B2904	Function enabling, speed limitation: code invalid
+1B5101	Terminal 15_3, line from CAS, electrical: short circuit to positive
+1B5102	Terminal 15_3, line from CAS, electrical: short circuit to ground
+1B5202	Terminal 15N_1, supply switched by CAS, electrical: short circuit to ground
+1B6008	Brake light switch, plausibility: signal implausible
+1B8309	LIN, Communication (electric drive coolant pump): missing
+1B830A	LIN, communication (charge air coolant pump): missing
+1B9508	Engine off time, plausibility: time too short relative to engine coolant cool-down
+1B9608	Engine off time, plausibility: time too long relative to engine coolant cool-down
+1B9701	Engine off time, time counter instrument cluster - time counter DME, comparison: instrument cluster time counter value too high with engine running
+1B9702	Engine off time, time counter instrument cluster - time counter DME, comparison: instrument cluster time counter value too low with engine running
+1B9804	Engine off time, signal: missing
+1B9A01	Engine off time, time counter instrument cluster - time counter DME, comparison: instrument cluster time counter value too high during after-run
+1B9A02	Engine off time, time counter instrument cluster - time counter DME, comparison: instrument cluster time counter value too low during after-run
+1B9B01	Engine off time: collective fault
+1BC004	Neutral gear sensor, adaptation: not learned (MSA deactivated)
+1BC101	Neutral gear sensor, plausibility: signal implausible
+1BC115	Gear sensor, electrical: short circuit to positive
+1BC116	Gear sensor, electrical: short circuit to ground
+1BC117	Gear sensor, plausibility, position implausible
+1BC118	Gear sensor, learned values: implausible or saving failed
+1BC119	Gear sensor: shift lever position invalid
+1BC11A	Gear sensor, communication: status information faulty
+1BC11B	Gear sensor, plausibility: temperature too high
+1BC11C	Gear sensor, communication: missing
+1BC11D	Gear sensor, plausibility: loose contact detected
+1BC11E	Gear sensor, communication, fast channel: faulty
+1BC11F	Gear sensor, communication, slow channel: faulty
+1BD401	Wheel speed sensor rear left, electrical: short circuit to positive
+1BD402	Wheel speed sensor rear left, electrical: short circuit to ground
+1BD404	Wheel speed sensor rear left, electrical: open circuit
+1BD408	Vehicle speed, wheel speed sensor rear left, electrical: malfunction
+1BD501	Wheel speed sensor front left, electrical: short circuit to positive
+1BD502	Wheel speed sensor front left, electrical: short circuit to ground
+1BD504	Wheel speed sensor front left, electrical: open circuit
+1BD508	Vehicle speed, wheel speed sensor front left, electrical: malfunction
+1BD601	Wheel speed sensor rear right, electrical: short circuit to positive
+1BD602	Wheel speed sensor rear right, electrical: short circuit to ground
+1BD604	Wheel speed sensor rear right, electrical: open circuit
+1BD608	Vehicle speed, wheel speed sensor rear right, electrical: malfunction
+1BD701	Wheel speed sensor front right, electrical: short circuit to positive
+1BD702	Wheel speed sensor front right, electrical: short circuit to ground
+1BD704	Wheel speed sensor front right, electrical: open circuit
+1BD708	Vehicle speed, wheel speed sensor front right, electrical: malfunction
+1C0001	Engine oil pressure control, plausibility: pressure fluctuations
+1C0101	Engine oil pressure control, plausibility, static: pressure too high
+1C0102	Engine oil pressure control, plausibility, static: pressure too low
+1C0201	Engine oil pressure control valve, control: short circuit to positive
+1C0202	Engine oil pressure control valve, control: short circuit to ground
+1C0204	Engine oil pressure control valve, control: open circuit
+1C0301	Engine oil pressure control valve: stuck in fully energised position (minimum oil pressure)
+1C0302	Engine oil pressure control valve: stuck in de-energised position (maximum oil pressure)
+1C0401	Engine oil pressure control: unstable
+1C2001	Engine oil pump: pressure too high
+1C2002	Engine oil pump: pressure too low
+1C3001	Engine oil pressure sensor, electrical: short circuit to positive
+1C3002	Engine oil pressure sensor, electrical: short circuit to ground
+1C3005	Engine oil pressure sensor: diaphragm torn
+1C3101	Engine oil pressure sensor, plausibility: pressure too high before engine start
+1C3102	Engine oil pressure sensor, plausibility: pressure too low before engine start
+1C4002	Engine oil level: too low
+1C4110	Oil condition sensor: malfunction
+1C4119	Engine oil temperature sensor, electrical: malfunction
+1D2008	Map-controlled thermostat: stuck open
+1D2009	Map-controlled thermostat: stuck closed
+1D2401	Map-controlled thermostat, control: short circuit to positive
+1D2402	Map-controlled thermostat, control: short circuit to ground
+1D2404	Map-controlled thermostat, control: open circuit
+1D2405	DME, internal error, driver, map-controlled thermostat: temperature too high
+1D3001	Clutch, plausibility: transmittable torque too low, clutch slightly damaged
+1D3101	Clutch, plausibility: transmittable torque too low, clutch damaged
+1D3201	Clutch, plausibility: transmittable torque too low, clutch severely damaged
+1D3211	Clutch temperature: warning threshold 1 exceeded without damage
+1D3212	Clutch temperature: warning threshold 2 exceeded without damage
+1D3650	Rear axle differential, plausibility: transmission ratio implausible
+1D3702	Power management: emergency recharging aborted
+1D3810	Clutch switch: positions to each other implausible
+1D3A01	EGS, signal monitoring (drivetrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
+1D3C01	EGS, signal monitoring (transmission shift active status, Status_Schaltung_Aktiv_Getriebe): signal loss or invalid signal content
+1E0001	Idle speed control: speed too high
+1E0002	Idle speed control: speed too low
+1E0101	Idle speed control, cold start: speed too high
+1E0102	Idle speed control, cold start: speed too low
+1E0308	Idle speed control, plausibility, cold start: speed implausible
+1E5201	Speed limitation with vehicle stationary: idle speed too high for too long
+1E5301	Tamper protection: engine power too high
+1E5A20	Engine torque limitation: maximum target torque permanently exceeded
+1F0202	DME: internal error [LIN controller, faulty]
+1F050E	Valvetronic 2, supply voltage: short circuit to ground
+1F050F	Valvetronic 2, supply voltage: open circuit
+1F0511	DME main relay control: Short circuit to ground
+1F0514	Valvetronic, supply voltage: short circuit to ground
+1F0515	Valvetronic, supply voltage: open circuit
+1F0516	DME, internal error, safety function: A/D converter idle test pulse check
+1F0517	DME, internal error, safety function: A/D converter test voltage check
+1F0519	DME, internal error, safety function: signal plausibility check, accelerator pedal module or pedal position sensor
+1F051A	DME main relay: supply not switched off
+1F051B	DME, internal error: reset error
+1F0520	DME, internal error, safety function: speed sensor
+1F0523	DME, internal error, safety function: injection quantity limitation level 2
+1F0528	DME, internal error, safety function: variant coding
+1F0535	DME, internal error, master/slave monitoring, safety function: FlexRay communication
+1F0536	DME, internal error, master/slave monitoring, safety function: master identification
+1F0537	DME, internal error, master/slave monitoring, safety function: injection shutoff request from master
+1F053C	DME, safety function: safety shutdown of drive
+1F0541	DME, internal error, extended transmit signal monitoring: actual engine torque implausible
+1F0542	DME, internal error: maximum number of learning processes reached
+1F0543	DME, internal error: master/slave adjustment faulty
+1F0544	DME, internal error: maximum number of relearning processes reached
+1F0545	DME, internal error: master/slave assignment wrong
+1F0546	DME, internal error: coding implausible
+1F0547	DME, internal error: software faulty
+1F054C	DME, safety function: safety shutdown, drive overspeed
+1F054F	DME, safety function: factory dynamometer mode active
+1F0904	DME, internal error, Valvetronic control: oxygen sensor
+1F0905	DME, internal error, Valvetronic: current implausible
+1F0906	DME, internal error, Valvetronic: voltage outside valid range
+1F1409	DME, internal error, safety function: wheel speed implausible
+1F140A	DME, safety function: safety shutdown of drive near standstill
+1F1607	DME, thermal overload protection: temperature threshold 1 exceeded
+1F1609	DME, thermal overload protection: temperature threshold 2 exceeded
+1F160A	DME, thermal overload protection: temperature threshold 3 exceeded
+1F160B	DME, thermal overload protection: temperature threshold 4 exceeded
+1F160C	DME, thermal overload protection: temperature threshold 5 exceeded
+1F160D	DME, thermal overload protection: temperature threshold 6 exceeded
+1F160E	DME, thermal overload protection: temperature threshold 7 exceeded
+1F160F	DME, thermal overload protection: temperature threshold 8 exceeded
+1F1A60	DME, internal error: monitoring module error
+1F1A80	DME, internal error, watchdog output: oxygen sensor
+1F1A81	DME, internal error, watchdog output: faulty question/answer communication
+1F1A82	DME, internal error, watchdog output: overvoltage detection
+1F1A93	Monitoring of 5 V sensor supply: voltage too high
+1F1A94	Monitoring of 5 V sensor supply: short circuit to ground
+1F1A95	Monitoring of 5 V sensor supply: voltage too low
+1F1A96	Monitoring of 5 V sensor supply 2: voltage too high
+1F1A97	Monitoring of 5 V sensor supply 2: short circuit to ground
+1F1A98	Monitoring of 5 V sensor supply 2: voltage too low
+1F1A99	Monitoring of 5 V sensor supply 3: voltage too high
+1F1A9A	Monitoring of 5 V sensor supply 3: short circuit to ground
+1F1A9B	Monitoring of 5 V sensor supply 3: voltage too low
+1F1B54	Vehicle electrical system, power supply: malfunction (message from EME)
+1F1B55	Vehicle system voltage: voltage too low (fault in high-voltage system)
+1F2102	Function enabling, power increase: did not occur
+1F2104	DME, wrong data record: CAN Timeout
+1F2108	DME, wrong data record: variant monitoring
+1F2112	Function enabling, power increase 2: did not occur
+1F2505	DME, coding: wrong variant detected
+1F2801	DME, software: program invalid
+1F2802	DME, software: data invalid
+1F2C04	DME slave, wrong data record: CAN Timeout
+1F2C08	DME slave, wrong data record: variant monitoring
+1F2C10	DME, internal error, configuration data: checksum error
+1F2C11	DME, internal error, microprocessor: core not activated
+1F4005	Power management: emergency start relay permanently closed
+1F4006	Power management: emergency start relay permanently open
+1F4A01	Ignition and injector relay, control: short circuit to positive
+1F4A02	Ignition and injector relay, control: short circuit to ground
+1F4A10	Ignition and injector relay, control: open circuit
+1F4A11	DME, internal error, output stage, relay for ignition and injectors: temperature too high
+1F5001	DME, internal error, interior temperature sensor, electrical: short circuit to positive
+1F5002	DME, internal error, interior temperature sensor, electrical: short circuit to ground
+1F5020	DME, internal error, interior temperature sensor: value too high
+1F5021	DME, internal error, interior temperature sensor: value too low
+1F5022	DME, internal error, interior temperature sensor, self-diagnosis: oxygen sensor
+1F5101	DME, internal error, interior temperature sensor: overtemperature
+1FB001	Check Control message: battery OK
+1FB101	Check Control message: Charge battery
+1FB201	Check Control message: Engine too hot! Drive moderately
+1FB301	Check Control message: Engine overheated! Stop carefully
+1FB401	Check Control message: Drive moderately
+1FB501	Check Control message: Top up engine oil
+1FB601	Check Control message: Auto start/stop deactivated!
+1FB701	Check Control message: Auto start/stop failed!
+1FB801	Check Control message: Engine oil pressure! Stop carefully
+1FB901	Check Control message: Engine speed! Shift down
+1FBB01	Check Control message: Fan defective!
+1FBC01	Check Control message: transport mode active
+1FBD02	Check Control message (ID 49): drivetrain. Have it checked soon
+1FBD05	Check Control message (ID 807): disconnect the charging cable
+1FBD06	Check Control message (ID 808): check the charging cable
+1FBE02	Check Control message (ID 882): Secure vehicle against rolling away
+1FBE03	Check Control message (ID 400): engine oil level too high
+1FBE04	Check Control message: Fan defective!
+1FBE05	Check Control message: Fan defective!
+1FBE06	Check Control message (ID 908): fuel tank empty. Reduced power
+200D03	DME, safety function: bus signal engine speed implausible
+200D04	DME, internal error, transmit signal monitoring: accelerator pedal implausible
+200D05	DME, safety function: bus signal permissible engine speed implausible
+200D06	DME, safety function: bus signal actual gear implausible
+200D07	DME, safety function: bus signal target gear implausible
+200D09	DME, safety function: bus signal direction requested by driver implausible
+200D0A	DME, safety function: bus signal status feedback to driver assistance system implausible
+200D0B	DME, safety function: bus signal drivetrain engagement status implausible
+200D0C	DME, safety function: bus signal speed reduction implausible
+200D0D	DME, safety function: bus signal clutch status implausible
+201004	CBS client: substitute value output
+201020	FlexRay Hardware: defective
+201101	DME, tamper protection: program or data tampering detected
+201201	DME slave, tamper protection: program or data tampering detected
+20A002	Map-controlled coolant pump, control: open circuit
+20A003	DME, internal error, output stage, map-controlled coolant pump: overtemperature detected
+20A004	Map-controlled coolant pump, control: short circuit to positive
+20A005	Map-controlled coolant pump, control: short circuit to ground
+20A101	Charge air cooling system: coolant pump shutdown due to overtemperature
+20A104	Charge air cooling system: coolant pump shutdown due to blockage
+20A105	Charge air coolant pump, control: open circuit
+20A106	DME, internal error, driver, charge air coolant pump: temperature too high
+20A107	Charge air coolant pump, control: short circuit to ground
+20A109	Charge air coolant pump, control: short circuit to positive
+20A10B	Charge air cooling system: coolant pump speed too low
+20A10C	Charge air cooling system: coolant pump speed limited because of overtemperature
+20A10D	Charge air cooling system: coolant pump speed limited because of overcurrent
+20A201	Charge air cooling system, reduced power operation: coolant loss through coolant pump detected
+20A203	Charge air cooling system: signal implausible
+20A501	Turbocharger coolant pump, control: short circuit to positive
+20A502	Turbocharger coolant pump, control: short circuit to ground
+20A503	Turbocharger coolant pump: signal implausible
+20A504	Turbocharger coolant pump, control: open circuit
+20A506	DME, internal error, driver, turbocharger coolant pump: temperature too high
+20A507	Engine cooling system: turbocharger coolant pump switched off because of overtemperature
+20A508	Engine cooling system: turbocharger coolant pump switched off because it is blocked
+20A509	Engine cooling system: turbocharger coolant pump speed too low
+20A50A	Engine cooling system: loss of coolant detected by turbocharger coolant pump
+20A50B	Engine cooling system: turbocharger coolant pump speed limited because of overtemperature
+20A50C	Engine cooling system: turbocharger coolant pump speed limited because of overcurrent
+20A703	engine cooling system: component protection Temporary engine power reduction
+20AD13	Main water pump: flap position faulty
+20BA20	Clutch switch, signal: signal missing
+20E120	Crankcase ventilation, vent hose: not connected/defective
+20F000	Main water pump shutoff valve, control: open circuit
+20F001	DME, internal error, driver, main water pump: temperature too high
+20F002	Main water pump shutoff valve, control: short circuit to positive
+20F003	Main water pump shutoff valve, control: short circuit to ground
+20F200	Heat management module: actuator sluggish
+20F201	Heat management module: closed stop outside tolerance
+20F202	Heat management module: open stop outside tolerance
+20F203	Heat management module: adjustment range outside tolerance
+20F204	Heat management module: positive control deviation, target position not reached
+20F205	Heat management module: negative control deviation, target position not reached
+20F206	DME, internal error, driver, heat management module: open circuit
+20F207	DME, internal error, driver, heat management module: overvoltage detected
+20F208	DME, internal error, driver, heat management module: overtemperature detected
+20F209	DME, internal error, driver, heat management module, output 1: short circuit to positive
+20F20A	DME, internal error, driver, heat management module, output 2: short circuit to positive
+20F20B	DME, internal error, driver, heat management module, output 1: short circuit to ground
+20F20C	DME, internal error, driver, heat management module, output 2: short circuit to ground
+20F20D	DME, internal error, driver, heat management module: overcurrent detected
+20F20E	DME, internal error, driver, heat management module: undervoltage detected
+20F20F	Heat management module: stuck closed
+20F210	Heat management module: stuck open
+20F211	Heat management module, initialisation: closed stop outside tolerance
+20F212	Heat management module, initialisation: open stop outside tolerance
+20F213	Heat management module, operating range: temperature too high
+20F214	Heat management module, operating range: temperature too low
+20F215	Heat management module: closed stop implausible compared with last learned value
+20F216	Heat management module: open stop implausible compared with last learned value
+20F217	Heat management module: short circuit to positive
+20F218	Heat management module: short circuit to ground
+20F219	DME, internal error, driver, heat management module: short circuit
+20F21A	Heat management module, communication error: signal missing
+20F21B	Heat management module, communication error: data invalid
+20F21C	Heat management module, communication error: data implausible
+20F21D	Heat management module, plausibility: coolant temperature too low
+20F21E	Heat management module, plausibility: closed stop implausible
+20F21F	Heat management module, plausibility: open stop implausible
+210201	Alternator, electrical: malfunction
+210301	Alternator, plausibility, electrical: calculated
+210401	Alternator, temperature: overtemperature
+210601	Alternator, mechanical: malfunction
+210801	Alternator: type incorrect
+211F01	Alternator/starter-generator: coding missing
+211F03	Alternator/starter-generator: coding or program version wrong
+213301	Power management, overvoltage: overvoltage detected
+213401	Power management, undervoltage: undervoltage detected
+213501	Power management, battery monitoring: deep discharge
+213601	Power management, closed-circuit current monitoring: closed-circuit current violation
+213701	Power management: operation without battery
+213801	Battery, transport: battery damaged during transport
+213901	Consumer load reduction: active
+213A01	Battery, transport, monitoring: battery discharged during transport
+213A20	Vehicle system voltage, operating range: voltage too high
+213A21	Vehicle system voltage, operating range: voltage too low
+213A24	H-bridge, supply switched by main relay: short circuit to ground
+213A25	Dual-mass flywheel, protection: speed too low when starting the engine
+213A26	Dual-mass flywheel, protection: speed too low when switching off the engine
+213A27	Safety function: maximum vehicle acceleration exceeded and acceleration sensor in learning mode
+213A28	DME, internal error, safety function: wheel speed or vehicle acceleration implausible
+213A29	DME, safety function: request DME reset
+213A32	DME, safety function: torque monitoring of electric drive
+213B01	Power management, battery condition detection: battery defective
+213B02	Power management, battery condition detection: closed-circuit current violation
+213B03	Power management, battery condition detection: voltage too low
+213B09	Power management: energy availability, load reduction active
+213B0A	Power management, overvoltage: overvoltage detected
+213B0B	Power management: power availability, load reduction active
+213B0C	Power management, undervoltage: undervoltage detected
+213B0D	Battery, transport, monitoring: battery discharged during transport
+213B0E	Check Control message: battery OK
+213B0F	Check Control message: Charge battery
+213C01	Power management, battery condition detection: deep discharge
+213C02	Power management, vehicle electrical system monitoring: power supply implausible
+213C03	Power management: voltage request implausible
+213D01	Power management, component detection: battery charging unit and power control unit detected
+215001	extended communication, intelligent battery sensor: malfunction
+215009	Intelligent battery sensor [operating range]: voltage too high
+21500A	Intelligent battery sensor 2 [operating range]: voltage too high
+21500B	Intelligent battery sensor [operating range]: current too high
+21500C	Intelligent battery sensor 2 [operating range]: current too high
+21500D	Intelligent battery sensor [operating range]: temperature too high
+21500E	Intelligent battery sensor 2 [operating range]: temperature too high
+21500F	Intelligent battery sensor [operating range]: voltage too low
+215010	Intelligent battery sensor 2 [operating range]: voltage too low
+215011	Intelligent battery sensor [operating range]: current too low
+215012	Intelligent battery sensor 2 [operating range]: current too low
+215013	Intelligent battery sensor [operating range]: temperature too low
+215014	Intelligent battery sensor 2 [operating range]: temperature too low
+215015	Intelligent battery sensor [plausibility]: voltage implausible
+215016	Intelligent battery sensor 2 [plausibility]: voltage implausible
+215017	Intelligent battery sensor [plausibility]: current implausible
+215018	Intelligent battery sensor 2 [plausibility]: current implausible
+215019	Intelligent battery sensor: system error
+21501A	Intelligent battery sensor 2: system error
+21501B	Intelligent battery sensor [plausibility]: temperature implausible
+21501C	Intelligent battery sensor 2 [plausibility]: temperature implausible
+215101	Intelligent battery sensor, plausibility: temperature implausible
+215104	Intelligent battery sensor, plausibility: voltage implausible
+215108	Intelligent battery sensor, plausibility: current implausible
+215701	Intelligent battery sensor, self-diagnosis: system error
+215801	Intelligent battery sensor, wake-up line, electrical: short circuit to positive or ground
+215901	Intelligent battery sensor, compatibility: version implausible
+215A01	Intelligent battery sensor, wake-up line, electrical: open circuit
+215F40	Intelligent battery sensor, operating range: current too high
+215F41	Intelligent battery sensor, operating range: current too low
+215F42	Intelligent battery sensor, operating range: temperature too high
+215F43	Intelligent battery sensor, operating range: temperature too low
+215F44	Intelligent battery sensor, operating range: voltage too high
+215F45	Intelligent battery sensor, operating range: voltage too low
+216002	MSA, monitoring: timeout
+216104	MSA, monitoring: start delay
+216110	Pinion starter: number of MSA reflex starts exceeded
+216111	Pinion starter: number of engine starts exceeded
+218001	Battery charging unit: internal error
+218002	LIN, message (BCU temperature fault): charging interrupted
+218102	Battery charging unit, additional vehicle electrical system, electrical: oxygen sensor
+218201	Battery charging unit: auxiliary battery defective
+218202	Battery charging unit for restart, current sensor, plausibility: current implausible
+218203	Battery charging unit for restart, voltage sensor: short circuit to positive
+218204	Battery charging unit for restart, voltage sensor: short circuit to ground
+218205	Battery charging unit for restart, voltage sensor, plausibility: voltage implausible
+218206	Battery charging unit for restart, voltage sensor, operating range: voltage too high
+218207	Battery charging unit for restart, voltage sensor, operating range: voltage too low
+218208	Battery charging unit for restart, temperature sensor: short circuit to positive
+218209	Battery charging unit for restart, temperature sensor, plausibility: temperature implausible
+21820A	Battery charging unit for restart, temperature sensor, operating range: temperature too high
+21820B	Battery charging unit for restart, temperature sensor 2: short circuit to positive
+21820C	Battery charging unit for restart, temperature sensor 2, plausibility: implausible
+21820D	Battery charging unit for restart, temperature sensor 2, operating range: temperature too high
+21820E	Battery charging unit for restart, voltage sensor 2: short circuit to positive
+21820F	Battery charging unit for restart, voltage sensor 2: short circuit to ground
+218210	Battery charging unit for restart, voltage sensor 2, plausibility: voltage implausible
+218211	Battery charging unit for restart, voltage sensor 2, operating range: voltage too high
+218212	Battery charging unit for restart, voltage sensor 2, operating range: voltage too low
+218213	Charging unit for additional battery, communication: faulty
+218214	Battery charging unit for restart: internal error
+218215	Battery charging unit for restart: charging interrupted because of overtemperature/open circuit
+218216	Battery charging unit for restart, emergency start switch: electrical fault
+218217	Battery charging unit for restart, secondary battery: defective
+218218	Restart battery: defective
+218219	Restart battery: ageing detected
+21821A	Battery charging unit for restart, LIN communication: faulty
+218301	Battery charging unit: fault in isolating relay or wiring harness, or auxiliary battery deeply discharged
+219001	Active engine mount, electrical: short circuit to positive
+219002	Active engine mount, electrical: short circuit to ground
+219004	Active engine mount, electrical: open circuit
+219100	Active engine mount 2, electrical: short circuit to positive
+219101	Active engine mount 2, electrical: short circuit to ground
+219102	Active engine mount 2, electrical: open circuit
+21A001	assembly mode: active
+21A002	Limp-home manager: request from electric machine control unit to cancel drive readiness
+21A003	Limp-home manager: combustion engine torque reduction request stage 1 from electric machine control unit
+21A004	Limp-home manager: combustion engine torque reduction request stage 2 from electric machine control unit
+21A005	Limp-home manager: combustion engine torque reduction request stage 3 from electric machine control unit
+21A009	Limp-home manager: request from electric machine control unit to activate combustion engine idle speed control
+21A00A	Limp-home manager: zero current control request from electric machine control unit
+21A00F	Limp-home manager: combustion engine shutdown inhibit request from electric machine control unit
+21A010	Limp-home manager: standby request from electric machine control unit
+21A011	Limp-home manager: request from electric machine control unit to deactivate electric machine starting device
+21A012	Limp-home manager: gearbox fault during hybrid operation detected by EGS
+21A013	Limp-home manager: gearbox fault during electric driving detected by EGS
+21A014	Limp-home manager: mechanical limp-home, speed too low
+21A015	Limp-home manager: electrical limp-home, below speed threshold 2
+21A017	Limp-home manager: request EGS forced upshift stage 2 from electric machine control unit
+21A018	Limp-home manager: request EGS forced upshift stage 3 from electric machine control unit
+21A01C	Limp-home manager: request EGS forced upshift stage 1 from electric machine control unit
+21A01D	Limp-home manager: gearbox hybrid sequence control faulty
+21A023	engine: false start or engine starting without a driver influence
+21A025	Combustion engine 2: false start or engine starting without a driver influence
+21A026	Engine: unusual key/MSA start detected
+21A111	Engine speed limitation, stage 1: due to limp-home request from EME limp-home manager
+21A112	Engine speed limitation, stage 2: due to limp-home request from EME limp-home manager
+21A113	Engine speed limitation, stage 3: due to limp-home request from EME limp-home manager
+21A117	Limp-home manager: combustion engine switch-on request from electric machine control unit
+21A118	Limp-home manager: MSA deactivation request from electric machine control unit
+21A119	Limp-home manager: MSA deactivation request with Check Control message from electric machine control unit
+21A11A	Limp-home manager: MSA deactivation request with combustion engine switch-on request from electric machine control unit
+21A11B	Limp-home manager: MSA deactivation request with combustion engine switch-on request and Check Control message from electric machine control unit
+21A11C	Limp-home manager: combustion engine switch-on inhibit request from electric machine control unit
+21A11D	Limp-home manager: combustion engine MSA shutdown request from electric machine control unit
+21A11F	Limp-home manager: request from electric machine control unit to deactivate combustion range display
+21A120	Limp-home manager: restart of combustion engine requested by automatic gearbox
+21A122	Limp-home manager: request from electric machine control unit to deactivate auxiliary start device
+21A310	Emergency operation 1: collective fault for DME coupling
+21A311	Emergency operation 1, slave: collective fault for DME coupling
+21A320	Emergency operation 1, coupling from slave: collective fault
+21A321	Emergency operation 1, coupling from master: collective fault
+21A330	Emergency operation 2: collective fault for DME coupling
+21A331	Emergency operation 2, slave: collective fault for DME coupling
+21A340	Emergency operation 2, coupling from slave: collective fault
+21A341	Emergency operation 2, coupling from master: collective fault
+21A350	Emergency operation 3: collective fault for DME coupling
+21A351	Emergency operation 3, slave: collective fault for DME coupling
+21A360	Emergency operation 3, coupling from slave: collective fault
+21A361	Emergency operation 3, coupling from master: collective fault
+21A370	Emergency operation 4: collective fault for DME coupling
+21A371	Emergency operation 4, slave: collective fault for DME coupling
+21A372	Emergency operation 5: collective fault for DME coupling
+21A373	Emergency operation 5, slave: collective fault for DME coupling
+21A380	Emergency operation 4, coupling from slave: collective fault
+21A381	Emergency operation 4, coupling from master: collective fault
+21A382	Emergency operation 5, coupling from slave: collective fault
+21A383	Emergency operation 5, coupling from master: collective fault
+21A501	Integrated launch clutch: stuck closed
+21A502	Integrated electric transmission oil pump: oxygen sensor
+21A503	Separating clutch: stuck closed
+21A504	Separating clutch: stuck open
+21A505	EGS: electrical limp home mode active
+21A506	EGS: mechanical limp home mode active
+21A507	EGS: reset
+21A510	Starting system, electric machine: timeout
+21A511	Starting system, pinion starter: timeout
+21B000	Fuel tank pressure sensor/temperature sensor circuit - malfunction or open circuit (reported by TFM)
+21B001	Fuel tank pressure sensor/temperature sensor circuit - low (reported by TFM)
+21B002	Fuel tank pressure sensor/temperature sensor circuit - high (reported by TFM)
+21B003	Fuel tank pressure sensor/temperature sensor - pressure implausible (reported by TFM)
+21B004	Fuel tank pressure sensor/temperature sensor range or performance problem - pressure too high (reported by TFM)
+21B005	Fuel tank pressure sensor/temperature sensor range or performance problem - pressure too low (reported by TFM)
+21B006	Fuel tank pressure sensor/temperature sensor temperature implausible (reported by TFM)
+21B007	Fuel tank pressure sensor/temperature sensor range or performance problem - undertemperature (reported by TFM)
+21B008	Fuel tank pressure sensor/temperature sensor range or performance problem - overtemperature (reported by TFM)
+21B009	Fuel tank pressure sensor/temperature sensor - pressure signal stuck (reported by TFM)
+21B00A	Fuel tank pressure sensor/temperature sensor temperature implausible (reported by TFM)
+21B00B	Fuel tank ventilation system, tank function module timer - malfunction (reported by TFM)
+21B00C	Tank vent system - very small leak detected (reported by TFM)
+21B00D	Fuel tank shutoff valve control circuit - malfunction or open circuit (reported by TFM)
+21B00E	Fuel tank shutoff valve control circuit - low (reported by TFM)
+21B00F	Fuel tank shutoff valve control circuit - high (reported by TFM)
+21B010	Fuel tank shut-off valve - sticks open (reported by TFM)
+21B011	Fuel tank shut-off valve - sticks closed (reported by TFM)
+21B012	Fuel tank shutoff valve control circuit - low (reported by TFM)
+21B013	Atmospheric isolation valve control circuit - malfunction or open circuit (reported by TFM)
+21B014	Atmospheric isolation valve control circuit - low (reported by TFM)
+21B015	Atmospheric isolation valve control circuit - high (reported by TFM)
+21B016	Atmospheric isolation valve - sticks open (reported by TFM)
+21B017	Atmospheric isolation valve - sticks closed (reported by TFM)
+21B018	Atmospheric isolation valve control circuit - low (reported by TFM)
+21B019	Fuel filler flap position sensor/switch circuit - malfunction or open circuit (reported by TFM)
+21B01A	Fuel filler flap position sensor/switch circuit - low (reported by TFM)
+21B01B	Fuel filler flap position sensor/switch circuit - high (reported by TFM)
+21B01C	Fuel filler flap - sticks open (reported by TFM)
+21B01D	Fuel filler flap - sticks closed (reported by TFM)
+21B01E	Fuel filler flap position sensor/switch circuit - high (reported by TFM)
+21B01F	Fuel filler flap opening request sensor/switch circuit - malfunction or open circuit (reported by TFM)
+21B020	Fuel filler flap opening request sensor/switch circuit - low (reported by TFM)
+21B021	Fuel filler flap opening request sensor/switch circuit - high (reported by TFM)
+21B022	Fuel filler flap opening request sensor/switch - performance problem or sticks open (reported by TFM)
+21B023	Fuel filler flap opening request sensor/switch - sticks closed (reported by TFM)
+21B024	Fuel filler flap lock control - malfunction or open circuit (reported by TFM)
+21B025	Fuel filler flap lock control circuit - low (reported by TFM)
+21B026	Fuel filler flap lock control circuit - high (reported by TFM)
+21B029	Fuel filler flap lock control circuit - low (reported by TFM)
+21B02A	Automatic air flap control (AKKS), driver: oxygen sensor
+21B02B	Automatic air flap control (AKKS), driver, electrical: open circuit
+21B02C	Automatic air flap control (AKKS), driver, electrical: short circuit to positive
+21B02D	Automatic air flap control (AKKS), driver, electrical: short circuit to ground
+21B02E	Automatic air flap control (AKKS), supply voltage: outside OBD diagnosis range
+21B02F	Automatic air flap control (AKKS): failsafe active
+21B030	Automatic air flap control (AKKS), failsafe: oxygen sensor
+21B032	Automatic air flap control (AKKS), microprocessor, temperature signal: missing
+21B033	Automatic air flap control (AKKS), microprocessor, plausibility: temperature implausible
+21B034	Automatic air flap control (AKKS), microprocessor, plausibility: temperature outside valid range
+21B035	Automatic air flap control (AKKS), microprocessor, operating range: temperature too high
+21B036	Automatic air flap control (AKKS), microprocessor, operating range: temperature too low
+21B038	Automatic air flap control (AKKS), engine, operating range: temperature too high
+21B03A	Automatic air flap control (AKKS), engine: temperature warning threshold exceeded
+21B03B	Automatic air flap control (AKKS), supply voltage, plausibility: voltage implausible
+21B03C	Automatic air flap control (AKKS), supply voltage, operating range: voltage too high
+21B03D	Automatic air flap control (AKKS), position sensor: oxygen sensor
+21B03E	Automatic air flap control (AKKS), position sensor, electrical: open circuit
+21B03F	Automatic air flap control (AKKS), position sensor, electrical: short circuit to positive
+21B040	Automatic air flap control (AKKS), position sensor, electrical: short circuit to ground
+21B041	Automatic air flap control (AKKS), supply voltage, operating range: voltage too low
+22FF32	BcuEcuEmMod_C
+22FF59	brake vacuum sensor, plausibility: pressure difference implausible
+22FF5A	Brake vacuum sensor, electrical: short circuit to positive
+22FF5B	Brake vacuum sensor, electrical: short circuit to ground
+230008	Sleep coordinator communication: message implausible
+231501	Fault memory entry: transmit buffer full
+231502	Fault memory entry: transmission failed
+231A01	wheel speed, communication: faulty
+231F04	A and FA CAN, messages (transmission): missing
+232004	A and FA CAN, messages (transmission): missing
+232005	Outside temperature sensor, plausibility: temperature too high
+232006	Outside temperature sensor, plausibility: temperature too low
+233004	service (0x5E0, OBD sensor diagnosis status): missing
+235410	Limp-home manager: idle speed increase request from electric machine control unit
+801230	Vehicle Security Client Security Module: internal error
+801330	Vehicle Security Client Security Module 2: internal error
+CD8401	FlexRay, message (request wheel torque drivetrain sum target limit driver assistance, 58.3.4): alive check
+CD8402	FlexRay, message (request wheel torque drivetrain sum target limit driver assistance, 58.3.4): checksum incorrect
+CD8403	FlexRay, message (request wheel torque drivetrain sum target limit driver assistance, 58.3.4): missing
+CD8405	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): alive check
+CD8406	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): checksum incorrect
+CD8407	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): missing
+CD840A	FA-CAN Bus: communication error
+CD8410	LP-CAN Bus: communication error
+CD841F	FlexRay: physical bus error
+CD8420	FlexRay Bus: communication error
+CD8486	A-CAN Bus: communication error
+CD8602	FlexRay, message (status standstill functions DSC, 43.4.8): alive check
+CD8603	FlexRay, message (status standstill functions DSC, 43.4.8): checksum incorrect
+CD8604	FlexRay, message (status standstill functions DSC, 43.4.8): missing
+CD8606	FlexRay, message (status seat belt contact and seat occupancy, 275.6.8): alive check
+CD8607	FlexRay, message (status seat belt contact and seat occupancy, 275.6.8): checksum incorrect
+CD8801	FlexRay controller, startup: maximum startup time exceeded
+CD8B06	FlexRay, message (longitudinal acceleration at centre of gravity, 55.0.2): alive check
+CD8B07	FlexRay, message (longitudinal acceleration at centre of gravity, 55.0.2): checksum incorrect
+CD8B08	FlexRay, message (longitudinal acceleration at centre of gravity, 55.0.2): missing
+CD8B09	FlexRay, message (lateral acceleration at centre of gravity, 55.0.2): alive check
+CD8B0A	FlexRay, message (lateral acceleration at centre of gravity, 55.0.2): checksum incorrect
+CD8B0B	FlexRay, message (lateral acceleration at centre of gravity, 55.0.2): missing
+CD8B0C	FlexRay, message (actual total brake torque, 43.3.4): alive check
+CD8B0D	FlexRay, message (actual total brake torque, 43.3.4): checksum incorrect
+CD8B0E	FlexRay, message (actual total brake torque, 43.3.4): missing
+CD8B0F	FlexRay, message (vehicle mass/weight, 108.1.2): missing
+CD8B10	FlexRay, message (DSC stabilisation status, 47.1.2): alive check
+CD8B11	FlexRay, message (DSC stabilisation status, 47.1.2): checksum incorrect
+CD8B12	FlexRay, message (DSC stabilisation status, 47.1.2): missing
+CD8B13	FlexRay, message (DSC stabilisation status 2, 47.1.2): alive check
+CD8B14	FlexRay, message (DSC stabilisation status 2, 47.1.2): checksum incorrect
+CD8B15	FlexRay, message (vehicle standstill status, 263.1.4): alive check
+CD8B16	FlexRay, message (vehicle standstill status, 263.1.4): checksum incorrect
+CD8B17	FlexRay, message (vehicle standstill status, 263.1.4): missing
+CD8B18	FlexRay, message (driving dynamics switch configuration, 272.4.8): alive check
+CD8B19	FlexRay, message (driving dynamics switch configuration, 272.4.8): checksum incorrect
+CD8B1A	FlexRay, message (driving dynamics switch configuration, 272.4.8): missing
+CD8B1B	FlexRay, message (driving dynamics switch configuration 2, 272.4.8): alive check
+CD8B1C	FlexRay, message (driving dynamics switch configuration 2, 272.4.8): checksum incorrect
+CD8B1D	FlexRay, message (driving dynamics switch configuration 2, 272.4.8): missing
+CD8B1E	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): alive check
+CD8B1F	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): checksum incorrect
+CD8B20	FlexRay, message (target wheel torque drivetrain stabilisation, 64.1.2): missing
+CD8B21	FlexRay, message (road gradient / effective front axle steering angle, 56.1.2): alive check
+CD8B22	FlexRay, message (road gradient / effective front axle steering angle, 56.1.2): checksum incorrect
+CD8B23	FlexRay, message (road gradient / effective front axle steering angle, 56.1.2): missing
+CD8B24	FlexRay, message (data driving dynamics sensor, extended / vehicle yaw rate, 56.0.2): alive check
+CD8B25	FlexRay, message (data driving dynamics sensor, extended / vehicle yaw rate, 56.0.2): checksum incorrect
+CD8B26	FlexRay, message (data driving dynamics sensor, extended / vehicle yaw rate, 56.0.2): missing
+CD8B27	FlexRay, message (vehicle speed, 55.3.4): alive check
+CD8B28	FlexRay, message (vehicle speed, 55.3.4): checksum incorrect
+CD8B29	FlexRay, message (vehicle speed, 55.3.4): missing
+CD8BFF	Network error: only to test
+CD8C04	LIN, communication (intelligent battery sensor), service (read checksum of IBS parameter data): missing or wrong checksum
+CD8D02	LIN, Communication (IBS), service (read cell voltages): invalid
+CD8D03	LIN, Communication (IBS), service (read checksum of IBS parameter data): invalid
+CD8D04	LIN, Communication (IBS), service (parameter download to IBS): invalid
+CD8D05	LIN, Communication (IBS), service (read battery change counter): invalid
+CD8D06	LIN, Communication (IBS), service (read fault counter from IBS): invalid
+CD8D07	LIN, Communication (IBS), service (read IBS hardware version): invalid
+CD8D08	LIN, Communication (IBS), service (read IBS hardware version): reference value invalid
+CD8D09	LIN, Communication (IBS), service (read IBS assembly number): invalid
+CD8D0A	LIN, Communication (IBS), service (read closed-circuit current histogram from IBS): invalid
+CD8D0B	LIN, Communication (IBS), service (read IBS software version): invalid
+CD8D0C	LIN, Communication (IBS), service (read IBS software version): reference value invalid
+CD8D0D	LIN, communication (intelligent battery sensor), service (read serial number from IBS): invalid
+CD8D19	LIN, message (battery charging unit, second voltage level): oxygen sensor
+CD8D1A	LIN, communication (intelligent battery sensor), message (energy storage unit_1_state of charge LIN, 0x16): missing
+CD8D1B	LIN, communication (intelligent battery sensor), message (energy storage unit_1_predicted value LIN, 0x18): missing
+CD8D1C	LIN, communication (intelligent battery sensor), message (energy storage unit_1_identification LIN, 0x1B): missing
+CD8D1D	LIN, communication (intelligent battery sensor), message (energy storage unit_1_limit LIN, 0x1F): missing
+CD8D1E	LIN, communication (intelligent battery sensor), message (energy storage unit_1_fast measured value LIN, 0x1E): missing
+CD8D1F	LIN, communication (intelligent battery sensor), message (energy storage unit_1_slow measured value LIN, 0x17): missing
+CD8D20	LIN, communication (intelligent battery sensor), message (energy storage unit_1_state detection LIN, 0x1C): missing
+CD8D21	LIN, communication (intelligent battery sensor), message (energy storage unit_1_fault status LIN, 0x1D): missing
+CD8D22	LIN, Communication (GEN_LIN), message (identification alternator LIN, 0x12): missing
+CD8D23	LIN, Communication (RIS_LIN), message (RIS_Info LIN, 0x21): missing
+CD8D24	LIN, Communication (AKKS), message (status AKKS_LIN, 0x33): missing
+CD8D25	LIN, Communication (BCU150P), message (status diagnosis OBD_8_drivetrain LIN_BCU, 0x13): missing
+CD8D26	LIN, Communication (BCU150P), message (status power generation vehicle electrical system_2_LIN, 0x5): missing
+CD8D27	LIN, Communication (BCU150P), message (status energy alternator vehicle electrical system_3_LIN, 0x6): missing
+CD8D28	LIN, Communication (FAN_1), message (status fan_1_LIN, 0x4): missing
+CD8D29	LIN, Communication (GEN_LIN), message (status alternator LIN, 0x15): missing
+CD8D2C	LIN, Communication (fan): missing
+CD8D2D	LIN, communication (intelligent battery sensor): missing
+CD8E10	LIN bus: communication error
+CD8E11	LIN, communication (charging unit for auxiliary battery): missing
+CD8E12	LIN, communication (Generator): missing
+CD8E20	LIN Bus 2: communication error
+CD8F01	LIN, communication (intelligent battery sensor): missing
+CD8F04	LIN, communication (charging unit for auxiliary start device): missing
+CD9010	LIN, communication (engine coolant pump): missing
+CD9203	LIN, communication (radiator shutter): missing
+CD9409	FlexRay, message (EPS electrical power request, 234.0.2): missing
+CD940A	FlexRay, message (driving dynamics crankshaft torque request, 58.1.4): alive check
+CD940B	FlexRay, message (driving dynamics crankshaft torque request, 58.1.4): checksum incorrect
+CD940C	FlexRay, message (driving dynamics crankshaft torque request, 58.1.4): missing
+CD940D	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): alive check
+CD940E	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): checksum incorrect
+CD940F	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): missing
+CD9410	FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4): alive check
+CD9411	FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4): checksum incorrect
+CD9412	FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4): missing
+CD9413	FlexRay, message (secured door sensor status, 256.3.4): alive check
+CD9414	FlexRay, message (secured door sensor status, 256.3.4): checksum incorrect
+CD9415	FlexRay, message (secured door sensor status, 256.3.4): missing
+CD9432	A-CAN, message (transmission control unit status, 0x39A) at undervoltage: missing
+CD9435	A-CAN, message (powertrain data, 0x1AF) at undervoltage: missing
+CD9437	FlexRay, message (drivetrain total wheel torque request, stabilisation, 43.1.4) at undervoltage: communication error
+CD944C	DME, safety function: bus signal longitudinal/lateral acceleration at centre of gravity invalid
+CD9462	FlexRay, message (torque of operating strategy, 94.1.2): missing
+CD9463	FlexRay, message (status electric traction motor, 238.1.2): missing
+CD9464	FlexRay, message (status electric traction motor operating mode, 94.0.2): missing
+CD9711	FlexRay, message (driving dynamics OBD diagnosis control, 247.0.2): missing
+CD9C12	A-CAN, message (long-term traction torque specification, 0x13E): missing, transmitter EME
+CDA002	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): alive check
+CDA004	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): missing
+CDA008	FlexRay, message (drivetrain total wheel torque request, driver assistance, 33.1.4): checksum incorrect
+CDA014	FlexRay, message (request wheel torque drivetrain sum recuperation, 64.0.2): alive check
+CDA015	FlexRay, message (request wheel torque drivetrain sum recuperation, 64.0.2): checksum incorrect
+CDA016	FlexRay, message (request wheel torque drivetrain sum recuperation, 64.0.2): missing
+CDA025	FlexRay, message (actual rack force, 49.0.2): missing
+CDA026	FlexRay, message (actual wheel speed, 46.0.1): alive check
+CDA027	FlexRay, message (actual wheel speed, 46.0.1): checksum incorrect
+CDA028	FlexRay, message (actual wheel speed, 46.0.1): missing
+CDA029	FlexRay, message (actual front axle steering angle, 57.1.2): alive check
+CDA030	FlexRay, message (actual front axle steering angle, 57.1.2): checksum incorrect
+CDA031	FlexRay, message (actual front axle steering angle, 57.1.2): missing
+CDA032	FlexRay, message (actual driver steering torque at actuator, 49.0.2): missing
+CDA035	FlexRay, message (status ECBA / data hydraulic model, braking force model, vacuum sensor, 63.1.4): missing
+CDA036	FlexRay, message (driving experience mode, 264.2.8): missing
+CDA037	FlexRay, message (units BN2020, 252.0.4): missing
+CDA038	FlexRay, message (Information data target object cruise control, 257.7.8): missing
+CDA046	FlexRay, message (control lever configuration, driving dynamics / adaptation mode of driving experience / status individualisation, coordinator of handling, driving experience, 53.3.8):
+CDA048	FlexRay, message (status friction coefficient, driving dynamics, 53.1.4): alive check
+CDA049	FlexRay, message (status friction coefficient, driving dynamics, 53.1.4): checksum incorrect
+CDA050	FlexRay, message (status friction coefficient, driving dynamics, 53.1.4): missing
+CDA051	FlexRay, message (status RCP, 137.2.4): alive check
+CDA052	FlexRay, message (status RCP, 137.2.4): checksum incorrect
+CDA053	FlexRay, message (status RCP, 137.2.4): missing
+CDA054	FlexRay, message (status distribution of longitudinal torque front axle rear axle / xDrive actuator information, 19.3.4): alive check
+CDA055	FlexRay, message (status distribution of longitudinal torque front axle rear axle / xDrive actuator information, 19.3.4): checksum incorrect
+CDA056	FlexRay, message (status distribution of longitudinal torque front axle rear axle / xDrive actuator information, 19.3.4): missing
+CDA057	FlexRay, message (status request management electric power chassis, 43.0.8): missing
+CDA058	FlexRay, message (status request management electric power chassis, extended, 43.4.8): missing
+CDA204	FlexRay, message (EPS electrical power request, 234.0.2): missing
+CDA437	FlexRay, message (electric vehicle button operation, 137.0.2): missing
+CDA461	FlexRay, message (coupling 1 Slave drive, 42.0.2): alive check
+CDA462	FlexRay, message (coupling 1 Slave drive, 42.0.2): checksum incorrect
+CDA463	FlexRay, message (coupling 1 Slave drive, 42.0.2): missing
+CDA471	FlexRay, message (coupling 2 Slave drive, 114.1.2): alive check
+CDA472	FlexRay, message (coupling 2 Slave drive, 114.1.2): checksum incorrect
+CDA473	FlexRay, message (coupling 2 Slave drive, 114.1.2): missing
+CDA474	FlexRay, message (coupling 3 Slave drive, 114.0.2): alive check
+CDA475	FlexRay, message (coupling 3 Slave drive, 114.0.2): checksum incorrect
+CDA476	FlexRay, message (coupling 3 Slave drive, 114.0.2): missing
+CDA481	FlexRay, message (coupling 4 Slave drive, 45.0.2): alive check
+CDA482	FlexRay, message (coupling 4 Slave drive, 45.0.2): checksum incorrect
+CDA483	FlexRay, message (coupling 4 Slave drive, 45.0.2): missing
+CDA499	FlexRay, message (coupling 6 slave drive, 37.1.2): checksum incorrect
+CDA49A	FlexRay, message (coupling 6 slave drive, 37.1.2): alive check
+CDA49B	FlexRay, message (coupling 6 slave drive, 37.1.2): missing
+CDA50A	FA-CAN, message (powertrain display data, 0x3FD): alive check
+CDA50B	FA-CAN, message (powertrain display data, 0x3FD): checksum incorrect
+CDA50C	FA-CAN, message (powertrain display data, 0x3FD): missing
+CDA50D	FA-CAN, message (transmission control unit status, 0x39A): missing
+CDA512	FA-CAN, message (seat belt contact and seat occupancy status, 0x297): alive check
+CDA514	FA-CAN, message (seat belt contact and seat occupancy status, 0x297): missing
+CDA518	FA-CAN, message (seat belt contact and seat occupancy status, 0x297): checksum incorrect
+CDA51A	FA-CAN, message (transmission OBD diagnosis, 0x396): missing
+CDA51B	FA-CAN, message (road sign recognition, camera, 0x25F): alive check
+CDA51C	FA-CAN, message (road sign recognition, camera, 0x25F): checksum incorrect
+CDA51D	FA-CAN, message (road sign recognition, camera, 0x25F): missing
+CDA51E	FA-CAN, message (status refrigerant circuit pressure, 0x2D2): missing
+CDA51F	FlexRay, message (vehicle ride height 1, 137.1.2): missing
+CDA520	FA-CAN, message (pressure tank status, 0x2E7): missing
+CDA53D	FlexRay, message (status seat belt contact and seat occupancy, 275.6.8): missing
+CDA592	Communication: signal (CTR_SLRDI_GLB) in FA-CAN, message (global sleep readiness FZM, 0x3A5): invalid
+CDA67F	Jump start terminal, signal monitoring (ripple status, Status_Welligkeit_FSSP): signal content invalid
+CDA709	FA-CAN, message (longitudinal acceleration at centre of gravity , 0x199): alive check
+CDA70A	FA-CAN, message (longitudinal acceleration at centre of gravity , 0x199): checksum incorrect
+CDA70B	FA-CAN, message (longitudinal acceleration at centre of gravity , 0x199): missing
+CDA70C	FA-CAN, message (lateral acceleration at centre of gravity , 0x19A): alive check
+CDA70D	FA-CAN, message (lateral acceleration at centre of gravity , 0x19A): checksum incorrect
+CDA70E	FA-CAN, message (lateral acceleration at centre of gravity , 0x19A): missing
+CDA70F	FA-CAN, message (actual braking torque sum, 0xEF): alive check
+CDA710	FA-CAN, message (actual braking torque sum, 0xEF): checksum incorrect
+CDA711	FA-CAN, message (actual braking torque sum, 0xEF): missing
+CDA713	FA-CAN, message (turn indicators, 0x1F6): missing
+CDA714	FA-CAN, message (vehicle condition, 0x3C): alive check
+CDA715	FA-CAN, message (vehicle condition, 0x3C): checksum incorrect
+CDA716	FA-CAN, message (vehicle condition, 0x3C): missing
+CDA717	FA-CAN, message (information vehicle drive, 0x65): alive check
+CDA719	FA-CAN, message (information vehicle drive, 0x65): missing
+CDA71A	FA-CAN, message (vehicle mass/weight, 0x2E0): missing
+CDA71D	FA-CAN, message (cruise control operation, 0x189): missing
+CDA71E	FA-CAN, message (relative time BN2020, 0x328): missing
+CDA720	FA-CAN, message (status door sensors, secured, 0x1E1): alive check
+CDA721	FA-CAN, message (status door sensors, secured, 0x1E1): checksum incorrect
+CDA722	FA-CAN, message (status door sensors, secured, 0x1E1): missing
+CDA723	FA-CAN, message (status Crash, 0xAB): alive check
+CDA724	FA-CAN, message (status Crash, 0xAB): checksum incorrect
+CDA725	FA-CAN, message (status Crash, 0xAB): missing
+CDA726	FA-CAN, message (status diagnosis OBD 7 drivetrain, 0x3D7): alive check
+CDA727	FA-CAN, message (status diagnosis OBD 7 drivetrain, 0x3D7): missing
+CDA728	FA-CAN, message (status instrument cluster display, 0x1B3): missing
+CDA729	FA-CAN, message (status ELV, 0x2C6): alive check
+CDA72A	FA-CAN, message (status ELV, 0x2C6): checksum incorrect
+CDA72B	FA-CAN, message (status ELV, 0x2C6): missing
+CDA72C	FA-CAN, message (status stabilisation DSC, 0x173): alive check
+CDA72D	FA-CAN, message (status stabilisation DSC, 0x173): checksum incorrect
+CDA72E	FA-CAN, message (status stabilisation DSC, 0x173): missing
+CDA732	FA-CAN, message (road gradient, 0x163): alive check
+CDA733	FA-CAN, message (road gradient, 0x163): checksum incorrect
+CDA734	FA-CAN, message (road gradient, 0x163): missing
+CDA735	FA-CAN, message (vehicle speed, 0x1A1): alive check
+CDA736	FA-CAN, message (vehicle speed, 0x1A1): checksum incorrect
+CDA737	FA-CAN, message (vehicle speed, 0x1A1): missing
+CDA738	FA-CAN, message (vehicle yaw rate, 0x19F): alive check
+CDA739	FA-CAN, message (vehicle yaw rate, 0x19F): checksum incorrect
+CDA73A	FA-CAN, message (vehicle yaw rate, 0x19F): missing
+CDA73B	FA-CAN, message (information vehicle drive, 0x65): checksum incorrect
+CDAE04	FA-CAN, message (time/date, 0x2F8): missing
+CDAF04	FA-CAN, message (central locking and door/flap status, 0x2FC): missing
+CDB204	FA-CAN, message (outside temperature, 0x2CA): missing
+CDB404	FA-CAN, message (vehicle condition, 0x3A0): missing
+CDB504	FA-CAN, message (mileage/range, 0x330): missing
+CDB602	FA-CAN, message (terminals, 0x12F): alive check
+CDB604	FA-CAN, message (terminals, 0x12F): missing
+CDB608	FA-CAN, message (terminals, 0x12F): checksum incorrect
+CDB709	FA-CAN, message (power supply after-run time BN2020, 0x3BE): missing
+CDB804	FA-CAN, message (A/C request, 0x2F9): missing
+CDBA04	FA-CAN, message (global sleep readiness FZM, 0x3A5): missing
+CDBB05	A-CAN, message (transmission OBD diagnosis, 0x396): missing
+CDBB16	A-CAN, message (engine speed display dynamics, 0xF8): alive check
+CDBB17	A-CAN, message (engine speed display dynamics, 0xF8): missing
+CDBB18	A-CAN, message (powertrain data, 0x1AF): alive check
+CDBB19	A-CAN, message (powertrain data, 0x1AF): checksum incorrect
+CDBB1A	A-CAN, message (powertrain data, 0x1AF): missing
+CDBB1B	A-CAN, message (transmission crankshaft torque request, 0xB0): alive check
+CDBB1C	A-CAN, message (transmission crankshaft torque request, 0xB0): checksum incorrect
+CDBB1D	A-CAN, message (transmission crankshaft torque request, 0xB0): missing
+CDBB1E	A-CAN, message (transmission crankshaft torque request 2, 0xA0): alive check
+CDBB1F	A-CAN, message (transmission crankshaft torque request 2, 0xA0): checksum incorrect
+CDBB20	A-CAN, message (transmission crankshaft torque request 2, 0xA0): missing
+CDBB21	A-CAN, message (transmission control unit status, 0x39A): missing
+CDBB24	EGS, signal monitoring (drivetrain output speed, Drehzahl_Getriebestrang_Abtrieb): signal loss or invalid signal content
+CDBB26	EGS, signal monitoring (transmission shift active status, Status_Schaltung_Aktiv_Getriebe): signal loss or invalid signal content
+CDBB27	A-CAN, message (actual data electric motor 1, 0x90): alive check
+CDBB28	A-CAN, message (actual data electric motor 1, 0x90): checksum incorrect
+CDBB29	A-CAN, message (actual data electric motor 1, 0x90): missing
+CDBB2A	A-CAN, message (electric engine control OBD diagnosis, 0x3E8): missing, transmitter EME
+CDBB2B	A-CAN, message (electric drive data, 0x32F): missing
+CDBB2C	A-CAN, message (voltage-controlled mode, 0x432): missing
+CDBB2D	A-CAN, message (engine start/stop possibility. 0x3EC): alive check
+CDBB2E	A-CAN, message (engine start/stop possibility. 0x3EC): checksum incorrect
+CDBB2F	A-CAN, message (engine start/stop possibility. 0x3EC): missing
+CDBB30	A-CAN, message (status high-voltage battery unit 2, 0x112): missing
+CDBB31	A-CAN, message (hybrid drive status, 0x3A4): alive check
+CDBB32	A-CAN, message (hybrid drive status, 0x3A4): checksum incorrect
+CDBB33	A-CAN, message (hybrid drive status, 0x3A4): missing
+CDBB34	A-CAN, message (hybrid transmission status, 0x409): alive check
+CDBB35	A-CAN, message (hybrid transmission status, 0x409): checksum incorrect
+CDBB36	A-CAN, message (hybrid transmission status, 0x409): missing
+CDBB37	A-CAN, message (status high-voltage battery unit 1, 0x1FA): missing
+CDBB38	A-CAN, message (status water pump, 0x1D9): missing
+CDBB39	A-CAN, message (target data, transmission electric motor 1, 0x91): alive check
+CDBB3A	A-CAN, message (target data, transmission electric motor 1, 0x91): checksum incorrect
+CDBB3B	A-CAN, message (target data, transmission electric motor 1, 0x91): missing
+CDBB3C	FA-CAN, message (actual charging electronics data, 0x108): missing, transmitter EME
+CDBB3D	FA-CAN, message (charge status, 0x3E9): missing
+CDBB3E	FA-CAN, message (high-voltage battery cooling enable, 0x37B): missing
+CDBB3F	FA-CAN, message (pressure tank status, 0x2E7): alive check
+CDBB40	FA-CAN, message (pressure tank status, 0x2E7): checksum incorrect
+CDBB41	FA-CAN, message (hybrid transmission torque, 0x8D): alive check
+CDBB42	FA-CAN, message (hybrid transmission torque, 0x8D): checksum incorrect
+CDBB43	FA-CAN, message (hybrid transmission torque, 0x8D): missing
+CDBB44	FlexRay, message (auxiliary battery data, 262.2.4): missing
+CDBB45	FlexRay, message (hybrid data, 73.0.2): alive check
+CDBB46	FlexRay, message (hybrid data, 73.0.2): checksum incorrect
+CDBB47	FlexRay, message (hybrid data, 73.0.2): missing
+CDBB48	FlexRay, message (hybrid speed/torque operating mode, 73.0.2): alive check
+CDBB49	FlexRay, message (hybrid speed/torque operating mode, 73.0.2): checksum incorrect
+CDBB4A	FlexRay, message (hybrid speed/torque operating mode, 73.0.2): missing
+CDBB4B	FlexRay, message (DCDC status, 125.0.2): missing, transmitter EME
+CDBB4C	LE-CAN Bus: communication error
+CDBB4D	LE-CAN, message (actual data charging electronics, 0x108): missing
+CDBB4E	LE-CAN, message (actual data electric motor 1, 0x90): alive check
+CDBB4F	LE-CAN, message (actual data electric motor 1, 0x90): checksum incorrect
+CDBB50	LE-CAN, message (actual data electric motor 1, 0x90): missing
+CDBB51	LE-CAN, message ( charge status, 0x3E9): missing
+CDBB52	LE-CAN, message (electric engine control OBD diagnosis, 0x3E8): missing
+CDBB53	LE-CAN, message (electric drive data, 0x32F): missing
+CDBB54	LE-CAN, message (data Hybrid, 0x2DB): alive check
+CDBB55	LE-CAN, message (data Hybrid, 0x2DB): checksum incorrect
+CDBB56	LE-CAN, message (data Hybrid, 0x2DB): missing
+CDBB57	LE-CAN, message (data position gearbox line, 0x212): alive check
+CDBB58	LE-CAN, message (data position gearbox line, 0x212): checksum incorrect
+CDBB59	LE-CAN, message (data position gearbox line, 0x212): missing
+CDBB5A	LE-CAN, message (energy storage unit 2 state of charge, 0x3DC): missing
+CDBB5B	LE-CAN, message (energy storage unit 2 predicted value, 0x3DA): missing
+CDBB5C	LE-CAN, message (energy storage unit 2 identification, 0x3E3): missing
+CDBB5D	LE-CAN, message (energy storage unit 2 limit, 0x3DB): missing
+CDBB5E	LE-CAN, message (energy storage unit 2 fast measured value, 0x368): missing
+CDBB5F	LE-CAN, message (energy storage unit 2 slow measured value, 0x3D4): missing
+CDBB60	LE-CAN, message (energy storage unit 2 state detection, 0x3E2): missing
+CDBB61	LE-CAN, message (energy storage unit 2 fault status, 0x3DD): missing
+CDBB62	LE-CAN, message (voltage-controlled mode, 0x432): missing
+CDBB63	LE-CAN, message (hybrid operating mode, speed, torque, 0x331): missing
+CDBB64	LE-CAN, message (engine start/stop possibility. 0x3EC): alive check
+CDBB65	LE-CAN, message (engine start/stop possibility. 0x3EC): checksum incorrect
+CDBB66	LE-CAN, message (engine start/stop possibility. 0x3EC): missing
+CDBB67	LE-CAN, message (possibility of engine start and stop, 0xAD): missing
+CDBB68	LE-CAN, message (torque of operating strategy, 0x13E): missing
+CDBB69	LE-CAN, message (status DCDC, 0x13E): missing
+CDBB6A	LE-CAN, message (status diagnosis OBD 6 drivetrain, 0x3CD): alive check
+CDBB6B	LE-CAN, message (status diagnosis OBD 6 drivetrain, 0x3CD): missing
+CDBB6C	LE-CAN, message (hybrid drive status, 0x3A4): alive check
+CDBB6D	LE-CAN, message (hybrid drive status, 0x3A4): checksum incorrect
+CDBB6E	LE-CAN, message (hybrid drive status, 0x3A4): missing
+CDBB6F	LE-CAN, message (transmission control unit status, 0x39A): missing
+CDBB70	LE-CAN, message (hybrid transmission status, 0x409): alive check
+CDBB71	LE-CAN, message (hybrid transmission status, 0x409): checksum incorrect
+CDBB72	LE-CAN, message (hybrid transmission status, 0x409): missing
+CDBB73	LE-CAN, message (status gearbox line, 0x1AC): alive check
+CDBB74	LE-CAN, message (status gearbox line, 0x1AC): checksum incorrect
+CDBB75	LE-CAN, message (status gearbox line, 0x1AC): missing
+CDBB76	LE-CAN, message (status high-voltage battery unit 1, 0x1FA): missing
+CDBB77	LE-CAN, message (status high-voltage battery unit 4, 0x2A5): missing
+CDBB78	LE-CAN, message (status electric traction motor, 0x2B7): missing
+CDBB79	LE-CAN, message (status electric traction motor, long-term, 0x192): alive check
+CDBB7A	LE-CAN, message (status electric traction motor, long-term, 0x192): checksum incorrect
+CDBB7B	LE-CAN, message (status electric traction motor, long-term, 0x192): missing
+CDBB7C	LE-CAN, message (status electric traction motor operating mode, 0x2E8): missing
+CDBB7D	LE-CAN, message (pressure tank status, 0x2E7): alive check
+CDBB7E	LE-CAN, message (pressure tank status, 0x2E7): checksum incorrect
+CDBB7F	LE-CAN, message (pressure tank status, 0x2E7): missing
+CDBB80	LE-CAN, message (status water pump, 0x1D9): missing
+CDBB81	LE-CAN, message (target data, transmission electric motor 1, 0x91): alive check
+CDBB82	LE-CAN, message (target data, transmission electric motor 1, 0x91): checksum incorrect
+CDBB83	LE-CAN, message (target data, transmission electric motor 1, 0x91): missing
+CDBB84	LE-CAN, message (hybrid transmission torque, 0x8D): alive check
+CDBB85	LE-CAN, message (hybrid transmission torque, 0x8D): checksum incorrect
+CDBB86	LE-CAN, message (hybrid transmission torque, 0x8D): missing
+CDBB87	FlexRay, message (wheel torque, electric driving, 38.1.4): alive check
+CDBB88	FlexRay, message (wheel torque, electric driving, 38.1.4): checksum incorrect
+CDBB89	FlexRay, message (wheel torque, electric driving, 38.1.4): missing
+CDBD0A	A-CAN, message (control of partial networks, 0x19E): missing
+CDC10A	Communication: signals (gearbox output speed) and (gearbox turbine speed) in A-CAN, message (powertrain data, 0x1AF): invalid
+CDC10B	Communication: signals (gearbox output speed) and (gearbox turbine speed) in LP-CAN, message (powertrain data, 0x1AF): invalid
+CDC10C	Communication: signals (gearbox gear selection status) and (gearbox shift active status) in A-CAN, message (transmission control unit status, 0x39A): invalid
+CDC10D	Communication: signals (gearbox gear selection status) and (gearbox shift active status) in LP-CAN, message (transmission control unit status, 0x39A): invalid
+CDC124	LP-CAN, message (transmission OBD diagnosis, 0x396): missing
+CDC125	LP-CAN, message (engine speed display dynamics, 0xF8): alive check
+CDC126	LP-CAN, message (engine speed display dynamics, 0xF8): missing
+CDC127	LP-CAN, message (powertrain display data, 0x3FD): alive check
+CDC128	LP-CAN, message (powertrain display data, 0x3FD): checksum incorrect
+CDC129	LP-CAN, message (powertrain display data, 0x3FD): missing
+CDC12A	LP-CAN, message (powertrain data, 0x1AF): alive check
+CDC12B	LP-CAN, message (powertrain data, 0x1AF): checksum incorrect
+CDC12C	LP-CAN, message (powertrain data, 0x1AF): missing
+CDC12D	LP-CAN, message (transmission crankshaft torque request, 0xB0): alive check
+CDC12E	LP-CAN, message (transmission crankshaft torque request, 0xB0): checksum incorrect
+CDC12F	LP-CAN, message (transmission crankshaft torque request, 0xB0): missing
+CDC130	LP-CAN, message (transmission crankshaft torque request 2, 0xA0): alive check
+CDC131	LP-CAN, message (transmission crankshaft torque request 2, 0xA0): checksum incorrect
+CDC132	LP-CAN, message (transmission crankshaft torque request 2, 0xA0): missing
+CDC134	LP-CAN, message (transmission control unit status, 0x39A): missing
+CDC135	LP-CAN, message (status gearbox line, 0x1AC): missing
+CDC136	LP-CAN, message (status gear selector switch, 0x197): missing
+CDC137	LP-CAN, message (status current voltage vehicle electrical system, 0x2DA): missing
+CDC138	LP-CAN, message (status gearbox line, 0x1AC): alive check
+CDC139	LP-CAN, message (status gearbox line, 0x1AC): checksum incorrect
+CDC403	FA-CAN, message (vehicle condition, 0x3A0): missing
+CDC40A	FA-CAN Bus: communication error
+CDC410	LP-CAN Bus: communication error
+CDC41F	FlexRay: physical bus error
+CDC420	FLEXRAY controller error
+CDC472	LP-CAN control module bus OFF
+CDC47C	LE-CAN control module bus OFF
+CDC487	FLEXRAY StartUpFailed
+CDC801	FlexRay controller, startup: maximum startup time exceeded
+CDCBFF	Network error: only to test
+CDCC40	LIN Bus 2: communication error
+CDD435	A-CAN, message (powertrain data, 0x1AF) at undervoltage: missing
+CDE411	FlexRay, message (coupling 1 Master drive, 41.0.2): alive check
+CDE412	FlexRay, message (coupling 1 Master drive, 41.0.2): checksum incorrect
+CDE413	FlexRay, message (coupling 1 Master drive, 41.0.2): missing
+CDE421	FlexRay, message (coupling 2 Master drive, 113.0.2): alive check
+CDE422	FlexRay, message (coupling 2 Master drive, 113.0.2): checksum incorrect
+CDE423	FlexRay, message (coupling 2 Master drive, 113.0.2): missing
+CDE424	FlexRay, message (coupling 3 Master drive, 113.1.2): alive check
+CDE425	FlexRay, message (coupling 3 Master drive, 113.1.2): checksum incorrect
+CDE426	FlexRay, message (coupling 3 Master drive, 113.1.2): missing
+CDE431	FlexRay, message (coupling 4 Master drive, 61.0.2): alive check
+CDE432	FlexRay, message (coupling 4 Master drive, 61.0.2): checksum incorrect
+CDE433	FlexRay, message (coupling 4 Master drive, 61.0.2): missing
+CDE437	FlexRay, message (coupling 6 master drive, 67.1.2): checksum incorrect
+CDE438	FlexRay, message (coupling 6 master drive, 67.1.2): alive check
+CDE439	FlexRay, message (coupling 6 master drive, 67.1.2): missing

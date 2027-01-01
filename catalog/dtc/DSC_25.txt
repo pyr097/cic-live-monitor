@@ -72,6 +72,7 @@
 48077F	RDCi wheel electronics rear right battery undervoltage
 480780	RDCi wheel electronics Bandmode
 480781	Control unit internal - incorrect assignment of hydraulic unit to add-on control unit
+480820	Interface, request for active hazard braking too long
 480928	Wheel speed sensor - front left - missing tooth
 48092B	Vehicle controller - lateral acceleration - Phase 3: fault amplitude too large
 480932	Brake fluid sensor - brake fluid level too low
@@ -223,6 +224,7 @@ D354B7	Signal fault (seat belt contact and seat occupancy status, ID: ST_BLT_CT_
 D354B8	Message fault (vehicle speed, ID: V_VEH) - timeout
 D354B9	Message fault (vehicle speed, ID: V_VEH) - checksum
 D354BA	Message fault (vehicle speed, ID: V_VEH) - Alive
+D354BE	Signal fault (vehicle speed, ID: V_VEH) - invalid
 D354C2	Message fault (vehicle yaw rate, ID: VYAW_VEH) - timeout
 D354C3	Message fault (vehicle yaw rate, ID: VYAW_VEH) - checksum
 D354C4	Message fault (vehicle yaw rate, ID: VYAW_VEH) - Alive
@@ -243,6 +245,7 @@ D354EF	Signal fault (actual front axle steering angle, ID: AVL_STEA_FTAX) - unde
 D354F2	Message fault (mileage/range, ID: KILOMETERSTAND) - timeout
 D354F3	Message fault (Status ZFM, ID: ST_ZFM) - checksum
 D354F4	Message fault (Status ZFM, ID: ST_ZFM) - Alive
+D354F6	Signal fault (mileage/range, ID: KILOMETERSTAND) - invalid
 D354F8	Message fault (terminals, ID: KLEMMEN) - timeout
 D354F9	Message fault (terminals, ID: KLEMMEN) - checksum
 D354FA	Message fault (terminals, ID: KLEMMEN) - Alive
@@ -261,6 +264,7 @@ D3552A	Message fault (vehicle mass/weight, Masse/Gewicht Fahrzeug, ID: MASS_VEH)
 D35538	Message fault (road inclination, ID: TLT_RW) - timeout
 D35539	Message fault (road inclination, ID: TLT_RW) - checksum
 D3553A	Message fault (road inclination, ID: TLT_RW) - Alive
+D3553E	Signal fault (road inclination, ID: TLT_RW) - invalid
 D35542	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - timeout
 D35543	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - checksum
 D35544	Message fault (lateral acceleration at centre of gravity, ID: ACLNY_MASSCNTR) - Alive

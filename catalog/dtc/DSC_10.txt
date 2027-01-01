@@ -92,6 +92,7 @@
 48078F	Brake pedal travel sensor - plausibility check - comparison sensor 1 to sensor 2
 480791	Electrohydraulic brake actuator system pressure too high
 480792	Energy recuperation - plausibility - braking torque
+48079D	Brake light switch - brake pedal never pressed (suspected)
 48079E	Separation valve RA - general fault - OBD
 4807B2	Brake pedal travel sensor - plausibility check brake pressure too low
 4807B6	Control unit internal - Bosch - ECU - operating system exception fault - OBD
@@ -109,8 +110,13 @@
 4807C8	Brake pedal travel sensor - Hybrid - plausibility check - travel signal too small
 4807C9	FlexRay Hardware - OBD general fault
 4807CA	Local power supply - OBD overvoltage
+4807CB	Brake pedal travel sensor - zero adjustment of sensor 2 - not initialised
 4807F5	Control unit internal HBC function active - info entry
 4807F6	Separation valve RA - plausibility fault
+48084A	Wheel speed sensor - rear left - fault mode because of permanently suspected plausibility fault
+480871	Wheel speed sensor - front right - fault mode because of permanently suspected plausibility fault
+480879	Wheel speed sensor - front left - fault mode because of permanently suspected plausibility fault
+48087A	Wheel speed sensor - rear right - fault mode because of permanently suspected plausibility fault
 480929	Brake pedal travel sensor - plausibility check - sensor 1/2 lines interchanged
 48092D	Roller mode - misuse
 480931	Brake pedal travel sensor - plausibility check signal line 1
@@ -387,6 +393,7 @@ D35693	Message fault (powertrain data 1, ID: DT_PT_1) Timeout
 D35694	Message fault (RDC data package 1, RDC Daten Paket 1, ID: RDC_DT_PCKG_1) - timeout
 D35695	Message fault (RDC data package 2, RDC Daten Paket 2, ID: RDC_DT_PCKG_2) - timeout
 D3569A	Message fault (transmission line drive data, ID: DT_GRDT_DRV) - Timeout
+D3569B	Message error (diagnosis OBD engine, ID: DIAG_OBD_ENG) - timeout
 D356A1	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) - alive
 D356A2	Message fault (differential braking torque request, yaw moment distribution, ID: RQ_DIFF_BRTORQ_YMR) - checksum
 D356A4	Message fault (driving dynamics OBD diagnosis 3 status, Status Diagnose OBD 3 Fahrdynamik, ID: ST_DIAG_OBD_3_DRDY) - timeout
@@ -426,6 +433,7 @@ D35780	Signal fault (drivetrain drive data, Daten Getriebestrang Antrieb, ID: DT
 D35789	Signal fault (driving dynamics OBD diagnosis 3 status, Status Diagnose OBD 3 Fahrdynamik, ID: ST_DIAG_OBD_3_DRDY) - invalid
 D3578A	Signal fault (driving dynamics OBD diagnosis 1 status, Status Diagnose OBD 1 Fahrdynamik, ID: ST_DIAG_OBD_1_DRDY) - invalid
 D35793	Signal fault (driving dynamics OBD diagnosis control, Steuerung Diagnose OBD Fahrdynamik, ID: CTR_DIAG_OBD_DRDY) - invalid
+D35799	Signal error (diagnosis OBD engine, ID: DIAG_OBD_ENG) - invalid
 D3579C	Signal fault (driving dynamics OBD diagnosis 2 status, Status Diagnose OBD 2 Fahrdynamik; ST_DIAG_OBD_2_DRDY) invalid
 D3583A	Signal fault (driving dynamics OBD diagnosis control, Steuerung Diagnose OBD Fahrdynamik, ID: CTR_DIAG_OBD_DRDY) - undefined
 D358E1	Message fault (crankshaft torque 1, Drehmoment Kurbelwelle 1, ID: TORQ_CRSH_1) - timeout

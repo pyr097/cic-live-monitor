@@ -1,4 +1,8 @@
 000000	0000 Error location not dated
+00273E	CDKATVV - exhaust temperature sensor before catalytic converter
+00273F	CDKATVV2 - exhaust temperature sensor before catalytic converter (Bank2)
+0028D3	CDKDSL - charge pressure sensor
+0028D4	CDKLDSTM - charge pressure actuator
 0029CC	CDKMD - misfire, several cylinder
 0029CD	CDKMD00 - misfire, cylinder 1
 0029CE	CDKMD07 - misfire, cylinder 2
@@ -107,6 +111,12 @@
 002B9D	CDKWDA - ecu, internal error: overvoltage
 002BC0	CDKTUMP - ambient temp. sensor, plausibility
 002BC1	CDKTUME - ambient temperature sensor, signal
+002BD4	CDKLDO - boost pressure, limit value exceeded
+002BD8	CDKLDRA - boost pressure control, plausibility
+002BDC	CDKLKVDK - unmetered air before throttle valve
+002BE0	CDKLDE - boost pressure actuator, electrical
+002BE4	CDKPVDR - pressure sensor before throttle valve
+002BE8	CDKPVDE - pressure sensor before throttle valve, electrical
 002C24	CDKLSVV - oxygen sensor front catalyst, interchanged
 002C31	CDKFTDLA - oxygen sensor front catalyst, trimm control
 002C32	CDKFTDLA2 - oxygen sensor front catalyst 2, trimm control

@@ -459,7 +459,10 @@
 006E44	- CAN message/DSC fault: message ASC2 (ID 0x1F0) not sent (XMT) (sent by DSC ECU).
 006E45	- CAN message/DSC fault: message ASC4 (ID 0x1F8) not sent (XMT) (sent by DSC ECU).
 006E46	- CAN message/DSC fault: message DSC1 (ID 0x190) not sent (XMT) (sent by DSC-ECU).
+006E58	Information block of yaw rate sensor not received.
 006E60	- brake light switch fault: DME reports BLS fault in brake system (F_BS) - line short circuit ?
+006E74	6e74 - CAN message/DSC fault: message ASC5 (ID 0x2B3) not sent (XMT) (sent by DSC ECU).
+006E9A	EGS fault: signal ST_MOD_GRB invalid in message EGS2
 006F4B	- LDM fault: alive fault.
 006F58	- CAN message/DME fault: Motronic - message DME1 (ID 0x316) missing (RCV) (received from DSC-ECU).
 006F59	- CAN message/DME fault: Motronic - message DME2 (ID 0x329) missing (RCV) (received from DSC-ECU).
@@ -469,6 +472,8 @@
 006F5D	- CAN message/instrument cluster fault: message Instrumentkombi INSTR3 (ID 0x615) missing (RCV) (receiver: DSC control unit).
 006F5E	- CAN message/EHC fault: air suspension - message EHC1 (ID 0x5DC) missing (RCV) (received from DSC-ECU).
 006F5F	- CAN message/VG fault: message DXC3 (ID 0x4FF) missing (RCV) (received from DSC-ECU).
+006F6E	EGS fault: message EGS2 missing or faulty
+006F6F	EGS fault: message EGS2 with wrong checksum or alive counter
 00D347	- CAN bus fault: CAN initialisation or bus off fault - CAN open circuit or short circuit?
 00D34C	- PT-CAN: General CAN fault. CAN1 passive.
 00D354	- CAN message/DME fault: Motronic - message DME1 (ID 0x316) missing (RCV) (received from DSC-ECU).

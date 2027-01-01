@@ -1613,6 +1613,11 @@
 2C5600	Throttle valve, position control: throttle valve closed too far/positive control deviation during RHU
 2C5700	Throttle valve, position control: throttle valve open too far/negative control deviation during RHU
 2C5800	Zero quantity adaptation, function: activation duration correction (OBD-DIUMPR update)
+2C9000	Rail pressure plausibility, volume controlled: volume control valve actuating value below threshold (metering unit stuck open)
+2C9100	Rail pressure plausibility, volume controlled: volume control valve actuating value below threshold (metering unit defective)
+2C9A00	DFC_Layer_SPA_HS: Hochschaltaufforderung CCM ID276
+2E0600	DFC_Layer_LPCD_PHPPMIN: fuel presupply pressure too low at start
+2E0700	DFC_FanCtrlflgAftRunTrig: fan after run demand active
 CD840A	FA-CAN-Bus: control unit disconnected itself from the bus (bus off)
 CD841F	FlexRay: physical bus error
 CD8420	FlexRay: control unit disconnected itself from the bus (bus off)
@@ -1852,4 +1857,13 @@ CD954E	Message (ST_MUE_DRDY, 53.1.4, FX): message from DSC failed
 CD954F	Message (DT_DISP_GRDT, 0x3FD, FA): error in message (checksum error)
 CD9550	Message (DT_DISP_GRDT, 0x3FD, FA): message from transmitting control unit not current (alive counter)
 CD9551	Message (ST_DCDC, 125.0.2, FX): message from EME failed
+CD9559	Message (ST_STAB_DSC_2, 47.1.2, FX): signal(s) in message invalid
+CD955A	Message (ST_STAB_DSC_2, 47.1.2, FX): message from DSC failed
+CD955D	Message (MASS_VEH, 108.1.2, FX): error in message (checksum error)
+CD955E	Message (MASS_VEH, 108.1.2, FX): message from transmitting control unit not current (alive counter)
+CD955F	Message (MASS_VEH, 108.1.2, FX): signal(s) in message invalid
+CD9560	Message (MASS_VEH, 108.1.2, FX): message from ICM_QL failed
+CD95EA	DFC_ComReqGripSailDSCTo_FA: timeout Dienste ID2=246 (Anforderung Kraftschluss Funktion Segeln)
+CD95EB	DFC_ComReqGripSailHDCTo_FA: timeout Dienste ID2=246 (Anforderung Kraftschluss Funktion Segeln)
+CD95EC	DFC_ComReqGripSailLGTo_FA: timeout Dienste ID2=246 (Anforderung Kraftschluss Funktion Segeln)
 FFFFFF	Unknown fault location

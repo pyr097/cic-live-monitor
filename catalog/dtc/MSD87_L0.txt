@@ -404,12 +404,15 @@
 12A202	0x12A202 Oxygen sensor after catalytic converter 2, system check: signal constantly lean
 12A308	0x12A308 Oxygen sensor after catalytic converter, dynamics, from rich to lean: slow response
 12A408	0x12A408 Oxygen sensor after catalytic converter 2, dynamics, from rich to lean: slow response
+12A501	Oxygen sensor after catalytic converter 2: signal stuck rich
 12A701	0x12A701 Oxygen sensor after catalytic converter, signal: short circuit to positive
 12A801	0x12A801 Oxygen sensor after catalytic converter 2, signal: short circuit to positive
 12A902	0x12A902 Oxygen sensor after catalytic converter, signal: short circuit to ground
 12AA02	0x12AA02 Oxygen sensor after catalytic converter 2, signal: short circuit to ground
 12AB04	0x12AB04 Oxygen sensor after catalytic converter, signal: open circuit
 12AC04	0x12AC04 Oxygen sensor after catalytic converter 2, signal: open circuit
+12AD01	Oxygen sensor after catalytic converter: signal stuck lean
+12AE01	Oxygen sensor after catalytic converter 2: signal stuck rich
 12AF08	0x12AF08 Oxygen sensor after catalytic converter, during overrun, from rich to lean: delayed response
 12B008	0x12B008 Oxygen sensor after catalytic converter 2, during overrun, from rich to lean: delayed response
 12B101	0x12B101 Oxygen sensor heater before catalytic converter, control: short circuit to positive
@@ -438,6 +441,9 @@
 12BA01	0x12BA01 Oxygen sensor temperature measurement before catalytic converter 2: operating temperature not reached
 12BA02	0x12BA02 Oxygen sensor temperature measurement before catalytic converter 2: operating temperature not reached during warm-up
 12BA04	0x12BA04 Oxygen sensor temperature measurement before catalytic converter 2: measurement in control unit failed
+12BB01	Oxygen sensor after catalytic converter, from lean to rich: delayed response
+12BC01	Oxygen sensor after catalytic converter 2, from lean to rich: delayed response
+12BD01	Oxygen sensor after catalytic converter 2: signal stuck lean
 12BE08	0x12BE08 Oxygen sensor after catalytic converter, dynamics, from lean to rich: slow response
 12BF08	0x12BF08 Oxygen sensor after catalytic converter 2, dynamics, from lean to rich: slow response
 130001	0x130001 VANOS solenoid valve intake, control: short circuit to positive

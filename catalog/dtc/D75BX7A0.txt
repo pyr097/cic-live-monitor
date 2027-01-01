@@ -236,6 +236,7 @@
 253D00	Injectors, voltage measurement: raw value of actuator voltage measurement too high
 253E00	Injectors, voltage measurement: raw value of actuator voltage measurement too low
 253F00	Injectors, control: activation time was extended externally
+254000	DDE control unit internal (IVPSplyStopDCDC): DC/DC converter cannot be switched off
 254300	Reductant pressure sensor, plausibility: reductant pressure too high
 254400	Reductant pressure build-up, plausibility: no reductant pressure build-up possible
 254A00	Mass air flow sensor: air mass too low (signal frequency too low)
@@ -1581,6 +1582,94 @@
 2C9300	DFC_Layer_HSCHALT_KOMB: upshift prompt to instrument cluster as CC message
 2C9400	DFC_Layer_RSCHALT_KOMB: downshift prompt to instrument cluster as CC message
 2C9500	DFC_MoCSOPPsvTstErr: Diagnostic fault check to report that the positive test failed
+2C9A00	DFC_Layer_SPA_HS: Hochschaltaufforderung CCM ID276
+2C9B00	DFC_Layer_TS_MSAVERH: MSA Verhung wegen temperatur
+2C9C00	DFC_Layer_TS_RELKL: FSP bei Relaiskleber
+2C9D00	DFC_AppBrkImpy: Plausibility Check between APP and Brake
+2CAA00	DFC_TrbChLPVNTExtErr1: DFC for extended error1
+2CAB00	DFC_TrbChLPVNTExtErr2: DFC for extended error2
+2CAC00	DFC_TrbChLPVNTExtErr3: DFC for extended error3
+2CAD00	DFC_TrbChLPVNTExtErr4: DFC for extended error4
+2CAE00	DFC_TrbChLPVNTExtErr5: DFC for extended error5
+2CAF00	DFC_TrbChLPVNTPWMInv: DFC for Invalid PWM input
+2CB000	DFC_TrbChLPVNTPWMSRCMax: DFC for PWM input line at HIGH error
+2CB100	DFC_TrbChLPVNTPWMSRCMin: DFC for PWM Input line at LOW error
+2CB300	DFC_HPUnTqLimn: Positive Rail Pressure is exceeded
+2CB400	DFC_OilPMonURawErrLo: Stuck check error of oil pressure sensor
+2CB500	DFC_Layer_POELPLAUS_TVPOEL: fault path for info memory, oil pressure plausibility in KFR operation
+2CC300	DFC_Layer_KP_SCHLAF_CC: clutch sleeper
+2CC400	DFC_Layer_KP_SCHLAF_INFO: clutch sleeper, info
+2CC500	DFC_Layer_SSA_AVLANGACPD: error in sent signal AvlAngAcpd
+2CC600	DFC_Layer_SSA_AVLRPMBAXRED: error in sent signal AvlRpmBaxRed
+2CC700	DFC_Layer_SSA_AVLRPMENGCRSH: error in sent signal AvlRpmEngCrsh
+2CC800	DFC_Layer_SSA_NMAXALLWD: error in sent signal NMaxAllwd
+2CC900	DFC_Layer_SSA_SPA_ACT: error in sent signal, SPA displayed gear
+2CCA00	DFC_Layer_SSA_SPA_TAR: error in sent signal, SPA target gear
+2CCB00	DFC_Layer_SSA_STDRVDIRDRVRWISH: error in sent signal StDrvDirDrvrWish
+2CCC00	DFC_Layer_SSA_STINTFDRASY: error in sent signal StIntfDrasy
+2CCD00	DFC_Layer_SSA_STPENGPT: error in sent signal StPengPt
+2CCE00	DFC_Layer_SSA_STREDSPD2: error in sent signal StRedSpd2
+2CCF00	DFC_Layer_SSA_STSWCLUDRV: error in sent signal StSwCluDrv
+2CD000	DFC_RailColl0Neg: Common DFC for negative rail pressure(pressure to high)
+2CD100	DFC_RailColl0Pos: Common DFC for positive rail pressure(pressure to low)
+2CD200	DFC_RailColl1Neg: Common DFC for MeUn negative rail pressure(pressure to high)
+2CD300	DFC_RailColl1Pos: Common DFC for MeUn positive rail pressure(pressure to high)
+2CD400	DFC_RailColl2Neg: Common DFC for PCV negative rail pressure(pressure to high)
+2CD500	DFC_RailColl2Pos: Common DFC for PCV positive rail pressure(pressure to high)
+2CD600	DFC_RailOverPresIrrvShutOff: Irreversible engine shut off after certain over-pressure events
+2CD700	DFC_RailOverPresRvsbShutOff: Reversible engine shutoff caused by over-pressure detection
+2CD800	DFC_RailOverPresTrqLim: Torque limitation caused by over-pressure detection
+2CD900	DFC_RailOverPresAlrm: Rail pressure exceeds critical system limit
+2CDA00	DFC_RailOverPresImdt: Rail pressure exceeds critical system limit
+2CDB00	DFC_RailOverPresReact: Plausibility of exceeded rail pressure checked
+2CDC00	DFC_RailOverPresReactMaxCnt: Maximum number of overpressure reaction activations reached
+2E0600	DFC_Layer_LPCD_PHPPMIN: fuel presupply pressure too low at start
+2E0700	DFC_FanCtrlflgAftRunTrig: fan after run demand active
+2E4500	Engine protection: torque reduction for overheating protection
+2E5500	DFC_IVDiaBnkShCir: bank short circuit
+2E5600	DFC_IVDiaBnkShCirChSwt: short circuit on charge switch
+2E5700	DFC_IVPSplyDCDCOff: DC/DC converter shut off
+2F2A00	Speed monitoring: difference between crankshaft and camshaft position during installation check too high
+2F2C00	Particulate filter system, plausibility: below minimum differential pressure (particulate filter efficiency too low)
+2F5300	Reductant, plausibility: poor quality of reducing agent received from SCR control unit
+2FBC00	DFC_stAgTDCClbLrn: TDC learning error
+2FC000	Changeover valve, coolant pump, control: open circuit
+2FC100	Changeover valve, coolant pump, control: output stage overtemperature
+2FC200	Changeover valve, coolant pump, control: short circuit to positive
+2FC300	Changeover valve, coolant pump, control: short circuit to ground
+2FC400	DFC_EngThermCooltVlv1Err: Diagnostic fault check for Coolant valve error
+2FC500	DFC_StSysFwOsc: Diagnostic fault check for protection of Two Mass FlyWheel by torque shut-off request during resonance when starter is engaged
+2FDE00	DFC_EngPrtFlywhOscn1: Diagnostic fault check for FlyWheel oscillation Detection for speed synchronous process
+2FDF00	DFC_EngPrtFlywhOscn2: Diagnostic fault check for FlyWheel oscillation Detection for time synchronous process
+2FE000	DFC_NCCOutOpRange: Check whether NCC operates within its operation range
+2FE100	DFC_NCDNoSignal Zyl1: Measurement is rejected more than limits
+2FE200	DFC_NCDNoSignal Zyl5: Measurement is rejected more than limits
+2FE300	DFC_NCDNoSignal Zyl3: Measurement is rejected more than limits
+2FE400	DFC_NCDNoSignal Zyl6: Measurement is rejected more than limits
+2FE500	DFC_NCDNoSignal Zyl2: Measurement is rejected more than limits
+2FE600	DFC_NCDNoSignal Zyl4: Measurement is rejected more than limits
+2FE700	DFC_NCCGovMax Zyl1: Check to maintain NCC delta ET within defined maximum boundary
+2FE800	DFC_NCCGovMax Zyl5: Check to maintain NCC delta ET within defined maximum boundary
+2FE900	DFC_NCCGovMax Zyl3: Check to maintain NCC delta ET within defined maximum boundary
+2FEA00	DFC_NCCGovMax Zyl6: Check to maintain NCC delta ET within defined maximum boundary
+2FEB00	DFC_NCCGovMax Zyl2: Check to maintain NCC delta ET within defined maximum boundary
+2FEC00	DFC_NCCGovMax Zyl4: Check to maintain NCC delta ET within defined maximum boundary
+2FED00	DFC_NCCGovMin Zyl1: Check to maintain NCC delta ET beyond defined mum boundary
+2FEE00	DFC_NCCGovMin Zyl5: Check to maintain NCC delta ET beyond defined mum boundary
+2FEF00	DFC_NCCGovMin Zyl3: Check to maintain NCC delta ET beyond defined mum boundary
+2FF000	DFC_NCCGovMin Zyl6: Check to maintain NCC delta ET beyond defined mum boundary
+2FF100	DFC_NCCGovMin Zyl2: Check to maintain NCC delta ET beyond defined mum boundary
+2FF200	DFC_NCCGovMin Zyl4: Check to maintain NCC delta ET beyond defined mum boundary
+2FF300	DFC_RailHiZrDlv: Monitoring of zero delivery if the metering unit has reached its lower threshold Rail_dvolMeUnCtlLoLim_C
+2FF400	DFC_RailHiZrDlvAdapt: Monitoring of zero delivery if the metering unit has reached its lower threshold Rail_dvolMeUnCtlLoLimAdapt_C
+306F00	DFC_Layer_TS_RELWARN: FSP bei einmaligem Relaiskleber (als Warnung)
+307E00	DFC_NCDSRC_x: Zyl. 1 FADC Measured values are out of range
+307F00	DFC_NCDSRC_x: Zyl. 5 FADC Measured values are out of range
+308000	DFC_NCDSRC_x: Zyl. 3 FADC Measured values are out of range
+308100	DFC_NCDSRC_x: Zyl. 6 FADC Measured values are out of range
+308200	DFC_NCDSRC_x: Zyl. 2 FADC Measured values are out of range
+308300	DFC_NCDSRC_x: Zyl. 4 FADC Measured values are out of range
+308400	DFC_NCCNoSig: This DFC is set if the NCD signal has been lost and finding the proper point in time for placing the NCD measuring window failed
 CD840A	FA-CAN-Bus: control unit disconnected itself from the bus (bus off)
 CD841F	FlexRay: physical bus error
 CD8420	FlexRay: control unit disconnected itself from the bus (bus off)
@@ -1813,4 +1902,22 @@ CD955D	Message (MASS_VEH, 108.1.2, FX): error in message (checksum error)
 CD955E	Message (MASS_VEH, 108.1.2, FX): message from transmitting control unit not current (alive counter)
 CD955F	Message (MASS_VEH, 108.1.2, FX): signal(s) in message invalid
 CD9560	Message (MASS_VEH, 108.1.2, FX): message from ICM_QL failed
+CD95EA	DFC_ComReqGripSailDSCTo_FA: timeout Dienste ID2=246 (Anforderung Kraftschluss Funktion Segeln)
+CD95EB	DFC_ComReqGripSailHDCTo_FA: timeout Dienste ID2=246 (Anforderung Kraftschluss Funktion Segeln)
+CD95EC	DFC_ComReqGripSailLGTo_FA: timeout Dienste ID2=246 (Anforderung Kraftschluss Funktion Segeln)
+CD95EF	DFC_ComTempBrkTo_FX: Timeout fault path
+CD95F0	DFC_Com_FX_tempbrk_Sig: Signal fault path
+CD95F1	DFC_ComReqMSACASTo_FA: EGS timeout Dienste ID2=19 (Request MSA)
+CD95F2	DFC_ComReqMSADSCTo_FA: EGS timeout Dienste ID2=19 (Request MSA)
+CD95F3	DFC_ComReqMSAEHCTo_FA: EGS timeout Dienste ID2=19 (Request MSA)
+CD95F4	DFC_ComReqMSAEPSTo_FA: EGS timeout Dienste ID2=19 (Request MSA)
+CD95F5	DFC_ComReqMSAICMTo_FA: EGS timeout Dienste ID2=19 (Request MSA)
+CD95F6	DFC_ComReqMSAJBBFTo_FA: EGS timeout Dienste ID2=19 (Request MSA)
+CD95F7	DFC_ComReqMSALULITo_FA: EGS timeout Dienste ID2=19 (Request MSA)
+CD95F8	DFC_ComReqMSAPMATo_FA: EGS timeout Dienste ID2=19 (Request MSA)
+CD95F9	DFC_ComReqMSASAS_35UPTo_FA: IHKA timeout Dienste ID2=19 (Request MSA)
+CD95FA	DFC_ComReqMSASEC1To_FA: EGS timeout Dienste ID2=19 (Request MSA)
+CD95FB	DFC_ComReqMSAVDPTo_FA: EGS timeout Dienste ID2=19 (Request MSA)
+CD961C	DFC_ComReqGripSailIHKATo_FA: timeout Dienste ID2=246 (Anforderung Kraftschluss Funktion Segeln)
+CD962D	DFC_ComReqMSASM_FATo_FA: SM_FA timeout Dienste ID2=19 (Request MSA)
 FFFFFF	Unknown fault location

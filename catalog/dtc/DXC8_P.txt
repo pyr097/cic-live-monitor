@@ -504,6 +504,13 @@
 006DD5	- wheel speed sensor rear right: WssRr speed comparison (MonCTM) to sec. path (AS/SCON) failed.
 006DD6	- wheel speed sensor front right: WssFr speed comparison (MonCTM) to sec. path (AS/SCON) failed.
 006DD7	- transmission: signal ST_RSTA invalid in CanMsgGETRIEBEDATEN.
+006DF1	Variant coding, EEPROM configuration VHC invalid
+006DF2	Hill Descent Control: HDC EEPROM invalid entry
+006DF3	ECU internal: VAFS (Value Added Function Server) versions incompatible
+006DF4	ECU internal: VAFS (Value Added Function Server) transfer timeout
+006DF5	ECU internal: VAFS (Value Added Function Server) data checksum error
+006DF6	ECU internal: VAFS (Value Added Function Server) general SPI error
+006E58	DSC ECU: ECU internally: VAFS processor: Wrong memory access to the controller VAFS
 006F4B	- LDM-Error: Alive-Error.
 006F51	- PT-Can: message air spring ride height, HOEHENSTAND_LUFTFEDER (ID 0x212)not received or wrong message length
 006F52	- CAN-Error: message top steering wheel angle 2, LENKRADWINKEL_OBEN_2 (0xC9h) missed or wrong DLC received (DLC).
