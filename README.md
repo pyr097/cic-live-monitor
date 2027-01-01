@@ -273,7 +273,7 @@ follow regenerations while its screen is closed.
 
 On the Monitor tab move right from **Edit** to **Tests** and press. Turn or move to choose a card and press to open it; **Back** returns. The page has up to four cards; what your engine cannot do is left out.
 
-![Tests page with acceleration, engine check and pull recorder](docs/images/tests.png)
+![Tests page with acceleration, engine check, pull recorder and gearbox](docs/images/tests.png)
 
 With pages of your own, the Tests page needs the standard Monitor page among them.
 

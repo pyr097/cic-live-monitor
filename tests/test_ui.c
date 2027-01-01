@@ -457,7 +457,8 @@ int main(int argc,char **argv){
    memcpy(t.run[1].best_split,c,sizeof c);t.serial++;}
   at+=1000;x.place.speed=0;x.place.speed_known=1;x.place.speed_stamp=at;n57_timer_feed(&t,0,at);t.every=500;SHOT("times");
   assert(has_text(xu.screen,"6.2") && has_text(xu.screen,"19.4") && has_text(xu.screen,"0 km/h"));
-  assert(PRESS(8)==N57_CMD_NONE && x.view_at==N57_VIEW_TESTS);SHOT("tests");PRESS(8);
+  assert(PRESS(8)==N57_CMD_NONE && x.view_at==N57_VIEW_TESTS);SHOT("tests");
+  x.gear.known=x.book.has_oil=1;x.book.changes=42;x.book.oil=88;SHOT("tests-gearbox");assert(has_text(xu.screen,"Gearbox"));x.gear.known=0;PRESS(8);
   n57_timer_feed(&t,96,at+=1000);
   for(l=1;l<=8;l++){n57_timer_feed(&t,96+7.6*l,at+=1000);x.place.speed_stamp=at;}
   assert(n57_timer_running(&t)==N57_RUN_ROLLING && t.run[1].passed==2);at+=400;n57_sample(&x,N57_RPM,3640,at,N57_DEMO);SHOT("times-running");assert(has_part(xu.screen," of your best") && has_text(xu.screen,"SPLITS"));
