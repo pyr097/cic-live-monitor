@@ -149,16 +149,18 @@ static void read_tyres(Tyres *t,uint32_t now)
  if(t->scan.off)cfw_log("tyres: no tyre pressure monitor to read");
  t->next=now+(t->scan.found && !t->scan.at && t->scan.kind==kind && at?N57_TYRE_REST_MS:200u);
 }
-/* The gearbox, asked only while the Live tab or the Gearbox page is in front, and for no more than about a quarter of the time. */
+/* The gearbox, asked only while the Live tab or the Gearbox page is in front, and for no more than about a third of the time. */
 typedef struct {N57GearScan scan;N57Gear gear;uint32_t wanted,next;unsigned on,fast,told;} Gearbox;
 static void read_gearbox(Gearbox *t,uint32_t now)
 {
- unsigned char req[3];unsigned n,kind=t->scan.kind;CfwCarStep step;static CfwCarReply r;int rc;uint32_t took;char b[N57_WIRE_MAX];
+ unsigned char req[3];unsigned n,kind=t->scan.kind;CfwCarStep step;static CfwCarReply r;int rc,fresh;uint32_t took;char b[N57_WIRE_MAX];
  if(!t->on || (uint32_t)(now-t->wanted)>1500u || (int32_t)(now-t->next)<0 || !(n=n57_gear_request(&t->scan,now,(int)t->fast,req)))return;
  step.bytes=req;step.size=n;r.size=0;r.nrc=0;
  rc=cfw_car_query(N57_GEAR_UNIT,&step,1,0,kind<2u?600u:300u,&r);
- took=cfw_time_ms()-now;now+=took;t->next=now+3u*took;
- if(n57_gear_reply(&t->scan,rc,r.bytes,r.size,now,&t->gear)){
+ took=cfw_time_ms()-now;now+=took;
+ fresh=n57_gear_reply(&t->scan,rc,r.bytes,r.size,now,&t->gear);
+ t->next=t->scan.hurry?now:now+2u*took;
+ if(fresh){
   const N57Gear *g=&t->gear;
   snprintf(b,sizeof b,"N57/1 GEAR %u %u %u %u %u %u %.1f %lu %u %u",g->place,g->gear,g->mode,g->sport,g->converter,g->has_oil,(double)g->oil,(unsigned long)now,g->turbine,g->engine);
   n57_link_send(N57_TO_VIEW,b);

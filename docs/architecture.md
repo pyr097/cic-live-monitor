@@ -128,8 +128,8 @@ scale beside it. Both share one block of memory, because only one of these layou
 ## Gearbox
 
 While the Live tab or the Gearbox page is in front, the view sends `N57/1 GEARBOX 0`, `1` (the gear is on
-the screen) or `2` (Gearbox page: also turbine and engine speed) and the collector puts requests to the gearbox unit (address `18`) between those for the engine, for at most about a quarter of the
-time. All of them are read-only (`src/gear.c`). `1A 80` tells the unit by its diagnosis index:
+the screen) or `2` (Gearbox page: also turbine and engine speed) and the collector puts requests to the gearbox unit (address `18`) between those for the engine, for at most about a third of the
+time, and at once when an answer changed that decides if it is D/S. All of them are read-only (`src/gear.c`). `1A 80` tells the unit by its diagnosis index:
 
 - GS19D (`0204`) and GS19B (`0202`): `21 17` lever, `21 18` position, `21 19` shift program, `21 0A` gear, `21 0B` converter, `21 01` oil, `21 16` buttons, `21 05` turbine and `21 06` engine speed.
 - F series (`22 F1 50` starting with `0F 14`): `22 DA 27` lever, `22 DA 2E` gear, `22 DA 12` oil, `22 DA 2A` turbine speed, as found by the Gearbox Monitor of robfenlon.

@@ -14,6 +14,16 @@ static unsigned drive(unsigned ms,int fast)
   assert(n==2 && q[0]==0x21);r[0]=0x61;r[1]=q[1];r[2]=(unsigned char)raw[q[1]];asked++;assert(answer(0,r,3)==1);}
  return asked;
 }
+/* As the collector does it: an answer takes 50 ms, the engine has the rest of the time. */
+static uint32_t free_at;
+static void slow(unsigned ms,int fast)
+{
+ unsigned char q[3],r[3];uint32_t end=now+ms;
+ while(now<end){
+  if((int32_t)(now-free_at)>=0 && n57_gear_request(&s,now,fast,q)){now+=50;r[0]=0x61;r[1]=q[1];r[2]=(unsigned char)raw[q[1]];answer(0,r,3);free_at=s.hurry?now:now+100;}
+  now+=70; /* a request of the engine */
+ }
+}
 static void begin(unsigned index)
 {
  unsigned char q[3],id[14]={0x5a,0x80};memset(&s,0,sizeof s);memset(&g,0,sizeof g);now+=1000;
@@ -37,8 +47,22 @@ int main(void)
  raw[0x19]=8;raw[0x0a]=4;raw[0x0b]=2;drive(3000,1);assert(g.sport && g.mode==N57_GEAR_M && g.gear==4 && g.converter==2);
  n57_gear_text(&s,text,sizeof text);assert(!strcmp(text,"lever=1F position=05 program=08 gear=04 converter=02 oil+40=80 buttons=00"));
  raw[0x17]=5;raw[0x19]=1;drive(1200,1);assert(!g.sport && g.mode==N57_GEAR_D);
+ /* How long a move takes until it is known. */
+ {unsigned worst[4]={0},sum[4]={0},k,phase;
+  for(phase=0;phase<40;phase++)for(k=0;k<4;k++){
+   static const unsigned char lever[]={0x1f,5,5,0},program[]={1,2,1,2},button[]={0,16,0,0};unsigned t,to=k!=2;uint32_t from;
+   raw[0x17]=5;raw[0x18]=5;raw[0x19]=1;raw[0x16]=0;drive(12000,0);assert(!g.sport);
+   if(k==2){raw[0x17]=0x1f;drive(3000,0);assert(g.sport);}
+   slow(1000+phase*37,to?0:1);raw[0x17]=lever[k];raw[0x19]=program[k];raw[0x16]=button[k];
+   for(from=now;g.sport!=to && now-from<9000;)slow(10,to?0:1);
+   t=now-from;sum[k]+=t;if(t>worst[k])worst[k]=t;
+  }
+  printf("gearbox: known after (mean/most) D/S %u/%u ms, Sport button %u/%u, back to D %u/%u, a lever that springs back %u/%u\n",
+   sum[0]/40,worst[0],sum[1]/40,worst[1],sum[2]/40,worst[2],sum[3]/40,worst[3]);
+  assert(worst[0]<=700 && worst[1]<=1000 && worst[2]<=900 && worst[3]<=1300);
+  raw[0x17]=5;raw[0x19]=1;raw[0x16]=0;drive(6000,1);}
  raw[0x18]=7;raw[0x17]=7;raw[0x0a]=7;drive(3000,1);assert(g.place=='R' && !g.gear);
- i=drive(10000,0);assert(i>=30 && i<=55);i=drive(10000,1);assert(i>=70 && i<=90); /* requests in 10 s */
+ i=drive(10000,0);assert(i>=80 && i<=105);i=drive(10000,1);assert(i>=80 && i<=105); /* requests in 10 s */
  raw[5]=90;raw[6]=92;drive(2000,2);assert(g.turbine==2880 && g.engine==2944);drive(3000,1);assert(!g.turbine);
  /* One answer lost changes nothing; a refused request is not repeated. */
  now+=5000;assert(n57_gear_request(&s,now,1,q)==2);assert(!answer(2,q,0) && !s.off);

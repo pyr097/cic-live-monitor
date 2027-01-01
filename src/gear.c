@@ -14,8 +14,11 @@ enum { ASK_KWP, ASK_UDS, GS19D, GS19B, ZF8 };
 enum { LEVER, POSITION, PROGRAM, GEAR, CONVERTER, OIL, BUTTONS, TURBINE, ENGINE };
 static const unsigned char kwp[N57_GEAR_RAWS]={0x17,0x18,0x19,0x0a,0x0b,0x01,0x16,0x05,0x06};
 static const unsigned short uds[N57_GEAR_RAWS]={0xda27,0,0,0xda2e,0,0xda12,0,0xda2a,0};
-static const unsigned short rest[3][N57_GEAR_RAWS]={{500,1500,1000,1000,5000,10000,3000,0,0},
- {500,1500,1000,350,1000,5000,1500,0,0},{1000,2000,2000,500,1000,3000,5000,450,450}}; /* ms; 0: not asked */;
+/* How often each is asked, in ms (0: not asked): on the Live tab, in the Sport layout, on the Gearbox page. What opens
+ * the Sport layout comes first: the lever with GS19D (first table), the program with GS19B; what they depend on is asked at once (hurry). */
+static const unsigned short rest[2][3][N57_GEAR_RAWS]={
+ {{200,2000,500,1000,10000,10000,2000,0,0},{300,2000,600,350,1500,5000,2000,0,0},{1000,2000,2000,500,1000,3000,5000,450,450}},
+ {{1500,1000,200,1000,10000,10000,5000,0,0},{1500,1000,300,350,1500,5000,5000,0,0},{1000,2000,2000,500,1000,3000,5000,450,450}}};
 #define NONE 0x100u
 
 unsigned n57_gear_request(N57GearScan *s,uint32_t now,int mode,unsigned char out[3])
@@ -24,16 +27,16 @@ unsigned n57_gear_request(N57GearScan *s,uint32_t now,int mode,unsigned char out
  if(s->off || (int32_t)(now-s->next)<0)return 0;
  if(s->kind==ASK_KWP){out[0]=0x1a;out[1]=0x80;return 2;}
  if(s->kind==ASK_UDS){out[0]=0x22;out[1]=0xf1;out[2]=0x50;return 3;}
- for(i=0;i<N57_GEAR_RAWS;i++){ /* the one that is late the most */
-  uint32_t gone=now-s->at[i],every=rest[mode<0 || mode>2?0:mode][i];
-  if(!every)continue;
+ for(i=0;i<N57_GEAR_RAWS;i++){ /* the one that is late the most, measured by how often it is wanted */
+  uint32_t gone=now-s->at[i],late,every=s->kind==ZF8 && i==LEVER?500u:rest[s->kind!=GS19D][mode<0 || mode>2?0:mode][i];
   if((s->refused>>i&1u) || (s->kind==ZF8 && !uds[i]))continue;
-  if(s->at[i] && gone<every)continue;
-  gone=s->at[i]?gone-every+1u:0x7fffffffu;
-  if(gone>most){most=gone;best=i;}
+  if(s->hurry>>i&1u)late=0xffffffffu;
+  else if(!every || (s->at[i] && gone<every))continue;
+  else late=!s->at[i]?0xfffffffeu-i:gone>1000000u?100000000u:gone*100u/every;
+  if(late>most){most=late;best=i;}
  }
  if(best==N57_GEAR_RAWS)return 0;
- s->item=best;
+ s->item=best;s->hurry&=~(1u<<best);
  if(s->kind==ZF8){out[0]=0x22;out[1]=(unsigned char)(uds[best]>>8);out[2]=(unsigned char)uds[best];return 3;}
  out[0]=0x21;out[1]=kwp[best];return 2;
 }
@@ -60,6 +63,18 @@ static void decode(const N57GearScan *s,N57Gear *g)
  else if(s->raw[PROGRAM]!=NONE && !by_hand && sporty(s->raw[PROGRAM])==sporty(s->program))g->sport=(unsigned)sporty(s->raw[PROGRAM]);
  g->mode=g->place!='D'?N57_GEAR_NONE:by_hand?N57_GEAR_M:g->sport?N57_GEAR_S:N57_GEAR_D;
  g->converter=s->raw[CONVERTER]<=2u?s->raw[CONVERTER]:3u;
+}
+/* An answer changed: what else decides if it is D/S is asked at once. */
+static void hurry(N57GearScan *s,unsigned was)
+{
+ unsigned v=s->raw[s->item];
+ if(s->kind==ZF8 || v==was || was==NONE)return;
+ if(s->item==LEVER)s->hurry|=s->kind==GS19D && v>=0x1fu && v<=0x21u && s->raw[POSITION]==5u?0:1u<<POSITION|1u<<PROGRAM;
+ else if(s->item==BUTTONS && ((v^was)&16u))s->hurry|=1u<<PROGRAM;
+ else if(s->item==PROGRAM && sporty(v)!=sporty(was)){
+  if(s->kind==GS19D && s->raw[LEVER]==5u)s->hurry|=1u<<BUTTONS;
+  else if(s->kind==GS19D)s->at[PROGRAM]-=1000u; /* it has to say so twice */
+ }
 }
 static void found(N57GearScan *s,unsigned kind)
 {
@@ -106,8 +121,9 @@ int n57_gear_reply(N57GearScan *s,int rc,const unsigned char *b,unsigned size,ui
   value=b[2];
  }
  s->changed=s->raw[s->item]!=value;
- if(s->item==PROGRAM)s->program=s->raw[PROGRAM];
- s->raw[s->item]=value;
+ {unsigned was=s->raw[s->item];
+  if(s->item==PROGRAM)s->program=was;
+  s->raw[s->item]=value;hurry(s,was);}
  decode(s,g);
  if(s->item==OIL && value!=NONE && value>0 && value<=220u){
   g->oil=(float)value-40.0f;g->has_oil=1;

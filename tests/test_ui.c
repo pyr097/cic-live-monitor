@@ -254,7 +254,7 @@ int main(int argc,char **argv){
  {/* Oil pressure in the middle of G series and Sport, only once there has been some. */
   unsigned l,lang,was=n57_language;N57Gear gear=m.gear;
   m.available|=N57_BIT(N57_OIL_BAR);m.peak_valid[N57_OIL_BAR]=0;n57_sample(&m,N57_OIL_BAR,0,149000,N57_DEMO);m.page=N57_DRIVE;
-  for(l=N57_GSERIES;l<N57_LAYOUTS;l++){m.layout=l;n57_ui_update(&ui,&m,149000);assert(!ui.values[N57_OIL_BAR] && ui.values[N57_RPM] && ui.values[N57_BOOST] && ui.gauge_id[0]==N57_POWER && ui.gauge_id[1]==N57_TORQUE);}
+  for(l=N57_GSERIES;l<N57_LAYOUTS;l++){m.layout=l;n57_ui_update(&ui,&m,149000);assert(!ui.values[N57_OIL_BAR] && ui.values[N57_RPM] && ui.values[N57_BOOST] && ui.gauge_id[0]==N57_POWER && ui.gauge_id[1]==N57_TORQUE);if(l==N57_GSERIES){char max[24];snprintf(max,sizeof max,"max %.0f",m.peaks[N57_TORQUE]);assert(m.peak_valid[N57_TORQUE] && !strcmp(lv_label_get_text(ui.peak[1]),max) && !strncmp(lv_label_get_text(ui.peak[0]),"max ",4) && ui.dial_peak[1]<0);}}
   n57_sample(&m,N57_OIL_BAR,3.4,149000,N57_DEMO);
   for(l=N57_GSERIES;l<N57_LAYOUTS+1u;l++)for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){
    m.layout=l<N57_SPORT?l:N57_SPORT;if(l==N57_LAYOUTS)memset(&m.gear,0,sizeof m.gear);

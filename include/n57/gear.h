@@ -8,7 +8,7 @@
 enum { N57_GEAR_RAWS=9 };
 typedef struct {
  unsigned kind,tries,silent,off;
- unsigned raw[N57_GEAR_RAWS],refused; /* last answer of each request, 0x100 = none yet; one bit each */
+ unsigned raw[N57_GEAR_RAWS],refused,hurry; /* last answer of each request, 0x100 = none yet; one bit each: not known, to be asked at once */
  uint32_t at[N57_GEAR_RAWS],next;
  unsigned item,program,changed;       /* the request on its way; the program of the time before */
 } N57GearScan; /* all zero to begin */

@@ -110,7 +110,7 @@ static void drive_slant(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned 
   u->values[id]=label(u->screen,"--",x-1,328,wide?170:112,f,TEXT);u->value_fonts[id]=f;
   s->unit=label(u->screen,n57_display_unit(m,id),x+80,wide?346:340,pitch/3,wide?&lv_font_montserrat_20:&lv_font_montserrat_14,TEXT);
   if(id==N57_POWER || id==N57_TORQUE)
-   u->peak[id==N57_TORQUE]=raw_label(u->screen,"",x,wide?376:364,110,&lv_font_montserrat_14,0xffc247);
+   u->peak[id==N57_TORQUE]=raw_label(u->screen,"",x,wide?376:364,130,&n57_font_16,0xffc247);
  }
  u->slants=bars;
  /* The rest at the top right, the coolant outermost as on the Sport page. */

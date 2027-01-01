@@ -669,7 +669,10 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
    lv_obj_update_layout(u->screen);
   }
  }
- if(m->page==N57_DRIVE)notice_update(u,m);
+ if(m->page==N57_DRIVE){
+  notice_update(u,m);
+  if(m->by_lever && m->gear.known && m->layout!=N57_SPORT)sport_ready(u->width,6);
+ }
  {
   /* The line above the tabs: what the Live tab says at its top left, for the other tabs; and what is missing. */
   int high=n57_boost_high(m,now),hot=m->page!=N57_DRIVE && (u->warnings&(N57_WARN_COOLANT|N57_WARN_OIL));
@@ -682,7 +685,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
    if(hide)lv_obj_add_flag(u->status,LV_OBJ_FLAG_HIDDEN);else lv_obj_clear_flag(u->status,LV_OBJ_FLAG_HIDDEN);
   }
  }
- if(u->sport || u->slants)sport_update(u,m);
+ if(u->sport || u->slants || u->wings)sport_update(u,m);
  gear_update(u,m);if(u->box)gearbox_update(u,m,now);sweep_update(u,now);
  if(u->speed)speed_update(u,m,now);
  if(u->run_time || u->run_note[0])times_update(u,m,now);

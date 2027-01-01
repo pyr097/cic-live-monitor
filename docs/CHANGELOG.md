@@ -2,6 +2,17 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.7 Release 6 (0.9.7.6)
+
+**Changed**
+
+- **G series** layout: the highest power and torque of the session are written in yellow under the numbers, as on the round dials, without a mark on
+  the scale.
+- **Bars** layout: the same text is larger, as large as on the round dials.
+- **Sport opens faster** when the lever goes to D/S or the Sport button is pressed: the gearbox is asked more often for just these, and the dials are
+  painted beforehand. In a simulation: about 0.3 instead of 0.5 seconds for the lever (at most 0.6 instead of 1.3), and 0.6 instead of 1.7 for the button
+  (at most 0.9 instead of 3.6). Going back to D is faster too.
+
 ## 0.9.7 Release 5 (0.9.7.5)
 
 **Changed**

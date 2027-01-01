@@ -21,7 +21,7 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.7.
-The current build is **0.9.7 Release 5** (version 0.9.7.5). Compared with the original:
+The current build is **0.9.7 Release 6** (version 0.9.7.6). Compared with the original:
 
 **Look**
 
@@ -35,7 +35,7 @@ The current build is **0.9.7 Release 5** (version 0.9.7.5). Compared with the or
 - Power in **kW** by default, the official unit in Germany (the original shows PS). hp and PS are in **Settings**; in
   Spanish and Italian PS is written CV, in French ch, in Dutch pk, in Polish KM, in Russian л.с.
 - Power and torque never go below zero on the Gauges and Bars layouts, and no bar does.
-- The highest power and torque of the session are marked in yellow on the dials of Gauges and Sport, and shown on Bars.
+- The highest power and torque of the session are marked in yellow on the dials of Gauges and Sport, and written in yellow on G series and Bars.
 - Oil and coolant temperatures are **blue while cold and red when too hot**, wherever they are shown.
 - Needles, bars and shift lights glide at a steady speed between samples, on your own screens too.
 - Every screen of this fork follows the **Units** setting of the original: °F, psi, miles and lb-ft as well as metric.
@@ -537,7 +537,7 @@ To remove only Live Monitor, use **Settings > CFW** in the car. The **Uninstall*
 2. Extract the ZIP of the [latest release](https://github.com/pyr097/cic-live-monitor/releases/latest) to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.5 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.6 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 

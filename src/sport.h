@@ -8,13 +8,18 @@
 #define ROUND_GLOW 320     /* brighter this far behind the needle */
 #define WING_W 360         /* of the G series layout (gseries.h) */
 #define WING_H 348
+typedef struct {lv_color_t face[ROUND_W*ROUND_W];short at[ROUND_W*ROUND_W];} RoundArt; /* at: -1 outside the band */
 /* Only one of these layouts is on the screen. */
 static union {
- struct {lv_color_t face[ROUND_W*ROUND_W];short at[ROUND_W*ROUND_W];} round; /* at: -1 outside the band */
+ RoundArt round;
  struct {short at[WING_W*WING_H];unsigned char cover[WING_W*WING_H];} wing;
 } art_pool;
-enum { POOL_EMPTY, POOL_ROUND, POOL_SPORT, POOL_WING };
+enum { POOL_EMPTY, POOL_ROUND, POOL_WING };
 static struct {int kind,size;} pool;
+/* The Sport dial has a picture of its own, painted little by little while another layout is on the screen (sport_ready),
+ * so that the lever does not have to wait for it. */
+static RoundArt sport_art;static int sport_size,sport_row;
+static const RoundArt *round_art=&art_pool.round; /* the one on the screen */
 #define STRIP_ROWS 16
 static lv_color_t strip[WING_W*STRIP_ROWS];
 static lv_img_dsc_t strip_image;
@@ -58,14 +63,14 @@ static int round_angle(int dx,int dy)
  return a>ROUND_SPAN?-1:a;
 }
 /* A stroke of the scale from radius r0 to r1. */
-static void stroke(int r,int a16,int r0,int r1,int half16,unsigned color)
+static void stroke(RoundArt *art,int r,int a16,int r0,int r1,int half16,unsigned color)
 {
  int w=2*r+8,mid=r+4,c,s,x,y,x0,x1,y0,y1;direction(a16,&c,&s);
  x0=c*r0/32767;x1=c*r1/32767;y0=s*r0/32767;y1=s*r1/32767;
  if(x0>x1){x=x0;x0=x1;x1=x;}
  if(y0>y1){y=y0;y0=y1;y1=y;}
  for(y=y0-3;y<=y1+3;y++)for(x=x0-3;x<=x1+3;x++){
-  int along=(x*c+y*s)/32767,off=(x*s-y*c)/2048,cover;lv_color_t *p=&art_pool.round.face[(y+mid)*w+x+mid];
+  int along=(x*c+y*s)/32767,off=(x*s-y*c)/2048,cover;lv_color_t *p=&art->face[(y+mid)*w+x+mid];
   if(along<r0 || along>r1)continue;
   if(off<0)off=-off; /* sixteenths of a pixel */
   cover=clamp256((half16+8-off)*16);
@@ -74,11 +79,10 @@ static void stroke(int r,int a16,int r0,int r1,int half16,unsigned color)
 }
 /* 256 on a circle of radius r16, 0 beside a line of that width; all in sixteenths of a pixel. */
 static int on_ring(int d,int r16,int half16){int off=d-r16;if(off<0)off=-off;return clamp256((half16+8-off)*16);}
-static void round_face(int r,int kind)
+static void round_rows(RoundArt *art,const Skin *skin,int r,int first,int last)
 {
  int w=2*r+8,mid=r+4,x,y,i,hole=(r-r*84/190)*16,from=(r-r*50/190)*16,to=(r-9)*16;
- if(pool.kind==kind && pool.size==r)return;
- for(y=0;y<w;y++)for(x=0;x<w;x++){
+ for(y=first;y<last && y<w;y++)for(x=0;x<w;x++){
   int dx=x-mid,dy=y-mid,d=isq((dx*dx+dy*dy)*256);unsigned color=skin->bg;
   if(d<r*16+32){
    color=blend(skin->bg,d<hole?skin->hole:skin->disc,clamp256((r*16+8-d)*16));
@@ -86,12 +90,25 @@ static void round_face(int r,int kind)
    color=blend(color,skin->ring,on_ring(d,r*16-8,16));
    color=blend(color,skin->inner,on_ring(d,hole,12));
   }
-  art_pool.round.face[y*w+x]=lv_color_hex(color);
-  art_pool.round.at[y*w+x]=(short)(d>=from && d<=to?round_angle(dx,dy):-1);
+  art->face[y*w+x]=lv_color_hex(color);
+  art->at[y*w+x]=(short)(d>=from && d<=to?round_angle(dx,dy):-1);
  }
- for(i=0;i<=20;i++){int big=i%5==0;
-  stroke(r,ROUND_START+i*ROUND_SPAN/20,r-r*(big?30:20)/190,r-9,big?24:10,big?0xffffff:skin->tick);}
- pool.kind=kind;pool.size=r;
+ if(last>=w)for(i=0;i<=20;i++){int big=i%5==0; /* the strokes at the end, over all of it */
+  stroke(art,r,ROUND_START+i*ROUND_SPAN/20,r-r*(big?30:20)/190,r-9,big?24:10,big?0xffffff:skin->tick);}
+}
+static void round_face(int r)
+{
+ round_art=&art_pool.round;
+ if(pool.kind==POOL_ROUND && pool.size==r)return;
+ round_rows(&art_pool.round,&skins[0],r,0,2*r+8);pool.kind=POOL_ROUND;pool.size=r;
+}
+/* Paints that many more rows of the Sport dial. 1 = it is complete. */
+static int sport_ready(int width,int rows)
+{
+ int r=width>=1100?ROUND_R:132,w=2*r+8;
+ if(sport_size!=r){sport_size=r;sport_row=0;}
+ if(sport_row<w){round_rows(&sport_art,&skins[1],r,sport_row,sport_row+rows);sport_row+=rows;}
+ return sport_row>=w;
 }
 /* The rows of a picture that is made while it is drawn: paint() fills one strip of 16 rows, of which the columns x1 to x2
  * are wanted. */
@@ -124,7 +141,7 @@ static void round_paint(const N57Ui *u,unsigned g,int y,int rows,int x1,int x2,i
 {
  int row,x,e=u->dial_at[g];
  for(row=0;row<rows;row++){
-  const lv_color_t *face=art_pool.round.face+(y+row)*w;const short *at=art_pool.round.at+(y+row)*w;lv_color_t *out=strip+row*w;
+  const lv_color_t *face=round_art->face+(y+row)*w;const short *at=round_art->at+(y+row)*w;lv_color_t *out=strip+row*w;
   memcpy(out+x1,face+x1,(size_t)(x2-x1+1)*sizeof *out);
   if(e<0)continue;
   for(x=x1;x<=x2;x++){
@@ -235,15 +252,15 @@ static void round_dial(N57Ui *u,const N57Model *m,unsigned g,unsigned id,int cx,
  lv_obj_set_pos(o,cx-r-4,cy-r-4);lv_obj_set_size(o,2*r+8,2*r+8);lv_obj_clear_flag(o,LV_OBJ_FLAG_SCROLLABLE);
  lv_obj_add_event_cb(o,round_over,LV_EVENT_DRAW_MAIN,u);
 }
-/* The session peaks: under the live numbers of the dials, and of power and torque in the Bars layout. */
+/* The session peaks: under the live numbers of the dials, and of power and torque in the G series and Bars layouts. */
 static void sport_update(N57Ui *u,const N57Model *m)
 {
  unsigned g;
  for(g=0;g<2;g++){
-  unsigned id=u->sport?u->gauge_id[g]:g?N57_TORQUE:N57_POWER;char text[24]="";double v=0;
+  unsigned id=u->sport || u->wings?u->gauge_id[g]:g?N57_TORQUE:N57_POWER;char text[24]="";double v=0;
   if(!u->peak[g])continue;
   if(m->peak_valid[id]){
-   v=n57_convert(m,id,m->peaks[id]);if(v<0 && u->dial_min[g]==0)v=0;
+   v=n57_convert(m,id,m->peaks[id]);if(v<0 && (u->wings || u->dial_min[g]==0))v=0;
    snprintf(text,sizeof text,"max %.*f",id==N57_POWER || id==N57_TORQUE?0:n57_decimals(m,id),v);
   }
   if(strcmp(lv_label_get_text(u->peak[g]),text))lv_label_set_text(u->peak[g],text);
@@ -299,7 +316,7 @@ static void drive_round(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned 
  unsigned i,n=0,other[4];
  const lv_font_t *f=wide?&lv_font_montserrat_40:&lv_font_montserrat_20;
  for(i=0;i<count && n<4;i++)if(ids[i]!=N57_POWER && ids[i]!=N57_TORQUE)other[n++]=ids[i];
- u->sport=1;round_face(r,POOL_ROUND);
+ u->sport=1;round_face(r);
  round_dial(u,m,0,N57_POWER,cx,cy,r);round_dial(u,m,1,N57_TORQUE,w-cx,cy,r);
  for(i=0;i<n;i++){
   unsigned id=other[i];int right=i&1u;lv_obj_t *name,*value;
@@ -348,7 +365,7 @@ static void drive_race(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned c
  int w=u->width,wide=w>=1100,r=wide?ROUND_R:132,cx=wide?212:148*w/800,cy=240,most=w-2*(cx+r)-16,mid=w/2,y;
  unsigned i,j,n=0,left,state=gear_state(m,now);N57Mask used=0;int oil=n57_oil_pressure(m),three=oil && state>=3,off=three && wide?most/4:0,down=wide?72:three?53:70;
  const lv_font_t *f=wide?&lv_font_montserrat_40:&lv_font_montserrat_28;
- u->sport=1;round_face(r,POOL_SPORT);
+ u->sport=1;sport_ready(w,2*r+8);round_art=&sport_art;
  for(i=0;i<6 && n<2;i++)for(j=0;j<count;j++)if(ids[j]==first[i]){
   used|=N57_BIT(first[i]);round_dial(u,m,n,first[i],n?w-cx:cx,cy,r);n++;break;}
  for(i=0;i<2;i++){ /* at the top right, as on the Gauges layout */

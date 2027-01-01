@@ -131,6 +131,9 @@ static void wing(N57Ui *u,const N57Model *m,unsigned g,unsigned id)
  caps(centered(u->screen,live_name(id),cx,cy-(wide?60:47),wide?160:130,wide?&n57_font_16:&lv_font_montserrat_14,CAPTION));
  u->values[id]=centered(u->screen,"--",cx,cy-f->line_height/2+(wide?1:2),wide?200:142,f,TEXT);u->value_fonts[id]=f;
  centered(u->screen,unit,cx,cy+(wide?34:23),120,wide?&lv_font_montserrat_20:&n57_font_16,MUTED);
+ if(id==N57_POWER || id==N57_TORQUE){ /* the highest of the session, as on the dials but without a mark on the scale; on the small screen away from its numbers */
+  u->peak[g]=raw_label(u->screen,"",cx-65+(wide?0:g?-16:16),cy+(wide?66:47),130,&n57_font_16,0xffc247);lv_obj_set_style_text_align(u->peak[g],LV_TEXT_ALIGN_CENTER,0);
+ }
 }
 static void drive_wings(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count)
 {
