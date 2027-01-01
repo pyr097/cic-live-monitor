@@ -21,7 +21,7 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.7.
-The current build is **0.9.7 Release 9** (version 0.9.7.9). Compared with the original:
+The current build is **0.9.7 Release 9.1** (version 0.9.7.9.1). Compared with the original:
 
 **Look**
 
@@ -555,7 +555,7 @@ Values 34, 35 and 41 never appear on screen; 34 and 35 are read only while loggi
 ## Installation
 
 > [!IMPORTANT]
-> Live Monitor 0.9.7 Release 9 requires the latest version of CFW: **[latest CFW](https://github.com/pyr097/cic-plugin-framework/releases/latest)**. `REMOTE_HMI` must be active.
+> Live Monitor 0.9.7 Release 9.1 requires the latest version of CFW: **[latest CFW](https://github.com/pyr097/cic-plugin-framework/releases/latest)**. `REMOTE_HMI` must be active.
 
 ### Recommended: BMW CIC USB Suite
 
@@ -579,7 +579,7 @@ To remove only Live Monitor, use **Settings > CFW** in the car. The **Uninstall*
 2. Extract the ZIP of the [latest release](https://github.com/pyr097/cic-live-monitor/releases/latest) to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.9 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.9.1 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 

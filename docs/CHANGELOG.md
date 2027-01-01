@@ -2,12 +2,17 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
-## 0.9.7 Release 9 (0.9.7.9)
+## 0.9.7 Release 9.1 (0.9.7.9.1)
+
+Takes the place of Release 9, which was withdrawn, and has all of it.
 
 **Fixed**
 
 - **Clearing faults on the E series**: the Faults tab sends `14 FF FF` now, the request in BMW's own files for all of these control units. Some refused
   the earlier `14 FF 00` or did nothing. As in BMW Diagnostics 0.5.2 by josemalm32. The F series was right already.
+- **Engine missing from a fault scan**: when the engine control unit does not answer the first request of a scan, it is asked once more. It was sometimes
+  missing from the list until the next scan. As in BMW Diagnostics 0.5.1.
+- When the diagnosis service is not available, the code of the error comes first in the message, so that it is not cut off. As in BMW Diagnostics 0.5.2.
 - **Export logs to USB** while CSV logging is on: the last rows, still in memory, are in the export too. Found by
   [AdamOnDrive](https://github.com/AdamOnDrive).
 

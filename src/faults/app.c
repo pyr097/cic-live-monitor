@@ -468,8 +468,8 @@ static void do_scan(BdApp *a)
     cfw_lock(); a->n = 0; a->offset = 0; cfw_unlock();
     if ((rc = open_transport(a, 0)) != 0) {
         cfw_lock();
-        snprintf(a->msg, sizeof a->msg, T(a, "Sin acceso al servicio de diagn\xc3\xb3stico (E%d)",
-                                             "Diagnosis service unavailable (E%d)"), -rc);
+        snprintf(a->msg, sizeof a->msg, T(a, "E%d: sin servicio de diagn\xc3\xb3stico",
+                                             "E%d: Diagnosis service unavailable"), -rc);
         cfw_unlock();
         return;
     }
@@ -513,10 +513,13 @@ static void do_scan(BdApp *a)
             set_progress(a, pb);
             {
                 unsigned timeout = addrs[p][i] == 0x12 ? 1500u : 500u;
-                r = bd_query(a, addrs[p][i], p ? BD_REQ_UDS_IDENT : BD_REQ_KWP_IDENT,
-                             p ? 3u : 2u, resp, &rn, &nrc, timeout);
-                if (addrs[p][i] == 0x12)
-                    cfw_log("engine12 ident proto=%c rc=%d bytes=%u nrc=%02X", kinds[p], r, rn, nrc);
+                unsigned tries = addrs[p][i] == 0x12 ? 2u : 1u;   /* the engine may miss the first request */
+                do {
+                    r = bd_query(a, addrs[p][i], p ? BD_REQ_UDS_IDENT : BD_REQ_KWP_IDENT,
+                                 p ? 3u : 2u, resp, &rn, &nrc, timeout);
+                    if (addrs[p][i] == 0x12)
+                        cfw_log("engine12 ident proto=%c rc=%d bytes=%u nrc=%02X", kinds[p], r, rn, nrc);
+                } while (r == 2 && --tries && !cfw_job_cancelled());
             }
             if (r != 0) continue;
             ok = p == 0 ? bd_ident_kwp(resp, rn, &diag, var) == 0
@@ -640,8 +643,8 @@ static void do_clear(BdApp *a, int which)
     save_report(a, "faults-before-clear.txt");
     if ((rc = open_transport(a, 1)) != 0) {
         cfw_lock();
-        snprintf(a->msg, sizeof a->msg, T(a, "Sin acceso al servicio de diagn\xc3\xb3stico (E%d)",
-                                             "Diagnosis service unavailable (E%d)"), -rc);
+        snprintf(a->msg, sizeof a->msg, T(a, "E%d: sin servicio de diagn\xc3\xb3stico",
+                                             "E%d: Diagnosis service unavailable"), -rc);
         cfw_unlock();
         return;
     }
