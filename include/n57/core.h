@@ -2,7 +2,7 @@
 #define N57_CORE_H
 #include <stddef.h>
 #include <stdint.h>
-#define N57_VERSION "0.9.7.4"
+#define N57_VERSION "0.9.7.5"
 #define N57_HISTORY 301
 #define N57_PAGES 6
 #define N57_LAYOUTS 6 /* Driving page: gauges, digital, bars, overview, G series, Sport */
@@ -100,10 +100,6 @@ typedef struct {
 } N57Gear;
 /* What the gearbox did since the monitor was opened, for the Gearbox page. */
 typedef struct { uint32_t ms[9],stamp; unsigned last,changes,has_oil; float oil; } N57GearBook;
-/* The highest values from D/S until the lever went back; then shown for a moment. */
-typedef struct { unsigned on,show; uint32_t since,ended; float power,torque,boost,oil; /* kW, Nm, bar, C; 0 none */ } N57SportRun;
-#define N57_RUN_LEAST_MS 20000u /* shorter ones are not worth it */
-#define N57_RUN_SHOW_MS 6000u
 /* BMW: 74 to 90 C is usual for the oil of a warm gearbox, and a fault is stored at 145. Hot is a guide value of this app. */
 #define N57_HOT_GEARBOX 125.0f
 #define N57_WARM_GEARBOX 60.0f
@@ -160,7 +156,7 @@ typedef struct {
  const struct N57Dpf *dpf;const struct N57Timer *timer; /* or NULL */
  unsigned view_at,view_button; /* N57_VIEW_*; the highlighted button or card */
  N57Tyre tyre[N57_TYRES];
- N57Gear gear;N57GearBook book;N57SportRun run;
+ N57Gear gear;N57GearBook book;
  unsigned by_lever;              /* the lever brings the Sport layout */
  unsigned layout_back,sport_was; /* the layout to return to, plus 1; what the lever said the last time */
  const struct N57Check *check;const struct N57Pull *pull; /* or NULL */
@@ -187,6 +183,7 @@ unsigned n57_first_page(const N57Model *m);
 unsigned n57_interval(unsigned id, unsigned page);
 /* The cards of the Tests page this engine can do. Returns how many. */
 unsigned n57_tests(const N57Model *m,unsigned views[4]);
+int n57_oil_pressure(const N57Model *m); /* there has been some */
 void n57_overview(const N57Model *m,N57Overview *o);
 /* Follows the values; 1 = something new was learned, to be saved. */
 int n57_learn(N57Model *m,uint32_t now);
@@ -203,7 +200,7 @@ int n57_geared(const N57Model *m,uint32_t now);
  * moves again. */
 void n57_follow_gear(N57Model *m,uint32_t now);
 /* Keeps the times in each gear and the highest values of a drive in D/S. Called all the time. */
-void n57_gear_keep(N57Model *m,uint32_t now);
+void n57_gear_keep(N57Model *m);
 /* Engine speed minus turbine speed in rpm. 0 = not known. */
 int n57_slip(const N57Model *m,uint32_t now,double *slip);
 /* The warning to show first. */

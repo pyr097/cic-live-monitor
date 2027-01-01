@@ -103,11 +103,12 @@ static void wing_turn(N57Ui *u,unsigned g,int at)
 }
 static void wing(N57Ui *u,const N57Model *m,unsigned g,unsigned id)
 {
- int w=u->width,wide=w>=1100,steps,i,top=wide?66:104,left,cx,cy=240;Dial d;char text[16];lv_obj_t *o;const char *unit=n57_display_unit(m,id);
+ int w=u->width,wide=w>=1100,steps,i,top=wide?66:104,left,cx,cy=240;Dial d;char text[16];lv_obj_t *o;const char *unit=id==N57_POWER?power_unit(m):n57_display_unit(m,id);
  const lv_font_t *f=wide?&n57_font_72:&lv_font_montserrat_48;
- dial_scale(m,id,&d);
+ if(id==N57_POWER || id==N57_TORQUE){d.min=0;d.max=n57_top(m,id);d.scale=1.0f;}else dial_scale(m,id,&d);
  if(id==N57_RPM){steps=d.max/1000;if(steps>7)steps/=2;}
  else if(id==N57_BOOST){if(!strcmp(unit,"kPa"))d.max=300;steps=d.max<100?4:6;}
+ else if(id==N57_POWER || id==N57_TORQUE)steps=d.max%6==0 && d.max/6%5==0?6:d.max%4==0?4:5;
  else if(d.max==280){steps=4;}else steps=5;
  u->dial_min[g]=d.min;u->dial_max[g]=d.max;u->dial_scale[g]=d.scale;u->dial_at[g]=-1;u->gauge_id[g]=id;u->dial_steps[g]=(unsigned)steps;
  u->dial_red[g]=id==N57_RPM?WING_ONE*85/100:WING_ONE+1;
@@ -133,19 +134,21 @@ static void wing(N57Ui *u,const N57Model *m,unsigned g,unsigned id)
 }
 static void drive_wings(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned count)
 {
- static const unsigned first[]={N57_RPM,N57_BOOST,N57_COOLANT,N57_OIL};
+ static const unsigned first[]={N57_POWER,N57_TORQUE,N57_RPM,N57_BOOST,N57_COOLANT,N57_OIL};
  int wide=u->width>=1100,y,step;unsigned i,j,n=0,left=0;N57Mask used=0;
  wing_shape(wide);u->wings=1;
- for(i=0;i<4 && n<2;i++)for(j=0;j<count;j++)if(ids[j]==first[i]){used|=N57_BIT(first[i]);wing(u,m,n++,first[i]);break;}
+ for(i=0;i<6 && n<2;i++)for(j=0;j<count;j++)if(ids[j]==first[i]){used|=N57_BIT(first[i]);wing(u,m,n++,first[i]);break;}
  for(i=0;i<2;i++){ /* at the top right, as on the Gauges layout */
   unsigned id=i?N57_COOLANT:N57_OIL;
   for(j=0;j<count;j++)if(ids[j]==id && !(used&N57_BIT(id))){used|=N57_BIT(id);corner_signal(u,id,(int)i);}
  }
  for(i=0;i<count;i++)left+=!(used&N57_BIT(ids[i]));
- if(left>4)left=4;
+ {int oil=n57_oil_pressure(m);left+=(unsigned)oil;if(left>4)left=4;
  if(!left)return;
- step=left<3?(wide?116:100):84;y=240-((int)(left-1u)*step+(wide?74:62))/2;
- for(i=0;i<count && left;i++)if(!(used&N57_BIT(ids[i]))){
-  const lv_font_t *f=left<3 || step>90?(wide?&lv_font_montserrat_48:&lv_font_montserrat_40):&lv_font_montserrat_28;
-  left--;pair_signal(u,m,ids[i],u->width/2,y,wide?300:210,f);y+=step;}
+ step=left<3?(wide?116:100):left==3 && wide?104:84;y=240-((int)(left-1u)*step+(wide?74:62))/2;
+ for(i=0;i<count+1u && left;i++){
+  unsigned id=i<count?ids[i]:N57_OIL_BAR;
+  const lv_font_t *f=step>104 || (!wide && step>84)?(wide?&lv_font_montserrat_48:&lv_font_montserrat_40):step>90?&lv_font_montserrat_40:&lv_font_montserrat_28;
+  if(i<count?(used&N57_BIT(id))!=0:!oil)continue;
+  left--;pair_signal(u,m,id,u->width/2,y,wide?300:210,f);y+=step;}}
 }

@@ -185,7 +185,6 @@
     {"Take a look","Auffaellig","A verifier","Da controllare","Let op","Atenção","Uwaga","Внимание"},
     {"Not checked","Nicht geprueft","Non controle","Non controllato","Niet getest","Não testado","Nie sprawdzono","Не проверено"},
     {"Gearbox oil","Getriebeoel","Huile de boite","Olio cambio","Bakolie","Óleo da caixa","Olej skrzyni","Масло АКПП"},
-    {"Sport drive","Sportfahrt","Trajet Sport","Guida Sport","Sportrit","Condução Sport","Jazda Sport","Поездка Sport"},
     {"Hottest oil","Oel max.","Huile max.","Olio max","Olie max.","Óleo máx.","Olej maks.","Масло макс."},
     {"Intake air","Ansaugluft","Air admission","Aria aspirata","Inlaatlucht","Ar admissão","Powietrze","Воздух"},
     {"Last check","Letzte Pruefung","Dernier controle","Ultimo controllo","Laatste controle","Última verificação","Ostatnia kontrola","Последняя проверка"},

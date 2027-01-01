@@ -94,7 +94,14 @@ int main(void) {
   n57_key(&m,10,2,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_PULL && n57_key(&m,8,1,1)==N57_CMD_PULL);
   n57_key(&m,2,1,1);m.gear.known=1;m.book.changes=9;n57_key(&m,10,1,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_GEARBOX && n57_needed(&m)==N57_BIT(N57_RPM));
   n57_key(&m,10,1,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_GEARBOX && !m.book.changes);n57_key(&m,9,1,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_TESTS && m.view_button==3);
-  m.gear.known=0;n57_key(&m,13,1,1);assert(!m.view_at && m.page==N57_DPF);
+  m.gear.known=0;
+  /* Turning and moving sideways stay on the page; from the Monitor tab Tests is to the right of Edit. */
+  m.view_button=0;n57_key(&m,13,1,1);assert(m.view_at && m.view_button==1);n57_key(&m,12,1,1);assert(m.view_button==2);n57_key(&m,14,2,1);assert(!m.view_button);
+  n57_key(&m,11,1,1);assert(m.view_button==3);n57_key(&m,8,1,1);assert(!m.view_at && m.page==N57_ENGINE && m.mon_at==1);
+  n57_key(&m,11,1,1);assert(m.page==N57_ENGINE && !m.mon_at);n57_key(&m,12,1,1);n57_key(&m,8,1,1);n57_key(&m,8,1,1);assert(m.view_at==N57_VIEW_TIMES);
+  n57_key(&m,13,1,1);assert(m.view_button==1);n57_key(&m,11,1,1);n57_key(&m,8,1,1);n57_key(&m,2,1,1);assert(!m.view_at && m.mon_at==1);
+  n57_key(&m,12,1,1);assert(m.page==N57_DPF);n57_key(&m,11,1,1);assert(m.page==N57_ENGINE);n57_key(&m,11,1,1);assert(m.page==N57_DRIVE);n57_key(&m,13,1,1);n57_key(&m,13,1,1);assert(m.page==N57_DPF);
+  m.page=N57_DRIVE;m.layout=N57_GSERIES;m.available|=N57_BIT(N57_OIL_BAR);assert(n57_needed(&m)&N57_BIT(N57_OIL_BAR));m.layout=0;assert(!(n57_needed(&m)&N57_BIT(N57_OIL_BAR)));
   /* The Overview: tyres, and what stands in for a missing value. */
   n57_init(&m,1);m.layout=N57_OVERVIEW;n57_overview(&m,&o);
   assert(o.box[0]==N57_OIL && o.box[2]==N57_RAIL && o.box[5]==N57_BATTERY && o.corner[2]==N57_REGEN_DISTANCE && (n57_needed(&m)&N57_BIT(N57_SOOT)));

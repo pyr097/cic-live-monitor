@@ -2,6 +2,20 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.7 Release 5 (0.9.7.5)
+
+**Changed**
+
+- **G series** layout: power and torque are on the scales now, with RPM and boost between them.
+- **Oil pressure** between the scales of the G series and the dials of the Sport layout, on engines that give it and once the sensor has shown some.
+- The highest values of a drive in D/S are no longer shown after it. The layout before simply comes back.
+
+**Fixed**
+
+- **Tests** (acceleration times, engine check, pull recorder, gearbox) could hardly be reached: on the Monitor tab only moving down went to it, and
+  moving right or turning left for another tab. Now moving right goes from Edit to Tests, and on the Tests page and the pages behind it turning or
+  moving in any direction goes to the next card or button. Back leaves them.
+
 ## 0.9.7 Release 4 (0.9.7.4)
 
 **New**

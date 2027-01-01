@@ -282,17 +282,18 @@ unsigned n57_tests(const N57Model *m,unsigned views[4])
  if(m->gear.known)views[n++]=N57_VIEW_GEARBOX;
  return n;
 }
-/* The Tests page (its cards, then Back) and the pages behind it. */
+/* The Tests page (its cards, then Back) and the pages behind it. Turning or moving in any direction stays on the page. */
+#define NEXT(key) ((key)==10 || (key)==12 || (key)==13)
 static int view_key(N57Model *m,unsigned key,unsigned steps)
 {
  unsigned views[4],n=n57_tests(m,views),i,first=m->view_at==N57_VIEW_TIMES || m->view_at==N57_VIEW_GEARBOX;
  if(m->view_at==N57_VIEW_TESTS){
   if(key==2 || (key==8 && m->view_button>=n)){m->view_at=0;return N57_CMD_NONE;}
   if(key==8){m->view_at=views[m->view_button];m->view_button=0;return N57_CMD_NONE;}
-  while(steps--)m->view_button=(m->view_button+(key==10?1u:n))%(n+1u);
+  while(steps--)m->view_button=(m->view_button+(NEXT(key)?1u:n))%(n+1u);
   return N57_CMD_NONE;
  }
- if(key==9 || key==10){m->view_button^=steps&1u;return N57_CMD_NONE;}
+ if(key>=9){m->view_button^=steps&1u;return N57_CMD_NONE;}
  /* Back is the first button of the times, so that a press does not clear them, and the second one of the others. */
  if(key==2 || (m->view_button==0)==(first!=0)){
   for(i=0;i<n && views[i]!=m->view_at;i++){}
@@ -309,7 +310,7 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
  if(!pressed) return N57_CMD_NONE;
  if(steps>24) steps=24;
  if(!steps) steps=1;
- m->moved=0;m->run.show=0;
+ m->moved=0;
  if(m->edit)return editor_key(m,key,steps);
  if(key!=8)m->times_armed=0;
  if(m->dpf_history){
@@ -320,8 +321,7 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
  }
  if(m->view_at){
   if(m->page!=N57_ENGINE)m->view_at=0;
-  else if(key==2 || key==8 || key==9 || key==10)return view_key(m,key,steps);
-  else m->view_at=0; /* changing tab also leaves it */
+  else if(key==2 || (key>=8 && key<=14))return view_key(m,key,steps);
  }
  if(m->page==N57_CHARTS && !m->detail && !user_page(m,m->page) && (key==9 || key==10))return N57_CMD_NONE; /* one button */
  if(m->page==N57_DPF && !m->detail && (m->available&N57_BIT(N57_REGEN)) && !user_page(m,m->page) && (key==8 || key==9 || key==10)){
@@ -333,6 +333,8 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
   else {m->selected=ids[m->dpf_at-1u];m->detail=1;}
   return N57_CMD_NONE;
  }
+ /* Edit and Tests stand side by side: right and left go from one to the other, and only then to the next tab. */
+ if(m->page==N57_ENGINE && !m->detail && ((key==12 && !m->mon_at) || (key==11 && m->mon_at==1))){m->mon_at=key==12;m->edit_serial++;return N57_CMD_NONE;}
  if(m->page==N57_ENGINE && !m->detail && (key==8 || key==9 || key==10)){
   unsigned ids[N57_PAGE_SLOTS],n=n57_page_signals(m,N57_ENGINE,ids),buttons=2; /* Edit and Tests */
   m->edit_serial++;
@@ -419,6 +421,8 @@ static unsigned take(N57Mask *left,const unsigned char *list)
  for(;*list!=END;list++)if(*left>>*list&1u){*left&=~N57_BIT(*list);return *list;}
  return N57_SIGNALS;
 }
+/* The ECU has a number for the oil pressure also in cars without the sensor. */
+int n57_oil_pressure(const N57Model *m){return (m->available&N57_BIT(N57_OIL_BAR)) && m->peak_valid[N57_OIL_BAR] && m->peaks[N57_OIL_BAR]>=0.3;}
 /* Each place has its own value; what the engine does not give is replaced by something else it does. The third box is for
  * the oil pressure, once there is some: the ECU has a number for it also in cars without the sensor. */
 void n57_overview(const N57Model *m,N57Overview *o)
@@ -430,7 +434,7 @@ void n57_overview(const N57Model *m,N57Overview *o)
  static const unsigned char any[]={N57_THROTTLE,N57_IGNITION,N57_LAMBDA1,N57_EGT,N57_PEDAL,N57_MAF,N57_RAIL,N57_WASTEGATE,
   N57_INJECTION,N57_MAP,N57_CHARGE,N57_BATT_A,N57_BATT_T,N57_LAMBDA2,N57_BARO,END};
  N57Mask left=m->available;unsigned i;
- if(!m->peak_valid[N57_OIL_BAR] || m->peaks[N57_OIL_BAR]<0.3)left&=~N57_BIT(N57_OIL_BAR);
+ if(!n57_oil_pressure(m))left&=~N57_BIT(N57_OIL_BAR);
  for(i=0;i<6;i++)o->box[i]=take(&left,box[i]);
  if(o->box[3]!=END)left&=~N57_BIT(N57_MAP); /* the same reading twice */
  for(i=0;i<4;i++)o->corner[i]=take(&left,corner[i]);
@@ -450,21 +454,12 @@ void n57_follow_gear(N57Model *m,uint32_t now)
  sport=fresh && m->gear.sport;
  if(sport==m->sport_was)return;
  m->sport_was=sport;
- if(sport){memset(&m->run,0,sizeof m->run);m->run.on=1;m->run.since=now;if(m->layout!=N57_SPORT){m->layout_back=m->layout+1u;m->layout=N57_SPORT;}}
- else {
-  m->run.show=m->run.on && now-m->run.since>=N57_RUN_LEAST_MS && (m->run.power>0 || m->run.torque>0);m->run.on=0;m->run.ended=now;
-  if(m->layout_back){m->layout=m->layout_back-1u;m->layout_back=0;}
- }
+ if(sport){if(m->layout!=N57_SPORT){m->layout_back=m->layout+1u;m->layout=N57_SPORT;}}
+ else if(m->layout_back){m->layout=m->layout_back-1u;m->layout_back=0;}
 }
-static void top_of(float *most,const N57Model *m,unsigned id,uint32_t now){if(n57_valid(m,id,now) && m->sample[id].value>*most)*most=(float)m->sample[id].value;}
-void n57_gear_keep(N57Model *m,uint32_t now)
+void n57_gear_keep(N57Model *m)
 {
  const N57Gear *g=&m->gear;N57GearBook *b=&m->book;
- if(m->run.show && (uint32_t)(now-m->run.ended)>=N57_RUN_SHOW_MS)m->run.show=0;
- if(m->run.on){
-  top_of(&m->run.power,m,N57_POWER,now);top_of(&m->run.torque,m,N57_TORQUE,now);top_of(&m->run.boost,m,N57_BOOST,now);
-  if(g->has_oil && g->oil>m->run.oil)m->run.oil=g->oil;
- }
  if(!g->known || g->stamp==b->stamp)return;
  if(b->last && g->gear && (uint32_t)(g->stamp-b->stamp)<N57_GEAR_MS){ /* a longer silence counts for no gear */
   if(g->gear==b->last)b->ms[g->gear]+=g->stamp-b->stamp;else b->changes++;
@@ -579,7 +574,8 @@ N57Mask n57_needed(const N57Model *m)
   for(i=0;i<4;i++)if(o.corner[i]<N57_SIGNALS)NEED(o.corner[i]);
  }
  else for(i=0;i<count;i++)if(ids[i]<N57_SIGNALS)NEED(ids[i]);
- if(m->page==N57_DRIVE){NEED(N57_COOLANT);NEED(N57_OIL);NEED(N57_BATTERY);NEED(N57_REGEN);NEED(N57_RPM);} /* its warnings */
+ if(m->page==N57_DRIVE){NEED(N57_COOLANT);NEED(N57_OIL);NEED(N57_BATTERY);NEED(N57_REGEN);NEED(N57_RPM); /* its warnings */
+  if(m->layout==N57_GSERIES || m->layout==N57_SPORT)NEED(N57_OIL_BAR);}
  for(i=0;i<3;i++)if(m->limits[i]>0)NEED(alert[i]);
  if(mask&N57_BIT(N57_OIL_BAR))NEED(N57_RPM); /* only a running engine tells whether there is a sensor */
  if(mask&N57_BIT(N57_BOOST)){NEED(N57_MAP);NEED(N57_BARO);}

@@ -122,18 +122,18 @@ static void engines_drive(lv_disp_t *display,N57Ui *ui){
    n57_language=was;m.spanish=0;
    assert((ui->gear_label!=NULL)==(l==N57_LAYOUTS));
   }
-  if(i%9==0){ /* The Gearbox page, its card, and what a drive in D/S reached. */
+  if(i%9==0){ /* The Gearbox page and its card. */
    unsigned lang,was=n57_language,v;
    m.gear.known=m.gear.has_oil=1;m.gear.place='D';m.gear.gear=5;m.gear.converter=1;m.gear.oil=131;m.gear.stamp=1000;m.gear.turbine=5344;m.gear.engine=5504;
    for(v=1;v<9;v++)m.book.ms[v]=v*v*(v<7 || i%2?31000u:0u);
-   m.book.changes=128;m.book.has_oil=1;m.book.oil=131;m.run.show=1;m.run.since=0;m.run.ended=754000;m.run.power=231;m.run.torque=587;m.run.boost=1.84f;m.run.oil=131;
-   for(lang=N57_LANG_EN;lang<N57_LANGS;lang++)for(v=0;v<3;v++){
-    n57_language=lang;m.spanish=lang==N57_LANG_ES;m.screens_serial++;m.page=v==2?N57_DRIVE:N57_ENGINE;m.view_at=v==0?N57_VIEW_GEARBOX:v==1?N57_VIEW_TESTS:0;m.layout=lang%2?0:1;
+   m.book.changes=128;m.book.has_oil=1;m.book.oil=131;
+   for(lang=N57_LANG_EN;lang<N57_LANGS;lang++)for(v=0;v<2;v++){
+    n57_language=lang;m.spanish=lang==N57_LANG_ES;m.screens_serial++;m.page=N57_ENGINE;m.view_at=v==0?N57_VIEW_GEARBOX:N57_VIEW_TESTS;
     n57_ui_update(ui,&m,1000);lv_refr_now(display);opaque();fits(ui->screen);
-    snprintf(name,sizeof name,"out/preview/%s-%u-l-%u-%u.ppm",v==0?"gearbox":v==1?"cards":"recap",i,lang,width);image(name);
+    snprintf(name,sizeof name,"out/preview/%s-%u-l-%u-%u.ppm",v==0?"gearbox":"cards",i,lang,width);image(name);
     if(!v)assert(has_text(ui->screen,"160 rpm") && has_text(ui->screen,"128"));
    }
-   n57_language=was;m.spanish=0;m.page=N57_DRIVE;m.view_at=0;memset(&m.book,0,sizeof m.book);memset(&m.run,0,sizeof m.run);
+   n57_language=was;m.spanish=0;m.page=N57_DRIVE;m.view_at=0;memset(&m.book,0,sizeof m.book);
   }
   memset(&m.gear,0,sizeof m.gear);
   m.layout=N57_OVERVIEW;if(m.available&N57_BIT(N57_REGEN))n57_sample(&m,N57_REGEN,0,1000,N57_DIAG);
@@ -250,6 +250,19 @@ int main(int argc,char **argv){
   for(l=N57_GSERIES;l<N57_LAYOUTS;l++){m.layout=l;n57_ui_update(&ui,&m,149000);lv_refr_now(display);assert(l==N57_SPORT?ui.sport && ui.gear_label!=NULL:ui.wings);
    snprintf(name,sizeof name,"out/preview/drive-%s-%u.ppm",l==N57_SPORT?"sport":"gseries",width);image(name);}
   m.layout=0;
+ }
+ {/* Oil pressure in the middle of G series and Sport, only once there has been some. */
+  unsigned l,lang,was=n57_language;N57Gear gear=m.gear;
+  m.available|=N57_BIT(N57_OIL_BAR);m.peak_valid[N57_OIL_BAR]=0;n57_sample(&m,N57_OIL_BAR,0,149000,N57_DEMO);m.page=N57_DRIVE;
+  for(l=N57_GSERIES;l<N57_LAYOUTS;l++){m.layout=l;n57_ui_update(&ui,&m,149000);assert(!ui.values[N57_OIL_BAR] && ui.values[N57_RPM] && ui.values[N57_BOOST] && ui.gauge_id[0]==N57_POWER && ui.gauge_id[1]==N57_TORQUE);}
+  n57_sample(&m,N57_OIL_BAR,3.4,149000,N57_DEMO);
+  for(l=N57_GSERIES;l<N57_LAYOUTS+1u;l++)for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){
+   m.layout=l<N57_SPORT?l:N57_SPORT;if(l==N57_LAYOUTS)memset(&m.gear,0,sizeof m.gear);
+   n57_language=lang;m.spanish=lang==N57_LANG_ES;n57_ui_update(&ui,&m,149000);lv_refr_now(display);opaque();fits(ui.screen);
+   assert(has_text(ui.screen,"3.4") && !has_part(ui.screen,"..."));
+   snprintf(name,sizeof name,"out/preview/oil-%u-%u-%u.ppm",l,lang,width);image(name);
+  }
+  n57_language=was;m.spanish=0;m.gear=gear;m.layout=0;m.available&=~N57_BIT(N57_OIL_BAR);m.peak_valid[N57_OIL_BAR]=0;
  }
  engines_drive(display,&ui);
  {/* Petrol: the DPF slot becomes the petrol page */
@@ -550,7 +563,7 @@ int main(int argc,char **argv){
   n57_language=N57_LANG_EN;
   n57_key(&c,2,1,1);assert(c.view_at==N57_VIEW_TESTS && c.view_button==2);SHOT("tests-all");
   n57_key(&c,10,2,1);SHOT("tests-back");n57_key(&c,8,1,1);assert(!c.view_at && c.page==N57_ENGINE && c.mon_at==1);
-  n57_key(&c,8,1,1);n57_key(&c,13,1,1);assert(!c.view_at && c.page!=N57_ENGINE);
+  n57_key(&c,8,1,1);n57_key(&c,13,1,1);assert(c.view_at==N57_VIEW_TESTS && c.view_button==1);n57_key(&c,2,1,1);n57_key(&c,13,1,1);assert(!c.view_at && c.page!=N57_ENGINE);
   n57_ui_finish(&cu);
 #undef PUT
 #undef SHOT

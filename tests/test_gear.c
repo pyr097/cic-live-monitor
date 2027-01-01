@@ -61,14 +61,12 @@ int main(void)
  n57_follow_gear(&m,100+2*N57_GEAR_MS);assert(m.layout==N57_SPORT);n57_follow_gear(&m,100+5*N57_GEAR_MS);assert(m.layout==1 && !m.layout_back);
  m.by_lever=0;m.gear.stamp=90000;n57_follow_gear(&m,90000);assert(m.layout==1);
  m.by_lever=1;n57_follow_gear(&m,90000);assert(m.layout==N57_SPORT);m.by_lever=0;n57_follow_gear(&m,90000);assert(m.layout==1);
- /* What a drive in D/S reached, the times in the gears and the warning. */
+ /* The times in the gears and the warning. */
  n57_init(&m,0);m.gear.known=m.gear.has_oil=1;m.gear.place='D';m.gear.mode=N57_GEAR_S;
  for(i=0;i<300;i++){uint32_t t=1000+i*100;m.gear.stamp=t;m.gear.gear=i<100?2:3;m.gear.sport=i>=50 && i<280;m.gear.oil=i==200?126:90;
-  n57_sample(&m,N57_RPM,3000,t,N57_DIAG);n57_sample(&m,N57_TORQUE,i==150?500:100,t,N57_DIAG);n57_derive(&m,t);n57_follow_gear(&m,t);n57_gear_keep(&m,t);
-  assert((n57_warnings(&m,t,0)==N57_WARN_GEARBOX)==(i==200));assert(m.run.show==(i>=280));}
- assert(m.run.torque==500 && m.run.power>150 && m.run.oil==126 && m.run.ended-m.run.since==23000);
+  n57_sample(&m,N57_RPM,3000,t,N57_DIAG);n57_sample(&m,N57_TORQUE,i==150?500:100,t,N57_DIAG);n57_derive(&m,t);n57_follow_gear(&m,t);n57_gear_keep(&m);
+  assert((n57_warnings(&m,t,0)==N57_WARN_GEARBOX)==(i==200));}
  assert(m.book.changes==1 && m.book.ms[2]==9900 && m.book.ms[3]==19900 && m.book.oil==126);
- n57_gear_keep(&m,m.run.ended+N57_RUN_SHOW_MS);assert(!m.run.show);
  assert(n57_first_warning(N57_WARN_GEARBOX|N57_WARN_TYRE)==N57_WARN_GEARBOX && n57_first_warning(N57_WARN_GEARBOX|N57_WARN_OIL)==N57_WARN_OIL);
  {double slip;assert(!n57_slip(&m,30900,&slip));m.gear.turbine=2880;assert(n57_slip(&m,30900,&slip) && slip==120);}
  puts("gearbox: GS19B, GS19D, F series, D/S, lost answers and the layout OK");return 0;

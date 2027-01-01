@@ -36,7 +36,7 @@ int main(void)
  assert(engine_select(&p,&r,e));
  r.bytes[3]++;assert(!engine_select(&p,&r,e));
  n57_available(&m,engine_signals(&p,e));assert(n57_visible(&m,N57_DPF));
- n57_key(&m,12,1,1);assert(m.page==N57_DPF);
+ n57_key(&m,13,1,1);assert(m.page==N57_DPF);
  p.no_dpf=1;n57_available(&m,engine_signals(&p,e));
  assert(!n57_visible(&m,N57_DPF) && m.page==N57_DRIVE); /* its page went away: the first one */
  p.no_dpf=0;p.count=2;n57_available(&m,engine_signals(&p,e));

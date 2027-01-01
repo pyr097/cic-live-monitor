@@ -346,7 +346,7 @@ static void drive_race(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned c
 {
  static const unsigned first[]={N57_POWER,N57_TORQUE,N57_RPM,N57_BOOST,N57_COOLANT,N57_OIL},rest[]={N57_BOOST,N57_TORQUE,N57_IAT,N57_MAF,N57_MAP,N57_THROTTLE};
  int w=u->width,wide=w>=1100,r=wide?ROUND_R:132,cx=wide?212:148*w/800,cy=240,most=w-2*(cx+r)-16,mid=w/2,y;
- unsigned i,j,n=0,left,state=gear_state(m,now);N57Mask used=0;
+ unsigned i,j,n=0,left,state=gear_state(m,now);N57Mask used=0;int oil=n57_oil_pressure(m),three=oil && state>=3,off=three && wide?most/4:0,down=wide?72:three?53:70;
  const lv_font_t *f=wide?&lv_font_montserrat_40:&lv_font_montserrat_28;
  u->sport=1;round_face(r,POOL_SPORT);
  for(i=0;i<6 && n<2;i++)for(j=0;j<count;j++)if(ids[j]==first[i]){
@@ -368,11 +368,14 @@ static void drive_race(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned c
   lv_obj_add_flag(u->lamp,LV_OBJ_FLAG_HIDDEN);
  }else if((m->available&N57_BIT(N57_RPM)) && !(used&N57_BIT(N57_RPM))){
   used|=N57_BIT(N57_RPM);pair_signal(u,m,N57_RPM,mid,80,most,wide?&n57_font_72:&lv_font_montserrat_48);}
- y=wide?240:216;left=2;
- for(i=0;i<6 && left>(state>=3?1u:0u);i++){
+ /* With both oils there are three values: the two beside each other, or on the small screen closer together. */
+ y=wide?240:three?203:216;left=2;
+ for(i=0;i<6 && left>(state>=3 || oil?1u:0u);i++){
   unsigned id=rest[i];
   if((used&N57_BIT(id)) || !(m->available&N57_BIT(id)))continue;
-  used|=N57_BIT(id);pair_signal(u,m,id,mid,y,most,f);y+=wide?72:70;left--;
+  used|=N57_BIT(id);
+  pair_signal(u,m,id,mid,y,most,f);y+=down;left--;
  }
- if(state>=3)u->gear_oil=add_pair(u,say(m,"Gearbox oil","Aceite de caja"),n57_display_unit(m,N57_OIL),mid,y,most,f)->value;
+ if(oil){pair_signal(u,m,N57_OIL_BAR,mid-off,y,off?most/2-8:most,f);if(!off)y+=down;}
+ if(state>=3)u->gear_oil=add_pair(u,say(m,"Gearbox oil","Aceite de caja"),n57_display_unit(m,N57_OIL),mid+off,y,off?most/2-8:most,f)->value;
 }

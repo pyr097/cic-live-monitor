@@ -582,7 +582,6 @@ u->peak[0]=u->peak[1]=NULL;u->user=NULL;memset(u->widget,0,sizeof u->widget);
 static void build(N57Ui *u,const N57Model *m,uint32_t now)
 {
  build_page(u,m,now);
- if(m->run.show && m->page==N57_DRIVE && !m->detail)recap(u,m);
  /* Status pill above the tabs: only for alerts and missing data. */
  u->status=label(u->screen,m->status,u->width/2-320,u->height-84,640,&lv_font_montserrat_14,TEXT);
  lv_obj_set_style_text_align(u->status,LV_TEXT_ALIGN_CENTER,0);
@@ -615,7 +614,7 @@ static unsigned long build_key(const N57Model *m)
  h=mix(h,&m->popups,sizeof m->popups);h=mix(h,&m->dpf_at,sizeof m->dpf_at);h=mix(h,&m->dpf_history,sizeof m->dpf_history);
  h=mix(h,&m->times_armed,sizeof m->times_armed);
  h=mix(h,&m->view_at,sizeof m->view_at);h=mix(h,&m->view_button,sizeof m->view_button);
- h=mix(h,&m->run.show,sizeof m->run.show);
+ {int oil=m->page==N57_DRIVE && (m->layout==N57_GSERIES || m->layout==N57_SPORT) && n57_oil_pressure(m);h=mix(h,&oil,sizeof oil);}
  if(m->view_at==N57_VIEW_TESTS)h=mix(h,&m->gear.known,sizeof m->gear.known);
  if(m->view_at==N57_VIEW_TESTS && m->check)h=mix(h,&m->check->count,sizeof m->check->count);
  if(m->view_at==N57_VIEW_CHECK && m->check){

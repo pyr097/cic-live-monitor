@@ -399,7 +399,7 @@ static void tick(uint32_t elapsed)
    times_mode();look(now);measure(now);
    n57_derive(&model,now);
    if(n57_learn(&model,now))engines_save();
-   if(shown){n57_follow_gear(&model,now);n57_gear_keep(&model,now);}
+   if(shown){n57_follow_gear(&model,now);n57_gear_keep(&model);}
   }
   if(in_use(now))closed_ms=now;
   else if((uint32_t)(now-closed_ms)>=(model.logging?LOG_KEEP_MS:KEEP_MS)){

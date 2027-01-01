@@ -21,14 +21,14 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.7.
-The current build is **0.9.7 Release 4** (version 0.9.7.4). Compared with the original:
+The current build is **0.9.7 Release 5** (version 0.9.7.5). Compared with the original:
 
 **Look**
 
 - New design in the style of BMW's Sport displays, with the same dark blue and red colours on every page.
 - **Gauges** layout: round power and torque dials with a glowing band behind the needle, with RPM, boost, oil and coolant around them.
-- **G series** layout: two angular scales for RPM and boost, with power and torque between them, and oil and coolant at the top.
-- **Sport** layout in black and red: the dials of Gauges with the gear, RPM, boost and gearbox oil between them, and oil and coolant at the top. On automatic cars
+- **G series** layout: two angular scales for power and torque, with RPM, boost and oil pressure between them, and oil and coolant at the top.
+- **Sport** layout in black and red: the dials of Gauges with the gear, RPM, boost, oil pressure and gearbox oil between them, and oil and coolant at the top. On automatic cars
   it [comes by itself](#sport) when the lever goes to D/S.
 - **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
 - **Overview** layout: the car from above with the temperatures, oil or fuel pressure, boost, intake air and battery around it.
@@ -192,13 +192,10 @@ off with **Settings > Sport layout in D/S**. You can also pick Sport by hand lik
   when the converter of the gearbox no longer slips.
 - The gear and D/S need a six-speed automatic of the E series with a GS19B or GS19D control unit. Other E series automatics are left alone.
 - F series with the eight-speed automatic: gear and oil temperature, but D/S is not recognised, so choose Sport by hand.
-- After at least 20 seconds in D/S, the highest power, torque, boost and gearbox oil temperature of that drive are shown for six seconds
-  when you leave it. Any key closes them.
+- Oil pressure, in the G series layout too, on [engines that give it](#what-works-on-which-engine), once the sensor has shown some.
 - The gearbox oil is blue below 60 °C. Above 125 °C a warning appears on every Live layout. BMW gives 74 to 90 °C as usual for a warm gearbox and stores a
   fault at 145; 125 is a guide value of this app.
 - Manual gearboxes, or a gearbox that does not answer: RPM stands in place of the gear.
-
-![What a drive in D/S reached](docs/images/sport-drive.png)
 
 **Monitor > Tests > Gearbox** shows the time in each gear, the number of gear changes, the slip of the converter, and the current and highest oil
 temperature. It counts while the Live tab or this page is open, and starts again when you open the monitor anew or press **Start over**. The gear is asked
@@ -274,7 +271,7 @@ follow regenerations while its screen is closed.
 
 ## Tests
 
-Turn to **Tests** on the Monitor tab and press. The page has up to four cards; what your engine cannot do is left out.
+On the Monitor tab move right from **Edit** to **Tests** and press. Turn or move to choose a card and press to open it; **Back** returns. The page has up to four cards; what your engine cannot do is left out.
 
 ![Tests page with acceleration, engine check and pull recorder](docs/images/tests.png)
 
@@ -540,7 +537,7 @@ To remove only Live Monitor, use **Settings > CFW** in the car. The **Uninstall*
 2. Extract the ZIP of the [latest release](https://github.com/pyr097/cic-live-monitor/releases/latest) to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.4 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.5 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 
@@ -552,10 +549,10 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 
 | Action | Control |
 | --- | --- |
-| Change page | Move left or right, or turn |
+| Change page | Move left or right, or turn. On the Monitor tab, moving right goes to **Tests** first |
 | Change the Live layout | Move up or down on the Live tab |
 | Open the DPF history | Press on **History** on the DPF tab |
-| Open acceleration times, engine check or pull recorder | Turn to **Tests** on the Monitor tab and press |
+| Open acceleration times, engine check, pull recorder or gearbox | On the Monitor tab move right to **Tests** and press; turn or move to a card and press |
 | Browse values | Move up or down on the other pages |
 | Arrange the Monitor tab | Press on **Edit** |
 | Change the chart signals | Press on **Change lines** on the Charts tab |
