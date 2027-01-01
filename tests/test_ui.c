@@ -476,7 +476,7 @@ int main(int argc,char **argv){
 #undef GO
   x.page=N57_SETTINGS;x.selected=0;SHOT("settings-top");
   for(k=0;k<N57_SETTINGS_ITEMS;k++)n57_key(&x,10,1,1);
-  x.selected=14;SHOT("settings-end");assert(has_text(xu.screen,"Engine oil warm"));
+  x.selected=14;SHOT("settings-end");assert(has_text(xu.screen,"Engine oil warm"));assert(has_text(xu.screen,"Usual (109 °C)"));
   k=x.popups;n57_key(&x,8,1,1);assert(x.popups==(k^N57_POP_WARM));
   x.spanish=0;n57_language=N57_LANG_DE;x.selected=14;SHOT("settings-de");
   x.page=N57_DPF;x.dpf_at=0;n57_key(&x,8,1,1);SHOT("dpf-history-de");n57_key(&x,2,1,1);
