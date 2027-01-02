@@ -23,7 +23,8 @@ typedef struct { lv_obj_t *label; int at,near,y; } N57Mark;
 /* A value and its unit, centred together. */
 typedef struct { lv_obj_t *value,*unit; const lv_font_t *font; int cx,most,shown; } N57Pair;
 typedef struct {
- lv_obj_t *speed; /* of the car, at the top right */
+ lv_obj_t *speed; /* of the car, at the top right or in the middle of G series */
+ int speed_bare; /* its unit stands beside it */
  lv_obj_t *run_time,*run_unit,*run_speed,*run_bar,*run_note[2],*run_every; /* acceleration times */
  unsigned overview; /* the Overview layout is drawn */
  unsigned warnings,noticed; /* N57_WARN_* of the last update, and those the message at the top left was made of */

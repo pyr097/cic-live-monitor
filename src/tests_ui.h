@@ -1,10 +1,10 @@
 /* The Tests page of the Monitor tab and the acceleration times. Included by ui.c. */
-static const char *speed_unit(const N57Model *m){return in_miles(m)?"mph":"km/h";}
 static void corner_speed(N57Ui *u,const N57Model *m){u->speed=corner_value(u,say(m,"Speed","Velocidad"),1);}
 static void speed_update(N57Ui *u,const N57Model *m,uint32_t now)
 {
  char b[32];double speed=n57_speed(m,now);int known=speed>=0;
  if(known)snprintf(b,sizeof b,"%.0f %s",speed/(in_miles(m)?N57_KM_PER_MILE:1.0),speed_unit(m));else strcpy(b,"--");
+ if(u->speed_bare)b[strcspn(b," ")]=0;
  set_text(u->speed,b);set_color(u->speed,known?TEXT:MUTED);
 }
 static void run_name(const N57Model *m,const N57Timer *t,unsigned run,int unit,char b[32])

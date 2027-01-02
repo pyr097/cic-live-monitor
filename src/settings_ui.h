@@ -45,7 +45,8 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
  case 12:*name=say(m,"DPF regeneration","Regeneracion del DPF");*on=!!(m->popups&N57_POP_DPF);return NULL;
  case 13:*name=say(m,"Coolant or oil too hot","Refrigerante o aceite muy caliente");*on=!!(m->popups&N57_POP_WARN);return NULL;
  case 14:*name=say(m,"Engine oil warm","Aceite del motor caliente");*on=!!(m->popups&N57_POP_WARM);return NULL;
- case 16:*name=say(m,"Red Sport mode in D/S","Modo Sport rojo en D/S");*on=!!m->by_lever;return NULL;
+ case 16:*name=say(m,"Red style","Estilo rojo");
+  return m->red_style==N57_RED_ON?say(m,"On","Si"):m->red_style==N57_RED_AUTO?say(m,"Auto (D/S)","Auto (D/S)"):say(m,"Off","No");
  default:*name=say(m,"Units","Unidades");
   return m->units==N57_UNITS_US?"\xc2\xb0""F, psi, mi":m->units==N57_UNITS_METRIC?"\xc2\xb0""C, bar, km":say(m,"As set in the car","Las del coche");
  }

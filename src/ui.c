@@ -97,6 +97,7 @@ static const char *power_unit(const N57Model *m)
  }
 }
 static int in_miles(const N57Model *m){return !strcmp(n57_display_unit(m,N57_REGEN_DISTANCE),"mi");}
+static const char *speed_unit(const N57Model *m){return in_miles(m)?"mph":"km/h";}
 /* A string of the app in the language of the app; catalog and user text never passes here. */
 static const char *tr(const char *s){static char out[192];return n57_translate(s,out,sizeof out);}
 /* The short names of the Live tab, where the unit beside a value says the rest. */
@@ -487,7 +488,7 @@ static void build_page(N57Ui *u,const N57Model *m,uint32_t now)
  memset(u->value_fonts,0,sizeof u->value_fonts);memset(u->bars,0,sizeof u->bars);
  memset(u->seg,0,sizeof u->seg);u->seg_count=u->seg_lit=0;
  memset(u->needle_glide,0,sizeof u->needle_glide);memset(u->bar_glide,0,sizeof u->bar_glide);memset(&u->seg_glide,0,sizeof u->seg_glide);
- u->speed=u->run_time=u->run_unit=u->run_speed=u->run_bar=u->run_every=u->run_note[0]=u->run_note[1]=NULL;
+ u->speed_bare=0;u->speed=u->run_time=u->run_unit=u->run_speed=u->run_bar=u->run_every=u->run_note[0]=u->run_note[1]=NULL;
  u->overview=u->tails=0;u->notice=NULL;u->noticed=0;memset(u->drawn,0,sizeof u->drawn);memset(u->tyre,0,sizeof u->tyre);u->puff[0]=NULL;
  u->cornered=0;u->sport=u->slants=u->wings=u->pairs=u->marks[0]=u->marks[1]=0;u->dial_top[0]=u->dial_top[1]=NULL;u->dial_at[0]=u->dial_at[1]=u->dial_peak[0]=u->dial_peak[1]=-1;
  memset(&u->force,0,sizeof u->force);memset(u->flow,0,sizeof u->flow);u->air=0;
@@ -635,7 +636,7 @@ static unsigned long build_key(const N57Model *m)
  h=mix(h,&m->available,sizeof m->available);
  h=mix(h,&m->spanish,sizeof m->spanish);
  h=mix(h,&m->page,sizeof m->page);h=mix(h,&m->detail,sizeof m->detail);
- h=mix(h,&m->popups,sizeof m->popups);h=mix(h,&m->dpf_at,sizeof m->dpf_at);h=mix(h,&m->dpf_view,sizeof m->dpf_view);h=mix(h,&m->sporty,sizeof m->sporty);h=mix(h,&m->by_lever,sizeof m->by_lever);h=mix(h,&m->layout_other,sizeof m->layout_other);
+ h=mix(h,&m->popups,sizeof m->popups);h=mix(h,&m->dpf_at,sizeof m->dpf_at);h=mix(h,&m->dpf_view,sizeof m->dpf_view);h=mix(h,&m->sporty,sizeof m->sporty);h=mix(h,&m->red_style,sizeof m->red_style);h=mix(h,&m->layout_other,sizeof m->layout_other);
  h=mix(h,&m->times_armed,sizeof m->times_armed);
  h=mix(h,&m->view_at,sizeof m->view_at);h=mix(h,&m->view_button,sizeof m->view_button);
  {int oil=m->page==N57_DRIVE && (m->layout==N57_GSERIES || m->layout==N57_SPORT) && n57_oil_pressure(m);h=mix(h,&oil,sizeof oil);}
@@ -695,7 +696,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
  }
  if(m->page==N57_DRIVE){
   notice_update(u,m);
-  if(m->by_lever && m->gear.known && m->layout!=N57_SPORT && m->layout_other==N57_SPORT)sport_ready(u->width,6,!m->sporty);
+  if(m->red_style==N57_RED_AUTO && m->gear.known && m->layout!=N57_SPORT && m->layout_other==N57_SPORT)sport_ready(u->width,6,!m->sporty);
  }
  {
   /* The line above the tabs: what the Live tab says at its top left, for the other tabs; and what is missing. */

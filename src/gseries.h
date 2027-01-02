@@ -146,12 +146,13 @@ static void drive_wings(N57Ui *u,const N57Model *m,const unsigned *ids,unsigned 
   for(j=0;j<count;j++)if(ids[j]==id && !(used&N57_BIT(id))){used|=N57_BIT(id);corner_signal(u,id,(int)i);}
  }
  for(i=0;i<count;i++)left+=!(used&N57_BIT(ids[i]));
- {int oil=n57_oil_pressure(m);left+=(unsigned)oil;if(left>4)left=4;
- if(!left)return;
+ {int oil=n57_oil_pressure(m);left+=(unsigned)oil;if(left>3)left=3;
+ left++; /* the speed of the car comes first */
  step=left<3?(wide?116:100):left==3 && wide?104:84;y=240-((int)(left-1u)*step+(wide?74:62))/2;
- for(i=0;i<count+1u && left;i++){
-  unsigned id=i<count?ids[i]:N57_OIL_BAR;
+ for(i=0;i<count+2u && left;i++){
+  unsigned id=i && i<=count?ids[i-1u]:N57_OIL_BAR;
   const lv_font_t *f=step>104 || (!wide && step>84)?(wide?&lv_font_montserrat_48:&lv_font_montserrat_40):step>90?&lv_font_montserrat_40:&lv_font_montserrat_28;
-  if(i<count?(used&N57_BIT(id))!=0:!oil)continue;
+  if(!i){u->speed=add_pair(u,say(m,"Speed","Velocidad"),speed_unit(m),u->width/2,y,wide?300:210,f)->value;u->speed_bare=1;left--;y+=step;continue;}
+  if(i<=count?(used&N57_BIT(id))!=0:!oil)continue;
   left--;pair_signal(u,m,id,u->width/2,y,wide?300:210,f);y+=step;}}
 }

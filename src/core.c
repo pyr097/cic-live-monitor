@@ -45,7 +45,7 @@ void n57_init(N57Model *m, int demo)
 #endif
  memset(m,0,sizeof *m);
  m->available=(N57_BIT(N57_SIGNALS)-1u)&~N57_HELP_MASK&~N57_PETROL_MASK&~N57_EXPORT_MASK&~N57_BIT(N57_OIL_BAR); /* the demo is an N57 diesel */
- m->demo=demo!=0; m->power=N57_POWER_KW; m->popups=7;m->by_lever=1;m->layout_other=N57_SPORT;
+ m->demo=demo!=0; m->power=N57_POWER_KW; m->popups=7;m->red_style=N57_RED_AUTO;m->layout_other=N57_SPORT;
  m->favorites[0]=N57_RPM; m->favorites[1]=N57_BOOST; m->favorites[2]=N57_OIL;
  strcpy(m->status,demo?"DEMO - sin conexion al vehiculo":"ECU sin identificar");
  strcpy(m->identity,demo?"N57 3.0 / datos simulados":"Sin identificacion verificada");
@@ -206,7 +206,7 @@ unsigned n57_setting_visible(const N57Model *m,unsigned index)
 }
 const unsigned char n57_settings_group[N57_SETTINGS_SECTIONS]={5,3,3,3,3};
 const unsigned char n57_settings_order[N57_SETTINGS_ITEMS]={
- 0,15,8,16,11, /* display: power, units, layout, Sport mode by the lever, language */
+ 0,15,8,16,11, /* display: power, units, layout, red style, language */
  12,14,13, /* pop-ups: filter, warm oil, too hot */
  4,5,6,    /* warning limits: coolant, oil, boost */
  1,2,3,    /* logging: CSV, export, peaks */
@@ -400,7 +400,10 @@ int n57_key(N57Model *m,unsigned key,unsigned steps,unsigned pressed)
   if(m->page==N57_SETTINGS) {
    if(m->selected==7)m->secondary=!m->secondary;
    else if(m->selected==8)m->layout=(m->layout+1u)%N57_LAYOUTS; /* of the mode in front */
-   else if(m->selected==16)m->by_lever=!m->by_lever;
+   else if(m->selected==16){
+    m->red_style=(m->red_style+1u)%N57_RED_STYLES;
+    if(m->red_style==N57_RED_AUTO)m->gear_seen=0;else n57_follow_gear(m,0); /* at once; Auto with the next answer of the gearbox */
+   }
    else if(m->selected==0)m->power=(m->power+1u)%N57_POWER_UNITS;
    else if(m->selected==15)m->units=(m->units+1u)%N57_UNITS_MODES;
    else if(m->selected==1)return N57_CMD_LOG;
@@ -495,8 +498,8 @@ unsigned *n57_layout_of(N57Model *m,unsigned sport){return (sport!=0)==(m->sport
 unsigned n57_chosen_layout(const N57Model *m,unsigned sport){return (sport!=0)==(m->sporty!=0)?m->layout:m->layout_other;}
 void n57_follow_gear(N57Model *m,uint32_t now)
 {
- unsigned sport=0,at;
- if(m->by_lever){
+ unsigned sport=m->red_style==N57_RED_ON,at;
+ if(m->red_style==N57_RED_AUTO){
   if(n57_geared(m,now)){m->gear_seen=now;sport=m->gear.sport!=0;}
   /* A few lost answers change nothing; a gearbox that went to sleep is no longer at D/S. */
   else if(m->gear.known && (uint32_t)(now-m->gear_seen)<4u*N57_GEAR_MS)return;

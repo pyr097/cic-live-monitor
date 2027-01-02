@@ -83,10 +83,10 @@ int main(void)
  /* The mode follows the lever with a layout of its own, and a gearbox that went to sleep is no longer at D/S. */
  n57_init(&m,0);m.layout=1;m.gear=g;m.gear.stamp=100;m.gear.sport=1;n57_follow_gear(&m,100);assert(m.layout==N57_SPORT && m.sporty && n57_red(&m) && n57_chosen_layout(&m,0)==1);
  n57_follow_gear(&m,100+2*N57_GEAR_MS);assert(m.layout==N57_SPORT);n57_follow_gear(&m,100+5*N57_GEAR_MS);assert(m.layout==1 && !n57_red(&m));
- m.by_lever=0;m.gear.stamp=90000;n57_follow_gear(&m,90000);assert(m.layout==1);
- m.by_lever=1;n57_follow_gear(&m,90000);assert(m.layout==N57_SPORT);m.by_lever=0;n57_follow_gear(&m,90000);assert(m.layout==1 && !m.sporty);
+ m.red_style=0;m.gear.stamp=90000;n57_follow_gear(&m,90000);assert(m.layout==1);
+ m.red_style=1;n57_follow_gear(&m,90000);assert(m.layout==N57_SPORT);m.red_style=0;n57_follow_gear(&m,90000);assert(m.layout==1 && !m.sporty);
  /* Each mode keeps the layout chosen in it, on every page. */
- m.by_lever=1;m.page=N57_ENGINE;n57_follow_gear(&m,90000);assert(m.sporty);m.layout=N57_OVERVIEW;m.gear.sport=0;n57_follow_gear(&m,90000);assert(m.layout==1);
+ m.red_style=1;m.page=N57_ENGINE;n57_follow_gear(&m,90000);assert(m.sporty);m.layout=N57_OVERVIEW;m.gear.sport=0;n57_follow_gear(&m,90000);assert(m.layout==1);
  m.layout=2;m.gear.sport=1;n57_follow_gear(&m,90000);assert(m.layout==N57_OVERVIEW && n57_chosen_layout(&m,0)==2);*n57_layout_of(&m,0)=0;assert(m.layout_other==0 && m.layout==N57_OVERVIEW);
  /* The times in the gears and the warning. */
  n57_init(&m,0);m.gear.known=m.gear.has_oil=1;m.gear.place='D';m.gear.mode=N57_GEAR_S;

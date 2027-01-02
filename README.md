@@ -25,9 +25,9 @@ The current build is **0.9.7 Release 10** (version 0.9.7.10). Compared with the 
 
 **Look**
 
-- New design in the style of BMW's Sport displays, in dark blue on every page, and in [black and red](#colours) on every page while the gearbox is in Sport.
+- New design in the style of BMW's Sport displays, in dark blue on every page, and in [black and red](#colours) on every page while the gearbox is in Sport, or always.
 - **Gauges** layout: round power and torque dials with a glowing band behind the needle, with RPM, boost, oil and coolant around them.
-- **G series** layout: two angular scales for power and torque, with RPM, boost and oil pressure between them, and oil and coolant at the top.
+- **G series** layout: two angular scales for power and torque, with speed, RPM, boost and oil pressure between them, and oil and coolant at the top.
 - **Sport** layout: the dials of Gauges with the gear, RPM, boost, oil pressure and gearbox oil between them, and oil and coolant at the top. On automatic cars
   it [comes by itself](#sport) when the lever goes to D/S, until you choose another one for Sport.
 - **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
@@ -200,7 +200,7 @@ Sport until you choose another. Moving it back to **D** returns to blue and the 
 - Between the dials: the gear, **D**, **D/S** or **M**, RPM, boost and the temperature of the gearbox oil. **Converter locked** shows
   when the converter of the gearbox no longer slips.
 - The gear and D/S need a six-speed automatic of the E series with a GS19B or GS19D control unit. Other E series automatics are left alone.
-- F series with the eight-speed automatic: gear and oil temperature, but D/S is not recognised, so the app stays blue.
+- F series with the eight-speed automatic: gear and oil temperature, but D/S is not recognised, so the app stays blue on Auto.
 - Oil pressure, in the G series layout too, on [engines that give it](#what-works-on-which-engine), once the sensor has shown some.
 - The gearbox oil is blue below 60 °C. Above 125 °C a warning appears on every Live layout. BMW gives 74 to 90 °C as usual for a warm gearbox and stores a
   fault at 145; 125 is a guide value of this app.
@@ -248,6 +248,7 @@ once two in a row reach it, so a pothole does not. **Settings > Reset session pe
   out from the wheel speeds.
 - **F series**: the accelerations and the steering come from the chassis management (ICM), the wheel speeds and the brake pressure from the DSC. A car
   without a value shows `--` in its place.
+- The dot is red while there are values, and grey in the middle without.
 - **No data** with a short code under the g-meter: the control unit did not answer, or refused. The app keeps asking. A photo of the code shows why.
 - The car is only asked while this layout is in front, and only read.
 
@@ -606,18 +607,22 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 
 ## Colours
 
-The app has two modes, and the lever of the automatic gearbox changes between them on every page:
+The app has two modes. **Settings > Red style** says when it changes between them, on every page:
+
+- **Auto (D/S)**: red while the lever of the automatic gearbox is at D/S, otherwise blue.
+- **On**: always red. **Off**: always blue.
+
 
 | | Normal | Sport |
 | --- | --- | --- |
-| When | always, except in D/S | the lever is at **D/S** |
+| With **Auto** | always, except in D/S | the lever is at **D/S** |
 | Colours | blue, on every layout and page | black and red, on every layout and page, Settings too |
 | Layouts | all seven | all seven |
 | The layout you choose | is kept for normal driving | is kept for Sport |
 
 A layout is always chosen for the mode you are in, on the Live tab or in Settings. While something is measured (acceleration times, pull recorder, engine
-check) and on the Faults tab the mode stays as it was, so that the engine gets all the time. **Settings > Red Sport mode in D/S** turns the Sport mode off.
-Cars with a manual gearbox, and gearboxes [that do not tell D/S](#sport), stay blue.
+check) and on the Faults tab the mode stays as it was, so that the engine gets all the time.
+Cars with a manual gearbox, and gearboxes [that do not tell D/S](#sport), stay blue on Auto: choose **On** for red.
 
 ![Overview layout in red](docs/images/overview-red.png)
 
@@ -627,7 +632,7 @@ Temperatures that are too high stay red and cold ones blue in both modes. The po
 
 | Section | Settings |
 | --- | --- |
-| Display | Power in kW, PS or hp, units, Live layout of the mode you are in, red Sport mode in D/S, language |
+| Display | Power in kW, PS or hp, units, Live layout of the mode you are in, red style (auto, on, off), language |
 | Pop-ups | DPF regeneration, engine oil warm, coolant or oil too hot: each on or off |
 | Warning limits | Coolant, oil and boost: left or right to change. All the way down: **Usual** (diesel: 109 °C coolant, 124 °C oil; petrol: 116 and 147 °C), for boost **Off** |
 | Logging | CSV log, export logs to USB, reset session peaks |

@@ -9,7 +9,10 @@ Versions follow `N57_VERSION` in `include/n57/core.h`.
 - **Two modes, blue and red, kept apart.** With the lever at D/S every page is black and red, Settings included; otherwise every page is blue. All seven layouts
   exist in both, and each mode remembers the one you chose in it. The layout itself no longer changes the colours.
 - The mode changes on every tab, not only on Live.
-- **Settings > Colours** is gone. **Settings > Layout** is the layout of the mode you are in, and **Red Sport mode in D/S** turns the Sport mode off.
+- **Settings > Colours** is gone. **Settings > Layout** is the layout of the mode you are in, and **Settings > Red style** is the only setting for the
+  colours: **Auto (D/S)**, **On** (always red, also for cars with a manual gearbox) or **Off** (always blue).
+- **G series** shows the speed of the car in the middle, above RPM and boost.
+- **G-force**: the dot is always there, red with values and grey in the middle without.
 - The car on Overview and G-force has a red outline in red, not a yellow one.
 
 **Fixed**

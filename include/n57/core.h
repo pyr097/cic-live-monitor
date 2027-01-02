@@ -10,7 +10,7 @@
 #define N57_GSERIES 4
 #define N57_SPORT 5
 #define N57_GFORCE 6
-#define N57_SETTINGS_ITEMS 17 /* 12, 13, 14: the pop-ups; 15: units; 16: Sport mode by the lever */
+#define N57_SETTINGS_ITEMS 17 /* 12, 13, 14: the pop-ups; 15: units; 16: the red style */
 /* The order on the screen: five sections. */
 #define N57_SETTINGS_SECTIONS 5
 extern const unsigned char n57_settings_order[N57_SETTINGS_ITEMS];
@@ -178,7 +178,7 @@ typedef struct {
  N57Tyre tyre[N57_TYRES];
  N57Gear gear;N57GearBook book;
  N57Dyn dyn;float g_top[N57_TOPS]; /* the highest ones, g */
- unsigned by_lever;              /* the lever brings the Sport mode */
+ unsigned red_style;             /* N57_RED_*: when the Sport mode is on */
  unsigned sporty,layout_other;   /* 1 in the Sport mode: everything is red. layout is the one of this mode, this the one of the other */
  uint32_t gear_seen;             /* when the lever was last known, or not asked for */
  char dyn_note[40];              /* the last request of the G-force layout that brought nothing, for a photo */
@@ -206,6 +206,7 @@ unsigned n57_first_page(const N57Model *m);
 unsigned n57_interval(unsigned id, unsigned page);
 /* The buttons of the DPF tab, N57_DPF_*. Returns how many. */
 unsigned n57_dpf_buttons(const N57Model *m,unsigned views[2]);
+enum { N57_RED_OFF, N57_RED_AUTO /* with the lever at D/S */, N57_RED_ON, N57_RED_STYLES };
 /* 1 = the red colours: in the Sport mode, and only there. */
 int n57_red(const N57Model *m);
 /* New values of the stability control. */
@@ -226,7 +227,7 @@ int n57_top_rpm(const N57Model *m,int dial);
 int n57_top(const N57Model *m,unsigned id);
 /* The gearbox has answered lately. */
 int n57_geared(const N57Model *m,uint32_t now);
-/* Into the Sport mode when the lever goes to D/S, and back. Each mode keeps its own layout. */
+/* Into the Sport mode when the lever goes to D/S, and back, or as chosen in Settings. Each mode keeps its own layout. */
 void n57_follow_gear(N57Model *m,uint32_t now);
 /* Keeps the times in each gear and the highest values of a drive in D/S. Called all the time. */
 void n57_gear_keep(N57Model *m);

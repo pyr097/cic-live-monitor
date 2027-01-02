@@ -653,8 +653,10 @@ o.layout=N57_OVERVIEW;
   f.sporty=1;SHOT("gforce-red");f.sporty=0;
   for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){n57_language=lang;f.spanish=lang==N57_LANG_ES;{char w[32];snprintf(w,sizeof w,"gforce-lang-%u",lang);SHOT(w);}if(width>=1100)assert(!has_part(fu.screen,"..."));}
   n57_language=was;f.spanish=0;
-  f.dyn.stamp=at-5000;SHOT("gforce-late");assert(has_text(fu.screen,"--") && lv_obj_has_flag(fu.force.dot,LV_OBJ_FLAG_HIDDEN));
-  strcpy(f.dyn_note,"0BC6 29 2102: 7F 12");SHOT("gforce-none");assert(has_text(fu.screen,"No data  0BC6 29 2102: 7F 12"));f.dyn_note[0]=0;
+  f.dyn.stamp=at-5000;SHOT("gforce-late");assert(has_text(fu.screen,"--") && lv_obj_get_style_x(fu.force.dot,0)+lv_obj_get_style_width(fu.force.dot,0)/2==fu.force.cx && lv_obj_get_style_y(fu.force.dot,0)+lv_obj_get_style_width(fu.force.dot,0)/2==fu.force.cy);
+  strcpy(f.dyn_note,"0BC6 29 2102: 7F 12");SHOT("gforce-none");assert(has_text(fu.screen,"No data  0BC6 29 2102: 7F 12"));
+  for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){char w[32];n57_language=lang;f.spanish=lang==N57_LANG_ES;snprintf(w,sizeof w,"gforce-none-%u",lang);SHOT(w);}n57_language=was;f.spanish=0;
+ f.dyn_note[0]=0;
   /* The buttons of the DPF tab and the way through them. */
   f.page=N57_DPF;f.dpf_at=0;SHOT("dpf-buttons");assert(has_text(fu.screen,"History") && has_text(fu.screen,"Intake and EGR"));
   n57_key(&f,10,1,1);assert(f.dpf_at==1);SHOT("dpf-buttons-air");n57_key(&f,10,1,1);assert(f.dpf_at==2);n57_key(&f,9,2,1);assert(!f.dpf_at);n57_key(&f,9,1,1);assert(f.dpf_at==8);n57_key(&f,10,1,1);assert(!f.dpf_at);
@@ -674,14 +676,17 @@ o.layout=N57_OVERVIEW;
   {N57Mask all=f.available;f.available&=~N57_BIT(N57_EGR);SHOT("dpf-one-button");assert(!has_text(fu.screen,"Intake and EGR"));f.available=all;}
   /* Every layout in blue, and in red in the Sport mode: the layout itself changes no colour. */
   f.page=N57_DRIVE;f.gear.sport=0;
-  for(k=0;k<N57_LAYOUTS;k++){char w[32];f.layout=k;assert(!n57_red(&f));snprintf(w,sizeof w,"blue-layout-%u",k);SHOT(w);}
+  for(k=0;k<N57_LAYOUTS;k++){char w[32];f.layout=k;assert(!n57_red(&f));snprintf(w,sizeof w,"blue-layout-%u",k);f.place.speed_stamp=at;d.stamp=at;n57_dyn_take(&f,&d);SHOT(w);if(k==N57_GSERIES)assert(has_text(fu.screen,"87") && has_text(fu.screen,"km/h"));}
   f.sporty=1;assert(n57_red(&f));SHOT("sport-again");
   for(k=0;k<N57_LAYOUTS;k++){char w[32];f.layout=k;snprintf(w,sizeof w,"red-layout-%u",k);SHOT(w);PUT(N57_COOLANT,118);snprintf(w,sizeof w,"red-hot-%u",k);SHOT(w);assert(has_text(fu.screen,"Coolant too hot"));PUT(N57_COOLANT,90);}
   f.layout=N57_OVERVIEW;PUT(N57_REGEN,1);SHOT("red-regen");PUT(N57_REGEN,0);PUT(N57_OIL,41);SHOT("red-cold");PUT(N57_OIL,96);
   for(k=N57_ENGINE;k<=N57_FAULTS;k++){char w[32];f.page=k;f.detail=0;f.selected=k==N57_SETTINGS?8:0;snprintf(w,sizeof w,"red-page-%u",k);SHOT(w);}
-  f.page=N57_SETTINGS;f.selected=8;f.layout=N57_SPORT;f.layout_other=1;SHOT("red-settings");assert(has_text(fu.screen,"Sport") && !has_text(fu.screen,"Digital") && has_text(fu.screen,"Red Sport mode in D/S"));
+  f.page=N57_SETTINGS;f.selected=8;f.layout=N57_SPORT;f.layout_other=1;SHOT("red-settings");assert(has_text(fu.screen,"Sport") && !has_text(fu.screen,"Digital") && has_text(fu.screen,"Red style") && has_text(fu.screen,"Auto (D/S)"));
   n57_key(&f,8,1,1);assert(f.layout==N57_GFORCE && f.layout_other==1); /* only the mode in front */
   f.sporty=0;f.layout=1;f.layout_other=N57_GFORCE;n57_key(&f,8,1,1);assert(f.layout==2 && f.layout_other==N57_GFORCE);SHOT("blue-settings");
+  f.selected=16;n57_key(&f,8,1,1);assert(f.red_style==N57_RED_ON && n57_red(&f) && f.layout==N57_GFORCE);SHOT("red-style-on");assert(has_text(fu.screen,"On"));
+  for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){char w[32];n57_language=lang;f.spanish=lang==N57_LANG_ES;snprintf(w,sizeof w,"settings-lang-%u",lang);SHOT(w);}n57_language=was;f.spanish=0;
+  n57_key(&f,8,1,1);assert(f.red_style==N57_RED_OFF && !n57_red(&f) && f.layout==2);n57_key(&f,8,1,1);assert(f.red_style==N57_RED_AUTO && !n57_red(&f));
   n57_ui_finish(&fu);
 #undef SHOT
 #undef PUT

@@ -183,7 +183,7 @@ static int lever_asked(void)
  const N57Model *m=&model;
  if(!shown || m->page==N57_FAULTS)return 0;
  if(m->page==N57_ENGINE && (m->view_at==N57_VIEW_TIMES || m->view_at==N57_VIEW_PULL || m->view_at==N57_VIEW_CHECK))return 0;
- return m->page==N57_DRIVE || m->by_lever;
+ return m->page==N57_DRIVE || m->red_style==N57_RED_AUTO;
 }
 /* Nothing is read while the monitor is not in front, except for a log in progress and the pop-ups. */
 static void ask(uint32_t now)
@@ -299,7 +299,7 @@ static void visible(int on)
 }
 static int key(const CicFwKeyEventV1 *k)
 {
- N57Model *m=&model;unsigned bank=m->secondary,power=m->power,units=m->units,layout=n57_chosen_layout(m,0),sport=n57_chosen_layout(m,1),popups=m->popups,lever=m->by_lever;
+ N57Model *m=&model;unsigned bank=m->secondary,power=m->power,units=m->units,layout=n57_chosen_layout(m,0),sport=n57_chosen_layout(m,1),popups=m->popups,red=m->red_style;
  unsigned favorites[3];double limits[3];int command;
  memcpy(favorites,m->favorites,sizeof favorites);memcpy(limits,m->limits,sizeof limits);
  if(m->page==N57_FAULTS && k->pressed){
@@ -326,7 +326,7 @@ static int key(const CicFwKeyEventV1 *k)
   apply_language();
  }
  else if(command!=N57_CMD_NONE)n57_client_command(m,&client,command);
- if(power!=m->power || units!=m->units || layout!=n57_chosen_layout(m,0) || sport!=n57_chosen_layout(m,1) || popups!=m->popups || lever!=m->by_lever || memcmp(favorites,m->favorites,sizeof favorites) ||
+ if(power!=m->power || units!=m->units || layout!=n57_chosen_layout(m,0) || sport!=n57_chosen_layout(m,1) || popups!=m->popups || red!=m->red_style || memcmp(favorites,m->favorites,sizeof favorites) ||
     memcmp(limits,m->limits,sizeof limits))save();
  return 1;
 }

@@ -9,7 +9,7 @@
 
 /* Version 4 is written both by the original app (units) and by earlier releases of this fork (popups), so this one
  * wrote 5, with both. The power unit of this fork used to be 0 = kW, 1 = hp. */
-/* Version 6 adds whether the lever brings the Sport mode, version 7 the colours, which 8 replaces by the layout of that mode.
+/* Version 6 adds when the Sport mode is on (0 never, 1 by the lever, 2 always), version 7 the colours, which 8 replaces by the layout of that mode.
  * The number of the layout in the file: 3 was the Minimal layout, removed in 0.9.7.3, so from there on it is one more. */
 #define LAYOUT_FILE(n) ((n)>=N57_OVERVIEW?(n)+1u:(n))
 int n57_settings_load(N57Model *m)
@@ -43,7 +43,7 @@ int n57_settings_load(N57Model *m)
  }
  if(version>=6){
   more=0;
-  if(sscanf(text+used,"sport %u %n",&lever,&more)!=1 || !more || lever>1)return -1;
+  if(sscanf(text+used,"sport %u %n",&lever,&more)!=1 || !more || lever>=(unsigned)N57_RED_STYLES)return -1;
   used+=more;
  }
  if(version==7){
@@ -62,13 +62,13 @@ int n57_settings_load(N57Model *m)
   if(power)power=N57_POWER_HP;
  }
  m->power=power;m->units=units;m->favorites[0]=a;m->favorites[1]=b;m->favorites[2]=c;
- m->limits[0]=x;m->limits[1]=y;m->limits[2]=z;*n57_layout_of(m,0)=layout;*n57_layout_of(m,1)=sport;m->popups=popups;m->by_lever=lever;return 0;
+ m->limits[0]=x;m->limits[1]=y;m->limits[2]=z;m->red_style=lever;m->sporty=lever==N57_RED_ON;*n57_layout_of(m,0)=layout;*n57_layout_of(m,1)=sport;m->popups=popups;return 0;
 }
 int n57_settings_save(const N57Model *m)
 {
  char text[256];
  int n=snprintf(text,sizeof text,"N57SETTINGS 8\nunits_cv %u\nfavorites %u %u %u\nlimits %.2f %.2f %.2f\nlayout %u\nunits %u\npopups %u\nsport %u\nsport_layout %u\n",m->power,
-                m->favorites[0],m->favorites[1],m->favorites[2],m->limits[0],m->limits[1],m->limits[2],LAYOUT_FILE(n57_chosen_layout(m,0)),m->units,m->popups,m->by_lever,LAYOUT_FILE(n57_chosen_layout(m,1)));
+                m->favorites[0],m->favorites[1],m->favorites[2],m->limits[0],m->limits[1],m->limits[2],LAYOUT_FILE(n57_chosen_layout(m,0)),m->units,m->popups,m->red_style,LAYOUT_FILE(n57_chosen_layout(m,1)));
  return n<=0 || (size_t)n>=sizeof text?-1:cfw_file_write(CFW_DATA,SETTINGS,text,(uint32_t)n);
 }
 #define SCREENS "screens.txt"

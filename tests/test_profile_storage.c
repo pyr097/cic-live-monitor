@@ -49,10 +49,11 @@ int main(void){
   static const char was[]="N57SETTINGS 5\nunits_cv 0\nfavorites 1 2 3\nlimits 0 0 0\nlayout 3\nunits 0\npopups 7\n";char text[256];long size;
   cfw_file_write(CFW_DATA,"settings.ini",was,sizeof was-1);assert(!n57_settings_load(&n) && n.layout==0);
   n.layout=N57_OVERVIEW;assert(!n57_settings_save(&n));size=cfw_file_read(CFW_DATA,"settings.ini",0,text,sizeof text-1);text[size]=0;
-  assert(strstr(text,"\nlayout 4\n"));n.layout=1;assert(!n57_settings_load(&n) && n.layout==N57_OVERVIEW && n.by_lever);
+  assert(strstr(text,"\nlayout 4\n"));n.layout=1;assert(!n57_settings_load(&n) && n.layout==N57_OVERVIEW && n.red_style);
   /* A layout for each mode, whichever is in front; the colours of version 7 are gone. */
-  n.sporty=1;n.layout=N57_OVERVIEW;n.layout_other=N57_GSERIES;n.by_lever=0;assert(!n57_settings_save(&n));n57_init(&n,0);
-  assert(!n57_settings_load(&n) && n.layout==N57_GSERIES && n.layout_other==N57_OVERVIEW && !n.by_lever && !n.sporty);n.layout=N57_SPORT;assert(!n57_settings_save(&n));n.layout=0;assert(!n57_settings_load(&n) && n.layout==N57_SPORT);
+  n.sporty=1;n.layout=N57_OVERVIEW;n.layout_other=N57_GSERIES;n.red_style=0;assert(!n57_settings_save(&n));n57_init(&n,0);
+  assert(!n57_settings_load(&n) && n.layout==N57_GSERIES && n.layout_other==N57_OVERVIEW && !n.red_style && !n.sporty);n.layout=N57_SPORT;assert(!n57_settings_save(&n));n.layout=0;assert(!n57_settings_load(&n) && n.layout==N57_SPORT);
+  n.red_style=N57_RED_ON;n.layout=1;n.layout_other=2;assert(!n57_settings_save(&n));n57_init(&n,0);assert(!n57_settings_load(&n) && n57_red(&n) && n.layout==2 && n.layout_other==1);
   {static const char old[]="N57SETTINGS 7\nunits_cv 0\nfavorites 1 2 3\nlimits 0 0 0\nlayout 5\nunits 0\npopups 7\nsport 1\ncolours 2\n";
    cfw_file_write(CFW_DATA,"settings.ini",old,sizeof old-1);n57_init(&n,0);assert(!n57_settings_load(&n) && n.layout==N57_GSERIES && n.layout_other==N57_SPORT && !n57_red(&n));}}
  cfw_file_write(CFW_DATA,"settings.ini","N57SETTINGS 1\nunits_cv 1\nfavorites 1 2 3\n",41);assert(!n57_settings_load(&n) && n.power);

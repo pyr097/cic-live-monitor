@@ -62,7 +62,7 @@ static void force_page(N57Ui *u,const N57Model *m,uint32_t now,int top,int botto
  lv_obj_set_pos(o,cx-far-2,cy-far-2);lv_obj_set_size(o,2*far+4,2*far+4);lv_obj_add_event_cb(o,ring_draw,LV_EVENT_DRAW_MAIN,u);u->force.ring=o;
  centred(raw_label(u->screen,"1.2 g",cx-35,cy-r-small->line_height/2,70,small,TEXT));
  centred(raw_label(u->screen,"0.8 g",cx-35,cy-r*2/3-small->line_height/2,70,small,TEXT));
- i=wide?18:14;u->force.dot=bar(u->screen,cx-i/2,cy-i/2,i,i,HOT);art(u->force.dot);lv_obj_add_flag(u->force.dot,LV_OBJ_FLAG_HIDDEN);
+ i=wide?18:14;u->force.dot=bar(u->screen,cx-i/2,cy-i/2,i,i,HOT);art(u->force.dot);
  i=cy+far+(wide?10:16);
  u->force.value=add_pair(u,say(m,"G-force","Fuerza G"),"g",cx,i,wide?240:200,f)->value;
  u->force.max=centred(raw_label(u->screen,"",cx-(wide?180:130),i+20+f->line_height+(wide?2:0),wide?360:260,small,0xffc247));
@@ -96,10 +96,11 @@ static void force_update(N57Ui *u,const N57Model *m,uint32_t now)
  /* The dot goes where the body is pushed: up when braking, to the right in a left bend. */
  {float x=glide(&u->force.x,(float)gx,live,u->ease,now),y=glide(&u->force.y,(float)gy,live,u->ease,now),far=(float)sqrt((double)(x*x+y*y)),unit=(float)u->force.r/1.2f;
   int half=(int)lv_obj_get_style_width(u->force.dot,0)/2,px,py;
+  if(!live)x=y=far=0; /* grey in the middle: no values */
   if(far>1.35f){x*=1.35f/far;y*=1.35f/far;}
   px=u->force.cx-half+(int)floor((double)(x*unit)+0.5);py=u->force.cy-half+(int)floor((double)(y*unit)+0.5);
   if((int)lv_obj_get_style_x(u->force.dot,0)!=px || (int)lv_obj_get_style_y(u->force.dot,0)!=py)lv_obj_set_pos(u->force.dot,(lv_coord_t)px,(lv_coord_t)py);
-  if(live==(int)lv_obj_has_flag(u->force.dot,LV_OBJ_FLAG_HIDDEN)){if(live)lv_obj_clear_flag(u->force.dot,LV_OBJ_FLAG_HIDDEN);else lv_obj_add_flag(u->force.dot,LV_OBJ_FLAG_HIDDEN);}}
+  {lv_color_t c=lv_color_hex(live?HOT:MUTED);if(lv_obj_get_style_bg_color(u->force.dot,0).full!=c.full)lv_obj_set_style_bg_color(u->force.dot,c,0);}}
  if(u->force.value){
   if(live)snprintf(b,sizeof b,"%.2f",g);else strcpy(b,"--");
   put_text(u->force.value,b);set_color(u->force.value,live?TEXT:MUTED);
