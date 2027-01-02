@@ -114,14 +114,14 @@ The app draws on the LVGL display of CFW, which has the size of the CIC overlay 
 - **Flat fills**: panels use solid colours; captions, values and accents are plain text and rectangles.
 - Every five seconds the app logs `perf: fps draw max kpx easing` to the CFW plugin log.
 
-The Live page has six layouts (`N57_LAYOUTS`): gauges, digital, bars, the overview, G series and Sport. Up/down on the
-Live page or the Settings row switch them; the choice is stored in `settings.ini` (version 6). `n57_drive_signals()` picks up to six
+The Live page has seven layouts (`N57_LAYOUTS`): gauges, digital, bars, the overview, G series, Sport and G-force. Up/down on the
+Live page or the Settings row switch the one of the mode in front (`layout`; `layout_other` is the one of the other mode); both are stored in `settings.ini` (version 8). `n57_drive_signals()` picks up to six
 signals the engine has, for the layouts and for the reads, and `n57_overview()` the ones of the overview.
 
 `n57_warnings()` decides what the Live tab warns of, `src/notice.h` draws it. The car of the overview is `src/car_art.h`, made by
 `tools/car_art.py`: one drawing with four sets of colours (warm, cold, hot, DPF at work), and the same four for the red pages.
 
-The colours of every page are in the two `palettes` of `src/ui.c`; `n57_red()` says which one: Settings, or with Auto the Sport layout. Changing it
+The colours of every page are in the two `palettes` of `src/ui.c`; `n57_red()` says which one: red in the Sport mode (`sporty`), and only there. Changing it
 builds the page anew, and the dials and bars that are painted beforehand remember which colours they have.
 
 The round dials (`src/sport.h`) and the angular scales (`src/gseries.h`) are not LVGL meters. For each pixel of a scale its place on it is
@@ -132,14 +132,14 @@ scale beside it. Both share one block of memory, because only one of these layou
 
 While the Live tab or the Gearbox page is in front, the view sends `N57/1 GEARBOX 0`, `1` (the gear is on
 the screen) or `2` (Gearbox page: also turbine and engine speed) and the collector puts requests to the gearbox unit (address `18`) between those for the engine, for at most about a third of the
-time, and at once when an answer changed that decides if it is D/S. All of them are read-only (`src/gear.c`). `1A 80` tells the unit by its diagnosis index:
+time, and at once when an answer changed that decides if it is D/S. On the other tabs it sends `3`, for the mode, except on Faults and while something is measured. All of them are read-only (`src/gear.c`). `1A 80` tells the unit by its diagnosis index:
 
 - GS19D (`0204`) and GS19B (`0202`): `21 17` lever, `21 18` position, `21 19` shift program, `21 0A` gear, `21 0B` converter, `21 01` oil, `21 16` buttons, `21 05` turbine and `21 06` engine speed.
 - F series (`22 F1 50` starting with `0F 14`): `22 DA 27` lever, `22 DA 2E` gear, `22 DA 12` oil, `22 DA 2A` turbine speed, as found by the Gearbox Monitor of robfenlon.
 - Any other unit is left alone, and after four requests without an answer too, until the engine is identified anew.
 
 D/S: with GS19D the lever says so (`1F`, `20`, `21`); in D a sport program alone does not count, because the gearbox may choose one itself. With GS19B the shift program (`02`, `03`)
-decides, once it was read twice. `n57_follow_gear()` changes the layout and keeps the chosen one in `layout_back`; only that one is saved.
+decides, once it was read twice. `n57_follow_gear()` changes the mode, with its layout, on every page.
 
 ## G-force
 
@@ -149,7 +149,11 @@ engine. All of them are read-only (`src/dyn.c`). `1A 80` tells the unit by its d
 - `0BCx`, `0D1x`, `062x`, `002x` (DSC of Bosch): `21 02` steering, pressure and accelerations, `21 01` wheel speeds. `0620`, `0621`, `0020` and `0021` have no sensor along
   the car: the change of the wheel speeds takes its place.
 - `05Bx` and `0030` (E8x, E9x, Z4 E85): `21 06` and `21 07`.
+- A unit that is in neither list, or refuses the first way, is asked the other way once.
 - F series: `22 DB DA`, `22 DB DB` accelerations and `22 DB D4` steering from the chassis management (address `1C`), `22 DB E4` wheel speeds and `22 DB E5` pressure from the DSC.
+
+Lost answers never end it: after eight in a row it begins again with `1A 80`, and every third attempt asks the chassis management of the F series. What brought
+nothing goes to the view as `N57/1 DYNOTE <index> <unit> <request>: <reason>`: `7F nn` refused, `--` no answer, `Enn` a reason of CFW (`CFW_CAR_*`).
 
 The accelerations are asked about ten times a second, as far as the engine leaves time, the wheels about twice. BMW's files give places and factors.
 

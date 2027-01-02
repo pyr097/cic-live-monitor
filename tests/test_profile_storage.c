@@ -50,9 +50,11 @@ int main(void){
   cfw_file_write(CFW_DATA,"settings.ini",was,sizeof was-1);assert(!n57_settings_load(&n) && n.layout==0);
   n.layout=N57_OVERVIEW;assert(!n57_settings_save(&n));size=cfw_file_read(CFW_DATA,"settings.ini",0,text,sizeof text-1);text[size]=0;
   assert(strstr(text,"\nlayout 4\n"));n.layout=1;assert(!n57_settings_load(&n) && n.layout==N57_OVERVIEW && n.by_lever);
-  /* The Sport layout that the lever brought is not the one chosen. */
-  n.layout=N57_SPORT;n.layout_back=N57_GSERIES+1u;n.by_lever=0;assert(!n57_settings_save(&n));n57_init(&n,0);
-  assert(!n57_settings_load(&n) && n.layout==N57_GSERIES && !n.by_lever);n.layout=N57_SPORT;assert(!n57_settings_save(&n));n.layout=0;assert(!n57_settings_load(&n) && n.layout==N57_SPORT);}
+  /* A layout for each mode, whichever is in front; the colours of version 7 are gone. */
+  n.sporty=1;n.layout=N57_OVERVIEW;n.layout_other=N57_GSERIES;n.by_lever=0;assert(!n57_settings_save(&n));n57_init(&n,0);
+  assert(!n57_settings_load(&n) && n.layout==N57_GSERIES && n.layout_other==N57_OVERVIEW && !n.by_lever && !n.sporty);n.layout=N57_SPORT;assert(!n57_settings_save(&n));n.layout=0;assert(!n57_settings_load(&n) && n.layout==N57_SPORT);
+  {static const char old[]="N57SETTINGS 7\nunits_cv 0\nfavorites 1 2 3\nlimits 0 0 0\nlayout 5\nunits 0\npopups 7\nsport 1\ncolours 2\n";
+   cfw_file_write(CFW_DATA,"settings.ini",old,sizeof old-1);n57_init(&n,0);assert(!n57_settings_load(&n) && n.layout==N57_GSERIES && n.layout_other==N57_SPORT && !n57_red(&n));}}
  cfw_file_write(CFW_DATA,"settings.ini","N57SETTINGS 1\nunits_cv 1\nfavorites 1 2 3\n",41);assert(!n57_settings_load(&n) && n.power);
  cfw_file_write(CFW_DATA,"settings.ini","N57SETTINGS 1\nunits_cv 1\nfavorites 1 2 3\nx",42);assert(n57_settings_load(&n)<0);
  cfw_file_write(CFW_DATA,"session-00000001.csv","kept",4);              /* a log the index does not know */

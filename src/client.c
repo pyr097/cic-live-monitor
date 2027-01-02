@@ -30,6 +30,7 @@ int n57_client_packet(N57Model *m,N57Client *c,const char *packet,size_t bytes)
   if(sscanf(packet+11,"%u %u %u %u %u %u %f %lu %u %u",&g.place,&g.gear,&g.mode,&g.sport,&g.converter,&g.has_oil,&g.oil,&stamp,&g.turbine,&g.engine)>=8 &&
      g.place<128u && g.gear<10u && g.mode<=N57_GEAR_M){g.known=1;g.stamp=(uint32_t)stamp;m->gear=g;}
  }
+ else if(!strncmp(packet,"N57/1 DYNOTE ",13))snprintf(m->dyn_note,sizeof m->dyn_note,"%.39s",packet+13);
  else if(!strncmp(packet,"N57/1 DYN ",10)){
   N57Dyn d;unsigned long stamp;
   memset(&d,0,sizeof d);

@@ -650,11 +650,11 @@ o.layout=N57_OVERVIEW;
   assert(n57_needed(&f)&N57_BIT(N57_RPM) && !(n57_needed(&f)&N57_BIT(N57_TORQUE)));
   f.units=N57_UNITS_US;SHOT("gforce-us");assert(has_text(fu.screen,"261 psi") && has_text(fu.screen,"55"));f.units=0;
   PUT(N57_COOLANT,118);SHOT("gforce-hot");PUT(N57_COOLANT,90);
-  f.colours=N57_COLOURS_RED;SHOT("gforce-red");f.colours=0;
+  f.sporty=1;SHOT("gforce-red");f.sporty=0;
   for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){n57_language=lang;f.spanish=lang==N57_LANG_ES;{char w[32];snprintf(w,sizeof w,"gforce-lang-%u",lang);SHOT(w);}if(width>=1100)assert(!has_part(fu.screen,"..."));}
   n57_language=was;f.spanish=0;
   f.dyn.stamp=at-5000;SHOT("gforce-late");assert(has_text(fu.screen,"--") && lv_obj_has_flag(fu.force.dot,LV_OBJ_FLAG_HIDDEN));
-  f.dyn.has=N57_DYN_NONE;f.dyn.stamp=at;SHOT("gforce-none");assert(has_part(fu.screen,"stability control"));
+  strcpy(f.dyn_note,"0BC6 29 2102: 7F 12");SHOT("gforce-none");assert(has_text(fu.screen,"No data  0BC6 29 2102: 7F 12"));f.dyn_note[0]=0;
   /* The buttons of the DPF tab and the way through them. */
   f.page=N57_DPF;f.dpf_at=0;SHOT("dpf-buttons");assert(has_text(fu.screen,"History") && has_text(fu.screen,"Intake and EGR"));
   n57_key(&f,10,1,1);assert(f.dpf_at==1);SHOT("dpf-buttons-air");n57_key(&f,10,1,1);assert(f.dpf_at==2);n57_key(&f,9,2,1);assert(!f.dpf_at);n57_key(&f,9,1,1);assert(f.dpf_at==8);n57_key(&f,10,1,1);assert(!f.dpf_at);
@@ -663,7 +663,7 @@ o.layout=N57_OVERVIEW;
   PUT(N57_MAP,1635);PUT(N57_BARO,1005);PUT(N57_BOOST_TARGET,1655);PUT(N57_IAT,35);PUT(N57_EGT,346);n57_derive(&f,at);
   SHOT("air");assert(has_text(fu.screen,"Target 95 %") && has_text(fu.screen,"Target 0.65 bar") && has_text(fu.screen,"Coolant 90 \xc2\xb0""C") && fu.values[N57_EGR]);
   f.units=N57_UNITS_US;SHOT("air-us");f.units=0;
-  f.colours=N57_COLOURS_RED;SHOT("air-red");f.colours=0;
+  f.sporty=1;SHOT("air-red");f.sporty=0;
   for(lang=N57_LANG_EN;lang<N57_LANGS;lang++){char w[32];n57_language=lang;f.spanish=lang==N57_LANG_ES;snprintf(w,sizeof w,"air-lang-%u",lang);SHOT(w);assert(!has_part(fu.screen,"..."));}
   n57_language=was;f.spanish=0;
   n57_key(&f,9,1,1);assert(f.dpf_view==N57_DPF_AIR);n57_key(&f,2,1,1);assert(!f.dpf_view && f.page==N57_DPF && f.dpf_at==1);
@@ -672,15 +672,16 @@ o.layout=N57_OVERVIEW;
   f.page=N57_DPF;f.available&=~N57_BIT(N57_EGR_T);f.dpf_view=N57_DPF_AIR;SHOT("air-no-sensor");assert(!has_text(fu.screen,"AFTER EGR COOLER") && has_text(fu.screen,"EGR VALVE"));
   f.available|=N57_BIT(N57_EGR_T);f.dpf_view=f.dpf_at=0;
   {N57Mask all=f.available;f.available&=~N57_BIT(N57_EGR);SHOT("dpf-one-button");assert(!has_text(fu.screen,"Intake and EGR"));f.available=all;}
-  /* Red everywhere: chosen in Settings, or with the Sport layout. */
-  assert(!n57_red(&f));f.layout=N57_SPORT;assert(n57_red(&f));f.colours=N57_COLOURS_BLUE;assert(!n57_red(&f));f.page=N57_DRIVE;SHOT("sport-blue");
-  f.colours=0;SHOT("sport-again");
-  f.colours=N57_COLOURS_RED;
+  /* Every layout in blue, and in red in the Sport mode: the layout itself changes no colour. */
+  f.page=N57_DRIVE;f.gear.sport=0;
+  for(k=0;k<N57_LAYOUTS;k++){char w[32];f.layout=k;assert(!n57_red(&f));snprintf(w,sizeof w,"blue-layout-%u",k);SHOT(w);}
+  f.sporty=1;assert(n57_red(&f));SHOT("sport-again");
   for(k=0;k<N57_LAYOUTS;k++){char w[32];f.layout=k;snprintf(w,sizeof w,"red-layout-%u",k);SHOT(w);PUT(N57_COOLANT,118);snprintf(w,sizeof w,"red-hot-%u",k);SHOT(w);assert(has_text(fu.screen,"Coolant too hot"));PUT(N57_COOLANT,90);}
   f.layout=N57_OVERVIEW;PUT(N57_REGEN,1);SHOT("red-regen");PUT(N57_REGEN,0);PUT(N57_OIL,41);SHOT("red-cold");PUT(N57_OIL,96);
-  for(k=N57_ENGINE;k<=N57_FAULTS;k++){char w[32];f.page=k;f.detail=0;f.selected=k==N57_SETTINGS?17:0;snprintf(w,sizeof w,"red-page-%u",k);SHOT(w);}
-  f.page=N57_SETTINGS;f.selected=17;SHOT("red-settings");assert(has_text(fu.screen,"Colours") && has_text(fu.screen,"Red"));
-  n57_key(&f,8,1,1);assert(f.colours==N57_COLOURS_AUTO);n57_key(&f,8,1,1);assert(f.colours==N57_COLOURS_BLUE);SHOT("blue-settings");
+  for(k=N57_ENGINE;k<=N57_FAULTS;k++){char w[32];f.page=k;f.detail=0;f.selected=k==N57_SETTINGS?8:0;snprintf(w,sizeof w,"red-page-%u",k);SHOT(w);}
+  f.page=N57_SETTINGS;f.selected=8;f.layout=N57_SPORT;f.layout_other=1;SHOT("red-settings");assert(has_text(fu.screen,"Sport") && !has_text(fu.screen,"Digital") && has_text(fu.screen,"Red Sport mode in D/S"));
+  n57_key(&f,8,1,1);assert(f.layout==N57_GFORCE && f.layout_other==1); /* only the mode in front */
+  f.sporty=0;f.layout=1;f.layout_other=N57_GFORCE;n57_key(&f,8,1,1);assert(f.layout==2 && f.layout_other==N57_GFORCE);SHOT("blue-settings");
   n57_ui_finish(&fu);
 #undef SHOT
 #undef PUT

@@ -56,7 +56,8 @@ checks). Neither proves behaviour in a vehicle.
 | Monitor and Tests pages: every card and button reached by turning and by moving in each direction, Back leaves (simulated keys) | pass | n/a |
 | Gearbox page, its card and the oil warning (synthetic), nine languages | pass | n/a |
 | Data stored with a fault, 59 engine control units: made-up replies read as BMW's files read them in the EDIABAS simulator | pass | n/a |
-| Layout follows the lever, only on the Live tab, a choice by hand stays, never saved as the chosen layout | pass | n/a |
+| Sport mode follows the lever on every tab; each mode keeps and saves its own layout; all seven layouts and every page in both colours | pass | n/a |
+| G-force: lost answers at the beginning and later, an unknown unit, a refused request, the code on the screen (synthetic) | pass | 0.9.7.9.1 showed no values in an E92 330d; 0.9.7.10 not tried yet |
 | Every Live layout, Monitor and DPF after a simulated drive equal to the page painted anew, pixel by pixel | pass | n/a |
 | Power and torque scales: growth, wrong single values, units, file, same end on every layout and own page | pass | n/a |
 | No oil pressure sensor, N53 or N54, cylinders counted, friction taken off the torque (simulated cars) | pass | n/a |

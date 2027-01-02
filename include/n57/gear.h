@@ -12,7 +12,7 @@ typedef struct {
  uint32_t at[N57_GEAR_RAWS],next;
  unsigned item,program,changed;       /* the request on its way; the program of the time before */
 } N57GearScan; /* all zero to begin */
-/* Bytes of the next request, 0 = nothing now. mode 1: the gear is on the screen; 2: the Gearbox page is. */
+/* Bytes of the next request, 0 = nothing now. mode 1: the gear is on the screen; 2: the Gearbox page is; 3: another tab, for its colours. */
 unsigned n57_gear_request(N57GearScan *s,uint32_t now,int mode,unsigned char out[3]);
 /* rc as cfw_car_query. 1 = *g was brought up to date. */
 int n57_gear_reply(N57GearScan *s,int rc,const unsigned char *bytes,unsigned size,uint32_t now,N57Gear *g);

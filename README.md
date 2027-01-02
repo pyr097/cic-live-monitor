@@ -21,15 +21,15 @@ Runs as an isolated [CFW](https://github.com/pyr097/cic-plugin-framework) app on
 ## What's new:
 
 This is a **fork of [josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)**, based on version 0.9.7.
-The current build is **0.9.7 Release 9.1** (version 0.9.7.9.1). Compared with the original:
+The current build is **0.9.7 Release 10** (version 0.9.7.10). Compared with the original:
 
 **Look**
 
-- New design in the style of BMW's Sport displays, with the same dark blue and red colours on every page, or [black and red](#colours) on all of them.
+- New design in the style of BMW's Sport displays, in dark blue on every page, and in [black and red](#colours) on every page while the gearbox is in Sport.
 - **Gauges** layout: round power and torque dials with a glowing band behind the needle, with RPM, boost, oil and coolant around them.
 - **G series** layout: two angular scales for power and torque, with RPM, boost and oil pressure between them, and oil and coolant at the top.
-- **Sport** layout in black and red: the dials of Gauges with the gear, RPM, boost, oil pressure and gearbox oil between them, and oil and coolant at the top. On automatic cars
-  it [comes by itself](#sport) when the lever goes to D/S.
+- **Sport** layout: the dials of Gauges with the gear, RPM, boost, oil pressure and gearbox oil between them, and oil and coolant at the top. On automatic cars
+  it [comes by itself](#sport) when the lever goes to D/S, until you choose another one for Sport.
 - **Bars** layout: four slanted bars for torque, power, boost and oil temperature.
 - **Overview** layout: the car from above with the temperatures, oil or fuel pressure, boost, intake air and battery around it.
 - **[G-force](#g-force)** layout: a g-meter, the speed of each wheel, steering, brake pressure and the highest values.
@@ -157,7 +157,8 @@ engine control unit asks of the alternator) and **Alternator current**.
 
 ## Live layouts
 
-Move the controller up or down on the Live tab to switch layouts, or use **Settings > Layout**. A clean install starts on **Gauges**, and the choice is remembered.
+Move the controller up or down on the Live tab to switch layouts, or use **Settings > Layout**. A clean install starts on **Gauges**, and the choice is remembered,
+one for normal driving and [one for Sport](#colours).
 Engines without boost, torque or oil temperature show other signals they do have in their place.
 
 **Power and torque** start with a scale up to 300 hp (240 kW) and 600 Nm (440 lb-ft). When the engine goes past the end for a moment, the
@@ -193,14 +194,13 @@ only on mountain roads and race tracks. A limit of your own under **Settings > W
 
 ### Sport
 
-On cars with an automatic gearbox, moving the lever to **D/S** opens the Sport layout, and moving it back to **D** returns to the layout you had.
-It only happens on the Live tab. If you pick another layout while in D/S, it stays until you move the lever again. Turn it
-off with **Settings > Sport layout in D/S**. You can also pick Sport by hand like any other layout.
+On cars with an automatic gearbox, moving the lever to **D/S** starts the [Sport mode](#colours): everything turns red, and the Live tab shows the layout of that mode, which is
+Sport until you choose another. Moving it back to **D** returns to blue and the layout you had. The Sport layout itself can be chosen in both modes.
 
 - Between the dials: the gear, **D**, **D/S** or **M**, RPM, boost and the temperature of the gearbox oil. **Converter locked** shows
   when the converter of the gearbox no longer slips.
 - The gear and D/S need a six-speed automatic of the E series with a GS19B or GS19D control unit. Other E series automatics are left alone.
-- F series with the eight-speed automatic: gear and oil temperature, but D/S is not recognised, so choose Sport by hand.
+- F series with the eight-speed automatic: gear and oil temperature, but D/S is not recognised, so the app stays blue.
 - Oil pressure, in the G series layout too, on [engines that give it](#what-works-on-which-engine), once the sensor has shown some.
 - The gearbox oil is blue below 60 °C. Above 125 °C a warning appears on every Live layout. BMW gives 74 to 90 °C as usual for a warm gearbox and stores a
   fault at 145; 125 is a guide value of this app.
@@ -248,6 +248,7 @@ once two in a row reach it, so a pothole does not. **Settings > Reset session pe
   out from the wheel speeds.
 - **F series**: the accelerations and the steering come from the chassis management (ICM), the wheel speeds and the brake pressure from the DSC. A car
   without a value shows `--` in its place.
+- **No data** with a short code under the g-meter: the control unit did not answer, or refused. The app keeps asking. A photo of the code shows why.
 - The car is only asked while this layout is in front, and only read.
 
 The requests come from BMW's own files and were tested with simulated answers. What a real car answers is written to the plugin log, in lines
@@ -555,7 +556,7 @@ Values 34, 35 and 41 never appear on screen; 34 and 35 are read only while loggi
 ## Installation
 
 > [!IMPORTANT]
-> Live Monitor 0.9.7 Release 9.1 requires the latest version of CFW: **[latest CFW](https://github.com/pyr097/cic-plugin-framework/releases/latest)**. `REMOTE_HMI` must be active.
+> Live Monitor 0.9.7 Release 10 requires the latest version of CFW: **[latest CFW](https://github.com/pyr097/cic-plugin-framework/releases/latest)**. `REMOTE_HMI` must be active.
 
 ### Recommended: BMW CIC USB Suite
 
@@ -579,7 +580,7 @@ To remove only Live Monitor, use **Settings > CFW** in the car. The **Uninstall*
 2. Extract the ZIP of the [latest release](https://github.com/pyr097/cic-live-monitor/releases/latest) to the root of a FAT32 USB stick and insert it with the CIC running.
 3. Open **Settings > CFW** and install **Live Monitor**. It replaces the original BMW CIC Live
    Monitor, because both use the same app id.
-   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.9.1 when the stick is inserted;
+   An earlier version of this fork or of the original is **updated automatically** to 0.9.7.10 when the stick is inserted;
    settings and data are kept.
 4. Restart the CIC so that the menu shows the new name, then open **Vehicle information > Live Monitor**.
 
@@ -605,20 +606,28 @@ After leaving with Back, the entry shows one row, **Live Monitor**. Press it to 
 
 ## Colours
 
-**Settings > Colours** has three choices:
+The app has two modes, and the lever of the automatic gearbox changes between them on every page:
 
-- **Auto**: blue, and black and red on every page while the Sport layout is on, also when the lever brought it.
-- **Blue** or **Red**: always that one, on every layout and page.
+| | Normal | Sport |
+| --- | --- | --- |
+| When | always, except in D/S | the lever is at **D/S** |
+| Colours | blue, on every layout and page | black and red, on every layout and page, Settings too |
+| Layouts | all seven | all seven |
+| The layout you choose | is kept for normal driving | is kept for Sport |
+
+A layout is always chosen for the mode you are in, on the Live tab or in Settings. While something is measured (acceleration times, pull recorder, engine
+check) and on the Faults tab the mode stays as it was, so that the engine gets all the time. **Settings > Red Sport mode in D/S** turns the Sport mode off.
+Cars with a manual gearbox, and gearboxes [that do not tell D/S](#sport), stay blue.
 
 ![Overview layout in red](docs/images/overview-red.png)
 
-Temperatures that are too high stay red and cold ones blue in both. The pop-ups on the BMW screens are drawn by the CIC and keep its look.
+Temperatures that are too high stay red and cold ones blue in both modes. The pop-ups on the BMW screens are drawn by the CIC and keep its look.
 
 ## Settings
 
 | Section | Settings |
 | --- | --- |
-| Display | Power in kW, PS or hp, units, Live layout, colours, Sport layout in D/S, language |
+| Display | Power in kW, PS or hp, units, Live layout of the mode you are in, red Sport mode in D/S, language |
 | Pop-ups | DPF regeneration, engine oil warm, coolant or oil too hot: each on or off |
 | Warning limits | Coolant, oil and boost: left or right to change. All the way down: **Usual** (diesel: 109 °C coolant, 124 °C oil; petrol: 116 and 147 °C), for boost **Off** |
 | Logging | CSV log, export logs to USB, reset session peaks |

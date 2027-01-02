@@ -29,7 +29,7 @@ BONNET='<path d="M168 50 C176 30 200 20 230 20 C260 20 284 30 292 50 L295 116 C2
 FILTER='''<path d="M230 100 L230 186 M230 250 L230 318 C230 340 206 336 206 364" fill="none" stroke="#ffc04d" stroke-width="5" stroke-linecap="round"/>
 <path d="M215 186 L245 186 L253 198 L253 238 L245 250 L215 250 L207 238 L207 198 Z" fill="#5c4620" stroke="#ffc04d" stroke-width="3" stroke-linejoin="round"/>'''
 # The same drawing in the red colours of the app, with the same points: only the colours differ.
-IN_RED=(('#5fc8f5','#ffc04d'),('#0e2233','#140807'),('#071119','#050304'),('#2a5470','#6b2a20'),('#eafaff','#fff4f0'))
+IN_RED=(('#5fc8f5','#ff5a48'),('#0e2233','#140807'),('#071119','#050304'),('#2a5470','#6b2a20'),('#eafaff','#fff4f0'))
 KINDS=(('warm',''),('cold',BONNET%('#3da5ff','0.35')),('hot',BONNET%('#ff2a2a','0.45')),('clean',FILTER))
 
 def draw(w,h,extra,red=False):

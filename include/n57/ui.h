@@ -52,7 +52,7 @@ typedef struct {
  lv_obj_t *dial_top[2]; int dial_at[2],dial_peak[2],dial_red[2]; unsigned dial_steps[2]; /* places on the scale, -1: none */
  N57Mark mark[2][12]; unsigned marks[2]; const lv_font_t *mark_font[2];
  N57Pair pair[6]; unsigned pairs;
- lv_obj_t *gear_label,*gear_mode,*gear_oil,*lamp,*sweep,*box,*box_value[6],*box_bar[8],*box_time[8]; int gear_y; uint32_t sweep_at; unsigned layout;
+ lv_obj_t *gear_label,*gear_mode,*gear_oil,*lamp,*sweep,*box,*box_value[6],*box_bar[8],*box_time[8]; int gear_y; uint32_t sweep_at; int red;
  N57Slant slant[4];unsigned slants; /* the bars of the Bars layout */
  lv_obj_t *peak[2]; /* session peaks on the round dials and in the Bars layout */
  unsigned page,detail_id;int width,height;

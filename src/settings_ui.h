@@ -35,7 +35,7 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
   snprintf(b,128,"%s: %.95s",m->secondary?say(m,"Secondary","Secundaria"):say(m,"Primary","Principal"),m->identity);return b;
  case 8:
   *name=say(m,"Layout","Presentacion");
-  switch(n57_chosen_layout(m)%N57_LAYOUTS){
+  switch(m->layout%N57_LAYOUTS){ /* the one of the mode in front */
   case 0:return say(m,"Gauges","Relojes");case 1:return say(m,"Digital","Digital");case 2:return say(m,"Bars","Barras");
   case N57_GSERIES:return "G series";case N57_SPORT:return "Sport";case N57_GFORCE:return say(m,"G-force","Fuerza G");
   default:return say(m,"Overview","Resumen");}
@@ -45,8 +45,7 @@ static const char *setting(const N57Model *m,unsigned i,const char **name,int *o
  case 12:*name=say(m,"DPF regeneration","Regeneracion del DPF");*on=!!(m->popups&N57_POP_DPF);return NULL;
  case 13:*name=say(m,"Coolant or oil too hot","Refrigerante o aceite muy caliente");*on=!!(m->popups&N57_POP_WARN);return NULL;
  case 14:*name=say(m,"Engine oil warm","Aceite del motor caliente");*on=!!(m->popups&N57_POP_WARM);return NULL;
- case 16:*name=say(m,"Sport layout in D/S","Vista Sport en D/S");*on=!!m->by_lever;return NULL;
- case 17:*name=say(m,"Colours","Colores");return m->colours==N57_COLOURS_RED?say(m,"Red","Rojo"):m->colours==N57_COLOURS_BLUE?say(m,"Blue","Azul"):say(m,"Auto: red with Sport","Auto: rojo con Sport");
+ case 16:*name=say(m,"Red Sport mode in D/S","Modo Sport rojo en D/S");*on=!!m->by_lever;return NULL;
  default:*name=say(m,"Units","Unidades");
   return m->units==N57_UNITS_US?"\xc2\xb0""F, psi, mi":m->units==N57_UNITS_METRIC?"\xc2\xb0""C, bar, km":say(m,"As set in the car","Las del coche");
  }

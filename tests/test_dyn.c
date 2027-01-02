@@ -23,7 +23,12 @@ int main(void)
  assert(!n57_dyn_reply(&s,0,r,24,t,&d) && near(d.wheel[0],86.12) && d.has==31);
  assert(!n57_dyn_request(&s,t+20,&unit,q) && n57_dyn_request(&s,t+80,&unit,q)==2 && q[1]==2);
  for(i=0;i<8;i++){n57_dyn_request(&s,t+=2000,&unit,q);n57_dyn_reply(&s,2,r,0,t,&d);}
- assert(s.off && !n57_dyn_request(&s,t+9000,&unit,q));
+ /* Eight lost answers: it begins again, and never ends by itself. */
+ assert(!s.off && !s.kind && !n57_dyn_request(&s,t+1000,&unit,q) && n57_dyn_request(&s,t+2100,&unit,q)==2 && q[0]==0x1a);
+ /* Two lost answers at the beginning do not make an F series car of an E90. */
+ {unsigned char id[16]={0x5a,0x80};id[10]=0x0b;id[11]=0xc6;memset(&s,0,sizeof s);
+  for(i=0;i<9;i++){t+=3000;n=n57_dyn_request(&s,t,&unit,q);assert(i%3==2?n==3 && unit==0x1c && q[0]==0x22:n==2 && unit==0x29 && q[0]==0x1a);assert(!n57_dyn_reply(&s,i&1?2:-1,r,0,t,&d) && !s.kind && !s.off);}
+  t+=3000;assert(n57_dyn_request(&s,t,&unit,q)==2);n57_dyn_reply(&s,0,id,sizeof id,t,&d);assert(s.index==0x0bc6 && n57_dyn_request(&s,t,&unit,q)==2 && q[0]==0x21 && q[1]==2);}
  /* E70 counts the steering the other way. */
  known(&s,0x0bc5);n57_dyn_request(&s,t,&unit,q);memset(r,0,sizeof r);r[0]=0x61;r[1]=2;r[2]=240;n57_dyn_reply(&s,0,r,36,t,&d);assert(near(d.steer,-24));
  /* The first E60: no sensor along the car, so its speed tells. */
@@ -39,7 +44,9 @@ int main(void)
  assert(n57_dyn_reply(&s,0,r,36,t,&d)==1 && near(d.brake,18) && near(d.steer,23.99) && near(d.lat,-0.33) && near(d.lon,0.42));
  s.item=2;r[1]=7;r[2]=0x21;r[3]=0xfc;assert(!n57_dyn_reply(&s,0,r,24,t,&d) && near(d.wheel[0],87));
  known(&s,0x0030);assert(n57_dyn_request(&s,t,&unit,q)==2 && q[1]==6);
- known(&s,0x7777);assert(s.off); /* a unit of which nothing is known */
+ /* A unit that is in no list: one way of asking, then the other, then nothing. */
+ known(&s,0x7777);assert(!s.off && n57_dyn_request(&s,t,&unit,q)==2 && q[1]==2);n57_dyn_reply(&s,1,r,0,t,&d);
+ assert(!s.off && n57_dyn_request(&s,t,&unit,q)==2 && q[1]==6);n57_dyn_reply(&s,1,r,0,t,&d);assert(s.off);
  /* F series: two units, one value for each request. */
  memset(&s,0,sizeof s);memset(&d,0,sizeof d);assert(n57_dyn_request(&s,t,&unit,q)==2);n57_dyn_reply(&s,1,r,0,t,&d);
  assert(n57_dyn_request(&s,t,&unit,q)==3 && unit==0x1c && q[0]==0x22 && q[1]==0xdb && q[2]==0xda);

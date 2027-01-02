@@ -2,7 +2,7 @@
 #define N57_CORE_H
 #include <stddef.h>
 #include <stdint.h>
-#define N57_VERSION "0.9.7.9.1"
+#define N57_VERSION "0.9.7.10"
 #define N57_HISTORY 301
 #define N57_PAGES 6
 #define N57_LAYOUTS 7 /* Driving page: gauges, digital, bars, overview, G series, Sport, G-force */
@@ -10,7 +10,7 @@
 #define N57_GSERIES 4
 #define N57_SPORT 5
 #define N57_GFORCE 6
-#define N57_SETTINGS_ITEMS 18 /* 12, 13, 14: the pop-ups; 15: units; 16: the Sport layout by the lever; 17: colours */
+#define N57_SETTINGS_ITEMS 17 /* 12, 13, 14: the pop-ups; 15: units; 16: Sport mode by the lever */
 /* The order on the screen: five sections. */
 #define N57_SETTINGS_SECTIONS 5
 extern const unsigned char n57_settings_order[N57_SETTINGS_ITEMS];
@@ -68,7 +68,6 @@ enum N57PowerUnit { N57_POWER_KW, N57_POWER_CV, N57_POWER_HP, N57_POWER_UNITS };
 #define N57_CAR_KPA 2u
 #define N57_CAR_PSI 4u
 #define N57_CAR_MILES 8u
-enum { N57_COLOURS_AUTO /* red with the Sport layout */, N57_COLOURS_BLUE, N57_COLOURS_RED, N57_COLOURS };
 enum N57Quality { N57_MISSING, N57_VALID, N57_REJECTED };
 enum N57Source { N57_DIAG=1, N57_CIC=2, N57_DEMO=3 };
 enum N57Page { N57_DRIVE, N57_ENGINE, N57_DPF, N57_CHARTS, N57_SETTINGS, N57_FAULTS };
@@ -179,9 +178,10 @@ typedef struct {
  N57Tyre tyre[N57_TYRES];
  N57Gear gear;N57GearBook book;
  N57Dyn dyn;float g_top[N57_TOPS]; /* the highest ones, g */
- unsigned colours;               /* N57_COLOURS_* */
- unsigned by_lever;              /* the lever brings the Sport layout */
- unsigned layout_back,sport_was; /* the layout to return to, plus 1; what the lever said the last time */
+ unsigned by_lever;              /* the lever brings the Sport mode */
+ unsigned sporty,layout_other;   /* 1 in the Sport mode: everything is red. layout is the one of this mode, this the one of the other */
+ uint32_t gear_seen;             /* when the lever was last known, or not asked for */
+ char dyn_note[40];              /* the last request of the G-force layout that brought nothing, for a photo */
  const struct N57Check *check;const struct N57Pull *pull; /* or NULL */
  N57Engine engine[N57_ENGINES];unsigned engines; /* the latest one first */
  struct {double value[3];uint32_t stamp;unsigned count;} above[3]; /* power, torque, boost: samples in a row */
@@ -206,7 +206,7 @@ unsigned n57_first_page(const N57Model *m);
 unsigned n57_interval(unsigned id, unsigned page);
 /* The buttons of the DPF tab, N57_DPF_*. Returns how many. */
 unsigned n57_dpf_buttons(const N57Model *m,unsigned views[2]);
-/* 1 = the red colours. */
+/* 1 = the red colours: in the Sport mode, and only there. */
 int n57_red(const N57Model *m);
 /* New values of the stability control. */
 void n57_dyn_take(N57Model *m,const N57Dyn *d);
@@ -226,8 +226,7 @@ int n57_top_rpm(const N57Model *m,int dial);
 int n57_top(const N57Model *m,unsigned id);
 /* The gearbox has answered lately. */
 int n57_geared(const N57Model *m,uint32_t now);
-/* Sport layout when the lever goes to D/S, and back. Only on the Live tab; a layout chosen by hand stays until the lever
- * moves again. */
+/* Into the Sport mode when the lever goes to D/S, and back. Each mode keeps its own layout. */
 void n57_follow_gear(N57Model *m,uint32_t now);
 /* Keeps the times in each gear and the highest values of a drive in D/S. Called all the time. */
 void n57_gear_keep(N57Model *m);
@@ -235,8 +234,9 @@ void n57_gear_keep(N57Model *m);
 int n57_slip(const N57Model *m,uint32_t now,double *slip);
 /* The warning to show first. */
 unsigned n57_first_warning(unsigned warnings);
-/* The layout that was chosen, without the one the lever brought. */
-unsigned n57_chosen_layout(const N57Model *m);
+/* The layout of the usual mode (0) or of the Sport mode (1), whichever is in front. */
+unsigned *n57_layout_of(N57Model *m,unsigned sport);
+unsigned n57_chosen_layout(const N57Model *m,unsigned sport);
 /* Whether any tyre has a value, and whether one has too little pressure. */
 int n57_tyres(const N57Model *m,uint32_t now);
 int n57_tyre_low(const N57Model *m,unsigned which,uint32_t now);

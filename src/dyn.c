@@ -20,7 +20,11 @@ unsigned n57_dyn_request(N57DynScan *s,uint32_t now,unsigned *unit,unsigned char
  unsigned i,best=N57_DYN_ITEMS,f=s->kind==F_SERIES;uint32_t most=0;
  if(s->off || (int32_t)(now-s->next)<0)return 0;
  *unit=N57_DSC_UNIT;
- if(s->kind==ASK){out[0]=0x1a;out[1]=0x80;return 2;}
+ if(s->kind==ASK){
+  /* Every third time as on the F series, where the DSC may stay silent to the question of the E series. */
+  if(s->tries%3u==2u){*unit=N57_ICM_UNIT;out[0]=0x22;out[1]=(unsigned char)(did[LAT]>>8);out[2]=(unsigned char)did[LAT];return 3;}
+  out[0]=0x1a;out[1]=0x80;return 2;
+ }
  for(i=0;i<N57_DYN_ITEMS;i++){
   uint32_t gone=now-s->at[i],late;
   if(!rest[f][i] || (s->refused>>i&1u))continue;
@@ -67,27 +71,39 @@ int n57_dyn_reply(N57DynScan *s,int rc,const unsigned char *b,unsigned size,uint
 {
  unsigned f=s->kind==F_SERIES;
  if(s->kind==ASK){
+  if(s->tries%3u==2u){
+   s->tries++;
+   if(rc==0 && size>=7u && b[0]==0x62 && ((unsigned)b[1]<<8|b[2])==did[LAT]){s->kind=F_SERIES;s->tries=0;s->next=now;}
+   else s->next=now+2000u;
+   return 0;
+  }
   s->next=now+300u;
   if(rc==0 && size>=14u && b[0]==0x5a && b[1]==0x80){
    unsigned index=(unsigned)b[10]<<8|b[11];
    if((index&0xfff0u)==0x05b0u || index==0x0030u)s->kind=DSC87;
    else if((index&0xfff0u)==0x0bc0u || (index&0xfff0u)==0x0d10u || (index&0xfff0u)==0x0620u || (index&0xfff0u)==0x0020u)s->kind=BOSCH;
-   else s->off=1;
+   else s->kind=BOSCH; /* not in the lists: see what it answers */
+   s->index=index;s->tries=0;
    if(index==0x0620u || index==0x0621u || index==0x0020u || index==0x0021u)s->flags|=NO_LON;
    if(index==0x0bc5u || index==0x0bc8u || index==0x0d10u || index==0x0d11u)s->flags|=TURNED;
    s->next=now;return 0;
   }
-  if(rc==1 || ++s->tries>=2u){s->kind=F_SERIES;s->next=now;}
+  if(rc==1){s->kind=F_SERIES;s->next=now;s->tries=0;}else s->tries++;
   return 0;
  }
  s->at[s->item]=now?now:1u;
  if(rc==1){ /* it does not know this one */
   s->refused|=1u<<s->item;
+  if(!f && s->item==LAT && !s->other && !s->heard){s->other=1;s->refused=0;s->flags=0;memset(s->at,0,sizeof s->at);s->kind=s->kind==BOSCH?DSC87:BOSCH;return 0;}
   if(s->item==LAT || (!f && s->item==LON))s->off=1;
   return 0;
  }
- if(rc!=0){if(++s->silent>=8u)s->off=1;s->next=now+(s->silent>2u?500u:0u);return 0;}
- s->silent=0;d->stamp=now;
+ if(rc!=0){
+  s->next=now+(s->silent++>1u?500u:0u);
+  if(s->silent>=8u){unsigned heard=s->heard;memset(s,0,sizeof *s);s->heard=heard;s->next=now+2000u;} /* from the beginning */
+  return 0;
+ }
+ s->silent=0;s->heard=1;d->stamp=now;
  if(f){
   if(size<7u || b[0]!=0x62 || ((unsigned)b[1]<<8|b[2])!=did[s->item])return 0;
   b+=3;size-=3u;

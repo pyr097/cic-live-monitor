@@ -14,11 +14,11 @@ enum { ASK_KWP, ASK_UDS, GS19D, GS19B, ZF8 };
 enum { LEVER, POSITION, PROGRAM, GEAR, CONVERTER, OIL, BUTTONS, TURBINE, ENGINE };
 static const unsigned char kwp[N57_GEAR_RAWS]={0x17,0x18,0x19,0x0a,0x0b,0x01,0x16,0x05,0x06};
 static const unsigned short uds[N57_GEAR_RAWS]={0xda27,0,0,0xda2e,0,0xda12,0,0xda2a,0};
-/* How often each is asked, in ms (0: not asked): on the Live tab, in the Sport layout, on the Gearbox page. What opens
- * the Sport layout comes first: the lever with GS19D (first table), the program with GS19B; what they depend on is asked at once (hurry). */
-static const unsigned short rest[2][3][N57_GEAR_RAWS]={
- {{200,2000,500,1000,10000,10000,2000,0,0},{300,2000,600,350,1500,5000,2000,0,0},{1000,2000,2000,500,1000,3000,5000,450,450}},
- {{1500,1000,200,1000,10000,10000,5000,0,0},{1500,1000,300,350,1500,5000,5000,0,0},{1000,2000,2000,500,1000,3000,5000,450,450}}};
+/* How often each is asked, in ms (0: not asked): on the Live tab, in the Sport layout, on the Gearbox page, on the other tabs. What begins
+ * the Sport mode comes first: the lever with GS19D (first table), the program with GS19B; what they depend on is asked at once (hurry). */
+static const unsigned short rest[2][4][N57_GEAR_RAWS]={
+ {{200,2000,500,1000,10000,10000,2000,0,0},{300,2000,600,350,1500,5000,2000,0,0},{1000,2000,2000,500,1000,3000,5000,450,450},{500,3000,1500,1000,0,10000,3000,0,0}},
+ {{1500,1000,200,1000,10000,10000,5000,0,0},{1500,1000,300,350,1500,5000,5000,0,0},{1000,2000,2000,500,1000,3000,5000,450,450},{3000,1500,500,1000,0,10000,5000,0,0}}};
 #define NONE 0x100u
 
 unsigned n57_gear_request(N57GearScan *s,uint32_t now,int mode,unsigned char out[3])
@@ -28,7 +28,7 @@ unsigned n57_gear_request(N57GearScan *s,uint32_t now,int mode,unsigned char out
  if(s->kind==ASK_KWP){out[0]=0x1a;out[1]=0x80;return 2;}
  if(s->kind==ASK_UDS){out[0]=0x22;out[1]=0xf1;out[2]=0x50;return 3;}
  for(i=0;i<N57_GEAR_RAWS;i++){ /* the one that is late the most, measured by how often it is wanted */
-  uint32_t gone=now-s->at[i],late,every=s->kind==ZF8 && i==LEVER?500u:rest[s->kind!=GS19D][mode<0 || mode>2?0:mode][i];
+  uint32_t gone=now-s->at[i],late,every=s->kind==ZF8 && i==LEVER?500u:rest[s->kind!=GS19D][mode<0 || mode>3?0:mode][i];
   if((s->refused>>i&1u) || (s->kind==ZF8 && !uds[i]))continue;
   if(s->hurry>>i&1u)late=0xffffffffu;
   else if(!every || (s->at[i] && gone<every))continue;

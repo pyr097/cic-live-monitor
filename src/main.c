@@ -177,6 +177,14 @@ static void resume(void)
  running=1;
 }
 
+/* The lever decides the colours of every page. Not while something is measured: that needs all the values it can get. */
+static int lever_asked(void)
+{
+ const N57Model *m=&model;
+ if(!shown || m->page==N57_FAULTS)return 0;
+ if(m->page==N57_ENGINE && (m->view_at==N57_VIEW_TIMES || m->view_at==N57_VIEW_PULL || m->view_at==N57_VIEW_CHECK))return 0;
+ return m->page==N57_DRIVE || m->by_lever;
+}
 /* Nothing is read while the monitor is not in front, except for a log in progress and the pop-ups. */
 static void ask(uint32_t now)
 {
@@ -193,6 +201,7 @@ static void ask(uint32_t now)
    n57_link_send(N57_TO_COLLECTOR,m->layout==N57_GFORCE?"N57/1 DYNAMICS":"N57/1 TYRES");
    n57_link_send(N57_TO_COLLECTOR,m->layout==N57_SPORT?"N57/1 GEARBOX 1":"N57/1 GEARBOX 0");
   }else if(shown && m->page==N57_ENGINE && m->view_at==N57_VIEW_GEARBOX)n57_link_send(N57_TO_COLLECTOR,"N57/1 GEARBOX 2");
+  else if(lever_asked())n57_link_send(N57_TO_COLLECTOR,"N57/1 GEARBOX 3");
  }
  if(client.pending.id && (uint32_t)(now-client.pending.sent)>=250u &&
     !n57_link_send(N57_TO_COLLECTOR,client.pending.packet))client.pending.sent=now;
@@ -290,7 +299,7 @@ static void visible(int on)
 }
 static int key(const CicFwKeyEventV1 *k)
 {
- N57Model *m=&model;unsigned bank=m->secondary,power=m->power,units=m->units,layout=n57_chosen_layout(m),popups=m->popups,lever=m->by_lever,colours=m->colours;
+ N57Model *m=&model;unsigned bank=m->secondary,power=m->power,units=m->units,layout=n57_chosen_layout(m,0),sport=n57_chosen_layout(m,1),popups=m->popups,lever=m->by_lever;
  unsigned favorites[3];double limits[3];int command;
  memcpy(favorites,m->favorites,sizeof favorites);memcpy(limits,m->limits,sizeof limits);
  if(m->page==N57_FAULTS && k->pressed){
@@ -317,7 +326,7 @@ static int key(const CicFwKeyEventV1 *k)
   apply_language();
  }
  else if(command!=N57_CMD_NONE)n57_client_command(m,&client,command);
- if(power!=m->power || units!=m->units || layout!=n57_chosen_layout(m) || popups!=m->popups || lever!=m->by_lever || colours!=m->colours || memcmp(favorites,m->favorites,sizeof favorites) ||
+ if(power!=m->power || units!=m->units || layout!=n57_chosen_layout(m,0) || sport!=n57_chosen_layout(m,1) || popups!=m->popups || lever!=m->by_lever || memcmp(favorites,m->favorites,sizeof favorites) ||
     memcmp(limits,m->limits,sizeof limits))save();
  return 1;
 }
@@ -399,6 +408,7 @@ static void tick(uint32_t elapsed)
    times_mode();look(now);measure(now);
    n57_derive(&model,now);
    if(n57_learn(&model,now))engines_save();
+   if(!lever_asked())model.gear_seen=now; /* the mode stays as it was */
    if(shown){n57_follow_gear(&model,now);n57_gear_keep(&model);}
   }
   if(in_use(now))closed_ms=now;

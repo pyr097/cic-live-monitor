@@ -4,7 +4,7 @@
 static unsigned force_state(const N57Ui *u,const N57Model *m,uint32_t now)
 {
  if(m->page!=N57_DRIVE || m->layout!=N57_GFORCE)return 0;
- return 1u+(u->warnings&(N57_WARN_COOLANT|N57_WARN_OIL)?2u:0u)+(n57_cold(m,m->available&N57_BIT(N57_OIL)?N57_OIL:N57_COOLANT,now)?4u:0u)+(m->dyn.has&N57_DYN_NONE?8u:0u);
+ return 1u+(u->warnings&(N57_WARN_COOLANT|N57_WARN_OIL)?2u:0u)+(n57_cold(m,m->available&N57_BIT(N57_OIL)?N57_OIL:N57_COOLANT,now)?4u:0u);
 }
 static const char *side_name(int left)
 {
@@ -64,11 +64,8 @@ static void force_page(N57Ui *u,const N57Model *m,uint32_t now,int top,int botto
  centred(raw_label(u->screen,"0.8 g",cx-35,cy-r*2/3-small->line_height/2,70,small,TEXT));
  i=wide?18:14;u->force.dot=bar(u->screen,cx-i/2,cy-i/2,i,i,HOT);art(u->force.dot);lv_obj_add_flag(u->force.dot,LV_OBJ_FLAG_HIDDEN);
  i=cy+far+(wide?10:16);
- if(state&8u)centred(label(u->screen,say(m,"No data from the stability control","Sin datos del control de estabilidad"),cx-(wide?180:140),i+20,wide?360:280,small,MUTED));
- else {
-  u->force.value=add_pair(u,say(m,"G-force","Fuerza G"),"g",cx,i,wide?240:200,f)->value;
-  u->force.max=centred(raw_label(u->screen,"",cx-65,i+20+f->line_height+(wide?2:0),130,small,0xffc247));
- }
+ u->force.value=add_pair(u,say(m,"G-force","Fuerza G"),"g",cx,i,wide?240:200,f)->value;
+ u->force.max=centred(raw_label(u->screen,"",cx-(wide?180:130),i+20+f->line_height+(wide?2:0),wide?360:260,small,0xffc247));
  /* the cards */
  p=card_box(u,say(m,"Steering","Direccion"),x,top,col,h);
  u->force.steer=raw_label(p,"--",16,(h-f->line_height)/2+3,col-30,f,TEXT);lv_obj_set_user_data(u->force.steer,NULL);
@@ -106,8 +103,9 @@ static void force_update(N57Ui *u,const N57Model *m,uint32_t now)
  if(u->force.value){
   if(live)snprintf(b,sizeof b,"%.2f",g);else strcpy(b,"--");
   put_text(u->force.value,b);set_color(u->force.value,live?TEXT:MUTED);
-  if(m->g_top[N57_TOP_ALL]>0.005f)snprintf(b,sizeof b,"max %.2f",(double)m->g_top[N57_TOP_ALL]);else b[0]=0;
-  put_text(u->force.max,b);
+  if(!live && (m->dyn_note[0] || (m->dyn.has&N57_DYN_NONE)))snprintf(b,sizeof b,"%s  %s",tr(say(m,"No data","Sin datos")),m->dyn_note);
+  else if(m->g_top[N57_TOP_ALL]>0.005f)snprintf(b,sizeof b,"max %.2f",(double)m->g_top[N57_TOP_ALL]);else b[0]=0;
+  put_text(u->force.max,b);set_color(u->force.max,live || !(m->dyn_note[0] || (m->dyn.has&N57_DYN_NONE))?0xffc247:MUTED);
  }
  for(i=0;i<4;i++){
   int on=n57_dyn_fresh(m,N57_DYN_WHEELS,now);

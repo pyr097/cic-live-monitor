@@ -181,7 +181,7 @@ static void read_gearbox(Gearbox *t,uint32_t now)
 typedef struct {N57DynScan scan;N57Dyn dyn;uint32_t wanted;unsigned on,told;} Dynamics;
 static void read_dynamics(Dynamics *t,uint32_t now)
 {
- unsigned char req[3];unsigned n,unit,kind=t->scan.kind,turn;CfwCarStep step;static CfwCarReply r;int rc;char b[N57_WIRE_MAX];
+ unsigned char req[3];unsigned n,unit,kind=t->scan.kind,index=t->scan.index,turn;int fresh;CfwCarStep step;static CfwCarReply r;int rc;char b[N57_WIRE_MAX];
  if(!t->on || (uint32_t)(now-t->wanted)>1500u)return;
  for(turn=0;turn<2u;turn++){ /* both accelerations together, also where each has its own request */
   if(!(n=n57_dyn_request(&t->scan,now,&unit,req)))return;
@@ -192,8 +192,16 @@ static void read_dynamics(Dynamics *t,uint32_t now)
    for(i=0;i<r.size && i<33u && rc==0;i++)sprintf(hex+i*2u,"%02X",r.bytes[i]);
    cfw_log("dynamics: %02X request %02X%02X%02X rc=%d nrc=%02X %s",unit,req[0],req[1],n==3?req[2]:0u,rc,r.nrc,hex);t->told++;
   }
-  if(n57_dyn_reply(&t->scan,rc,r.bytes,r.size,now,&t->dyn) || t->scan.off){
-   const N57Dyn *d=&t->dyn;if(t->scan.off)t->dyn.has=N57_DYN_NONE;
+  fresh=n57_dyn_reply(&t->scan,rc,r.bytes,r.size,now,&t->dyn);
+  /* What brought nothing is written on the screen, so that a photo is enough to see why. */
+  if(rc){
+   char why[12];
+   if(rc==1)snprintf(why,sizeof why,"7F %02X",r.nrc&255u);else if(rc==2)strcpy(why,"--");else snprintf(why,sizeof why,"E%02X",r.nrc&255u);
+   snprintf(b,sizeof b,"N57/1 DYNOTE %04X %02X %02X%02X: %s",index,unit,n==3?req[1]:req[0],n==3?req[2]:req[1],why);
+   n57_link_send(N57_TO_VIEW,b);
+  }
+  if(fresh || t->scan.off){
+   const N57Dyn *d=&t->dyn;t->dyn.has=t->scan.off?N57_DYN_NONE:t->dyn.has&~N57_DYN_NONE;
    snprintf(b,sizeof b,"N57/1 DYN %u %.3f %.3f %.1f %.1f %.1f %.1f %.1f %.1f %lu",d->has,(double)d->lat,(double)d->lon,(double)d->steer,(double)d->brake,
             (double)d->wheel[0],(double)d->wheel[1],(double)d->wheel[2],(double)d->wheel[3],(unsigned long)now);
    n57_link_send(N57_TO_VIEW,b);
@@ -267,7 +275,7 @@ void n57_collect(void *unused)
    if(n57_place_read(&m,packet,now))continue;
    if(!strcmp(packet,"N57/1 TYRES")){tyres.wanted=now;tyres.on=1;continue;}
    if(!strcmp(packet,"N57/1 DYNAMICS")){dynamics.wanted=now;dynamics.on=1;continue;}
-   if(!strncmp(packet,"N57/1 GEARBOX ",14)){gearbox.wanted=now;gearbox.on=1;gearbox.fast=packet[14]>='0' && packet[14]<='2'?(unsigned)(packet[14]-'0'):0;continue;}
+   if(!strncmp(packet,"N57/1 GEARBOX ",14)){gearbox.wanted=now;gearbox.on=1;gearbox.fast=packet[14]>='0' && packet[14]<='3'?(unsigned)(packet[14]-'0'):0;continue;}
   n=n57_command_accept(&control,packet,&id,&op,&arg);if(n<0)continue;
    if(n==1){
     if(op==N57_OP_LOG){
@@ -318,7 +326,7 @@ void n57_collect(void *unused)
      group.defined=0;
      if(tyres.scan.off)memset(&tyres.scan,0,sizeof tyres.scan); /* perhaps it was only asleep */
      if(gearbox.scan.off)memset(&gearbox.scan,0,sizeof gearbox.scan);
-     if(dynamics.scan.off)memset(&dynamics.scan,0,sizeof dynamics.scan);
+     if(dynamics.scan.off){memset(&dynamics.scan,0,sizeof dynamics.scan);memset(&dynamics.dyn,0,sizeof dynamics.dyn);}
      automatic=0;ready=1;strcpy(status,"ECU identificada / valores de solo lectura");
     }else {m.available=0;valid_profile=0;n57_session_close(&diag);strcpy(status,"ECU sin perfil de lectura compatible");}
    }

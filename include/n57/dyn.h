@@ -3,12 +3,14 @@
 #include "core.h"
 /* How the car moves: accelerations, steering, brake pressure and wheel speeds. Which read-only request comes next and what
  * the answers say. E series: the stability control (DSC) gives all of it. F series: the accelerations and the steering
- * come from the chassis management (ICM), the rest from the DSC. */
+ * come from the chassis management (ICM), the rest from the DSC. A car that does not answer is asked again and again, each
+ * time a little later: a lost answer must not end it. */
 #define N57_DSC_UNIT 0x29u
 #define N57_ICM_UNIT 0x1cu
 enum { N57_DYN_ITEMS=5 };
 typedef struct {
  unsigned kind,tries,silent,off,flags,item,refused; /* flags: what differs between the units of the E series */
+ unsigned index,other,heard; /* of the unit; the other way of asking was tried; there have been values */
  uint32_t at[N57_DYN_ITEMS],next,speed_at;float speed; /* of the car, for units without a sensor along it */
 } N57DynScan; /* all zero to begin */
 /* Bytes of the next request and the unit it is for, 0 = nothing now. */

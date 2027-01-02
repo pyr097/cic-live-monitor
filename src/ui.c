@@ -32,7 +32,7 @@ static unsigned spanish;
 #endif
 /* Racing: carbon black, white figures, red highlights. Flat fills only: gradients are
    recomputed for every repainted line on the CIC CPU. */
-/* Two sets of colours: the usual blue one, and the red one of the Sport layout (Settings > Colours). */
+/* Two sets of colours: the usual blue one, and the red one of the Sport mode, for every page and layout. */
 typedef struct {unsigned bg,bg2,panel,panel2,edge,line,seg_off,text,muted,red,select,caption,light,row,track,pipe;} Palette;
 static const Palette palettes[2]={
  {0x071119,0x0c1c2b,0x0e2233,0x0a1824,0x1d4a66,0x2a5470,0x172f42,0xeafaff,0x8fb4c8,0xff5a3c,0x14384f,0x5fc8f5,0x7fd4ff,0x132b3f,0x102636,0x2f86b5},
@@ -614,7 +614,7 @@ static void build(N57Ui *u,const N57Model *m,uint32_t now)
  lv_obj_set_style_pad_ver(u->status,5,0);lv_obj_set_style_radius(u->status,4,0);
  lv_obj_add_flag(u->status,LV_OBJ_FLAG_HIDDEN);
 }
-/* A red line runs across the top once when the Sport layout comes to the front. */
+/* A red line runs across the top once when the Sport mode begins. */
 #define SWEEP_MS 400u
 static void sweep_update(N57Ui *u,uint32_t now)
 {
@@ -635,7 +635,7 @@ static unsigned long build_key(const N57Model *m)
  h=mix(h,&m->available,sizeof m->available);
  h=mix(h,&m->spanish,sizeof m->spanish);
  h=mix(h,&m->page,sizeof m->page);h=mix(h,&m->detail,sizeof m->detail);
- h=mix(h,&m->popups,sizeof m->popups);h=mix(h,&m->dpf_at,sizeof m->dpf_at);h=mix(h,&m->dpf_view,sizeof m->dpf_view);h=mix(h,&m->colours,sizeof m->colours);
+ h=mix(h,&m->popups,sizeof m->popups);h=mix(h,&m->dpf_at,sizeof m->dpf_at);h=mix(h,&m->dpf_view,sizeof m->dpf_view);h=mix(h,&m->sporty,sizeof m->sporty);h=mix(h,&m->by_lever,sizeof m->by_lever);h=mix(h,&m->layout_other,sizeof m->layout_other);
  h=mix(h,&m->times_armed,sizeof m->times_armed);
  h=mix(h,&m->view_at,sizeof m->view_at);h=mix(h,&m->view_button,sizeof m->view_button);
  {int oil=m->page==N57_DRIVE && (m->layout==N57_GSERIES || m->layout==N57_SPORT) && n57_oil_pressure(m);h=mix(h,&oil,sizeof oil);}
@@ -685,9 +685,9 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
   /* Rebuilding repaints the whole 1280x480 overlay: only when its content changed. */
   unsigned long key=build_key(m)^(n57_language*97003UL)^(m->lang_choice*7919UL)^(m->edit_serial*40503UL)^(m->page==N57_FAULTS?faults_serial()*2654435761UL:0)^((overview_state(u,m,now)+gear_state(m,now)+force_state(u,m,now))*2246822519UL);
   if(u->page!=m->page || u->detail_id!=m->detail || u->key!=key){
-   {int race=m->page==N57_DRIVE && m->layout==N57_SPORT,came=race && u->layout!=N57_SPORT && u->page==N57_DRIVE;
-    build(u,m,now);u->layout=race?N57_SPORT:0;
-    if(came && u->ease && IS_RED){u->sweep=bar(u->screen,0,0,u->width/4,4,skin->hot);art(u->sweep);u->sweep_at=now;}}
+   {int came=IS_RED && !u->red && u->page==N57_DRIVE && m->page==N57_DRIVE;
+    build(u,m,now);u->red=IS_RED;
+    if(came && u->ease){u->sweep=bar(u->screen,0,0,u->width/4,4,skin->hot);art(u->sweep);u->sweep_at=now;}}
    u->key=key;u->chart_key=0;u->needle_value[0]=u->needle_value[1]=-1;
    /* Resolve newly built geometry before fitting text or updating chart points. */
    lv_obj_update_layout(u->screen);
@@ -695,7 +695,7 @@ void n57_ui_update(N57Ui *u,const N57Model *m,uint32_t now)
  }
  if(m->page==N57_DRIVE){
   notice_update(u,m);
-  if(m->by_lever && m->gear.known && m->layout!=N57_SPORT)sport_ready(u->width,6,m->colours!=N57_COLOURS_BLUE);
+  if(m->by_lever && m->gear.known && m->layout!=N57_SPORT && m->layout_other==N57_SPORT)sport_ready(u->width,6,!m->sporty);
  }
  {
   /* The line above the tabs: what the Live tab says at its top left, for the other tabs; and what is missing. */

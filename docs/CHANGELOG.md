@@ -2,6 +2,22 @@
 
 Versions follow `N57_VERSION` in `include/n57/core.h`.
 
+## 0.9.7 Release 10 (0.9.7.10)
+
+**Changed**
+
+- **Two modes, blue and red, kept apart.** With the lever at D/S every page is black and red, Settings included; otherwise every page is blue. All seven layouts
+  exist in both, and each mode remembers the one you chose in it. The layout itself no longer changes the colours.
+- The mode changes on every tab, not only on Live.
+- **Settings > Colours** is gone. **Settings > Layout** is the layout of the mode you are in, and **Red Sport mode in D/S** turns the Sport mode off.
+- The car on Overview and G-force has a red outline in red, not a yellow one.
+
+**Fixed**
+
+- **G-force without values**: two lost answers at the beginning made the app take an E series car for an F series one, and it stopped asking until the
+  engine was identified anew. It keeps asking now, and tries the other way of asking when a control unit refuses the first one.
+- When there is still no data, a short code under the g-meter says what the control unit answered.
+
 ## 0.9.7 Release 9.1 (0.9.7.9.1)
 
 Takes the place of Release 9, which was withdrawn, and has all of it.

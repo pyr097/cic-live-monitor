@@ -130,14 +130,16 @@ int main(void)
    assert(tyres);press(10);run(40);
   }
   press(12);run(40);assert(seen.page==N57_ENGINE);while(n57_link_recv(N57_TO_COLLECTOR,p)){}
-  now+=400;a->tick(20);while(n57_link_recv(N57_TO_COLLECTOR,p))assert(strcmp(p,"N57/1 TYRES") && strcmp(p,"N57/1 DYNAMICS") && strncmp(p,"N57/1 GEARBOX",13));
-  /* The lever: D/S brings the Sport layout, D the one before; only on the Live tab, and never into the settings file. */
+  now+=400;a->tick(20);for(tyres=0;n57_link_recv(N57_TO_COLLECTOR,p);){assert(strcmp(p,"N57/1 TYRES") && strcmp(p,"N57/1 DYNAMICS"));tyres|=!strcmp(p,"N57/1 GEARBOX 3");}
+  assert(tyres); /* the lever, for the colours */
+  /* The lever: D/S brings the Sport mode on every page, D the usual one. Each keeps its layout; the lever itself saves nothing. */
   {char gear[N57_WIRE_MAX];
 #define LEVER(sport) do{sprintf(gear,"N57/1 GEAR 68 3 %u %u 2 1 88.0 %lu",sport?2u:1u,sport,(unsigned long)now);n57_link_send(N57_TO_VIEW,gear);run(40);}while(0)
-   LEVER(1u);assert(seen.layout==0);press(11);run(40);assert(seen.page==N57_DRIVE);LEVER(1u);assert(seen.layout==N57_SPORT && seen.gear.gear==3);
+   LEVER(1u);assert(seen.sporty && seen.page==N57_ENGINE);press(11);run(40);assert(seen.page==N57_DRIVE && seen.layout==N57_SPORT && seen.gear.gear==3);
    {n=saves;press(12);run(40);assert(saves==n);press(11);run(40);assert(saves==n);}
-   LEVER(0u);assert(seen.layout==0);
-   LEVER(1u);press(10);run(40);assert(seen.layout==N57_GFORCE && strstr(settings,"layout 7"));press(10);run(40);assert(seen.layout==0 && strstr(settings,"layout 0"));LEVER(0u);assert(seen.layout==0);
+   LEVER(0u);assert(seen.layout==0 && !seen.sporty);
+   LEVER(1u);press(10);run(40);assert(seen.layout==N57_GFORCE && strstr(settings,"\nlayout 0") && strstr(settings,"sport_layout 7"));LEVER(0u);assert(seen.layout==0);
+   press(10);run(40);assert(seen.layout==1 && strstr(settings,"\nlayout 1") && strstr(settings,"sport_layout 7"));LEVER(1u);assert(seen.layout==N57_GFORCE);LEVER(0u);assert(seen.layout==1);press(9);run(40);
    press(12);run(40);assert(seen.page==N57_ENGINE);while(n57_link_recv(N57_TO_COLLECTOR,p)){}}
   press(10);press(8);press(8);run(40);assert(seen.view_at==N57_VIEW_TIMES);
   DRIVE();assert(seen.timer->run[0].count==1);n=(unsigned)(seen.timer->run[0].best[0]*10+.5f);assert(n>=45 && n<=55);
